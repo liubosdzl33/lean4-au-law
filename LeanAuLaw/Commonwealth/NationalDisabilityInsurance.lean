@@ -1642,6 +1642,28 @@ theorem section_73g_discretionary_conditions_and_certificate_link :
         true true true true false true true = false := by
   decide
 
+/-- Section 73H permits Rules to attach specified conditions universally or to
+a registration class, and section 73F makes any such conditions part of the
+registration's conditions. -/
+theorem section_73h_rule_conditions_and_s73f_link :
+    ndis_act_s73h_rule_condition_scope_and_specification
+      true true true false false = true ∧
+      ndis_act_s73h_rule_condition_scope_and_specification
+        true true false true true = true ∧
+      ndis_act_s73h_rule_condition_scope_and_specification
+        true true false true false = false ∧
+      ndis_act_s73h_rule_condition_scope_and_specification
+        true false true false false = false ∧
+      ndis_act_s73h_rule_condition_scope_and_specification
+        false false false false false = true ∧
+      ndis_act_s73h_deemed_registration_conditions true true = true ∧
+      ndis_act_s73h_deemed_registration_conditions true false = false ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories
+        true true false false true true = true ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories
+        true true false false true false = false := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

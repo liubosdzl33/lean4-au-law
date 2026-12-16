@@ -50700,6 +50700,86 @@
         ]
       },
       "review_note": "Models the scope phrase in s 73G(3)(c): a condition in this category must relate to a support or service the provider is registered to provide. The condition may address circumstances in which that registered support or service can or cannot be provided; particular circumstances and service classifications remain external inputs."
+    },
+    {
+      "id": "ndis_act_s73h_rule_condition_scope_and_specification",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73H",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73H Conditions determined by NDIS rules",
+      "provision_key": "v3:f0c7b7791da8d4aede60f3a24aacd2a0414367bd121f3b38c369b6196600c9eb",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1542a38d11f089de3f024b999523c84b9e2f2ba03429d4f8c8ac304abbf029f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "rules_determine_conditions_for_this_registration",
+        "one_or_more_conditions_are_specified",
+        "rules_apply_conditions_to_each_registration",
+        "rules_apply_conditions_to_a_specified_registration_class",
+        "this_registration_is_in_the_specified_class"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "rules_determine_conditions_for_this_registration"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "one_or_more_conditions_are_specified"
+              },
+              {
+                "or": [
+                  {
+                    "var": "rules_apply_conditions_to_each_registration"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "rules_apply_conditions_to_a_specified_registration_class"
+                      },
+                      {
+                        "var": "this_registration_is_in_the_specified_class"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73H's two rule routes: one or more specified conditions may apply to each registration, or to a specified class when this registration is in that class. Rules content and class membership remain explicit inputs."
+    },
+    {
+      "id": "ndis_act_s73h_deemed_registration_conditions",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73H",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73H Conditions determined by NDIS rules",
+      "provision_key": "v3:f0c7b7791da8d4aede60f3a24aacd2a0414367bd121f3b38c369b6196600c9eb",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1542a38d11f089de3f024b999523c84b9e2f2ba03429d4f8c8ac304abbf029f",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "s73h_rules_determine_conditions_for_this_registration",
+        "registration_is_taken_to_include_the_specified_conditions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "s73h_rules_determine_conditions_for_this_registration"
+            }
+          },
+          {
+            "var": "registration_is_taken_to_include_the_specified_conditions"
+          }
+        ]
+      },
+      "review_note": "Models the deeming effect in s 73H: when Rules determine conditions for a registration under the section, that registration is taken to include those specified conditions. Section 73F(1)(c) separately makes a registration subject to any s 73H conditions."
     }
   ]
 }

@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 14:02 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73G. The ledger covers 1,028
-Commonwealth rule records across 293 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 14:06 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 73H. The ledger covers 1,030
+Commonwealth rule records across 294 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,22 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Sections 73G and 73H added six predicates over 84 assignments. Section 73G
+models the Commissioner's discretionary power, timing, the open topic list,
+and registered-service scope. Section 73H models conditions determined for
+every registration or members of a specified registration class, and the
+deeming effect. We reused the two complete, hash-matched Qwen3 8B proposals
+from the local queue: 830 prompt and 295 generated tokens in 4.535 seconds
+across their saved runs, with no new model calls. Source review restored section
+73G paragraph (3)(c) and linked section 73H to section 73F. The 38-job build
+passed; the axiom audit checked 11,091 public theorem declarations without
+`sorry`, `native_decide`, or unapproved project axiom dependencies. The
+inventory contains 964 predicates over 100,106 assignments: 963 Lean tables
+check 67,338 rows; the 32,768-row Migration Act section 46 table remains
+Python-enumerated. Luna usage was not measured. See
+[`NDIS_ACT_73G.md`](NDIS_ACT_73G.md) and
+[`NDIS_ACT_73H.md`](NDIS_ACT_73H.md).
 
 Section 73G added four predicates over 48 assignments for discretionary
 condition imposition, timing at registration or later, the non-exhaustive

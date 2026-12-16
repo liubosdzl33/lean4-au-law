@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime and Lean validation sampled at 14:02 AEDT
+## Live status: 16 December 2026; runtime and Lean validation sampled at 14:06 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,26 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 14:06 AEDT, sections 73G and 73H added six predicates over 84 assignments
+for Commissioner-imposed condition timing and scope, the open condition-topic
+list, section 73H's universal and registration-class Rules routes, and the
+deeming effect of specified conditions. Both complete provisions match
+current compilation C2026C00517. We reused complete Qwen3 8B proposals from
+the queue: together they used 830 prompt and 295 generated tokens in 4.535
+seconds across the saved runs; no new model calls were required. Source review
+added 73G paragraph (3)(c)'s support/service scope, preserved the open topic
+list, and linked 73H's deeming rule to the section 73F registration condition.
+The generator rebuilt 1,030 records across 294 title-section pairs. The
+38-job Lean build passed and the axiom audit checked 11,091 public theorem
+declarations with no `sorry`, `native_decide`, or unapproved project axioms.
+The inventory contains 964 predicates over 100,106 assignments: 963 Lean
+tables cover 67,338 rows; the 32,768-row Migration Act section 46 table remains
+Python-enumerated. Selected witnesses found no contradiction in these cases.
+Luna usage was not measured. Qwen3 8B remained resident at 100% GPU placement;
+the RTX 3080 sample showed 0% utilization and 7,508 MiB of 10,240 MiB in use.
+See [`NDIS_ACT_73G.md`](NDIS_ACT_73G.md) and
+[`NDIS_ACT_73H.md`](NDIS_ACT_73H.md).
 
 At 14:02 AEDT, section 73G added four predicates over 48 assignments for the
 discretionary imposition power, at-registration or later timing, the

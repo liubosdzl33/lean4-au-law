@@ -23532,6 +23532,51 @@ theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_de
 theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_rejecting_assignment :
     ndis_act_s73g_subsection_3c_condition_within_registered_service_scope true false = false := rfl
 
+/- Reviewed on 2026-12-16. Models s 73H's two rule routes: one or more specified conditions may apply to each registration, or to a specified class when this registration is in that class. Rules content and class membership remain explicit inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73H Conditions determined by NDIS rules.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e1542a38d11f089de3f024b999523c84b9e2f2ba03429d4f8c8ac304abbf029f. -/
+def ndis_act_s73h_rule_condition_scope_and_specification (rules_determine_conditions_for_this_registration one_or_more_conditions_are_specified rules_apply_conditions_to_each_registration rules_apply_conditions_to_a_specified_registration_class this_registration_is_in_the_specified_class : Bool) : Bool :=
+  ((!rules_determine_conditions_for_this_registration) || (one_or_more_conditions_are_specified && (rules_apply_conditions_to_each_registration || (rules_apply_conditions_to_a_specified_registration_class && this_registration_is_in_the_specified_class))))
+theorem ndis_act_s73h_rule_condition_scope_and_specification_satisfying_assignment :
+    ndis_act_s73h_rule_condition_scope_and_specification false false false false false = true := rfl
+theorem ndis_act_s73h_rule_condition_scope_and_specification_depends_on_rules_determine_conditions_for_this_registration :
+    (ndis_act_s73h_rule_condition_scope_and_specification false false false false false = true) ∧
+      ndis_act_s73h_rule_condition_scope_and_specification true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73h_rule_condition_scope_and_specification_depends_on_one_or_more_conditions_are_specified :
+    (ndis_act_s73h_rule_condition_scope_and_specification true false false true true = false) ∧
+      ndis_act_s73h_rule_condition_scope_and_specification true true false true true = true := by constructor <;> rfl
+theorem ndis_act_s73h_rule_condition_scope_and_specification_depends_on_rules_apply_conditions_to_each_registration :
+    (ndis_act_s73h_rule_condition_scope_and_specification true true false false false = false) ∧
+      ndis_act_s73h_rule_condition_scope_and_specification true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s73h_rule_condition_scope_and_specification_depends_on_rules_apply_conditions_to_a_specified_registration_class :
+    (ndis_act_s73h_rule_condition_scope_and_specification true true false false true = false) ∧
+      ndis_act_s73h_rule_condition_scope_and_specification true true false true true = true := by constructor <;> rfl
+theorem ndis_act_s73h_rule_condition_scope_and_specification_depends_on_this_registration_is_in_the_specified_class :
+    (ndis_act_s73h_rule_condition_scope_and_specification true true false true false = false) ∧
+      ndis_act_s73h_rule_condition_scope_and_specification true true false true true = true := by constructor <;> rfl
+theorem ndis_act_s73h_rule_condition_scope_and_specification_rejecting_assignment :
+    ndis_act_s73h_rule_condition_scope_and_specification true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the deeming effect in s 73H: when Rules determine conditions for a registration under the section, that registration is taken to include those specified conditions. Section 73F(1)(c) separately makes a registration subject to any s 73H conditions.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73H Conditions determined by NDIS rules.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e1542a38d11f089de3f024b999523c84b9e2f2ba03429d4f8c8ac304abbf029f. -/
+def ndis_act_s73h_deemed_registration_conditions (s73h_rules_determine_conditions_for_this_registration registration_is_taken_to_include_the_specified_conditions : Bool) : Bool :=
+  ((!s73h_rules_determine_conditions_for_this_registration) || registration_is_taken_to_include_the_specified_conditions)
+theorem ndis_act_s73h_deemed_registration_conditions_satisfying_assignment :
+    ndis_act_s73h_deemed_registration_conditions false false = true := rfl
+theorem ndis_act_s73h_deemed_registration_conditions_depends_on_s73h_rules_determine_conditions_for_this_registration :
+    (ndis_act_s73h_deemed_registration_conditions false false = true) ∧
+      ndis_act_s73h_deemed_registration_conditions true false = false := by constructor <;> rfl
+theorem ndis_act_s73h_deemed_registration_conditions_depends_on_registration_is_taken_to_include_the_specified_conditions :
+    (ndis_act_s73h_deemed_registration_conditions true false = false) ∧
+      ndis_act_s73h_deemed_registration_conditions true true = true := by constructor <;> rfl
+theorem ndis_act_s73h_deemed_registration_conditions_rejecting_assignment :
+    ndis_act_s73h_deemed_registration_conditions true false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -35071,6 +35116,30 @@ theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_in
 theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table_true_count : booleanTrueCount ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table = 3 := by decide
 theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table_false_count : booleanFalseCount ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table = 1 := by decide
+
+def ndis_act_s73h_rule_condition_scope_and_specification_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [rules_determine_conditions_for_this_registration, one_or_more_conditions_are_specified, rules_apply_conditions_to_each_registration, rules_apply_conditions_to_a_specified_registration_class, this_registration_is_in_the_specified_class] =>
+        ndis_act_s73h_rule_condition_scope_and_specification rules_determine_conditions_for_this_registration one_or_more_conditions_are_specified rules_apply_conditions_to_each_registration rules_apply_conditions_to_a_specified_registration_class this_registration_is_in_the_specified_class
+    | _ => false)
+theorem ndis_act_s73h_rule_condition_scope_and_specification_truth_table_row_count : ndis_act_s73h_rule_condition_scope_and_specification_truth_table.length = 32 := by simp [ndis_act_s73h_rule_condition_scope_and_specification_truth_table, booleanAssignments_length]
+theorem ndis_act_s73h_rule_condition_scope_and_specification_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s73h_rule_condition_scope_and_specification_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s73h_rule_condition_scope_and_specification_truth_table_true_count : booleanTrueCount ndis_act_s73h_rule_condition_scope_and_specification_truth_table = 21 := by decide
+theorem ndis_act_s73h_rule_condition_scope_and_specification_truth_table_false_count : booleanFalseCount ndis_act_s73h_rule_condition_scope_and_specification_truth_table = 11 := by decide
+
+def ndis_act_s73h_deemed_registration_conditions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [s73h_rules_determine_conditions_for_this_registration, registration_is_taken_to_include_the_specified_conditions] =>
+        ndis_act_s73h_deemed_registration_conditions s73h_rules_determine_conditions_for_this_registration registration_is_taken_to_include_the_specified_conditions
+    | _ => false)
+theorem ndis_act_s73h_deemed_registration_conditions_truth_table_row_count : ndis_act_s73h_deemed_registration_conditions_truth_table.length = 4 := by simp [ndis_act_s73h_deemed_registration_conditions_truth_table, booleanAssignments_length]
+theorem ndis_act_s73h_deemed_registration_conditions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73h_deemed_registration_conditions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73h_deemed_registration_conditions_truth_table_true_count : booleanTrueCount ndis_act_s73h_deemed_registration_conditions_truth_table = 3 := by decide
+theorem ndis_act_s73h_deemed_registration_conditions_truth_table_false_count : booleanFalseCount ndis_act_s73h_deemed_registration_conditions_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

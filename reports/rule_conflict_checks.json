@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "c7d0ea09f2507a86f6b70559f056dd4f2e2eab36a3cc04886725386e5483cf0f",
+  "scenarios_sha256": "f4ef504bc74d34960ad1be9137b1a448521f289ded8c07a235adcc762599f04e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8570,6 +8570,94 @@
           "source_key": "taxation-administration-act-1953",
           "provision": "12-190",
           "sha256": "b8fcd5b11112ec7d659f84192af4a82eb9a9bc72e26a50dd1d2293c1a58944b2"
+        }
+      ]
+    },
+    {
+      "id": "taa-215-timing",
+      "interpretation": "For the same entitlement, receipt-time and later entitlement are distinct events.",
+      "expect": "disjoint",
+      "assignments": 6,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_215_at_receipt",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-215",
+          "sha256": "90a50ec1c207de6f33cd05974509122de9b41718e8664e79c6bbb660267ee4da"
+        },
+        {
+          "id": "taa_12_215_later",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-215",
+          "sha256": "a61c158543de447428819d7c6bac85de65ee5f8c78789d915ed23024d5bd071d"
+        }
+      ]
+    },
+    {
+      "id": "taa-250-timing",
+      "interpretation": "For the same entitlement, receipt-time and later entitlement are distinct events.",
+      "expect": "disjoint",
+      "assignments": 6,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_250_at_receipt",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-250",
+          "sha256": "f40d8c8bca2db946946887162d445dd1a2b4e140ead0bf9b5b72d5a0c4f5fe0b"
+        },
+        {
+          "id": "taa_12_250_later",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-250",
+          "sha256": "8b72ad9cc29b02d605a70a1269667dd4e92d2df8ba04359180e4999992c28bb5"
+        }
+      ]
+    },
+    {
+      "id": "taa-260-written-notice",
+      "interpretation": "Section 12-260(2) requires written notice.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_260_notice_form_time",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-260",
+          "sha256": "bc7cfb58283b87997ecbe9a59f17355ced641dd908c233b67c6ef5677bbcedf7"
+        }
+      ]
+    },
+    {
+      "id": "taa-255-notification-required",
+      "interpretation": "Section 12-255 requires the specified notice to the payer.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_255_notice",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-255",
+          "sha256": "4b790af684dec82a5992bf5f734036fc495003bd164782e9870a68fe70df28af"
         }
       ]
     }

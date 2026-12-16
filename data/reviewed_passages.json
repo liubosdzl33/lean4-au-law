@@ -23065,6 +23065,125 @@
               "sha256": "80a54fbdad48f6703f46718b6304b25f1f0bb85f0b190ea8e32c970d068a5d4d"
             }
           }
+        },
+        "12-210": {
+          "provision_key": "v3:4b9969c8fbf58e63a0aec4db546ca8578fec496614adc1c1deba58fc8be66615",
+          "text_sha256": "4d0815ce632107597dfce5b3a0749de29e17d7464a5f900294bc235134128c1b",
+          "passages": {
+            "12-210": {
+              "start": 0,
+              "end": 539,
+              "sha256": "4d0815ce632107597dfce5b3a0749de29e17d7464a5f900294bc235134128c1b"
+            }
+          }
+        },
+        "12-215": {
+          "provision_key": "v3:940e2d3fcab96b95c68362b80c04fcb41623e7c7a09458681ff99da92db4d4eb",
+          "text_sha256": "b4e441f5f4ab49ebd1ec79f27152e6451344ed3c5253858f79dfe1228774c9a8",
+          "passages": {
+            "12-215(2)": {
+              "start": 753,
+              "end": 1073,
+              "sha256": "a4d98bb545e590a180ae11e134c2563ea0470740471c6934afbaa0ecdacf4fdb"
+            },
+            "12-215(1)": {
+              "start": 56,
+              "end": 753,
+              "sha256": "0dd9aa2efb094e49dcedde7304af3d10b41ffe5a23110cd6bffdd7941e0f4f08"
+            }
+          }
+        },
+        "12-220": {
+          "provision_key": "v3:12b24ad89be5b83b2cddd4a0aac06bc5eb138749edce8d0b23f60dcd3ece2ca7",
+          "text_sha256": "c336c1dc9a85ea61e96f0502d88369317ad06b1a612ea69ca1a9deff41454b78",
+          "passages": {
+            "12-220": {
+              "start": 0,
+              "end": 120,
+              "sha256": "c336c1dc9a85ea61e96f0502d88369317ad06b1a612ea69ca1a9deff41454b78"
+            }
+          }
+        },
+        "12-225": {
+          "provision_key": "v3:778fc19cf9bceb931e1a35266f05b8d95d082e1386aa8a50f8db4e4b27457256",
+          "text_sha256": "49b009a28b0ae3e9ad0262ea995664b3cf0b7d35e4271408fc2c1001d8e919f4",
+          "passages": {
+            "12-225": {
+              "start": 0,
+              "end": 355,
+              "sha256": "49b009a28b0ae3e9ad0262ea995664b3cf0b7d35e4271408fc2c1001d8e919f4"
+            }
+          }
+        },
+        "12-245": {
+          "provision_key": "v3:320dd6a7d89dd7b7c9d4c1ab2306e44d602f68cdc8b98228208a311801842415",
+          "text_sha256": "7e43a78c16ef1a6df801e34b1b4d745558fa0a079761697f4043d9b5fb32cead",
+          "passages": {
+            "12-245": {
+              "start": 0,
+              "end": 680,
+              "sha256": "7e43a78c16ef1a6df801e34b1b4d745558fa0a079761697f4043d9b5fb32cead"
+            }
+          }
+        },
+        "12-250": {
+          "provision_key": "v3:590032feb5da918e687054232535f24e82d682353d643475fcc840ea06bd05db",
+          "text_sha256": "665d1d05c4f6f7c5c478330c0937abd373e8eeb9bd59999a587ca7f9953a6ebc",
+          "passages": {
+            "12-250(2)": {
+              "start": 792,
+              "end": 1112,
+              "sha256": "a4d98bb545e590a180ae11e134c2563ea0470740471c6934afbaa0ecdacf4fdb"
+            },
+            "12-250(1)": {
+              "start": 56,
+              "end": 792,
+              "sha256": "3a8cd0ddbeb7235903e9420ada129063841e5884090a84717a50b076e3c60cad"
+            }
+          }
+        },
+        "12-255": {
+          "provision_key": "v3:b21d225e4e62852bfe3e3bde5ad42b042699021ad5fd11b00fa3086ea1e9e93e",
+          "text_sha256": "09e51bbe35b5970877f522bb6f1a1aab807d70f98839bd526d47ffa726ce7a5f",
+          "passages": {
+            "12-255": {
+              "start": 0,
+              "end": 423,
+              "sha256": "09e51bbe35b5970877f522bb6f1a1aab807d70f98839bd526d47ffa726ce7a5f"
+            }
+          }
+        },
+        "12-260": {
+          "provision_key": "v3:36daa4b64548fd362c40dc08ba3f2a7ad4babd0eccce176e422ef3323e1f397c",
+          "text_sha256": "b16f07bebc03f4f5e49b0ed3fdab4b9bbc521da25efcc47c98219ec2d5c3d1ee",
+          "passages": {
+            "12-260(3)": {
+              "start": 1025,
+              "end": 1388,
+              "sha256": "2b222a4aa9fd0c88de736ddc70f344735a35e55cb052f0e17aeb79f8dc2df2f9"
+            },
+            "12-260(2)": {
+              "start": 843,
+              "end": 1025,
+              "sha256": "5a5930db068ea739befe19bbb0a6251409eb1c7b7c27330fc9a4b1ef99167ac2"
+            },
+            "12-260(1)": {
+              "start": 96,
+              "end": 843,
+              "sha256": "2bd754dcee43d024c991832e738b4174460b50ed5d388a7fc211bdc904e8dbdf"
+            }
+          }
+        },
+        "12-300": {
+          "provision_key": "v3:c8b0d9e900e0d4956285ad64b5b2627aeb06afd532006eba79e23b141ae78aae",
+          "text_sha256": "982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53",
+          "passages": {
+            "12-300": {
+              "start": 0,
+              "end": 714,
+              "sha256": "982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -23241,6 +23360,54 @@
         ],
         "taa_12_190_zone": [
           "12-190(7)"
+        ],
+        "taa_12_210_dividend": [
+          "12-210"
+        ],
+        "taa_12_215_scope": [
+          "12-215(1)"
+        ],
+        "taa_12_215_at_receipt": [
+          "12-215(2)"
+        ],
+        "taa_12_215_later": [
+          "12-215(2)"
+        ],
+        "taa_12_220_part": [
+          "12-220"
+        ],
+        "taa_12_225_distribution": [
+          "12-225"
+        ],
+        "taa_12_245_interest": [
+          "12-245"
+        ],
+        "taa_12_250_scope": [
+          "12-250(1)"
+        ],
+        "taa_12_250_at_receipt": [
+          "12-250(2)"
+        ],
+        "taa_12_250_later": [
+          "12-250(2)"
+        ],
+        "taa_12_255_notice": [
+          "12-255"
+        ],
+        "taa_12_260_notify": [
+          "12-260(1)"
+        ],
+        "taa_12_260_notice_form_time": [
+          "12-260(2)"
+        ],
+        "taa_12_260_commissioner": [
+          "12-260(3)"
+        ],
+        "taa_12_300_no_tax": [
+          "12-300"
+        ],
+        "taa_12_300_cap": [
+          "12-300"
         ]
       }
     }

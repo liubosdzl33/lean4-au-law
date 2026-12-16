@@ -1,0 +1,56 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-300",
+  "provision_key": "v3:c8b0d9e900e0d4956285ad64b5b2627aeb06afd532006eba79e23b141ae78aae",
+  "provision_sha256": "982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-300": {
+      "start": 0,
+      "end": 714,
+      "sha256": "982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_300_no_tax",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "no_withholding_tax_payable_on_dividend_interest_or_royalty"
+      ],
+      "formula": {
+        "var": "no_withholding_tax_payable_on_dividend_interest_or_royalty"
+      },
+      "review_note": "Paragraph (a) removes the Subdivision requirement when no withholding tax is payable on the dividend, interest or royalty.",
+      "passage_ids": [
+        "12-300"
+      ]
+    },
+    {
+      "id": "taa_12_300_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "payment_is_dividend_interest_or_royalty",
+        "amount_withheld_does_not_exceed_remaining_withholding_tax"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_is_dividend_interest_or_royalty"
+          },
+          {
+            "var": "amount_withheld_does_not_exceed_remaining_withholding_tax"
+          }
+        ]
+      },
+      "review_note": "Paragraph (b) caps withholding at the tax payable less amounts already withheld under this Subdivision. The numeric calculation is modelled separately.",
+      "passage_ids": [
+        "12-300"
+      ]
+    }
+  ]
+}

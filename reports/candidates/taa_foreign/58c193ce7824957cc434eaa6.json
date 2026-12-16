@@ -1,0 +1,85 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-210",
+  "provision_key": "v3:4b9969c8fbf58e63a0aec4db546ca8578fec496614adc1c1deba58fc8be66615",
+  "provision_sha256": "4d0815ce632107597dfce5b3a0749de29e17d7464a5f900294bc235134128c1b",
+  "extractor_version": 5,
+  "segment": {
+    "id": "cc1f79c55aafdf3dc14132d07e10fdc5d059721bae3be5f25157478d08e5a83e",
+    "provision": "12-210",
+    "provision_key": "v3:4b9969c8fbf58e63a0aec4db546ca8578fec496614adc1c1deba58fc8be66615",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Dividends / section 12-210 Dividend payment to overseas person",
+    "provision_sha256": "4d0815ce632107597dfce5b3a0749de29e17d7464a5f900294bc235134128c1b",
+    "start": 0,
+    "end": 539,
+    "sha256": "4d0815ce632107597dfce5b3a0749de29e17d7464a5f900294bc235134128c1b"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_dividend",
+    "meaning": "true means the company must withhold an amount from the dividend as per the condition stated",
+    "inputs": [
+      "address_outside_australia",
+      "directed_to_outside_australia"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "address_outside_australia",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "directed_to_outside_australia",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "missing context on what constitutes 'shares' or 'dividend'",
+      "missing context on how 'register of members' is defined",
+      "missing context on what 'authorised or directed' means in legal terms"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "address_outside_australia"
+      },
+      {
+        "var": "directed_to_outside_australia"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 45,
+    "end": 139,
+    "sha256": "36dfe0b8bfc9fd2cfca30ccc67414a28f79a5a1677a75ba33403f39ce373cc4c"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2303.96,
+        "prompt_sha256": "0419d62c91676e0bcd4e41e55d41a7a617d0139855d889c65d7cc8a79a461762",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 442,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 134599357
+      }
+    }
+  ]
+}

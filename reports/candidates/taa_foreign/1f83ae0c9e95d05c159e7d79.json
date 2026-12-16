@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-215",
+  "provision_key": "v3:940e2d3fcab96b95c68362b80c04fcb41623e7c7a09458681ff99da92db4d4eb",
+  "provision_sha256": "b4e441f5f4ab49ebd1ec79f27152e6451344ed3c5253858f79dfe1228774c9a8",
+  "extractor_version": 5,
+  "segment": {
+    "id": "22be44d1f2e8f68afd41aa72230f28e0709f1fcd50594057ff41e4b8df8624dd",
+    "provision": "12-215",
+    "provision_key": "v3:940e2d3fcab96b95c68362b80c04fcb41623e7c7a09458681ff99da92db4d4eb",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Dividends / section 12-215 Dividend payment received for foreign resident",
+    "provision_sha256": "b4e441f5f4ab49ebd1ec79f27152e6451344ed3c5253858f79dfe1228774c9a8",
+    "start": 0,
+    "end": 1073,
+    "sha256": "b4e441f5f4ab49ebd1ec79f27152e6451344ed3c5253858f79dfe1228774c9a8"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_dividend",
+    "meaning": "true means the entity must withhold an amount from the dividend as per the condition stated in L2",
+    "inputs": [
+      "entity_in_australia",
+      "foreign_resident_entitled",
+      "dividend_received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entity_in_australia",
+          "value": true
+        },
+        {
+          "input": "foreign_resident_entitled",
+          "value": true
+        },
+        {
+          "input": "dividend_received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "exact timing of entitlement and payment not modeled",
+      "specifics of the dividend and foreign resident not modeled",
+      "amount to be withheld not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "entity_in_australia"
+      },
+      {
+        "var": "foreign_resident_entitled"
+      },
+      {
+        "var": "dividend_received"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 56,
+    "end": 199,
+    "sha256": "089b09a33ad9eae6fa312c8c3b8acd465d2804cccbaee229e577d3a9da7ec3c1"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4859.18,
+        "prompt_sha256": "f1eccf922e4b7f5f55de3021e90666666bc0ef29f6f2eba2aaab587397917c64",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 577,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 383,
+        "load_duration_ns": 131270240
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2280.19,
+        "prompt_sha256": "07afa8f1c11bb086c685eb3c862c5b179acb3e856276203ce06ed896ba6d6e49",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 594,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 130217287
+      }
+    }
+  ]
+}

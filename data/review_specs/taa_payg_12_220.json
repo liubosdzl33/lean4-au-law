@@ -1,0 +1,33 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-220",
+  "provision_key": "v3:12b24ad89be5b83b2cddd4a0aac06bc5eb138749edce8d0b23f60dcd3ece2ca7",
+  "provision_sha256": "c336c1dc9a85ea61e96f0502d88369317ad06b1a612ea69ca1a9deff41454b78",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-220": {
+      "start": 0,
+      "end": 120,
+      "sha256": "c336c1dc9a85ea61e96f0502d88369317ad06b1a612ea69ca1a9deff41454b78"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_220_part",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "payment_is_part_of_dividend"
+      ],
+      "formula": {
+        "var": "payment_is_part_of_dividend"
+      },
+      "review_note": "Section 12-220 applies the Part to part of a dividend in the same way as to a dividend.",
+      "passage_ids": [
+        "12-220"
+      ]
+    }
+  ]
+}

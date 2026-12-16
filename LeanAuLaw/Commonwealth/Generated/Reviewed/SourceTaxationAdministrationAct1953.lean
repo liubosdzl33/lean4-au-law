@@ -1381,6 +1381,321 @@ theorem taa_12_190_zone_depends_on_relevant_part_within_indirect_tax_zone :
 theorem taa_12_190_zone_rejecting_assignment :
     taa_12_190_zone false false = false := rfl
 
+/- Reviewed on 2026-12-17. Section 12-210 covers an Australian resident company’s dividend where any registered holder has an overseas address or directs payment overseas. Section 12-300 limits the amount.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Dividends / section 12-210 Dividend payment to overseas person.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 4d0815ce632107597dfce5b3a0749de29e17d7464a5f900294bc235134128c1b. -/
+def taa_12_210_dividend (payer_is_australian_resident_company payment_is_dividend registered_shareholder_address_outside_australia registered_shareholder_directed_payment_outside_australia : Bool) : Bool :=
+  (payer_is_australian_resident_company && payment_is_dividend && (registered_shareholder_address_outside_australia || registered_shareholder_directed_payment_outside_australia))
+theorem taa_12_210_dividend_satisfying_assignment :
+    taa_12_210_dividend true true false true = true := rfl
+theorem taa_12_210_dividend_depends_on_payer_is_australian_resident_company :
+    (taa_12_210_dividend false true false true = false) ∧
+      taa_12_210_dividend true true false true = true := by constructor <;> rfl
+theorem taa_12_210_dividend_depends_on_payment_is_dividend :
+    (taa_12_210_dividend true false false true = false) ∧
+      taa_12_210_dividend true true false true = true := by constructor <;> rfl
+theorem taa_12_210_dividend_depends_on_registered_shareholder_address_outside_australia :
+    (taa_12_210_dividend true true false false = false) ∧
+      taa_12_210_dividend true true true false = true := by constructor <;> rfl
+theorem taa_12_210_dividend_depends_on_registered_shareholder_directed_payment_outside_australia :
+    (taa_12_210_dividend true true false false = false) ∧
+      taa_12_210_dividend true true false true = true := by constructor <;> rfl
+theorem taa_12_210_dividend_rejecting_assignment :
+    taa_12_210_dividend false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) covers a person in Australia or Australian government agency receiving a resident-company dividend for a foreign resident, including a part or amount. Section 12-300 limits withholding.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Dividends / section 12-215 Dividend payment received for foreign resident / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: b4e441f5f4ab49ebd1ec79f27152e6451344ed3c5253858f79dfe1228774c9a8. -/
+def taa_12_215_scope (recipient_is_person_in_australia_or_government_agency receives_payment_of_australian_resident_company_dividend foreign_resident_entitled_to_receive_dividend_or_amount foreign_resident_entitled_to_credit_or_dealing : Bool) : Bool :=
+  (recipient_is_person_in_australia_or_government_agency && receives_payment_of_australian_resident_company_dividend && (foreign_resident_entitled_to_receive_dividend_or_amount || foreign_resident_entitled_to_credit_or_dealing))
+theorem taa_12_215_scope_satisfying_assignment :
+    taa_12_215_scope true true false true = true := rfl
+theorem taa_12_215_scope_depends_on_recipient_is_person_in_australia_or_government_agency :
+    (taa_12_215_scope false true false true = false) ∧
+      taa_12_215_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_215_scope_depends_on_receives_payment_of_australian_resident_company_dividend :
+    (taa_12_215_scope true false false true = false) ∧
+      taa_12_215_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_215_scope_depends_on_foreign_resident_entitled_to_receive_dividend_or_amount :
+    (taa_12_215_scope true true false false = false) ∧
+      taa_12_215_scope true true true false = true := by constructor <;> rfl
+theorem taa_12_215_scope_depends_on_foreign_resident_entitled_to_credit_or_dealing :
+    (taa_12_215_scope true true false false = false) ∧
+      taa_12_215_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_215_scope_rejecting_assignment :
+    taa_12_215_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(a) requires withholding immediately after receipt if entitlement then exists.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Dividends / section 12-215 Dividend payment received for foreign resident / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: b4e441f5f4ab49ebd1ec79f27152e6451344ed3c5253858f79dfe1228774c9a8. -/
+def taa_12_215_at_receipt (section_12_215_scope_applies foreign_resident_entitled_at_receipt : Bool) : Bool :=
+  (section_12_215_scope_applies && foreign_resident_entitled_at_receipt)
+theorem taa_12_215_at_receipt_satisfying_assignment :
+    taa_12_215_at_receipt true true = true := rfl
+theorem taa_12_215_at_receipt_depends_on_section_12_215_scope_applies :
+    (taa_12_215_at_receipt false true = false) ∧
+      taa_12_215_at_receipt true true = true := by constructor <;> rfl
+theorem taa_12_215_at_receipt_depends_on_foreign_resident_entitled_at_receipt :
+    (taa_12_215_at_receipt true false = false) ∧
+      taa_12_215_at_receipt true true = true := by constructor <;> rfl
+theorem taa_12_215_at_receipt_rejecting_assignment :
+    taa_12_215_at_receipt false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(b) requires withholding immediately after later entitlement.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Dividends / section 12-215 Dividend payment received for foreign resident / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: b4e441f5f4ab49ebd1ec79f27152e6451344ed3c5253858f79dfe1228774c9a8. -/
+def taa_12_215_later (section_12_215_scope_applies foreign_resident_becomes_entitled_after_receipt : Bool) : Bool :=
+  (section_12_215_scope_applies && foreign_resident_becomes_entitled_after_receipt)
+theorem taa_12_215_later_satisfying_assignment :
+    taa_12_215_later true true = true := rfl
+theorem taa_12_215_later_depends_on_section_12_215_scope_applies :
+    (taa_12_215_later false true = false) ∧
+      taa_12_215_later true true = true := by constructor <;> rfl
+theorem taa_12_215_later_depends_on_foreign_resident_becomes_entitled_after_receipt :
+    (taa_12_215_later true false = false) ∧
+      taa_12_215_later true true = true := by constructor <;> rfl
+theorem taa_12_215_later_rejecting_assignment :
+    taa_12_215_later false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-220 applies the Part to part of a dividend in the same way as to a dividend.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Dividends / section 12-220 Application to part of a dividend.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: c336c1dc9a85ea61e96f0502d88369317ad06b1a612ea69ca1a9deff41454b78. -/
+def taa_12_220_part (payment_is_part_of_dividend : Bool) : Bool :=
+  payment_is_part_of_dividend
+theorem taa_12_220_part_satisfying_assignment :
+    taa_12_220_part true = true := rfl
+theorem taa_12_220_part_depends_on_payment_is_part_of_dividend :
+    (taa_12_220_part false = false) ∧
+      taa_12_220_part true = true := by constructor <;> rfl
+theorem taa_12_220_part_rejecting_assignment :
+    taa_12_220_part false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-225 treats the distribution as a company dividend for this Part and the maker as the company.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Dividends / section 12-225 Application to distribution by a liquidator or other person.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 49b009a28b0ae3e9ad0262ea995664b3cf0b7d35e4271408fc2c1001d8e919f4. -/
+def taa_12_225_distribution (distribution_treated_as_company_dividend_under_itaa_47 : Bool) : Bool :=
+  distribution_treated_as_company_dividend_under_itaa_47
+theorem taa_12_225_distribution_satisfying_assignment :
+    taa_12_225_distribution true = true := rfl
+theorem taa_12_225_distribution_depends_on_distribution_treated_as_company_dividend_under_itaa_47 :
+    (taa_12_225_distribution false = false) ∧
+      taa_12_225_distribution true = true := by constructor <;> rfl
+theorem taa_12_225_distribution_rejecting_assignment :
+    taa_12_225_distribution false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-245 applies to interest where any recipient has an overseas address on a relevant record or the payer is authorised to pay overseas. Section 12-300 limits the amount.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-245 Interest payment to overseas person.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 7e43a78c16ef1a6df801e34b1b4d745558fa0a079761697f4043d9b5fb32cead. -/
+def taa_12_245_interest (payment_is_interest_under_division_11a recipient_address_outside_australia_on_transaction_record payer_authorised_to_pay_at_place_outside_australia : Bool) : Bool :=
+  (payment_is_interest_under_division_11a && (recipient_address_outside_australia_on_transaction_record || payer_authorised_to_pay_at_place_outside_australia))
+theorem taa_12_245_interest_satisfying_assignment :
+    taa_12_245_interest true false true = true := rfl
+theorem taa_12_245_interest_depends_on_payment_is_interest_under_division_11a :
+    (taa_12_245_interest false false true = false) ∧
+      taa_12_245_interest true false true = true := by constructor <;> rfl
+theorem taa_12_245_interest_depends_on_recipient_address_outside_australia_on_transaction_record :
+    (taa_12_245_interest true false false = false) ∧
+      taa_12_245_interest true true false = true := by constructor <;> rfl
+theorem taa_12_245_interest_depends_on_payer_authorised_to_pay_at_place_outside_australia :
+    (taa_12_245_interest true false false = false) ∧
+      taa_12_245_interest true false true = true := by constructor <;> rfl
+theorem taa_12_245_interest_rejecting_assignment :
+    taa_12_245_interest false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) covers receipt of interest for a foreign resident, including part or amount, by a person in Australia or Australian government agency. Section 12-300 limits the amount.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-250 Interest payment received for foreign resident / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 665d1d05c4f6f7c5c478330c0937abd373e8eeb9bd59999a587ca7f9953a6ebc. -/
+def taa_12_250_scope (recipient_is_person_in_australia_or_government_agency receives_interest_under_division_11a foreign_resident_entitled_to_receive_interest_or_amount foreign_resident_entitled_to_credit_or_dealing : Bool) : Bool :=
+  (recipient_is_person_in_australia_or_government_agency && receives_interest_under_division_11a && (foreign_resident_entitled_to_receive_interest_or_amount || foreign_resident_entitled_to_credit_or_dealing))
+theorem taa_12_250_scope_satisfying_assignment :
+    taa_12_250_scope true true false true = true := rfl
+theorem taa_12_250_scope_depends_on_recipient_is_person_in_australia_or_government_agency :
+    (taa_12_250_scope false true false true = false) ∧
+      taa_12_250_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_250_scope_depends_on_receives_interest_under_division_11a :
+    (taa_12_250_scope true false false true = false) ∧
+      taa_12_250_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_250_scope_depends_on_foreign_resident_entitled_to_receive_interest_or_amount :
+    (taa_12_250_scope true true false false = false) ∧
+      taa_12_250_scope true true true false = true := by constructor <;> rfl
+theorem taa_12_250_scope_depends_on_foreign_resident_entitled_to_credit_or_dealing :
+    (taa_12_250_scope true true false false = false) ∧
+      taa_12_250_scope true true false true = true := by constructor <;> rfl
+theorem taa_12_250_scope_rejecting_assignment :
+    taa_12_250_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(a) requires withholding immediately after receipt if entitlement then exists.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-250 Interest payment received for foreign resident / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 665d1d05c4f6f7c5c478330c0937abd373e8eeb9bd59999a587ca7f9953a6ebc. -/
+def taa_12_250_at_receipt (section_12_250_scope_applies foreign_resident_entitled_at_receipt : Bool) : Bool :=
+  (section_12_250_scope_applies && foreign_resident_entitled_at_receipt)
+theorem taa_12_250_at_receipt_satisfying_assignment :
+    taa_12_250_at_receipt true true = true := rfl
+theorem taa_12_250_at_receipt_depends_on_section_12_250_scope_applies :
+    (taa_12_250_at_receipt false true = false) ∧
+      taa_12_250_at_receipt true true = true := by constructor <;> rfl
+theorem taa_12_250_at_receipt_depends_on_foreign_resident_entitled_at_receipt :
+    (taa_12_250_at_receipt true false = false) ∧
+      taa_12_250_at_receipt true true = true := by constructor <;> rfl
+theorem taa_12_250_at_receipt_rejecting_assignment :
+    taa_12_250_at_receipt false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(b) requires withholding immediately after later entitlement.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-250 Interest payment received for foreign resident / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 665d1d05c4f6f7c5c478330c0937abd373e8eeb9bd59999a587ca7f9953a6ebc. -/
+def taa_12_250_later (section_12_250_scope_applies foreign_resident_becomes_entitled_after_receipt : Bool) : Bool :=
+  (section_12_250_scope_applies && foreign_resident_becomes_entitled_after_receipt)
+theorem taa_12_250_later_satisfying_assignment :
+    taa_12_250_later true true = true := rfl
+theorem taa_12_250_later_depends_on_section_12_250_scope_applies :
+    (taa_12_250_later false true = false) ∧
+      taa_12_250_later true true = true := by constructor <;> rfl
+theorem taa_12_250_later_depends_on_foreign_resident_becomes_entitled_after_receipt :
+    (taa_12_250_later true false = false) ∧
+      taa_12_250_later true true = true := by constructor <;> rfl
+theorem taa_12_250_later_rejecting_assignment :
+    taa_12_250_later false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-255 requires withholding on interest where the payer has the specified notification. Section 12-300 limits the amount.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-255 Interest payment derived by lender in carrying on business through overseas permanent establishment.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 09e51bbe35b5970877f522bb6f1a1aab807d70f98839bd526d47ffa726ce7a5f. -/
+def taa_12_255_notice (payment_is_interest_under_division_11a payer_notified_under_12_260_that_12_255_applies : Bool) : Bool :=
+  (payment_is_interest_under_division_11a && payer_notified_under_12_260_that_12_255_applies)
+theorem taa_12_255_notice_satisfying_assignment :
+    taa_12_255_notice true true = true := rfl
+theorem taa_12_255_notice_depends_on_payment_is_interest_under_division_11a :
+    (taa_12_255_notice false true = false) ∧
+      taa_12_255_notice true true = true := by constructor <;> rfl
+theorem taa_12_255_notice_depends_on_payer_notified_under_12_260_that_12_255_applies :
+    (taa_12_255_notice true false = false) ∧
+      taa_12_255_notice true true = true := by constructor <;> rfl
+theorem taa_12_255_notice_rejecting_assignment :
+    taa_12_255_notice false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires the relevant entities or agency to notify the payer where the stated residence, payment location and overseas establishment conditions hold.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-260 Lender to notify borrower if interest derived through overseas permanent establishment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: b16f07bebc03f4f5e49b0ed3fdab4b9bbc521da25efcc47c98219ec2d5c3d1ee. -/
+def taa_12_260_notify (interest_payable_to_australian_resident_or_government_agency payer_authorised_to_pay_at_place_in_australia interest_derived_in_business_through_overseas_permanent_establishment : Bool) : Bool :=
+  (interest_payable_to_australian_resident_or_government_agency && payer_authorised_to_pay_at_place_in_australia && interest_derived_in_business_through_overseas_permanent_establishment)
+theorem taa_12_260_notify_satisfying_assignment :
+    taa_12_260_notify true true true = true := rfl
+theorem taa_12_260_notify_depends_on_interest_payable_to_australian_resident_or_government_agency :
+    (taa_12_260_notify false true true = false) ∧
+      taa_12_260_notify true true true = true := by constructor <;> rfl
+theorem taa_12_260_notify_depends_on_payer_authorised_to_pay_at_place_in_australia :
+    (taa_12_260_notify true false true = false) ∧
+      taa_12_260_notify true true true = true := by constructor <;> rfl
+theorem taa_12_260_notify_depends_on_interest_derived_in_business_through_overseas_permanent_establishment :
+    (taa_12_260_notify true true false = false) ∧
+      taa_12_260_notify true true true = true := by constructor <;> rfl
+theorem taa_12_260_notify_rejecting_assignment :
+    taa_12_260_notify false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) specifies written notice before the transaction or within one month afterwards.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-260 Lender to notify borrower if interest derived through overseas permanent establishment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: b16f07bebc03f4f5e49b0ed3fdab4b9bbc521da25efcc47c98219ec2d5c3d1ee. -/
+def taa_12_260_notice_form_time (notice_required_under_12_260_1 notice_in_writing notice_before_transaction notice_within_one_month_after_transaction : Bool) : Bool :=
+  (notice_required_under_12_260_1 && notice_in_writing && (notice_before_transaction || notice_within_one_month_after_transaction))
+theorem taa_12_260_notice_form_time_satisfying_assignment :
+    taa_12_260_notice_form_time true true false true = true := rfl
+theorem taa_12_260_notice_form_time_depends_on_notice_required_under_12_260_1 :
+    (taa_12_260_notice_form_time false true false true = false) ∧
+      taa_12_260_notice_form_time true true false true = true := by constructor <;> rfl
+theorem taa_12_260_notice_form_time_depends_on_notice_in_writing :
+    (taa_12_260_notice_form_time true false false true = false) ∧
+      taa_12_260_notice_form_time true true false true = true := by constructor <;> rfl
+theorem taa_12_260_notice_form_time_depends_on_notice_before_transaction :
+    (taa_12_260_notice_form_time true true false false = false) ∧
+      taa_12_260_notice_form_time true true true false = true := by constructor <;> rfl
+theorem taa_12_260_notice_form_time_depends_on_notice_within_one_month_after_transaction :
+    (taa_12_260_notice_form_time true true false false = false) ∧
+      taa_12_260_notice_form_time true true false true = true := by constructor <;> rfl
+theorem taa_12_260_notice_form_time_rejecting_assignment :
+    taa_12_260_notice_form_time false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) requires immediate notification to the Commissioner of transaction particulars and the date of notice to the payer.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-260 Lender to notify borrower if interest derived through overseas permanent establishment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: b16f07bebc03f4f5e49b0ed3fdab4b9bbc521da25efcc47c98219ec2d5c3d1ee. -/
+def taa_12_260_commissioner (notice_given_under_12_260_1 notify_commissioner_immediately_after_notice notification_includes_transaction_particulars_and_interest_dates notification_includes_day_notice_given_to_payer : Bool) : Bool :=
+  (notice_given_under_12_260_1 && notify_commissioner_immediately_after_notice && notification_includes_transaction_particulars_and_interest_dates && notification_includes_day_notice_given_to_payer)
+theorem taa_12_260_commissioner_satisfying_assignment :
+    taa_12_260_commissioner true true true true = true := rfl
+theorem taa_12_260_commissioner_depends_on_notice_given_under_12_260_1 :
+    (taa_12_260_commissioner false true true true = false) ∧
+      taa_12_260_commissioner true true true true = true := by constructor <;> rfl
+theorem taa_12_260_commissioner_depends_on_notify_commissioner_immediately_after_notice :
+    (taa_12_260_commissioner true false true true = false) ∧
+      taa_12_260_commissioner true true true true = true := by constructor <;> rfl
+theorem taa_12_260_commissioner_depends_on_notification_includes_transaction_particulars_and_interest_dates :
+    (taa_12_260_commissioner true true false true = false) ∧
+      taa_12_260_commissioner true true true true = true := by constructor <;> rfl
+theorem taa_12_260_commissioner_depends_on_notification_includes_day_notice_given_to_payer :
+    (taa_12_260_commissioner true true true false = false) ∧
+      taa_12_260_commissioner true true true true = true := by constructor <;> rfl
+theorem taa_12_260_commissioner_rejecting_assignment :
+    taa_12_260_commissioner false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (a) removes the Subdivision requirement when no withholding tax is payable on the dividend, interest or royalty.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / General / section 12-300 Limits on amount withheld under this Subdivision.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53. -/
+def taa_12_300_no_tax (no_withholding_tax_payable_on_dividend_interest_or_royalty : Bool) : Bool :=
+  no_withholding_tax_payable_on_dividend_interest_or_royalty
+theorem taa_12_300_no_tax_satisfying_assignment :
+    taa_12_300_no_tax true = true := rfl
+theorem taa_12_300_no_tax_depends_on_no_withholding_tax_payable_on_dividend_interest_or_royalty :
+    (taa_12_300_no_tax false = false) ∧
+      taa_12_300_no_tax true = true := by constructor <;> rfl
+theorem taa_12_300_no_tax_rejecting_assignment :
+    taa_12_300_no_tax false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (b) caps withholding at the tax payable less amounts already withheld under this Subdivision. The numeric calculation is modelled separately.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / General / section 12-300 Limits on amount withheld under this Subdivision.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53. -/
+def taa_12_300_cap (payment_is_dividend_interest_or_royalty amount_withheld_does_not_exceed_remaining_withholding_tax : Bool) : Bool :=
+  (payment_is_dividend_interest_or_royalty && amount_withheld_does_not_exceed_remaining_withholding_tax)
+theorem taa_12_300_cap_satisfying_assignment :
+    taa_12_300_cap true true = true := rfl
+theorem taa_12_300_cap_depends_on_payment_is_dividend_interest_or_royalty :
+    (taa_12_300_cap false true = false) ∧
+      taa_12_300_cap true true = true := by constructor <;> rfl
+theorem taa_12_300_cap_depends_on_amount_withheld_does_not_exceed_remaining_withholding_tax :
+    (taa_12_300_cap true false = false) ∧
+      taa_12_300_cap true true = true := by constructor <;> rfl
+theorem taa_12_300_cap_rejecting_assignment :
+    taa_12_300_cap false false = false := rfl
+
 def taa_12_1_exempt_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -2076,5 +2391,197 @@ theorem taa_12_190_zone_input_assignments_are_distinct : (booleanAssignments 2).
 theorem taa_12_190_zone_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem taa_12_190_zone_truth_table_true_count : booleanTrueCount taa_12_190_zone_truth_table = 1 := by decide
 theorem taa_12_190_zone_truth_table_false_count : booleanFalseCount taa_12_190_zone_truth_table = 3 := by decide
+
+def taa_12_210_dividend_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [payer_is_australian_resident_company, payment_is_dividend, registered_shareholder_address_outside_australia, registered_shareholder_directed_payment_outside_australia] =>
+        taa_12_210_dividend payer_is_australian_resident_company payment_is_dividend registered_shareholder_address_outside_australia registered_shareholder_directed_payment_outside_australia
+    | _ => false)
+theorem taa_12_210_dividend_truth_table_row_count : taa_12_210_dividend_truth_table.length = 16 := by simp [taa_12_210_dividend_truth_table, booleanAssignments_length]
+theorem taa_12_210_dividend_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_210_dividend_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_210_dividend_truth_table_true_count : booleanTrueCount taa_12_210_dividend_truth_table = 3 := by decide
+theorem taa_12_210_dividend_truth_table_false_count : booleanFalseCount taa_12_210_dividend_truth_table = 13 := by decide
+
+def taa_12_215_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [recipient_is_person_in_australia_or_government_agency, receives_payment_of_australian_resident_company_dividend, foreign_resident_entitled_to_receive_dividend_or_amount, foreign_resident_entitled_to_credit_or_dealing] =>
+        taa_12_215_scope recipient_is_person_in_australia_or_government_agency receives_payment_of_australian_resident_company_dividend foreign_resident_entitled_to_receive_dividend_or_amount foreign_resident_entitled_to_credit_or_dealing
+    | _ => false)
+theorem taa_12_215_scope_truth_table_row_count : taa_12_215_scope_truth_table.length = 16 := by simp [taa_12_215_scope_truth_table, booleanAssignments_length]
+theorem taa_12_215_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_215_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_215_scope_truth_table_true_count : booleanTrueCount taa_12_215_scope_truth_table = 3 := by decide
+theorem taa_12_215_scope_truth_table_false_count : booleanFalseCount taa_12_215_scope_truth_table = 13 := by decide
+
+def taa_12_215_at_receipt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section_12_215_scope_applies, foreign_resident_entitled_at_receipt] =>
+        taa_12_215_at_receipt section_12_215_scope_applies foreign_resident_entitled_at_receipt
+    | _ => false)
+theorem taa_12_215_at_receipt_truth_table_row_count : taa_12_215_at_receipt_truth_table.length = 4 := by simp [taa_12_215_at_receipt_truth_table, booleanAssignments_length]
+theorem taa_12_215_at_receipt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_215_at_receipt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_215_at_receipt_truth_table_true_count : booleanTrueCount taa_12_215_at_receipt_truth_table = 1 := by decide
+theorem taa_12_215_at_receipt_truth_table_false_count : booleanFalseCount taa_12_215_at_receipt_truth_table = 3 := by decide
+
+def taa_12_215_later_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section_12_215_scope_applies, foreign_resident_becomes_entitled_after_receipt] =>
+        taa_12_215_later section_12_215_scope_applies foreign_resident_becomes_entitled_after_receipt
+    | _ => false)
+theorem taa_12_215_later_truth_table_row_count : taa_12_215_later_truth_table.length = 4 := by simp [taa_12_215_later_truth_table, booleanAssignments_length]
+theorem taa_12_215_later_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_215_later_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_215_later_truth_table_true_count : booleanTrueCount taa_12_215_later_truth_table = 1 := by decide
+theorem taa_12_215_later_truth_table_false_count : booleanFalseCount taa_12_215_later_truth_table = 3 := by decide
+
+def taa_12_220_part_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [payment_is_part_of_dividend] =>
+        taa_12_220_part payment_is_part_of_dividend
+    | _ => false)
+theorem taa_12_220_part_truth_table_row_count : taa_12_220_part_truth_table.length = 2 := by simp [taa_12_220_part_truth_table, booleanAssignments_length]
+theorem taa_12_220_part_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem taa_12_220_part_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem taa_12_220_part_truth_table_true_count : booleanTrueCount taa_12_220_part_truth_table = 1 := by decide
+theorem taa_12_220_part_truth_table_false_count : booleanFalseCount taa_12_220_part_truth_table = 1 := by decide
+
+def taa_12_225_distribution_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [distribution_treated_as_company_dividend_under_itaa_47] =>
+        taa_12_225_distribution distribution_treated_as_company_dividend_under_itaa_47
+    | _ => false)
+theorem taa_12_225_distribution_truth_table_row_count : taa_12_225_distribution_truth_table.length = 2 := by simp [taa_12_225_distribution_truth_table, booleanAssignments_length]
+theorem taa_12_225_distribution_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem taa_12_225_distribution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem taa_12_225_distribution_truth_table_true_count : booleanTrueCount taa_12_225_distribution_truth_table = 1 := by decide
+theorem taa_12_225_distribution_truth_table_false_count : booleanFalseCount taa_12_225_distribution_truth_table = 1 := by decide
+
+def taa_12_245_interest_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [payment_is_interest_under_division_11a, recipient_address_outside_australia_on_transaction_record, payer_authorised_to_pay_at_place_outside_australia] =>
+        taa_12_245_interest payment_is_interest_under_division_11a recipient_address_outside_australia_on_transaction_record payer_authorised_to_pay_at_place_outside_australia
+    | _ => false)
+theorem taa_12_245_interest_truth_table_row_count : taa_12_245_interest_truth_table.length = 8 := by simp [taa_12_245_interest_truth_table, booleanAssignments_length]
+theorem taa_12_245_interest_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_245_interest_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_245_interest_truth_table_true_count : booleanTrueCount taa_12_245_interest_truth_table = 3 := by decide
+theorem taa_12_245_interest_truth_table_false_count : booleanFalseCount taa_12_245_interest_truth_table = 5 := by decide
+
+def taa_12_250_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [recipient_is_person_in_australia_or_government_agency, receives_interest_under_division_11a, foreign_resident_entitled_to_receive_interest_or_amount, foreign_resident_entitled_to_credit_or_dealing] =>
+        taa_12_250_scope recipient_is_person_in_australia_or_government_agency receives_interest_under_division_11a foreign_resident_entitled_to_receive_interest_or_amount foreign_resident_entitled_to_credit_or_dealing
+    | _ => false)
+theorem taa_12_250_scope_truth_table_row_count : taa_12_250_scope_truth_table.length = 16 := by simp [taa_12_250_scope_truth_table, booleanAssignments_length]
+theorem taa_12_250_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_250_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_250_scope_truth_table_true_count : booleanTrueCount taa_12_250_scope_truth_table = 3 := by decide
+theorem taa_12_250_scope_truth_table_false_count : booleanFalseCount taa_12_250_scope_truth_table = 13 := by decide
+
+def taa_12_250_at_receipt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section_12_250_scope_applies, foreign_resident_entitled_at_receipt] =>
+        taa_12_250_at_receipt section_12_250_scope_applies foreign_resident_entitled_at_receipt
+    | _ => false)
+theorem taa_12_250_at_receipt_truth_table_row_count : taa_12_250_at_receipt_truth_table.length = 4 := by simp [taa_12_250_at_receipt_truth_table, booleanAssignments_length]
+theorem taa_12_250_at_receipt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_250_at_receipt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_250_at_receipt_truth_table_true_count : booleanTrueCount taa_12_250_at_receipt_truth_table = 1 := by decide
+theorem taa_12_250_at_receipt_truth_table_false_count : booleanFalseCount taa_12_250_at_receipt_truth_table = 3 := by decide
+
+def taa_12_250_later_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section_12_250_scope_applies, foreign_resident_becomes_entitled_after_receipt] =>
+        taa_12_250_later section_12_250_scope_applies foreign_resident_becomes_entitled_after_receipt
+    | _ => false)
+theorem taa_12_250_later_truth_table_row_count : taa_12_250_later_truth_table.length = 4 := by simp [taa_12_250_later_truth_table, booleanAssignments_length]
+theorem taa_12_250_later_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_250_later_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_250_later_truth_table_true_count : booleanTrueCount taa_12_250_later_truth_table = 1 := by decide
+theorem taa_12_250_later_truth_table_false_count : booleanFalseCount taa_12_250_later_truth_table = 3 := by decide
+
+def taa_12_255_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [payment_is_interest_under_division_11a, payer_notified_under_12_260_that_12_255_applies] =>
+        taa_12_255_notice payment_is_interest_under_division_11a payer_notified_under_12_260_that_12_255_applies
+    | _ => false)
+theorem taa_12_255_notice_truth_table_row_count : taa_12_255_notice_truth_table.length = 4 := by simp [taa_12_255_notice_truth_table, booleanAssignments_length]
+theorem taa_12_255_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_255_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_255_notice_truth_table_true_count : booleanTrueCount taa_12_255_notice_truth_table = 1 := by decide
+theorem taa_12_255_notice_truth_table_false_count : booleanFalseCount taa_12_255_notice_truth_table = 3 := by decide
+
+def taa_12_260_notify_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [interest_payable_to_australian_resident_or_government_agency, payer_authorised_to_pay_at_place_in_australia, interest_derived_in_business_through_overseas_permanent_establishment] =>
+        taa_12_260_notify interest_payable_to_australian_resident_or_government_agency payer_authorised_to_pay_at_place_in_australia interest_derived_in_business_through_overseas_permanent_establishment
+    | _ => false)
+theorem taa_12_260_notify_truth_table_row_count : taa_12_260_notify_truth_table.length = 8 := by simp [taa_12_260_notify_truth_table, booleanAssignments_length]
+theorem taa_12_260_notify_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_260_notify_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_260_notify_truth_table_true_count : booleanTrueCount taa_12_260_notify_truth_table = 1 := by decide
+theorem taa_12_260_notify_truth_table_false_count : booleanFalseCount taa_12_260_notify_truth_table = 7 := by decide
+
+def taa_12_260_notice_form_time_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notice_required_under_12_260_1, notice_in_writing, notice_before_transaction, notice_within_one_month_after_transaction] =>
+        taa_12_260_notice_form_time notice_required_under_12_260_1 notice_in_writing notice_before_transaction notice_within_one_month_after_transaction
+    | _ => false)
+theorem taa_12_260_notice_form_time_truth_table_row_count : taa_12_260_notice_form_time_truth_table.length = 16 := by simp [taa_12_260_notice_form_time_truth_table, booleanAssignments_length]
+theorem taa_12_260_notice_form_time_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_260_notice_form_time_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_260_notice_form_time_truth_table_true_count : booleanTrueCount taa_12_260_notice_form_time_truth_table = 3 := by decide
+theorem taa_12_260_notice_form_time_truth_table_false_count : booleanFalseCount taa_12_260_notice_form_time_truth_table = 13 := by decide
+
+def taa_12_260_commissioner_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notice_given_under_12_260_1, notify_commissioner_immediately_after_notice, notification_includes_transaction_particulars_and_interest_dates, notification_includes_day_notice_given_to_payer] =>
+        taa_12_260_commissioner notice_given_under_12_260_1 notify_commissioner_immediately_after_notice notification_includes_transaction_particulars_and_interest_dates notification_includes_day_notice_given_to_payer
+    | _ => false)
+theorem taa_12_260_commissioner_truth_table_row_count : taa_12_260_commissioner_truth_table.length = 16 := by simp [taa_12_260_commissioner_truth_table, booleanAssignments_length]
+theorem taa_12_260_commissioner_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_260_commissioner_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_260_commissioner_truth_table_true_count : booleanTrueCount taa_12_260_commissioner_truth_table = 1 := by decide
+theorem taa_12_260_commissioner_truth_table_false_count : booleanFalseCount taa_12_260_commissioner_truth_table = 15 := by decide
+
+def taa_12_300_no_tax_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [no_withholding_tax_payable_on_dividend_interest_or_royalty] =>
+        taa_12_300_no_tax no_withholding_tax_payable_on_dividend_interest_or_royalty
+    | _ => false)
+theorem taa_12_300_no_tax_truth_table_row_count : taa_12_300_no_tax_truth_table.length = 2 := by simp [taa_12_300_no_tax_truth_table, booleanAssignments_length]
+theorem taa_12_300_no_tax_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem taa_12_300_no_tax_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem taa_12_300_no_tax_truth_table_true_count : booleanTrueCount taa_12_300_no_tax_truth_table = 1 := by decide
+theorem taa_12_300_no_tax_truth_table_false_count : booleanFalseCount taa_12_300_no_tax_truth_table = 1 := by decide
+
+def taa_12_300_cap_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [payment_is_dividend_interest_or_royalty, amount_withheld_does_not_exceed_remaining_withholding_tax] =>
+        taa_12_300_cap payment_is_dividend_interest_or_royalty amount_withheld_does_not_exceed_remaining_withholding_tax
+    | _ => false)
+theorem taa_12_300_cap_truth_table_row_count : taa_12_300_cap_truth_table.length = 4 := by simp [taa_12_300_cap_truth_table, booleanAssignments_length]
+theorem taa_12_300_cap_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_300_cap_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_300_cap_truth_table_true_count : booleanTrueCount taa_12_300_cap_truth_table = 1 := by decide
+theorem taa_12_300_cap_truth_table_false_count : booleanFalseCount taa_12_300_cap_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

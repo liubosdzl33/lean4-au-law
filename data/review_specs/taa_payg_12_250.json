@@ -1,0 +1,104 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-250",
+  "provision_key": "v3:590032feb5da918e687054232535f24e82d682353d643475fcc840ea06bd05db",
+  "provision_sha256": "665d1d05c4f6f7c5c478330c0937abd373e8eeb9bd59999a587ca7f9953a6ebc",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-250(2)": {
+      "start": 792,
+      "end": 1112,
+      "sha256": "a4d98bb545e590a180ae11e134c2563ea0470740471c6934afbaa0ecdacf4fdb"
+    },
+    "12-250(1)": {
+      "start": 56,
+      "end": 792,
+      "sha256": "3a8cd0ddbeb7235903e9420ada129063841e5884090a84717a50b076e3c60cad"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_250_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recipient_is_person_in_australia_or_government_agency",
+        "receives_interest_under_division_11a",
+        "foreign_resident_entitled_to_receive_interest_or_amount",
+        "foreign_resident_entitled_to_credit_or_dealing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_person_in_australia_or_government_agency"
+          },
+          {
+            "var": "receives_interest_under_division_11a"
+          },
+          {
+            "or": [
+              {
+                "var": "foreign_resident_entitled_to_receive_interest_or_amount"
+              },
+              {
+                "var": "foreign_resident_entitled_to_credit_or_dealing"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers receipt of interest for a foreign resident, including part or amount, by a person in Australia or Australian government agency. Section 12-300 limits the amount.",
+      "passage_ids": [
+        "12-250(1)"
+      ]
+    },
+    {
+      "id": "taa_12_250_at_receipt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_250_scope_applies",
+        "foreign_resident_entitled_at_receipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_250_scope_applies"
+          },
+          {
+            "var": "foreign_resident_entitled_at_receipt"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(a) requires withholding immediately after receipt if entitlement then exists.",
+      "passage_ids": [
+        "12-250(2)"
+      ]
+    },
+    {
+      "id": "taa_12_250_later",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_250_scope_applies",
+        "foreign_resident_becomes_entitled_after_receipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_250_scope_applies"
+          },
+          {
+            "var": "foreign_resident_becomes_entitled_after_receipt"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(b) requires withholding immediately after later entitlement.",
+      "passage_ids": [
+        "12-250(2)"
+      ]
+    }
+  ]
+}

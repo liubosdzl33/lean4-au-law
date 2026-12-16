@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-300",
+  "provision_key": "v3:c8b0d9e900e0d4956285ad64b5b2627aeb06afd532006eba79e23b141ae78aae",
+  "provision_sha256": "982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53",
+  "extractor_version": 5,
+  "segment": {
+    "id": "a5e2445c2b4747450565351a8876adb9de4a2b743c849477b700f03c090a419a",
+    "provision": "12-300",
+    "provision_key": "v3:c8b0d9e900e0d4956285ad64b5b2627aeb06afd532006eba79e23b141ae78aae",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / General / section 12-300 Limits on amount withheld under this Subdivision",
+    "provision_sha256": "982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53",
+    "start": 0,
+    "end": 714,
+    "sha256": "982dfec6e09b55e0525cee3b2c1f3ad1eeab4dcef48b6d4aab0c22cf84d1bf53"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_dividend_interest_royalty",
+    "meaning": "true means the entity is not required to withhold an amount from a dividend, interest, or royalty if no withholding tax is payable in respect of it",
+    "inputs": [
+      "no_withholding_tax_payable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "no_withholding_tax_payable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "missing context on what constitutes 'no withholding tax payable'",
+      "missing context on how 'no withholding tax payable' is determined",
+      "missing context on the definition of 'dividend', 'interest', and 'royalty' in this context"
+    ]
+  },
+  "formula": {
+    "var": "no_withholding_tax_payable"
+  },
+  "evidence_span": {
+    "start": 103,
+    "end": 356,
+    "sha256": "8f8df34fcce32557fe9000c5be2c059bd0c001afa5fc93b99842af427cae6e40"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1861.07,
+        "prompt_sha256": "66ecfdd4cd756b2809300494674ba71bbc48a85f319270beac49fe18c85bb001",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 481,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 126630142
+      }
+    }
+  ]
+}

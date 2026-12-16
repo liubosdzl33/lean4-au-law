@@ -1,0 +1,49 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-245",
+  "provision_key": "v3:320dd6a7d89dd7b7c9d4c1ab2306e44d602f68cdc8b98228208a311801842415",
+  "provision_sha256": "7e43a78c16ef1a6df801e34b1b4d745558fa0a079761697f4043d9b5fb32cead",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-245": {
+      "start": 0,
+      "end": 680,
+      "sha256": "7e43a78c16ef1a6df801e34b1b4d745558fa0a079761697f4043d9b5fb32cead"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_245_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "payment_is_interest_under_division_11a",
+        "recipient_address_outside_australia_on_transaction_record",
+        "payer_authorised_to_pay_at_place_outside_australia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_is_interest_under_division_11a"
+          },
+          {
+            "or": [
+              {
+                "var": "recipient_address_outside_australia_on_transaction_record"
+              },
+              {
+                "var": "payer_authorised_to_pay_at_place_outside_australia"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 12-245 applies to interest where any recipient has an overseas address on a relevant record or the payer is authorised to pay overseas. Section 12-300 limits the amount.",
+      "passage_ids": [
+        "12-245"
+      ]
+    }
+  ]
+}

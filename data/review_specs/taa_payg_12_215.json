@@ -1,0 +1,104 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-215",
+  "provision_key": "v3:940e2d3fcab96b95c68362b80c04fcb41623e7c7a09458681ff99da92db4d4eb",
+  "provision_sha256": "b4e441f5f4ab49ebd1ec79f27152e6451344ed3c5253858f79dfe1228774c9a8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-215(2)": {
+      "start": 753,
+      "end": 1073,
+      "sha256": "a4d98bb545e590a180ae11e134c2563ea0470740471c6934afbaa0ecdacf4fdb"
+    },
+    "12-215(1)": {
+      "start": 56,
+      "end": 753,
+      "sha256": "0dd9aa2efb094e49dcedde7304af3d10b41ffe5a23110cd6bffdd7941e0f4f08"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_215_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recipient_is_person_in_australia_or_government_agency",
+        "receives_payment_of_australian_resident_company_dividend",
+        "foreign_resident_entitled_to_receive_dividend_or_amount",
+        "foreign_resident_entitled_to_credit_or_dealing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_person_in_australia_or_government_agency"
+          },
+          {
+            "var": "receives_payment_of_australian_resident_company_dividend"
+          },
+          {
+            "or": [
+              {
+                "var": "foreign_resident_entitled_to_receive_dividend_or_amount"
+              },
+              {
+                "var": "foreign_resident_entitled_to_credit_or_dealing"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers a person in Australia or Australian government agency receiving a resident-company dividend for a foreign resident, including a part or amount. Section 12-300 limits withholding.",
+      "passage_ids": [
+        "12-215(1)"
+      ]
+    },
+    {
+      "id": "taa_12_215_at_receipt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_215_scope_applies",
+        "foreign_resident_entitled_at_receipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_215_scope_applies"
+          },
+          {
+            "var": "foreign_resident_entitled_at_receipt"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(a) requires withholding immediately after receipt if entitlement then exists.",
+      "passage_ids": [
+        "12-215(2)"
+      ]
+    },
+    {
+      "id": "taa_12_215_later",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_215_scope_applies",
+        "foreign_resident_becomes_entitled_after_receipt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_215_scope_applies"
+          },
+          {
+            "var": "foreign_resident_becomes_entitled_after_receipt"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(b) requires withholding immediately after later entitlement.",
+      "passage_ids": [
+        "12-215(2)"
+      ]
+    }
+  ]
+}

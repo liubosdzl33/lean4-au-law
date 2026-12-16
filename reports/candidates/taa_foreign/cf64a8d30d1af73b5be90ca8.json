@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-255",
+  "provision_key": "v3:b21d225e4e62852bfe3e3bde5ad42b042699021ad5fd11b00fa3086ea1e9e93e",
+  "provision_sha256": "09e51bbe35b5970877f522bb6f1a1aab807d70f98839bd526d47ffa726ce7a5f",
+  "extractor_version": 5,
+  "segment": {
+    "id": "82a34ac18a56acee23f704936e7694de5010ffbc0a56592ff86cfbfb97834da9",
+    "provision": "12-255",
+    "provision_key": "v3:b21d225e4e62852bfe3e3bde5ad42b042699021ad5fd11b00fa3086ea1e9e93e",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-255 Interest payment derived by lender in carrying on business through overseas permanent establishment",
+    "provision_sha256": "09e51bbe35b5970877f522bb6f1a1aab807d70f98839bd526d47ffa726ce7a5f",
+    "start": 0,
+    "end": 423,
+    "sha256": "09e51bbe35b5970877f522bb6f1a1aab807d70f98839bd526d47ffa726ce7a5f"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_interest",
+    "meaning": "true means the entity is required to withhold an amount from interest it pays",
+    "inputs": [
+      "notified_under_12_260"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notified_under_12_260",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "missing context on what constitutes 'interest' under Division 11A of Part III of the Income Tax Assessment Act 1936",
+      "missing context on what constitutes a 'permanent establishment' for the purposes of this section",
+      "missing context on the exact nature of the 'entity' subject to this withholding obligation"
+    ]
+  },
+  "formula": {
+    "var": "notified_under_12_260"
+  },
+  "evidence_span": {
+    "start": 109,
+    "end": 354,
+    "sha256": "e2a6b24fe7bb68395953ae0d471caedb4401bee6aee70b8ee9c4e9e6ef446140"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1900.05,
+        "prompt_sha256": "8c68a9e4117b9fe1b272569fc94ff174f2c92df546ca952b6a46190efde4b045",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 420,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 129239734
+      }
+    }
+  ]
+}

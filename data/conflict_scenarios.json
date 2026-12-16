@@ -14238,6 +14238,166 @@
       },
       "expect": "disjoint",
       "interpretation": "The selected subsection 12-190 exception excludes the subsection (1) duty on the same payment."
+    },
+    {
+      "id": "taa-215-timing",
+      "variables": [
+        "section_12_215_scope_applies",
+        "foreign_resident_entitled_at_receipt",
+        "foreign_resident_becomes_entitled_after_receipt"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_215_at_receipt",
+          "inputs": {
+            "section_12_215_scope_applies": {
+              "var": "section_12_215_scope_applies"
+            },
+            "foreign_resident_entitled_at_receipt": {
+              "var": "foreign_resident_entitled_at_receipt"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_215_later",
+          "inputs": {
+            "section_12_215_scope_applies": {
+              "var": "section_12_215_scope_applies"
+            },
+            "foreign_resident_becomes_entitled_after_receipt": {
+              "var": "foreign_resident_becomes_entitled_after_receipt"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For the same entitlement, receipt-time and later entitlement are distinct events.",
+      "domain": {
+        "not": {
+          "and": [
+            {
+              "var": "foreign_resident_entitled_at_receipt"
+            },
+            {
+              "var": "foreign_resident_becomes_entitled_after_receipt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "taa-250-timing",
+      "variables": [
+        "section_12_250_scope_applies",
+        "foreign_resident_entitled_at_receipt",
+        "foreign_resident_becomes_entitled_after_receipt"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_250_at_receipt",
+          "inputs": {
+            "section_12_250_scope_applies": {
+              "var": "section_12_250_scope_applies"
+            },
+            "foreign_resident_entitled_at_receipt": {
+              "var": "foreign_resident_entitled_at_receipt"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_250_later",
+          "inputs": {
+            "section_12_250_scope_applies": {
+              "var": "section_12_250_scope_applies"
+            },
+            "foreign_resident_becomes_entitled_after_receipt": {
+              "var": "foreign_resident_becomes_entitled_after_receipt"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For the same entitlement, receipt-time and later entitlement are distinct events.",
+      "domain": {
+        "not": {
+          "and": [
+            {
+              "var": "foreign_resident_entitled_at_receipt"
+            },
+            {
+              "var": "foreign_resident_becomes_entitled_after_receipt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "taa-260-written-notice",
+      "variables": [
+        "notice_required_under_12_260_1",
+        "notice_in_writing",
+        "notice_before_transaction",
+        "notice_within_one_month_after_transaction"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_260_notice_form_time",
+          "inputs": {
+            "notice_required_under_12_260_1": {
+              "var": "notice_required_under_12_260_1"
+            },
+            "notice_in_writing": {
+              "var": "notice_in_writing"
+            },
+            "notice_before_transaction": {
+              "var": "notice_before_transaction"
+            },
+            "notice_within_one_month_after_transaction": {
+              "var": "notice_within_one_month_after_transaction"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notice_in_writing"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 12-260(2) requires written notice.",
+      "domain": true
+    },
+    {
+      "id": "taa-255-notification-required",
+      "variables": [
+        "payment_is_interest_under_division_11a",
+        "payer_notified_under_12_260_that_12_255_applies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_255_notice",
+          "inputs": {
+            "payment_is_interest_under_division_11a": {
+              "var": "payment_is_interest_under_division_11a"
+            },
+            "payer_notified_under_12_260_that_12_255_applies": {
+              "var": "payer_notified_under_12_260_that_12_255_applies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "payer_notified_under_12_260_that_12_255_applies"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 12-255 requires the specified notice to the payer.",
+      "domain": true
     }
   ]
 }

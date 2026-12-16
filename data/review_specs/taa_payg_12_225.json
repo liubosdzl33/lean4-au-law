@@ -1,0 +1,33 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-225",
+  "provision_key": "v3:778fc19cf9bceb931e1a35266f05b8d95d082e1386aa8a50f8db4e4b27457256",
+  "provision_sha256": "49b009a28b0ae3e9ad0262ea995664b3cf0b7d35e4271408fc2c1001d8e919f4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-225": {
+      "start": 0,
+      "end": 355,
+      "sha256": "49b009a28b0ae3e9ad0262ea995664b3cf0b7d35e4271408fc2c1001d8e919f4"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_225_distribution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "distribution_treated_as_company_dividend_under_itaa_47"
+      ],
+      "formula": {
+        "var": "distribution_treated_as_company_dividend_under_itaa_47"
+      },
+      "review_note": "Section 12-225 treats the distribution as a company dividend for this Part and the maker as the company.",
+      "passage_ids": [
+        "12-225"
+      ]
+    }
+  ]
+}

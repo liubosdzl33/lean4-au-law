@@ -1,0 +1,157 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_foreign/58c193ce7824957cc434eaa6.json",
+      "reviewed_rule": "taa_12_210_dividend",
+      "variables": [
+        "address",
+        "direction",
+        "resident",
+        "dividend"
+      ],
+      "candidate_bindings": {
+        "address_outside_australia": {
+          "var": "address"
+        },
+        "directed_to_outside_australia": {
+          "var": "direction"
+        }
+      },
+      "reviewed_bindings": {
+        "payer_is_australian_resident_company": {
+          "var": "resident"
+        },
+        "payment_is_dividend": {
+          "var": "dividend"
+        },
+        "registered_shareholder_address_outside_australia": {
+          "var": "address"
+        },
+        "registered_shareholder_directed_payment_outside_australia": {
+          "var": "direction"
+        }
+      },
+      "assumptions": "Assume the address and direction concern registered shareholders. The draft omits company residency and dividend scope."
+    },
+    {
+      "candidate": "reports/candidates/taa_foreign/1f83ae0c9e95d05c159e7d79.json",
+      "reviewed_rule": "taa_12_215_scope",
+      "variables": [
+        "person",
+        "agency",
+        "receive",
+        "credit",
+        "dividend"
+      ],
+      "candidate_bindings": {
+        "entity_in_australia": {
+          "var": "person"
+        },
+        "foreign_resident_entitled": {
+          "or": [
+            {
+              "var": "receive"
+            },
+            {
+              "var": "credit"
+            }
+          ]
+        },
+        "dividend_received": {
+          "var": "dividend"
+        }
+      },
+      "reviewed_bindings": {
+        "recipient_is_person_in_australia_or_government_agency": {
+          "or": [
+            {
+              "var": "person"
+            },
+            {
+              "var": "agency"
+            }
+          ]
+        },
+        "receives_payment_of_australian_resident_company_dividend": {
+          "var": "dividend"
+        },
+        "foreign_resident_entitled_to_receive_dividend_or_amount": {
+          "var": "receive"
+        },
+        "foreign_resident_entitled_to_credit_or_dealing": {
+          "var": "credit"
+        }
+      },
+      "assumptions": "Treat draft entitlement as receive or credit entitlement by binding it to either; the draft omits the agency route and resident-company scope."
+    },
+    {
+      "candidate": "reports/candidates/taa_foreign/58db8b222ed4acf1e5a3280a.json",
+      "reviewed_rule": "taa_12_245_interest",
+      "variables": [
+        "address",
+        "direction",
+        "interest"
+      ],
+      "candidate_bindings": {
+        "recipient_address_outside_australia": {
+          "var": "address"
+        },
+        "payer_authorised_to_pay_outside_australia": {
+          "var": "direction"
+        }
+      },
+      "reviewed_bindings": {
+        "payment_is_interest_under_division_11a": {
+          "var": "interest"
+        },
+        "recipient_address_outside_australia_on_transaction_record": {
+          "var": "address"
+        },
+        "payer_authorised_to_pay_at_place_outside_australia": {
+          "var": "direction"
+        }
+      },
+      "assumptions": "Assume address is on the relevant transaction record. The draft omits the interest classification."
+    },
+    {
+      "candidate": "reports/candidates/taa_foreign/cf64a8d30d1af73b5be90ca8.json",
+      "reviewed_rule": "taa_12_255_notice",
+      "variables": [
+        "notified",
+        "interest"
+      ],
+      "candidate_bindings": {
+        "notified_under_12_260": {
+          "var": "notified"
+        }
+      },
+      "reviewed_bindings": {
+        "payment_is_interest_under_division_11a": {
+          "var": "interest"
+        },
+        "payer_notified_under_12_260_that_12_255_applies": {
+          "var": "notified"
+        }
+      },
+      "assumptions": "Assume the notification is the notice specified by 12-255. The draft omits the interest classification."
+    },
+    {
+      "candidate": "reports/candidates/taa_foreign/30fff1fc4548154fb12deef0.json",
+      "reviewed_rule": "taa_12_300_no_tax",
+      "variables": [
+        "noTax"
+      ],
+      "candidate_bindings": {
+        "no_withholding_tax_payable": {
+          "var": "noTax"
+        }
+      },
+      "reviewed_bindings": {
+        "no_withholding_tax_payable_on_dividend_interest_or_royalty": {
+          "var": "noTax"
+        }
+      },
+      "assumptions": "Restrict the scenario to a dividend, interest or royalty. This compares paragraph (a) only; the amount cap remains separate."
+    }
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_foreign/58c193ce7824957cc434eaa6.json",
+      "candidate_sha256": "d1e091c82ae91841006e121a5a6d6b7f445bea0c21e2959a123de43d2d831f5e",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:4b9969c8fbf58e63a0aec4db546ca8578fec496614adc1c1deba58fc8be66615",
+      "reviewed_rule": "taa_12_210_dividend",
+      "reviewed_formula_sha256": "97d9190c00f9e7f631e557469b7f84921123892dcd57a7c535cea5c968f84413",
+      "assumptions": "Assume the address and direction concern registered shareholders. The draft omits company residency and dividend scope.",
+      "assignments": 16,
+      "differences": 9,
+      "counterexamples": [
+        {
+          "assignment": {
+            "address": false,
+            "direction": true,
+            "resident": false,
+            "dividend": false
+          },
+          "candidate_inputs": {
+            "address_outside_australia": false,
+            "directed_to_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": false,
+            "payment_is_dividend": false,
+            "registered_shareholder_address_outside_australia": false,
+            "registered_shareholder_directed_payment_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": false,
+            "direction": true,
+            "resident": false,
+            "dividend": true
+          },
+          "candidate_inputs": {
+            "address_outside_australia": false,
+            "directed_to_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": false,
+            "payment_is_dividend": true,
+            "registered_shareholder_address_outside_australia": false,
+            "registered_shareholder_directed_payment_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": false,
+            "direction": true,
+            "resident": true,
+            "dividend": false
+          },
+          "candidate_inputs": {
+            "address_outside_australia": false,
+            "directed_to_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": true,
+            "payment_is_dividend": false,
+            "registered_shareholder_address_outside_australia": false,
+            "registered_shareholder_directed_payment_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": false,
+            "resident": false,
+            "dividend": false
+          },
+          "candidate_inputs": {
+            "address_outside_australia": true,
+            "directed_to_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": false,
+            "payment_is_dividend": false,
+            "registered_shareholder_address_outside_australia": true,
+            "registered_shareholder_directed_payment_outside_australia": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": false,
+            "resident": false,
+            "dividend": true
+          },
+          "candidate_inputs": {
+            "address_outside_australia": true,
+            "directed_to_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": false,
+            "payment_is_dividend": true,
+            "registered_shareholder_address_outside_australia": true,
+            "registered_shareholder_directed_payment_outside_australia": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": false,
+            "resident": true,
+            "dividend": false
+          },
+          "candidate_inputs": {
+            "address_outside_australia": true,
+            "directed_to_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": true,
+            "payment_is_dividend": false,
+            "registered_shareholder_address_outside_australia": true,
+            "registered_shareholder_directed_payment_outside_australia": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": true,
+            "resident": false,
+            "dividend": false
+          },
+          "candidate_inputs": {
+            "address_outside_australia": true,
+            "directed_to_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": false,
+            "payment_is_dividend": false,
+            "registered_shareholder_address_outside_australia": true,
+            "registered_shareholder_directed_payment_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": true,
+            "resident": false,
+            "dividend": true
+          },
+          "candidate_inputs": {
+            "address_outside_australia": true,
+            "directed_to_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": false,
+            "payment_is_dividend": true,
+            "registered_shareholder_address_outside_australia": true,
+            "registered_shareholder_directed_payment_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": true,
+            "resident": true,
+            "dividend": false
+          },
+          "candidate_inputs": {
+            "address_outside_australia": true,
+            "directed_to_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payer_is_australian_resident_company": true,
+            "payment_is_dividend": false,
+            "registered_shareholder_address_outside_australia": true,
+            "registered_shareholder_directed_payment_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_foreign/1f83ae0c9e95d05c159e7d79.json",
+      "candidate_sha256": "a9ec44b8a18119ae917effa55357415846b626884830adba57afdbc45b809d81",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:940e2d3fcab96b95c68362b80c04fcb41623e7c7a09458681ff99da92db4d4eb",
+      "reviewed_rule": "taa_12_215_scope",
+      "reviewed_formula_sha256": "acbe45d749b12dfe9697c61fcf741f7d41638777d4a67f309c35868f8ce87065",
+      "assumptions": "Treat draft entitlement as receive or credit entitlement by binding it to either; the draft omits the agency route and resident-company scope.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": false,
+            "credit": true,
+            "dividend": true
+          },
+          "candidate_inputs": {
+            "entity_in_australia": false,
+            "foreign_resident_entitled": true,
+            "dividend_received": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_australian_resident_company_dividend": true,
+            "foreign_resident_entitled_to_receive_dividend_or_amount": false,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": true,
+            "credit": false,
+            "dividend": true
+          },
+          "candidate_inputs": {
+            "entity_in_australia": false,
+            "foreign_resident_entitled": true,
+            "dividend_received": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_australian_resident_company_dividend": true,
+            "foreign_resident_entitled_to_receive_dividend_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "person": false,
+            "agency": true,
+            "receive": true,
+            "credit": true,
+            "dividend": true
+          },
+          "candidate_inputs": {
+            "entity_in_australia": false,
+            "foreign_resident_entitled": true,
+            "dividend_received": true
+          },
+          "reviewed_inputs": {
+            "recipient_is_person_in_australia_or_government_agency": true,
+            "receives_payment_of_australian_resident_company_dividend": true,
+            "foreign_resident_entitled_to_receive_dividend_or_amount": true,
+            "foreign_resident_entitled_to_credit_or_dealing": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_foreign/58db8b222ed4acf1e5a3280a.json",
+      "candidate_sha256": "b07accfa1846571f9d233b26cac2ecac5448b9ef46f5a92566cd799606011fc0",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:320dd6a7d89dd7b7c9d4c1ab2306e44d602f68cdc8b98228208a311801842415",
+      "reviewed_rule": "taa_12_245_interest",
+      "reviewed_formula_sha256": "ceffb9392dd459211fcad7efb343d98cdddf9ad09a1942e369a15f7cb2c8f72f",
+      "assumptions": "Assume address is on the relevant transaction record. The draft omits the interest classification.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "address": false,
+            "direction": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "recipient_address_outside_australia": false,
+            "payer_authorised_to_pay_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payment_is_interest_under_division_11a": false,
+            "recipient_address_outside_australia_on_transaction_record": false,
+            "payer_authorised_to_pay_at_place_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": false,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "recipient_address_outside_australia": true,
+            "payer_authorised_to_pay_outside_australia": false
+          },
+          "reviewed_inputs": {
+            "payment_is_interest_under_division_11a": false,
+            "recipient_address_outside_australia_on_transaction_record": true,
+            "payer_authorised_to_pay_at_place_outside_australia": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "address": true,
+            "direction": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "recipient_address_outside_australia": true,
+            "payer_authorised_to_pay_outside_australia": true
+          },
+          "reviewed_inputs": {
+            "payment_is_interest_under_division_11a": false,
+            "recipient_address_outside_australia_on_transaction_record": true,
+            "payer_authorised_to_pay_at_place_outside_australia": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_foreign/cf64a8d30d1af73b5be90ca8.json",
+      "candidate_sha256": "8ebc8f5c1254f96be30322fb6d548acfbc2d835fbbac5f00be83c562abae0906",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:b21d225e4e62852bfe3e3bde5ad42b042699021ad5fd11b00fa3086ea1e9e93e",
+      "reviewed_rule": "taa_12_255_notice",
+      "reviewed_formula_sha256": "1df2441554b010502ce0f798c0d2ee7c6f5f6847dcce24683c036ad24400881a",
+      "assumptions": "Assume the notification is the notice specified by 12-255. The draft omits the interest classification.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notified": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "notified_under_12_260": true
+          },
+          "reviewed_inputs": {
+            "payment_is_interest_under_division_11a": false,
+            "payer_notified_under_12_260_that_12_255_applies": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_foreign/30fff1fc4548154fb12deef0.json",
+      "candidate_sha256": "7f398a387c087cd0bc76243965ce6f9a8f7b7fb50306e11bb0f0bb9d21a5d37a",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:c8b0d9e900e0d4956285ad64b5b2627aeb06afd532006eba79e23b141ae78aae",
+      "reviewed_rule": "taa_12_300_no_tax",
+      "reviewed_formula_sha256": "e8f7776c87991e8f0416a33ec2e702e678f6de7a999858597e4dbda80638300e",
+      "assumptions": "Restrict the scenario to a dividend, interest or royalty. This compares paragraph (a) only; the amount cap remains separate.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "3b2ddfccb25011e0e32f942cdd17482149f1abf99209a74cf06857350274f06b"
+}

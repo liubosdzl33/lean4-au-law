@@ -1,0 +1,121 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-260",
+  "provision_key": "v3:36daa4b64548fd362c40dc08ba3f2a7ad4babd0eccce176e422ef3323e1f397c",
+  "provision_sha256": "b16f07bebc03f4f5e49b0ed3fdab4b9bbc521da25efcc47c98219ec2d5c3d1ee",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-260(3)": {
+      "start": 1025,
+      "end": 1388,
+      "sha256": "2b222a4aa9fd0c88de736ddc70f344735a35e55cb052f0e17aeb79f8dc2df2f9"
+    },
+    "12-260(2)": {
+      "start": 843,
+      "end": 1025,
+      "sha256": "5a5930db068ea739befe19bbb0a6251409eb1c7b7c27330fc9a4b1ef99167ac2"
+    },
+    "12-260(1)": {
+      "start": 96,
+      "end": 843,
+      "sha256": "2bd754dcee43d024c991832e738b4174460b50ed5d388a7fc211bdc904e8dbdf"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_260_notify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "interest_payable_to_australian_resident_or_government_agency",
+        "payer_authorised_to_pay_at_place_in_australia",
+        "interest_derived_in_business_through_overseas_permanent_establishment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interest_payable_to_australian_resident_or_government_agency"
+          },
+          {
+            "var": "payer_authorised_to_pay_at_place_in_australia"
+          },
+          {
+            "var": "interest_derived_in_business_through_overseas_permanent_establishment"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires the relevant entities or agency to notify the payer where the stated residence, payment location and overseas establishment conditions hold.",
+      "passage_ids": [
+        "12-260(1)"
+      ]
+    },
+    {
+      "id": "taa_12_260_notice_form_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "notice_required_under_12_260_1",
+        "notice_in_writing",
+        "notice_before_transaction",
+        "notice_within_one_month_after_transaction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_required_under_12_260_1"
+          },
+          {
+            "var": "notice_in_writing"
+          },
+          {
+            "or": [
+              {
+                "var": "notice_before_transaction"
+              },
+              {
+                "var": "notice_within_one_month_after_transaction"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2) specifies written notice before the transaction or within one month afterwards.",
+      "passage_ids": [
+        "12-260(2)"
+      ]
+    },
+    {
+      "id": "taa_12_260_commissioner",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notice_given_under_12_260_1",
+        "notify_commissioner_immediately_after_notice",
+        "notification_includes_transaction_particulars_and_interest_dates",
+        "notification_includes_day_notice_given_to_payer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given_under_12_260_1"
+          },
+          {
+            "var": "notify_commissioner_immediately_after_notice"
+          },
+          {
+            "var": "notification_includes_transaction_particulars_and_interest_dates"
+          },
+          {
+            "var": "notification_includes_day_notice_given_to_payer"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) requires immediate notification to the Commissioner of transaction particulars and the date of notice to the payer.",
+      "passage_ids": [
+        "12-260(3)"
+      ]
+    }
+  ]
+}

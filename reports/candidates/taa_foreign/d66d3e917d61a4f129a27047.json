@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-250",
+  "provision_key": "v3:590032feb5da918e687054232535f24e82d682353d643475fcc840ea06bd05db",
+  "provision_sha256": "665d1d05c4f6f7c5c478330c0937abd373e8eeb9bd59999a587ca7f9953a6ebc",
+  "extractor_version": 5,
+  "segment": {
+    "id": "df8cd45f098e8ef3922a59d9705d70085be9114fa58ca708454d26e2e1df6b07",
+    "provision": "12-250",
+    "provision_key": "v3:590032feb5da918e687054232535f24e82d682353d643475fcc840ea06bd05db",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-250 Interest payment received for foreign resident",
+    "provision_sha256": "665d1d05c4f6f7c5c478330c0937abd373e8eeb9bd59999a587ca7f9953a6ebc",
+    "start": 0,
+    "end": 1112,
+    "sha256": "665d1d05c4f6f7c5c478330c0937abd373e8eeb9bd59999a587ca7f9953a6ebc"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_interest_from_payment",
+    "meaning": "true means the entity must withhold an amount from the payment of interest as described in the condition",
+    "inputs": [
+      "entity_is_person_in_australia",
+      "entity_is_austrian_government_agency",
+      "foreign_resident_entitled_to_interest",
+      "foreign_resident_entitled_to_credit_interest"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entity_is_person_in_australia",
+          "value": true
+        },
+        {
+          "input": "entity_is_austrian_government_agency",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "foreign_resident_entitled_to_interest",
+          "value": true
+        },
+        {
+          "input": "foreign_resident_entitled_to_credit_interest",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "missing context on what constitutes 'interest' under Division 11A of Part III of the Income Tax Assessment Act 1936",
+      "missing context on what constitutes 'foreign resident' for the purposes of this section",
+      "missing context on the exact amount to be withheld",
+      "missing context on the definition of 'payment' in this context"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "entity_is_person_in_australia"
+          },
+          {
+            "var": "entity_is_austrian_government_agency"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "foreign_resident_entitled_to_interest"
+          },
+          {
+            "var": "foreign_resident_entitled_to_credit_interest"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 56,
+    "end": 238,
+    "sha256": "76f28f4e0b025b17db915c6bb4f0f7012668a9c0dd3db7f26a22bd4fb3f86c98"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4253.23,
+        "prompt_sha256": "cf42e17ae6ce22cf55fc58e046bd6a309c62359162709835e8f2c9b54b3c323b",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 588,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 345,
+        "load_duration_ns": 131643917
+      },
+      "error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3797.81,
+        "prompt_sha256": "1061e4ffda53ac8bff9728be62a233f0eebb1cb2c17da07ae387d1152bb65de5",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 607,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 296,
+        "load_duration_ns": 130489097
+      }
+    }
+  ]
+}

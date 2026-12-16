@@ -1,0 +1,86 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-245",
+  "provision_key": "v3:320dd6a7d89dd7b7c9d4c1ab2306e44d602f68cdc8b98228208a311801842415",
+  "provision_sha256": "7e43a78c16ef1a6df801e34b1b4d745558fa0a079761697f4043d9b5fb32cead",
+  "extractor_version": 5,
+  "segment": {
+    "id": "74229752a28b4939466b96179e373a90a84fc3b4e5b46e396b3ea1c00705a7e3",
+    "provision": "12-245",
+    "provision_key": "v3:320dd6a7d89dd7b7c9d4c1ab2306e44d602f68cdc8b98228208a311801842415",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Interest / section 12-245 Interest payment to overseas person",
+    "provision_sha256": "7e43a78c16ef1a6df801e34b1b4d745558fa0a079761697f4043d9b5fb32cead",
+    "start": 0,
+    "end": 680,
+    "sha256": "7e43a78c16ef1a6df801e34b1b4d745558fa0a079761697f4043d9b5fb32cead"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withhold_interest_from_overseas_recipient",
+    "meaning": "true means the entity must withhold an amount from interest paid to an overseas recipient",
+    "inputs": [
+      "recipient_address_outside_australia",
+      "payer_authorised_to_pay_outside_australia"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "recipient_address_outside_australia",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "payer_authorised_to_pay_outside_australia",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the definition of 'interest' is not modeled",
+      "the reference to Division 11A of Part III of the Income Tax Assessment Act 1936 is not modeled",
+      "the phrase 'any record that is in the payer’s possession, or is kept or maintained on the payer’s behalf, about the transaction to which the interest relates' is not modeled",
+      "the phrase 'authorised to pay the interest at a place outside Australia' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "recipient_address_outside_australia"
+      },
+      {
+        "var": "payer_authorised_to_pay_outside_australia"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 45,
+    "end": 230,
+    "sha256": "5e31e12bcfed038bc707c692fae7a9fdfb5fa5fc82f57547c69297a37f4c624e"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2661.51,
+        "prompt_sha256": "21c370ccb61fff75c661de7f7fe5a7c409945227e589f2f18e0a06dacd0299ed",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 472,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 255,
+        "load_duration_ns": 132790761
+      }
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_abn/2.json",
+      "reviewed_rule": "taa_12_190_quoted",
+      "variables": [
+        "invoice",
+        "invoiceQuote",
+        "document",
+        "documentQuote"
+      ],
+      "candidate_bindings": {
+        "invoice_given": {
+          "var": "invoice"
+        },
+        "abn_quoted_on_invoice": {
+          "var": "invoiceQuote"
+        },
+        "document_exists": {
+          "var": "document"
+        },
+        "abn_quoted_on_document": {
+          "var": "documentQuote"
+        }
+      },
+      "reviewed_bindings": {
+        "supplier_invoice_given_relates_and_quotes_correct_abn_at_payment": {
+          "and": [
+            {
+              "var": "invoice"
+            },
+            {
+              "var": "invoiceQuote"
+            }
+          ]
+        },
+        "payer_has_other_supply_document_quoting_supplier_abn_at_payment": {
+          "and": [
+            {
+              "var": "document"
+            },
+            {
+              "var": "documentQuote"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume invoice and document relate to the supply and are available at payment."
+    },
+    {
+      "candidate": "reports/candidates/taa_abn/2A.json",
+      "reviewed_rule": "taa_12_190_agent_quoted",
+      "variables": [
+        "invoice",
+        "invoiceQuote",
+        "document",
+        "belief",
+        "documentQuote",
+        "agent"
+      ],
+      "candidate_bindings": {
+        "invoice_given": {
+          "var": "invoice"
+        },
+        "abn_quoted_on_invoice": {
+          "var": "invoiceQuote"
+        },
+        "document_with_abn": {
+          "var": "document"
+        },
+        "abn_reasonably_believed_correct": {
+          "var": "belief"
+        }
+      },
+      "reviewed_bindings": {
+        "supply_made_or_proposed_through_agent": {
+          "var": "agent"
+        },
+        "agent_invoice_given_relates_and_quotes_correct_abn_at_payment": {
+          "and": [
+            {
+              "var": "invoice"
+            },
+            {
+              "var": "invoiceQuote"
+            }
+          ]
+        },
+        "payer_has_other_supply_document_quoting_agent_abn_at_payment": {
+          "and": [
+            {
+              "var": "document"
+            },
+            {
+              "var": "documentQuote"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume documents relate to the supply and are available at payment. Belief does not establish correct quotation; the draft also omits the agent condition."
+    },
+    {
+      "candidate": "reports/candidates/taa_abn/3.json",
+      "reviewed_rule": "taa_12_190_apparent",
+      "variables": [
+        "invoice",
+        "defect",
+        "noGrounds",
+        "document",
+        "noAbn",
+        "wrong"
+      ],
+      "candidate_bindings": {
+        "invoice_quotes_abn": {
+          "var": "invoice"
+        },
+        "no_abn_or_invalid_abn": {
+          "var": "defect"
+        },
+        "no_reasonable_grounds_to_disbelieve": {
+          "var": "noGrounds"
+        }
+      },
+      "reviewed_bindings": {
+        "supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment": {
+          "var": "invoice"
+        },
+        "payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment": {
+          "var": "document"
+        },
+        "supplier_has_no_abn": {
+          "var": "noAbn"
+        },
+        "document_does_not_in_fact_quote_supplier_abn": {
+          "var": "wrong"
+        },
+        "no_reasonable_grounds_to_believe_supplier_abn_absent": {
+          "var": "noGrounds"
+        },
+        "no_reasonable_grounds_to_believe_supplier_document_incorrect": {
+          "var": "noGrounds"
+        }
+      },
+      "assumptions": "Interpret invoice as a timely related purported quote, and defect as no ABN or an incorrect quote. The draft omits the other-document route."
+    },
+    {
+      "candidate": "reports/candidates/taa_abn/3A.json",
+      "reviewed_rule": "taa_12_190_agent_apparent",
+      "variables": [
+        "invoice",
+        "document",
+        "noAbn",
+        "wrong",
+        "noGrounds",
+        "agent"
+      ],
+      "candidate_bindings": {
+        "invoice_quotes_abn": {
+          "var": "invoice"
+        },
+        "no_abn_or_invalid_invoice": {
+          "or": [
+            {
+              "var": "noAbn"
+            },
+            {
+              "var": "wrong"
+            }
+          ]
+        },
+        "no_reasonable_grounds": {
+          "var": "noGrounds"
+        }
+      },
+      "reviewed_bindings": {
+        "supply_made_or_proposed_through_agent": {
+          "var": "agent"
+        },
+        "agent_invoice_given_relates_and_purports_to_quote_abn_at_payment": {
+          "var": "invoice"
+        },
+        "payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment": {
+          "var": "document"
+        },
+        "agent_has_no_abn": {
+          "var": "noAbn"
+        },
+        "document_does_not_in_fact_quote_agent_abn": {
+          "var": "wrong"
+        },
+        "no_reasonable_grounds_to_believe_agent_abn_absent": {
+          "var": "noGrounds"
+        },
+        "no_reasonable_grounds_to_believe_agent_document_incorrect": {
+          "var": "noGrounds"
+        }
+      },
+      "assumptions": "Assume invoice is a timely related purported agent quote. The draft repeats the same invoice branch and omits the other-document and agent routes."
+    },
+    {
+      "candidate": "reports/candidates/taa_abn/6.json",
+      "reviewed_rule": "taa_12_190_private",
+      "variables": [
+        "statement",
+        "hobby",
+        "private",
+        "noGrounds",
+        "individual"
+      ],
+      "candidate_bindings": {
+        "statement_given": {
+          "var": "statement"
+        },
+        "supply_private_pursuit": {
+          "var": "hobby"
+        },
+        "supply_private_domestic": {
+          "var": "private"
+        },
+        "no_reasonable_grounds_to_disbelieve": {
+          "var": "noGrounds"
+        }
+      },
+      "reviewed_bindings": {
+        "supplier_is_individual": {
+          "var": "individual"
+        },
+        "written_statement_given_at_payment": {
+          "var": "statement"
+        },
+        "statement_supply_from_private_recreation_or_hobby": {
+          "var": "hobby"
+        },
+        "statement_supply_wholly_private_or_domestic": {
+          "var": "private"
+        },
+        "no_reasonable_grounds_statement_false_or_misleading_in_material_particular": {
+          "var": "noGrounds"
+        }
+      },
+      "assumptions": "Assume a timely written statement and no reasonable grounds concerning material falsity. The draft requires both statement types and omits the individual condition."
+    },
+    {
+      "candidate": "reports/candidates/taa_abn/5d.json",
+      "reviewed_rule": "taa_12_190_other_withholding",
+      "variables": [
+        "distribution",
+        "entitlement"
+      ],
+      "candidate_bindings": {
+        "is_covered_by_section_12_175": {
+          "var": "distribution"
+        },
+        "is_covered_by_section_12_180": {
+          "var": "entitlement"
+        }
+      },
+      "reviewed_bindings": {
+        "covered_by_12_140_or_145": false,
+        "would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation": false,
+        "would_be_covered_by_12_140_or_145_but_for_160_165_170": false,
+        "covered_by_12_175_or_180": {
+          "or": [
+            {
+              "var": "distribution"
+            },
+            {
+              "var": "entitlement"
+            }
+          ]
+        },
+        "would_be_covered_by_12_175_or_180_without_tfn_quotation": false,
+        "would_be_covered_by_12_175_or_180_but_for_185": false
+      },
+      "assumptions": "Restrict to paragraph 5(d); the other paragraph routes are false. The draft repeats the conjunction and omits the single-section alternatives. The simultaneous case is an abstract Boolean assignment."
+    }
+  ]
+}

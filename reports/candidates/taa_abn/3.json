@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T21:56:54.130397+00:00",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-190",
+  "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+  "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN",
+  "extractor_version": 5,
+  "provision_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+  "focus": "3",
+  "focus_span": {
+    "start": 1190,
+    "end": 1829,
+    "sha256": "a0fa11ec79128c77f635997fa7ca5998d32e180fa0c8c8c7aa9625aee03ffa48"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for the subsection's withholding exception or priority exclusion. Use the listed alternatives and conjunctions precisely.",
+  "usage": {
+    "elapsed_ms": 2837.46,
+    "prompt_sha256": "047fc18e424b61ee0f7e4830ad4619b0284d1e12d1d7a34550a6078583048437",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 501,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 137573681
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2837.46,
+        "prompt_sha256": "047fc18e424b61ee0f7e4830ad4619b0284d1e12d1d7a34550a6078583048437",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 501,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 137573681
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "withhold_exception",
+    "meaning": "true means the payer is not required to withhold an amount under this section",
+    "inputs": [
+      "invoice_quotes_abn",
+      "no_abn_or_invalid_abn",
+      "no_reasonable_grounds_to_disbelieve"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "invoice_quotes_abn",
+          "value": true
+        },
+        {
+          "input": "no_abn_or_invalid_abn",
+          "value": true
+        },
+        {
+          "input": "no_reasonable_grounds_to_disbelieve",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the absence of an invoice or other document is not modeled",
+      "the definition of 'reasonable grounds' is not quantified",
+      "the interpretation of 'purports to quote' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "invoice_quotes_abn"
+      },
+      {
+        "var": "no_abn_or_invalid_abn"
+      },
+      {
+        "var": "no_reasonable_grounds_to_disbelieve"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1190,
+    "end": 1828,
+    "sha256": "987ab359789f9bc288f54f2babbf15ec7376dbf7876e37909042f64baf87d874"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

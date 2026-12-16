@@ -1,0 +1,134 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T21:56:58.594832+00:00",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-190",
+  "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+  "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN",
+  "extractor_version": 5,
+  "provision_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+  "focus": "3A",
+  "focus_span": {
+    "start": 1829,
+    "end": 2532,
+    "sha256": "ded8931ff623211d7d40b6097a0a1c365cddc82c7444771184fc24dfb6487066"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for the subsection's withholding exception or priority exclusion. Use the listed alternatives and conjunctions precisely.",
+  "usage": {
+    "elapsed_ms": 2398.07,
+    "prompt_sha256": "c68b8dd59e6800bb69210fa56c0b16f9e8ea6a85c0640480cdbea89c9572e103",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 525,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 204,
+    "load_duration_ns": 140258722
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2398.07,
+        "prompt_sha256": "c68b8dd59e6800bb69210fa56c0b16f9e8ea6a85c0640480cdbea89c9572e103",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 525,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 204,
+        "load_duration_ns": 140258722
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "withhold_exception",
+    "meaning": "true means the payer is not required to withhold an amount under section 12-190",
+    "inputs": [
+      "invoice_quotes_abn",
+      "no_abn_or_invalid_invoice",
+      "no_reasonable_grounds"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "invoice_quotes_abn",
+          "value": true
+        },
+        {
+          "input": "no_abn_or_invalid_invoice",
+          "value": true
+        },
+        {
+          "input": "no_reasonable_grounds",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "invoice_quotes_abn",
+          "value": true
+        },
+        {
+          "input": "no_abn_or_invalid_invoice",
+          "value": true
+        },
+        {
+          "input": "no_reasonable_grounds",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the agent's ABN is not verified",
+      "the payer's reasonable belief is not assessed",
+      "the supply is not explicitly defined"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "invoice_quotes_abn"
+          },
+          {
+            "var": "no_abn_or_invalid_invoice"
+          },
+          {
+            "var": "no_reasonable_grounds"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "invoice_quotes_abn"
+          },
+          {
+            "var": "no_abn_or_invalid_invoice"
+          },
+          {
+            "var": "no_reasonable_grounds"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1829,
+    "end": 2510,
+    "sha256": "be412a13518e0ebdbc0788be552fabf607cbd9c5f060c37046743db306f16efd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

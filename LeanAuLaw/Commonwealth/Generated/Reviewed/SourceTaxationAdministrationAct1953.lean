@@ -1153,6 +1153,234 @@ theorem taa_12_5_subdivision_fb_priority_depends_on_subdivision_fb_provision_cov
 theorem taa_12_5_subdivision_fb_priority_rejecting_assignment :
     taa_12_5_subdivision_fb_priority false false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) requires a payment for the supplier’s Australian enterprise supply and no applicable exception. Section 12-190(7) limits the Australian location.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_withhold (payer_pays_another_entity supply_made_or_proposed_to_payer supply_in_course_or_furtherance_of_supplier_enterprise supplier_enterprise_carried_on_in_australia_for_section applicable_section_12_190_exception : Bool) : Bool :=
+  (payer_pays_another_entity && supply_made_or_proposed_to_payer && supply_in_course_or_furtherance_of_supplier_enterprise && supplier_enterprise_carried_on_in_australia_for_section && (!applicable_section_12_190_exception))
+theorem taa_12_190_withhold_satisfying_assignment :
+    taa_12_190_withhold true true true true false = true := rfl
+theorem taa_12_190_withhold_depends_on_payer_pays_another_entity :
+    (taa_12_190_withhold false true true true false = false) ∧
+      taa_12_190_withhold true true true true false = true := by constructor <;> rfl
+theorem taa_12_190_withhold_depends_on_supply_made_or_proposed_to_payer :
+    (taa_12_190_withhold true false true true false = false) ∧
+      taa_12_190_withhold true true true true false = true := by constructor <;> rfl
+theorem taa_12_190_withhold_depends_on_supply_in_course_or_furtherance_of_supplier_enterprise :
+    (taa_12_190_withhold true true false true false = false) ∧
+      taa_12_190_withhold true true true true false = true := by constructor <;> rfl
+theorem taa_12_190_withhold_depends_on_supplier_enterprise_carried_on_in_australia_for_section :
+    (taa_12_190_withhold true true true false false = false) ∧
+      taa_12_190_withhold true true true true false = true := by constructor <;> rfl
+theorem taa_12_190_withhold_depends_on_applicable_section_12_190_exception :
+    (taa_12_190_withhold true true true true false = true) ∧
+      taa_12_190_withhold true true true true true = false := by constructor <;> rfl
+theorem taa_12_190_withhold_rejecting_assignment :
+    taa_12_190_withhold false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) allows a related invoice or other document correctly quoting the supplier’s ABN at payment.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_quoted (supplier_invoice_given_relates_and_quotes_correct_abn_at_payment payer_has_other_supply_document_quoting_supplier_abn_at_payment : Bool) : Bool :=
+  (supplier_invoice_given_relates_and_quotes_correct_abn_at_payment || payer_has_other_supply_document_quoting_supplier_abn_at_payment)
+theorem taa_12_190_quoted_satisfying_assignment :
+    taa_12_190_quoted false true = true := rfl
+theorem taa_12_190_quoted_depends_on_supplier_invoice_given_relates_and_quotes_correct_abn_at_payment :
+    (taa_12_190_quoted false false = false) ∧
+      taa_12_190_quoted true false = true := by constructor <;> rfl
+theorem taa_12_190_quoted_depends_on_payer_has_other_supply_document_quoting_supplier_abn_at_payment :
+    (taa_12_190_quoted false false = false) ∧
+      taa_12_190_quoted false true = true := by constructor <;> rfl
+theorem taa_12_190_quoted_rejecting_assignment :
+    taa_12_190_quoted false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2A) permits a correctly quoted agent ABN for a supply through that agent.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_agent_quoted (supply_made_or_proposed_through_agent agent_invoice_given_relates_and_quotes_correct_abn_at_payment payer_has_other_supply_document_quoting_agent_abn_at_payment : Bool) : Bool :=
+  (supply_made_or_proposed_through_agent && (agent_invoice_given_relates_and_quotes_correct_abn_at_payment || payer_has_other_supply_document_quoting_agent_abn_at_payment))
+theorem taa_12_190_agent_quoted_satisfying_assignment :
+    taa_12_190_agent_quoted true false true = true := rfl
+theorem taa_12_190_agent_quoted_depends_on_supply_made_or_proposed_through_agent :
+    (taa_12_190_agent_quoted false false true = false) ∧
+      taa_12_190_agent_quoted true false true = true := by constructor <;> rfl
+theorem taa_12_190_agent_quoted_depends_on_agent_invoice_given_relates_and_quotes_correct_abn_at_payment :
+    (taa_12_190_agent_quoted true false false = false) ∧
+      taa_12_190_agent_quoted true true false = true := by constructor <;> rfl
+theorem taa_12_190_agent_quoted_depends_on_payer_has_other_supply_document_quoting_agent_abn_at_payment :
+    (taa_12_190_agent_quoted true false false = false) ∧
+      taa_12_190_agent_quoted true false true = true := by constructor <;> rfl
+theorem taa_12_190_agent_quoted_rejecting_assignment :
+    taa_12_190_agent_quoted false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) protects a payer with a purported supplier ABN and no reasonable grounds for either defect.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_apparent (supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment supplier_has_no_abn document_does_not_in_fact_quote_supplier_abn no_reasonable_grounds_to_believe_supplier_abn_absent no_reasonable_grounds_to_believe_supplier_document_incorrect : Bool) : Bool :=
+  ((supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment || payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment) && (supplier_has_no_abn || document_does_not_in_fact_quote_supplier_abn) && no_reasonable_grounds_to_believe_supplier_abn_absent && no_reasonable_grounds_to_believe_supplier_document_incorrect)
+theorem taa_12_190_apparent_satisfying_assignment :
+    taa_12_190_apparent false true false true true true = true := rfl
+theorem taa_12_190_apparent_depends_on_supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment :
+    (taa_12_190_apparent false false false true true true = false) ∧
+      taa_12_190_apparent true false false true true true = true := by constructor <;> rfl
+theorem taa_12_190_apparent_depends_on_payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment :
+    (taa_12_190_apparent false false false true true true = false) ∧
+      taa_12_190_apparent false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_apparent_depends_on_supplier_has_no_abn :
+    (taa_12_190_apparent false true false false true true = false) ∧
+      taa_12_190_apparent false true true false true true = true := by constructor <;> rfl
+theorem taa_12_190_apparent_depends_on_document_does_not_in_fact_quote_supplier_abn :
+    (taa_12_190_apparent false true false false true true = false) ∧
+      taa_12_190_apparent false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_apparent_depends_on_no_reasonable_grounds_to_believe_supplier_abn_absent :
+    (taa_12_190_apparent false true false true false true = false) ∧
+      taa_12_190_apparent false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_apparent_depends_on_no_reasonable_grounds_to_believe_supplier_document_incorrect :
+    (taa_12_190_apparent false true false true true false = false) ∧
+      taa_12_190_apparent false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_apparent_rejecting_assignment :
+    taa_12_190_apparent false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3A) applies the apparent-quotation protection to the agent where the supply is through an agent.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_agent_apparent (supply_made_or_proposed_through_agent agent_invoice_given_relates_and_purports_to_quote_abn_at_payment payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment agent_has_no_abn document_does_not_in_fact_quote_agent_abn no_reasonable_grounds_to_believe_agent_abn_absent no_reasonable_grounds_to_believe_agent_document_incorrect : Bool) : Bool :=
+  (supply_made_or_proposed_through_agent && (agent_invoice_given_relates_and_purports_to_quote_abn_at_payment || payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment) && (agent_has_no_abn || document_does_not_in_fact_quote_agent_abn) && no_reasonable_grounds_to_believe_agent_abn_absent && no_reasonable_grounds_to_believe_agent_document_incorrect)
+theorem taa_12_190_agent_apparent_satisfying_assignment :
+    taa_12_190_agent_apparent true false true false true true true = true := rfl
+theorem taa_12_190_agent_apparent_depends_on_supply_made_or_proposed_through_agent :
+    (taa_12_190_agent_apparent false false true false true true true = false) ∧
+      taa_12_190_agent_apparent true false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_agent_apparent_depends_on_agent_invoice_given_relates_and_purports_to_quote_abn_at_payment :
+    (taa_12_190_agent_apparent true false false false true true true = false) ∧
+      taa_12_190_agent_apparent true true false false true true true = true := by constructor <;> rfl
+theorem taa_12_190_agent_apparent_depends_on_payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment :
+    (taa_12_190_agent_apparent true false false false true true true = false) ∧
+      taa_12_190_agent_apparent true false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_agent_apparent_depends_on_agent_has_no_abn :
+    (taa_12_190_agent_apparent true false true false false true true = false) ∧
+      taa_12_190_agent_apparent true false true true false true true = true := by constructor <;> rfl
+theorem taa_12_190_agent_apparent_depends_on_document_does_not_in_fact_quote_agent_abn :
+    (taa_12_190_agent_apparent true false true false false true true = false) ∧
+      taa_12_190_agent_apparent true false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_agent_apparent_depends_on_no_reasonable_grounds_to_believe_agent_abn_absent :
+    (taa_12_190_agent_apparent true false true false true false true = false) ∧
+      taa_12_190_agent_apparent true false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_agent_apparent_depends_on_no_reasonable_grounds_to_believe_agent_document_incorrect :
+    (taa_12_190_agent_apparent true false true false true true false = false) ∧
+      taa_12_190_agent_apparent true false true false true true true = true := by constructor <;> rfl
+theorem taa_12_190_agent_apparent_rejecting_assignment :
+    taa_12_190_agent_apparent false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) provides alternative exceptions. For the threshold, aggregate all actual or proposed payments for the supply, excluding GST, and compare with $50 or the specified higher amount.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_payment_exceptions (payment_outside_payer_australian_enterprise aggregate_excluding_gst_at_or_below_applicable_threshold supply_as_state_or_territory_local_governing_body_member supply_wholly_input_taxed : Bool) : Bool :=
+  (payment_outside_payer_australian_enterprise || aggregate_excluding_gst_at_or_below_applicable_threshold || supply_as_state_or_territory_local_governing_body_member || supply_wholly_input_taxed)
+theorem taa_12_190_payment_exceptions_satisfying_assignment :
+    taa_12_190_payment_exceptions false false false true = true := rfl
+theorem taa_12_190_payment_exceptions_depends_on_payment_outside_payer_australian_enterprise :
+    (taa_12_190_payment_exceptions false false false false = false) ∧
+      taa_12_190_payment_exceptions true false false false = true := by constructor <;> rfl
+theorem taa_12_190_payment_exceptions_depends_on_aggregate_excluding_gst_at_or_below_applicable_threshold :
+    (taa_12_190_payment_exceptions false false false false = false) ∧
+      taa_12_190_payment_exceptions false true false false = true := by constructor <;> rfl
+theorem taa_12_190_payment_exceptions_depends_on_supply_as_state_or_territory_local_governing_body_member :
+    (taa_12_190_payment_exceptions false false false false = false) ∧
+      taa_12_190_payment_exceptions false false true false = true := by constructor <;> rfl
+theorem taa_12_190_payment_exceptions_depends_on_supply_wholly_input_taxed :
+    (taa_12_190_payment_exceptions false false false false = false) ∧
+      taa_12_190_payment_exceptions false false false true = true := by constructor <;> rfl
+theorem taa_12_190_payment_exceptions_rejecting_assignment :
+    taa_12_190_payment_exceptions false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (5) includes actual and specified counterfactual investment and closely held trust withholding coverage.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_other_withholding (covered_by_12_140_or_145 would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation would_be_covered_by_12_140_or_145_but_for_160_165_170 covered_by_12_175_or_180 would_be_covered_by_12_175_or_180_without_tfn_quotation would_be_covered_by_12_175_or_180_but_for_185 : Bool) : Bool :=
+  (covered_by_12_140_or_145 || would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation || would_be_covered_by_12_140_or_145_but_for_160_165_170 || covered_by_12_175_or_180 || would_be_covered_by_12_175_or_180_without_tfn_quotation || would_be_covered_by_12_175_or_180_but_for_185)
+theorem taa_12_190_other_withholding_satisfying_assignment :
+    taa_12_190_other_withholding false false false false false true = true := rfl
+theorem taa_12_190_other_withholding_depends_on_covered_by_12_140_or_145 :
+    (taa_12_190_other_withholding false false false false false false = false) ∧
+      taa_12_190_other_withholding true false false false false false = true := by constructor <;> rfl
+theorem taa_12_190_other_withholding_depends_on_would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation :
+    (taa_12_190_other_withholding false false false false false false = false) ∧
+      taa_12_190_other_withholding false true false false false false = true := by constructor <;> rfl
+theorem taa_12_190_other_withholding_depends_on_would_be_covered_by_12_140_or_145_but_for_160_165_170 :
+    (taa_12_190_other_withholding false false false false false false = false) ∧
+      taa_12_190_other_withholding false false true false false false = true := by constructor <;> rfl
+theorem taa_12_190_other_withholding_depends_on_covered_by_12_175_or_180 :
+    (taa_12_190_other_withholding false false false false false false = false) ∧
+      taa_12_190_other_withholding false false false true false false = true := by constructor <;> rfl
+theorem taa_12_190_other_withholding_depends_on_would_be_covered_by_12_175_or_180_without_tfn_quotation :
+    (taa_12_190_other_withholding false false false false false false = false) ∧
+      taa_12_190_other_withholding false false false false true false = true := by constructor <;> rfl
+theorem taa_12_190_other_withholding_depends_on_would_be_covered_by_12_175_or_180_but_for_185 :
+    (taa_12_190_other_withholding false false false false false false = false) ∧
+      taa_12_190_other_withholding false false false false false true = true := by constructor <;> rfl
+theorem taa_12_190_other_withholding_rejecting_assignment :
+    taa_12_190_other_withholding false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (6) requires an individual’s written statement by payment and no reasonable grounds for material falsity or misleading content.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_private (supplier_is_individual written_statement_given_at_payment statement_supply_from_private_recreation_or_hobby statement_supply_wholly_private_or_domestic no_reasonable_grounds_statement_false_or_misleading_in_material_particular : Bool) : Bool :=
+  (supplier_is_individual && written_statement_given_at_payment && (statement_supply_from_private_recreation_or_hobby || statement_supply_wholly_private_or_domestic) && no_reasonable_grounds_statement_false_or_misleading_in_material_particular)
+theorem taa_12_190_private_satisfying_assignment :
+    taa_12_190_private true true false true true = true := rfl
+theorem taa_12_190_private_depends_on_supplier_is_individual :
+    (taa_12_190_private false true false true true = false) ∧
+      taa_12_190_private true true false true true = true := by constructor <;> rfl
+theorem taa_12_190_private_depends_on_written_statement_given_at_payment :
+    (taa_12_190_private true false false true true = false) ∧
+      taa_12_190_private true true false true true = true := by constructor <;> rfl
+theorem taa_12_190_private_depends_on_statement_supply_from_private_recreation_or_hobby :
+    (taa_12_190_private true true false false true = false) ∧
+      taa_12_190_private true true true false true = true := by constructor <;> rfl
+theorem taa_12_190_private_depends_on_statement_supply_wholly_private_or_domestic :
+    (taa_12_190_private true true false false true = false) ∧
+      taa_12_190_private true true false true true = true := by constructor <;> rfl
+theorem taa_12_190_private_depends_on_no_reasonable_grounds_statement_false_or_misleading_in_material_particular :
+    (taa_12_190_private true true false true false = false) ∧
+      taa_12_190_private true true false true true = true := by constructor <;> rfl
+theorem taa_12_190_private_rejecting_assignment :
+    taa_12_190_private false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (7) disregards parts of Australia outside the indirect tax zone when assessing where the enterprise is carried on.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558. -/
+def taa_12_190_zone (enterprise_carried_on_in_australia relevant_part_within_indirect_tax_zone : Bool) : Bool :=
+  (enterprise_carried_on_in_australia && relevant_part_within_indirect_tax_zone)
+theorem taa_12_190_zone_satisfying_assignment :
+    taa_12_190_zone true true = true := rfl
+theorem taa_12_190_zone_depends_on_enterprise_carried_on_in_australia :
+    (taa_12_190_zone false true = false) ∧
+      taa_12_190_zone true true = true := by constructor <;> rfl
+theorem taa_12_190_zone_depends_on_relevant_part_within_indirect_tax_zone :
+    (taa_12_190_zone true false = false) ∧
+      taa_12_190_zone true true = true := by constructor <;> rfl
+theorem taa_12_190_zone_rejecting_assignment :
+    taa_12_190_zone false false = false := rfl
+
 def taa_12_1_exempt_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -1740,5 +1968,113 @@ theorem taa_12_5_subdivision_fb_priority_input_assignments_are_distinct : (boole
 theorem taa_12_5_subdivision_fb_priority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem taa_12_5_subdivision_fb_priority_truth_table_true_count : booleanTrueCount taa_12_5_subdivision_fb_priority_truth_table = 1 := by decide
 theorem taa_12_5_subdivision_fb_priority_truth_table_false_count : booleanFalseCount taa_12_5_subdivision_fb_priority_truth_table = 3 := by decide
+
+def taa_12_190_withhold_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [payer_pays_another_entity, supply_made_or_proposed_to_payer, supply_in_course_or_furtherance_of_supplier_enterprise, supplier_enterprise_carried_on_in_australia_for_section, applicable_section_12_190_exception] =>
+        taa_12_190_withhold payer_pays_another_entity supply_made_or_proposed_to_payer supply_in_course_or_furtherance_of_supplier_enterprise supplier_enterprise_carried_on_in_australia_for_section applicable_section_12_190_exception
+    | _ => false)
+theorem taa_12_190_withhold_truth_table_row_count : taa_12_190_withhold_truth_table.length = 32 := by simp [taa_12_190_withhold_truth_table, booleanAssignments_length]
+theorem taa_12_190_withhold_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem taa_12_190_withhold_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem taa_12_190_withhold_truth_table_true_count : booleanTrueCount taa_12_190_withhold_truth_table = 1 := by decide
+theorem taa_12_190_withhold_truth_table_false_count : booleanFalseCount taa_12_190_withhold_truth_table = 31 := by decide
+
+def taa_12_190_quoted_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplier_invoice_given_relates_and_quotes_correct_abn_at_payment, payer_has_other_supply_document_quoting_supplier_abn_at_payment] =>
+        taa_12_190_quoted supplier_invoice_given_relates_and_quotes_correct_abn_at_payment payer_has_other_supply_document_quoting_supplier_abn_at_payment
+    | _ => false)
+theorem taa_12_190_quoted_truth_table_row_count : taa_12_190_quoted_truth_table.length = 4 := by simp [taa_12_190_quoted_truth_table, booleanAssignments_length]
+theorem taa_12_190_quoted_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_190_quoted_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_190_quoted_truth_table_true_count : booleanTrueCount taa_12_190_quoted_truth_table = 3 := by decide
+theorem taa_12_190_quoted_truth_table_false_count : booleanFalseCount taa_12_190_quoted_truth_table = 1 := by decide
+
+def taa_12_190_agent_quoted_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supply_made_or_proposed_through_agent, agent_invoice_given_relates_and_quotes_correct_abn_at_payment, payer_has_other_supply_document_quoting_agent_abn_at_payment] =>
+        taa_12_190_agent_quoted supply_made_or_proposed_through_agent agent_invoice_given_relates_and_quotes_correct_abn_at_payment payer_has_other_supply_document_quoting_agent_abn_at_payment
+    | _ => false)
+theorem taa_12_190_agent_quoted_truth_table_row_count : taa_12_190_agent_quoted_truth_table.length = 8 := by simp [taa_12_190_agent_quoted_truth_table, booleanAssignments_length]
+theorem taa_12_190_agent_quoted_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_190_agent_quoted_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_190_agent_quoted_truth_table_true_count : booleanTrueCount taa_12_190_agent_quoted_truth_table = 3 := by decide
+theorem taa_12_190_agent_quoted_truth_table_false_count : booleanFalseCount taa_12_190_agent_quoted_truth_table = 5 := by decide
+
+def taa_12_190_apparent_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment, payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment, supplier_has_no_abn, document_does_not_in_fact_quote_supplier_abn, no_reasonable_grounds_to_believe_supplier_abn_absent, no_reasonable_grounds_to_believe_supplier_document_incorrect] =>
+        taa_12_190_apparent supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment supplier_has_no_abn document_does_not_in_fact_quote_supplier_abn no_reasonable_grounds_to_believe_supplier_abn_absent no_reasonable_grounds_to_believe_supplier_document_incorrect
+    | _ => false)
+theorem taa_12_190_apparent_truth_table_row_count : taa_12_190_apparent_truth_table.length = 64 := by simp [taa_12_190_apparent_truth_table, booleanAssignments_length]
+theorem taa_12_190_apparent_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem taa_12_190_apparent_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem taa_12_190_apparent_truth_table_true_count : booleanTrueCount taa_12_190_apparent_truth_table = 9 := by decide
+theorem taa_12_190_apparent_truth_table_false_count : booleanFalseCount taa_12_190_apparent_truth_table = 55 := by decide
+
+def taa_12_190_agent_apparent_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [supply_made_or_proposed_through_agent, agent_invoice_given_relates_and_purports_to_quote_abn_at_payment, payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment, agent_has_no_abn, document_does_not_in_fact_quote_agent_abn, no_reasonable_grounds_to_believe_agent_abn_absent, no_reasonable_grounds_to_believe_agent_document_incorrect] =>
+        taa_12_190_agent_apparent supply_made_or_proposed_through_agent agent_invoice_given_relates_and_purports_to_quote_abn_at_payment payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment agent_has_no_abn document_does_not_in_fact_quote_agent_abn no_reasonable_grounds_to_believe_agent_abn_absent no_reasonable_grounds_to_believe_agent_document_incorrect
+    | _ => false)
+theorem taa_12_190_agent_apparent_truth_table_row_count : taa_12_190_agent_apparent_truth_table.length = 128 := by simp [taa_12_190_agent_apparent_truth_table, booleanAssignments_length]
+theorem taa_12_190_agent_apparent_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem taa_12_190_agent_apparent_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem taa_12_190_agent_apparent_truth_table_true_count : booleanTrueCount taa_12_190_agent_apparent_truth_table = 9 := by decide
+theorem taa_12_190_agent_apparent_truth_table_false_count : booleanFalseCount taa_12_190_agent_apparent_truth_table = 119 := by decide
+
+def taa_12_190_payment_exceptions_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [payment_outside_payer_australian_enterprise, aggregate_excluding_gst_at_or_below_applicable_threshold, supply_as_state_or_territory_local_governing_body_member, supply_wholly_input_taxed] =>
+        taa_12_190_payment_exceptions payment_outside_payer_australian_enterprise aggregate_excluding_gst_at_or_below_applicable_threshold supply_as_state_or_territory_local_governing_body_member supply_wholly_input_taxed
+    | _ => false)
+theorem taa_12_190_payment_exceptions_truth_table_row_count : taa_12_190_payment_exceptions_truth_table.length = 16 := by simp [taa_12_190_payment_exceptions_truth_table, booleanAssignments_length]
+theorem taa_12_190_payment_exceptions_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_190_payment_exceptions_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_190_payment_exceptions_truth_table_true_count : booleanTrueCount taa_12_190_payment_exceptions_truth_table = 15 := by decide
+theorem taa_12_190_payment_exceptions_truth_table_false_count : booleanFalseCount taa_12_190_payment_exceptions_truth_table = 1 := by decide
+
+def taa_12_190_other_withholding_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [covered_by_12_140_or_145, would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation, would_be_covered_by_12_140_or_145_but_for_160_165_170, covered_by_12_175_or_180, would_be_covered_by_12_175_or_180_without_tfn_quotation, would_be_covered_by_12_175_or_180_but_for_185] =>
+        taa_12_190_other_withholding covered_by_12_140_or_145 would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation would_be_covered_by_12_140_or_145_but_for_160_165_170 covered_by_12_175_or_180 would_be_covered_by_12_175_or_180_without_tfn_quotation would_be_covered_by_12_175_or_180_but_for_185
+    | _ => false)
+theorem taa_12_190_other_withholding_truth_table_row_count : taa_12_190_other_withholding_truth_table.length = 64 := by simp [taa_12_190_other_withholding_truth_table, booleanAssignments_length]
+theorem taa_12_190_other_withholding_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem taa_12_190_other_withholding_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem taa_12_190_other_withholding_truth_table_true_count : booleanTrueCount taa_12_190_other_withholding_truth_table = 63 := by decide
+theorem taa_12_190_other_withholding_truth_table_false_count : booleanFalseCount taa_12_190_other_withholding_truth_table = 1 := by decide
+
+def taa_12_190_private_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [supplier_is_individual, written_statement_given_at_payment, statement_supply_from_private_recreation_or_hobby, statement_supply_wholly_private_or_domestic, no_reasonable_grounds_statement_false_or_misleading_in_material_particular] =>
+        taa_12_190_private supplier_is_individual written_statement_given_at_payment statement_supply_from_private_recreation_or_hobby statement_supply_wholly_private_or_domestic no_reasonable_grounds_statement_false_or_misleading_in_material_particular
+    | _ => false)
+theorem taa_12_190_private_truth_table_row_count : taa_12_190_private_truth_table.length = 32 := by simp [taa_12_190_private_truth_table, booleanAssignments_length]
+theorem taa_12_190_private_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem taa_12_190_private_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem taa_12_190_private_truth_table_true_count : booleanTrueCount taa_12_190_private_truth_table = 3 := by decide
+theorem taa_12_190_private_truth_table_false_count : booleanFalseCount taa_12_190_private_truth_table = 29 := by decide
+
+def taa_12_190_zone_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enterprise_carried_on_in_australia, relevant_part_within_indirect_tax_zone] =>
+        taa_12_190_zone enterprise_carried_on_in_australia relevant_part_within_indirect_tax_zone
+    | _ => false)
+theorem taa_12_190_zone_truth_table_row_count : taa_12_190_zone_truth_table.length = 4 := by simp [taa_12_190_zone_truth_table, booleanAssignments_length]
+theorem taa_12_190_zone_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_190_zone_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_190_zone_truth_table_true_count : booleanTrueCount taa_12_190_zone_truth_table = 1 := by decide
+theorem taa_12_190_zone_truth_table_false_count : booleanFalseCount taa_12_190_zone_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "4ac00ec9a225691bcd5e292fcb627a17dac5231ba55fb8cab3d47754c92dbdcc",
+  "scenarios_sha256": "c7d0ea09f2507a86f6b70559f056dd4f2e2eab36a3cc04886725386e5483cf0f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8495,6 +8495,81 @@
           "source_key": "taxation-administration-act-1953",
           "provision": "12-185",
           "sha256": "b02aac00cb5c9c71b2d4b69a0517d26aa37866c36dd8b8dedff9e60924a32c95"
+        }
+      ]
+    },
+    {
+      "id": "taa-abn-quoted-excludes-duty",
+      "interpretation": "The selected subsection 12-190 exception excludes the subsection (1) duty on the same payment.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 48,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_190_quoted",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-190",
+          "sha256": "fcfef5f727a901d2401424fdd0c767d7f18a4e62e53436483e6bb9a0e8c3f25a"
+        },
+        {
+          "id": "taa_12_190_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-190",
+          "sha256": "b8fcd5b11112ec7d659f84192af4a82eb9a9bc72e26a50dd1d2293c1a58944b2"
+        }
+      ]
+    },
+    {
+      "id": "taa-abn-agent_apparent-excludes-duty",
+      "interpretation": "The selected subsection 12-190 exception excludes the subsection (1) duty on the same payment.",
+      "expect": "disjoint",
+      "assignments": 2048,
+      "enabled": 119,
+      "barred": 144,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_190_agent_apparent",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-190",
+          "sha256": "5130ce7d2d4e8fcaaaab01d39a4c76c44d7a1691714e59600f85c69235aa32bd"
+        },
+        {
+          "id": "taa_12_190_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-190",
+          "sha256": "b8fcd5b11112ec7d659f84192af4a82eb9a9bc72e26a50dd1d2293c1a58944b2"
+        }
+      ]
+    },
+    {
+      "id": "taa-abn-other_withholding-excludes-duty",
+      "interpretation": "The selected subsection 12-190 exception excludes the subsection (1) duty on the same payment.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 1,
+      "barred": 1008,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_190_other_withholding",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-190",
+          "sha256": "d28736425c930b8fa664a62de4de234171ecf851ae987c3c3248f95318e5a7e8"
+        },
+        {
+          "id": "taa_12_190_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-190",
+          "sha256": "b8fcd5b11112ec7d659f84192af4a82eb9a9bc72e26a50dd1d2293c1a58944b2"
         }
       ]
     }

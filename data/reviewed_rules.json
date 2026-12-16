@@ -113085,6 +113085,354 @@
       "excerpt_sha256": "8a422aef75f4be75e1360143b9db41b5b32185544eacfe30221e2a3bb074c2f1",
       "reviewed_on": "2026-12-17",
       "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ A — General rules / section 12-5 What to do if more than one provision requires a withholding / subsection (3)"
+    },
+    {
+      "id": "taa_12_190_withhold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires a payment for the supplier’s Australian enterprise supply and no applicable exception. Section 12-190(7) limits the Australian location.",
+      "boolean_inputs": [
+        "payer_pays_another_entity",
+        "supply_made_or_proposed_to_payer",
+        "supply_in_course_or_furtherance_of_supplier_enterprise",
+        "supplier_enterprise_carried_on_in_australia_for_section",
+        "applicable_section_12_190_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payer_pays_another_entity"
+          },
+          {
+            "var": "supply_made_or_proposed_to_payer"
+          },
+          {
+            "var": "supply_in_course_or_furtherance_of_supplier_enterprise"
+          },
+          {
+            "var": "supplier_enterprise_carried_on_in_australia_for_section"
+          },
+          {
+            "not": {
+              "var": "applicable_section_12_190_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (1)"
+    },
+    {
+      "id": "taa_12_190_quoted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) allows a related invoice or other document correctly quoting the supplier’s ABN at payment.",
+      "boolean_inputs": [
+        "supplier_invoice_given_relates_and_quotes_correct_abn_at_payment",
+        "payer_has_other_supply_document_quoting_supplier_abn_at_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "supplier_invoice_given_relates_and_quotes_correct_abn_at_payment"
+          },
+          {
+            "var": "payer_has_other_supply_document_quoting_supplier_abn_at_payment"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (2)"
+    },
+    {
+      "id": "taa_12_190_agent_quoted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2A) permits a correctly quoted agent ABN for a supply through that agent.",
+      "boolean_inputs": [
+        "supply_made_or_proposed_through_agent",
+        "agent_invoice_given_relates_and_quotes_correct_abn_at_payment",
+        "payer_has_other_supply_document_quoting_agent_abn_at_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply_made_or_proposed_through_agent"
+          },
+          {
+            "or": [
+              {
+                "var": "agent_invoice_given_relates_and_quotes_correct_abn_at_payment"
+              },
+              {
+                "var": "payer_has_other_supply_document_quoting_agent_abn_at_payment"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (2A)"
+    },
+    {
+      "id": "taa_12_190_apparent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) protects a payer with a purported supplier ABN and no reasonable grounds for either defect.",
+      "boolean_inputs": [
+        "supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment",
+        "payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment",
+        "supplier_has_no_abn",
+        "document_does_not_in_fact_quote_supplier_abn",
+        "no_reasonable_grounds_to_believe_supplier_abn_absent",
+        "no_reasonable_grounds_to_believe_supplier_document_incorrect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment"
+              },
+              {
+                "var": "payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "supplier_has_no_abn"
+              },
+              {
+                "var": "document_does_not_in_fact_quote_supplier_abn"
+              }
+            ]
+          },
+          {
+            "var": "no_reasonable_grounds_to_believe_supplier_abn_absent"
+          },
+          {
+            "var": "no_reasonable_grounds_to_believe_supplier_document_incorrect"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (3)"
+    },
+    {
+      "id": "taa_12_190_agent_apparent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3A) applies the apparent-quotation protection to the agent where the supply is through an agent.",
+      "boolean_inputs": [
+        "supply_made_or_proposed_through_agent",
+        "agent_invoice_given_relates_and_purports_to_quote_abn_at_payment",
+        "payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment",
+        "agent_has_no_abn",
+        "document_does_not_in_fact_quote_agent_abn",
+        "no_reasonable_grounds_to_believe_agent_abn_absent",
+        "no_reasonable_grounds_to_believe_agent_document_incorrect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply_made_or_proposed_through_agent"
+          },
+          {
+            "or": [
+              {
+                "var": "agent_invoice_given_relates_and_purports_to_quote_abn_at_payment"
+              },
+              {
+                "var": "payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "agent_has_no_abn"
+              },
+              {
+                "var": "document_does_not_in_fact_quote_agent_abn"
+              }
+            ]
+          },
+          {
+            "var": "no_reasonable_grounds_to_believe_agent_abn_absent"
+          },
+          {
+            "var": "no_reasonable_grounds_to_believe_agent_document_incorrect"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (3A)"
+    },
+    {
+      "id": "taa_12_190_payment_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) provides alternative exceptions. For the threshold, aggregate all actual or proposed payments for the supply, excluding GST, and compare with $50 or the specified higher amount.",
+      "boolean_inputs": [
+        "payment_outside_payer_australian_enterprise",
+        "aggregate_excluding_gst_at_or_below_applicable_threshold",
+        "supply_as_state_or_territory_local_governing_body_member",
+        "supply_wholly_input_taxed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "payment_outside_payer_australian_enterprise"
+          },
+          {
+            "var": "aggregate_excluding_gst_at_or_below_applicable_threshold"
+          },
+          {
+            "var": "supply_as_state_or_territory_local_governing_body_member"
+          },
+          {
+            "var": "supply_wholly_input_taxed"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (4)"
+    },
+    {
+      "id": "taa_12_190_other_withholding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) includes actual and specified counterfactual investment and closely held trust withholding coverage.",
+      "boolean_inputs": [
+        "covered_by_12_140_or_145",
+        "would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation",
+        "would_be_covered_by_12_140_or_145_but_for_160_165_170",
+        "covered_by_12_175_or_180",
+        "would_be_covered_by_12_175_or_180_without_tfn_quotation",
+        "would_be_covered_by_12_175_or_180_but_for_185"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "covered_by_12_140_or_145"
+          },
+          {
+            "var": "would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation"
+          },
+          {
+            "var": "would_be_covered_by_12_140_or_145_but_for_160_165_170"
+          },
+          {
+            "var": "covered_by_12_175_or_180"
+          },
+          {
+            "var": "would_be_covered_by_12_175_or_180_without_tfn_quotation"
+          },
+          {
+            "var": "would_be_covered_by_12_175_or_180_but_for_185"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (5)"
+    },
+    {
+      "id": "taa_12_190_private",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) requires an individual’s written statement by payment and no reasonable grounds for material falsity or misleading content.",
+      "boolean_inputs": [
+        "supplier_is_individual",
+        "written_statement_given_at_payment",
+        "statement_supply_from_private_recreation_or_hobby",
+        "statement_supply_wholly_private_or_domestic",
+        "no_reasonable_grounds_statement_false_or_misleading_in_material_particular"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_is_individual"
+          },
+          {
+            "var": "written_statement_given_at_payment"
+          },
+          {
+            "or": [
+              {
+                "var": "statement_supply_from_private_recreation_or_hobby"
+              },
+              {
+                "var": "statement_supply_wholly_private_or_domestic"
+              }
+            ]
+          },
+          {
+            "var": "no_reasonable_grounds_statement_false_or_misleading_in_material_particular"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (6)"
+    },
+    {
+      "id": "taa_12_190_zone",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) disregards parts of Australia outside the indirect tax zone when assessing where the enterprise is carried on.",
+      "boolean_inputs": [
+        "enterprise_carried_on_in_australia",
+        "relevant_part_within_indirect_tax_zone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enterprise_carried_on_in_australia"
+          },
+          {
+            "var": "relevant_part_within_indirect_tax_zone"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-190",
+      "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN / subsection (7)"
     }
   ]
 }

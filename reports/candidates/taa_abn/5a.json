@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T21:59:58.026298+00:00",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-190",
+  "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+  "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN",
+  "extractor_version": 5,
+  "provision_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+  "focus": "5(a)",
+  "focus_span": {
+    "start": 3494,
+    "end": 3651,
+    "sha256": "0738bf3300df19009bf09947032634fd0f43b8e214b3b49f6940fe81d56f01a0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify whether the payment is covered by the withholding provisions named in this paragraph.",
+  "usage": {
+    "elapsed_ms": 2061.35,
+    "prompt_sha256": "6d139216235208d3fc5f22f40ca427d29181de83a8335d3553313a9d774b98f4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 525,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 130906137
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1486.94,
+        "prompt_sha256": "62242fdc7d34fa0f490a9e70004db4dd2c6238586886ce012ea9fcf587f52893",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 383,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 118,
+        "load_duration_ns": 129179821
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2061.35,
+        "prompt_sha256": "6d139216235208d3fc5f22f40ca427d29181de83a8335d3553313a9d774b98f4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 525,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 130906137
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_covered_by_withholding_provisions",
+    "meaning": "true means the payment is subject to PAYG withholding as defined in the section.",
+    "inputs": [
+      "notice_given",
+      "tax_file_number_quoted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "tax_file_number_quoted",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "tax_file_number_quoted",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the conditions in section 12-140 or 12-145 are not modeled",
+      "the withholding provisions in this paragraph are not fully described",
+      "the relationship between notice_given and tax_file_number_quoted is not explicitly defined in the source"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "not": {
+              "var": "tax_file_number_quoted"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "var": "tax_file_number_quoted"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3494,
+    "end": 3650,
+    "sha256": "340d0a2b2fc3304782fe2b15d35975517914731723cc7b1264baa0e0c1924be3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 2,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,379 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-190",
+  "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+  "provision_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-190(5)": {
+      "start": 3417,
+      "end": 4371,
+      "sha256": "535984d198428bd2ef38f5e113fa13d2f855955f2978fe5868fe09ad07a53345"
+    },
+    "12-190(1)": {
+      "start": 38,
+      "end": 407,
+      "sha256": "a9459408e98fa1042eac09f1b33a6bf596bf8e4b87d17e80259faa3b57642ae2"
+    },
+    "12-190(3A)": {
+      "start": 1829,
+      "end": 2532,
+      "sha256": "ded8931ff623211d7d40b6097a0a1c365cddc82c7444771184fc24dfb6487066"
+    },
+    "12-190(6)": {
+      "start": 4371,
+      "end": 4916,
+      "sha256": "6af3fe43a26012cfbe0e9888df9070259b17f5f9c9410cfb087dccefb59bb839"
+    },
+    "12-190(2A)": {
+      "start": 729,
+      "end": 1190,
+      "sha256": "cfc72a1dbdfad6a8ebbd30a26f76aaf0a3f6bd85007edf8b6b171ebe089b10cb"
+    },
+    "12-190(7)": {
+      "start": 4916,
+      "end": 5352,
+      "sha256": "c2bf5f16c470004198e43e0d3a6603a12991933633661db4da93e65f29191f24"
+    },
+    "12-190(3)": {
+      "start": 1190,
+      "end": 1829,
+      "sha256": "a0fa11ec79128c77f635997fa7ca5998d32e180fa0c8c8c7aa9625aee03ffa48"
+    },
+    "12-190(2)": {
+      "start": 407,
+      "end": 729,
+      "sha256": "c8eecf11d4b163a39a8af04bf770a92d2f288dfa1a37712d1c8163a11fca5a59"
+    },
+    "12-190(4)": {
+      "start": 2532,
+      "end": 3417,
+      "sha256": "80a54fbdad48f6703f46718b6304b25f1f0bb85f0b190ea8e32c970d068a5d4d"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_190_withhold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "payer_pays_another_entity",
+        "supply_made_or_proposed_to_payer",
+        "supply_in_course_or_furtherance_of_supplier_enterprise",
+        "supplier_enterprise_carried_on_in_australia_for_section",
+        "applicable_section_12_190_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payer_pays_another_entity"
+          },
+          {
+            "var": "supply_made_or_proposed_to_payer"
+          },
+          {
+            "var": "supply_in_course_or_furtherance_of_supplier_enterprise"
+          },
+          {
+            "var": "supplier_enterprise_carried_on_in_australia_for_section"
+          },
+          {
+            "not": {
+              "var": "applicable_section_12_190_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires a payment for the supplier’s Australian enterprise supply and no applicable exception. Section 12-190(7) limits the Australian location.",
+      "passage_ids": [
+        "12-190(1)"
+      ]
+    },
+    {
+      "id": "taa_12_190_quoted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "supplier_invoice_given_relates_and_quotes_correct_abn_at_payment",
+        "payer_has_other_supply_document_quoting_supplier_abn_at_payment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "supplier_invoice_given_relates_and_quotes_correct_abn_at_payment"
+          },
+          {
+            "var": "payer_has_other_supply_document_quoting_supplier_abn_at_payment"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) allows a related invoice or other document correctly quoting the supplier’s ABN at payment.",
+      "passage_ids": [
+        "12-190(2)"
+      ]
+    },
+    {
+      "id": "taa_12_190_agent_quoted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "supply_made_or_proposed_through_agent",
+        "agent_invoice_given_relates_and_quotes_correct_abn_at_payment",
+        "payer_has_other_supply_document_quoting_agent_abn_at_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply_made_or_proposed_through_agent"
+          },
+          {
+            "or": [
+              {
+                "var": "agent_invoice_given_relates_and_quotes_correct_abn_at_payment"
+              },
+              {
+                "var": "payer_has_other_supply_document_quoting_agent_abn_at_payment"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2A) permits a correctly quoted agent ABN for a supply through that agent.",
+      "passage_ids": [
+        "12-190(2A)"
+      ]
+    },
+    {
+      "id": "taa_12_190_apparent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment",
+        "payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment",
+        "supplier_has_no_abn",
+        "document_does_not_in_fact_quote_supplier_abn",
+        "no_reasonable_grounds_to_believe_supplier_abn_absent",
+        "no_reasonable_grounds_to_believe_supplier_document_incorrect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "supplier_invoice_given_relates_and_purports_to_quote_abn_at_payment"
+              },
+              {
+                "var": "payer_has_other_supply_document_purporting_to_quote_supplier_abn_at_payment"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "supplier_has_no_abn"
+              },
+              {
+                "var": "document_does_not_in_fact_quote_supplier_abn"
+              }
+            ]
+          },
+          {
+            "var": "no_reasonable_grounds_to_believe_supplier_abn_absent"
+          },
+          {
+            "var": "no_reasonable_grounds_to_believe_supplier_document_incorrect"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) protects a payer with a purported supplier ABN and no reasonable grounds for either defect.",
+      "passage_ids": [
+        "12-190(3)"
+      ]
+    },
+    {
+      "id": "taa_12_190_agent_apparent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "supply_made_or_proposed_through_agent",
+        "agent_invoice_given_relates_and_purports_to_quote_abn_at_payment",
+        "payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment",
+        "agent_has_no_abn",
+        "document_does_not_in_fact_quote_agent_abn",
+        "no_reasonable_grounds_to_believe_agent_abn_absent",
+        "no_reasonable_grounds_to_believe_agent_document_incorrect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply_made_or_proposed_through_agent"
+          },
+          {
+            "or": [
+              {
+                "var": "agent_invoice_given_relates_and_purports_to_quote_abn_at_payment"
+              },
+              {
+                "var": "payer_has_other_supply_document_purporting_to_quote_agent_abn_at_payment"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "agent_has_no_abn"
+              },
+              {
+                "var": "document_does_not_in_fact_quote_agent_abn"
+              }
+            ]
+          },
+          {
+            "var": "no_reasonable_grounds_to_believe_agent_abn_absent"
+          },
+          {
+            "var": "no_reasonable_grounds_to_believe_agent_document_incorrect"
+          }
+        ]
+      },
+      "review_note": "Subsection (3A) applies the apparent-quotation protection to the agent where the supply is through an agent.",
+      "passage_ids": [
+        "12-190(3A)"
+      ]
+    },
+    {
+      "id": "taa_12_190_payment_exceptions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "payment_outside_payer_australian_enterprise",
+        "aggregate_excluding_gst_at_or_below_applicable_threshold",
+        "supply_as_state_or_territory_local_governing_body_member",
+        "supply_wholly_input_taxed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "payment_outside_payer_australian_enterprise"
+          },
+          {
+            "var": "aggregate_excluding_gst_at_or_below_applicable_threshold"
+          },
+          {
+            "var": "supply_as_state_or_territory_local_governing_body_member"
+          },
+          {
+            "var": "supply_wholly_input_taxed"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) provides alternative exceptions. For the threshold, aggregate all actual or proposed payments for the supply, excluding GST, and compare with $50 or the specified higher amount.",
+      "passage_ids": [
+        "12-190(4)"
+      ]
+    },
+    {
+      "id": "taa_12_190_other_withholding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "covered_by_12_140_or_145",
+        "would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation",
+        "would_be_covered_by_12_140_or_145_but_for_160_165_170",
+        "covered_by_12_175_or_180",
+        "would_be_covered_by_12_175_or_180_without_tfn_quotation",
+        "would_be_covered_by_12_175_or_180_but_for_185"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "covered_by_12_140_or_145"
+          },
+          {
+            "var": "would_be_covered_by_12_140_or_145_without_tfn_or_abn_quotation"
+          },
+          {
+            "var": "would_be_covered_by_12_140_or_145_but_for_160_165_170"
+          },
+          {
+            "var": "covered_by_12_175_or_180"
+          },
+          {
+            "var": "would_be_covered_by_12_175_or_180_without_tfn_quotation"
+          },
+          {
+            "var": "would_be_covered_by_12_175_or_180_but_for_185"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) includes actual and specified counterfactual investment and closely held trust withholding coverage.",
+      "passage_ids": [
+        "12-190(5)"
+      ]
+    },
+    {
+      "id": "taa_12_190_private",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "supplier_is_individual",
+        "written_statement_given_at_payment",
+        "statement_supply_from_private_recreation_or_hobby",
+        "statement_supply_wholly_private_or_domestic",
+        "no_reasonable_grounds_statement_false_or_misleading_in_material_particular"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplier_is_individual"
+          },
+          {
+            "var": "written_statement_given_at_payment"
+          },
+          {
+            "or": [
+              {
+                "var": "statement_supply_from_private_recreation_or_hobby"
+              },
+              {
+                "var": "statement_supply_wholly_private_or_domestic"
+              }
+            ]
+          },
+          {
+            "var": "no_reasonable_grounds_statement_false_or_misleading_in_material_particular"
+          }
+        ]
+      },
+      "review_note": "Subsection (6) requires an individual’s written statement by payment and no reasonable grounds for material falsity or misleading content.",
+      "passage_ids": [
+        "12-190(6)"
+      ]
+    },
+    {
+      "id": "taa_12_190_zone",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "enterprise_carried_on_in_australia",
+        "relevant_part_within_indirect_tax_zone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enterprise_carried_on_in_australia"
+          },
+          {
+            "var": "relevant_part_within_indirect_tax_zone"
+          }
+        ]
+      },
+      "review_note": "Subsection (7) disregards parts of Australia outside the indirect tax zone when assessing where the enterprise is carried on.",
+      "passage_ids": [
+        "12-190(7)"
+      ]
+    }
+  ]
+}

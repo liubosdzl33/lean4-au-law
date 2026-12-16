@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T21:57:28.433584+00:00",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-190",
+  "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+  "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN",
+  "extractor_version": 5,
+  "provision_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+  "focus": "6",
+  "focus_span": {
+    "start": 4371,
+    "end": 4916,
+    "sha256": "6af3fe43a26012cfbe0e9888df9070259b17f5f9c9410cfb087dccefb59bb839"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for the subsection's withholding exception or priority exclusion. Use the listed alternatives and conjunctions precisely.",
+  "usage": {
+    "elapsed_ms": 2589.49,
+    "prompt_sha256": "60cc9145afcddb95fc2d43ee86fdbd5cae4f9a038fbe75605a6c456d9db3c598",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 473,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 236,
+    "load_duration_ns": 133883899
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2589.49,
+        "prompt_sha256": "60cc9145afcddb95fc2d43ee86fdbd5cae4f9a038fbe75605a6c456d9db3c598",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 473,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 236,
+        "load_duration_ns": 133883899
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "withholding_exception",
+    "meaning": "true means the payer is not required to withhold tax under this subsection",
+    "inputs": [
+      "statement_given",
+      "supply_private_pursuit",
+      "supply_private_domestic",
+      "no_reasonable_grounds_to_disbelieve"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "statement_given",
+          "value": true
+        },
+        {
+          "input": "supply_private_pursuit",
+          "value": true
+        },
+        {
+          "input": "supply_private_domestic",
+          "value": true
+        },
+        {
+          "input": "no_reasonable_grounds_to_disbelieve",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "the nature of the supply is not explicitly defined beyond private recreational pursuit or hobby, and private or domestic nature",
+      "the interpretation of 'reasonable grounds to believe' is subjective and not quantified",
+      "the requirement for a 'written statement' is not modeled as a separate condition"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "statement_given"
+      },
+      {
+        "var": "supply_private_pursuit"
+      },
+      {
+        "var": "supply_private_domestic"
+      },
+      {
+        "var": "no_reasonable_grounds_to_disbelieve"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4371,
+    "end": 4915,
+    "sha256": "5a067b2441b18969c9bfea64d057f781f64aa2f81487bacb8279bd7428c8c383"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

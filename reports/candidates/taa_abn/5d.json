@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T22:00:03.468105+00:00",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-190",
+  "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+  "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment for a supply / section 12-190 Recipient does not quote ABN",
+  "extractor_version": 5,
+  "provision_sha256": "e9ce2246654b8aa94eab319a3673b039f698f7fff38f79b80c98a826bed38558",
+  "focus": "5(d)",
+  "focus_span": {
+    "start": 3966,
+    "end": 4080,
+    "sha256": "e795300cacf556963dfe81bb2abfc10141cb2331ea263e8eddbfb89e3bf0844d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify whether the payment is covered by the withholding provisions named in this paragraph.",
+  "usage": {
+    "elapsed_ms": 3165.49,
+    "prompt_sha256": "7aaf70c82755b47d461e16be2dad6b19185baff3d3346e26a4ddef3e183c1b8e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 375,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 217,
+    "load_duration_ns": 138722937
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3165.49,
+        "prompt_sha256": "7aaf70c82755b47d461e16be2dad6b19185baff3d3346e26a4ddef3e183c1b8e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 375,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 138722937
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_covered_by_withholding_provisions",
+    "meaning": "true means the payment is subject to the withholding provisions in section 12-175 or 12-180",
+    "inputs": [
+      "is_covered_by_section_12_175",
+      "is_covered_by_section_12_180"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_covered_by_section_12_175",
+          "value": true
+        },
+        {
+          "input": "is_covered_by_section_12_180",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_covered_by_section_12_175",
+          "value": true
+        },
+        {
+          "input": "is_covered_by_section_12_180",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the conditions of sections 12-175 and 12-180 are not modeled",
+      "the absence of a TFN is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "is_covered_by_section_12_175"
+          },
+          {
+            "var": "is_covered_by_section_12_180"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "is_covered_by_section_12_175"
+          },
+          {
+            "var": "is_covered_by_section_12_180"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3966,
+    "end": 4079,
+    "sha256": "ecc29b5bf88a3991b32f06e0ee0d02ac31aca3e13183000815b3a76107c4ec6d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

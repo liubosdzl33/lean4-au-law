@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "taxation-administration-act-1953",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "extractor_version": 5,
+  "provision_key": "v3:2b0638989185da461464e075594f1a9c058569019d45afc34096c0ac3dd3a447",
+  "focus": "5",
+  "focus_sha256": "535984d198428bd2ef38f5e113fa13d2f855955f2978fe5868fe09ad07a53345",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 8240.27,
+        "prompt_sha256": "5db85c3da5803b16b19ba6fe4edaa89f7cd8f8fa7e694ca2d9bd770c218fa87b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 752,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 534,
+        "load_duration_ns": 132064599
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 7647.43,
+        "prompt_sha256": "e6daaa601d6504bc69f5283034f8ef3485cbe3c4a31719aa6c073ee1877d8a37",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1269,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 532,
+        "load_duration_ns": 132327593
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 6882.38,
+        "prompt_sha256": "e6daaa601d6504bc69f5283034f8ef3485cbe3c4a31719aa6c073ee1877d8a37",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1269,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 496,
+        "load_duration_ns": 134212134
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    }
+  ]
+}

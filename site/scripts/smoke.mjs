@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import assert from 'node:assert/strict';
 
@@ -51,7 +51,9 @@ try {
   assert.equal(await page.locator('tbody tr').count(), 14);
   await page.goto(base + '#/coverage');
   await page.getByRole('heading', { name: 'Coverage explorer' }).waitFor();
-  assert.equal(await page.locator('.source-row').count(), 16);
+  const gap = JSON.parse(readFileSync(new URL('../../reports/formalization_gap.json', import.meta.url), 'utf8'));
+  assert.ok(gap.sources.length > 0, 'coverage report has no sources');
+  assert.equal(await page.locator('.source-row').count(), gap.sources.length);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Toggle navigation' }).click();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Documentation' }).click();

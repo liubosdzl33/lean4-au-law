@@ -1,0 +1,239 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-140",
+  "provision_key": "v3:f13c54d1b878cf758070caea5be8aecbf3b3b08342b3792519f547f6165b2640",
+  "provision_sha256": "9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-140(2)": {
+      "start": 991,
+      "end": 1456,
+      "sha256": "f5f4e2a30adacf567aec1d18f846c9483fd9b3a53ced03eeebb93913c5c68a39"
+    },
+    "12-140(3)": {
+      "start": 1456,
+      "end": 1787,
+      "sha256": "e7675e52e84bfc336c0db48b2a7e785fe0f64c00c6af1457556fad2ec7e2744e"
+    },
+    "12-140(1)": {
+      "start": 50,
+      "end": 991,
+      "sha256": "c4aa48af1257d353544f5161374339e310544498e224db330712b2d139b4266d"
+    },
+    "12-140(4)": {
+      "start": 1787,
+      "end": 1958,
+      "sha256": "990fa48045ec4fc45e98330bec352d730b2e11ce19ce397cb3a4f10551960638"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_140_investment_body",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "payer_is_investment_body",
+        "payment_to_another_entity",
+        "payment_in_respect_of_part_va_investment",
+        "all_or_some_payment_is_ordinary_or_statutory_income",
+        "investment_is_transferable",
+        "tfn_quoted_before_payment_payable",
+        "tfn_quoted_before_required_registration",
+        "applicable_investment_withholding_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payer_is_investment_body"
+          },
+          {
+            "var": "payment_to_another_entity"
+          },
+          {
+            "and": [
+              {
+                "var": "payment_in_respect_of_part_va_investment"
+              },
+              {
+                "var": "all_or_some_payment_is_ordinary_or_statutory_income"
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "investment_is_transferable"
+                        }
+                      },
+                      {
+                        "not": {
+                          "var": "tfn_quoted_before_payment_payable"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "investment_is_transferable"
+                      },
+                      {
+                        "not": {
+                          "var": "tfn_quoted_before_required_registration"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "var": "applicable_investment_withholding_exception"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires income and failure to quote the TFN by the deadline for the investment type. Applicable exceptions are supplied.",
+      "passage_ids": [
+        "12-140(1)"
+      ]
+    },
+    {
+      "id": "taa_12_140_trust_or_betting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "payment_to_another_entity",
+        "investment_is_unit_trust_units",
+        "investment_is_related_betting_chance",
+        "payment_in_respect_of_part_va_investment",
+        "all_or_some_payment_is_ordinary_or_statutory_income",
+        "investment_is_transferable",
+        "tfn_quoted_before_payment_payable",
+        "tfn_quoted_before_required_registration",
+        "applicable_investment_withholding_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_to_another_entity"
+          },
+          {
+            "or": [
+              {
+                "var": "investment_is_unit_trust_units"
+              },
+              {
+                "var": "investment_is_related_betting_chance"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "payment_in_respect_of_part_va_investment"
+              },
+              {
+                "var": "all_or_some_payment_is_ordinary_or_statutory_income"
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "investment_is_transferable"
+                        }
+                      },
+                      {
+                        "not": {
+                          "var": "tfn_quoted_before_payment_payable"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "investment_is_transferable"
+                      },
+                      {
+                        "not": {
+                          "var": "tfn_quoted_before_required_registration"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "var": "applicable_investment_withholding_exception"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2) extends the payment obligation to any entity for the specified investments when subsection (1) conditions hold.",
+      "passage_ids": [
+        "12-140(2)"
+      ]
+    },
+    {
+      "id": "taa_12_140_recover",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "entity_deemed_payer_under_12a_205_2",
+        "withheld_under_12_140_2",
+        "amount_paid_to_commissioner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_deemed_payer_under_12a_205_2"
+          },
+          {
+            "var": "withheld_under_12_140_2"
+          },
+          {
+            "var": "amount_paid_to_commissioner"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) permits recovery as a debt of the amount withheld and paid to the Commissioner in the specified deemed-payment case.",
+      "passage_ids": [
+        "12-140(3)"
+      ]
+    },
+    {
+      "id": "taa_12_140_setoff",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "amount_recoverable_under_12_140_3",
+        "debt_due_to_other_entity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amount_recoverable_under_12_140_3"
+          },
+          {
+            "var": "debt_due_to_other_entity"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) permits set-off against debts due to the other entity, to the extent recoverable under subsection (3).",
+      "passage_ids": [
+        "12-140(4)"
+      ]
+    }
+  ]
+}

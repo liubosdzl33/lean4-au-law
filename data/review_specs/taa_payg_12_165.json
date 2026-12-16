@@ -1,0 +1,45 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-165",
+  "provision_key": "v3:f59c1e41dc91347a9347c80faa4bbd3e6844556013cc07df380b6982b4d91a73",
+  "provision_sha256": "e4030266f7c9761489518dcf3e12e62ac5cbba0ae52f6e1430b2adaa1e58e602",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-165": {
+      "start": 0,
+      "end": 438,
+      "sha256": "e4030266f7c9761489518dcf3e12e62ac5cbba0ae52f6e1430b2adaa1e58e602"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_165_franked",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "investment_is_public_company_shares",
+        "payment_is_distribution_franked_under_202_5",
+        "franking_percentage_is_100"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "investment_is_public_company_shares"
+          },
+          {
+            "var": "payment_is_distribution_franked_under_202_5"
+          },
+          {
+            "var": "franking_percentage_is_100"
+          }
+        ]
+      },
+      "review_note": "Section 12-165 removes the 12-140 duty for the specified fully franked public-company distribution. It does not expressly remove a 12-145 duty.",
+      "passage_ids": [
+        "12-165"
+      ]
+    }
+  ]
+}

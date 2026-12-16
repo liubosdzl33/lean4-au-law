@@ -112111,6 +112111,534 @@
       "excerpt_sha256": "aa344172b7f36c641f18faaae222e2dcab78bb3861f85500e5368e6c54e3e108",
       "reviewed_on": "2026-12-17",
       "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Subdivision 12 ‑ D — Benefit and compensation payments / section 12-120 Compensation, sickness or accident payment"
+    },
+    {
+      "id": "taa_12_140_investment_body",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires income and failure to quote the TFN by the deadline for the investment type. Applicable exceptions are supplied.",
+      "boolean_inputs": [
+        "payer_is_investment_body",
+        "payment_to_another_entity",
+        "payment_in_respect_of_part_va_investment",
+        "all_or_some_payment_is_ordinary_or_statutory_income",
+        "investment_is_transferable",
+        "tfn_quoted_before_payment_payable",
+        "tfn_quoted_before_required_registration",
+        "applicable_investment_withholding_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payer_is_investment_body"
+          },
+          {
+            "var": "payment_to_another_entity"
+          },
+          {
+            "and": [
+              {
+                "var": "payment_in_respect_of_part_va_investment"
+              },
+              {
+                "var": "all_or_some_payment_is_ordinary_or_statutory_income"
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "investment_is_transferable"
+                        }
+                      },
+                      {
+                        "not": {
+                          "var": "tfn_quoted_before_payment_payable"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "investment_is_transferable"
+                      },
+                      {
+                        "not": {
+                          "var": "tfn_quoted_before_required_registration"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "var": "applicable_investment_withholding_exception"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-140",
+      "provision_key": "v3:f13c54d1b878cf758070caea5be8aecbf3b3b08342b3792519f547f6165b2640",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-140 Recipient does not quote tax file number / subsection (1)"
+    },
+    {
+      "id": "taa_12_140_trust_or_betting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) extends the payment obligation to any entity for the specified investments when subsection (1) conditions hold.",
+      "boolean_inputs": [
+        "payment_to_another_entity",
+        "investment_is_unit_trust_units",
+        "investment_is_related_betting_chance",
+        "payment_in_respect_of_part_va_investment",
+        "all_or_some_payment_is_ordinary_or_statutory_income",
+        "investment_is_transferable",
+        "tfn_quoted_before_payment_payable",
+        "tfn_quoted_before_required_registration",
+        "applicable_investment_withholding_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_to_another_entity"
+          },
+          {
+            "or": [
+              {
+                "var": "investment_is_unit_trust_units"
+              },
+              {
+                "var": "investment_is_related_betting_chance"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "payment_in_respect_of_part_va_investment"
+              },
+              {
+                "var": "all_or_some_payment_is_ordinary_or_statutory_income"
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "investment_is_transferable"
+                        }
+                      },
+                      {
+                        "not": {
+                          "var": "tfn_quoted_before_payment_payable"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "investment_is_transferable"
+                      },
+                      {
+                        "not": {
+                          "var": "tfn_quoted_before_required_registration"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "var": "applicable_investment_withholding_exception"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-140",
+      "provision_key": "v3:f13c54d1b878cf758070caea5be8aecbf3b3b08342b3792519f547f6165b2640",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-140 Recipient does not quote tax file number / subsection (2)"
+    },
+    {
+      "id": "taa_12_140_recover",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) permits recovery as a debt of the amount withheld and paid to the Commissioner in the specified deemed-payment case.",
+      "boolean_inputs": [
+        "entity_deemed_payer_under_12a_205_2",
+        "withheld_under_12_140_2",
+        "amount_paid_to_commissioner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_deemed_payer_under_12a_205_2"
+          },
+          {
+            "var": "withheld_under_12_140_2"
+          },
+          {
+            "var": "amount_paid_to_commissioner"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-140",
+      "provision_key": "v3:f13c54d1b878cf758070caea5be8aecbf3b3b08342b3792519f547f6165b2640",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-140 Recipient does not quote tax file number / subsection (3)"
+    },
+    {
+      "id": "taa_12_140_setoff",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) permits set-off against debts due to the other entity, to the extent recoverable under subsection (3).",
+      "boolean_inputs": [
+        "amount_recoverable_under_12_140_3",
+        "debt_due_to_other_entity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amount_recoverable_under_12_140_3"
+          },
+          {
+            "var": "debt_due_to_other_entity"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-140",
+      "provision_key": "v3:f13c54d1b878cf758070caea5be8aecbf3b3b08342b3792519f547f6165b2640",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-140 Recipient does not quote tax file number / subsection (4)"
+    },
+    {
+      "id": "taa_12_145_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires a unit-trust investment and present entitlement before payment.",
+      "boolean_inputs": [
+        "part_va_investment_is_unit_trust_units",
+        "investor_presently_entitled_under_division_6",
+        "entitlement_before_any_share_paid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "part_va_investment_is_unit_trust_units"
+          },
+          {
+            "var": "investor_presently_entitled_under_division_6"
+          },
+          {
+            "var": "entitlement_before_any_share_paid"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-145",
+      "provision_key": "v3:e9ac24026f210197f3f0a9a9e621f3dd79ae3084c373c4ecd547ec56b0e85a2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust / subsection (1)"
+    },
+    {
+      "id": "taa_12_145_withhold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires withholding at entitlement of the amount that 12-140(2) would require on the hypothetical payment, subject to exceptions.",
+      "boolean_inputs": [
+        "section_12_145_scope_applies",
+        "entity_would_pay_share_if_due_at_entitlement_time",
+        "positive_amount_required_under_hypothetical_12_140_2",
+        "applicable_12_145_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_145_scope_applies"
+          },
+          {
+            "var": "entity_would_pay_share_if_due_at_entitlement_time"
+          },
+          {
+            "var": "positive_amount_required_under_hypothetical_12_140_2"
+          },
+          {
+            "not": {
+              "var": "applicable_12_145_exception"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-145",
+      "provision_key": "v3:e9ac24026f210197f3f0a9a9e621f3dd79ae3084c373c4ecd547ec56b0e85a2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust / subsection (2)"
+    },
+    {
+      "id": "taa_12_145_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) applies the rest of the Part as if payment occurred at entitlement, except section 12-140 and this section.",
+      "boolean_inputs": [
+        "section_12_145_scope_applies"
+      ],
+      "formula": {
+        "var": "section_12_145_scope_applies"
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-145",
+      "provision_key": "v3:e9ac24026f210197f3f0a9a9e621f3dd79ae3084c373c4ecd547ec56b0e85a2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust / subsection (3)"
+    },
+    {
+      "id": "taa_12_145_no_duplicate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) removes the 12-140(2) requirement on later payment to the extent the share was withheld as required. This is a bar, not a duty.",
+      "boolean_inputs": [
+        "withheld_as_required_under_12_145_2",
+        "later_payment_of_all_or_part_of_same_share_to_investor"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withheld_as_required_under_12_145_2"
+          },
+          {
+            "var": "later_payment_of_all_or_part_of_same_share_to_investor"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-145",
+      "provision_key": "v3:e9ac24026f210197f3f0a9a9e621f3dd79ae3084c373c4ecd547ec56b0e85a2e",
+      "extractor_version": 5,
+      "excerpt_sha256": "28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust / subsection (4)"
+    },
+    {
+      "id": "taa_12_150_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) specifies qualifying securities and table categories to which the limit applies.",
+      "boolean_inputs": [
+        "payment_in_respect_of_part_va_investment",
+        "investment_is_division_16e_qualifying_security",
+        "investment_is_202d_table_item_1_or_2",
+        "investment_is_202d_table_item_3",
+        "investment_is_transferable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_in_respect_of_part_va_investment"
+          },
+          {
+            "var": "investment_is_division_16e_qualifying_security"
+          },
+          {
+            "or": [
+              {
+                "var": "investment_is_202d_table_item_1_or_2"
+              },
+              {
+                "and": [
+                  {
+                    "var": "investment_is_202d_table_item_3"
+                  },
+                  {
+                    "not": {
+                      "var": "investment_is_transferable"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-150",
+      "provision_key": "v3:9f53d27852da9a3f878d2d2337a4524adedbd782bfe5b593b35a14ece2e0866b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f7a638775d5064496636271fefad404ac4b1a6fa50492d0db79969746ebe548",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-150 Limited application of section 12 ‑ 140 to payment under financial arrangement / subsection (1)"
+    },
+    {
+      "id": "taa_12_150_extent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) limits section 12-140 to periodic interest or the capped amount payable at the end of the term. Amount allocation and the cap are supplied.",
+      "boolean_inputs": [
+        "section_12_150_scope_applies",
+        "amount_is_periodic_interest",
+        "payment_payable_at_end_of_term",
+        "amount_within_159gq_inclusion_cap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_150_scope_applies"
+          },
+          {
+            "or": [
+              {
+                "var": "amount_is_periodic_interest"
+              },
+              {
+                "and": [
+                  {
+                    "var": "payment_payable_at_end_of_term"
+                  },
+                  {
+                    "var": "amount_within_159gq_inclusion_cap"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-150",
+      "provision_key": "v3:9f53d27852da9a3f878d2d2337a4524adedbd782bfe5b593b35a14ece2e0866b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f7a638775d5064496636271fefad404ac4b1a6fa50492d0db79969746ebe548",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-150 Limited application of section 12 ‑ 140 to payment under financial arrangement / subsection (2)"
+    },
+    {
+      "id": "taa_12_155_abn",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-155 removes withholding under 12-140 or 12-145 when the enterprise and timely ABN conditions hold.",
+      "boolean_inputs": [
+        "investment_in_course_or_furtherance_of_recipient_enterprise",
+        "recipient_has_abn",
+        "abn_quoted_to_investment_body_by_12_140_deadline"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "investment_in_course_or_furtherance_of_recipient_enterprise"
+          },
+          {
+            "var": "recipient_has_abn"
+          },
+          {
+            "var": "abn_quoted_to_investment_body_by_12_140_deadline"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-155",
+      "provision_key": "v3:eef692adfb296d2d5e0c9e427d90d9ece29f3263cfeeda5de9249399aafd6cac",
+      "extractor_version": 5,
+      "excerpt_sha256": "bae50c8bf74cef9d1c915fc2f9cb097063abdd3036ea0a2e68a65ff1422b97ba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-155 When investor may quote ABN as alternative"
+    },
+    {
+      "id": "taa_12_160_uninformed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-160 protects an investment body not informed of circumstances ending the prior exemption when payment is made.",
+      "boolean_inputs": [
+        "division_5_part_va_provision_previously_applied_to_recipient",
+        "provision_no_longer_applies_when_payment_made",
+        "investment_body_informed_of_circumstances_ending_application"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division_5_part_va_provision_previously_applied_to_recipient"
+          },
+          {
+            "var": "provision_no_longer_applies_when_payment_made"
+          },
+          {
+            "not": {
+              "var": "investment_body_informed_of_circumstances_ending_application"
+            }
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-160",
+      "provision_key": "v3:8b25bc141e1ee88a592df47f76ed86b9290ea7953f8e6a74b2259cb5a0966ded",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3c2ae4a077ea5de3f1ad1cfa75e1e4ee8724d8897a926051bcd2fce98925790",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-160 Investment body unaware that exemption from quoting TFN has stopped applying"
+    },
+    {
+      "id": "taa_12_165_franked",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 12-165 removes the 12-140 duty for the specified fully franked public-company distribution. It does not expressly remove a 12-145 duty.",
+      "boolean_inputs": [
+        "investment_is_public_company_shares",
+        "payment_is_distribution_franked_under_202_5",
+        "franking_percentage_is_100"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "investment_is_public_company_shares"
+          },
+          {
+            "var": "payment_is_distribution_franked_under_202_5"
+          },
+          {
+            "var": "franking_percentage_is_100"
+          }
+        ]
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-165",
+      "provision_key": "v3:f59c1e41dc91347a9347c80faa4bbd3e6844556013cc07df380b6982b4d91a73",
+      "extractor_version": 5,
+      "excerpt_sha256": "e4030266f7c9761489518dcf3e12e62ac5cbba0ae52f6e1430b2adaa1e58e602",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-165 Exception for fully franked dividend"
+    },
+    {
+      "id": "taa_12_170_threshold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) removes the 12-140 or 12-145 duty when payment is strictly below the regulatory amount. The applicable amount is supplied.",
+      "boolean_inputs": [
+        "payment_less_than_amount_under_applicable_regulations"
+      ],
+      "formula": {
+        "var": "payment_less_than_amount_under_applicable_regulations"
+      },
+      "source_key": "taxation-administration-act-1953",
+      "provision": "12-170",
+      "provision_key": "v3:5e8241c89a0e44916397c15f28e8faf108b12b172898d138926ced3cc8414281",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b7bea55549c2353bea33b81e06d0d2e95c04d792311e3ab951614b5401c5f2f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-170 Exception for payments below thresholds set by regulations / subsection (1)"
     }
   ]
 }

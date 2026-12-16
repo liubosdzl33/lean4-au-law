@@ -1,0 +1,107 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-150",
+  "provision_key": "v3:9f53d27852da9a3f878d2d2337a4524adedbd782bfe5b593b35a14ece2e0866b",
+  "provision_sha256": "9f7a638775d5064496636271fefad404ac4b1a6fa50492d0db79969746ebe548",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-150(2)": {
+      "start": 689,
+      "end": 1400,
+      "sha256": "53e36442e90d9293652dc2ed1e304f16fc79e6707dbe82bf3f2a5d1199376509"
+    },
+    "12-150(1)": {
+      "start": 88,
+      "end": 689,
+      "sha256": "de959f9793c995214cf08b519bd7b0bd8103e2d576b952e058934d0942323831"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_150_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "payment_in_respect_of_part_va_investment",
+        "investment_is_division_16e_qualifying_security",
+        "investment_is_202d_table_item_1_or_2",
+        "investment_is_202d_table_item_3",
+        "investment_is_transferable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payment_in_respect_of_part_va_investment"
+          },
+          {
+            "var": "investment_is_division_16e_qualifying_security"
+          },
+          {
+            "or": [
+              {
+                "var": "investment_is_202d_table_item_1_or_2"
+              },
+              {
+                "and": [
+                  {
+                    "var": "investment_is_202d_table_item_3"
+                  },
+                  {
+                    "not": {
+                      "var": "investment_is_transferable"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) specifies qualifying securities and table categories to which the limit applies.",
+      "passage_ids": [
+        "12-150(1)"
+      ]
+    },
+    {
+      "id": "taa_12_150_extent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_150_scope_applies",
+        "amount_is_periodic_interest",
+        "payment_payable_at_end_of_term",
+        "amount_within_159gq_inclusion_cap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_150_scope_applies"
+          },
+          {
+            "or": [
+              {
+                "var": "amount_is_periodic_interest"
+              },
+              {
+                "and": [
+                  {
+                    "var": "payment_payable_at_end_of_term"
+                  },
+                  {
+                    "var": "amount_within_159gq_inclusion_cap"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2) limits section 12-140 to periodic interest or the capped amount payable at the end of the term. Amount allocation and the cap are supplied.",
+      "passage_ids": [
+        "12-150(2)"
+      ]
+    }
+  ]
+}

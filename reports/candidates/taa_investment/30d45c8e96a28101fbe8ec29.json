@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-155",
+  "provision_key": "v3:eef692adfb296d2d5e0c9e427d90d9ece29f3263cfeeda5de9249399aafd6cac",
+  "provision_sha256": "bae50c8bf74cef9d1c915fc2f9cb097063abdd3036ea0a2e68a65ff1422b97ba",
+  "extractor_version": 5,
+  "segment": {
+    "id": "b4cafc5d3a959e2d14a66869fa2575ddbee826be1221f37e30b52818e5599228",
+    "provision": "12-155",
+    "provision_key": "v3:eef692adfb296d2d5e0c9e427d90d9ece29f3263cfeeda5de9249399aafd6cac",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-155 When investor may quote ABN as alternative",
+    "provision_sha256": "bae50c8bf74cef9d1c915fc2f9cb097063abdd3036ea0a2e68a65ff1422b97ba",
+    "start": 0,
+    "end": 378,
+    "sha256": "bae50c8bf74cef9d1c915fc2f9cb097063abdd3036ea0a2e68a65ff1422b97ba"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "can_quote_abn",
+    "meaning": "true means the other entity has an ABN and has quoted it to the investment body by the time referred to in paragraph 12-140(1)(b) or (c)",
+    "inputs": [
+      "has_abn",
+      "quoted_abn_by_deadline"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "has_abn",
+          "value": true
+        },
+        {
+          "input": "quoted_abn_by_deadline",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the condition that the investment was made in the course or furtherance of an enterprise carried on by the other entity is not modeled",
+      "the exact time referred to in paragraph 12-140(1)(b) or (c) is not modeled",
+      "the requirement that Section 12-140 or 12-145 does not require withholding is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "has_abn"
+      },
+      {
+        "var": "quoted_abn_by_deadline"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 240,
+    "end": 378,
+    "sha256": "e768072cc08c22828ce022538a5b4e5058db03cfb4c23b04b2f6ca8735007d70"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2513.57,
+        "prompt_sha256": "1a5e1db9010b21c2da4f90124283110fdfd1268b9aa964369dcd412cb8cb3aba",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 436,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 236,
+        "load_duration_ns": 134128106
+      }
+    }
+  ]
+}

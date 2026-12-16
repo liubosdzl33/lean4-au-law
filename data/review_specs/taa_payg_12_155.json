@@ -1,0 +1,45 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-155",
+  "provision_key": "v3:eef692adfb296d2d5e0c9e427d90d9ece29f3263cfeeda5de9249399aafd6cac",
+  "provision_sha256": "bae50c8bf74cef9d1c915fc2f9cb097063abdd3036ea0a2e68a65ff1422b97ba",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-155": {
+      "start": 0,
+      "end": 378,
+      "sha256": "bae50c8bf74cef9d1c915fc2f9cb097063abdd3036ea0a2e68a65ff1422b97ba"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_155_abn",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "investment_in_course_or_furtherance_of_recipient_enterprise",
+        "recipient_has_abn",
+        "abn_quoted_to_investment_body_by_12_140_deadline"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "investment_in_course_or_furtherance_of_recipient_enterprise"
+          },
+          {
+            "var": "recipient_has_abn"
+          },
+          {
+            "var": "abn_quoted_to_investment_body_by_12_140_deadline"
+          }
+        ]
+      },
+      "review_note": "Section 12-155 removes withholding under 12-140 or 12-145 when the enterprise and timely ABN conditions hold.",
+      "passage_ids": [
+        "12-155"
+      ]
+    }
+  ]
+}

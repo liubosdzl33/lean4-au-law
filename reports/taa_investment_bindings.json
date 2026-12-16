@@ -1,0 +1,190 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_investment/92235b8d3894599388ca1769.json",
+      "candidate_sha256": "01e94186dc1041d28ec97e0c25193f4b25cdfa10ed64ffef939d5cf5ec019e36",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:e9ac24026f210197f3f0a9a9e621f3dd79ae3084c373c4ecd547ec56b0e85a2e",
+      "reviewed_rule": "taa_12_145_scope",
+      "reviewed_formula_sha256": "1a4bf2a93d0629044797a956f8f42208f6a1634e42aedfef20f44497f5c38502",
+      "assumptions": "Interpret investor as present entitlement and entitlement time as before payment. The draft omits unit-trust scope.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "part": true,
+            "unit": false,
+            "present": true,
+            "before": true
+          },
+          "candidate_inputs": {
+            "part_va_investment": true,
+            "investor": true,
+            "entitlement_time": true
+          },
+          "reviewed_inputs": {
+            "part_va_investment_is_unit_trust_units": false,
+            "investor_presently_entitled_under_division_6": true,
+            "entitlement_before_any_share_paid": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/41df2a9c5c3fdcc75d659074.json",
+      "candidate_sha256": "981d458a03ba86ee63150c0ee69758e4951b2c27d00b316d02a3111855bf2f8d",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:9f53d27852da9a3f878d2d2337a4524adedbd782bfe5b593b35a14ece2e0866b",
+      "reviewed_rule": "taa_12_150_scope",
+      "reviewed_formula_sha256": "46e232647190dd5f19659b288960c3a634da893b77e24c6138377c5bbd5275d4",
+      "assumptions": "Assume a Part VA payment and restrict to scope, with amount and accounting-period routes false. The draft conflates scope and extent and accepts non-transferability alone.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "qualifying": true,
+            "item12": false,
+            "item3": false,
+            "nontransfer": true
+          },
+          "candidate_inputs": {
+            "investment_qualifies_as_security": true,
+            "investment_kind_in_table_202d": false,
+            "investment_non_transferable": true,
+            "payment_consists_of_periodic_interest": false,
+            "payment_payable_at_term_end": false,
+            "term_end_income_year_calculated": false,
+            "accounting_period_not_ending_30_june": false
+          },
+          "reviewed_inputs": {
+            "payment_in_respect_of_part_va_investment": true,
+            "investment_is_division_16e_qualifying_security": true,
+            "investment_is_202d_table_item_1_or_2": false,
+            "investment_is_202d_table_item_3": false,
+            "investment_is_transferable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "qualifying": true,
+            "item12": false,
+            "item3": true,
+            "nontransfer": false
+          },
+          "candidate_inputs": {
+            "investment_qualifies_as_security": true,
+            "investment_kind_in_table_202d": true,
+            "investment_non_transferable": false,
+            "payment_consists_of_periodic_interest": false,
+            "payment_payable_at_term_end": false,
+            "term_end_income_year_calculated": false,
+            "accounting_period_not_ending_30_june": false
+          },
+          "reviewed_inputs": {
+            "payment_in_respect_of_part_va_investment": true,
+            "investment_is_division_16e_qualifying_security": true,
+            "investment_is_202d_table_item_1_or_2": false,
+            "investment_is_202d_table_item_3": true,
+            "investment_is_transferable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/30d45c8e96a28101fbe8ec29.json",
+      "candidate_sha256": "62e0fefeaf05a5da13f66c17d6fe686cebe77c3cf9c938b0f39262a080d03b8a",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:eef692adfb296d2d5e0c9e427d90d9ece29f3263cfeeda5de9249399aafd6cac",
+      "reviewed_rule": "taa_12_155_abn",
+      "reviewed_formula_sha256": "e0c145732e6cdcc20788733c3a9523ec88f1205b9f36bb297c83384ded827095",
+      "assumptions": "Assume quotation is to the investment body by the statutory deadline. The draft omits the enterprise condition.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "abn": true,
+            "quoted": true,
+            "enterprise": false
+          },
+          "candidate_inputs": {
+            "has_abn": true,
+            "quoted_abn_by_deadline": true
+          },
+          "reviewed_inputs": {
+            "investment_in_course_or_furtherance_of_recipient_enterprise": false,
+            "recipient_has_abn": true,
+            "abn_quoted_to_investment_body_by_12_140_deadline": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/591012c7158d3113c3a381aa.json",
+      "candidate_sha256": "4298b804b0857940c762dce701f9256a9d014ccd53b0055ad2be9bb3215cc6b8",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:8b25bc141e1ee88a592df47f76ed86b9290ea7953f8e6a74b2259cb5a0966ded",
+      "reviewed_rule": "taa_12_160_uninformed",
+      "reviewed_formula_sha256": "934d1d3d5c76c9ca2f6c6e3e8d226a020f56ee2141582fda8ed4b55e10b1c8ca",
+      "assumptions": "Assume the prior provision and notice findings are evaluated at payment time.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/f5c0b3a78c3d06b82c223c53.json",
+      "candidate_sha256": "c7187a2debbd2f6aa55bafcc312241f5fa754febff46fc6f39261e91e8639b4e",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:f59c1e41dc91347a9347c80faa4bbd3e6844556013cc07df380b6982b4d91a73",
+      "reviewed_rule": "taa_12_165_franked",
+      "reviewed_formula_sha256": "fbb8b604025aba4b7ca01cd67b6572e6d82f088c7eb24b5cad9e335e5c2eee1f",
+      "assumptions": "Assume franked distribution means franked in accordance with section 202-5.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/1dfed964a85aca90a624117e.json",
+      "candidate_sha256": "d3726d9c8b72a1ef249dc3cbbe12795a1a49b2bc77e370591d923a3c2ac66143",
+      "source_key": "taxation-administration-act-1953",
+      "version_id": "C2026C00516",
+      "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+      "provision_key": "v3:5e8241c89a0e44916397c15f28e8faf108b12b172898d138926ced3cc8414281",
+      "reviewed_rule": "taa_12_170_threshold",
+      "reviewed_formula_sha256": "ce02f92ea345c5f360e4c099c7eb8a90e759e155e7c37dbc3bc9159ff3ca723b",
+      "assumptions": "Assume the threshold is the applicable regulatory amount and the comparison is strict.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "9c21fddf209212a717ba38331feea30a8d0ae98b128c9b730f99510d9901e3f6"
+}

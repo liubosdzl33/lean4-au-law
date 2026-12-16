@@ -1,0 +1,33 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-170",
+  "provision_key": "v3:5e8241c89a0e44916397c15f28e8faf108b12b172898d138926ced3cc8414281",
+  "provision_sha256": "2b7bea55549c2353bea33b81e06d0d2e95c04d792311e3ab951614b5401c5f2f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-170(1)": {
+      "start": 68,
+      "end": 216,
+      "sha256": "6705efe73a163ddd9f6acf22095fe1586f25b01fff4e33b397d4eb74dffbd54d"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_170_threshold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "payment_less_than_amount_under_applicable_regulations"
+      ],
+      "formula": {
+        "var": "payment_less_than_amount_under_applicable_regulations"
+      },
+      "review_note": "Subsection (1) removes the 12-140 or 12-145 duty when payment is strictly below the regulatory amount. The applicable amount is supplied.",
+      "passage_ids": [
+        "12-170(1)"
+      ]
+    }
+  ]
+}

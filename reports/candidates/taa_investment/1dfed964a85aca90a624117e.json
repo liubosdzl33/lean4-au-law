@@ -1,0 +1,71 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-170",
+  "provision_key": "v3:5e8241c89a0e44916397c15f28e8faf108b12b172898d138926ced3cc8414281",
+  "provision_sha256": "2b7bea55549c2353bea33b81e06d0d2e95c04d792311e3ab951614b5401c5f2f",
+  "extractor_version": 5,
+  "segment": {
+    "id": "9095b6a08814753f4aaa5869a21d9b7ca52059d7ebd993b254cbf145274dd1ef",
+    "provision": "12-170",
+    "provision_key": "v3:5e8241c89a0e44916397c15f28e8faf108b12b172898d138926ced3cc8414281",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-170 Exception for payments below thresholds set by regulations",
+    "provision_sha256": "2b7bea55549c2353bea33b81e06d0d2e95c04d792311e3ab951614b5401c5f2f",
+    "start": 0,
+    "end": 315,
+    "sha256": "2b7bea55549c2353bea33b81e06d0d2e95c04d792311e3ab951614b5401c5f2f"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withholding_not_required",
+    "meaning": "true means the payment is less than the amount worked out under the regulations",
+    "inputs": [
+      "payment_less_than_threshold"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_less_than_threshold",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the regulations are not defined in this segment",
+      "the threshold amount is not specified",
+      "the conditions for different payments are not detailed"
+    ]
+  },
+  "formula": {
+    "var": "payment_less_than_threshold"
+  },
+  "evidence_span": {
+    "start": 68,
+    "end": 215,
+    "sha256": "56e13052ce955a318fffe3d840592810c36b352f1217e6b5fe126dcc66fcd458"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1574.9,
+        "prompt_sha256": "1eebd6f234fca6888f89517381d131649a249a4ddab02933eff2404de7ab5fff",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 392,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 128,
+        "load_duration_ns": 126539656
+      }
+    }
+  ]
+}

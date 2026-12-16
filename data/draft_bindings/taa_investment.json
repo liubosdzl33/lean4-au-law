@@ -1,0 +1,207 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/taa_investment/92235b8d3894599388ca1769.json",
+      "reviewed_rule": "taa_12_145_scope",
+      "variables": [
+        "part",
+        "unit",
+        "present",
+        "before"
+      ],
+      "candidate_bindings": {
+        "part_va_investment": {
+          "var": "part"
+        },
+        "investor": {
+          "var": "present"
+        },
+        "entitlement_time": {
+          "var": "before"
+        }
+      },
+      "reviewed_bindings": {
+        "part_va_investment_is_unit_trust_units": {
+          "and": [
+            {
+              "var": "part"
+            },
+            {
+              "var": "unit"
+            }
+          ]
+        },
+        "investor_presently_entitled_under_division_6": {
+          "var": "present"
+        },
+        "entitlement_before_any_share_paid": {
+          "var": "before"
+        }
+      },
+      "assumptions": "Interpret investor as present entitlement and entitlement time as before payment. The draft omits unit-trust scope."
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/41df2a9c5c3fdcc75d659074.json",
+      "reviewed_rule": "taa_12_150_scope",
+      "variables": [
+        "qualifying",
+        "item12",
+        "item3",
+        "nontransfer"
+      ],
+      "candidate_bindings": {
+        "investment_qualifies_as_security": {
+          "var": "qualifying"
+        },
+        "investment_kind_in_table_202d": {
+          "or": [
+            {
+              "var": "item12"
+            },
+            {
+              "var": "item3"
+            }
+          ]
+        },
+        "investment_non_transferable": {
+          "var": "nontransfer"
+        },
+        "payment_consists_of_periodic_interest": false,
+        "payment_payable_at_term_end": false,
+        "term_end_income_year_calculated": false,
+        "accounting_period_not_ending_30_june": false
+      },
+      "reviewed_bindings": {
+        "payment_in_respect_of_part_va_investment": true,
+        "investment_is_division_16e_qualifying_security": {
+          "var": "qualifying"
+        },
+        "investment_is_202d_table_item_1_or_2": {
+          "var": "item12"
+        },
+        "investment_is_202d_table_item_3": {
+          "var": "item3"
+        },
+        "investment_is_transferable": {
+          "not": {
+            "var": "nontransfer"
+          }
+        }
+      },
+      "assumptions": "Assume a Part VA payment and restrict to scope, with amount and accounting-period routes false. The draft conflates scope and extent and accepts non-transferability alone."
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/30d45c8e96a28101fbe8ec29.json",
+      "reviewed_rule": "taa_12_155_abn",
+      "variables": [
+        "abn",
+        "quoted",
+        "enterprise"
+      ],
+      "candidate_bindings": {
+        "has_abn": {
+          "var": "abn"
+        },
+        "quoted_abn_by_deadline": {
+          "var": "quoted"
+        }
+      },
+      "reviewed_bindings": {
+        "investment_in_course_or_furtherance_of_recipient_enterprise": {
+          "var": "enterprise"
+        },
+        "recipient_has_abn": {
+          "var": "abn"
+        },
+        "abn_quoted_to_investment_body_by_12_140_deadline": {
+          "var": "quoted"
+        }
+      },
+      "assumptions": "Assume quotation is to the investment body by the statutory deadline. The draft omits the enterprise condition."
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/591012c7158d3113c3a381aa.json",
+      "reviewed_rule": "taa_12_160_uninformed",
+      "variables": [
+        "prior",
+        "ended",
+        "uninformed"
+      ],
+      "candidate_bindings": {
+        "provision_applied_before": {
+          "var": "prior"
+        },
+        "provision_no_longer_applies": {
+          "var": "ended"
+        },
+        "investment_body_uninformed": {
+          "var": "uninformed"
+        }
+      },
+      "reviewed_bindings": {
+        "division_5_part_va_provision_previously_applied_to_recipient": {
+          "var": "prior"
+        },
+        "provision_no_longer_applies_when_payment_made": {
+          "var": "ended"
+        },
+        "investment_body_informed_of_circumstances_ending_application": {
+          "not": {
+            "var": "uninformed"
+          }
+        }
+      },
+      "assumptions": "Assume the prior provision and notice findings are evaluated at payment time."
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/f5c0b3a78c3d06b82c223c53.json",
+      "reviewed_rule": "taa_12_165_franked",
+      "variables": [
+        "shares",
+        "franked",
+        "full"
+      ],
+      "candidate_bindings": {
+        "investment_is_public_company_shares": {
+          "var": "shares"
+        },
+        "payment_is_franked_distribution": {
+          "var": "franked"
+        },
+        "franking_percentage_is_100": {
+          "var": "full"
+        }
+      },
+      "reviewed_bindings": {
+        "investment_is_public_company_shares": {
+          "var": "shares"
+        },
+        "payment_is_distribution_franked_under_202_5": {
+          "var": "franked"
+        },
+        "franking_percentage_is_100": {
+          "var": "full"
+        }
+      },
+      "assumptions": "Assume franked distribution means franked in accordance with section 202-5."
+    },
+    {
+      "candidate": "reports/candidates/taa_investment/1dfed964a85aca90a624117e.json",
+      "reviewed_rule": "taa_12_170_threshold",
+      "variables": [
+        "below"
+      ],
+      "candidate_bindings": {
+        "payment_less_than_threshold": {
+          "var": "below"
+        }
+      },
+      "reviewed_bindings": {
+        "payment_less_than_amount_under_applicable_regulations": {
+          "var": "below"
+        }
+      },
+      "assumptions": "Assume the threshold is the applicable regulatory amount and the comparison is strict."
+    }
+  ]
+}

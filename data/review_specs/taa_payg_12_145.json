@@ -1,0 +1,131 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-145",
+  "provision_key": "v3:e9ac24026f210197f3f0a9a9e621f3dd79ae3084c373c4ecd547ec56b0e85a2e",
+  "provision_sha256": "28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-145(2)": {
+      "start": 483,
+      "end": 904,
+      "sha256": "e8ebbbb0e60a90a3c066aad19055554b661307f5ac612b20758686a57d47ce90"
+    },
+    "12-145(3)": {
+      "start": 904,
+      "end": 1050,
+      "sha256": "ac9b7e73244b810a77edacccdc0353f273dc5d44dc302d3f5694c34d63032fef"
+    },
+    "12-145(1)": {
+      "start": 72,
+      "end": 483,
+      "sha256": "9c03bcbd839c9728f3b7930f7e51289eb5b0f3bc452a775eb366dfecf58ad852"
+    },
+    "12-145(4)": {
+      "start": 1050,
+      "end": 1263,
+      "sha256": "600f37d75365a108dafd3f9c0d228a1e066b2612ef5852288e7c404d9d7133a2"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_145_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "part_va_investment_is_unit_trust_units",
+        "investor_presently_entitled_under_division_6",
+        "entitlement_before_any_share_paid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "part_va_investment_is_unit_trust_units"
+          },
+          {
+            "var": "investor_presently_entitled_under_division_6"
+          },
+          {
+            "var": "entitlement_before_any_share_paid"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires a unit-trust investment and present entitlement before payment.",
+      "passage_ids": [
+        "12-145(1)"
+      ]
+    },
+    {
+      "id": "taa_12_145_withhold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_12_145_scope_applies",
+        "entity_would_pay_share_if_due_at_entitlement_time",
+        "positive_amount_required_under_hypothetical_12_140_2",
+        "applicable_12_145_exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_145_scope_applies"
+          },
+          {
+            "var": "entity_would_pay_share_if_due_at_entitlement_time"
+          },
+          {
+            "var": "positive_amount_required_under_hypothetical_12_140_2"
+          },
+          {
+            "not": {
+              "var": "applicable_12_145_exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires withholding at entitlement of the amount that 12-140(2) would require on the hypothetical payment, subject to exceptions.",
+      "passage_ids": [
+        "12-145(2)"
+      ]
+    },
+    {
+      "id": "taa_12_145_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section_12_145_scope_applies"
+      ],
+      "formula": {
+        "var": "section_12_145_scope_applies"
+      },
+      "review_note": "Subsection (3) applies the rest of the Part as if payment occurred at entitlement, except section 12-140 and this section.",
+      "passage_ids": [
+        "12-145(3)"
+      ]
+    },
+    {
+      "id": "taa_12_145_no_duplicate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "withheld_as_required_under_12_145_2",
+        "later_payment_of_all_or_part_of_same_share_to_investor"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withheld_as_required_under_12_145_2"
+          },
+          {
+            "var": "later_payment_of_all_or_part_of_same_share_to_investor"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) removes the 12-140(2) requirement on later payment to the extent the share was withheld as required. This is a bar, not a duty.",
+      "passage_ids": [
+        "12-145(4)"
+      ]
+    }
+  ]
+}

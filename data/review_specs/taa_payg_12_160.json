@@ -1,0 +1,47 @@
+{
+  "source_key": "taxation-administration-act-1953",
+  "version_id": "C2026C00516",
+  "source_sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb",
+  "provision": "12-160",
+  "provision_key": "v3:8b25bc141e1ee88a592df47f76ed86b9290ea7953f8e6a74b2259cb5a0966ded",
+  "provision_sha256": "a3c2ae4a077ea5de3f1ad1cfa75e1e4ee8724d8897a926051bcd2fce98925790",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "12-160": {
+      "start": 0,
+      "end": 650,
+      "sha256": "a3c2ae4a077ea5de3f1ad1cfa75e1e4ee8724d8897a926051bcd2fce98925790"
+    }
+  },
+  "rules": [
+    {
+      "id": "taa_12_160_uninformed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "division_5_part_va_provision_previously_applied_to_recipient",
+        "provision_no_longer_applies_when_payment_made",
+        "investment_body_informed_of_circumstances_ending_application"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division_5_part_va_provision_previously_applied_to_recipient"
+          },
+          {
+            "var": "provision_no_longer_applies_when_payment_made"
+          },
+          {
+            "not": {
+              "var": "investment_body_informed_of_circumstances_ending_application"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 12-160 protects an investment body not informed of circumstances ending the prior exemption when payment is made.",
+      "passage_ids": [
+        "12-160"
+      ]
+    }
+  ]
+}

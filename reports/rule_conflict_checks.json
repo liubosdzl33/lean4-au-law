@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "87f2756d9edc57cfa29827a311b988057cee27358ab241a0e2701468037ecee3",
+  "scenarios_sha256": "d278937246bfa357a703b86967c0bcb873efcae450ad33bd1d9e9ee01802e477",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8338,6 +8338,75 @@
           "source_key": "taxation-administration-act-1953",
           "provision": "12-110",
           "sha256": "1486e89f026ccd48e8256bfa1c9a40d729f751bc882b88db8776f57281d8a54b"
+        }
+      ]
+    },
+    {
+      "id": "taa-investment-abn-excludes-duty",
+      "interpretation": "A timely ABN and enterprise investment under 12-155 excludes the 12-140 duty.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 28,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_140_investment_body",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-140",
+          "sha256": "0a52cb68c3f31b96b5fecaa643178fab0a62763bbcfc6093fde79b64df987979"
+        },
+        {
+          "id": "taa_12_155_abn",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-155",
+          "sha256": "52ad209bb90b0d70f4973f53621fb67bd93ea683a264f20fbcf212afa3daa4ba"
+        }
+      ]
+    },
+    {
+      "id": "taa-entitlement-threshold-excludes-duty",
+      "interpretation": "A payment below the regulatory threshold removes the 12-145 duty.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_145_withhold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-145",
+          "sha256": "e786b6e70455b361bda78687bd44a41366c5a71801f2488a5afabd951014e0cf"
+        },
+        {
+          "id": "taa_12_170_threshold",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-170",
+          "sha256": "775dae9c85ce7f335c40f8e001474c03fe1d4673eb624564948460b01f669801"
+        }
+      ]
+    },
+    {
+      "id": "taa-recovery-requires-remittance",
+      "interpretation": "Recovery under 12-140(3) requires payment to the Commissioner.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "taa_12_140_recover",
+          "source_key": "taxation-administration-act-1953",
+          "provision": "12-140",
+          "sha256": "099a95b896be4e33807d9f3fcc53c76b3378842d21a0972ce4e7daa00a754e09"
         }
       ]
     }

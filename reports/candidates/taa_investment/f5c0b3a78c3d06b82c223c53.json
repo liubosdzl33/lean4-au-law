@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-165",
+  "provision_key": "v3:f59c1e41dc91347a9347c80faa4bbd3e6844556013cc07df380b6982b4d91a73",
+  "provision_sha256": "e4030266f7c9761489518dcf3e12e62ac5cbba0ae52f6e1430b2adaa1e58e602",
+  "extractor_version": 5,
+  "segment": {
+    "id": "c3d78481603a867ee20c20e4dbcf19d5bed298358817d5312229e1f77487e8c5",
+    "provision": "12-165",
+    "provision_key": "v3:f59c1e41dc91347a9347c80faa4bbd3e6844556013cc07df380b6982b4d91a73",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-165 Exception for fully franked dividend",
+    "provision_sha256": "e4030266f7c9761489518dcf3e12e62ac5cbba0ae52f6e1430b2adaa1e58e602",
+    "start": 0,
+    "end": 438,
+    "sha256": "e4030266f7c9761489518dcf3e12e62ac5cbba0ae52f6e1430b2adaa1e58e602"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "withholding_not_required",
+    "meaning": "true means the condition in section 12-165 applies, and withholding is not required",
+    "inputs": [
+      "investment_is_public_company_shares",
+      "payment_is_franked_distribution",
+      "franking_percentage_is_100"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "investment_is_public_company_shares",
+          "value": true
+        },
+        {
+          "input": "payment_is_franked_distribution",
+          "value": true
+        },
+        {
+          "input": "franking_percentage_is_100",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the exact definition of 'public company shares' is not modeled",
+      "the exact definition of 'franked distribution' is not modeled",
+      "the exact definition of 'franking percentage' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "investment_is_public_company_shares"
+      },
+      {
+        "var": "payment_is_franked_distribution"
+      },
+      {
+        "var": "franking_percentage_is_100"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 46,
+    "end": 108,
+    "sha256": "b86a51ed518e07d8ac4bd22bcaecaf6daafbe4c6f256eba25e1e30652f80b713"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2316.31,
+        "prompt_sha256": "f736069bbd528016189e245b46c24194135b2a50e12630dcf5a707d312147b87",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 446,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 221,
+        "load_duration_ns": 126162415
+      },
+      "error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2224.08,
+        "prompt_sha256": "666815e47d6e0c2703daf4a3e63010dc46b8149715dc618c906c5f31a91459e7",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 463,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 129081293
+      },
+      "error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2319.86,
+        "prompt_sha256": "666815e47d6e0c2703daf4a3e63010dc46b8149715dc618c906c5f31a91459e7",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 463,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 128673624
+      }
+    }
+  ]
+}

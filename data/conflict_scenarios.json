@@ -13608,6 +13608,161 @@
       "expect": "overlap",
       "interpretation": "A benefit within section 12-110 can contain an exempt part that is disregarded in calculating the amount.",
       "domain": true
+    },
+    {
+      "id": "taa-investment-abn-excludes-duty",
+      "variables": [
+        "payer_is_investment_body",
+        "payment_to_another_entity",
+        "payment_in_respect_of_part_va_investment",
+        "all_or_some_payment_is_ordinary_or_statutory_income",
+        "investment_is_transferable",
+        "tfn_quoted_before_payment_payable",
+        "tfn_quoted_before_required_registration",
+        "investment_in_course_or_furtherance_of_recipient_enterprise",
+        "recipient_has_abn",
+        "abn_quoted_to_investment_body_by_12_140_deadline"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_140_investment_body",
+          "inputs": {
+            "payer_is_investment_body": {
+              "var": "payer_is_investment_body"
+            },
+            "payment_to_another_entity": {
+              "var": "payment_to_another_entity"
+            },
+            "payment_in_respect_of_part_va_investment": {
+              "var": "payment_in_respect_of_part_va_investment"
+            },
+            "all_or_some_payment_is_ordinary_or_statutory_income": {
+              "var": "all_or_some_payment_is_ordinary_or_statutory_income"
+            },
+            "investment_is_transferable": {
+              "var": "investment_is_transferable"
+            },
+            "tfn_quoted_before_payment_payable": {
+              "var": "tfn_quoted_before_payment_payable"
+            },
+            "tfn_quoted_before_required_registration": {
+              "var": "tfn_quoted_before_required_registration"
+            },
+            "applicable_investment_withholding_exception": {
+              "rule": {
+                "id": "taa_12_155_abn",
+                "inputs": {
+                  "investment_in_course_or_furtherance_of_recipient_enterprise": {
+                    "var": "investment_in_course_or_furtherance_of_recipient_enterprise"
+                  },
+                  "recipient_has_abn": {
+                    "var": "recipient_has_abn"
+                  },
+                  "abn_quoted_to_investment_body_by_12_140_deadline": {
+                    "var": "abn_quoted_to_investment_body_by_12_140_deadline"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_155_abn",
+          "inputs": {
+            "investment_in_course_or_furtherance_of_recipient_enterprise": {
+              "var": "investment_in_course_or_furtherance_of_recipient_enterprise"
+            },
+            "recipient_has_abn": {
+              "var": "recipient_has_abn"
+            },
+            "abn_quoted_to_investment_body_by_12_140_deadline": {
+              "var": "abn_quoted_to_investment_body_by_12_140_deadline"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A timely ABN and enterprise investment under 12-155 excludes the 12-140 duty."
+    },
+    {
+      "id": "taa-entitlement-threshold-excludes-duty",
+      "variables": [
+        "section_12_145_scope_applies",
+        "entity_would_pay_share_if_due_at_entitlement_time",
+        "positive_amount_required_under_hypothetical_12_140_2",
+        "payment_less_than_amount_under_applicable_regulations"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_145_withhold",
+          "inputs": {
+            "section_12_145_scope_applies": {
+              "var": "section_12_145_scope_applies"
+            },
+            "entity_would_pay_share_if_due_at_entitlement_time": {
+              "var": "entity_would_pay_share_if_due_at_entitlement_time"
+            },
+            "positive_amount_required_under_hypothetical_12_140_2": {
+              "var": "positive_amount_required_under_hypothetical_12_140_2"
+            },
+            "applicable_12_145_exception": {
+              "rule": {
+                "id": "taa_12_170_threshold",
+                "inputs": {
+                  "payment_less_than_amount_under_applicable_regulations": {
+                    "var": "payment_less_than_amount_under_applicable_regulations"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "taa_12_170_threshold",
+          "inputs": {
+            "payment_less_than_amount_under_applicable_regulations": {
+              "var": "payment_less_than_amount_under_applicable_regulations"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A payment below the regulatory threshold removes the 12-145 duty."
+    },
+    {
+      "id": "taa-recovery-requires-remittance",
+      "variables": [
+        "entity_deemed_payer_under_12a_205_2",
+        "withheld_under_12_140_2",
+        "amount_paid_to_commissioner"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "taa_12_140_recover",
+          "inputs": {
+            "entity_deemed_payer_under_12a_205_2": {
+              "var": "entity_deemed_payer_under_12a_205_2"
+            },
+            "withheld_under_12_140_2": {
+              "var": "withheld_under_12_140_2"
+            },
+            "amount_paid_to_commissioner": {
+              "var": "amount_paid_to_commissioner"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "amount_paid_to_commissioner"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Recovery under 12-140(3) requires payment to the Commissioner."
     }
   ]
 }

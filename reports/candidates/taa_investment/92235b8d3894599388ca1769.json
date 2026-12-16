@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "12-145",
+  "provision_key": "v3:e9ac24026f210197f3f0a9a9e621f3dd79ae3084c373c4ecd547ec56b0e85a2e",
+  "provision_sha256": "28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec",
+  "extractor_version": 5,
+  "segment": {
+    "id": "bab075c68ea0193695ee2e118cfd2f0e823954c5afaa900165c69e5627bf96d2",
+    "provision": "12-145",
+    "provision_key": "v3:e9ac24026f210197f3f0a9a9e621f3dd79ae3084c373c4ecd547ec56b0e85a2e",
+    "locator": "Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust",
+    "provision_sha256": "28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec",
+    "start": 0,
+    "end": 1263,
+    "sha256": "28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "investor_becomes_presently_entitled",
+    "meaning": "true means the investor is entitled to a share of income of the trust at a time before any of that share is paid to the investor",
+    "inputs": [
+      "part_va_investment",
+      "investor",
+      "entitlement_time"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "part_va_investment",
+          "value": true
+        },
+        {
+          "input": "investor",
+          "value": true
+        },
+        {
+          "input": "entitlement_time",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "definition of 'part_va_investment' is not modeled",
+      "definition of 'entitlement_time' is not modeled",
+      "reference to 'Division 6 of Part III' is not modeled",
+      "reference to 'unit trust' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "part_va_investment"
+      },
+      {
+        "var": "investor"
+      },
+      {
+        "var": "entitlement_time"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 235,
+    "end": 482,
+    "sha256": "728028e45474c6af8ee3e6836d249487cdd47df10068a4107f70656971ce8033"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2916.5,
+        "prompt_sha256": "d1b0d789f1c8b14e7220ef56bab3a9a2b9c28e6b5ad3153fe2b27c3a2b6d2cf8",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 664,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 250,
+        "load_duration_ns": 135436129
+      },
+      "error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2446.79,
+        "prompt_sha256": "79b7b7cf1ca1d21b122bccd585429094c570eff7943367f6dc6efe34b69e41aa",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 684,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 218,
+        "load_duration_ns": 138560588
+      }
+    }
+  ]
+}

@@ -538,6 +538,327 @@ theorem taa_12_120_compensation_depends_on_applicable_12_1_nonassessable_excepti
 theorem taa_12_120_compensation_rejecting_assignment :
     taa_12_120_compensation false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) requires income and failure to quote the TFN by the deadline for the investment type. Applicable exceptions are supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-140 Recipient does not quote tax file number / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903. -/
+def taa_12_140_investment_body (payer_is_investment_body payment_to_another_entity payment_in_respect_of_part_va_investment all_or_some_payment_is_ordinary_or_statutory_income investment_is_transferable tfn_quoted_before_payment_payable tfn_quoted_before_required_registration applicable_investment_withholding_exception : Bool) : Bool :=
+  (payer_is_investment_body && payment_to_another_entity && (payment_in_respect_of_part_va_investment && all_or_some_payment_is_ordinary_or_statutory_income && (((!investment_is_transferable) && (!tfn_quoted_before_payment_payable)) || (investment_is_transferable && (!tfn_quoted_before_required_registration))) && (!applicable_investment_withholding_exception)))
+theorem taa_12_140_investment_body_satisfying_assignment :
+    taa_12_140_investment_body true true true true false false false false = true := rfl
+theorem taa_12_140_investment_body_depends_on_payer_is_investment_body :
+    (taa_12_140_investment_body false true true true false false false false = false) ∧
+      taa_12_140_investment_body true true true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_investment_body_depends_on_payment_to_another_entity :
+    (taa_12_140_investment_body true false true true false false false false = false) ∧
+      taa_12_140_investment_body true true true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_investment_body_depends_on_payment_in_respect_of_part_va_investment :
+    (taa_12_140_investment_body true true false true false false false false = false) ∧
+      taa_12_140_investment_body true true true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_investment_body_depends_on_all_or_some_payment_is_ordinary_or_statutory_income :
+    (taa_12_140_investment_body true true true false false false false false = false) ∧
+      taa_12_140_investment_body true true true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_investment_body_depends_on_investment_is_transferable :
+    (taa_12_140_investment_body true true true true false false true false = true) ∧
+      taa_12_140_investment_body true true true true true false true false = false := by constructor <;> rfl
+theorem taa_12_140_investment_body_depends_on_tfn_quoted_before_payment_payable :
+    (taa_12_140_investment_body true true true true false false false false = true) ∧
+      taa_12_140_investment_body true true true true false true false false = false := by constructor <;> rfl
+theorem taa_12_140_investment_body_depends_on_tfn_quoted_before_required_registration :
+    (taa_12_140_investment_body true true true true true false false false = true) ∧
+      taa_12_140_investment_body true true true true true false true false = false := by constructor <;> rfl
+theorem taa_12_140_investment_body_depends_on_applicable_investment_withholding_exception :
+    (taa_12_140_investment_body true true true true false false false false = true) ∧
+      taa_12_140_investment_body true true true true false false false true = false := by constructor <;> rfl
+theorem taa_12_140_investment_body_rejecting_assignment :
+    taa_12_140_investment_body false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) extends the payment obligation to any entity for the specified investments when subsection (1) conditions hold.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-140 Recipient does not quote tax file number / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903. -/
+def taa_12_140_trust_or_betting (payment_to_another_entity investment_is_unit_trust_units investment_is_related_betting_chance payment_in_respect_of_part_va_investment all_or_some_payment_is_ordinary_or_statutory_income investment_is_transferable tfn_quoted_before_payment_payable tfn_quoted_before_required_registration applicable_investment_withholding_exception : Bool) : Bool :=
+  (payment_to_another_entity && (investment_is_unit_trust_units || investment_is_related_betting_chance) && (payment_in_respect_of_part_va_investment && all_or_some_payment_is_ordinary_or_statutory_income && (((!investment_is_transferable) && (!tfn_quoted_before_payment_payable)) || (investment_is_transferable && (!tfn_quoted_before_required_registration))) && (!applicable_investment_withholding_exception)))
+theorem taa_12_140_trust_or_betting_satisfying_assignment :
+    taa_12_140_trust_or_betting true false true true true false false false false = true := rfl
+theorem taa_12_140_trust_or_betting_depends_on_payment_to_another_entity :
+    (taa_12_140_trust_or_betting false false true true true false false false false = false) ∧
+      taa_12_140_trust_or_betting true false true true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_depends_on_investment_is_unit_trust_units :
+    (taa_12_140_trust_or_betting true false false true true false false false false = false) ∧
+      taa_12_140_trust_or_betting true true false true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_depends_on_investment_is_related_betting_chance :
+    (taa_12_140_trust_or_betting true false false true true false false false false = false) ∧
+      taa_12_140_trust_or_betting true false true true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_depends_on_payment_in_respect_of_part_va_investment :
+    (taa_12_140_trust_or_betting true false true false true false false false false = false) ∧
+      taa_12_140_trust_or_betting true false true true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_depends_on_all_or_some_payment_is_ordinary_or_statutory_income :
+    (taa_12_140_trust_or_betting true false true true false false false false false = false) ∧
+      taa_12_140_trust_or_betting true false true true true false false false false = true := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_depends_on_investment_is_transferable :
+    (taa_12_140_trust_or_betting true false true true true false false true false = true) ∧
+      taa_12_140_trust_or_betting true false true true true true false true false = false := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_depends_on_tfn_quoted_before_payment_payable :
+    (taa_12_140_trust_or_betting true false true true true false false false false = true) ∧
+      taa_12_140_trust_or_betting true false true true true false true false false = false := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_depends_on_tfn_quoted_before_required_registration :
+    (taa_12_140_trust_or_betting true false true true true true false false false = true) ∧
+      taa_12_140_trust_or_betting true false true true true true false true false = false := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_depends_on_applicable_investment_withholding_exception :
+    (taa_12_140_trust_or_betting true false true true true false false false false = true) ∧
+      taa_12_140_trust_or_betting true false true true true false false false true = false := by constructor <;> rfl
+theorem taa_12_140_trust_or_betting_rejecting_assignment :
+    taa_12_140_trust_or_betting false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) permits recovery as a debt of the amount withheld and paid to the Commissioner in the specified deemed-payment case.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-140 Recipient does not quote tax file number / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903. -/
+def taa_12_140_recover (entity_deemed_payer_under_12a_205_2 withheld_under_12_140_2 amount_paid_to_commissioner : Bool) : Bool :=
+  (entity_deemed_payer_under_12a_205_2 && withheld_under_12_140_2 && amount_paid_to_commissioner)
+theorem taa_12_140_recover_satisfying_assignment :
+    taa_12_140_recover true true true = true := rfl
+theorem taa_12_140_recover_depends_on_entity_deemed_payer_under_12a_205_2 :
+    (taa_12_140_recover false true true = false) ∧
+      taa_12_140_recover true true true = true := by constructor <;> rfl
+theorem taa_12_140_recover_depends_on_withheld_under_12_140_2 :
+    (taa_12_140_recover true false true = false) ∧
+      taa_12_140_recover true true true = true := by constructor <;> rfl
+theorem taa_12_140_recover_depends_on_amount_paid_to_commissioner :
+    (taa_12_140_recover true true false = false) ∧
+      taa_12_140_recover true true true = true := by constructor <;> rfl
+theorem taa_12_140_recover_rejecting_assignment :
+    taa_12_140_recover false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) permits set-off against debts due to the other entity, to the extent recoverable under subsection (3).
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-140 Recipient does not quote tax file number / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 9d2f62adb2fbbb41c6f10518f766f50a89cde825656ca56b751296475f8a9903. -/
+def taa_12_140_setoff (amount_recoverable_under_12_140_3 debt_due_to_other_entity : Bool) : Bool :=
+  (amount_recoverable_under_12_140_3 && debt_due_to_other_entity)
+theorem taa_12_140_setoff_satisfying_assignment :
+    taa_12_140_setoff true true = true := rfl
+theorem taa_12_140_setoff_depends_on_amount_recoverable_under_12_140_3 :
+    (taa_12_140_setoff false true = false) ∧
+      taa_12_140_setoff true true = true := by constructor <;> rfl
+theorem taa_12_140_setoff_depends_on_debt_due_to_other_entity :
+    (taa_12_140_setoff true false = false) ∧
+      taa_12_140_setoff true true = true := by constructor <;> rfl
+theorem taa_12_140_setoff_rejecting_assignment :
+    taa_12_140_setoff false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires a unit-trust investment and present entitlement before payment.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec. -/
+def taa_12_145_scope (part_va_investment_is_unit_trust_units investor_presently_entitled_under_division_6 entitlement_before_any_share_paid : Bool) : Bool :=
+  (part_va_investment_is_unit_trust_units && investor_presently_entitled_under_division_6 && entitlement_before_any_share_paid)
+theorem taa_12_145_scope_satisfying_assignment :
+    taa_12_145_scope true true true = true := rfl
+theorem taa_12_145_scope_depends_on_part_va_investment_is_unit_trust_units :
+    (taa_12_145_scope false true true = false) ∧
+      taa_12_145_scope true true true = true := by constructor <;> rfl
+theorem taa_12_145_scope_depends_on_investor_presently_entitled_under_division_6 :
+    (taa_12_145_scope true false true = false) ∧
+      taa_12_145_scope true true true = true := by constructor <;> rfl
+theorem taa_12_145_scope_depends_on_entitlement_before_any_share_paid :
+    (taa_12_145_scope true true false = false) ∧
+      taa_12_145_scope true true true = true := by constructor <;> rfl
+theorem taa_12_145_scope_rejecting_assignment :
+    taa_12_145_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires withholding at entitlement of the amount that 12-140(2) would require on the hypothetical payment, subject to exceptions.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec. -/
+def taa_12_145_withhold (section_12_145_scope_applies entity_would_pay_share_if_due_at_entitlement_time positive_amount_required_under_hypothetical_12_140_2 applicable_12_145_exception : Bool) : Bool :=
+  (section_12_145_scope_applies && entity_would_pay_share_if_due_at_entitlement_time && positive_amount_required_under_hypothetical_12_140_2 && (!applicable_12_145_exception))
+theorem taa_12_145_withhold_satisfying_assignment :
+    taa_12_145_withhold true true true false = true := rfl
+theorem taa_12_145_withhold_depends_on_section_12_145_scope_applies :
+    (taa_12_145_withhold false true true false = false) ∧
+      taa_12_145_withhold true true true false = true := by constructor <;> rfl
+theorem taa_12_145_withhold_depends_on_entity_would_pay_share_if_due_at_entitlement_time :
+    (taa_12_145_withhold true false true false = false) ∧
+      taa_12_145_withhold true true true false = true := by constructor <;> rfl
+theorem taa_12_145_withhold_depends_on_positive_amount_required_under_hypothetical_12_140_2 :
+    (taa_12_145_withhold true true false false = false) ∧
+      taa_12_145_withhold true true true false = true := by constructor <;> rfl
+theorem taa_12_145_withhold_depends_on_applicable_12_145_exception :
+    (taa_12_145_withhold true true true false = true) ∧
+      taa_12_145_withhold true true true true = false := by constructor <;> rfl
+theorem taa_12_145_withhold_rejecting_assignment :
+    taa_12_145_withhold false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) applies the rest of the Part as if payment occurred at entitlement, except section 12-140 and this section.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec. -/
+def taa_12_145_deemed (section_12_145_scope_applies : Bool) : Bool :=
+  section_12_145_scope_applies
+theorem taa_12_145_deemed_satisfying_assignment :
+    taa_12_145_deemed true = true := rfl
+theorem taa_12_145_deemed_depends_on_section_12_145_scope_applies :
+    (taa_12_145_deemed false = false) ∧
+      taa_12_145_deemed true = true := by constructor <;> rfl
+theorem taa_12_145_deemed_rejecting_assignment :
+    taa_12_145_deemed false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) removes the 12-140(2) requirement on later payment to the extent the share was withheld as required. This is a bar, not a duty.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-145 Investor becoming presently entitled to income of a unit trust / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 28a536250f16621a0057c6c39db619d6ac14406b94474d6b322af21ad99819ec. -/
+def taa_12_145_no_duplicate (withheld_as_required_under_12_145_2 later_payment_of_all_or_part_of_same_share_to_investor : Bool) : Bool :=
+  (withheld_as_required_under_12_145_2 && later_payment_of_all_or_part_of_same_share_to_investor)
+theorem taa_12_145_no_duplicate_satisfying_assignment :
+    taa_12_145_no_duplicate true true = true := rfl
+theorem taa_12_145_no_duplicate_depends_on_withheld_as_required_under_12_145_2 :
+    (taa_12_145_no_duplicate false true = false) ∧
+      taa_12_145_no_duplicate true true = true := by constructor <;> rfl
+theorem taa_12_145_no_duplicate_depends_on_later_payment_of_all_or_part_of_same_share_to_investor :
+    (taa_12_145_no_duplicate true false = false) ∧
+      taa_12_145_no_duplicate true true = true := by constructor <;> rfl
+theorem taa_12_145_no_duplicate_rejecting_assignment :
+    taa_12_145_no_duplicate false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) specifies qualifying securities and table categories to which the limit applies.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-150 Limited application of section 12 ‑ 140 to payment under financial arrangement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 9f7a638775d5064496636271fefad404ac4b1a6fa50492d0db79969746ebe548. -/
+def taa_12_150_scope (payment_in_respect_of_part_va_investment investment_is_division_16e_qualifying_security investment_is_202d_table_item_1_or_2 investment_is_202d_table_item_3 investment_is_transferable : Bool) : Bool :=
+  (payment_in_respect_of_part_va_investment && investment_is_division_16e_qualifying_security && (investment_is_202d_table_item_1_or_2 || (investment_is_202d_table_item_3 && (!investment_is_transferable))))
+theorem taa_12_150_scope_satisfying_assignment :
+    taa_12_150_scope true true false true false = true := rfl
+theorem taa_12_150_scope_depends_on_payment_in_respect_of_part_va_investment :
+    (taa_12_150_scope false true false true false = false) ∧
+      taa_12_150_scope true true false true false = true := by constructor <;> rfl
+theorem taa_12_150_scope_depends_on_investment_is_division_16e_qualifying_security :
+    (taa_12_150_scope true false false true false = false) ∧
+      taa_12_150_scope true true false true false = true := by constructor <;> rfl
+theorem taa_12_150_scope_depends_on_investment_is_202d_table_item_1_or_2 :
+    (taa_12_150_scope true true false false false = false) ∧
+      taa_12_150_scope true true true false false = true := by constructor <;> rfl
+theorem taa_12_150_scope_depends_on_investment_is_202d_table_item_3 :
+    (taa_12_150_scope true true false false false = false) ∧
+      taa_12_150_scope true true false true false = true := by constructor <;> rfl
+theorem taa_12_150_scope_depends_on_investment_is_transferable :
+    (taa_12_150_scope true true false true false = true) ∧
+      taa_12_150_scope true true false true true = false := by constructor <;> rfl
+theorem taa_12_150_scope_rejecting_assignment :
+    taa_12_150_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) limits section 12-140 to periodic interest or the capped amount payable at the end of the term. Amount allocation and the cap are supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-150 Limited application of section 12 ‑ 140 to payment under financial arrangement / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 9f7a638775d5064496636271fefad404ac4b1a6fa50492d0db79969746ebe548. -/
+def taa_12_150_extent (section_12_150_scope_applies amount_is_periodic_interest payment_payable_at_end_of_term amount_within_159gq_inclusion_cap : Bool) : Bool :=
+  (section_12_150_scope_applies && (amount_is_periodic_interest || (payment_payable_at_end_of_term && amount_within_159gq_inclusion_cap)))
+theorem taa_12_150_extent_satisfying_assignment :
+    taa_12_150_extent true false true true = true := rfl
+theorem taa_12_150_extent_depends_on_section_12_150_scope_applies :
+    (taa_12_150_extent false false true true = false) ∧
+      taa_12_150_extent true false true true = true := by constructor <;> rfl
+theorem taa_12_150_extent_depends_on_amount_is_periodic_interest :
+    (taa_12_150_extent true false false false = false) ∧
+      taa_12_150_extent true true false false = true := by constructor <;> rfl
+theorem taa_12_150_extent_depends_on_payment_payable_at_end_of_term :
+    (taa_12_150_extent true false false true = false) ∧
+      taa_12_150_extent true false true true = true := by constructor <;> rfl
+theorem taa_12_150_extent_depends_on_amount_within_159gq_inclusion_cap :
+    (taa_12_150_extent true false true false = false) ∧
+      taa_12_150_extent true false true true = true := by constructor <;> rfl
+theorem taa_12_150_extent_rejecting_assignment :
+    taa_12_150_extent false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-155 removes withholding under 12-140 or 12-145 when the enterprise and timely ABN conditions hold.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-155 When investor may quote ABN as alternative.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: bae50c8bf74cef9d1c915fc2f9cb097063abdd3036ea0a2e68a65ff1422b97ba. -/
+def taa_12_155_abn (investment_in_course_or_furtherance_of_recipient_enterprise recipient_has_abn abn_quoted_to_investment_body_by_12_140_deadline : Bool) : Bool :=
+  (investment_in_course_or_furtherance_of_recipient_enterprise && recipient_has_abn && abn_quoted_to_investment_body_by_12_140_deadline)
+theorem taa_12_155_abn_satisfying_assignment :
+    taa_12_155_abn true true true = true := rfl
+theorem taa_12_155_abn_depends_on_investment_in_course_or_furtherance_of_recipient_enterprise :
+    (taa_12_155_abn false true true = false) ∧
+      taa_12_155_abn true true true = true := by constructor <;> rfl
+theorem taa_12_155_abn_depends_on_recipient_has_abn :
+    (taa_12_155_abn true false true = false) ∧
+      taa_12_155_abn true true true = true := by constructor <;> rfl
+theorem taa_12_155_abn_depends_on_abn_quoted_to_investment_body_by_12_140_deadline :
+    (taa_12_155_abn true true false = false) ∧
+      taa_12_155_abn true true true = true := by constructor <;> rfl
+theorem taa_12_155_abn_rejecting_assignment :
+    taa_12_155_abn false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-160 protects an investment body not informed of circumstances ending the prior exemption when payment is made.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-160 Investment body unaware that exemption from quoting TFN has stopped applying.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: a3c2ae4a077ea5de3f1ad1cfa75e1e4ee8724d8897a926051bcd2fce98925790. -/
+def taa_12_160_uninformed (division_5_part_va_provision_previously_applied_to_recipient provision_no_longer_applies_when_payment_made investment_body_informed_of_circumstances_ending_application : Bool) : Bool :=
+  (division_5_part_va_provision_previously_applied_to_recipient && provision_no_longer_applies_when_payment_made && (!investment_body_informed_of_circumstances_ending_application))
+theorem taa_12_160_uninformed_satisfying_assignment :
+    taa_12_160_uninformed true true false = true := rfl
+theorem taa_12_160_uninformed_depends_on_division_5_part_va_provision_previously_applied_to_recipient :
+    (taa_12_160_uninformed false true false = false) ∧
+      taa_12_160_uninformed true true false = true := by constructor <;> rfl
+theorem taa_12_160_uninformed_depends_on_provision_no_longer_applies_when_payment_made :
+    (taa_12_160_uninformed true false false = false) ∧
+      taa_12_160_uninformed true true false = true := by constructor <;> rfl
+theorem taa_12_160_uninformed_depends_on_investment_body_informed_of_circumstances_ending_application :
+    (taa_12_160_uninformed true true false = true) ∧
+      taa_12_160_uninformed true true true = false := by constructor <;> rfl
+theorem taa_12_160_uninformed_rejecting_assignment :
+    taa_12_160_uninformed false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 12-165 removes the 12-140 duty for the specified fully franked public-company distribution. It does not expressly remove a 12-145 duty.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-165 Exception for fully franked dividend.
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: e4030266f7c9761489518dcf3e12e62ac5cbba0ae52f6e1430b2adaa1e58e602. -/
+def taa_12_165_franked (investment_is_public_company_shares payment_is_distribution_franked_under_202_5 franking_percentage_is_100 : Bool) : Bool :=
+  (investment_is_public_company_shares && payment_is_distribution_franked_under_202_5 && franking_percentage_is_100)
+theorem taa_12_165_franked_satisfying_assignment :
+    taa_12_165_franked true true true = true := rfl
+theorem taa_12_165_franked_depends_on_investment_is_public_company_shares :
+    (taa_12_165_franked false true true = false) ∧
+      taa_12_165_franked true true true = true := by constructor <;> rfl
+theorem taa_12_165_franked_depends_on_payment_is_distribution_franked_under_202_5 :
+    (taa_12_165_franked true false true = false) ∧
+      taa_12_165_franked true true true = true := by constructor <;> rfl
+theorem taa_12_165_franked_depends_on_franking_percentage_is_100 :
+    (taa_12_165_franked true true false = false) ∧
+      taa_12_165_franked true true true = true := by constructor <;> rfl
+theorem taa_12_165_franked_rejecting_assignment :
+    taa_12_165_franked false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) removes the 12-140 or 12-145 duty when payment is strictly below the regulatory amount. The applicable amount is supplied.
+   Source: Taxation Administration Act 1953, C2026C00516, Schedule 1 — Collection and recovery of income tax and other liabilities / Chapter 2 — Collection, recovery and administration of income tax / Part 2 ‑ 5 — Pay as you go (PAYG) withholding / Payment in respect of investment / section 12-170 Exception for payments below thresholds set by regulations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb
+   Extracted provision SHA-256: 2b7bea55549c2353bea33b81e06d0d2e95c04d792311e3ab951614b5401c5f2f. -/
+def taa_12_170_threshold (payment_less_than_amount_under_applicable_regulations : Bool) : Bool :=
+  payment_less_than_amount_under_applicable_regulations
+theorem taa_12_170_threshold_satisfying_assignment :
+    taa_12_170_threshold true = true := rfl
+theorem taa_12_170_threshold_depends_on_payment_less_than_amount_under_applicable_regulations :
+    (taa_12_170_threshold false = false) ∧
+      taa_12_170_threshold true = true := by constructor <;> rfl
+theorem taa_12_170_threshold_rejecting_assignment :
+    taa_12_170_threshold false = false := rfl
+
 def taa_12_1_exempt_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -801,5 +1122,173 @@ theorem taa_12_120_compensation_input_assignments_are_distinct : (booleanAssignm
 theorem taa_12_120_compensation_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
 theorem taa_12_120_compensation_truth_table_true_count : booleanTrueCount taa_12_120_compensation_truth_table = 1 := by decide
 theorem taa_12_120_compensation_truth_table_false_count : booleanFalseCount taa_12_120_compensation_truth_table = 63 := by decide
+
+def taa_12_140_investment_body_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [payer_is_investment_body, payment_to_another_entity, payment_in_respect_of_part_va_investment, all_or_some_payment_is_ordinary_or_statutory_income, investment_is_transferable, tfn_quoted_before_payment_payable, tfn_quoted_before_required_registration, applicable_investment_withholding_exception] =>
+        taa_12_140_investment_body payer_is_investment_body payment_to_another_entity payment_in_respect_of_part_va_investment all_or_some_payment_is_ordinary_or_statutory_income investment_is_transferable tfn_quoted_before_payment_payable tfn_quoted_before_required_registration applicable_investment_withholding_exception
+    | _ => false)
+theorem taa_12_140_investment_body_truth_table_row_count : taa_12_140_investment_body_truth_table.length = 256 := by simp [taa_12_140_investment_body_truth_table, booleanAssignments_length]
+theorem taa_12_140_investment_body_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem taa_12_140_investment_body_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem taa_12_140_investment_body_truth_table_true_count : booleanTrueCount taa_12_140_investment_body_truth_table = 4 := by decide
+theorem taa_12_140_investment_body_truth_table_false_count : booleanFalseCount taa_12_140_investment_body_truth_table = 252 := by decide
+
+def taa_12_140_trust_or_betting_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [payment_to_another_entity, investment_is_unit_trust_units, investment_is_related_betting_chance, payment_in_respect_of_part_va_investment, all_or_some_payment_is_ordinary_or_statutory_income, investment_is_transferable, tfn_quoted_before_payment_payable, tfn_quoted_before_required_registration, applicable_investment_withholding_exception] =>
+        taa_12_140_trust_or_betting payment_to_another_entity investment_is_unit_trust_units investment_is_related_betting_chance payment_in_respect_of_part_va_investment all_or_some_payment_is_ordinary_or_statutory_income investment_is_transferable tfn_quoted_before_payment_payable tfn_quoted_before_required_registration applicable_investment_withholding_exception
+    | _ => false)
+theorem taa_12_140_trust_or_betting_truth_table_row_count : taa_12_140_trust_or_betting_truth_table.length = 512 := by simp [taa_12_140_trust_or_betting_truth_table, booleanAssignments_length]
+theorem taa_12_140_trust_or_betting_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem taa_12_140_trust_or_betting_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem taa_12_140_trust_or_betting_truth_table_true_count : booleanTrueCount taa_12_140_trust_or_betting_truth_table = 12 := by decide
+theorem taa_12_140_trust_or_betting_truth_table_false_count : booleanFalseCount taa_12_140_trust_or_betting_truth_table = 500 := by decide
+
+def taa_12_140_recover_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [entity_deemed_payer_under_12a_205_2, withheld_under_12_140_2, amount_paid_to_commissioner] =>
+        taa_12_140_recover entity_deemed_payer_under_12a_205_2 withheld_under_12_140_2 amount_paid_to_commissioner
+    | _ => false)
+theorem taa_12_140_recover_truth_table_row_count : taa_12_140_recover_truth_table.length = 8 := by simp [taa_12_140_recover_truth_table, booleanAssignments_length]
+theorem taa_12_140_recover_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_140_recover_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_140_recover_truth_table_true_count : booleanTrueCount taa_12_140_recover_truth_table = 1 := by decide
+theorem taa_12_140_recover_truth_table_false_count : booleanFalseCount taa_12_140_recover_truth_table = 7 := by decide
+
+def taa_12_140_setoff_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [amount_recoverable_under_12_140_3, debt_due_to_other_entity] =>
+        taa_12_140_setoff amount_recoverable_under_12_140_3 debt_due_to_other_entity
+    | _ => false)
+theorem taa_12_140_setoff_truth_table_row_count : taa_12_140_setoff_truth_table.length = 4 := by simp [taa_12_140_setoff_truth_table, booleanAssignments_length]
+theorem taa_12_140_setoff_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_140_setoff_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_140_setoff_truth_table_true_count : booleanTrueCount taa_12_140_setoff_truth_table = 1 := by decide
+theorem taa_12_140_setoff_truth_table_false_count : booleanFalseCount taa_12_140_setoff_truth_table = 3 := by decide
+
+def taa_12_145_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [part_va_investment_is_unit_trust_units, investor_presently_entitled_under_division_6, entitlement_before_any_share_paid] =>
+        taa_12_145_scope part_va_investment_is_unit_trust_units investor_presently_entitled_under_division_6 entitlement_before_any_share_paid
+    | _ => false)
+theorem taa_12_145_scope_truth_table_row_count : taa_12_145_scope_truth_table.length = 8 := by simp [taa_12_145_scope_truth_table, booleanAssignments_length]
+theorem taa_12_145_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_145_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_145_scope_truth_table_true_count : booleanTrueCount taa_12_145_scope_truth_table = 1 := by decide
+theorem taa_12_145_scope_truth_table_false_count : booleanFalseCount taa_12_145_scope_truth_table = 7 := by decide
+
+def taa_12_145_withhold_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [section_12_145_scope_applies, entity_would_pay_share_if_due_at_entitlement_time, positive_amount_required_under_hypothetical_12_140_2, applicable_12_145_exception] =>
+        taa_12_145_withhold section_12_145_scope_applies entity_would_pay_share_if_due_at_entitlement_time positive_amount_required_under_hypothetical_12_140_2 applicable_12_145_exception
+    | _ => false)
+theorem taa_12_145_withhold_truth_table_row_count : taa_12_145_withhold_truth_table.length = 16 := by simp [taa_12_145_withhold_truth_table, booleanAssignments_length]
+theorem taa_12_145_withhold_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_145_withhold_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_145_withhold_truth_table_true_count : booleanTrueCount taa_12_145_withhold_truth_table = 1 := by decide
+theorem taa_12_145_withhold_truth_table_false_count : booleanFalseCount taa_12_145_withhold_truth_table = 15 := by decide
+
+def taa_12_145_deemed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section_12_145_scope_applies] =>
+        taa_12_145_deemed section_12_145_scope_applies
+    | _ => false)
+theorem taa_12_145_deemed_truth_table_row_count : taa_12_145_deemed_truth_table.length = 2 := by simp [taa_12_145_deemed_truth_table, booleanAssignments_length]
+theorem taa_12_145_deemed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem taa_12_145_deemed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem taa_12_145_deemed_truth_table_true_count : booleanTrueCount taa_12_145_deemed_truth_table = 1 := by decide
+theorem taa_12_145_deemed_truth_table_false_count : booleanFalseCount taa_12_145_deemed_truth_table = 1 := by decide
+
+def taa_12_145_no_duplicate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withheld_as_required_under_12_145_2, later_payment_of_all_or_part_of_same_share_to_investor] =>
+        taa_12_145_no_duplicate withheld_as_required_under_12_145_2 later_payment_of_all_or_part_of_same_share_to_investor
+    | _ => false)
+theorem taa_12_145_no_duplicate_truth_table_row_count : taa_12_145_no_duplicate_truth_table.length = 4 := by simp [taa_12_145_no_duplicate_truth_table, booleanAssignments_length]
+theorem taa_12_145_no_duplicate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem taa_12_145_no_duplicate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem taa_12_145_no_duplicate_truth_table_true_count : booleanTrueCount taa_12_145_no_duplicate_truth_table = 1 := by decide
+theorem taa_12_145_no_duplicate_truth_table_false_count : booleanFalseCount taa_12_145_no_duplicate_truth_table = 3 := by decide
+
+def taa_12_150_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [payment_in_respect_of_part_va_investment, investment_is_division_16e_qualifying_security, investment_is_202d_table_item_1_or_2, investment_is_202d_table_item_3, investment_is_transferable] =>
+        taa_12_150_scope payment_in_respect_of_part_va_investment investment_is_division_16e_qualifying_security investment_is_202d_table_item_1_or_2 investment_is_202d_table_item_3 investment_is_transferable
+    | _ => false)
+theorem taa_12_150_scope_truth_table_row_count : taa_12_150_scope_truth_table.length = 32 := by simp [taa_12_150_scope_truth_table, booleanAssignments_length]
+theorem taa_12_150_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem taa_12_150_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem taa_12_150_scope_truth_table_true_count : booleanTrueCount taa_12_150_scope_truth_table = 5 := by decide
+theorem taa_12_150_scope_truth_table_false_count : booleanFalseCount taa_12_150_scope_truth_table = 27 := by decide
+
+def taa_12_150_extent_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [section_12_150_scope_applies, amount_is_periodic_interest, payment_payable_at_end_of_term, amount_within_159gq_inclusion_cap] =>
+        taa_12_150_extent section_12_150_scope_applies amount_is_periodic_interest payment_payable_at_end_of_term amount_within_159gq_inclusion_cap
+    | _ => false)
+theorem taa_12_150_extent_truth_table_row_count : taa_12_150_extent_truth_table.length = 16 := by simp [taa_12_150_extent_truth_table, booleanAssignments_length]
+theorem taa_12_150_extent_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem taa_12_150_extent_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem taa_12_150_extent_truth_table_true_count : booleanTrueCount taa_12_150_extent_truth_table = 5 := by decide
+theorem taa_12_150_extent_truth_table_false_count : booleanFalseCount taa_12_150_extent_truth_table = 11 := by decide
+
+def taa_12_155_abn_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [investment_in_course_or_furtherance_of_recipient_enterprise, recipient_has_abn, abn_quoted_to_investment_body_by_12_140_deadline] =>
+        taa_12_155_abn investment_in_course_or_furtherance_of_recipient_enterprise recipient_has_abn abn_quoted_to_investment_body_by_12_140_deadline
+    | _ => false)
+theorem taa_12_155_abn_truth_table_row_count : taa_12_155_abn_truth_table.length = 8 := by simp [taa_12_155_abn_truth_table, booleanAssignments_length]
+theorem taa_12_155_abn_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_155_abn_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_155_abn_truth_table_true_count : booleanTrueCount taa_12_155_abn_truth_table = 1 := by decide
+theorem taa_12_155_abn_truth_table_false_count : booleanFalseCount taa_12_155_abn_truth_table = 7 := by decide
+
+def taa_12_160_uninformed_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [division_5_part_va_provision_previously_applied_to_recipient, provision_no_longer_applies_when_payment_made, investment_body_informed_of_circumstances_ending_application] =>
+        taa_12_160_uninformed division_5_part_va_provision_previously_applied_to_recipient provision_no_longer_applies_when_payment_made investment_body_informed_of_circumstances_ending_application
+    | _ => false)
+theorem taa_12_160_uninformed_truth_table_row_count : taa_12_160_uninformed_truth_table.length = 8 := by simp [taa_12_160_uninformed_truth_table, booleanAssignments_length]
+theorem taa_12_160_uninformed_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_160_uninformed_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_160_uninformed_truth_table_true_count : booleanTrueCount taa_12_160_uninformed_truth_table = 1 := by decide
+theorem taa_12_160_uninformed_truth_table_false_count : booleanFalseCount taa_12_160_uninformed_truth_table = 7 := by decide
+
+def taa_12_165_franked_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [investment_is_public_company_shares, payment_is_distribution_franked_under_202_5, franking_percentage_is_100] =>
+        taa_12_165_franked investment_is_public_company_shares payment_is_distribution_franked_under_202_5 franking_percentage_is_100
+    | _ => false)
+theorem taa_12_165_franked_truth_table_row_count : taa_12_165_franked_truth_table.length = 8 := by simp [taa_12_165_franked_truth_table, booleanAssignments_length]
+theorem taa_12_165_franked_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem taa_12_165_franked_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem taa_12_165_franked_truth_table_true_count : booleanTrueCount taa_12_165_franked_truth_table = 1 := by decide
+theorem taa_12_165_franked_truth_table_false_count : booleanFalseCount taa_12_165_franked_truth_table = 7 := by decide
+
+def taa_12_170_threshold_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [payment_less_than_amount_under_applicable_regulations] =>
+        taa_12_170_threshold payment_less_than_amount_under_applicable_regulations
+    | _ => false)
+theorem taa_12_170_threshold_truth_table_row_count : taa_12_170_threshold_truth_table.length = 2 := by simp [taa_12_170_threshold_truth_table, booleanAssignments_length]
+theorem taa_12_170_threshold_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem taa_12_170_threshold_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem taa_12_170_threshold_truth_table_true_count : booleanTrueCount taa_12_170_threshold_truth_table = 1 := by decide
+theorem taa_12_170_threshold_truth_table_false_count : booleanFalseCount taa_12_170_threshold_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

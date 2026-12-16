@@ -1,0 +1,80 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-65",
+  "provision_key": "v3:3ada6082bb42633c769a254881f4532d5f7f2187d7c0793bb86780e267079919",
+  "provision_sha256": "bb4cd6b7782cc980b5804b8ec7d54a45113e90af4747e85cf4a3e7415a18781e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-65": {
+      "start": 0,
+      "end": 807,
+      "sha256": "bb4cd6b7782cc980b5804b8ec7d54a45113e90af4747e85cf4a3e7415a18781e"
+    },
+    "104-65(1)": {
+      "start": 58,
+      "end": 363,
+      "sha256": "f54a8e80651fe7396f71a363cd31b1c4c5e9ffa5ceba74bfa6abe0dca2fece43"
+    },
+    "104-65(2)": {
+      "start": 363,
+      "end": 421,
+      "sha256": "46e7873b2231220ee25cd2ac8a36f2858f895fe4f69049dc42928d4f31161c28"
+    },
+    "104-65(3)": {
+      "start": 421,
+      "end": 679,
+      "sha256": "fe7af0d9420ad7e3f5b7679f9113844a5ee19d4cfd053f4bbe08e73fde553f75"
+    },
+    "104-65(4)": {
+      "start": 679,
+      "end": 807,
+      "sha256": "4a4d0ad66acab1e2cfa204c5917c26f4d7668118ae10d321c60b562589fdef6a"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_e3_conversion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nonUnitTrustOverCGTAsset",
+        "convertedToUnitTrust",
+        "beneficiaryAbsolutelyEntitledBefore"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonUnitTrustOverCGTAsset"
+          },
+          {
+            "var": "convertedToUnitTrust"
+          },
+          {
+            "var": "beneficiaryAbsolutelyEntitledBefore"
+          }
+        ]
+      },
+      "review_note": "A non-unit trust over a CGT asset converts to a unit trust while a beneficiary was absolutely entitled against the trustee just before conversion.",
+      "passage_ids": [
+        "104-65(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e3_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "beneficiaryAcquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "beneficiaryAcquiredBefore19850920"
+      },
+      "review_note": "Disregard the beneficiary outcome on acquisition before 20 September 1985.",
+      "passage_ids": [
+        "104-65(4)"
+      ]
+    }
+  ]
+}

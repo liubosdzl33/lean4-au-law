@@ -1,0 +1,63 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-100",
+  "provision_key": "v3:5e9b3084a71ea202f1a723fd7869b1b0405a77cd9e97a7cda197db8eee2fd8fb",
+  "provision_sha256": "013f9fbe5fae451b5807d9a02f8b12cc170a67b94851c689ef5c182c94e64f0a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-100": {
+      "start": 0,
+      "end": 2141,
+      "sha256": "013f9fbe5fae451b5807d9a02f8b12cc170a67b94851c689ef5c182c94e64f0a"
+    },
+    "104-100(1)": {
+      "start": 61,
+      "end": 459,
+      "sha256": "ace33af9f95e3b70ea8cca57e08a4bcf570a2aa36123dc9f5b285f29f52715e9"
+    },
+    "104-100(2)": {
+      "start": 459,
+      "end": 1287,
+      "sha256": "1049a111acc58c9207638bcfc7d19f292830caa1a689fa42814b08fa8520baea"
+    },
+    "104-100(3)": {
+      "start": 1287,
+      "end": 1499,
+      "sha256": "48a9e02fb2729bf27fe7ebaf363f7c9a2f5bf04aecca804159847e003c62f71c"
+    },
+    "104-100(4)": {
+      "start": 1499,
+      "end": 1738,
+      "sha256": "e7f4646c3a312fb0efbbe09aed93532c543d64960278667639e1e66305a68264"
+    },
+    "104-100(5)": {
+      "start": 1738,
+      "end": 1995,
+      "sha256": "a6a28f20397e3dcaf819ecda5c9f3d2a016e91bb0c6ad3cc66779dc873dc14e2"
+    },
+    "104-100(6)": {
+      "start": 1995,
+      "end": 2141,
+      "sha256": "1c7f946f9079b47894ec456f2f27a0d7b2ae7f1a2ac750c06b5a114ee85a990e"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_e8_loss_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "interestAcquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "interestAcquiredBefore19850920"
+      },
+      "review_note": "Disregard the capital loss on an interest acquired before 20 September 1985.",
+      "passage_ids": [
+        "104-100(6)"
+      ]
+    }
+  ]
+}

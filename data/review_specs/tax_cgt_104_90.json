@@ -1,0 +1,71 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-90",
+  "provision_key": "v3:6ff54e3b8208804cb2bb773f8593c3f762212f9d4495c56945721d0128f61b84",
+  "provision_sha256": "5fd7a758858c216e0c603f59dd892c71f7f96c31c8499246cb9c907266431419",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-90": {
+      "start": 0,
+      "end": 842,
+      "sha256": "5fd7a758858c216e0c603f59dd892c71f7f96c31c8499246cb9c907266431419"
+    },
+    "104-90(1)": {
+      "start": 67,
+      "end": 493,
+      "sha256": "447ee8938dce16c7d6b56c7572ef8fe953a7cd4f5d6dc7c77fee66186d3bddde"
+    },
+    "104-90(2)": {
+      "start": 493,
+      "end": 842,
+      "sha256": "50fa7c4072e8e2c869c7f810a16ee32a23a52df2c1ab136bd5f8a382eccc86c8"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_e8_disposal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "beneficiary",
+        "notUnitTrust",
+        "notDivision128Trust",
+        "noMoneyOrProperty",
+        "notByAssignment",
+        "disposesInterest",
+        "notToTrustee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beneficiary"
+          },
+          {
+            "var": "notUnitTrust"
+          },
+          {
+            "var": "notDivision128Trust"
+          },
+          {
+            "var": "noMoneyOrProperty"
+          },
+          {
+            "var": "notByAssignment"
+          },
+          {
+            "var": "disposesInterest"
+          },
+          {
+            "var": "notToTrustee"
+          }
+        ]
+      },
+      "review_note": "Beneficiary disposes of all or part of a gratuitously acquired, non-assigned capital interest to someone other than the trustee; unit and Division 128 trusts are excluded.",
+      "passage_ids": [
+        "104-90(1)"
+      ]
+    }
+  ]
+}

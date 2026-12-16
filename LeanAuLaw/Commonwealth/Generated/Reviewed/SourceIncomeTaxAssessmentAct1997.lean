@@ -2398,6 +2398,237 @@ theorem tax_cgt_e7_beneficiary_disregard_depends_on_trusteeMainResidenceDisregar
 theorem tax_cgt_e7_beneficiary_disregard_rejecting_assignment :
     tax_cgt_e7_beneficiary_disregard false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Enter a conservation covenant over land owned by the taxpayer.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-47 Conservation covenants: CGT event D4 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee. -/
+def tax_cgt_d4_covenant (conservationCovenant ownsLand : Bool) : Bool :=
+  (conservationCovenant && ownsLand)
+theorem tax_cgt_d4_covenant_satisfying_assignment :
+    tax_cgt_d4_covenant true true = true := rfl
+theorem tax_cgt_d4_covenant_depends_on_conservationCovenant :
+    (tax_cgt_d4_covenant false true = false) ∧
+      tax_cgt_d4_covenant true true = true := by constructor <;> rfl
+theorem tax_cgt_d4_covenant_depends_on_ownsLand :
+    (tax_cgt_d4_covenant true false = false) ∧
+      tax_cgt_d4_covenant true true = true := by constructor <;> rfl
+theorem tax_cgt_d4_covenant_rejecting_assignment :
+    tax_cgt_d4_covenant false false = false := rfl
+
+/- Reviewed on 2026-12-17. D4 does not happen when no capital proceeds are received and no Division 31 deduction can be made.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-47 Conservation covenants: CGT event D4 / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee. -/
+def tax_cgt_d4_exclusion (noCapitalProceeds cannotDeductDivision31 : Bool) : Bool :=
+  (noCapitalProceeds && cannotDeductDivision31)
+theorem tax_cgt_d4_exclusion_satisfying_assignment :
+    tax_cgt_d4_exclusion true true = true := rfl
+theorem tax_cgt_d4_exclusion_depends_on_noCapitalProceeds :
+    (tax_cgt_d4_exclusion false true = false) ∧
+      tax_cgt_d4_exclusion true true = true := by constructor <;> rfl
+theorem tax_cgt_d4_exclusion_depends_on_cannotDeductDivision31 :
+    (tax_cgt_d4_exclusion true false = false) ∧
+      tax_cgt_d4_exclusion true true = true := by constructor <;> rfl
+theorem tax_cgt_d4_exclusion_rejecting_assignment :
+    tax_cgt_d4_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard gain or loss when the land was acquired before 20 September 1985.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-47 Conservation covenants: CGT event D4 / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee. -/
+def tax_cgt_d4_disregard (acquiredBefore19850920 : Bool) : Bool :=
+  acquiredBefore19850920
+theorem tax_cgt_d4_disregard_satisfying_assignment :
+    tax_cgt_d4_disregard true = true := rfl
+theorem tax_cgt_d4_disregard_depends_on_acquiredBefore19850920 :
+    (tax_cgt_d4_disregard false = false) ∧
+      tax_cgt_d4_disregard true = true := by constructor <;> rfl
+theorem tax_cgt_d4_disregard_rejecting_assignment :
+    tax_cgt_d4_disregard false = false := rfl
+
+/- Reviewed on 2026-12-17. A non-unit trust over a CGT asset converts to a unit trust while a beneficiary was absolutely entitled against the trustee just before conversion.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-65 Converting a trust to a unit trust: CGT event E3 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bb4cd6b7782cc980b5804b8ec7d54a45113e90af4747e85cf4a3e7415a18781e. -/
+def tax_cgt_e3_conversion (nonUnitTrustOverCGTAsset convertedToUnitTrust beneficiaryAbsolutelyEntitledBefore : Bool) : Bool :=
+  (nonUnitTrustOverCGTAsset && convertedToUnitTrust && beneficiaryAbsolutelyEntitledBefore)
+theorem tax_cgt_e3_conversion_satisfying_assignment :
+    tax_cgt_e3_conversion true true true = true := rfl
+theorem tax_cgt_e3_conversion_depends_on_nonUnitTrustOverCGTAsset :
+    (tax_cgt_e3_conversion false true true = false) ∧
+      tax_cgt_e3_conversion true true true = true := by constructor <;> rfl
+theorem tax_cgt_e3_conversion_depends_on_convertedToUnitTrust :
+    (tax_cgt_e3_conversion true false true = false) ∧
+      tax_cgt_e3_conversion true true true = true := by constructor <;> rfl
+theorem tax_cgt_e3_conversion_depends_on_beneficiaryAbsolutelyEntitledBefore :
+    (tax_cgt_e3_conversion true true false = false) ∧
+      tax_cgt_e3_conversion true true true = true := by constructor <;> rfl
+theorem tax_cgt_e3_conversion_rejecting_assignment :
+    tax_cgt_e3_conversion false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the beneficiary outcome on acquisition before 20 September 1985.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-65 Converting a trust to a unit trust: CGT event E3 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: bb4cd6b7782cc980b5804b8ec7d54a45113e90af4747e85cf4a3e7415a18781e. -/
+def tax_cgt_e3_disregard (beneficiaryAcquiredBefore19850920 : Bool) : Bool :=
+  beneficiaryAcquiredBefore19850920
+theorem tax_cgt_e3_disregard_satisfying_assignment :
+    tax_cgt_e3_disregard true = true := rfl
+theorem tax_cgt_e3_disregard_depends_on_beneficiaryAcquiredBefore19850920 :
+    (tax_cgt_e3_disregard false = false) ∧
+      tax_cgt_e3_disregard true = true := by constructor <;> rfl
+theorem tax_cgt_e3_disregard_rejecting_assignment :
+    tax_cgt_e3_disregard false = false := rfl
+
+/- Reviewed on 2026-12-17. Trustee disposes of a trust CGT asset to a beneficiary to satisfy all or part of a right to ordinary or statutory income; unit and Division 128 trusts are excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-80 Disposal to beneficiary to end income right: CGT event E6 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c2c62325a0eeac183fc8842c9988799cefb6bd617511006f05acb7f1aef42070. -/
+def tax_cgt_e6_disposal (trustee notUnitTrust notDivision128Trust cgtAsset disposalToBeneficiary satisfiesIncomeRight : Bool) : Bool :=
+  (trustee && notUnitTrust && notDivision128Trust && cgtAsset && disposalToBeneficiary && satisfiesIncomeRight)
+theorem tax_cgt_e6_disposal_satisfying_assignment :
+    tax_cgt_e6_disposal true true true true true true = true := rfl
+theorem tax_cgt_e6_disposal_depends_on_trustee :
+    (tax_cgt_e6_disposal false true true true true true = false) ∧
+      tax_cgt_e6_disposal true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e6_disposal_depends_on_notUnitTrust :
+    (tax_cgt_e6_disposal true false true true true true = false) ∧
+      tax_cgt_e6_disposal true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e6_disposal_depends_on_notDivision128Trust :
+    (tax_cgt_e6_disposal true true false true true true = false) ∧
+      tax_cgt_e6_disposal true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e6_disposal_depends_on_cgtAsset :
+    (tax_cgt_e6_disposal true true true false true true = false) ∧
+      tax_cgt_e6_disposal true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e6_disposal_depends_on_disposalToBeneficiary :
+    (tax_cgt_e6_disposal true true true true false true = false) ∧
+      tax_cgt_e6_disposal true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e6_disposal_depends_on_satisfiesIncomeRight :
+    (tax_cgt_e6_disposal true true true true true false = false) ∧
+      tax_cgt_e6_disposal true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e6_disposal_rejecting_assignment :
+    tax_cgt_e6_disposal false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Trustee gain or loss is disregarded for a pre-20 September 1985 acquisition.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-80 Disposal to beneficiary to end income right: CGT event E6 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c2c62325a0eeac183fc8842c9988799cefb6bd617511006f05acb7f1aef42070. -/
+def tax_cgt_e6_trustee_disregard (trusteeAcquiredBefore19850920 : Bool) : Bool :=
+  trusteeAcquiredBefore19850920
+theorem tax_cgt_e6_trustee_disregard_satisfying_assignment :
+    tax_cgt_e6_trustee_disregard true = true := rfl
+theorem tax_cgt_e6_trustee_disregard_depends_on_trusteeAcquiredBefore19850920 :
+    (tax_cgt_e6_trustee_disregard false = false) ∧
+      tax_cgt_e6_trustee_disregard true = true := by constructor <;> rfl
+theorem tax_cgt_e6_trustee_disregard_rejecting_assignment :
+    tax_cgt_e6_trustee_disregard false = false := rfl
+
+/- Reviewed on 2026-12-17. Beneficiary gain or loss is disregarded if the right was acquired before 20 September 1985.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-80 Disposal to beneficiary to end income right: CGT event E6 / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c2c62325a0eeac183fc8842c9988799cefb6bd617511006f05acb7f1aef42070. -/
+def tax_cgt_e6_beneficiary_disregard (rightAcquiredBefore19850920 : Bool) : Bool :=
+  rightAcquiredBefore19850920
+theorem tax_cgt_e6_beneficiary_disregard_satisfying_assignment :
+    tax_cgt_e6_beneficiary_disregard true = true := rfl
+theorem tax_cgt_e6_beneficiary_disregard_depends_on_rightAcquiredBefore19850920 :
+    (tax_cgt_e6_beneficiary_disregard false = false) ∧
+      tax_cgt_e6_beneficiary_disregard true = true := by constructor <;> rfl
+theorem tax_cgt_e6_beneficiary_disregard_rejecting_assignment :
+    tax_cgt_e6_beneficiary_disregard false = false := rfl
+
+/- Reviewed on 2026-12-17. Beneficiary disposes of all or part of a gratuitously acquired, non-assigned capital interest to someone other than the trustee; unit and Division 128 trusts are excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-90 Disposal by beneficiary of capital interest: CGT event E8 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 5fd7a758858c216e0c603f59dd892c71f7f96c31c8499246cb9c907266431419. -/
+def tax_cgt_e8_disposal (beneficiary notUnitTrust notDivision128Trust noMoneyOrProperty notByAssignment disposesInterest notToTrustee : Bool) : Bool :=
+  (beneficiary && notUnitTrust && notDivision128Trust && noMoneyOrProperty && notByAssignment && disposesInterest && notToTrustee)
+theorem tax_cgt_e8_disposal_satisfying_assignment :
+    tax_cgt_e8_disposal true true true true true true true = true := rfl
+theorem tax_cgt_e8_disposal_depends_on_beneficiary :
+    (tax_cgt_e8_disposal false true true true true true true = false) ∧
+      tax_cgt_e8_disposal true true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e8_disposal_depends_on_notUnitTrust :
+    (tax_cgt_e8_disposal true false true true true true true = false) ∧
+      tax_cgt_e8_disposal true true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e8_disposal_depends_on_notDivision128Trust :
+    (tax_cgt_e8_disposal true true false true true true true = false) ∧
+      tax_cgt_e8_disposal true true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e8_disposal_depends_on_noMoneyOrProperty :
+    (tax_cgt_e8_disposal true true true false true true true = false) ∧
+      tax_cgt_e8_disposal true true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e8_disposal_depends_on_notByAssignment :
+    (tax_cgt_e8_disposal true true true true false true true = false) ∧
+      tax_cgt_e8_disposal true true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e8_disposal_depends_on_disposesInterest :
+    (tax_cgt_e8_disposal true true true true true false true = false) ∧
+      tax_cgt_e8_disposal true true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e8_disposal_depends_on_notToTrustee :
+    (tax_cgt_e8_disposal true true true true true true false = false) ∧
+      tax_cgt_e8_disposal true true true true true true true = true := by constructor <;> rfl
+theorem tax_cgt_e8_disposal_rejecting_assignment :
+    tax_cgt_e8_disposal false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the capital gain on an interest acquired before 20 September 1985, subject to separate provisions including K6.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-95 Making a capital gain / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a032671cb6718e898737b5500666f79900f245459cbecd6941ce42f6f3a8d3b7. -/
+def tax_cgt_e8_gain_disregard (interestAcquiredBefore19850920 : Bool) : Bool :=
+  interestAcquiredBefore19850920
+theorem tax_cgt_e8_gain_disregard_satisfying_assignment :
+    tax_cgt_e8_gain_disregard true = true := rfl
+theorem tax_cgt_e8_gain_disregard_depends_on_interestAcquiredBefore19850920 :
+    (tax_cgt_e8_gain_disregard false = false) ∧
+      tax_cgt_e8_gain_disregard true = true := by constructor <;> rfl
+theorem tax_cgt_e8_gain_disregard_rejecting_assignment :
+    tax_cgt_e8_gain_disregard false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the capital loss on an interest acquired before 20 September 1985.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-100 Making a capital loss / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 013f9fbe5fae451b5807d9a02f8b12cc170a67b94851c689ef5c182c94e64f0a. -/
+def tax_cgt_e8_loss_disregard (interestAcquiredBefore19850920 : Bool) : Bool :=
+  interestAcquiredBefore19850920
+theorem tax_cgt_e8_loss_disregard_satisfying_assignment :
+    tax_cgt_e8_loss_disregard true = true := rfl
+theorem tax_cgt_e8_loss_disregard_depends_on_interestAcquiredBefore19850920 :
+    (tax_cgt_e8_loss_disregard false = false) ∧
+      tax_cgt_e8_loss_disregard true = true := by constructor <;> rfl
+theorem tax_cgt_e8_loss_disregard_rejecting_assignment :
+    tax_cgt_e8_loss_disregard false = false := rfl
+
+/- Reviewed on 2026-12-17. Agreement for consideration to hold future property on trust, with no potential beneficiary beneficially interested in the agreement rights at that time.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-105 Creating a trust over future property: CGT event E9 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 535960e0eab12f5dc89ad8be2f25bbac87bd1f079e4633c5561c816fd6b91f4b. -/
+def tax_cgt_e9_agreement (agreesForConsideration holdsFuturePropertyOnTrust noPotentialBeneficiaryInterestInRights : Bool) : Bool :=
+  (agreesForConsideration && holdsFuturePropertyOnTrust && noPotentialBeneficiaryInterestInRights)
+theorem tax_cgt_e9_agreement_satisfying_assignment :
+    tax_cgt_e9_agreement true true true = true := rfl
+theorem tax_cgt_e9_agreement_depends_on_agreesForConsideration :
+    (tax_cgt_e9_agreement false true true = false) ∧
+      tax_cgt_e9_agreement true true true = true := by constructor <;> rfl
+theorem tax_cgt_e9_agreement_depends_on_holdsFuturePropertyOnTrust :
+    (tax_cgt_e9_agreement true false true = false) ∧
+      tax_cgt_e9_agreement true true true = true := by constructor <;> rfl
+theorem tax_cgt_e9_agreement_depends_on_noPotentialBeneficiaryInterestInRights :
+    (tax_cgt_e9_agreement true true false = false) ∧
+      tax_cgt_e9_agreement true true true = true := by constructor <;> rfl
+theorem tax_cgt_e9_agreement_rejecting_assignment :
+    tax_cgt_e9_agreement false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -3769,5 +4000,149 @@ theorem tax_cgt_e7_beneficiary_disregard_input_assignments_are_distinct : (boole
 theorem tax_cgt_e7_beneficiary_disregard_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem tax_cgt_e7_beneficiary_disregard_truth_table_true_count : booleanTrueCount tax_cgt_e7_beneficiary_disregard_truth_table = 13 := by decide
 theorem tax_cgt_e7_beneficiary_disregard_truth_table_false_count : booleanFalseCount tax_cgt_e7_beneficiary_disregard_truth_table = 3 := by decide
+
+def tax_cgt_d4_covenant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conservationCovenant, ownsLand] =>
+        tax_cgt_d4_covenant conservationCovenant ownsLand
+    | _ => false)
+theorem tax_cgt_d4_covenant_truth_table_row_count : tax_cgt_d4_covenant_truth_table.length = 4 := by simp [tax_cgt_d4_covenant_truth_table, booleanAssignments_length]
+theorem tax_cgt_d4_covenant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_cgt_d4_covenant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_cgt_d4_covenant_truth_table_true_count : booleanTrueCount tax_cgt_d4_covenant_truth_table = 1 := by decide
+theorem tax_cgt_d4_covenant_truth_table_false_count : booleanFalseCount tax_cgt_d4_covenant_truth_table = 3 := by decide
+
+def tax_cgt_d4_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noCapitalProceeds, cannotDeductDivision31] =>
+        tax_cgt_d4_exclusion noCapitalProceeds cannotDeductDivision31
+    | _ => false)
+theorem tax_cgt_d4_exclusion_truth_table_row_count : tax_cgt_d4_exclusion_truth_table.length = 4 := by simp [tax_cgt_d4_exclusion_truth_table, booleanAssignments_length]
+theorem tax_cgt_d4_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_cgt_d4_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_cgt_d4_exclusion_truth_table_true_count : booleanTrueCount tax_cgt_d4_exclusion_truth_table = 1 := by decide
+theorem tax_cgt_d4_exclusion_truth_table_false_count : booleanFalseCount tax_cgt_d4_exclusion_truth_table = 3 := by decide
+
+def tax_cgt_d4_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquiredBefore19850920] =>
+        tax_cgt_d4_disregard acquiredBefore19850920
+    | _ => false)
+theorem tax_cgt_d4_disregard_truth_table_row_count : tax_cgt_d4_disregard_truth_table.length = 2 := by simp [tax_cgt_d4_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_d4_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_cgt_d4_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_cgt_d4_disregard_truth_table_true_count : booleanTrueCount tax_cgt_d4_disregard_truth_table = 1 := by decide
+theorem tax_cgt_d4_disregard_truth_table_false_count : booleanFalseCount tax_cgt_d4_disregard_truth_table = 1 := by decide
+
+def tax_cgt_e3_conversion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nonUnitTrustOverCGTAsset, convertedToUnitTrust, beneficiaryAbsolutelyEntitledBefore] =>
+        tax_cgt_e3_conversion nonUnitTrustOverCGTAsset convertedToUnitTrust beneficiaryAbsolutelyEntitledBefore
+    | _ => false)
+theorem tax_cgt_e3_conversion_truth_table_row_count : tax_cgt_e3_conversion_truth_table.length = 8 := by simp [tax_cgt_e3_conversion_truth_table, booleanAssignments_length]
+theorem tax_cgt_e3_conversion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_cgt_e3_conversion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_cgt_e3_conversion_truth_table_true_count : booleanTrueCount tax_cgt_e3_conversion_truth_table = 1 := by decide
+theorem tax_cgt_e3_conversion_truth_table_false_count : booleanFalseCount tax_cgt_e3_conversion_truth_table = 7 := by decide
+
+def tax_cgt_e3_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [beneficiaryAcquiredBefore19850920] =>
+        tax_cgt_e3_disregard beneficiaryAcquiredBefore19850920
+    | _ => false)
+theorem tax_cgt_e3_disregard_truth_table_row_count : tax_cgt_e3_disregard_truth_table.length = 2 := by simp [tax_cgt_e3_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_e3_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_cgt_e3_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_cgt_e3_disregard_truth_table_true_count : booleanTrueCount tax_cgt_e3_disregard_truth_table = 1 := by decide
+theorem tax_cgt_e3_disregard_truth_table_false_count : booleanFalseCount tax_cgt_e3_disregard_truth_table = 1 := by decide
+
+def tax_cgt_e6_disposal_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [trustee, notUnitTrust, notDivision128Trust, cgtAsset, disposalToBeneficiary, satisfiesIncomeRight] =>
+        tax_cgt_e6_disposal trustee notUnitTrust notDivision128Trust cgtAsset disposalToBeneficiary satisfiesIncomeRight
+    | _ => false)
+theorem tax_cgt_e6_disposal_truth_table_row_count : tax_cgt_e6_disposal_truth_table.length = 64 := by simp [tax_cgt_e6_disposal_truth_table, booleanAssignments_length]
+theorem tax_cgt_e6_disposal_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_cgt_e6_disposal_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_cgt_e6_disposal_truth_table_true_count : booleanTrueCount tax_cgt_e6_disposal_truth_table = 1 := by decide
+theorem tax_cgt_e6_disposal_truth_table_false_count : booleanFalseCount tax_cgt_e6_disposal_truth_table = 63 := by decide
+
+def tax_cgt_e6_trustee_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [trusteeAcquiredBefore19850920] =>
+        tax_cgt_e6_trustee_disregard trusteeAcquiredBefore19850920
+    | _ => false)
+theorem tax_cgt_e6_trustee_disregard_truth_table_row_count : tax_cgt_e6_trustee_disregard_truth_table.length = 2 := by simp [tax_cgt_e6_trustee_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_e6_trustee_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_cgt_e6_trustee_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_cgt_e6_trustee_disregard_truth_table_true_count : booleanTrueCount tax_cgt_e6_trustee_disregard_truth_table = 1 := by decide
+theorem tax_cgt_e6_trustee_disregard_truth_table_false_count : booleanFalseCount tax_cgt_e6_trustee_disregard_truth_table = 1 := by decide
+
+def tax_cgt_e6_beneficiary_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [rightAcquiredBefore19850920] =>
+        tax_cgt_e6_beneficiary_disregard rightAcquiredBefore19850920
+    | _ => false)
+theorem tax_cgt_e6_beneficiary_disregard_truth_table_row_count : tax_cgt_e6_beneficiary_disregard_truth_table.length = 2 := by simp [tax_cgt_e6_beneficiary_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_e6_beneficiary_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_cgt_e6_beneficiary_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_cgt_e6_beneficiary_disregard_truth_table_true_count : booleanTrueCount tax_cgt_e6_beneficiary_disregard_truth_table = 1 := by decide
+theorem tax_cgt_e6_beneficiary_disregard_truth_table_false_count : booleanFalseCount tax_cgt_e6_beneficiary_disregard_truth_table = 1 := by decide
+
+def tax_cgt_e8_disposal_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [beneficiary, notUnitTrust, notDivision128Trust, noMoneyOrProperty, notByAssignment, disposesInterest, notToTrustee] =>
+        tax_cgt_e8_disposal beneficiary notUnitTrust notDivision128Trust noMoneyOrProperty notByAssignment disposesInterest notToTrustee
+    | _ => false)
+theorem tax_cgt_e8_disposal_truth_table_row_count : tax_cgt_e8_disposal_truth_table.length = 128 := by simp [tax_cgt_e8_disposal_truth_table, booleanAssignments_length]
+theorem tax_cgt_e8_disposal_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem tax_cgt_e8_disposal_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem tax_cgt_e8_disposal_truth_table_true_count : booleanTrueCount tax_cgt_e8_disposal_truth_table = 1 := by decide
+theorem tax_cgt_e8_disposal_truth_table_false_count : booleanFalseCount tax_cgt_e8_disposal_truth_table = 127 := by decide
+
+def tax_cgt_e8_gain_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [interestAcquiredBefore19850920] =>
+        tax_cgt_e8_gain_disregard interestAcquiredBefore19850920
+    | _ => false)
+theorem tax_cgt_e8_gain_disregard_truth_table_row_count : tax_cgt_e8_gain_disregard_truth_table.length = 2 := by simp [tax_cgt_e8_gain_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_e8_gain_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_cgt_e8_gain_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_cgt_e8_gain_disregard_truth_table_true_count : booleanTrueCount tax_cgt_e8_gain_disregard_truth_table = 1 := by decide
+theorem tax_cgt_e8_gain_disregard_truth_table_false_count : booleanFalseCount tax_cgt_e8_gain_disregard_truth_table = 1 := by decide
+
+def tax_cgt_e8_loss_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [interestAcquiredBefore19850920] =>
+        tax_cgt_e8_loss_disregard interestAcquiredBefore19850920
+    | _ => false)
+theorem tax_cgt_e8_loss_disregard_truth_table_row_count : tax_cgt_e8_loss_disregard_truth_table.length = 2 := by simp [tax_cgt_e8_loss_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_e8_loss_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_cgt_e8_loss_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_cgt_e8_loss_disregard_truth_table_true_count : booleanTrueCount tax_cgt_e8_loss_disregard_truth_table = 1 := by decide
+theorem tax_cgt_e8_loss_disregard_truth_table_false_count : booleanFalseCount tax_cgt_e8_loss_disregard_truth_table = 1 := by decide
+
+def tax_cgt_e9_agreement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agreesForConsideration, holdsFuturePropertyOnTrust, noPotentialBeneficiaryInterestInRights] =>
+        tax_cgt_e9_agreement agreesForConsideration holdsFuturePropertyOnTrust noPotentialBeneficiaryInterestInRights
+    | _ => false)
+theorem tax_cgt_e9_agreement_truth_table_row_count : tax_cgt_e9_agreement_truth_table.length = 8 := by simp [tax_cgt_e9_agreement_truth_table, booleanAssignments_length]
+theorem tax_cgt_e9_agreement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_cgt_e9_agreement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_cgt_e9_agreement_truth_table_true_count : booleanTrueCount tax_cgt_e9_agreement_truth_table = 1 := by decide
+theorem tax_cgt_e9_agreement_truth_table_false_count : booleanFalseCount tax_cgt_e9_agreement_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

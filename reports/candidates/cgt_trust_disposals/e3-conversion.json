@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:39:58.911914+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-65",
+  "provision_key": "v3:3ada6082bb42633c769a254881f4532d5f7f2187d7c0793bb86780e267079919",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-65 Converting a trust to a unit trust: CGT event E3",
+  "extractor_version": 5,
+  "provision_sha256": "bb4cd6b7782cc980b5804b8ec7d54a45113e90af4747e85cf4a3e7415a18781e",
+  "focus": "1",
+  "focus_span": {
+    "start": 58,
+    "end": 363,
+    "sha256": "f54a8e80651fe7396f71a363cd31b1c4c5e9ffa5ceba74bfa6abe0dca2fece43"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event E3 happen on conversion to a unit trust? Include absolute entitlement immediately before conversion.",
+  "usage": {
+    "elapsed_ms": 2174.89,
+    "prompt_sha256": "45a29af30843e573f8b1dc64a6612104df8e252ca905bd3f4c965e76c226a77c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 208,
+    "load_duration_ns": 130688790
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2174.89,
+        "prompt_sha256": "45a29af30843e573f8b1dc64a6612104df8e252ca905bd3f4c965e76c226a77c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 208,
+        "load_duration_ns": 130688790
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_e3_happens",
+    "meaning": "true means CGT event E3 happens on conversion to a unit trust",
+    "inputs": [
+      "trust_not_unit_trust",
+      "cg_t_asset",
+      "beneficiary_absolutely_entitled",
+      "disregard_legal_disability"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trust_not_unit_trust",
+          "value": true
+        },
+        {
+          "input": "cg_t_asset",
+          "value": true
+        },
+        {
+          "input": "beneficiary_absolutely_entitled",
+          "value": true
+        },
+        {
+          "input": "disregard_legal_disability",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the trust or the unit trust",
+      "does not model the timing of the conversion",
+      "does not model the legal disability of the beneficiary"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "trust_not_unit_trust"
+      },
+      {
+        "var": "cg_t_asset"
+      },
+      {
+        "var": "beneficiary_absolutely_entitled"
+      },
+      {
+        "var": "disregard_legal_disability"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 58,
+    "end": 86,
+    "sha256": "7345fa1f01ea29e15e45cd755c7d642be3935fdeae570080e4a9628d85b0b13b"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

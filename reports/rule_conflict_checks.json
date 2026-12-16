@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "9cddd2a434109c132f6e2f2d72b744fc6c1b90994fe16f93970934030d6525d4",
+  "scenarios_sha256": "d5654a8452114ae6957668d4f97e0e90e9332fe3bd0bb836e56ce08e52b30df6",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -638,6 +638,101 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-85",
           "sha256": "acd3c8dbda3812c584888750d55ce77eb31c98c9aa450d7f44e8d2d68d76d48c"
+        }
+      ]
+    },
+    {
+      "id": "cgt-d4-raw-exclusion",
+      "interpretation": "A conservation covenant over owned land can satisfy the raw D4 gate while subsection 104-47(6) excludes it.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "covenant": true,
+          "land": true,
+          "noProceeds": true,
+          "noDeduction": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_d4_covenant",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-47",
+          "sha256": "e9f22efdb48926217d24e5a9e9a6660f276430f85a3d3eaceb1d170437736831"
+        },
+        {
+          "id": "tax_cgt_d4_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-47",
+          "sha256": "95ca18886b9d19a7cba461d5b1ea39d0bae2697628c139544050639ae2e3bfa4"
+        }
+      ]
+    },
+    {
+      "id": "cgt-d4-effective-exclusion",
+      "interpretation": "The effective D4 event excludes the no-proceeds and no-deduction case.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_d4_covenant",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-47",
+          "sha256": "e9f22efdb48926217d24e5a9e9a6660f276430f85a3d3eaceb1d170437736831"
+        },
+        {
+          "id": "tax_cgt_d4_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-47",
+          "sha256": "95ca18886b9d19a7cba461d5b1ea39d0bae2697628c139544050639ae2e3bfa4"
+        }
+      ]
+    },
+    {
+      "id": "cgt-e8-assignment",
+      "interpretation": "Acquisition by assignment prevents E8 even if no money or property was given.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_e8_disposal",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-90",
+          "sha256": "076a8c04b0f6155aad4e16472901722ce408823b0e99d583d4cebeb47d566473"
+        }
+      ]
+    },
+    {
+      "id": "cgt-e8-trustee-disposal",
+      "interpretation": "E8 excludes disposal to the trustee. Other events may apply.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_e8_disposal",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-90",
+          "sha256": "076a8c04b0f6155aad4e16472901722ce408823b0e99d583d4cebeb47d566473"
         }
       ]
     }

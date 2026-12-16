@@ -1,0 +1,65 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-105",
+  "provision_key": "v3:c7c29f742729650d7aee0ee11c98d1f61b526e32f477f31c87548cffb10ddb60",
+  "provision_sha256": "535960e0eab12f5dc89ad8be2f25bbac87bd1f079e4633c5561c816fd6b91f4b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-105": {
+      "start": 0,
+      "end": 911,
+      "sha256": "535960e0eab12f5dc89ad8be2f25bbac87bd1f079e4633c5561c816fd6b91f4b"
+    },
+    "104-105(1)": {
+      "start": 62,
+      "end": 335,
+      "sha256": "c17b1d6106e0230de52f077d9d2d83ff08fdf795dbfdbf6bea453b4ec161be81"
+    },
+    "104-105(2)": {
+      "start": 335,
+      "end": 393,
+      "sha256": "69b7d68955382688547356e08fa4dcd14d879d4e3fff0177ced37a112227d535"
+    },
+    "104-105(3)": {
+      "start": 393,
+      "end": 647,
+      "sha256": "90e8cfe29b9d400c38dbabdf889ea11c3572c0c03d41ea1d0156a654add047db"
+    },
+    "104-105(4)": {
+      "start": 647,
+      "end": 911,
+      "sha256": "2d29542760e6c90061f7997bcfe9b721ba49bd1f6bf614ac9448cf9df6f68447"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_e9_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "agreesForConsideration",
+        "holdsFuturePropertyOnTrust",
+        "noPotentialBeneficiaryInterestInRights"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreesForConsideration"
+          },
+          {
+            "var": "holdsFuturePropertyOnTrust"
+          },
+          {
+            "var": "noPotentialBeneficiaryInterestInRights"
+          }
+        ]
+      },
+      "review_note": "Agreement for consideration to hold future property on trust, with no potential beneficiary beneficially interested in the agreement rights at that time.",
+      "passage_ids": [
+        "104-105(1)"
+      ]
+    }
+  ]
+}

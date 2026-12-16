@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:40:23.600325+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-90",
+  "provision_key": "v3:6ff54e3b8208804cb2bb773f8593c3f762212f9d4495c56945721d0128f61b84",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-90 Disposal by beneficiary of capital interest: CGT event E8",
+  "extractor_version": 5,
+  "provision_sha256": "5fd7a758858c216e0c603f59dd892c71f7f96c31c8499246cb9c907266431419",
+  "focus": "1",
+  "focus_span": {
+    "start": 67,
+    "end": 493,
+    "sha256": "447ee8938dce16c7d6b56c7572ef8fe953a7cd4f5d6dc7c77fee66186d3bddde"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event E8 happen on disposal of a capital interest? Include all exceptions to the event conditions.",
+  "usage": {
+    "elapsed_ms": 2592.93,
+    "prompt_sha256": "bf529d44e90377910c8800ca235e03259dd879ca154d15b6c8baf453e4cda664",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 451,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 240,
+    "load_duration_ns": 128765634
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2592.93,
+        "prompt_sha256": "bf529d44e90377910c8800ca235e03259dd879ca154d15b6c8baf453e4cda664",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 451,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 240,
+        "load_duration_ns": 128765634
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_e8",
+    "meaning": "true means CGT event E8 happens on disposal of a capital interest",
+    "inputs": [
+      "beneficiary_under_trust",
+      "not_give_money_property",
+      "not_acquire_by_assignment",
+      "dispose_of_interest",
+      "not_dispose_to_trustee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "beneficiary_under_trust",
+          "value": true
+        },
+        {
+          "input": "not_give_money_property",
+          "value": true
+        },
+        {
+          "input": "not_acquire_by_assignment",
+          "value": true
+        },
+        {
+          "input": "dispose_of_interest",
+          "value": true
+        },
+        {
+          "input": "not_dispose_to_trustee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes_unit_trust",
+      "excludes_trust_division_128",
+      "excludes_disposal_to_trustee",
+      "excludes_acquisition_by_assignment",
+      "excludes_acquisition_with_money_property"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "beneficiary_under_trust"
+      },
+      {
+        "var": "not_give_money_property"
+      },
+      {
+        "var": "not_acquire_by_assignment"
+      },
+      {
+        "var": "dispose_of_interest"
+      },
+      {
+        "var": "not_dispose_to_trustee"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 67,
+    "end": 95,
+    "sha256": "382e19fb83bcc60c022465bd760e8440370cd1e5d7d5370816bb020469946d53"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

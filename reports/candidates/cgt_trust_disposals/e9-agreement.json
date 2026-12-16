@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:40:35.310994+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-105",
+  "provision_key": "v3:c7c29f742729650d7aee0ee11c98d1f61b526e32f477f31c87548cffb10ddb60",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-105 Creating a trust over future property: CGT event E9",
+  "extractor_version": 5,
+  "provision_sha256": "535960e0eab12f5dc89ad8be2f25bbac87bd1f079e4633c5561c816fd6b91f4b",
+  "focus": "1",
+  "focus_span": {
+    "start": 62,
+    "end": 335,
+    "sha256": "c17b1d6106e0230de52f077d9d2d83ff08fdf795dbfdbf6bea453b4ec161be81"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event E9 happen for an agreement to hold future property on trust?",
+  "usage": {
+    "elapsed_ms": 2450.87,
+    "prompt_sha256": "8137dfeebfda128018094394007ede8e21c27648e9218eead04dd647deee0b7a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 389,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 229,
+    "load_duration_ns": 130709539
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2450.87,
+        "prompt_sha256": "8137dfeebfda128018094394007ede8e21c27648e9218eead04dd647deee0b7a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 389,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 229,
+        "load_duration_ns": 130709539
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_e9_happens",
+    "meaning": "true means the conditions for CGT event E9 are met",
+    "inputs": [
+      "agreement_made",
+      "consideration_received",
+      "property_will_exist",
+      "trust_will_be_held",
+      "no_potential_beneficiary_with_interest"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "agreement_made",
+          "value": true
+        },
+        {
+          "input": "consideration_received",
+          "value": true
+        },
+        {
+          "input": "property_will_exist",
+          "value": true
+        },
+        {
+          "input": "trust_will_be_held",
+          "value": true
+        },
+        {
+          "input": "no_potential_beneficiary_with_interest",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does_not_model_the_nature_of_property",
+      "does_not_model_the_type_of_trust",
+      "does_not_model_the_rights_of_potential_beneficiaries"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "agreement_made"
+      },
+      {
+        "var": "consideration_received"
+      },
+      {
+        "var": "property_will_exist"
+      },
+      {
+        "var": "trust_will_be_held"
+      },
+      {
+        "var": "no_potential_beneficiary_with_interest"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 62,
+    "end": 90,
+    "sha256": "e5391006e181166e48476473b5dd53252bb4ce815c620cb7287ed80e9d192113"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

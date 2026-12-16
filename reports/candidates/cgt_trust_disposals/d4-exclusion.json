@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:41:01.036168+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-47",
+  "provision_key": "v3:5cba103b3d28f17c6362945e0b524021323e5adaaeb62ea3a5112cbd5ee36897",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-47 Conservation covenants: CGT event D4",
+  "extractor_version": 5,
+  "provision_sha256": "c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2033,
+    "sha256": "c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 104-47(6) exclude CGT event D4? Model the conjunction of no capital proceeds and no Division 31 deduction.",
+  "usage": {
+    "elapsed_ms": 2689.61,
+    "prompt_sha256": "1c19b3b98139ec7e4b47d32737cc231a866c7c8803efddb65b69b766c0bb5044",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 914,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 233,
+    "load_duration_ns": 131588011
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2689.61,
+        "prompt_sha256": "1c19b3b98139ec7e4b47d32737cc231a866c7c8803efddb65b69b766c0bb5044",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 914,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 233,
+        "load_duration_ns": 131588011
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_excludes_cgt_event_d4",
+    "meaning": "true means subsection 104-47(6) excludes CGT event D4",
+    "inputs": [
+      "no_capital_proceeds",
+      "no_division_31_deduction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "no_capital_proceeds",
+          "value": true
+        },
+        {
+          "input": "no_division_31_deduction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L16",
+    "limitations": [
+      "the source does not specify how to determine 'no capital proceeds' or 'no division 31 deduction' beyond the conditions in subsection 104-47(6)",
+      "the source does not define 'capital proceeds' or 'division 31 deduction' in the context of subsection 104-47(6)",
+      "the source does not provide guidance on how to assess whether an amount can be deducted under Division 31"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "no_capital_proceeds"
+      },
+      {
+        "var": "no_division_31_deduction"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1708,
+    "end": 1790,
+    "sha256": "082e012081c731f1e4dd89bf2018ff7b9f49163beacafedbca4e28560112cefb"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

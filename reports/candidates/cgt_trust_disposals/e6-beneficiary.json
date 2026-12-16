@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:40:14.607911+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-80",
+  "provision_key": "v3:f6308bd9b90e09131e43edc3ac8dc76b3eada196f76afe435e2f88f98029bb22",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-80 Disposal to beneficiary to end income right: CGT event E6",
+  "extractor_version": 5,
+  "provision_sha256": "c2c62325a0eeac183fc8842c9988799cefb6bd617511006f05acb7f1aef42070",
+  "focus": "6",
+  "focus_span": {
+    "start": 1364,
+    "end": 1516,
+    "sha256": "662db692af20b65670fea2adceaf17ef9d150d69480bb0b3d9cf716f204ffe7e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the beneficiary gain or loss disregarded under subsection 104-80(6)?",
+  "usage": {
+    "elapsed_ms": 1608.14,
+    "prompt_sha256": "c1d528ae5319d590f1cf09f05052cf66b5fd8a197a2a4e0a8e5b685ee9b47a91",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 366,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 132,
+    "load_duration_ns": 137745862
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1608.14,
+        "prompt_sha256": "c1d528ae5319d590f1cf09f05052cf66b5fd8a197a2a4e0a8e5b685ee9b47a91",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 366,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 132,
+        "load_duration_ns": 137745862
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "beneficiary_gain_loss_disregarded",
+    "meaning": "true means the beneficiary's capital gain or loss is disregarded under subsection 104-80(6).",
+    "inputs": [
+      "acquired_cgt_asset_right_before_1985"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "acquired_cgt_asset_right_before_1985",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition does not account for other factors that may affect the disregarding of gain or loss under subsection 104-80(6)"
+    ]
+  },
+  "formula": {
+    "var": "acquired_cgt_asset_right_before_1985"
+  },
+  "evidence_span": {
+    "start": 1364,
+    "end": 1516,
+    "sha256": "662db692af20b65670fea2adceaf17ef9d150d69480bb0b3d9cf716f204ffe7e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

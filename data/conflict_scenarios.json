@@ -974,6 +974,193 @@
       },
       "expect": "disjoint",
       "interpretation": "The reverse implication checks agreement of the E7 and E5 beneficiary disregard tests."
+    },
+    {
+      "id": "cgt-d4-raw-exclusion",
+      "variables": [
+        "covenant",
+        "land",
+        "noProceeds",
+        "noDeduction"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_cgt_d4_covenant",
+          "inputs": {
+            "conservationCovenant": {
+              "var": "covenant"
+            },
+            "ownsLand": {
+              "var": "land"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_cgt_d4_exclusion",
+          "inputs": {
+            "noCapitalProceeds": {
+              "var": "noProceeds"
+            },
+            "cannotDeductDivision31": {
+              "var": "noDeduction"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A conservation covenant over owned land can satisfy the raw D4 gate while subsection 104-47(6) excludes it."
+    },
+    {
+      "id": "cgt-d4-effective-exclusion",
+      "variables": [
+        "covenant",
+        "land",
+        "noProceeds",
+        "noDeduction"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_cgt_d4_covenant",
+              "inputs": {
+                "conservationCovenant": {
+                  "var": "covenant"
+                },
+                "ownsLand": {
+                  "var": "land"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_cgt_d4_exclusion",
+                "inputs": {
+                  "noCapitalProceeds": {
+                    "var": "noProceeds"
+                  },
+                  "cannotDeductDivision31": {
+                    "var": "noDeduction"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_cgt_d4_exclusion",
+          "inputs": {
+            "noCapitalProceeds": {
+              "var": "noProceeds"
+            },
+            "cannotDeductDivision31": {
+              "var": "noDeduction"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The effective D4 event excludes the no-proceeds and no-deduction case."
+    },
+    {
+      "id": "cgt-e8-assignment",
+      "variables": [
+        "beneficiary",
+        "notUnit",
+        "notDivision",
+        "noMoney",
+        "notAssignment",
+        "disposes",
+        "notTrustee"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_cgt_e8_disposal",
+          "inputs": {
+            "beneficiary": {
+              "var": "beneficiary"
+            },
+            "notUnitTrust": {
+              "var": "notUnit"
+            },
+            "notDivision128Trust": {
+              "var": "notDivision"
+            },
+            "noMoneyOrProperty": {
+              "var": "noMoney"
+            },
+            "notByAssignment": {
+              "var": "notAssignment"
+            },
+            "disposesInterest": {
+              "var": "disposes"
+            },
+            "notToTrustee": {
+              "var": "notTrustee"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notAssignment"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Acquisition by assignment prevents E8 even if no money or property was given."
+    },
+    {
+      "id": "cgt-e8-trustee-disposal",
+      "variables": [
+        "beneficiary",
+        "notUnit",
+        "notDivision",
+        "noMoney",
+        "notAssignment",
+        "disposes",
+        "notTrustee"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_cgt_e8_disposal",
+          "inputs": {
+            "beneficiary": {
+              "var": "beneficiary"
+            },
+            "notUnitTrust": {
+              "var": "notUnit"
+            },
+            "notDivision128Trust": {
+              "var": "notDivision"
+            },
+            "noMoneyOrProperty": {
+              "var": "noMoney"
+            },
+            "notByAssignment": {
+              "var": "notAssignment"
+            },
+            "disposesInterest": {
+              "var": "disposes"
+            },
+            "notToTrustee": {
+              "var": "notTrustee"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notTrustee"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "E8 excludes disposal to the trustee. Other events may apply."
     }
   ]
 }

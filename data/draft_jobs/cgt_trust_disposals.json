@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "d4-exclusion",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:5cba103b3d28f17c6362945e0b524021323e5adaaeb62ea3a5112cbd5ee36897",
+      "focus": "",
+      "task": "When does subsection 104-47(6) exclude CGT event D4? Model the conjunction of no capital proceeds and no Division 31 deduction."
+    },
+    {
+      "name": "e3-conversion",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:3ada6082bb42633c769a254881f4532d5f7f2187d7c0793bb86780e267079919",
+      "focus": "1",
+      "task": "When does CGT event E3 happen on conversion to a unit trust? Include absolute entitlement immediately before conversion."
+    },
+    {
+      "name": "e6-beneficiary",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:f6308bd9b90e09131e43edc3ac8dc76b3eada196f76afe435e2f88f98029bb22",
+      "focus": "6",
+      "task": "When is the beneficiary gain or loss disregarded under subsection 104-80(6)?"
+    },
+    {
+      "name": "e6-disposal",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:f6308bd9b90e09131e43edc3ac8dc76b3eada196f76afe435e2f88f98029bb22",
+      "focus": "1",
+      "task": "When does CGT event E6 happen on a trustee disposal to satisfy an income right? Include excluded trusts."
+    },
+    {
+      "name": "e8-disposal",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:6ff54e3b8208804cb2bb773f8593c3f762212f9d4495c56945721d0128f61b84",
+      "focus": "1",
+      "task": "When does CGT event E8 happen on disposal of a capital interest? Include all exceptions to the event conditions."
+    },
+    {
+      "name": "e9-agreement",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:c7c29f742729650d7aee0ee11c98d1f61b526e32f477f31c87548cffb10ddb60",
+      "focus": "1",
+      "task": "When does CGT event E9 happen for an agreement to hold future property on trust?"
+    }
+  ]
+}

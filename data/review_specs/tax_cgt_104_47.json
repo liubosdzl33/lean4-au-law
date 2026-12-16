@@ -1,0 +1,114 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-47",
+  "provision_key": "v3:5cba103b3d28f17c6362945e0b524021323e5adaaeb62ea3a5112cbd5ee36897",
+  "provision_sha256": "c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-47": {
+      "start": 0,
+      "end": 2033,
+      "sha256": "c1947be4434c5f33382b3dbad057124b2e19117dbb0966eeb90215442a6dd7ee"
+    },
+    "104-47(1)": {
+      "start": 46,
+      "end": 134,
+      "sha256": "445182891691e0da887277e4422735a7e72992e1eda9d5701952df94855c6c8a"
+    },
+    "104-47(2)": {
+      "start": 134,
+      "end": 197,
+      "sha256": "9bfcf3c3cb59a2b988a12099677ef6cd341b40a34855b49c432cd2b1a363554e"
+    },
+    "104-47(3)": {
+      "start": 197,
+      "end": 686,
+      "sha256": "d3a15733282b255fd00d81ac98fa633c17d5bb77e6ba45e586b2cea2c935cf7e"
+    },
+    "104-47(4)": {
+      "start": 686,
+      "end": 902,
+      "sha256": "eb8ce1673c591d19607112fae5ae45f3c2dfcd34dbf046d62d0a7eeacd075bc3"
+    },
+    "104-47(5)": {
+      "start": 902,
+      "end": 1669,
+      "sha256": "fc899d0164fedf7d84d6c818ce044a20bd300aeb09de5e4558c94995c985b03d"
+    },
+    "104-47(6)": {
+      "start": 1669,
+      "end": 1918,
+      "sha256": "26bfc6c36551b3ac78d5b0bee42b1990df93dc85e122d0fb48d4d0cecad9f121"
+    },
+    "104-47(7)": {
+      "start": 1918,
+      "end": 2033,
+      "sha256": "00472628e0da17829d36a43a5a427ce797fbeb61eb5e38cf3a7f98cd89e73514"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_d4_covenant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "conservationCovenant",
+        "ownsLand"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conservationCovenant"
+          },
+          {
+            "var": "ownsLand"
+          }
+        ]
+      },
+      "review_note": "Enter a conservation covenant over land owned by the taxpayer.",
+      "passage_ids": [
+        "104-47(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_d4_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "noCapitalProceeds",
+        "cannotDeductDivision31"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noCapitalProceeds"
+          },
+          {
+            "var": "cannotDeductDivision31"
+          }
+        ]
+      },
+      "review_note": "D4 does not happen when no capital proceeds are received and no Division 31 deduction can be made.",
+      "passage_ids": [
+        "104-47(6)"
+      ]
+    },
+    {
+      "id": "tax_cgt_d4_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "review_note": "Disregard gain or loss when the land was acquired before 20 September 1985.",
+      "passage_ids": [
+        "104-47(7)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/d4-exclusion.json",
+      "reviewed_rule": "tax_cgt_d4_exclusion",
+      "variables": [
+        "noProceeds",
+        "cannotDeduct"
+      ],
+      "candidate_bindings": {
+        "no_capital_proceeds": {
+          "var": "noProceeds"
+        },
+        "no_division_31_deduction": {
+          "var": "cannotDeduct"
+        }
+      },
+      "reviewed_bindings": {
+        "noCapitalProceeds": {
+          "var": "noProceeds"
+        },
+        "cannotDeductDivision31": {
+          "var": "cannotDeduct"
+        }
+      },
+      "assumptions": "No Division 31 deduction means no entitlement to deduct, not merely a decision not to claim."
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e3-conversion.json",
+      "reviewed_rule": "tax_cgt_e3_conversion",
+      "variables": [
+        "nonUnit",
+        "asset",
+        "converted",
+        "entitled"
+      ],
+      "candidate_bindings": {
+        "trust_not_unit_trust": {
+          "var": "nonUnit"
+        },
+        "cg_t_asset": {
+          "var": "asset"
+        },
+        "beneficiary_absolutely_entitled": {
+          "var": "entitled"
+        },
+        "disregard_legal_disability": true
+      },
+      "reviewed_bindings": {
+        "nonUnitTrustOverCGTAsset": {
+          "and": [
+            {
+              "var": "nonUnit"
+            },
+            {
+              "var": "asset"
+            }
+          ]
+        },
+        "convertedToUnitTrust": {
+          "var": "converted"
+        },
+        "beneficiaryAbsolutelyEntitledBefore": {
+          "var": "entitled"
+        }
+      },
+      "assumptions": "Entitlement is measured immediately before conversion, against the trustee, ignoring legal disability. The draft has no separate conversion input."
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e6-disposal.json",
+      "reviewed_rule": "tax_cgt_e6_disposal",
+      "variables": [
+        "trustee",
+        "asset",
+        "disposal",
+        "income",
+        "notUnit",
+        "notDivision"
+      ],
+      "candidate_bindings": {
+        "trustee_disposes_of_cgt_asset": {
+          "and": [
+            {
+              "var": "trustee"
+            },
+            {
+              "var": "asset"
+            },
+            {
+              "var": "disposal"
+            }
+          ]
+        },
+        "beneficiary_right_to_income": {
+          "var": "income"
+        },
+        "not_unit_trust": {
+          "var": "notUnit"
+        },
+        "not_division_128_applies": {
+          "var": "notDivision"
+        }
+      },
+      "reviewed_bindings": {
+        "trustee": {
+          "var": "trustee"
+        },
+        "notUnitTrust": {
+          "var": "notUnit"
+        },
+        "notDivision128Trust": {
+          "var": "notDivision"
+        },
+        "cgtAsset": {
+          "var": "asset"
+        },
+        "disposalToBeneficiary": {
+          "var": "disposal"
+        },
+        "satisfiesIncomeRight": {
+          "var": "income"
+        }
+      },
+      "assumptions": "Disposal means to the beneficiary in satisfaction of the identified ordinary or statutory income right."
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e6-beneficiary.json",
+      "reviewed_rule": "tax_cgt_e6_beneficiary_disregard",
+      "variables": [
+        "before"
+      ],
+      "candidate_bindings": {
+        "acquired_cgt_asset_right_before_1985": {
+          "var": "before"
+        }
+      },
+      "reviewed_bindings": {
+        "rightAcquiredBefore19850920": {
+          "var": "before"
+        }
+      },
+      "assumptions": "Before 1985 means before 20 September 1985, and the asset is the income right."
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e8-disposal.json",
+      "reviewed_rule": "tax_cgt_e8_disposal",
+      "variables": [
+        "beneficiary",
+        "notUnit",
+        "notDivision",
+        "noMoney",
+        "notAssignment",
+        "disposes",
+        "notTrustee"
+      ],
+      "candidate_bindings": {
+        "beneficiary_under_trust": {
+          "var": "beneficiary"
+        },
+        "not_give_money_property": {
+          "var": "noMoney"
+        },
+        "not_acquire_by_assignment": {
+          "var": "notAssignment"
+        },
+        "dispose_of_interest": {
+          "var": "disposes"
+        },
+        "not_dispose_to_trustee": {
+          "var": "notTrustee"
+        }
+      },
+      "reviewed_bindings": {
+        "beneficiary": {
+          "var": "beneficiary"
+        },
+        "notUnitTrust": {
+          "var": "notUnit"
+        },
+        "notDivision128Trust": {
+          "var": "notDivision"
+        },
+        "noMoneyOrProperty": {
+          "var": "noMoney"
+        },
+        "notByAssignment": {
+          "var": "notAssignment"
+        },
+        "disposesInterest": {
+          "var": "disposes"
+        },
+        "notToTrustee": {
+          "var": "notTrustee"
+        }
+      },
+      "assumptions": "Interest means the CGT asset that is the beneficiary\u2019s capital interest, or the part disposed of."
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e9-agreement.json",
+      "reviewed_rule": "tax_cgt_e9_agreement",
+      "variables": [
+        "agreement",
+        "consideration",
+        "future",
+        "trust",
+        "noInterest"
+      ],
+      "candidate_bindings": {
+        "agreement_made": {
+          "var": "agreement"
+        },
+        "consideration_received": {
+          "var": "consideration"
+        },
+        "property_will_exist": {
+          "var": "future"
+        },
+        "trust_will_be_held": {
+          "var": "trust"
+        },
+        "no_potential_beneficiary_with_interest": {
+          "var": "noInterest"
+        }
+      },
+      "reviewed_bindings": {
+        "agreesForConsideration": {
+          "and": [
+            {
+              "var": "agreement"
+            },
+            {
+              "var": "consideration"
+            }
+          ]
+        },
+        "holdsFuturePropertyOnTrust": {
+          "and": [
+            {
+              "var": "future"
+            },
+            {
+              "var": "trust"
+            }
+          ]
+        },
+        "noPotentialBeneficiaryInterestInRights": {
+          "var": "noInterest"
+        }
+      },
+      "assumptions": "Consideration refers to the agreement, and the relevant interest is in the rights created by it at agreement time."
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/d4-exclusion.json",
+      "candidate_sha256": "c7d037808012ce4d83c07fb54617d19d97f5336b2a98a5c1b3e37f7b1ee151ad",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5cba103b3d28f17c6362945e0b524021323e5adaaeb62ea3a5112cbd5ee36897",
+      "reviewed_rule": "tax_cgt_d4_exclusion",
+      "reviewed_formula_sha256": "9917cebbe8b107966ce65c5c85049d5b6622a4ff9313daa1a85696e79c068686",
+      "assumptions": "No Division 31 deduction means no entitlement to deduct, not merely a decision not to claim.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e3-conversion.json",
+      "candidate_sha256": "e69f458382cd2fe490eb6b5dcc1c5c064ecfac1353935cae8b36985d38595d62",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:3ada6082bb42633c769a254881f4532d5f7f2187d7c0793bb86780e267079919",
+      "reviewed_rule": "tax_cgt_e3_conversion",
+      "reviewed_formula_sha256": "440a5feae544bc2ee568ed540ff68f30ba7eb962184d13850ea846c06ba0e63c",
+      "assumptions": "Entitlement is measured immediately before conversion, against the trustee, ignoring legal disability. The draft has no separate conversion input.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nonUnit": true,
+            "asset": true,
+            "converted": false,
+            "entitled": true
+          },
+          "candidate_inputs": {
+            "trust_not_unit_trust": true,
+            "cg_t_asset": true,
+            "beneficiary_absolutely_entitled": true,
+            "disregard_legal_disability": true
+          },
+          "reviewed_inputs": {
+            "nonUnitTrustOverCGTAsset": true,
+            "convertedToUnitTrust": false,
+            "beneficiaryAbsolutelyEntitledBefore": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e6-disposal.json",
+      "candidate_sha256": "3c6653f264414e3535580317553a2e074278572b6f8d07375840bf73c4413644",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:f6308bd9b90e09131e43edc3ac8dc76b3eada196f76afe435e2f88f98029bb22",
+      "reviewed_rule": "tax_cgt_e6_disposal",
+      "reviewed_formula_sha256": "43f3e74b1705a5b838b6ac7b4a53107c71901b14fac64cbdad0330bcb304f531",
+      "assumptions": "Disposal means to the beneficiary in satisfaction of the identified ordinary or statutory income right.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e6-beneficiary.json",
+      "candidate_sha256": "8dd3e56f813c898a3913de669774bcf3793b860ec44a542c6cdcd93ff6f7c8a4",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:f6308bd9b90e09131e43edc3ac8dc76b3eada196f76afe435e2f88f98029bb22",
+      "reviewed_rule": "tax_cgt_e6_beneficiary_disregard",
+      "reviewed_formula_sha256": "70a77651012d2d686e7934a990f389b0f9d21f4e954385e15755fa3f27ed8b55",
+      "assumptions": "Before 1985 means before 20 September 1985, and the asset is the income right.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e8-disposal.json",
+      "candidate_sha256": "0cb40ddda115643121661a836ef0fac706d79ddd446607b24596a9e95c3399a0",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:6ff54e3b8208804cb2bb773f8593c3f762212f9d4495c56945721d0128f61b84",
+      "reviewed_rule": "tax_cgt_e8_disposal",
+      "reviewed_formula_sha256": "ac2c5fcbf34554465b2336358a140dc59dfdb17a3373ef44b9a6505245713920",
+      "assumptions": "Interest means the CGT asset that is the beneficiary’s capital interest, or the part disposed of.",
+      "assignments": 128,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "beneficiary": true,
+            "notUnit": false,
+            "notDivision": false,
+            "noMoney": true,
+            "notAssignment": true,
+            "disposes": true,
+            "notTrustee": true
+          },
+          "candidate_inputs": {
+            "beneficiary_under_trust": true,
+            "not_give_money_property": true,
+            "not_acquire_by_assignment": true,
+            "dispose_of_interest": true,
+            "not_dispose_to_trustee": true
+          },
+          "reviewed_inputs": {
+            "beneficiary": true,
+            "notUnitTrust": false,
+            "notDivision128Trust": false,
+            "noMoneyOrProperty": true,
+            "notByAssignment": true,
+            "disposesInterest": true,
+            "notToTrustee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "beneficiary": true,
+            "notUnit": false,
+            "notDivision": true,
+            "noMoney": true,
+            "notAssignment": true,
+            "disposes": true,
+            "notTrustee": true
+          },
+          "candidate_inputs": {
+            "beneficiary_under_trust": true,
+            "not_give_money_property": true,
+            "not_acquire_by_assignment": true,
+            "dispose_of_interest": true,
+            "not_dispose_to_trustee": true
+          },
+          "reviewed_inputs": {
+            "beneficiary": true,
+            "notUnitTrust": false,
+            "notDivision128Trust": true,
+            "noMoneyOrProperty": true,
+            "notByAssignment": true,
+            "disposesInterest": true,
+            "notToTrustee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "beneficiary": true,
+            "notUnit": true,
+            "notDivision": false,
+            "noMoney": true,
+            "notAssignment": true,
+            "disposes": true,
+            "notTrustee": true
+          },
+          "candidate_inputs": {
+            "beneficiary_under_trust": true,
+            "not_give_money_property": true,
+            "not_acquire_by_assignment": true,
+            "dispose_of_interest": true,
+            "not_dispose_to_trustee": true
+          },
+          "reviewed_inputs": {
+            "beneficiary": true,
+            "notUnitTrust": true,
+            "notDivision128Trust": false,
+            "noMoneyOrProperty": true,
+            "notByAssignment": true,
+            "disposesInterest": true,
+            "notToTrustee": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_trust_disposals/e9-agreement.json",
+      "candidate_sha256": "d8547b556159c4dde27fa7676d82d59d5df3e4546c91961d3b039be5806dcff6",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:c7c29f742729650d7aee0ee11c98d1f61b526e32f477f31c87548cffb10ddb60",
+      "reviewed_rule": "tax_cgt_e9_agreement",
+      "reviewed_formula_sha256": "f63329920f4c7681f2b883167209630899c50ebb5c344ee60c82ac409ceba067",
+      "assumptions": "Consideration refers to the agreement, and the relevant interest is in the rights created by it at agreement time.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "33574c03e1da9c92d3970df73f182d46d1ed2bd2683617eb88af1ad4f835caf1"
+}

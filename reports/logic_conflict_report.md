@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 16:49 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–82
+**Prepared:** 16 December 2026 at 17:00 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–83
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,119 source-reviewed
-Commonwealth rule records across 308 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,128 source-reviewed
+Commonwealth rule records across 309 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,044 Boolean truth tables; Lean's kernel checks 1,043
-exhaustive tables over 69,958 rows. The 15-input Migration Act section 46
+The generator checks 1,052 Boolean truth tables; Lean's kernel checks 1,051
+exhaustive tables over 70,270 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 102,726 assignments. Each table has at least one
+Together the tables cover 103,038 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -314,6 +314,18 @@ inside the encoded predicates. The underlying legal/factual classifications
 remain inputs, so this is not a law-wide consistency result. The 38-job build
 passed and the axiom audit checked 11,859 public theorem declarations. See
 [`NDIS_ACT_80.md`](../docs/NDIS_ACT_80.md).
+
+Section 83 adds eight predicates over 312 assignments and a 30-unit
+civil-penalty constant. The model separates the CEO's notice power from the
+independent reporting duty, checks the notice period and the exception for
+omitting the method, and models timing, content, refusal or failure, and
+territorial scope. A Lean theorem checks that the notice and duty triggers
+share the same event and likely-effect conditions. Another checks that
+omitting the method can breach the notice-content rule without alone making
+the notice ineffective. No conflict was found in these encoded conditions;
+reasonable practicability, likely effects and prescribed matters remain
+inputs. The 38-job build passed and the axiom audit checked 12,068 public
+theorem declarations. See [section 83](../docs/NDIS_ACT_83.md).
 
 Sections 81-82 add ten predicates over 200 assignments for correspondence-
 notice routing, delivery, the duplicate-notice switch-off, section 82's

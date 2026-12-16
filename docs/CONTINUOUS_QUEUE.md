@@ -49,6 +49,12 @@ public theorems. The worker remained active with zero restarts and exit status
 showed 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage remains
 unavailable.
 
+At 17:00, the section 83 full-text proposal used 1,065 prompt and 182
+generated tokens in 2.087 seconds. The reported load time was 0.138 seconds;
+cached-token counts were unavailable. The passage verifier linked 19 rules
+across sections 81–83 to the pinned source clauses. The Lean build passed
+all 38 jobs and the axiom audit checked 12,068 public theorems.
+
 At 16:49, the separate full-text proposals for sections 81 and 82 had used 530 prompt
 and 164 generated tokens in 1.772 seconds, then 658 prompt and 175 generated
 tokens in 1.913 seconds. Reported model-load times were 0.135 and 0.138

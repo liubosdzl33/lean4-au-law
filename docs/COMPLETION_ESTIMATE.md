@@ -1,15 +1,27 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 16:49 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act sections 81-82. The ledger covers 1,119
-Commonwealth rule records across 308 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 17:00 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act sections 81–83. The ledger covers 1,128
+Commonwealth rule records across 309 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
-## Latest local section run
+## Section 83 local run
+
+Section 83 adds eight predicates over 312 assignments and a 30-penalty-unit
+constant. Qwen3 8B processed the complete source in 2.087 seconds using
+1,065 prompt and 182 generated tokens; reported load time was 0.138 seconds.
+Cached-token counts were unavailable. The build and axiom audit passed
+(12,068 public theorems). The generator checks 1,052 Boolean tables over
+103,038 assignments: 70,270 rows in 1,051 Lean tables and 32,768 rows
+enumerated in Python. These figures describe encoded predicates, not full
+statute coverage or a national completion date. See
+[section 83](NDIS_ACT_83.md).
+
+## Sections 81–82 local run
 
 Sections 81-82 add ten predicates over 200 assignments for correspondence-
 notice routing and delivery, the duplicate-notice switch-off, notice deeming,

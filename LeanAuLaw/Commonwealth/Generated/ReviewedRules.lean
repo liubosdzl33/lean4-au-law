@@ -25503,6 +25503,213 @@ theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_depends_
 theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_rejecting_assignment :
     ndis_act_s82_subsection_3_participant_noncompliance_by_deadline false false false false = false := rfl
 
+/- Reviewed on 2026-12-16. Models the scope of the CEO written notice power in s 83(1): a nominee, an event or awareness of a likely event, and at least one likely effect on the listed abilities. The underlying classifications remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+def ndis_act_s83_subsection_1_notice_authority (person_is_nominee_of_participant event_or_change_happened nominee_aware_event_or_change_likely likely_affects_nominee_ability_to_act likely_affects_ceo_ability_to_give_notices likely_affects_nominee_ability_to_comply_with_ceo_notices : Bool) : Bool :=
+  (person_is_nominee_of_participant && (event_or_change_happened || nominee_aware_event_or_change_likely) && (likely_affects_nominee_ability_to_act || likely_affects_ceo_ability_to_give_notices || likely_affects_nominee_ability_to_comply_with_ceo_notices))
+theorem ndis_act_s83_subsection_1_notice_authority_satisfying_assignment :
+    ndis_act_s83_subsection_1_notice_authority true false true false false true = true := rfl
+theorem ndis_act_s83_subsection_1_notice_authority_depends_on_person_is_nominee_of_participant :
+    (ndis_act_s83_subsection_1_notice_authority false false true false false true = false) ∧
+      ndis_act_s83_subsection_1_notice_authority true false true false false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_1_notice_authority_depends_on_event_or_change_happened :
+    (ndis_act_s83_subsection_1_notice_authority true false false false false true = false) ∧
+      ndis_act_s83_subsection_1_notice_authority true true false false false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_1_notice_authority_depends_on_nominee_aware_event_or_change_likely :
+    (ndis_act_s83_subsection_1_notice_authority true false false false false true = false) ∧
+      ndis_act_s83_subsection_1_notice_authority true false true false false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_1_notice_authority_depends_on_likely_affects_nominee_ability_to_act :
+    (ndis_act_s83_subsection_1_notice_authority true false true false false false = false) ∧
+      ndis_act_s83_subsection_1_notice_authority true false true true false false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_1_notice_authority_depends_on_likely_affects_ceo_ability_to_give_notices :
+    (ndis_act_s83_subsection_1_notice_authority true false true false false false = false) ∧
+      ndis_act_s83_subsection_1_notice_authority true false true false true false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_1_notice_authority_depends_on_likely_affects_nominee_ability_to_comply_with_ceo_notices :
+    (ndis_act_s83_subsection_1_notice_authority true false true false false false = false) ∧
+      ndis_act_s83_subsection_1_notice_authority true false true false false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_1_notice_authority_rejecting_assignment :
+    ndis_act_s83_subsection_1_notice_authority false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Checks s 83(2) notice content: reporting method and a specified period of at least 14 days beginning on the applicable event or awareness day. This is content compliance, separate from effectiveness.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+def ndis_act_s83_subsection_2_notice_content (notice_under_s83_subsection_1 notice_specifies_reporting_method notice_specifies_reporting_period period_is_at_least_14_days period_starts_on_applicable_event_or_first_awareness_day : Bool) : Bool :=
+  ((!notice_under_s83_subsection_1) || (notice_specifies_reporting_method && notice_specifies_reporting_period && period_is_at_least_14_days && period_starts_on_applicable_event_or_first_awareness_day))
+theorem ndis_act_s83_subsection_2_notice_content_satisfying_assignment :
+    ndis_act_s83_subsection_2_notice_content false false false false false = true := rfl
+theorem ndis_act_s83_subsection_2_notice_content_depends_on_notice_under_s83_subsection_1 :
+    (ndis_act_s83_subsection_2_notice_content false false false false false = true) ∧
+      ndis_act_s83_subsection_2_notice_content true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s83_subsection_2_notice_content_depends_on_notice_specifies_reporting_method :
+    (ndis_act_s83_subsection_2_notice_content true false true true true = false) ∧
+      ndis_act_s83_subsection_2_notice_content true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_2_notice_content_depends_on_notice_specifies_reporting_period :
+    (ndis_act_s83_subsection_2_notice_content true true false true true = false) ∧
+      ndis_act_s83_subsection_2_notice_content true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_2_notice_content_depends_on_period_is_at_least_14_days :
+    (ndis_act_s83_subsection_2_notice_content true true true false true = false) ∧
+      ndis_act_s83_subsection_2_notice_content true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_2_notice_content_depends_on_period_starts_on_applicable_event_or_first_awareness_day :
+    (ndis_act_s83_subsection_2_notice_content true true true true false = false) ∧
+      ndis_act_s83_subsection_2_notice_content true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_2_notice_content_rejecting_assignment :
+    ndis_act_s83_subsection_2_notice_content true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 83(3) prevents omission of the method alone from making the notice ineffective; other grounds of ineffectiveness remain open.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+def ndis_act_s83_subsection_3_missing_method_safeguard (notice_under_s83_subsection_1 notice_omits_reporting_method notice_treated_as_ineffective_solely_for_method_omission : Bool) : Bool :=
+  ((!(notice_under_s83_subsection_1 && notice_omits_reporting_method)) || (!notice_treated_as_ineffective_solely_for_method_omission))
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_satisfying_assignment :
+    ndis_act_s83_subsection_3_missing_method_safeguard false false false = true := rfl
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_depends_on_notice_under_s83_subsection_1 :
+    (ndis_act_s83_subsection_3_missing_method_safeguard false true true = true) ∧
+      ndis_act_s83_subsection_3_missing_method_safeguard true true true = false := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_depends_on_notice_omits_reporting_method :
+    (ndis_act_s83_subsection_3_missing_method_safeguard true false true = true) ∧
+      ndis_act_s83_subsection_3_missing_method_safeguard true true true = false := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_depends_on_notice_treated_as_ineffective_solely_for_method_omission :
+    (ndis_act_s83_subsection_3_missing_method_safeguard true true false = true) ∧
+      ndis_act_s83_subsection_3_missing_method_safeguard true true true = false := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_rejecting_assignment :
+    ndis_act_s83_subsection_3_missing_method_safeguard true true true = false := rfl
+
+/- Reviewed on 2026-12-16. The independent s 83(3A) reporting duty arises for a nominee on the event or awareness trigger and at least one listed likely effect. A CEO notice is not a prerequisite.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+def ndis_act_s83_subsection_3a_reporting_duty_trigger (person_is_nominee_of_participant event_or_change_happened nominee_aware_event_or_change_likely likely_affects_nominee_ability_to_act likely_affects_ceo_ability_to_give_notices likely_affects_nominee_ability_to_comply_with_ceo_notices : Bool) : Bool :=
+  (person_is_nominee_of_participant && (event_or_change_happened || nominee_aware_event_or_change_likely) && (likely_affects_nominee_ability_to_act || likely_affects_ceo_ability_to_give_notices || likely_affects_nominee_ability_to_comply_with_ceo_notices))
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_satisfying_assignment :
+    ndis_act_s83_subsection_3a_reporting_duty_trigger true false true false false true = true := rfl
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_depends_on_person_is_nominee_of_participant :
+    (ndis_act_s83_subsection_3a_reporting_duty_trigger false false true false false true = false) ∧
+      ndis_act_s83_subsection_3a_reporting_duty_trigger true false true false false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_depends_on_event_or_change_happened :
+    (ndis_act_s83_subsection_3a_reporting_duty_trigger true false false false false true = false) ∧
+      ndis_act_s83_subsection_3a_reporting_duty_trigger true true false false false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_depends_on_nominee_aware_event_or_change_likely :
+    (ndis_act_s83_subsection_3a_reporting_duty_trigger true false false false false true = false) ∧
+      ndis_act_s83_subsection_3a_reporting_duty_trigger true false true false false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_depends_on_likely_affects_nominee_ability_to_act :
+    (ndis_act_s83_subsection_3a_reporting_duty_trigger true false true false false false = false) ∧
+      ndis_act_s83_subsection_3a_reporting_duty_trigger true false true true false false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_depends_on_likely_affects_ceo_ability_to_give_notices :
+    (ndis_act_s83_subsection_3a_reporting_duty_trigger true false true false false false = false) ∧
+      ndis_act_s83_subsection_3a_reporting_duty_trigger true false true false true false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_depends_on_likely_affects_nominee_ability_to_comply_with_ceo_notices :
+    (ndis_act_s83_subsection_3a_reporting_duty_trigger true false true false false false = false) ∧
+      ndis_act_s83_subsection_3a_reporting_duty_trigger true false true false false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_rejecting_assignment :
+    ndis_act_s83_subsection_3a_reporting_duty_trigger false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Checks s 83(3B) timing when the duty applies. Reasonable practicability and the applicable event or first awareness time require external assessment.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+def ndis_act_s83_subsection_3b_reporting_timing (subject_to_s83_subsection_3a informed_as_soon_as_reasonably_practicable_after_applicable_trigger : Bool) : Bool :=
+  ((!subject_to_s83_subsection_3a) || informed_as_soon_as_reasonably_practicable_after_applicable_trigger)
+theorem ndis_act_s83_subsection_3b_reporting_timing_satisfying_assignment :
+    ndis_act_s83_subsection_3b_reporting_timing false false = true := rfl
+theorem ndis_act_s83_subsection_3b_reporting_timing_depends_on_subject_to_s83_subsection_3a :
+    (ndis_act_s83_subsection_3b_reporting_timing false false = true) ∧
+      ndis_act_s83_subsection_3b_reporting_timing true false = false := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3b_reporting_timing_depends_on_informed_as_soon_as_reasonably_practicable_after_applicable_trigger :
+    (ndis_act_s83_subsection_3b_reporting_timing true false = false) ∧
+      ndis_act_s83_subsection_3b_reporting_timing true true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3b_reporting_timing_rejecting_assignment :
+    ndis_act_s83_subsection_3b_reporting_timing true false = false := rfl
+
+/- Reviewed on 2026-12-16. Checks s 83(3C) reporting content for the event and how it is likely to affect the listed abilities and any prescribed matters. The existence and content of prescribed matters remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+def ndis_act_s83_subsection_3c_reporting_content (subject_to_s83_subsection_3a reported_event_or_change explained_effect_on_nominee_ability_to_act explained_effect_on_ceo_ability_to_give_notices explained_effect_on_nominee_ability_to_comply_with_ceo_notices rules_prescribe_relevant_matters reported_effects_on_prescribed_matters : Bool) : Bool :=
+  ((!subject_to_s83_subsection_3a) || (reported_event_or_change && explained_effect_on_nominee_ability_to_act && explained_effect_on_ceo_ability_to_give_notices && explained_effect_on_nominee_ability_to_comply_with_ceo_notices && ((!rules_prescribe_relevant_matters) || reported_effects_on_prescribed_matters)))
+theorem ndis_act_s83_subsection_3c_reporting_content_satisfying_assignment :
+    ndis_act_s83_subsection_3c_reporting_content false false false false false false false = true := rfl
+theorem ndis_act_s83_subsection_3c_reporting_content_depends_on_subject_to_s83_subsection_3a :
+    (ndis_act_s83_subsection_3c_reporting_content false false false false false false false = true) ∧
+      ndis_act_s83_subsection_3c_reporting_content true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3c_reporting_content_depends_on_reported_event_or_change :
+    (ndis_act_s83_subsection_3c_reporting_content true false true true true false false = false) ∧
+      ndis_act_s83_subsection_3c_reporting_content true true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3c_reporting_content_depends_on_explained_effect_on_nominee_ability_to_act :
+    (ndis_act_s83_subsection_3c_reporting_content true true false true true false false = false) ∧
+      ndis_act_s83_subsection_3c_reporting_content true true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3c_reporting_content_depends_on_explained_effect_on_ceo_ability_to_give_notices :
+    (ndis_act_s83_subsection_3c_reporting_content true true true false true false false = false) ∧
+      ndis_act_s83_subsection_3c_reporting_content true true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3c_reporting_content_depends_on_explained_effect_on_nominee_ability_to_comply_with_ceo_notices :
+    (ndis_act_s83_subsection_3c_reporting_content true true true true false false false = false) ∧
+      ndis_act_s83_subsection_3c_reporting_content true true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3c_reporting_content_depends_on_rules_prescribe_relevant_matters :
+    (ndis_act_s83_subsection_3c_reporting_content true true true true true false false = true) ∧
+      ndis_act_s83_subsection_3c_reporting_content true true true true true true false = false := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3c_reporting_content_depends_on_reported_effects_on_prescribed_matters :
+    (ndis_act_s83_subsection_3c_reporting_content true true true true true true false = false) ∧
+      ndis_act_s83_subsection_3c_reporting_content true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3c_reporting_content_rejecting_assignment :
+    ndis_act_s83_subsection_3c_reporting_content true false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 83(3D) is contravened when a person subject to s 83(3A) refuses or fails to comply. Compliance includes the timing and content requirements; liability determination is outside this predicate.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+def ndis_act_s83_subsection_3d_civil_penalty_contravention (person_subject_to_s83_subsection_3a person_refuses_to_comply person_fails_to_comply : Bool) : Bool :=
+  (person_subject_to_s83_subsection_3a && (person_refuses_to_comply || person_fails_to_comply))
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_satisfying_assignment :
+    ndis_act_s83_subsection_3d_civil_penalty_contravention true false true = true := rfl
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_depends_on_person_subject_to_s83_subsection_3a :
+    (ndis_act_s83_subsection_3d_civil_penalty_contravention false false true = false) ∧
+      ndis_act_s83_subsection_3d_civil_penalty_contravention true false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_depends_on_person_refuses_to_comply :
+    (ndis_act_s83_subsection_3d_civil_penalty_contravention true false false = false) ∧
+      ndis_act_s83_subsection_3d_civil_penalty_contravention true true false = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_depends_on_person_fails_to_comply :
+    (ndis_act_s83_subsection_3d_civil_penalty_contravention true false false = false) ∧
+      ndis_act_s83_subsection_3d_civil_penalty_contravention true false true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_rejecting_assignment :
+    ndis_act_s83_subsection_3d_civil_penalty_contravention false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 83(4) extends to acts, omissions, matters and things outside Australia and all persons irrespective of nationality or citizenship. Location and nationality impose no additional gate in this scope model.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+def ndis_act_s83_subsection_4_extension_scope (matter_is_act_omission_matter_or_thing subject_is_person : Bool) : Bool :=
+  (matter_is_act_omission_matter_or_thing && subject_is_person)
+theorem ndis_act_s83_subsection_4_extension_scope_satisfying_assignment :
+    ndis_act_s83_subsection_4_extension_scope true true = true := rfl
+theorem ndis_act_s83_subsection_4_extension_scope_depends_on_matter_is_act_omission_matter_or_thing :
+    (ndis_act_s83_subsection_4_extension_scope false true = false) ∧
+      ndis_act_s83_subsection_4_extension_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_4_extension_scope_depends_on_subject_is_person :
+    (ndis_act_s83_subsection_4_extension_scope true false = false) ∧
+      ndis_act_s83_subsection_4_extension_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s83_subsection_4_extension_scope_rejecting_assignment :
+    ndis_act_s83_subsection_4_extension_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records the civil penalty of 30 penalty units for an s 83(3D) contravention; no dollar conversion or liability determination is modeled.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s83_subsection_3d_civil_penalty_units : Nat := 30
+theorem ndis_act_s83_subsection_3d_civil_penalty_units_equals_30 : ndis_act_s83_subsection_3d_civil_penalty_units = 30 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -38026,6 +38233,102 @@ theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_input_as
 theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table_true_count : booleanTrueCount ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table = 1 := by decide
 theorem ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table_false_count : booleanFalseCount ndis_act_s82_subsection_3_participant_noncompliance_by_deadline_truth_table = 15 := by decide
+
+def ndis_act_s83_subsection_1_notice_authority_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [person_is_nominee_of_participant, event_or_change_happened, nominee_aware_event_or_change_likely, likely_affects_nominee_ability_to_act, likely_affects_ceo_ability_to_give_notices, likely_affects_nominee_ability_to_comply_with_ceo_notices] =>
+        ndis_act_s83_subsection_1_notice_authority person_is_nominee_of_participant event_or_change_happened nominee_aware_event_or_change_likely likely_affects_nominee_ability_to_act likely_affects_ceo_ability_to_give_notices likely_affects_nominee_ability_to_comply_with_ceo_notices
+    | _ => false)
+theorem ndis_act_s83_subsection_1_notice_authority_truth_table_row_count : ndis_act_s83_subsection_1_notice_authority_truth_table.length = 64 := by simp [ndis_act_s83_subsection_1_notice_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_s83_subsection_1_notice_authority_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s83_subsection_1_notice_authority_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s83_subsection_1_notice_authority_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_1_notice_authority_truth_table = 21 := by decide
+theorem ndis_act_s83_subsection_1_notice_authority_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_1_notice_authority_truth_table = 43 := by decide
+
+def ndis_act_s83_subsection_2_notice_content_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [notice_under_s83_subsection_1, notice_specifies_reporting_method, notice_specifies_reporting_period, period_is_at_least_14_days, period_starts_on_applicable_event_or_first_awareness_day] =>
+        ndis_act_s83_subsection_2_notice_content notice_under_s83_subsection_1 notice_specifies_reporting_method notice_specifies_reporting_period period_is_at_least_14_days period_starts_on_applicable_event_or_first_awareness_day
+    | _ => false)
+theorem ndis_act_s83_subsection_2_notice_content_truth_table_row_count : ndis_act_s83_subsection_2_notice_content_truth_table.length = 32 := by simp [ndis_act_s83_subsection_2_notice_content_truth_table, booleanAssignments_length]
+theorem ndis_act_s83_subsection_2_notice_content_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s83_subsection_2_notice_content_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s83_subsection_2_notice_content_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_2_notice_content_truth_table = 17 := by decide
+theorem ndis_act_s83_subsection_2_notice_content_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_2_notice_content_truth_table = 15 := by decide
+
+def ndis_act_s83_subsection_3_missing_method_safeguard_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_under_s83_subsection_1, notice_omits_reporting_method, notice_treated_as_ineffective_solely_for_method_omission] =>
+        ndis_act_s83_subsection_3_missing_method_safeguard notice_under_s83_subsection_1 notice_omits_reporting_method notice_treated_as_ineffective_solely_for_method_omission
+    | _ => false)
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_truth_table_row_count : ndis_act_s83_subsection_3_missing_method_safeguard_truth_table.length = 8 := by simp [ndis_act_s83_subsection_3_missing_method_safeguard_truth_table, booleanAssignments_length]
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_3_missing_method_safeguard_truth_table = 7 := by decide
+theorem ndis_act_s83_subsection_3_missing_method_safeguard_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_3_missing_method_safeguard_truth_table = 1 := by decide
+
+def ndis_act_s83_subsection_3a_reporting_duty_trigger_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [person_is_nominee_of_participant, event_or_change_happened, nominee_aware_event_or_change_likely, likely_affects_nominee_ability_to_act, likely_affects_ceo_ability_to_give_notices, likely_affects_nominee_ability_to_comply_with_ceo_notices] =>
+        ndis_act_s83_subsection_3a_reporting_duty_trigger person_is_nominee_of_participant event_or_change_happened nominee_aware_event_or_change_likely likely_affects_nominee_ability_to_act likely_affects_ceo_ability_to_give_notices likely_affects_nominee_ability_to_comply_with_ceo_notices
+    | _ => false)
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_truth_table_row_count : ndis_act_s83_subsection_3a_reporting_duty_trigger_truth_table.length = 64 := by simp [ndis_act_s83_subsection_3a_reporting_duty_trigger_truth_table, booleanAssignments_length]
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_3a_reporting_duty_trigger_truth_table = 21 := by decide
+theorem ndis_act_s83_subsection_3a_reporting_duty_trigger_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_3a_reporting_duty_trigger_truth_table = 43 := by decide
+
+def ndis_act_s83_subsection_3b_reporting_timing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subject_to_s83_subsection_3a, informed_as_soon_as_reasonably_practicable_after_applicable_trigger] =>
+        ndis_act_s83_subsection_3b_reporting_timing subject_to_s83_subsection_3a informed_as_soon_as_reasonably_practicable_after_applicable_trigger
+    | _ => false)
+theorem ndis_act_s83_subsection_3b_reporting_timing_truth_table_row_count : ndis_act_s83_subsection_3b_reporting_timing_truth_table.length = 4 := by simp [ndis_act_s83_subsection_3b_reporting_timing_truth_table, booleanAssignments_length]
+theorem ndis_act_s83_subsection_3b_reporting_timing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s83_subsection_3b_reporting_timing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s83_subsection_3b_reporting_timing_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_3b_reporting_timing_truth_table = 3 := by decide
+theorem ndis_act_s83_subsection_3b_reporting_timing_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_3b_reporting_timing_truth_table = 1 := by decide
+
+def ndis_act_s83_subsection_3c_reporting_content_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [subject_to_s83_subsection_3a, reported_event_or_change, explained_effect_on_nominee_ability_to_act, explained_effect_on_ceo_ability_to_give_notices, explained_effect_on_nominee_ability_to_comply_with_ceo_notices, rules_prescribe_relevant_matters, reported_effects_on_prescribed_matters] =>
+        ndis_act_s83_subsection_3c_reporting_content subject_to_s83_subsection_3a reported_event_or_change explained_effect_on_nominee_ability_to_act explained_effect_on_ceo_ability_to_give_notices explained_effect_on_nominee_ability_to_comply_with_ceo_notices rules_prescribe_relevant_matters reported_effects_on_prescribed_matters
+    | _ => false)
+theorem ndis_act_s83_subsection_3c_reporting_content_truth_table_row_count : ndis_act_s83_subsection_3c_reporting_content_truth_table.length = 128 := by simp [ndis_act_s83_subsection_3c_reporting_content_truth_table, booleanAssignments_length]
+theorem ndis_act_s83_subsection_3c_reporting_content_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_s83_subsection_3c_reporting_content_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_s83_subsection_3c_reporting_content_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_3c_reporting_content_truth_table = 67 := by decide
+theorem ndis_act_s83_subsection_3c_reporting_content_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_3c_reporting_content_truth_table = 61 := by decide
+
+def ndis_act_s83_subsection_3d_civil_penalty_contravention_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_subject_to_s83_subsection_3a, person_refuses_to_comply, person_fails_to_comply] =>
+        ndis_act_s83_subsection_3d_civil_penalty_contravention person_subject_to_s83_subsection_3a person_refuses_to_comply person_fails_to_comply
+    | _ => false)
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_truth_table_row_count : ndis_act_s83_subsection_3d_civil_penalty_contravention_truth_table.length = 8 := by simp [ndis_act_s83_subsection_3d_civil_penalty_contravention_truth_table, booleanAssignments_length]
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_3d_civil_penalty_contravention_truth_table = 3 := by decide
+theorem ndis_act_s83_subsection_3d_civil_penalty_contravention_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_3d_civil_penalty_contravention_truth_table = 5 := by decide
+
+def ndis_act_s83_subsection_4_extension_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [matter_is_act_omission_matter_or_thing, subject_is_person] =>
+        ndis_act_s83_subsection_4_extension_scope matter_is_act_omission_matter_or_thing subject_is_person
+    | _ => false)
+theorem ndis_act_s83_subsection_4_extension_scope_truth_table_row_count : ndis_act_s83_subsection_4_extension_scope_truth_table.length = 4 := by simp [ndis_act_s83_subsection_4_extension_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s83_subsection_4_extension_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s83_subsection_4_extension_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s83_subsection_4_extension_scope_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_4_extension_scope_truth_table = 1 := by decide
+theorem ndis_act_s83_subsection_4_extension_scope_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_4_extension_scope_truth_table = 3 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

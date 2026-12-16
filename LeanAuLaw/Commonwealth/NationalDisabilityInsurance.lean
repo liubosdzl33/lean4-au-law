@@ -2209,4 +2209,45 @@ theorem section_82_deadline_outcomes_partition_when_active (timely : Bool) :
       ndis_act_s82_subsection_3_participant_noncompliance_by_deadline true false true timely = !timely := by
   cases timely <;> decide
 
+/-- Section 83(2)(b): a reporting period lasts at least 14 days and starts on the applicable day. -/
+def section83ReportingPeriodValid (days startDay applicableDay : Nat) : Prop :=
+  14 ≤ days ∧ startDay = applicableDay
+
+theorem section_83_reporting_period_boundary :
+    section83ReportingPeriodValid 14 5 5 ∧
+      ¬ section83ReportingPeriodValid 13 5 5 ∧
+      ¬ section83ReportingPeriodValid 14 6 5 := by
+  unfold section83ReportingPeriodValid
+  decide
+
+/-- The notice power and the independent reporting duty share the event and likely-effect gates. -/
+theorem section_83_notice_and_duty_share_trigger
+    (nominee happened aware affectsRole affectsNotice affectsCompliance : Bool) :
+    ndis_act_s83_subsection_1_notice_authority nominee happened aware
+        affectsRole affectsNotice affectsCompliance =
+      ndis_act_s83_subsection_3a_reporting_duty_trigger nominee happened aware
+        affectsRole affectsNotice affectsCompliance := rfl
+
+/-- A missing method breaches the content rule without alone invalidating the notice. -/
+theorem section_83_missing_method_does_not_invalidate_notice :
+    ndis_act_s83_subsection_2_notice_content true false true true true = false ∧
+      ndis_act_s83_subsection_3_missing_method_safeguard true true false = true := by
+  decide
+
+theorem section_83_reporting_and_notice_safeguards :
+    ndis_act_s83_subsection_1_notice_authority true false true false true false = true ∧
+      ndis_act_s83_subsection_3a_reporting_duty_trigger true true false false false true = true ∧
+      ndis_act_s83_subsection_3a_reporting_duty_trigger true true false false false false = false ∧
+      ndis_act_s83_subsection_2_notice_content true false true true true = false ∧
+      ndis_act_s83_subsection_3_missing_method_safeguard true true false = true ∧
+      ndis_act_s83_subsection_3_missing_method_safeguard true true true = false ∧
+      ndis_act_s83_subsection_3b_reporting_timing true false = false ∧
+      ndis_act_s83_subsection_3c_reporting_content true true true true true false false = true ∧
+      ndis_act_s83_subsection_3c_reporting_content true true true true true true false = false ∧
+      ndis_act_s83_subsection_3d_civil_penalty_contravention true false true = true ∧
+      ndis_act_s83_subsection_3d_civil_penalty_contravention false true true = false ∧
+      ndis_act_s83_subsection_3d_civil_penalty_units = 30 ∧
+      ndis_act_s83_subsection_4_extension_scope true true = true := by
+  decide
+
 end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

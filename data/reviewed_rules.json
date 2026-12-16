@@ -53920,6 +53920,348 @@
         ]
       },
       "review_note": "Models s 82(3): for the same class of specified-period requirement, failure by the correspondence nominee to satisfy it within that period results in the participant being taken not to have complied, while s 82 remains in effect for the notice. The shared deadline input makes the subsection (2) and (3) outcomes mutually exclusive."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s83_subsection_1_notice_authority",
+      "boolean_inputs": [
+        "person_is_nominee_of_participant",
+        "event_or_change_happened",
+        "nominee_aware_event_or_change_likely",
+        "likely_affects_nominee_ability_to_act",
+        "likely_affects_ceo_ability_to_give_notices",
+        "likely_affects_nominee_ability_to_comply_with_ceo_notices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_nominee_of_participant"
+          },
+          {
+            "or": [
+              {
+                "var": "event_or_change_happened"
+              },
+              {
+                "var": "nominee_aware_event_or_change_likely"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "likely_affects_nominee_ability_to_act"
+              },
+              {
+                "var": "likely_affects_ceo_ability_to_give_notices"
+              },
+              {
+                "var": "likely_affects_nominee_ability_to_comply_with_ceo_notices"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models the scope of the CEO written notice power in s 83(1): a nominee, an event or awareness of a likely event, and at least one likely effect on the listed abilities. The underlying classifications remain inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s83_subsection_2_notice_content",
+      "boolean_inputs": [
+        "notice_under_s83_subsection_1",
+        "notice_specifies_reporting_method",
+        "notice_specifies_reporting_period",
+        "period_is_at_least_14_days",
+        "period_starts_on_applicable_event_or_first_awareness_day"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "notice_under_s83_subsection_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "notice_specifies_reporting_method"
+              },
+              {
+                "var": "notice_specifies_reporting_period"
+              },
+              {
+                "var": "period_is_at_least_14_days"
+              },
+              {
+                "var": "period_starts_on_applicable_event_or_first_awareness_day"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Checks s 83(2) notice content: reporting method and a specified period of at least 14 days beginning on the applicable event or awareness day. This is content compliance, separate from effectiveness."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s83_subsection_3_missing_method_safeguard",
+      "boolean_inputs": [
+        "notice_under_s83_subsection_1",
+        "notice_omits_reporting_method",
+        "notice_treated_as_ineffective_solely_for_method_omission"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "notice_under_s83_subsection_1"
+                },
+                {
+                  "var": "notice_omits_reporting_method"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "var": "notice_treated_as_ineffective_solely_for_method_omission"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 83(3) prevents omission of the method alone from making the notice ineffective; other grounds of ineffectiveness remain open."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s83_subsection_3a_reporting_duty_trigger",
+      "boolean_inputs": [
+        "person_is_nominee_of_participant",
+        "event_or_change_happened",
+        "nominee_aware_event_or_change_likely",
+        "likely_affects_nominee_ability_to_act",
+        "likely_affects_ceo_ability_to_give_notices",
+        "likely_affects_nominee_ability_to_comply_with_ceo_notices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_nominee_of_participant"
+          },
+          {
+            "or": [
+              {
+                "var": "event_or_change_happened"
+              },
+              {
+                "var": "nominee_aware_event_or_change_likely"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "likely_affects_nominee_ability_to_act"
+              },
+              {
+                "var": "likely_affects_ceo_ability_to_give_notices"
+              },
+              {
+                "var": "likely_affects_nominee_ability_to_comply_with_ceo_notices"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The independent s 83(3A) reporting duty arises for a nominee on the event or awareness trigger and at least one listed likely effect. A CEO notice is not a prerequisite."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s83_subsection_3b_reporting_timing",
+      "boolean_inputs": [
+        "subject_to_s83_subsection_3a",
+        "informed_as_soon_as_reasonably_practicable_after_applicable_trigger"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "subject_to_s83_subsection_3a"
+            }
+          },
+          {
+            "var": "informed_as_soon_as_reasonably_practicable_after_applicable_trigger"
+          }
+        ]
+      },
+      "review_note": "Checks s 83(3B) timing when the duty applies. Reasonable practicability and the applicable event or first awareness time require external assessment."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s83_subsection_3c_reporting_content",
+      "boolean_inputs": [
+        "subject_to_s83_subsection_3a",
+        "reported_event_or_change",
+        "explained_effect_on_nominee_ability_to_act",
+        "explained_effect_on_ceo_ability_to_give_notices",
+        "explained_effect_on_nominee_ability_to_comply_with_ceo_notices",
+        "rules_prescribe_relevant_matters",
+        "reported_effects_on_prescribed_matters"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "subject_to_s83_subsection_3a"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "reported_event_or_change"
+              },
+              {
+                "var": "explained_effect_on_nominee_ability_to_act"
+              },
+              {
+                "var": "explained_effect_on_ceo_ability_to_give_notices"
+              },
+              {
+                "var": "explained_effect_on_nominee_ability_to_comply_with_ceo_notices"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "rules_prescribe_relevant_matters"
+                    }
+                  },
+                  {
+                    "var": "reported_effects_on_prescribed_matters"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Checks s 83(3C) reporting content for the event and how it is likely to affect the listed abilities and any prescribed matters. The existence and content of prescribed matters remain inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s83_subsection_3d_civil_penalty_contravention",
+      "boolean_inputs": [
+        "person_subject_to_s83_subsection_3a",
+        "person_refuses_to_comply",
+        "person_fails_to_comply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_subject_to_s83_subsection_3a"
+          },
+          {
+            "or": [
+              {
+                "var": "person_refuses_to_comply"
+              },
+              {
+                "var": "person_fails_to_comply"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 83(3D) is contravened when a person subject to s 83(3A) refuses or fails to comply. Compliance includes the timing and content requirements; liability determination is outside this predicate."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s83_subsection_4_extension_scope",
+      "boolean_inputs": [
+        "matter_is_act_omission_matter_or_thing",
+        "subject_is_person"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matter_is_act_omission_matter_or_thing"
+          },
+          {
+            "var": "subject_is_person"
+          }
+        ]
+      },
+      "review_note": "Section 83(4) extends to acts, omissions, matters and things outside Australia and all persons irrespective of nationality or citizenship. Location and nationality impose no additional gate in this scope model."
+    },
+    {
+      "id": "ndis_act_s83_subsection_3d_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "83",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "reviewed_on": "2026-12-16",
+      "value": 30,
+      "unit": "penalty_units",
+      "review_note": "Records the civil penalty of 30 penalty units for an s 83(3D) contravention; no dollar conversion or liability determination is modeled."
     }
   ]
 }

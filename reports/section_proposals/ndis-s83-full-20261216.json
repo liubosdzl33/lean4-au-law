@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-16T05:57:52.263457+00:00",
+  "source_checked_at": "2026-12-14",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-14",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 8000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "83",
+      "title": "Nominee to inform Agency of matters affecting ability to act as nominee",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+      "excerpt_chars": 3346,
+      "source_section_chars": 3346,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 83 Nominee to inform Agency of matters affecting ability to act as nominee",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2087.39,
+      "load_duration_ns": 137558772,
+      "total_duration_ns": 2086812078,
+      "prompt_tokens": 1065,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 209161000,
+      "generated_tokens": 182,
+      "eval_duration_ns": 1672561000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 83\"],\n  \"conditions\": [\"event or change of circumstances happens\", \"nominee becomes aware of likely event or change\"],\n  \"consequence\": [\"nominee must inform Agency as soon as reasonably practicable\", \"civil penalty of 30 penalty units for non-compliance\"],\n  \"exceptions_or_limits\": [\"notice under subsection (1) not ineffective if it does not comply with paragraph (2)(a)\"],\n  \"unresolved_terms\": [\"'reasonably practicable' is not defined in the excerpt\"],\n  \"lean_model_sketch\": \"Nominees must report events affecting their role or the CEO's ability to communicate. Failure to report incurs a civil penalty. The model does not establish how 'reasonably practicable' is determined or how the Agency verifies compliance.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2087.39,
+          "prompt_tokens": 1065,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 209161000,
+          "generated_tokens": 182,
+          "eval_duration_ns": 1672561000,
+          "load_duration_ns": 137558772,
+          "total_duration_ns": 2086812078,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 83\"],\n  \"conditions\": [\"event or change of circumstances happens\", \"nominee becomes aware of likely event or change\"],\n  \"consequence\": [\"nominee must inform Agency as soon as reasonably practicable\", \"civil penalty of 30 penalty units for non-compliance\"],\n  \"exceptions_or_limits\": [\"notice under subsection (1) not ineffective if it does not comply with paragraph (2)(a)\"],\n  \"unresolved_terms\": [\"'reasonably practicable' is not defined in the excerpt\"],\n  \"lean_model_sketch\": \"Nominees must report events affecting their role or the CEO's ability to communicate. Failure to report incurs a civil penalty. The model does not establish how 'reasonably practicable' is determined or how the Agency verifies compliance.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 1065,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 182,
+    "prompt_eval_duration_ns_total": 209161000,
+    "eval_duration_ns_total": 1672561000,
+    "model_elapsed_ms_total": 2087.39,
+    "wall_elapsed_ms": 2087.47,
+    "wall_elapsed_ms_total": 2087.47
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

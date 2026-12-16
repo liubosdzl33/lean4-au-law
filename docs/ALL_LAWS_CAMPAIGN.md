@@ -77,6 +77,21 @@ with zero restarts and exit status 0; Qwen3 8B remained resident at 100% GPU
 placement, with 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage
 remains unavailable. See [`NDIS_ACT_80.md`](NDIS_ACT_80.md).
 
+At 17:00 AEDT, section 83 added eight predicates over 312 assignments and
+a 30-penalty-unit constant. The complete 3,346-character source is pinned to
+C2026C00517. Qwen3 8B used 1,065 prompt and 182 generated tokens in 2.087
+seconds, with 0.138 seconds reported model-load time; cached-token counts
+were unavailable. Source review preserved the independent reporting duty,
+notice content and the missing-method safeguard, timing and content duties,
+and the civil-penalty trigger. Clause ranges and hashes link 19 rules across
+sections 81–83 to their source passages; the offline passage verifier passed.
+The ledger now contains 1,128 records across 309 title-section pairs. The
+1,052 Boolean tables cover 103,038 assignments: 1,051 Lean tables cover
+70,270 rows and 32,768 Migration Act section 46 rows are Python-enumerated.
+The 38-job build passed and the axiom audit checked 12,068 public theorem
+declarations without `sorry`, `native_decide`, or unapproved project axioms.
+See [section 83](NDIS_ACT_83.md).
+
 At 16:49 AEDT, sections 81-82 added ten predicates over 200 assignments for
 correspondence-notice routing, form/terms and delivery, the duplicate-notice
 switch-off, deemed notice effect, nominee satisfaction and failure, and

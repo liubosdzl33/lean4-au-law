@@ -69,6 +69,57 @@
               "sha256": "5f3328de5fcaa2476e72e1f28a0defd5e711681d3c99965f602c9c67099940af"
             }
           }
+        },
+        "83": {
+          "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+          "text_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+          "passages": {
+            "83(1)": {
+              "start": 128,
+              "end": 776,
+              "sha256": "877bf09cbb5e526652ac7d9bfcf31f287b55bd640e8fa6897eddd6b05cd5c5b1"
+            },
+            "83(2)": {
+              "start": 777,
+              "end": 1219,
+              "sha256": "9f9397e1d03be483a46c5c9bdda0da526ddf03c98f9d5163cffdb0d0de825e77"
+            },
+            "83(3)": {
+              "start": 1220,
+              "end": 1354,
+              "sha256": "1439c341b86a6631878c34b9d47d5fdb225e41e0f7bb30585ff5b10e4ff1124b"
+            },
+            "83(3A)": {
+              "start": 1355,
+              "end": 1993,
+              "sha256": "bae72e3bbd35092492786aec27d2ab3cca0d192de0cac876cea5c6104cb6ceb7"
+            },
+            "83(3B)": {
+              "start": 1994,
+              "end": 2263,
+              "sha256": "5608ec1c4361bf29a0163f3d11d044915691cbe0c811aeb909bb271c84dbe6f0"
+            },
+            "83(3C)": {
+              "start": 2264,
+              "end": 2903,
+              "sha256": "21a4836dfeb0dfd27c645ef5e9eb1ba40c0103795b887c630112763c0ccb1a42"
+            },
+            "83(3D)": {
+              "start": 2904,
+              "end": 3083,
+              "sha256": "92e3224ea6e9e168f89edc5b42a2e63eccb21ae8b99714b8f72e7c874a01b84e"
+            },
+            "83 penalty": {
+              "start": 3084,
+              "end": 3150,
+              "sha256": "f6e28da1ec63a3f685f7b392f570aeb483f5adb1e75c421190bfdeada0f9b4e8"
+            },
+            "83(4)": {
+              "start": 3151,
+              "end": 3346,
+              "sha256": "c007207aabaa87a007ae5d44ef60ce82818c39c4bc8c6ff6b5f41f52d7d570d1"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -117,6 +168,41 @@
           "82(1)",
           "82(3)",
           "81(3)"
+        ],
+        "ndis_act_s83_subsection_1_notice_authority": [
+          "83(1)"
+        ],
+        "ndis_act_s83_subsection_2_notice_content": [
+          "83(1)",
+          "83(2)"
+        ],
+        "ndis_act_s83_subsection_3_missing_method_safeguard": [
+          "83(2)",
+          "83(3)"
+        ],
+        "ndis_act_s83_subsection_3a_reporting_duty_trigger": [
+          "83(3A)"
+        ],
+        "ndis_act_s83_subsection_3b_reporting_timing": [
+          "83(3A)",
+          "83(3B)"
+        ],
+        "ndis_act_s83_subsection_3c_reporting_content": [
+          "83(3A)",
+          "83(3C)"
+        ],
+        "ndis_act_s83_subsection_3d_civil_penalty_contravention": [
+          "83(3A)",
+          "83(3B)",
+          "83(3C)",
+          "83(3D)"
+        ],
+        "ndis_act_s83_subsection_3d_civil_penalty_units": [
+          "83(3D)",
+          "83 penalty"
+        ],
+        "ndis_act_s83_subsection_4_extension_scope": [
+          "83(4)"
         ]
       }
     }

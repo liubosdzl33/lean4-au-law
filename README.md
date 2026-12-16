@@ -158,6 +158,8 @@ Sections 81-82's correspondence-notice routing, participant deeming effects,
 and nominee deadline outcomes are documented in
 [`docs/NDIS_ACT_81.md`](docs/NDIS_ACT_81.md) and
 [`docs/NDIS_ACT_82.md`](docs/NDIS_ACT_82.md).
+Section 83's notice and independent reporting duties are in
+[`docs/NDIS_ACT_83.md`](docs/NDIS_ACT_83.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)

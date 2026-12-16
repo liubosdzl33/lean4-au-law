@@ -26,10 +26,14 @@ PROFILES = {
             "20": "Saving of operation of repealed Act", "20A": "Repeal does not end saving",
             "21": "Continuance of repealed provisions", "22": "Act and amending Acts to be read as one",
             "22A": "Insertion of provisions by amending Act",
+            "13B": "Acts not to affect powers, rights or immunities of",
+            "15": "References to enactment etc. of Acts",
+            "14J": "References to repealed or expired laws",
         },
         "pairs": [("9","9A"),("10","11"),("11","12"),("12","13"),("13","13A"),
                   ("14","14A"),("14A","14B"),("14B","14C"),("14C","14CA"),
-                  ("14D","14E"),("20","20A"),("21","22"),("22","22A")],
+                  ("14D","14E"),("20","20A"),("21","22"),("22","22A"),
+                  ("9A","10"),("13A","13B"),("14CA","14D"),("14J","15")],
     },
     "qld-residential-tenancies-rooming-accommodation-act-2008": {
         "headings": {
@@ -38,8 +42,10 @@ PROFILES = {
             "91": "Rent increases", "92": "Tenant’s application to tribunal about rent increase",
             "93": "Minimum period before rent can be increased", "93A": "Evidence of last rent increase",
             "93B": "Tribunal order about rent increase",
+            "94": "Rent decreases", "95": "Seizure of tenant’s goods for rent etc.",
         },
-        "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B")],
+        "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
+                  ("89","90"),("90","91"),("93B","94"),("94","95")],
     },
 }
 
@@ -77,6 +83,9 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
         pattern = rf"^[ \t]*{number}[ \t]+{re.escape(title)}[^\n]*"
         matches = [m for m in re.finditer(pattern, text, re.M) if ". . ." not in m.group()
                    and not re.search(r"\s{2,}\d+\s*$", m.group())]
+        # The contents entry wraps before its page number for section 13B.
+        if number == "13B":
+            matches = [m for m in matches if m.group().rstrip().endswith("of")]
         if len(matches) != 1:
             raise ValueError(f"expected one heading for {number}, found {len(matches)}")
         starts[number] = matches[0].start()

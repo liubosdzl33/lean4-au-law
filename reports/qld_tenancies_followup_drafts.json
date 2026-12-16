@@ -1,0 +1,294 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "89": "What record is required when a rent receipt was required?",
+      "90": "When does the exception for unavailable information apply to an omission?",
+      "93B": "When is the hardship application provision unavailable for an exempt lessor or agent?",
+      "94": "When is reversion to the former rent excluded from the rent increase rules?"
+    }
+  },
+  "drafts": {
+    "89": {
+      "binding": {
+        "section": "89",
+        "text_sha256": "27dd0a56d89d27546b731e00eef4869e0055b664be4060544a01f3ead2c560a8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1685.54,
+            "prompt_sha256": "db7b8818df5578e57da11c6aaf55356791d391eb5f44984f277d3c767aeda16c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 552,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 145,
+            "load_duration_ns": 129407419
+          }
+        }
+      ],
+      "candidate": {
+        "name": "receipt_required",
+        "meaning": "true means a receipt was required to be given for the payment",
+        "inputs": [
+          "receipt_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "receipt_given",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the requirement for a receipt is not explicitly defined in the text",
+          "the condition of 'receipt was required' is not directly tied to a specific legal trigger",
+          "the text does not specify when a receipt is required, only that it must be kept if required"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "receipt_given"
+        }
+      },
+      "evidence": {
+        "start": 177,
+        "end": 253,
+        "sha256": "31be80c4d8f4577d4220b906c3b6e8a441d51ef31e3fd3a373fa8639088f7fe4",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_receipt_required (arg_receipt_given : Bool) : Bool :=\n  (!arg_receipt_given)\ntheorem candidate_receipt_required_has_true_case : candidate_receipt_required false = true := by decide\ntheorem candidate_receipt_required_has_false_case : candidate_receipt_required true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "90": {
+      "binding": {
+        "section": "90",
+        "text_sha256": "95eb842f6cd1843f9f398a6cb8916b53a618b2d75448c6a82ddc657c33cb4ac2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1914.4,
+            "prompt_sha256": "86160b46021be70ff0d7b717163e9e6bb365dc8f581c3230aa5b0d6c73b38975",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 133536603
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exception_for_unavailable_information",
+        "meaning": "true means the person does not know, and cannot reasonably obtain, the necessary information",
+        "inputs": [
+          "information_known",
+          "information_reasonably_obtainable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "information_known",
+              "value": false
+            },
+            {
+              "input": "information_reasonably_obtainable",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "does not model the definition of 'material particular'",
+          "does not model the definition of 'rent record'",
+          "does not model the context of 'false, misleading or incomplete rent records'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "information_known"
+            }
+          },
+          {
+            "not": {
+              "var": "information_reasonably_obtainable"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 453,
+        "end": 522,
+        "sha256": "985f201e840f2dc83d87640a093c6270d114c5399937eec14fcc48a07cf13ee5",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exception_for_unavailable_information (arg_information_known arg_information_reasonably_obtainable : Bool) : Bool :=\n  ((!arg_information_known) && (!arg_information_reasonably_obtainable))\ntheorem candidate_exception_for_unavailable_information_has_true_case : candidate_exception_for_unavailable_information false false = true := by decide\ntheorem candidate_exception_for_unavailable_information_has_false_case : candidate_exception_for_unavailable_information false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "93B": {
+      "binding": {
+        "section": "93B",
+        "text_sha256": "68d49b61347bfa678dff27c192f2833bdb01729c22e781eeada8dc3c8c216bbc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2024.14,
+            "prompt_sha256": "4a7f50c7cca3075dbdde3a286e943319d0a006aea794c90497756505dc1baf71",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 635,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 130926009
+          }
+        }
+      ],
+      "candidate": {
+        "name": "hardship_application_unavailable",
+        "meaning": "true means the hardship application provision is unavailable for an exempt lessor or agent",
+        "inputs": [
+          "exempt_lessor",
+          "agent_of_exempt_lessor"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "exempt_lessor",
+              "value": true
+            },
+            {
+              "input": "agent_of_exempt_lessor",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L25",
+        "limitations": [
+          "does not model the definition of 'exempt lessor' or 'agent of an exempt lessor'",
+          "does not model the conditions under which a lessor is considered exempt",
+          "does not model the tribunal's decision-making process under subsection (4)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "exempt_lessor"
+          },
+          {
+            "var": "agent_of_exempt_lessor"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1557,
+        "end": 1598,
+        "sha256": "0b8f7beaed141233758aa3f9ed1a590773556561fbcb9e0b8635d864a6eccf5b",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_hardship_application_unavailable (arg_exempt_lessor arg_agent_of_exempt_lessor : Bool) : Bool :=\n  (arg_exempt_lessor && arg_agent_of_exempt_lessor)\ntheorem candidate_hardship_application_unavailable_has_true_case : candidate_hardship_application_unavailable true true = true := by decide\ntheorem candidate_hardship_application_unavailable_has_false_case : candidate_hardship_application_unavailable false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94": {
+      "binding": {
+        "section": "94",
+        "text_sha256": "5c0c694c18b8adaf59c85472de310c1eeae5526bae1727c07c23be4cbef1ecff"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2676.86,
+            "prompt_sha256": "41ec0c9c265a3d7ea1ebec16af98307e45a8b7aaa321caa30484eb585135fdd2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 821,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 128764728
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2704.03,
+            "prompt_sha256": "c70dba016c005342b4f07a99d5eeed95f26a291c0f3fb2ca3bca7a06e7022a41",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 840,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 130316686
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reversion_to_former_rent_excluded",
+        "meaning": "true means the rent reverts to the former rent and this reversion is not treated as a rent increase for the purposes of section 91 or 93",
+        "inputs": [
+          "rent_reverts_to_former_rent",
+          "rent_decrease_under_section_94"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_reverts_to_former_rent",
+              "value": true
+            },
+            {
+              "input": "rent_decrease_under_section_94",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L33",
+        "limitations": [
+          "the specific conditions under section 94 that trigger the rent decrease are not modeled",
+          "the application of subsection (5) depends on the tribunal's order, which is not modeled",
+          "the distinction between a rent decrease and a reversion to former rent is not fully captured"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rent_reverts_to_former_rent"
+          },
+          {
+            "var": "rent_decrease_under_section_94"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1930,
+        "end": 2005,
+        "sha256": "11fe1d9aae70151a65d20dadfddf0fce3debb9881e3cb8d4bf9d66667b75108a",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reversion_to_former_rent_excluded (arg_rent_reverts_to_former_rent arg_rent_decrease_under_section_94 : Bool) : Bool :=\n  (arg_rent_reverts_to_former_rent && arg_rent_decrease_under_section_94)\ntheorem candidate_reversion_to_former_rent_excluded_has_true_case : candidate_reversion_to_former_rent_excluded true true = true := by decide\ntheorem candidate_reversion_to_former_rent_excluded_has_false_case : candidate_reversion_to_former_rent_excluded false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -27,6 +27,24 @@ def unaffectedApplication (otherApplicationWithinPower : Bool) : Bool :=
 
 theorem excess_not_preserved : validExtent false = false := rfl
 
+-- Section 9A compares pre-Australia Acts provisions with a counterfactual.
+def australiaActsCounterfactualApplies (enactedBeforeCommencement : Bool) : Bool :=
+  enactedBeforeCommencement
+
+-- The effect and validity under the counterfactual are supplied findings.
+-- No conclusion under section 9A is given for later provisions.
+def australiaActsEffect (enactedBeforeCommencement effectIfInForce : Bool) : Option Bool :=
+  if enactedBeforeCommencement then some effectIfInForce else none
+
+def australiaActsValidity (enactedBeforeCommencement validIfInForce : Bool) : Option Bool :=
+  if enactedBeforeCommencement then some validIfInForce else none
+
+theorem counterfactual_does_not_guarantee_validity :
+    australiaActsValidity true false = some false := rfl
+
+theorem later_enactment_outside_counterfactual :
+    australiaActsCounterfactualApplies false = false := rfl
+
 -- Section 10 gives sections substantive effect without introductory words.
 def substantiveSection (isActSection : Bool) : Bool := isActSection
 
@@ -40,6 +58,15 @@ def privateRightsProtected (privateAct protectedPreExistingMatter expresslyOverr
 
 def crownExpressRequirement (passedAfterCommencement expressWords : Bool) : Bool :=
   passedAfterCommencement && !expressWords
+
+-- Section 13A limits effects on native title to the express extent.
+-- The extent and existence of an effect on native title are supplied findings.
+def nativeTitleEffectWithinExpressExtent (enactedAfterCommencement
+    effectWithinExpressExtent : Bool) : Bool :=
+  !enactedAfterCommencement || effectWithinExpressExtent
+
+theorem unexpressed_native_title_effect_excluded :
+    nativeTitleEffectWithinExpressExtent true false = false := rfl
 
 theorem beneficiary_exception (privateAct prejudice expressWords : Bool) :
     privateRightsProtected privateAct prejudice expressWords true = false := by
@@ -91,6 +118,16 @@ theorem confirmation_otherwise :
 def draftingChangeRuleApplies (sameIdea laterDraftingPractice : Bool) : Bool :=
   sameIdea && laterDraftingPractice
 
+-- Section 14CA preserves an obligation already implied by the general law
+-- when a corresponding replacement omits its express formulation.
+def impliedObligationUnaffected (formerExpress replacementCorresponds
+    replacementExpress impliedByGeneralLaw : Bool) : Bool :=
+  formerExpress && replacementCorresponds && !replacementExpress && impliedByGeneralLaw
+
+theorem omission_requires_correspondence (a b c : Bool) :
+    impliedObligationUnaffected a false b c = false := by
+  cases a <;> cases b <;> cases c <;> rfl
+
 -- Section 14D: read the example and provision in context first.
 def exampleMayInform (inconsistentAfterContext : Bool) : Bool :=
   !inconsistentAfterContext
@@ -114,5 +151,18 @@ theorem substitution_boundary :
 
 -- Section 22 requires the Act and its amending Acts to be read together.
 def readTogether (amendsAct : Bool) : Bool := amendsAct
+
+-- Section 14J fixes the reference point for a law described as repealed
+-- or expired, including a law of another Australian jurisdiction.
+inductive ReferenceTime where
+  | immediatelyBeforeRepealOrExpiry
+  | unspecified
+  deriving DecidableEq, Repr
+
+def repealedLawReferenceTime (referredToAsRepealedOrExpired : Bool) : ReferenceTime :=
+  if referredToAsRepealedOrExpired then .immediatelyBeforeRepealOrExpiry else .unspecified
+
+theorem repealed_reference_uses_prior_version :
+    repealedLawReferenceTime true = .immediatelyBeforeRepealOrExpiry := rfl
 
 end LeanAuLaw.Queensland.ActsInterpretationAct1954

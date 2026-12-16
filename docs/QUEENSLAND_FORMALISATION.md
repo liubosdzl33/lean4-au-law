@@ -15,16 +15,16 @@ remain in the local cache outside Git.
 ## Models
 
 The [interpretation model](../LeanAuLaw/Queensland/ActsInterpretationAct1954.lean)
-covers selected rules in sections 9–14D and 20–22. It distinguishes
+covers selected rules in sections 9–14D, 14J and 20–22. It distinguishes
 legislative power, public and private Acts, Crown binding, interpretive material
-and repeal. Only the specific sections listed in the
+and repeal, including native-title effects and implied obligations. Only the specific sections listed in the
 [section pins](../data/qld-acts-interpretation-act-1954_boundaries.json)
 are included.
 
 The [tenancies model](../LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean)
-covers selected residential tenancy rules in sections 87, 88, 91–93A.
+covers selected residential tenancy rules in sections 87–94.
 It separates advance rent, receipt timing, increase conditions, tribunal
-deadlines and evidence requests. Rooming accommodation, other provisions,
+deadlines, evidence requests, record retention and rent decreases. Rooming accommodation, other provisions,
 prescribed exemptions and calendar calculations require further modeling.
 The [tenancies pins](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
 identify the exact sections.
@@ -39,6 +39,7 @@ lake build
 python3 tools/draft_queensland.py --source interpretation --check
 python3 tools/draft_queensland.py --source tenancies --check
 python3 -m tools.compare_queensland_drafts --check --verify-lean
+python3 -m tools.compare_queensland_followup --check --verify-lean
 ```
 
 The verifier checks PDF bytes and section fingerprints. Fingerprints use
@@ -52,6 +53,10 @@ To generate missing drafts with the local Qwen3 model, run
 existing records. Add `--retry-failed` to retry failed jobs while preserving
 their earlier attempts. Use a separate `--output` for a fresh run. Drafts remain
 unapproved.
+
+Use `--followup` with either source to run the next batch. Its records are
+stored separately from the original batch. The corresponding comparison
+report identifies failed jobs and drafts that cannot be compared directly.
 
 ## Local usage
 

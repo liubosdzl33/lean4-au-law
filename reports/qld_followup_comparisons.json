@@ -1,0 +1,203 @@
+{
+  "limits": "Restricted Boolean comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": {
+    "interpretation": "5eded894a4c7741586161b7a165d1cc42d3b65955648deada2a6b9fd11b86adc",
+    "tenancies": "d92d6bc7678c6bef94cf9b6cbe759e7c6d1bb8820246bd10119f59786fb390a9"
+  },
+  "lean_sha256": {
+    "ActsInterpretationAct1954": "b2d5ef7564ff2aeb71dfdfbfa7fd87fc45b8124f4b2201f9cd210ec2bc17fdbd",
+    "ResidentialTenanciesAndRoomingAccommodationAct2008": "8dbad94c0f5735e3c6309d5c9ccf87c418aed2f736d755ef817e0b593b6e03f9"
+  },
+  "usage": {
+    "interpretation": {
+      "attempts": 8,
+      "missing_usage": 0,
+      "prompt_tokens": 4539,
+      "generated_tokens": 1817,
+      "model_elapsed_ms": 21520.99
+    },
+    "tenancies": {
+      "attempts": 5,
+      "missing_usage": 0,
+      "prompt_tokens": 3248,
+      "generated_tokens": 932,
+      "model_elapsed_ms": 11004.97
+    }
+  },
+  "comparisons": [
+    {
+      "source": "interpretation",
+      "section": "9A",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "source": "interpretation",
+      "section": "13A",
+      "status": "unreviewed",
+      "assumptions": "An effect on native title exists. Express provision covers the whole effect.",
+      "assignments": 60,
+      "differences": 15,
+      "counterexamples": [
+        {
+          "findings": {
+            "act_enacted_after_commencement": true,
+            "express_provision": false,
+            "extinguishes_native_title_rights": false,
+            "inconsistent_with_continued_existence": false,
+            "inconsistent_with_enjoyment": false,
+            "inconsistent_with_exercise": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "act_enacted_after_commencement": true,
+            "express_provision": false,
+            "extinguishes_native_title_rights": false,
+            "inconsistent_with_continued_existence": false,
+            "inconsistent_with_enjoyment": true,
+            "inconsistent_with_exercise": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "act_enacted_after_commencement": true,
+            "express_provision": false,
+            "extinguishes_native_title_rights": false,
+            "inconsistent_with_continued_existence": false,
+            "inconsistent_with_enjoyment": true,
+            "inconsistent_with_exercise": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "act_enacted_after_commencement": true,
+            "express_provision": false,
+            "extinguishes_native_title_rights": false,
+            "inconsistent_with_continued_existence": true,
+            "inconsistent_with_enjoyment": false,
+            "inconsistent_with_exercise": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "act_enacted_after_commencement": true,
+            "express_provision": false,
+            "extinguishes_native_title_rights": false,
+            "inconsistent_with_continued_existence": true,
+            "inconsistent_with_enjoyment": false,
+            "inconsistent_with_exercise": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "act_enacted_after_commencement": true,
+            "express_provision": false,
+            "extinguishes_native_title_rights": false,
+            "inconsistent_with_continued_existence": true,
+            "inconsistent_with_enjoyment": true,
+            "inconsistent_with_exercise": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "act_enacted_after_commencement": true,
+            "express_provision": false,
+            "extinguishes_native_title_rights": false,
+            "inconsistent_with_continued_existence": true,
+            "inconsistent_with_enjoyment": true,
+            "inconsistent_with_exercise": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "act_enacted_after_commencement": true,
+            "express_provision": false,
+            "extinguishes_native_title_rights": true,
+            "inconsistent_with_continued_existence": false,
+            "inconsistent_with_enjoyment": false,
+            "inconsistent_with_exercise": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "source": "interpretation",
+      "section": "14CA",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "source": "interpretation",
+      "section": "14J",
+      "status": "unreviewed",
+      "limitation": "The draft states a condition without encoding the reference time."
+    },
+    {
+      "source": "tenancies",
+      "section": "89",
+      "status": "unreviewed",
+      "limitation": "Receipt given and receipt required are distinct findings."
+    },
+    {
+      "source": "tenancies",
+      "section": "90",
+      "status": "unreviewed",
+      "assumptions": "A material particular is omitted from a rent record. Compare the exception.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "tenancies",
+      "section": "93B",
+      "status": "unreviewed",
+      "assumptions": "The reasonable hardship belief exists. Compare the exclusion.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "exempt_lessor": false,
+            "agent_of_exempt_lessor": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "exempt_lessor": true,
+            "agent_of_exempt_lessor": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "94",
+      "status": "unreviewed",
+      "assumptions": "The decrease was under section 94 or a tribunal order.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

@@ -54,6 +54,34 @@ theorem cheque_request_required :
     receiptTiming false true true false = .noReceiptUnderThisRule ∧
     receiptTiming false true true true = .threeBusinessDays := by decide
 
+-- Section 89 distinguishes payments requiring a receipt from other payments.
+inductive RetainedRecord where
+  | receiptCopyOrWrittenRecord
+  | rentPaymentRecord
+  deriving DecidableEq, Repr
+
+def requiredRecord (receiptRequired : Bool) : RetainedRecord :=
+  if receiptRequired then .receiptCopyOrWrittenRecord else .rentPaymentRecord
+
+-- The period is supplied in a common unit after checking the regulation.
+def retentionPeriod (regulationPeriod : Option Nat) (oneYear : Nat) : Nat :=
+  regulationPeriod.getD oneYear
+
+theorem default_retention (oneYear : Nat) :
+    retentionPeriod none oneYear = oneYear := rfl
+
+-- Section 90 distinguishes knowing material misstatements and omissions.
+def prohibitedEntry (rentRecord knowinglyFalseOrMisleading material : Bool) : Bool :=
+  rentRecord && knowinglyFalseOrMisleading && material
+
+def prohibitedOmission (rentRecord omitted material knowsNecessary
+    canReasonablyObtain : Bool) : Bool :=
+  rentRecord && omitted && material && (knowsNecessary || canReasonablyObtain)
+
+theorem unavailable_information_exception (a b c : Bool) :
+    prohibitedOmission a b c false false = false := by
+  cases a <;> cases b <;> cases c <;> rfl
+
 -- Section 91. The stated day must meet both temporal limits.
 def noticeDatePermitted (atLeastTwoMonths notBeforeMinimumEnd : Bool) : Bool :=
   atLeastTwoMonths && notBeforeMinimumEnd
@@ -114,5 +142,40 @@ def evidenceMayBeGiven (otherPersonalInformationRemoved : Bool) : Bool :=
 
 theorem evidence_boundary :
     evidenceInTime true 14 = true ∧ evidenceInTime true 15 = false := by decide
+
+-- Section 93B excludes exempt lessors and their agents.
+def hardshipApplicationAvailable (exemptLessor agentOfExempt
+    reasonableBeliefUndueHardshipFromInterval : Bool) : Bool :=
+  !exemptLessor && !agentOfExempt && reasonableBeliefUndueHardshipFromInterval
+
+def mustConsiderTenantRepresentation (decidingApplication tenantRepresentation : Bool) : Bool :=
+  decidingApplication && tenantRepresentation
+
+theorem exempt_agent_cannot_apply (a b : Bool) :
+    hardshipApplicationAvailable a true b = false := by
+  cases a <;> cases b <;> rfl
+
+-- Section 94(1)–(2) identifies grounds for a decrease. Findings about
+-- breach, tenant fault and substantial loss are supplied by the caller.
+def decreaseGround (unfitOrDestroyed breachCaused noLongerLawfulResidentialUse
+    compulsoryAcquisition servicesUnavailable tenantDefault
+    substantialAmenityLoss maliciousTenantDamage : Bool) : Bool :=
+  (unfitOrDestroyed && !breachCaused) || noLongerLawfulResidentialUse ||
+  compulsoryAcquisition || (servicesUnavailable && !tenantDefault) ||
+  (substantialAmenityLoss && !maliciousTenantDamage)
+
+-- Subsection (4) imposes necessary conditions on a tribunal order.
+def decreaseOrderConditions (tenantApplied ground appliesUnderSubsectionOne
+    partlyUnfit : Bool) : Bool :=
+  tenantApplied && ground && (!appliesUnderSubsectionOne || partlyUnfit)
+
+theorem decrease_order_requires_tenant (a b c : Bool) :
+    decreaseOrderConditions false a b c = false := rfl
+
+-- Section 94(5)–(6) excludes reversion from the increase rules.
+def reversionExcludedFromIncrease (decreasedUnderSectionOrOrder laterReverts : Bool) : Bool :=
+  decreasedUnderSectionOrOrder && laterReverts
+
+theorem reversion_excluded : reversionExcludedFromIncrease true true = true := rfl
 
 end LeanAuLaw.Queensland.ResidentialTenanciesAndRoomingAccommodationAct2008

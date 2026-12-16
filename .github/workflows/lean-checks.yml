@@ -28,7 +28,9 @@ jobs:
       - name: Check configured rule interactions
         run: python3 tools/check_rule_conflicts.py --check
       - name: Check Queensland draft comparisons against Lean
-        run: python3 -m tools.compare_queensland_drafts --check --verify-lean
+        run: |
+          python3 -m tools.compare_queensland_drafts --check --verify-lean
+          python3 -m tools.compare_queensland_followup --check --verify-lean
       - name: Check Victorian draft comparisons against Lean
         run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Run Python tests
@@ -40,6 +42,8 @@ jobs:
           python3 tools/verify_queensland_sources.py --download
           python3 tools/draft_queensland.py --source interpretation --check
           python3 tools/draft_queensland.py --source tenancies --check
+          python3 tools/draft_queensland.py --source interpretation --followup --check
+          python3 tools/draft_queensland.py --source tenancies --followup --check
       - name: Verify pinned Victorian source documents on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |

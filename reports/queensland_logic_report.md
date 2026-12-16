@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 19 pinned sections across two Acts. These are separate from the
+rules in 27 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -24,3 +24,21 @@ reference outputs in Lean. Differences include
 
 Agreement on the tested domains does not establish legal completeness.
 Draft differences do not establish contradictions in the legislation.
+
+## Follow-up batch
+
+The [follow-up comparisons](qld_followup_comparisons.json) cover eight draft
+jobs. Six returned checked, unreviewed candidates. Sections 9A and 14CA
+failed candidate validation. Sections 14J and 89 produced candidates whose
+outputs do not express the requested reference time or record requirement.
+
+Four candidates were compared on restricted domains. Section 13A differed
+on 15 of 60 assignments when an effect on native title was assumed.
+Tenancies section 93B differed on two of four assignments because the
+candidate combined the exempt-lessor and agent findings with AND.
+Sections 90 and 94 agreed on their four tested assignments each.
+The Lean reference checks and assumptions are recorded in the report.
+
+The added Lean proofs also cover the default retention period, the omission
+exception, the exempt-agent exclusion and conditions for a rent-decrease
+order. They establish properties of these encodings under supplied findings.

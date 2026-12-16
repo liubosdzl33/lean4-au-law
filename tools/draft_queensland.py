@@ -40,12 +40,27 @@ JOBS = {
 }
 KEYS = {"interpretation": "qld-acts-interpretation-act-1954",
         "tenancies": "qld-residential-tenancies-rooming-accommodation-act-2008"}
+FOLLOWUP_JOBS = {
+    "interpretation": {
+        "9A": "When does the Australia Acts counterfactual apply to a provision?",
+        "13A": "When can a post-commencement Act affect native title under subsection 13A(1)?",
+        "14CA": "When does omitting express natural justice language leave an implied obligation unaffected?",
+        "14J": "What time is used for a reference to a law as repealed or expired?",
+    },
+    "tenancies": {
+        "89": "What record is required when a rent receipt was required?",
+        "90": "When does the exception for unavailable information apply to an omission?",
+        "93B": "When is the hardship application provision unavailable for an exempt lessor or agent?",
+        "94": "When is reversion to the former rent excluded from the rent increase rules?",
+    },
+}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=KEYS, required=True)
     parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--followup", action="store_true", help="use the next source-bound batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -57,8 +72,10 @@ def main() -> None:
     pins = json.loads((ROOT / f"data/{key}_boundaries.json").read_text())
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
-    sections, jobs = section_texts(key, payload), JOBS[args.source]
-    output = args.output or ROOT / f"reports/qld_{args.source}_drafts.json"
+    sections = section_texts(key, payload)
+    jobs = (FOLLOWUP_JOBS if args.followup else JOBS)[args.source]
+    suffix = "_followup" if args.followup else ""
+    output = args.output or ROOT / f"reports/qld_{args.source}{suffix}_drafts.json"
     config = {"source_key": key, "version_id": source["version_id"],
               "source_sha256": source["sha256"], "model": args.model, "jobs": jobs}
     report = json.loads(output.read_text()) if output.exists() else {"config": config, "drafts": {}}

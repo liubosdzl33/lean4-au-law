@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:43:05.529154+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198A",
+  "provision_key": "v3:9cde848a00854e7a9875c62995eb303319e39bd1d4115a3f39f6eb767427edac",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198A Powers of directors ( replaceable rule—see section 135 )",
+  "extractor_version": 5,
+  "provision_sha256": "e1a07b0f2e7c5a9e8e8ea923fcd3c4f432c42296295eaf40d1522e817beef904",
+  "focus": "2",
+  "focus_span": {
+    "start": 290,
+    "end": 560,
+    "sha256": "f0a648e792b42304271bd943d484991bf5fa13d4689d496734641766348f53f8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may directors exercise company powers? Name the rule power.",
+  "usage": {
+    "elapsed_ms": 2615.67,
+    "prompt_sha256": "50a78cb6fc0b0cc6cc7bc60a7227475f137534cef725a4f4507ca3d0f06b4906",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 142700254
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2615.67,
+        "prompt_sha256": "50a78cb6fc0b0cc6cc7bc60a7227475f137534cef725a4f4507ca3d0f06b4906",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 142700254
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "directors_exercise_powers",
+    "meaning": "true means directors may exercise company powers under the condition stated",
+    "inputs": [
+      "powers_not_restricted_by_act",
+      "powers_not_restricted_by_constitution",
+      "powers_not_required_in_general_meeting"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "powers_not_restricted_by_act",
+          "value": true
+        },
+        {
+          "input": "powers_not_restricted_by_constitution",
+          "value": true
+        },
+        {
+          "input": "powers_not_required_in_general_meeting",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific powers listed in the note",
+      "does not model the replaceable rule nature of the provision",
+      "does not model the reference to section 135"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "powers_not_restricted_by_act"
+      },
+      {
+        "var": "powers_not_restricted_by_constitution"
+      },
+      {
+        "var": "powers_not_required_in_general_meeting"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 290,
+    "end": 474,
+    "sha256": "333d14821675a80495f55fe8a1c794271ef658e862c970e0f414910ad8da3633"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

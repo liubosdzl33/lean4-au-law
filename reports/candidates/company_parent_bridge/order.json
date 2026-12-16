@@ -1,0 +1,151 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:43:48.583588+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "64B",
+  "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+  "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms",
+  "extractor_version": 5,
+  "provision_sha256": "7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382",
+  "focus": "1",
+  "focus_span": {
+    "start": 49,
+    "end": 426,
+    "sha256": "79931d416a9eb5f0e6cc5af49aa48affaceaa21d1bef2b922e447787d66536b8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an order a parenting order? Name the rule order.",
+  "usage": {
+    "elapsed_ms": 2095.43,
+    "prompt_sha256": "ce33aabb347708326be737820c057b70518d2751126636c3cd0bd7951065e3fc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 579,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 131613255
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2122.22,
+        "prompt_sha256": "09dcff72854bac02cfc4ded28a3705e03d8bb7768359164558c2279a5911c95f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 372,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 199,
+        "load_duration_ns": 129204439
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1967.42,
+        "prompt_sha256": "2ac088d67441da61cdca9f60ddfc789e33b56b2f12af43090724a4f22d3c1f22",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 590,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 132825148
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['not_declaration_or_order_subdivision_e']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2095.43,
+        "prompt_sha256": "ce33aabb347708326be737820c057b70518d2751126636c3cd0bd7951065e3fc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 579,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 131613255
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_parenting_order",
+    "meaning": "true means the order meets the criteria in subsection (1) of section 64B",
+    "inputs": [
+      "order_under_part",
+      "deals_with_matter",
+      "discharges_varies_suspends_revives",
+      "not_declaration_or_order_subdivision_e"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_under_part",
+          "value": true
+        },
+        {
+          "input": "deals_with_matter",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "discharges_varies_suspends_revives",
+          "value": true
+        },
+        {
+          "input": "order_under_part",
+          "value": true
+        },
+        {
+          "input": "not_declaration_or_order_subdivision_e",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific matters in subsection (2) are not modeled",
+      "the exact content of Subdivision E of Division 12 is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "order_under_part"
+          },
+          {
+            "var": "deals_with_matter"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "discharges_varies_suspends_revives"
+          },
+          {
+            "var": "order_under_part"
+          },
+          {
+            "var": "not_declaration_or_order_subdivision_e"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 74,
+    "sha256": "70f94dd50a0c4745c05e23c0647a5e53fde08e523a25f0b232bfe6a329236b84"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

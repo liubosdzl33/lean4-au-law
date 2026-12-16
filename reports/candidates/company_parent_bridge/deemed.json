@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:44:05.844292+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "75",
+  "provision_key": "v3:c383fc228a07297c5dbfe13eb251b88ec541ffd93e42f0ca40c65236787965c0",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 75 When eligible non ‑ citizen in immigration detention granted visa",
+  "extractor_version": 5,
+  "provision_sha256": "098276287db41d9d6499aabdba92c990b9ec3dc662bc557a2984805f650ef615",
+  "focus": "1",
+  "focus_span": {
+    "start": 69,
+    "end": 476,
+    "sha256": "57a384a6fb1defd839577a9350c2697b654f7bdac36d0d75f1c6b6d69908595c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a bridging visa deemed granted? Name the rule deemed.",
+  "usage": {
+    "elapsed_ms": 1946.1,
+    "prompt_sha256": "c311ac357ed5a898f0c20ae3b17453e339477624e461a9d4d65592f7f7c89a80",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 393,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 130652137
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1946.1,
+        "prompt_sha256": "c311ac357ed5a898f0c20ae3b17453e339477624e461a9d4d65592f7f7c89a80",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 393,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 130652137
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "bridging_visa_deemed_granted",
+    "meaning": "true means the non-citizen is taken to have been granted a bridging visa",
+    "inputs": [
+      "application_made",
+      "minister_decision_not_made",
+      "within_prescribed_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_made",
+          "value": true
+        },
+        {
+          "input": "minister_decision_not_made",
+          "value": true
+        },
+        {
+          "input": "within_prescribed_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does_not_include_ministerial_refusal",
+      "does_not_include_visas_of_other_classes",
+      "does_not_include_conditions_not_prescribed"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_made"
+      },
+      {
+        "var": "minister_decision_not_made"
+      },
+      {
+        "var": "within_prescribed_period"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 327,
+    "end": 475,
+    "sha256": "8f22384b0765d5c9ad18e9b871556ddb03359d9b7cd71a31df45a7af807af98a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

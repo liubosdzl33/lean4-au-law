@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:44:01.474059+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "74",
+  "provision_key": "v3:3e43ea132ef4eeaf4d1edd75d6e6e61427bef702eace4f45a13a7fcce99a40c4",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 74 Further applications for bridging visa",
+  "extractor_version": 5,
+  "provision_sha256": "e751f8e7224a10c489693acb3ea01446caad05e787bf7a7d1fee28c751c87dba",
+  "focus": "2",
+  "focus_span": {
+    "start": 308,
+    "end": 709,
+    "sha256": "72650c83ac96555cd59bcc17f639fcbd5cd7b0cd001b7daf3cda637fc4728fc2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a further bridging application be made? Name the rule further.",
+  "usage": {
+    "elapsed_ms": 1159.21,
+    "prompt_sha256": "24d74337ecdc3e9d3796c29d3aa80e527c2a44c43f36a3638f308d23af963944",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 378,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 97,
+    "load_duration_ns": 132648868
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1159.21,
+        "prompt_sha256": "24d74337ecdc3e9d3796c29d3aa80e527c2a44c43f36a3638f308d23af963944",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 378,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 97,
+        "load_duration_ns": 132648868
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_make_further_bridging_application",
+    "meaning": "true means the further application may be made",
+    "inputs": [
+      "notice_given",
+      "review_application_final_determination"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "review_application_final_determination",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "prescribed_circumstances_not_met"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "review_application_final_determination"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 308,
+    "end": 467,
+    "sha256": "5c645bf34788337dd798ed921d29f3526a3fbcb1de06e8dce82d93ced2a584cd"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

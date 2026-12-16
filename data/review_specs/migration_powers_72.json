@@ -1,0 +1,229 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "72",
+  "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+  "provision_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "72": {
+      "start": 0,
+      "end": 2411,
+      "sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa"
+    },
+    "72(1)": {
+      "start": 18,
+      "end": 239,
+      "sha256": "8ad9e0512537052c5d91f8d52ad5ac405f42549482bd1ede19ed304eb44585a3"
+    },
+    "72(2)": {
+      "start": 239,
+      "end": 904,
+      "sha256": "4b1cc9bf33b80b55049f9b1e32fb03906116d6dc01658fa3e363e22567840e02"
+    },
+    "72(3)": {
+      "start": 904,
+      "end": 1015,
+      "sha256": "2a0046c4776ff405c5ca1a33e798cf38ba5447c440502df05f42033202a368be"
+    },
+    "72(4)": {
+      "start": 1015,
+      "end": 1367,
+      "sha256": "ecc41a6a2a417d0dcd673eb806b6e3aebf346fbe57424d36a7980465bad810a0"
+    },
+    "72(5)": {
+      "start": 1367,
+      "end": 1802,
+      "sha256": "626e2712ba44ba78eb93561f07ab0461118018af88c7a352316b8c882fec0b04"
+    },
+    "72(7)": {
+      "start": 2161,
+      "end": 2411,
+      "sha256": "3a182ab34700a5f4a4621999220f91ef87ecbf5ccf92059812fc5a35067cc38d"
+    },
+    "72(6)": {
+      "start": 1802,
+      "end": 2161,
+      "sha256": "f136f2842a40fd138c590276686800e77d96a607fb78471d609ee55fa2fec563"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_eligible_noncitizen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "immigrationCleared",
+        "prescribedClass",
+        "ministerDetermined"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "immigrationCleared"
+          },
+          {
+            "var": "prescribedClass"
+          },
+          {
+            "var": "ministerDetermined"
+          }
+        ]
+      },
+      "review_note": "Eligibility under this subdivision has three alternative routes.",
+      "passage_ids": [
+        "72(1)"
+      ]
+    },
+    {
+      "id": "migration_eligible_determination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "unlawfulOnEntry",
+        "validProtectionApplicationAfterArrival",
+        "detentionAfterApplicationOverSixMonths",
+        "noPrimaryDecision",
+        "ministerThinksPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unlawfulOnEntry"
+          },
+          {
+            "var": "validProtectionApplicationAfterArrival"
+          },
+          {
+            "var": "detentionAfterApplicationOverSixMonths"
+          },
+          {
+            "var": "noPrimaryDecision"
+          },
+          {
+            "var": "ministerThinksPublicInterest"
+          }
+        ]
+      },
+      "review_note": "The Minister may determine eligibility only on the listed conditions. Personal exercise is required by subsection (3).",
+      "passage_ids": [
+        "72(2)"
+      ]
+    },
+    {
+      "id": "migration_personal_determination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "determinationUnderParagraphC",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationUnderParagraphC"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "review_note": "Only the Minister personally may exercise this power.",
+      "passage_ids": [
+        "72(3)"
+      ]
+    },
+    {
+      "id": "migration_statement_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "determinationUnderParagraphC"
+      ],
+      "formula": {
+        "var": "determinationUnderParagraphC"
+      },
+      "review_note": "A determination triggers the statement to each House setting out the determination and public-interest reasons.",
+      "passage_ids": [
+        "72(4)"
+      ]
+    },
+    {
+      "id": "migration_statement_exclude_subject",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "identifiesSubject"
+      ],
+      "formula": {
+        "var": "identifiesSubject"
+      },
+      "review_note": "The statement must exclude the subject’s name and identifying information.",
+      "passage_ids": [
+        "72(5)"
+      ]
+    },
+    {
+      "id": "migration_statement_exclude_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "identifiesOther",
+        "ministerThinksNotPublicInterestToPublish"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiesOther"
+          },
+          {
+            "var": "ministerThinksNotPublicInterestToPublish"
+          }
+        ]
+      },
+      "review_note": "Other connected persons’ identifying information is excluded where the Minister makes the specified public-interest assessment.",
+      "passage_ids": [
+        "72(5)"
+      ]
+    },
+    {
+      "id": "migration_no_duty_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "underParagraphC"
+      ],
+      "formula": {
+        "var": "underParagraphC"
+      },
+      "review_note": "There is no duty to consider making the determination, even on request.",
+      "passage_ids": [
+        "72(7)"
+      ]
+    },
+    {
+      "id": "migration_statement_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "review_note": "A statement must be laid before each House within 15 sitting days of that House after the applicable 1 July or 1 January anchor. The anchor depends on the half-year of determination.",
+      "passage_ids": [
+        "72(6)"
+      ],
+      "boolean_inputs": [
+        "afterRelevantAnchor",
+        "withinFifteenSittingDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterRelevantAnchor"
+          },
+          {
+            "var": "withinFifteenSittingDays"
+          }
+        ]
+      }
+    }
+  ]
+}

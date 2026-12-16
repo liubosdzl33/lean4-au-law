@@ -1,0 +1,88 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "199B",
+  "provision_key": "v3:22b2eac9140ba869826491c443b43e14e356a4440b2ba6a5048998673cbb8892",
+  "provision_sha256": "be85f162ffea5c4b545cfff7a2ab890080429feae4779b8682068d532468f6b4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "199B": {
+      "start": 0,
+      "end": 832,
+      "sha256": "be85f162ffea5c4b545cfff7a2ab890080429feae4779b8682068d532468f6b4"
+    },
+    "199B(1)": {
+      "start": 97,
+      "end": 691,
+      "sha256": "46222792743a36abc143e09330c1731bdcaca0b90f5170c179bfe1a561e69252"
+    },
+    "199B(2)": {
+      "start": 691,
+      "end": 832,
+      "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_insurance_premium_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "companyOrRelated",
+        "officerOrAuditorCurrentOrPast",
+        "legalCosts",
+        "wilfulBreachDuty",
+        "contravention182Or183",
+        "paysOrAgreesPremium"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyOrRelated"
+          },
+          {
+            "var": "officerOrAuditorCurrentOrPast"
+          },
+          {
+            "not": {
+              "var": "legalCosts"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "wilfulBreachDuty"
+              },
+              {
+                "var": "contravention182Or183"
+              }
+            ]
+          },
+          {
+            "var": "paysOrAgreesPremium"
+          }
+        ]
+      },
+      "review_note": "The premium prohibition extends to interposed entities and excludes legal-cost liability.",
+      "passage_ids": [
+        "199B(1)"
+      ]
+    },
+    {
+      "id": "corp_insurance_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "review_note": "An offence based on subsection (1) is an offence of strict liability.",
+      "passage_ids": [
+        "199B(2)"
+      ]
+    }
+  ]
+}

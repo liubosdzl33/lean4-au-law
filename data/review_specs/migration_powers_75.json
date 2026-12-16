@@ -1,0 +1,86 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "75",
+  "provision_key": "v3:c383fc228a07297c5dbfe13eb251b88ec541ffd93e42f0ca40c65236787965c0",
+  "provision_sha256": "098276287db41d9d6499aabdba92c990b9ec3dc662bc557a2984805f650ef615",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "75": {
+      "start": 0,
+      "end": 617,
+      "sha256": "098276287db41d9d6499aabdba92c990b9ec3dc662bc557a2984805f650ef615"
+    },
+    "75(1)": {
+      "start": 69,
+      "end": 476,
+      "sha256": "57a384a6fb1defd839577a9350c2697b654f7bdac36d0d75f1c6b6d69908595c"
+    },
+    "75(2)": {
+      "start": 476,
+      "end": 617,
+      "sha256": "d89b09df75252287025fbad8d0ab1fde6f32f76d19fbf124f0069a1a913ba5b2"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_deemed_bridging",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "eligibleNoncitizen",
+        "inDetention",
+        "prescribedClassApplication",
+        "periodEnded",
+        "noGrantOrRefusalWithinPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleNoncitizen"
+          },
+          {
+            "var": "inDetention"
+          },
+          {
+            "var": "prescribedClassApplication"
+          },
+          {
+            "var": "periodEnded"
+          },
+          {
+            "var": "noGrantOrRefusalWithinPeriod"
+          }
+        ]
+      },
+      "review_note": "The visa is deemed granted at the end of the prescribed period when the conditions hold.",
+      "passage_ids": [
+        "75(1)"
+      ]
+    },
+    {
+      "id": "migration_extend_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "applicantAgrees",
+        "ministerAgrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicantAgrees"
+          },
+          {
+            "var": "ministerAgrees"
+          }
+        ]
+      },
+      "review_note": "The period may be extended for the particular application by agreement.",
+      "passage_ids": [
+        "75(2)"
+      ]
+    }
+  ]
+}

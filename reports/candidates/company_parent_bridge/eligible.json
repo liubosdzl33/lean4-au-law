@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:43:58.391897+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "72",
+  "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation",
+  "extractor_version": 5,
+  "provision_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+  "focus": "2",
+  "focus_span": {
+    "start": 239,
+    "end": 904,
+    "sha256": "4b1cc9bf33b80b55049f9b1e32fb03906116d6dc01658fa3e363e22567840e02"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the Minister determine eligibility? Name the rule eligible.",
+  "usage": {
+    "elapsed_ms": 2388.33,
+    "prompt_sha256": "b384e5e955da09bc36352e7e9d3bb075198a0ffe8b0f4212b31bc922c1e1bb47",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 450,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 220,
+    "load_duration_ns": 130479382
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2388.33,
+        "prompt_sha256": "b384e5e955da09bc36352e7e9d3bb075198a0ffe8b0f4212b31bc922c1e1bb47",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 450,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 220,
+        "load_duration_ns": 130479382
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "eligible",
+    "meaning": "true means the Minister may determine eligibility under the stated conditions",
+    "inputs": [
+      "unlawful_entry",
+      "valid_application",
+      "detention_over_6_months",
+      "no_primary_decision",
+      "public_interest"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "unlawful_entry",
+          "value": true
+        },
+        {
+          "input": "valid_application",
+          "value": true
+        },
+        {
+          "input": "detention_over_6_months",
+          "value": true
+        },
+        {
+          "input": "no_primary_decision",
+          "value": true
+        },
+        {
+          "input": "public_interest",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'unlawful non-citizen'",
+      "does not model the definition of 'valid application'",
+      "does not model the definition of 'primary decision'",
+      "does not model the definition of 'public interest'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "unlawful_entry"
+      },
+      {
+        "var": "valid_application"
+      },
+      {
+        "var": "detention_over_6_months"
+      },
+      {
+        "var": "no_primary_decision"
+      },
+      {
+        "var": "public_interest"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 239,
+    "end": 357,
+    "sha256": "16a697ee50842bdee823c36d653b7993c46744bdc0e844cd27d568ba07d495a4"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

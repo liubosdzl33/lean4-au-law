@@ -1,0 +1,176 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "64B",
+  "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+  "provision_sha256": "7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "64B": {
+      "start": 0,
+      "end": 3612,
+      "sha256": "7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382"
+    },
+    "64B(1)": {
+      "start": 49,
+      "end": 426,
+      "sha256": "79931d416a9eb5f0e6cc5af49aa48affaceaa21d1bef2b922e447787d66536b8"
+    },
+    "64B(3)": {
+      "start": 1850,
+      "end": 2282,
+      "sha256": "836f8612179954890e5bf88a8ae823780ae99d545fade2f9c1901a1a17b5f98a"
+    },
+    "64B(4A)": {
+      "start": 2455,
+      "end": 2781,
+      "sha256": "98f1de93ff8afb33dc0c5819d3e6da2ba202619bb27101917df98614e8123b37"
+    },
+    "64B(5)": {
+      "start": 2781,
+      "end": 2928,
+      "sha256": "1027dc944118c57b34a51273f47843a23f4f4ab8998e747ab80c9ae47736926c"
+    },
+    "64B(6)": {
+      "start": 2928,
+      "end": 3543,
+      "sha256": "0bd499f6b2d55d2c58c04a29a2e87587c395b423ca57386850ab8e8cb6d91903"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_parenting_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "orderUnderPart",
+        "dealsWithListedMatter",
+        "changesQualifyingOrder",
+        "excludedSubdivisionOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderPart"
+          },
+          {
+            "or": [
+              {
+                "var": "dealsWithListedMatter"
+              },
+              {
+                "var": "changesQualifyingOrder"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "excludedSubdivisionOrder"
+            }
+          }
+        ]
+      },
+      "review_note": "An order under the Part dealing with a listed matter or changing a qualifying order is included, subject to the express exclusion.",
+      "passage_ids": [
+        "64B(1)"
+      ]
+    },
+    {
+      "id": "family_order_major_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "allocatesResponsibilityForMajorIssue"
+      ],
+      "formula": {
+        "var": "allocatesResponsibilityForMajorIssue"
+      },
+      "review_note": "An order may deal with allocation of responsibility for major long-term issues.",
+      "passage_ids": [
+        "64B(3)"
+      ]
+    },
+    {
+      "id": "family_order_fdr",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4A",
+      "boolean_inputs": [
+        "consultFDRForDispute",
+        "consultFDRForAgreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consultFDRForDispute"
+          },
+          {
+            "var": "consultFDRForAgreement"
+          }
+        ]
+      },
+      "review_note": "An order may require consultation with a family dispute resolution practitioner for the stated purposes.",
+      "passage_ids": [
+        "64B(4A)"
+      ]
+    },
+    {
+      "id": "family_child_maintenance_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "isParentingOrder",
+        "dealsWithChildMaintenance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isParentingOrder"
+          },
+          {
+            "var": "dealsWithChildMaintenance"
+          }
+        ]
+      },
+      "review_note": "To the extent it deals with maintenance the parenting order is a child maintenance order. Other child support restrictions require separate assessment.",
+      "passage_ids": [
+        "64B(5)"
+      ]
+    },
+    {
+      "id": "family_order_in_favour",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "providesLiveWith",
+        "providesSpendTime",
+        "providesCommunication",
+        "allocatesResponsibility",
+        "sharesResponsibility"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "providesLiveWith"
+          },
+          {
+            "var": "providesSpendTime"
+          },
+          {
+            "var": "providesCommunication"
+          },
+          {
+            "var": "allocatesResponsibility"
+          },
+          {
+            "var": "sharesResponsibility"
+          }
+        ]
+      },
+      "review_note": "An order of a listed kind is made in favour of the person concerned.",
+      "passage_ids": [
+        "64B(6)"
+      ]
+    }
+  ]
+}

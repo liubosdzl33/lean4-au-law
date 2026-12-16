@@ -1,0 +1,41 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "73",
+  "provision_key": "v3:38c2a63b545d0b7b6be0bfde3fda76cb454a6fdf62c508d7397d068feb14bf6b",
+  "provision_sha256": "2c46cc262173aaee755662b7d34e1127ebba62259d765e279d3ef81f7eb563f2",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "73": {
+      "start": 0,
+      "end": 521,
+      "sha256": "2c46cc262173aaee755662b7d34e1127ebba62259d765e279d3ef81f7eb563f2"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_bridging_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "eligibleNoncitizen",
+        "ministerSatisfiedCriteria"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleNoncitizen"
+          },
+          {
+            "var": "ministerSatisfiedCriteria"
+          }
+        ]
+      },
+      "review_note": "The Minister may grant a bridging visa when satisfied of the prescribed criteria for an eligible non-citizen.",
+      "passage_ids": [
+        "73"
+      ]
+    }
+  ]
+}

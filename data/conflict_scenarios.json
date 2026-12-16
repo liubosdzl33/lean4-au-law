@@ -5153,6 +5153,489 @@
       },
       "expect": "disjoint",
       "interpretation": "A specified later start displaces the immediate commencement rule."
+    },
+    {
+      "id": "director-reserved-power",
+      "variables": [
+        "reservedToGeneralMeeting",
+        "ruleApplies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_director_company_power",
+          "inputs": {
+            "ruleApplies": {
+              "var": "ruleApplies"
+            },
+            "reservedToGeneralMeeting": {
+              "var": "reservedToGeneralMeeting"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "reservedToGeneralMeeting"
+      },
+      "expect": "disjoint",
+      "interpretation": "A power reserved to the general meeting is outside the director power screen."
+    },
+    {
+      "id": "delegation-constitution-limit",
+      "variables": [
+        "constitutionPrecludes",
+        "directorsPower",
+        "permittedRecipient",
+        "sectionApplies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_delegate_authority",
+          "inputs": {
+            "sectionApplies": {
+              "var": "sectionApplies"
+            },
+            "constitutionPrecludes": {
+              "var": "constitutionPrecludes"
+            },
+            "directorsPower": {
+              "var": "directorsPower"
+            },
+            "permittedRecipient": {
+              "var": "permittedRecipient"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "constitutionPrecludes"
+      },
+      "expect": "disjoint",
+      "interpretation": "The constitution can exclude the default delegation power."
+    },
+    {
+      "id": "delegation-directions",
+      "variables": [
+        "exercised",
+        "validDelegation",
+        "withinDirections"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_delegate_direction",
+          "inputs": {
+            "validDelegation": {
+              "var": "validDelegation"
+            },
+            "withinDirections": {
+              "var": "withinDirections"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_delegate_direction_breach",
+          "inputs": {
+            "validDelegation": {
+              "var": "validDelegation"
+            },
+            "exercised": {
+              "var": "exercised"
+            },
+            "withinDirections": {
+              "var": "withinDirections"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Compliance with directions and an exercised breach cannot coincide."
+    },
+    {
+      "id": "delegation-effect-and-breach",
+      "variables": [
+        "exercised",
+        "validDelegation",
+        "withinDirections"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_delegate_effect",
+          "inputs": {
+            "validDelegation": {
+              "var": "validDelegation"
+            },
+            "exercised": {
+              "var": "exercised"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_delegate_direction_breach",
+          "inputs": {
+            "validDelegation": {
+              "var": "validDelegation"
+            },
+            "exercised": {
+              "var": "exercised"
+            },
+            "withinDirections": {
+              "var": "withinDirections"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Effect and compliance are separately expressed in section 198D. An overlap needs legal assessment of the exercise."
+    },
+    {
+      "id": "indemnity-legal-costs",
+      "variables": [
+        "companyOrRelated",
+        "goodFaith",
+        "legalCosts",
+        "officerOrAuditor",
+        "owedToCompanyOrRelated",
+        "owedToOther",
+        "penaltyOrSpecifiedCompensation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_indemnity_liability_bar",
+          "inputs": {
+            "companyOrRelated": {
+              "var": "companyOrRelated"
+            },
+            "officerOrAuditor": {
+              "var": "officerOrAuditor"
+            },
+            "legalCosts": {
+              "var": "legalCosts"
+            },
+            "owedToCompanyOrRelated": {
+              "var": "owedToCompanyOrRelated"
+            },
+            "penaltyOrSpecifiedCompensation": {
+              "var": "penaltyOrSpecifiedCompensation"
+            },
+            "owedToOther": {
+              "var": "owedToOther"
+            },
+            "goodFaith": {
+              "var": "goodFaith"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "legalCosts"
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 199A(2) excludes legal costs; subsection (3) separately addresses them."
+    },
+    {
+      "id": "plan-coercion",
+      "variables": [
+        "betweenParents",
+        "coercion",
+        "dated",
+        "dealsWithListedMatter",
+        "duress",
+        "signedByParents",
+        "threat",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_parenting_plan",
+          "inputs": {
+            "written": {
+              "var": "written"
+            },
+            "betweenParents": {
+              "var": "betweenParents"
+            },
+            "signedByParents": {
+              "var": "signedByParents"
+            },
+            "dated": {
+              "var": "dated"
+            },
+            "dealsWithListedMatter": {
+              "var": "dealsWithListedMatter"
+            },
+            "freeOfCoercion": {
+              "rule": {
+                "id": "family_plan_free",
+                "inputs": {
+                  "threat": {
+                    "var": "threat"
+                  },
+                  "duress": {
+                    "var": "duress"
+                  },
+                  "coercion": {
+                    "var": "coercion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "coercion"
+      },
+      "expect": "disjoint",
+      "interpretation": "Coercion defeats the plan definition under section 63C(1A)."
+    },
+    {
+      "id": "parenting-order-exclusion",
+      "variables": [
+        "changesQualifyingOrder",
+        "dealsWithListedMatter",
+        "excludedSubdivisionOrder",
+        "orderUnderPart"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_parenting_order",
+          "inputs": {
+            "orderUnderPart": {
+              "var": "orderUnderPart"
+            },
+            "dealsWithListedMatter": {
+              "var": "dealsWithListedMatter"
+            },
+            "changesQualifyingOrder": {
+              "var": "changesQualifyingOrder"
+            },
+            "excludedSubdivisionOrder": {
+              "var": "excludedSubdivisionOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excludedSubdivisionOrder"
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified excluded order cannot be a parenting order under section 64B."
+    },
+    {
+      "id": "personal-determination",
+      "variables": [
+        "determinationUnderParagraphC",
+        "ministerPersonally"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_personal_determination",
+          "inputs": {
+            "determinationUnderParagraphC": {
+              "var": "determinationUnderParagraphC"
+            },
+            "ministerPersonally": {
+              "var": "ministerPersonally"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ministerPersonally"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 72(1)(c) determination requires personal exercise by the Minister."
+    },
+    {
+      "id": "further-application-review-branches",
+      "variables": [
+        "thirtyDaysAfterFinalDetermination",
+        "thirtyDaysAfterRefusal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_further_application_time",
+          "inputs": {
+            "prescribedCircumstances": false,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": {
+              "var": "thirtyDaysAfterRefusal"
+            },
+            "thirtyDaysAfterFinalDetermination": {
+              "var": "thirtyDaysAfterFinalDetermination"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_further_application_time",
+          "inputs": {
+            "prescribedCircumstances": false,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": {
+              "var": "thirtyDaysAfterRefusal"
+            },
+            "thirtyDaysAfterFinalDetermination": {
+              "var": "thirtyDaysAfterFinalDetermination"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Both hypothetical time thresholds can be met; the actual review status selects one route."
+    },
+    {
+      "id": "deemed-visa-before-period",
+      "variables": [
+        "eligibleNoncitizen",
+        "inDetention",
+        "noGrantOrRefusalWithinPeriod",
+        "periodEnded",
+        "prescribedClassApplication"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_deemed_bridging",
+          "inputs": {
+            "eligibleNoncitizen": {
+              "var": "eligibleNoncitizen"
+            },
+            "inDetention": {
+              "var": "inDetention"
+            },
+            "prescribedClassApplication": {
+              "var": "prescribedClassApplication"
+            },
+            "periodEnded": {
+              "var": "periodEnded"
+            },
+            "noGrantOrRefusalWithinPeriod": {
+              "var": "noGrantOrRefusalWithinPeriod"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "periodEnded"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A deemed grant under section 75(1) cannot precede the end of the prescribed period."
+    },
+    {
+      "id": "bridging-other-class",
+      "variables": [
+        "applicationOtherClass",
+        "holdsBridgingVisa",
+        "otherVisaClass"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_bridging_no_bar",
+          "inputs": {
+            "holdsBridgingVisa": {
+              "var": "holdsBridgingVisa"
+            },
+            "otherVisaClass": {
+              "var": "otherVisaClass"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_bridging_not_held_for_application",
+          "inputs": {
+            "holdsBridgingVisa": {
+              "var": "holdsBridgingVisa"
+            },
+            "applicationOtherClass": {
+              "var": "applicationOtherClass"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A bridging visa does not bar another class and is not counted as holding a visa for that application."
+    },
+    {
+      "id": "determination-no-duty",
+      "variables": [
+        "detentionAfterApplicationOverSixMonths",
+        "ministerThinksPublicInterest",
+        "noPrimaryDecision",
+        "underParagraphC",
+        "unlawfulOnEntry",
+        "validProtectionApplicationAfterArrival"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_eligible_determination",
+          "inputs": {
+            "unlawfulOnEntry": {
+              "var": "unlawfulOnEntry"
+            },
+            "validProtectionApplicationAfterArrival": {
+              "var": "validProtectionApplicationAfterArrival"
+            },
+            "detentionAfterApplicationOverSixMonths": {
+              "var": "detentionAfterApplicationOverSixMonths"
+            },
+            "noPrimaryDecision": {
+              "var": "noPrimaryDecision"
+            },
+            "ministerThinksPublicInterest": {
+              "var": "ministerThinksPublicInterest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_no_duty_consider",
+          "inputs": {
+            "underParagraphC": {
+              "var": "underParagraphC"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Permission to determine eligibility can coexist with no duty to consider the determination."
+    },
+    {
+      "id": "statement-after-fifteen-sitting-days",
+      "variables": [
+        "afterAnchor",
+        "withinFifteen"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_statement_deadline",
+          "inputs": {
+            "afterRelevantAnchor": {
+              "var": "afterAnchor"
+            },
+            "withinFifteenSittingDays": {
+              "var": "withinFifteen"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "withinFifteen"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A statement outside the fifteen sitting-day limit is not timely for the relevant House."
     }
   ]
 }

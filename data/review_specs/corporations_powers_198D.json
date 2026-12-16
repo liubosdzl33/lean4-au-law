@@ -1,0 +1,141 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "198D",
+  "provision_key": "v3:4cfd98afc860ab244554089b005e2eb53e6f43a7cb91cc3bcd23563a09ae439c",
+  "provision_sha256": "46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "198D": {
+      "start": 0,
+      "end": 620,
+      "sha256": "46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf"
+    },
+    "198D(1)": {
+      "start": 16,
+      "end": 417,
+      "sha256": "ca7ec6a520350b3b5cc87772194ec5da0dd620fcb7ac852ff536499d710683f9"
+    },
+    "198D(2)": {
+      "start": 417,
+      "end": 521,
+      "sha256": "b63fc1de53bcafff3312981a1174ab289730c6487efa27404f5a8ad54aa817f9"
+    },
+    "198D(3)": {
+      "start": 521,
+      "end": 620,
+      "sha256": "49b88a82f79b1f9ce1085a4b85ff475bcb57007af97be88518d943c96f878ed2"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_delegate_authority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "sectionApplies",
+        "constitutionPrecludes",
+        "directorsPower",
+        "permittedRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "constitutionPrecludes"
+            }
+          },
+          {
+            "var": "directorsPower"
+          },
+          {
+            "var": "permittedRecipient"
+          }
+        ]
+      },
+      "review_note": "Delegation to a committee, director, employee or other person is permitted unless the constitution provides otherwise. Section 1224L replaces this provision for a CCIV.",
+      "passage_ids": [
+        "198D(1)"
+      ]
+    },
+    {
+      "id": "corp_delegate_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "validDelegation",
+        "withinDirections"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validDelegation"
+          },
+          {
+            "var": "withinDirections"
+          }
+        ]
+      },
+      "review_note": "A delegate must exercise delegated powers in accordance with directors’ directions.",
+      "passage_ids": [
+        "198D(2)"
+      ]
+    },
+    {
+      "id": "corp_delegate_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "validDelegation",
+        "exercised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validDelegation"
+          },
+          {
+            "var": "exercised"
+          }
+        ]
+      },
+      "review_note": "Exercise by a valid delegate is as effective as exercise by directors. Compliance with directions is separately required by subsection (2).",
+      "passage_ids": [
+        "198D(3)"
+      ]
+    },
+    {
+      "id": "corp_delegate_direction_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "validDelegation",
+        "exercised",
+        "withinDirections"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validDelegation"
+          },
+          {
+            "var": "exercised"
+          },
+          {
+            "not": {
+              "var": "withinDirections"
+            }
+          }
+        ]
+      },
+      "review_note": "A delegated exercise outside directions fails the subsection (2) requirement.",
+      "passage_ids": [
+        "198D(2)"
+      ]
+    }
+  ]
+}

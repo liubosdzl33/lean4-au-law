@@ -1,0 +1,74 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "76",
+  "provision_key": "v3:b9cf59c499773fb161646bb14657c3a50d88a4e66d169a3d26a75627f89df5c2",
+  "provision_sha256": "10f0be346be6db8b35a6fcd7d9b91561e23d03a52b17f957df039abd3dfe556e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "76": {
+      "start": 0,
+      "end": 414,
+      "sha256": "10f0be346be6db8b35a6fcd7d9b91561e23d03a52b17f957df039abd3dfe556e"
+    },
+    "76(1)": {
+      "start": 46,
+      "end": 232,
+      "sha256": "9fb66ac0dc721778952890054b03aa2c1e05dcda437287cab0b8715099ca8209"
+    },
+    "76(2)": {
+      "start": 232,
+      "end": 414,
+      "sha256": "886cc591c585d26e9ad03ee1f4f21710cf6002d3a416811c15c422748131cb3b"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_bridging_no_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "holdsBridgingVisa",
+        "otherVisaClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holdsBridgingVisa"
+          },
+          {
+            "var": "otherVisaClass"
+          }
+        ]
+      },
+      "review_note": "Holding a bridging visa does not prevent or affect an application for, or grant of, another visa class.",
+      "passage_ids": [
+        "76(1)"
+      ]
+    },
+    {
+      "id": "migration_bridging_not_held_for_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "holdsBridgingVisa",
+        "applicationOtherClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holdsBridgingVisa"
+          },
+          {
+            "var": "applicationOtherClass"
+          }
+        ]
+      },
+      "review_note": "Holding a bridging visa is not taken to be holding a visa for an application for another class.",
+      "passage_ids": [
+        "76(2)"
+      ]
+    }
+  ]
+}

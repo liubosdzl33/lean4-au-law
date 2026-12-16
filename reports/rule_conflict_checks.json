@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ca2ed4d4136663a03f8c039cc12d5e3163ebe0cb6c442b14cccf25d846913bc3",
+  "scenarios_sha256": "cf2c3fdba3492cd29153d5fc358aded196ceb7e5674fd3aec421248b61c8e991",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -3028,6 +3028,309 @@
           "source_key": "migration-act-1958",
           "provision": "68",
           "sha256": "17e2122d6840b59e4c169282062e6676772c5f571a0581c8940a807434c28a70"
+        }
+      ]
+    },
+    {
+      "id": "director-reserved-power",
+      "interpretation": "A power reserved to the general meeting is outside the director power screen.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_director_company_power",
+          "source_key": "corporations-act-2001",
+          "provision": "198A",
+          "sha256": "98c40de84d0a253d63062d1e6f578e19eb4511775a9b6e95d5f89c3f425b63c3"
+        }
+      ]
+    },
+    {
+      "id": "delegation-constitution-limit",
+      "interpretation": "The constitution can exclude the default delegation power.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_delegate_authority",
+          "source_key": "corporations-act-2001",
+          "provision": "198D",
+          "sha256": "1623399b0935a5bcf47576c37443a28149d9e3e7340a68ded3c25ddc636f9dd2"
+        }
+      ]
+    },
+    {
+      "id": "delegation-directions",
+      "interpretation": "Compliance with directions and an exercised breach cannot coincide.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_delegate_direction",
+          "source_key": "corporations-act-2001",
+          "provision": "198D",
+          "sha256": "d35e5dd596e8704fbdb8abee0dc43fe60b113b316afc80e43fe2a0b6d93e0866"
+        },
+        {
+          "id": "corp_delegate_direction_breach",
+          "source_key": "corporations-act-2001",
+          "provision": "198D",
+          "sha256": "981e5c6a967f889e5daf4aaa4d94427ccec89f25de67fa68b509bf18ee66521d"
+        }
+      ]
+    },
+    {
+      "id": "delegation-effect-and-breach",
+      "interpretation": "Effect and compliance are separately expressed in section 198D. An overlap needs legal assessment of the exercise.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "exercised": true,
+          "validDelegation": true,
+          "withinDirections": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_delegate_direction_breach",
+          "source_key": "corporations-act-2001",
+          "provision": "198D",
+          "sha256": "981e5c6a967f889e5daf4aaa4d94427ccec89f25de67fa68b509bf18ee66521d"
+        },
+        {
+          "id": "corp_delegate_effect",
+          "source_key": "corporations-act-2001",
+          "provision": "198D",
+          "sha256": "0255873e3914c0a4c9ba7ed03df124681e5aff346c2d154ad820e495f57b976b"
+        }
+      ]
+    },
+    {
+      "id": "indemnity-legal-costs",
+      "interpretation": "Subsection 199A(2) excludes legal costs; subsection (3) separately addresses them.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 13,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_indemnity_liability_bar",
+          "source_key": "corporations-act-2001",
+          "provision": "199A",
+          "sha256": "f6cedf0a16f25fc77e8ee6424a024950c22f37704bf513c567117965ca281b97"
+        }
+      ]
+    },
+    {
+      "id": "plan-coercion",
+      "interpretation": "Coercion defeats the plan definition under section 63C(1A).",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_parenting_plan",
+          "source_key": "family-law-act-1975",
+          "provision": "63C",
+          "sha256": "2ab817a8aa42f2a59dc37107654971f2fc9dc5a85a9c287dc67c268d0d311017"
+        },
+        {
+          "id": "family_plan_free",
+          "source_key": "family-law-act-1975",
+          "provision": "63C",
+          "sha256": "322672d388b29733121e872b9197f76f3e8951e636bc5925e7d9b983af31ec92"
+        }
+      ]
+    },
+    {
+      "id": "parenting-order-exclusion",
+      "interpretation": "The specified excluded order cannot be a parenting order under section 64B.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_parenting_order",
+          "source_key": "family-law-act-1975",
+          "provision": "64B",
+          "sha256": "d4002429a294a7e2401f431b9965761bf94d7c3ba3bd555ac50ced064db82653"
+        }
+      ]
+    },
+    {
+      "id": "personal-determination",
+      "interpretation": "The section 72(1)(c) determination requires personal exercise by the Minister.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_personal_determination",
+          "source_key": "migration-act-1958",
+          "provision": "72",
+          "sha256": "cbc32ee5fb51054ab92b61d5e16254418d57cd2648fbf365c559a2f711864395"
+        }
+      ]
+    },
+    {
+      "id": "further-application-review-branches",
+      "interpretation": "Both hypothetical time thresholds can be met; the actual review status selects one route.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "thirtyDaysAfterFinalDetermination": true,
+          "thirtyDaysAfterRefusal": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_further_application_time",
+          "source_key": "migration-act-1958",
+          "provision": "74",
+          "sha256": "4d2a8f95e7ce616077ab124897c02692db97eba5a77925e719c3db1577e7687b"
+        }
+      ]
+    },
+    {
+      "id": "deemed-visa-before-period",
+      "interpretation": "A deemed grant under section 75(1) cannot precede the end of the prescribed period.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_deemed_bridging",
+          "source_key": "migration-act-1958",
+          "provision": "75",
+          "sha256": "82bba628dc1a3613f7642ba3b7339a153e0b94a1321ddda992c65f6768f40891"
+        }
+      ]
+    },
+    {
+      "id": "bridging-other-class",
+      "interpretation": "A bridging visa does not bar another class and is not counted as holding a visa for that application.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "applicationOtherClass": true,
+          "holdsBridgingVisa": true,
+          "otherVisaClass": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_bridging_no_bar",
+          "source_key": "migration-act-1958",
+          "provision": "76",
+          "sha256": "15c3aecddef854e7e647169cdbdec6a97cca315030c25bf8a5f3891ccd148cb7"
+        },
+        {
+          "id": "migration_bridging_not_held_for_application",
+          "source_key": "migration-act-1958",
+          "provision": "76",
+          "sha256": "07d211b3a4b9b7bcc20d62fb4deaef53ae2d106a495735889e2371a52dacfa07"
+        }
+      ]
+    },
+    {
+      "id": "determination-no-duty",
+      "interpretation": "Permission to determine eligibility can coexist with no duty to consider the determination.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 2,
+      "barred": 32,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "detentionAfterApplicationOverSixMonths": true,
+          "ministerThinksPublicInterest": true,
+          "noPrimaryDecision": true,
+          "underParagraphC": true,
+          "unlawfulOnEntry": true,
+          "validProtectionApplicationAfterArrival": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_eligible_determination",
+          "source_key": "migration-act-1958",
+          "provision": "72",
+          "sha256": "5ab89d55a5fd7ae483446a9eb4cbd55f8a48b21073b3234bdcee5c9ca5c5244a"
+        },
+        {
+          "id": "migration_no_duty_consider",
+          "source_key": "migration-act-1958",
+          "provision": "72",
+          "sha256": "561fb00a9bce9d8b87983a37f4addf6165859dd1da24ed468e2ed1b8c59aa043"
+        }
+      ]
+    },
+    {
+      "id": "statement-after-fifteen-sitting-days",
+      "interpretation": "A statement outside the fifteen sitting-day limit is not timely for the relevant House.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_statement_deadline",
+          "source_key": "migration-act-1958",
+          "provision": "72",
+          "sha256": "e6f36432272cf3a8814af3c6ed46424edbeffd4a799444710af1031faace0125"
         }
       ]
     }

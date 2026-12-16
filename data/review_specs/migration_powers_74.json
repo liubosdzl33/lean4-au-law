@@ -1,0 +1,107 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "74",
+  "provision_key": "v3:3e43ea132ef4eeaf4d1edd75d6e6e61427bef702eace4f45a13a7fcce99a40c4",
+  "provision_sha256": "e751f8e7224a10c489693acb3ea01446caad05e787bf7a7d1fee28c751c87dba",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "74": {
+      "start": 0,
+      "end": 709,
+      "sha256": "e751f8e7224a10c489693acb3ea01446caad05e787bf7a7d1fee28c751c87dba"
+    },
+    "74(1)": {
+      "start": 42,
+      "end": 308,
+      "sha256": "0323b4689b760f628b850a6f7fe442d2d1e115e8ef861d3c3ad4393b8216b5cf"
+    },
+    "74(2)": {
+      "start": 308,
+      "end": 709,
+      "sha256": "72650c83ac96555cd59bcc17f639fcbd5cd7b0cd001b7daf3cda637fc4728fc2"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_further_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "eligibleNoncitizen",
+        "inDetention",
+        "bridgingApplication",
+        "refused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleNoncitizen"
+          },
+          {
+            "var": "inDetention"
+          },
+          {
+            "var": "bridgingApplication"
+          },
+          {
+            "var": "refused"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (2), an eligible detained non-citizen may apply again after refusal.",
+      "passage_ids": [
+        "74(1)"
+      ]
+    },
+    {
+      "id": "migration_further_application_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prescribedCircumstances",
+        "reviewApplied",
+        "thirtyDaysAfterRefusal",
+        "thirtyDaysAfterFinalDetermination"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "prescribedCircumstances"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "reviewApplied"
+                    }
+                  },
+                  {
+                    "var": "thirtyDaysAfterRefusal"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "reviewApplied"
+                  },
+                  {
+                    "var": "thirtyDaysAfterFinalDetermination"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Unless prescribed circumstances apply, the further application cannot be made earlier than 30 days after the relevant event.",
+      "passage_ids": [
+        "74(2)"
+      ]
+    }
+  ]
+}

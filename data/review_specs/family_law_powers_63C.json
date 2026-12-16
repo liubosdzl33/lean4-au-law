@@ -1,0 +1,209 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "63C",
+  "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+  "provision_sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "63C": {
+      "start": 0,
+      "end": 3370,
+      "sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8"
+    },
+    "63C(1)": {
+      "start": 48,
+      "end": 300,
+      "sha256": "e46e7a5836982cd409918c1f83a17ac7cc8a01df0b5cd32dabf6960f7b399a01"
+    },
+    "63C(1A)": {
+      "start": 300,
+      "end": 431,
+      "sha256": "b88390deb4ec0cb21d0afc63788c501bf1d57828fc735d6ac02ed1949ce8b66b"
+    },
+    "63C(2B)": {
+      "start": 1952,
+      "end": 2202,
+      "sha256": "a54e4ecfbc5535112af3ad8fbb736ec0ce97af49fae976a7e7d5e649afe763a3"
+    },
+    "63C(2C)": {
+      "start": 2202,
+      "end": 2376,
+      "sha256": "dffa5b90a829673979250b0b7eab996274862b58e4f6f30b3b865d38cdbb8bd9"
+    },
+    "63C(3)": {
+      "start": 2376,
+      "end": 2810,
+      "sha256": "a5aa0d68b701da32e2ae1c41e0750479a6840e9376692f6db9813c22ca158a84"
+    },
+    "63C(5)": {
+      "start": 2937,
+      "end": 3063,
+      "sha256": "e4d58a8bfda217a75a6fddd30d0cd2a76fb4001e16d4ea288634dfc982add6ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_parenting_plan",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written",
+        "betweenParents",
+        "signedByParents",
+        "dated",
+        "dealsWithListedMatter",
+        "freeOfCoercion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "betweenParents"
+          },
+          {
+            "var": "signedByParents"
+          },
+          {
+            "var": "dated"
+          },
+          {
+            "var": "dealsWithListedMatter"
+          },
+          {
+            "var": "freeOfCoercion"
+          }
+        ]
+      },
+      "review_note": "A parenting plan must meet subsection (1) and be free from threat, duress or coercion under (1A).",
+      "passage_ids": [
+        "63C(1)",
+        "63C(1A)"
+      ]
+    },
+    {
+      "id": "family_plan_free",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "threat",
+        "duress",
+        "coercion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "threat"
+            }
+          },
+          {
+            "not": {
+              "var": "duress"
+            }
+          },
+          {
+            "not": {
+              "var": "coercion"
+            }
+          }
+        ]
+      },
+      "review_note": "A plan must be made free of threat, duress and coercion.",
+      "passage_ids": [
+        "63C(1A)"
+      ]
+    },
+    {
+      "id": "family_plan_major_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "allocatesResponsibilityForMajorIssue"
+      ],
+      "formula": {
+        "var": "allocatesResponsibilityForMajorIssue"
+      },
+      "review_note": "Allocation of responsibility for major long-term issues may be included without limiting paragraph (2)(c).",
+      "passage_ids": [
+        "63C(2B)"
+      ]
+    },
+    {
+      "id": "family_plan_communication",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2C",
+      "boolean_inputs": [
+        "letter",
+        "telephone",
+        "email",
+        "otherElectronic",
+        "otherCommunication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "letter"
+          },
+          {
+            "var": "telephone"
+          },
+          {
+            "var": "email"
+          },
+          {
+            "var": "otherElectronic"
+          },
+          {
+            "var": "otherCommunication"
+          }
+        ]
+      },
+      "review_note": "The listed communication methods are non-exhaustive.",
+      "passage_ids": [
+        "63C(2C)"
+      ]
+    },
+    {
+      "id": "family_plan_not_excluded_by_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "planRequirementsMet"
+      ],
+      "formula": {
+        "var": "planRequirementsMet"
+      },
+      "review_note": "Location, timing, additional parties or other matters do not alone prevent a qualifying plan.",
+      "passage_ids": [
+        "63C(3)"
+      ]
+    },
+    {
+      "id": "family_plan_maintenance_provision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "isParentingPlan",
+        "dealsWithChildMaintenance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isParentingPlan"
+          },
+          {
+            "var": "dealsWithChildMaintenance"
+          }
+        ]
+      },
+      "review_note": "A provision dealing with maintenance under paragraph (2)(f) is a child maintenance provision.",
+      "passage_ids": [
+        "63C(5)"
+      ]
+    }
+  ]
+}

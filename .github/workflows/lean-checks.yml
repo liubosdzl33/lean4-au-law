@@ -73,3 +73,5 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/trustee_kinship_effect.json --output reports/trustee_kinship_effect_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/trustee_kinship_effect_drafts.json,reports/candidates/trustee_kinship_effect --batch reports/trustee_kinship_effect_extra.json,reports/candidates/trustee_kinship_effect --output reports/trustee_kinship_effect_usage.json --include-reused --check
           python3 tools/compare_wa_statutory_powers.py --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/company_parent_bridge.json --output reports/company_parent_bridge_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/company_parent_bridge_drafts.json,reports/candidates/company_parent_bridge --output reports/company_parent_bridge_usage.json --include-reused --check

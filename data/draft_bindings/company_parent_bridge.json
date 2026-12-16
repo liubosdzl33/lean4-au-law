@@ -1,0 +1,360 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/company_parent_bridge/power.json",
+      "reviewed_rule": "corp_director_company_power",
+      "variables": [
+        "actAllows",
+        "constitutionAllows",
+        "meetingAllows"
+      ],
+      "candidate_bindings": {
+        "powers_not_restricted_by_act": {
+          "var": "actAllows"
+        },
+        "powers_not_restricted_by_constitution": {
+          "var": "constitutionAllows"
+        },
+        "powers_not_required_in_general_meeting": {
+          "var": "meetingAllows"
+        }
+      },
+      "reviewed_bindings": {
+        "ruleApplies": true,
+        "reservedToGeneralMeeting": {
+          "not": {
+            "var": "meetingAllows"
+          }
+        }
+      },
+      "assumptions": "Assume the replaceable rule applies. General-meeting reservations under the Act or constitution are represented by meetingAllows. The draft may treat other restrictions as reservations."
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/delegate.json",
+      "reviewed_rule": "corp_delegate_authority",
+      "variables": [
+        "precludes",
+        "constitutionExists",
+        "recording",
+        "cciv"
+      ],
+      "candidate_bindings": {
+        "constitution_provides_otherwise": {
+          "var": "precludes"
+        },
+        "company_constitution_exists": {
+          "var": "constitutionExists"
+        },
+        "delegation_recording_required": {
+          "var": "recording"
+        },
+        "company_is_cciv": {
+          "var": "cciv"
+        }
+      },
+      "reviewed_bindings": {
+        "sectionApplies": {
+          "not": {
+            "var": "cciv"
+          }
+        },
+        "constitutionPrecludes": {
+          "var": "precludes"
+        },
+        "directorsPower": true,
+        "permittedRecipient": true
+      },
+      "assumptions": "Assume directors possess the power and recipient is eligible. Recording is separate from authority. A CCIV is governed by section 1224L."
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/costs.json",
+      "reviewed_rule": "corp_indemnity_costs_bar",
+      "variables": [
+        "liability",
+        "guilty",
+        "asic",
+        "grounds",
+        "investigation",
+        "relief",
+        "denied"
+      ],
+      "candidate_bindings": {
+        "liability_found": {
+          "var": "liability"
+        },
+        "criminal_proceedings": {
+          "var": "guilty"
+        },
+        "asic_proceedings": {
+          "var": "asic"
+        },
+        "court_order_established": {
+          "var": "grounds"
+        },
+        "relief_denied": {
+          "var": "denied"
+        }
+      },
+      "reviewed_bindings": {
+        "companyOrRelated": true,
+        "officerOrAuditor": true,
+        "defenceCosts": true,
+        "foundNonIndemnifiableLiability": {
+          "var": "liability"
+        },
+        "foundGuilty": {
+          "var": "guilty"
+        },
+        "asicOrLiquidatorOrderProceedings": {
+          "var": "asic"
+        },
+        "groundsEstablished": {
+          "var": "grounds"
+        },
+        "investigationBeforeProceedings": {
+          "var": "investigation"
+        },
+        "reliefProceedings": {
+          "var": "relief"
+        },
+        "reliefDenied": {
+          "var": "denied"
+        }
+      },
+      "assumptions": "Assume a company officer or auditor and costs within subsection (3). Liability means non-indemnifiable liability; ASIC includes a liquidator order proceeding. Criminal proceedings are interpreted as a guilty outcome for this comparison."
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/plan.json",
+      "reviewed_rule": "family_parenting_plan",
+      "variables": [
+        "written",
+        "parents",
+        "signed",
+        "dated",
+        "matter",
+        "free"
+      ],
+      "candidate_bindings": {
+        "written": {
+          "var": "written"
+        },
+        "parents_made": {
+          "var": "parents"
+        },
+        "signed_parents": {
+          "var": "signed"
+        },
+        "dated": {
+          "var": "dated"
+        },
+        "deals_with_matters": {
+          "var": "matter"
+        }
+      },
+      "reviewed_bindings": {
+        "written": {
+          "var": "written"
+        },
+        "betweenParents": {
+          "var": "parents"
+        },
+        "signedByParents": {
+          "var": "signed"
+        },
+        "dated": {
+          "var": "dated"
+        },
+        "dealsWithListedMatter": {
+          "var": "matter"
+        },
+        "freeOfCoercion": {
+          "var": "free"
+        }
+      },
+      "assumptions": "The free variable includes absence of threat, duress and coercion under subsection (1A)."
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/order.json",
+      "reviewed_rule": "family_parenting_order",
+      "variables": [
+        "under",
+        "deals",
+        "changes",
+        "excluded"
+      ],
+      "candidate_bindings": {
+        "order_under_part": {
+          "var": "under"
+        },
+        "deals_with_matter": {
+          "var": "deals"
+        },
+        "discharges_varies_suspends_revives": {
+          "var": "changes"
+        },
+        "not_declaration_or_order_subdivision_e": {
+          "not": {
+            "var": "excluded"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "orderUnderPart": {
+          "var": "under"
+        },
+        "dealsWithListedMatter": {
+          "var": "deals"
+        },
+        "changesQualifyingOrder": {
+          "var": "changes"
+        },
+        "excludedSubdivisionOrder": {
+          "var": "excluded"
+        }
+      },
+      "assumptions": "Changes are assumed to concern a qualifying order; exclusion includes the specified declarations and orders."
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/eligible.json",
+      "reviewed_rule": "migration_eligible_determination",
+      "variables": [
+        "unlawful",
+        "valid",
+        "detained",
+        "noDecision",
+        "interest"
+      ],
+      "candidate_bindings": {
+        "unlawful_entry": {
+          "var": "unlawful"
+        },
+        "valid_application": {
+          "var": "valid"
+        },
+        "detention_over_6_months": {
+          "var": "detained"
+        },
+        "no_primary_decision": {
+          "var": "noDecision"
+        },
+        "public_interest": {
+          "var": "interest"
+        }
+      },
+      "reviewed_bindings": {
+        "unlawfulOnEntry": {
+          "var": "unlawful"
+        },
+        "validProtectionApplicationAfterArrival": {
+          "var": "valid"
+        },
+        "detentionAfterApplicationOverSixMonths": {
+          "var": "detained"
+        },
+        "noPrimaryDecision": {
+          "var": "noDecision"
+        },
+        "ministerThinksPublicInterest": {
+          "var": "interest"
+        }
+      },
+      "assumptions": "Valid application means a valid protection visa application after arrival. Detention is measured after that application; public interest is the Minister’s assessment. Personal exercise is separate."
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/further.json",
+      "reviewed_rule": "migration_further_application_time",
+      "variables": [
+        "notice",
+        "finalised",
+        "review",
+        "refusal30",
+        "final30",
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "review_application_final_determination": {
+          "var": "finalised"
+        }
+      },
+      "reviewed_bindings": {
+        "prescribedCircumstances": {
+          "var": "prescribed"
+        },
+        "reviewApplied": {
+          "var": "review"
+        },
+        "thirtyDaysAfterRefusal": {
+          "var": "refusal30"
+        },
+        "thirtyDaysAfterFinalDetermination": {
+          "and": [
+            {
+              "var": "finalised"
+            },
+            {
+              "var": "final30"
+            }
+          ]
+        }
+      },
+      "assumptions": "The draft’s notice input is treated literally. Final determination alone does not establish the 30-day wait. The comparison concerns subsection (2) timing only."
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/deemed.json",
+      "reviewed_rule": "migration_deemed_bridging",
+      "variables": [
+        "eligible",
+        "detained",
+        "prescribed",
+        "application",
+        "decision",
+        "during"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "application"
+        },
+        "minister_decision_not_made": {
+          "not": {
+            "var": "decision"
+          }
+        },
+        "within_prescribed_period": {
+          "var": "during"
+        }
+      },
+      "reviewed_bindings": {
+        "eligibleNoncitizen": {
+          "var": "eligible"
+        },
+        "inDetention": {
+          "var": "detained"
+        },
+        "prescribedClassApplication": {
+          "and": [
+            {
+              "var": "prescribed"
+            },
+            {
+              "var": "application"
+            }
+          ]
+        },
+        "periodEnded": {
+          "not": {
+            "var": "during"
+          }
+        },
+        "noGrantOrRefusalWithinPeriod": {
+          "not": {
+            "var": "decision"
+          }
+        }
+      },
+      "assumptions": "Within the period is interpreted as before its end. Decision means a grant or refusal within the prescribed period. Eligibility, detention and prescribed class are independent conditions."
+    }
+  ]
+}

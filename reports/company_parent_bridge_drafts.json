@@ -1,0 +1,47 @@
+{
+  "updated_at_utc": "2026-12-16T15:44:05.857887+00:00",
+  "jobs_sha256": "8f5c069fb53034e0488561c31863cc6cec1fd08caaabe1d78064bba8f277c90f",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "power",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "35bc09ebe4b15c87cdb4896d0f4814401d7e0ecf3d1619e9bc2d87e95184299a"
+    },
+    {
+      "name": "delegate",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e6c3da26a215ca9bd32bdefcdd435ba16d0bf0f02c8019b573042d3fed0de523"
+    },
+    {
+      "name": "costs",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b9e9c329b86e66042160a755d7fb91b84205115121f50b4167ef93da9440e992"
+    },
+    {
+      "name": "plan",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "967de05b95b1b953aec4d878fc09f81e8fb57801b37154f1e389c83b37985d20"
+    },
+    {
+      "name": "order",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7a915d2c6e253b778ea33421dee0a6de64570fb81a9b7d6cb8ec33ff3cfbf001"
+    },
+    {
+      "name": "eligible",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e2c0b9f9a7fdf995945865e45e24c1e7db9dab611a38988a0a635c1d2d99fb2f"
+    },
+    {
+      "name": "further",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e982adc6d2b52359f3a11df6b47ad128cdfca9d3ce74b562f5475c8818b47e6f"
+    },
+    {
+      "name": "deemed",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c88c58063d5d81d895c2e8e9dcfe1c84cb837edf3c8549e946bd2c6a33fd99a6"
+    }
+  ]
+}

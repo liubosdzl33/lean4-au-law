@@ -2,14 +2,14 @@
 
 ## Current measured pace — 17 December 2026
 
-The latest [trustee, kinship and visa-effect increment](TRUSTEE_KINSHIP_VISA_EFFECT.md)
-brings the ledger to 2,467 rules and 633 matched headings out of 21,601
-in the 16 pinned Commonwealth sources. That leaves 20,968 unmatched. A matched
+The [company, parenting and bridging increment](COMPANY_PARENTING_BRIDGING.md)
+brings the ledger to 2,513 rules and 648 matched headings out of 21,601
+in the 16 pinned Commonwealth sources. That leaves 20,953 unmatched. A matched
 heading may still be partly modeled.
 
 Between 23:07 and 01:43 AEDT, matched headings rose from 535 to 600 in
 about 2.60 hours, or 25 per hour. At that observed pace, the remaining
-20,968 headings take about 35 days of uninterrupted first-pass matching.
+20,953 headings take about 35 days of uninterrupted first-pass matching.
 At 24–28 per hour the range is about 31–36 days. This extrapolates source-linked
 work recorded in commits and includes review activity. It does not measure
 autonomous legal verification or cover all Australian law. The worker's

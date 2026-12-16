@@ -862,6 +862,234 @@ theorem family_kinship_consideration_depends_on_identifyingResponsibility :
 theorem family_kinship_consideration_rejecting_assignment :
     family_kinship_consideration false false false = false := rfl
 
+/- Reviewed on 2026-12-17. A parenting plan must meet subsection (1) and be free from threat, duress or coercion under (1A).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8. -/
+def family_parenting_plan (written betweenParents signedByParents dated dealsWithListedMatter freeOfCoercion : Bool) : Bool :=
+  (written && betweenParents && signedByParents && dated && dealsWithListedMatter && freeOfCoercion)
+theorem family_parenting_plan_satisfying_assignment :
+    family_parenting_plan true true true true true true = true := rfl
+theorem family_parenting_plan_depends_on_written :
+    (family_parenting_plan false true true true true true = false) ∧
+      family_parenting_plan true true true true true true = true := by constructor <;> rfl
+theorem family_parenting_plan_depends_on_betweenParents :
+    (family_parenting_plan true false true true true true = false) ∧
+      family_parenting_plan true true true true true true = true := by constructor <;> rfl
+theorem family_parenting_plan_depends_on_signedByParents :
+    (family_parenting_plan true true false true true true = false) ∧
+      family_parenting_plan true true true true true true = true := by constructor <;> rfl
+theorem family_parenting_plan_depends_on_dated :
+    (family_parenting_plan true true true false true true = false) ∧
+      family_parenting_plan true true true true true true = true := by constructor <;> rfl
+theorem family_parenting_plan_depends_on_dealsWithListedMatter :
+    (family_parenting_plan true true true true false true = false) ∧
+      family_parenting_plan true true true true true true = true := by constructor <;> rfl
+theorem family_parenting_plan_depends_on_freeOfCoercion :
+    (family_parenting_plan true true true true true false = false) ∧
+      family_parenting_plan true true true true true true = true := by constructor <;> rfl
+theorem family_parenting_plan_rejecting_assignment :
+    family_parenting_plan false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A plan must be made free of threat, duress and coercion.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8. -/
+def family_plan_free (threat duress coercion : Bool) : Bool :=
+  ((!threat) && (!duress) && (!coercion))
+theorem family_plan_free_satisfying_assignment :
+    family_plan_free false false false = true := rfl
+theorem family_plan_free_depends_on_threat :
+    (family_plan_free false false false = true) ∧
+      family_plan_free true false false = false := by constructor <;> rfl
+theorem family_plan_free_depends_on_duress :
+    (family_plan_free false false false = true) ∧
+      family_plan_free false true false = false := by constructor <;> rfl
+theorem family_plan_free_depends_on_coercion :
+    (family_plan_free false false false = true) ∧
+      family_plan_free false false true = false := by constructor <;> rfl
+theorem family_plan_free_rejecting_assignment :
+    family_plan_free false false true = false := rfl
+
+/- Reviewed on 2026-12-17. Allocation of responsibility for major long-term issues may be included without limiting paragraph (2)(c).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8. -/
+def family_plan_major_issue (allocatesResponsibilityForMajorIssue : Bool) : Bool :=
+  allocatesResponsibilityForMajorIssue
+theorem family_plan_major_issue_satisfying_assignment :
+    family_plan_major_issue true = true := rfl
+theorem family_plan_major_issue_depends_on_allocatesResponsibilityForMajorIssue :
+    (family_plan_major_issue false = false) ∧
+      family_plan_major_issue true = true := by constructor <;> rfl
+theorem family_plan_major_issue_rejecting_assignment :
+    family_plan_major_issue false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed communication methods are non-exhaustive.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (2C).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8. -/
+def family_plan_communication (letter telephone email otherElectronic otherCommunication : Bool) : Bool :=
+  (letter || telephone || email || otherElectronic || otherCommunication)
+theorem family_plan_communication_satisfying_assignment :
+    family_plan_communication false false false false true = true := rfl
+theorem family_plan_communication_depends_on_letter :
+    (family_plan_communication false false false false false = false) ∧
+      family_plan_communication true false false false false = true := by constructor <;> rfl
+theorem family_plan_communication_depends_on_telephone :
+    (family_plan_communication false false false false false = false) ∧
+      family_plan_communication false true false false false = true := by constructor <;> rfl
+theorem family_plan_communication_depends_on_email :
+    (family_plan_communication false false false false false = false) ∧
+      family_plan_communication false false true false false = true := by constructor <;> rfl
+theorem family_plan_communication_depends_on_otherElectronic :
+    (family_plan_communication false false false false false = false) ∧
+      family_plan_communication false false false true false = true := by constructor <;> rfl
+theorem family_plan_communication_depends_on_otherCommunication :
+    (family_plan_communication false false false false false = false) ∧
+      family_plan_communication false false false false true = true := by constructor <;> rfl
+theorem family_plan_communication_rejecting_assignment :
+    family_plan_communication false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Location, timing, additional parties or other matters do not alone prevent a qualifying plan.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8. -/
+def family_plan_not_excluded_by_location (planRequirementsMet : Bool) : Bool :=
+  planRequirementsMet
+theorem family_plan_not_excluded_by_location_satisfying_assignment :
+    family_plan_not_excluded_by_location true = true := rfl
+theorem family_plan_not_excluded_by_location_depends_on_planRequirementsMet :
+    (family_plan_not_excluded_by_location false = false) ∧
+      family_plan_not_excluded_by_location true = true := by constructor <;> rfl
+theorem family_plan_not_excluded_by_location_rejecting_assignment :
+    family_plan_not_excluded_by_location false = false := rfl
+
+/- Reviewed on 2026-12-17. A provision dealing with maintenance under paragraph (2)(f) is a child maintenance provision.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8. -/
+def family_plan_maintenance_provision (isParentingPlan dealsWithChildMaintenance : Bool) : Bool :=
+  (isParentingPlan && dealsWithChildMaintenance)
+theorem family_plan_maintenance_provision_satisfying_assignment :
+    family_plan_maintenance_provision true true = true := rfl
+theorem family_plan_maintenance_provision_depends_on_isParentingPlan :
+    (family_plan_maintenance_provision false true = false) ∧
+      family_plan_maintenance_provision true true = true := by constructor <;> rfl
+theorem family_plan_maintenance_provision_depends_on_dealsWithChildMaintenance :
+    (family_plan_maintenance_provision true false = false) ∧
+      family_plan_maintenance_provision true true = true := by constructor <;> rfl
+theorem family_plan_maintenance_provision_rejecting_assignment :
+    family_plan_maintenance_provision false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order under the Part dealing with a listed matter or changing a qualifying order is included, subject to the express exclusion.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382. -/
+def family_parenting_order (orderUnderPart dealsWithListedMatter changesQualifyingOrder excludedSubdivisionOrder : Bool) : Bool :=
+  (orderUnderPart && (dealsWithListedMatter || changesQualifyingOrder) && (!excludedSubdivisionOrder))
+theorem family_parenting_order_satisfying_assignment :
+    family_parenting_order true false true false = true := rfl
+theorem family_parenting_order_depends_on_orderUnderPart :
+    (family_parenting_order false false true false = false) ∧
+      family_parenting_order true false true false = true := by constructor <;> rfl
+theorem family_parenting_order_depends_on_dealsWithListedMatter :
+    (family_parenting_order true false false false = false) ∧
+      family_parenting_order true true false false = true := by constructor <;> rfl
+theorem family_parenting_order_depends_on_changesQualifyingOrder :
+    (family_parenting_order true false false false = false) ∧
+      family_parenting_order true false true false = true := by constructor <;> rfl
+theorem family_parenting_order_depends_on_excludedSubdivisionOrder :
+    (family_parenting_order true false true false = true) ∧
+      family_parenting_order true false true true = false := by constructor <;> rfl
+theorem family_parenting_order_rejecting_assignment :
+    family_parenting_order false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order may deal with allocation of responsibility for major long-term issues.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382. -/
+def family_order_major_issue (allocatesResponsibilityForMajorIssue : Bool) : Bool :=
+  allocatesResponsibilityForMajorIssue
+theorem family_order_major_issue_satisfying_assignment :
+    family_order_major_issue true = true := rfl
+theorem family_order_major_issue_depends_on_allocatesResponsibilityForMajorIssue :
+    (family_order_major_issue false = false) ∧
+      family_order_major_issue true = true := by constructor <;> rfl
+theorem family_order_major_issue_rejecting_assignment :
+    family_order_major_issue false = false := rfl
+
+/- Reviewed on 2026-12-17. An order may require consultation with a family dispute resolution practitioner for the stated purposes.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382. -/
+def family_order_fdr (consultFDRForDispute consultFDRForAgreement : Bool) : Bool :=
+  (consultFDRForDispute || consultFDRForAgreement)
+theorem family_order_fdr_satisfying_assignment :
+    family_order_fdr false true = true := rfl
+theorem family_order_fdr_depends_on_consultFDRForDispute :
+    (family_order_fdr false false = false) ∧
+      family_order_fdr true false = true := by constructor <;> rfl
+theorem family_order_fdr_depends_on_consultFDRForAgreement :
+    (family_order_fdr false false = false) ∧
+      family_order_fdr false true = true := by constructor <;> rfl
+theorem family_order_fdr_rejecting_assignment :
+    family_order_fdr false false = false := rfl
+
+/- Reviewed on 2026-12-17. To the extent it deals with maintenance the parenting order is a child maintenance order. Other child support restrictions require separate assessment.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382. -/
+def family_child_maintenance_order (isParentingOrder dealsWithChildMaintenance : Bool) : Bool :=
+  (isParentingOrder && dealsWithChildMaintenance)
+theorem family_child_maintenance_order_satisfying_assignment :
+    family_child_maintenance_order true true = true := rfl
+theorem family_child_maintenance_order_depends_on_isParentingOrder :
+    (family_child_maintenance_order false true = false) ∧
+      family_child_maintenance_order true true = true := by constructor <;> rfl
+theorem family_child_maintenance_order_depends_on_dealsWithChildMaintenance :
+    (family_child_maintenance_order true false = false) ∧
+      family_child_maintenance_order true true = true := by constructor <;> rfl
+theorem family_child_maintenance_order_rejecting_assignment :
+    family_child_maintenance_order false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order of a listed kind is made in favour of the person concerned.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382. -/
+def family_order_in_favour (providesLiveWith providesSpendTime providesCommunication allocatesResponsibility sharesResponsibility : Bool) : Bool :=
+  (providesLiveWith || providesSpendTime || providesCommunication || allocatesResponsibility || sharesResponsibility)
+theorem family_order_in_favour_satisfying_assignment :
+    family_order_in_favour false false false false true = true := rfl
+theorem family_order_in_favour_depends_on_providesLiveWith :
+    (family_order_in_favour false false false false false = false) ∧
+      family_order_in_favour true false false false false = true := by constructor <;> rfl
+theorem family_order_in_favour_depends_on_providesSpendTime :
+    (family_order_in_favour false false false false false = false) ∧
+      family_order_in_favour false true false false false = true := by constructor <;> rfl
+theorem family_order_in_favour_depends_on_providesCommunication :
+    (family_order_in_favour false false false false false = false) ∧
+      family_order_in_favour false false true false false = true := by constructor <;> rfl
+theorem family_order_in_favour_depends_on_allocatesResponsibility :
+    (family_order_in_favour false false false false false = false) ∧
+      family_order_in_favour false false false true false = true := by constructor <;> rfl
+theorem family_order_in_favour_depends_on_sharesResponsibility :
+    (family_order_in_favour false false false false false = false) ∧
+      family_order_in_favour false false false false true = true := by constructor <;> rfl
+theorem family_order_in_favour_rejecting_assignment :
+    family_order_in_favour false false false false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -1401,5 +1629,137 @@ theorem family_kinship_consideration_input_assignments_are_distinct : (booleanAs
 theorem family_kinship_consideration_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem family_kinship_consideration_truth_table_true_count : booleanTrueCount family_kinship_consideration_truth_table = 3 := by decide
 theorem family_kinship_consideration_truth_table_false_count : booleanFalseCount family_kinship_consideration_truth_table = 5 := by decide
+
+def family_parenting_plan_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [written, betweenParents, signedByParents, dated, dealsWithListedMatter, freeOfCoercion] =>
+        family_parenting_plan written betweenParents signedByParents dated dealsWithListedMatter freeOfCoercion
+    | _ => false)
+theorem family_parenting_plan_truth_table_row_count : family_parenting_plan_truth_table.length = 64 := by simp [family_parenting_plan_truth_table, booleanAssignments_length]
+theorem family_parenting_plan_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem family_parenting_plan_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem family_parenting_plan_truth_table_true_count : booleanTrueCount family_parenting_plan_truth_table = 1 := by decide
+theorem family_parenting_plan_truth_table_false_count : booleanFalseCount family_parenting_plan_truth_table = 63 := by decide
+
+def family_plan_free_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [threat, duress, coercion] =>
+        family_plan_free threat duress coercion
+    | _ => false)
+theorem family_plan_free_truth_table_row_count : family_plan_free_truth_table.length = 8 := by simp [family_plan_free_truth_table, booleanAssignments_length]
+theorem family_plan_free_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_plan_free_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_plan_free_truth_table_true_count : booleanTrueCount family_plan_free_truth_table = 1 := by decide
+theorem family_plan_free_truth_table_false_count : booleanFalseCount family_plan_free_truth_table = 7 := by decide
+
+def family_plan_major_issue_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [allocatesResponsibilityForMajorIssue] =>
+        family_plan_major_issue allocatesResponsibilityForMajorIssue
+    | _ => false)
+theorem family_plan_major_issue_truth_table_row_count : family_plan_major_issue_truth_table.length = 2 := by simp [family_plan_major_issue_truth_table, booleanAssignments_length]
+theorem family_plan_major_issue_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_plan_major_issue_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_plan_major_issue_truth_table_true_count : booleanTrueCount family_plan_major_issue_truth_table = 1 := by decide
+theorem family_plan_major_issue_truth_table_false_count : booleanFalseCount family_plan_major_issue_truth_table = 1 := by decide
+
+def family_plan_communication_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [letter, telephone, email, otherElectronic, otherCommunication] =>
+        family_plan_communication letter telephone email otherElectronic otherCommunication
+    | _ => false)
+theorem family_plan_communication_truth_table_row_count : family_plan_communication_truth_table.length = 32 := by simp [family_plan_communication_truth_table, booleanAssignments_length]
+theorem family_plan_communication_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_plan_communication_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_plan_communication_truth_table_true_count : booleanTrueCount family_plan_communication_truth_table = 31 := by decide
+theorem family_plan_communication_truth_table_false_count : booleanFalseCount family_plan_communication_truth_table = 1 := by decide
+
+def family_plan_not_excluded_by_location_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [planRequirementsMet] =>
+        family_plan_not_excluded_by_location planRequirementsMet
+    | _ => false)
+theorem family_plan_not_excluded_by_location_truth_table_row_count : family_plan_not_excluded_by_location_truth_table.length = 2 := by simp [family_plan_not_excluded_by_location_truth_table, booleanAssignments_length]
+theorem family_plan_not_excluded_by_location_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_plan_not_excluded_by_location_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_plan_not_excluded_by_location_truth_table_true_count : booleanTrueCount family_plan_not_excluded_by_location_truth_table = 1 := by decide
+theorem family_plan_not_excluded_by_location_truth_table_false_count : booleanFalseCount family_plan_not_excluded_by_location_truth_table = 1 := by decide
+
+def family_plan_maintenance_provision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [isParentingPlan, dealsWithChildMaintenance] =>
+        family_plan_maintenance_provision isParentingPlan dealsWithChildMaintenance
+    | _ => false)
+theorem family_plan_maintenance_provision_truth_table_row_count : family_plan_maintenance_provision_truth_table.length = 4 := by simp [family_plan_maintenance_provision_truth_table, booleanAssignments_length]
+theorem family_plan_maintenance_provision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_plan_maintenance_provision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_plan_maintenance_provision_truth_table_true_count : booleanTrueCount family_plan_maintenance_provision_truth_table = 1 := by decide
+theorem family_plan_maintenance_provision_truth_table_false_count : booleanFalseCount family_plan_maintenance_provision_truth_table = 3 := by decide
+
+def family_parenting_order_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [orderUnderPart, dealsWithListedMatter, changesQualifyingOrder, excludedSubdivisionOrder] =>
+        family_parenting_order orderUnderPart dealsWithListedMatter changesQualifyingOrder excludedSubdivisionOrder
+    | _ => false)
+theorem family_parenting_order_truth_table_row_count : family_parenting_order_truth_table.length = 16 := by simp [family_parenting_order_truth_table, booleanAssignments_length]
+theorem family_parenting_order_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_parenting_order_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_parenting_order_truth_table_true_count : booleanTrueCount family_parenting_order_truth_table = 3 := by decide
+theorem family_parenting_order_truth_table_false_count : booleanFalseCount family_parenting_order_truth_table = 13 := by decide
+
+def family_order_major_issue_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [allocatesResponsibilityForMajorIssue] =>
+        family_order_major_issue allocatesResponsibilityForMajorIssue
+    | _ => false)
+theorem family_order_major_issue_truth_table_row_count : family_order_major_issue_truth_table.length = 2 := by simp [family_order_major_issue_truth_table, booleanAssignments_length]
+theorem family_order_major_issue_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_order_major_issue_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_order_major_issue_truth_table_true_count : booleanTrueCount family_order_major_issue_truth_table = 1 := by decide
+theorem family_order_major_issue_truth_table_false_count : booleanFalseCount family_order_major_issue_truth_table = 1 := by decide
+
+def family_order_fdr_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consultFDRForDispute, consultFDRForAgreement] =>
+        family_order_fdr consultFDRForDispute consultFDRForAgreement
+    | _ => false)
+theorem family_order_fdr_truth_table_row_count : family_order_fdr_truth_table.length = 4 := by simp [family_order_fdr_truth_table, booleanAssignments_length]
+theorem family_order_fdr_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_order_fdr_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_order_fdr_truth_table_true_count : booleanTrueCount family_order_fdr_truth_table = 3 := by decide
+theorem family_order_fdr_truth_table_false_count : booleanFalseCount family_order_fdr_truth_table = 1 := by decide
+
+def family_child_maintenance_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [isParentingOrder, dealsWithChildMaintenance] =>
+        family_child_maintenance_order isParentingOrder dealsWithChildMaintenance
+    | _ => false)
+theorem family_child_maintenance_order_truth_table_row_count : family_child_maintenance_order_truth_table.length = 4 := by simp [family_child_maintenance_order_truth_table, booleanAssignments_length]
+theorem family_child_maintenance_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_child_maintenance_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_child_maintenance_order_truth_table_true_count : booleanTrueCount family_child_maintenance_order_truth_table = 1 := by decide
+theorem family_child_maintenance_order_truth_table_false_count : booleanFalseCount family_child_maintenance_order_truth_table = 3 := by decide
+
+def family_order_in_favour_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [providesLiveWith, providesSpendTime, providesCommunication, allocatesResponsibility, sharesResponsibility] =>
+        family_order_in_favour providesLiveWith providesSpendTime providesCommunication allocatesResponsibility sharesResponsibility
+    | _ => false)
+theorem family_order_in_favour_truth_table_row_count : family_order_in_favour_truth_table.length = 32 := by simp [family_order_in_favour_truth_table, booleanAssignments_length]
+theorem family_order_in_favour_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_order_in_favour_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_order_in_favour_truth_table_true_count : booleanTrueCount family_order_in_favour_truth_table = 31 := by decide
+theorem family_order_in_favour_truth_table_false_count : booleanFalseCount family_order_in_favour_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

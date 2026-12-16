@@ -91931,6 +91931,1419 @@
       "excerpt_sha256": "e81132bc514cda83922747aff887ea8cfcb155d7e430e04d6eec5bae5fc5438e",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AC — Grant of visas / section 69 Effect of compliance or non ‑ compliance / subsection (2)"
+    },
+    {
+      "id": "corp_management_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Under the replaceable rule, business is managed by or under the directors’ direction.",
+      "boolean_inputs": [
+        "ruleApplies"
+      ],
+      "formula": {
+        "var": "ruleApplies"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198A",
+      "provision_key": "v3:9cde848a00854e7a9875c62995eb303319e39bd1d4115a3f39f6eb767427edac",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1a07b0f2e7c5a9e8e8ea923fcd3c4f432c42296295eaf40d1522e817beef904",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198A Powers of directors ( replaceable rule—see section 135 ) / subsection (1)"
+    },
+    {
+      "id": "corp_director_company_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directors may exercise company powers except those reserved to the company in general meeting by the Act or constitution.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "reservedToGeneralMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "not": {
+              "var": "reservedToGeneralMeeting"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198A",
+      "provision_key": "v3:9cde848a00854e7a9875c62995eb303319e39bd1d4115a3f39f6eb767427edac",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1a07b0f2e7c5a9e8e8ea923fcd3c4f432c42296295eaf40d1522e817beef904",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198A Powers of directors ( replaceable rule—see section 135 ) / subsection (2)"
+    },
+    {
+      "id": "corp_negotiable_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The default authorises two directors or the sole director of a proprietary company.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "atLeastTwoDirectors",
+        "twoDirectorsAct",
+        "proprietary",
+        "soleDirector",
+        "soleDirectorActs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "atLeastTwoDirectors"
+                  },
+                  {
+                    "var": "twoDirectorsAct"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "proprietary"
+                  },
+                  {
+                    "var": "soleDirector"
+                  },
+                  {
+                    "var": "soleDirectorActs"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198B",
+      "provision_key": "v3:c1d42029797386242577e02c1c1de8f46f85060fee79b751959d6bda29f4d287",
+      "extractor_version": 5,
+      "excerpt_sha256": "aebb1e56a16b572fa5dafb72ced624cd0ca6586a243bfdd33ff9ea78ed935635",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198B Negotiable instruments ( replaceable rule—see section 135 ) / subsection (1)"
+    },
+    {
+      "id": "corp_negotiable_alternative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directors may determine a different execution method under the replaceable rule.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "directorsDetermineAlternative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "directorsDetermineAlternative"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198B",
+      "provision_key": "v3:c1d42029797386242577e02c1c1de8f46f85060fee79b751959d6bda29f4d287",
+      "extractor_version": 5,
+      "excerpt_sha256": "aebb1e56a16b572fa5dafb72ced624cd0ca6586a243bfdd33ff9ea78ed935635",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198B Negotiable instruments ( replaceable rule—see section 135 ) / subsection (2)"
+    },
+    {
+      "id": "corp_md_confer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directors may confer powers they can exercise on a managing director.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "directorCanExercise",
+        "managingDirector"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "directorCanExercise"
+          },
+          {
+            "var": "managingDirector"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198C",
+      "provision_key": "v3:a215efdb035f27e9e1b0852173c44f7cf94caa52e7d3f7eb168b27a2e1e66720",
+      "extractor_version": 5,
+      "excerpt_sha256": "a17955674c22ea30ad32e0b4d0118cbc8826d97339b79642a21f349a167fcaf8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198C Managing director ( replaceable rule—see section 135 ) / subsection (1)"
+    },
+    {
+      "id": "corp_md_revoke_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directors may revoke or vary a conferral.",
+      "boolean_inputs": [
+        "ruleApplies",
+        "priorConferral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "priorConferral"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198C",
+      "provision_key": "v3:a215efdb035f27e9e1b0852173c44f7cf94caa52e7d3f7eb168b27a2e1e66720",
+      "extractor_version": 5,
+      "excerpt_sha256": "a17955674c22ea30ad32e0b4d0118cbc8826d97339b79642a21f349a167fcaf8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198C Managing director ( replaceable rule—see section 135 ) / subsection (2)"
+    },
+    {
+      "id": "corp_delegate_authority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Delegation to a committee, director, employee or other person is permitted unless the constitution provides otherwise. Section 1224L replaces this provision for a CCIV.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "constitutionPrecludes",
+        "directorsPower",
+        "permittedRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "constitutionPrecludes"
+            }
+          },
+          {
+            "var": "directorsPower"
+          },
+          {
+            "var": "permittedRecipient"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198D",
+      "provision_key": "v3:4cfd98afc860ab244554089b005e2eb53e6f43a7cb91cc3bcd23563a09ae439c",
+      "extractor_version": 5,
+      "excerpt_sha256": "46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation / subsection (1)"
+    },
+    {
+      "id": "corp_delegate_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A delegate must exercise delegated powers in accordance with directors’ directions.",
+      "boolean_inputs": [
+        "validDelegation",
+        "withinDirections"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validDelegation"
+          },
+          {
+            "var": "withinDirections"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198D",
+      "provision_key": "v3:4cfd98afc860ab244554089b005e2eb53e6f43a7cb91cc3bcd23563a09ae439c",
+      "extractor_version": 5,
+      "excerpt_sha256": "46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation / subsection (2)"
+    },
+    {
+      "id": "corp_delegate_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exercise by a valid delegate is as effective as exercise by directors. Compliance with directions is separately required by subsection (2).",
+      "boolean_inputs": [
+        "validDelegation",
+        "exercised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validDelegation"
+          },
+          {
+            "var": "exercised"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198D",
+      "provision_key": "v3:4cfd98afc860ab244554089b005e2eb53e6f43a7cb91cc3bcd23563a09ae439c",
+      "extractor_version": 5,
+      "excerpt_sha256": "46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation / subsection (3)"
+    },
+    {
+      "id": "corp_delegate_direction_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A delegated exercise outside directions fails the subsection (2) requirement.",
+      "boolean_inputs": [
+        "validDelegation",
+        "exercised",
+        "withinDirections"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validDelegation"
+          },
+          {
+            "var": "exercised"
+          },
+          {
+            "not": {
+              "var": "withinDirections"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198D",
+      "provision_key": "v3:4cfd98afc860ab244554089b005e2eb53e6f43a7cb91cc3bcd23563a09ae439c",
+      "extractor_version": 5,
+      "excerpt_sha256": "46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation / subsection (2)"
+    },
+    {
+      "id": "corp_sole_director_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The sole director and shareholder may exercise company powers except those reserved to general meeting.",
+      "boolean_inputs": [
+        "proprietary",
+        "onlyDirector",
+        "onlyShareholder",
+        "reservedToGeneralMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "onlyDirector"
+          },
+          {
+            "var": "onlyShareholder"
+          },
+          {
+            "not": {
+              "var": "reservedToGeneralMeeting"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198E",
+      "provision_key": "v3:5df1c23412012c2cb0af451dcdfc18342fe5c37c63deaa59a06fb0911f262cd0",
+      "extractor_version": 5,
+      "excerpt_sha256": "5fe9df9a99f7abc68ea9e8c5c8c1abd15e451d707ded6bfed1ac2a91d792ee76",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198E Single director/shareholder proprietary companies / subsection (1)"
+    },
+    {
+      "id": "corp_sole_director_management",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Business is managed by or under the direction of that director.",
+      "boolean_inputs": [
+        "proprietary",
+        "onlyDirector",
+        "onlyShareholder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "onlyDirector"
+          },
+          {
+            "var": "onlyShareholder"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198E",
+      "provision_key": "v3:5df1c23412012c2cb0af451dcdfc18342fe5c37c63deaa59a06fb0911f262cd0",
+      "extractor_version": 5,
+      "excerpt_sha256": "5fe9df9a99f7abc68ea9e8c5c8c1abd15e451d707ded6bfed1ac2a91d792ee76",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198E Single director/shareholder proprietary companies / subsection (1)"
+    },
+    {
+      "id": "corp_sole_director_instrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The director may execute a negotiable instrument and determine a different method.",
+      "boolean_inputs": [
+        "proprietary",
+        "onlyDirector",
+        "onlyShareholder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "onlyDirector"
+          },
+          {
+            "var": "onlyShareholder"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198E",
+      "provision_key": "v3:5df1c23412012c2cb0af451dcdfc18342fe5c37c63deaa59a06fb0911f262cd0",
+      "extractor_version": 5,
+      "excerpt_sha256": "5fe9df9a99f7abc68ea9e8c5c8c1abd15e451d707ded6bfed1ac2a91d792ee76",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198E Single director/shareholder proprietary companies / subsection (2)"
+    },
+    {
+      "id": "corp_exemption_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company or related body may not exempt the officer or auditor from liability to the company.",
+      "boolean_inputs": [
+        "companyOrRelated",
+        "officerOrAuditor",
+        "liabilityToCompany"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyOrRelated"
+          },
+          {
+            "var": "officerOrAuditor"
+          },
+          {
+            "var": "liabilityToCompany"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "199A",
+      "provision_key": "v3:747d5cd3c9c3b918cc43b69986bdf46a23b8c34b0e58fdb10ce33bfe3f419b06",
+      "extractor_version": 5,
+      "excerpt_sha256": "004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor / subsection (1)"
+    },
+    {
+      "id": "corp_indemnity_liability_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed liabilities cannot be indemnified under subsection (2); legal costs are separately addressed.",
+      "boolean_inputs": [
+        "companyOrRelated",
+        "officerOrAuditor",
+        "legalCosts",
+        "owedToCompanyOrRelated",
+        "penaltyOrSpecifiedCompensation",
+        "owedToOther",
+        "goodFaith"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyOrRelated"
+          },
+          {
+            "var": "officerOrAuditor"
+          },
+          {
+            "not": {
+              "var": "legalCosts"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "owedToCompanyOrRelated"
+              },
+              {
+                "var": "penaltyOrSpecifiedCompensation"
+              },
+              {
+                "and": [
+                  {
+                    "var": "owedToOther"
+                  },
+                  {
+                    "not": {
+                      "var": "goodFaith"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "199A",
+      "provision_key": "v3:747d5cd3c9c3b918cc43b69986bdf46a23b8c34b0e58fdb10ce33bfe3f419b06",
+      "extractor_version": 5,
+      "excerpt_sha256": "004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor / subsection (2)"
+    },
+    {
+      "id": "corp_indemnity_costs_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified adverse outcomes bar indemnity for defence costs, subject to the investigation qualification in paragraph (c).",
+      "boolean_inputs": [
+        "companyOrRelated",
+        "officerOrAuditor",
+        "defenceCosts",
+        "foundNonIndemnifiableLiability",
+        "foundGuilty",
+        "asicOrLiquidatorOrderProceedings",
+        "groundsEstablished",
+        "investigationBeforeProceedings",
+        "reliefProceedings",
+        "reliefDenied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyOrRelated"
+          },
+          {
+            "var": "officerOrAuditor"
+          },
+          {
+            "var": "defenceCosts"
+          },
+          {
+            "or": [
+              {
+                "var": "foundNonIndemnifiableLiability"
+              },
+              {
+                "var": "foundGuilty"
+              },
+              {
+                "and": [
+                  {
+                    "var": "asicOrLiquidatorOrderProceedings"
+                  },
+                  {
+                    "var": "groundsEstablished"
+                  },
+                  {
+                    "not": {
+                      "var": "investigationBeforeProceedings"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "reliefProceedings"
+                  },
+                  {
+                    "var": "reliefDenied"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "199A",
+      "provision_key": "v3:747d5cd3c9c3b918cc43b69986bdf46a23b8c34b0e58fdb10ce33bfe3f419b06",
+      "extractor_version": 5,
+      "excerpt_sha256": "004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor / subsection (3)"
+    },
+    {
+      "id": "corp_indemnity_appeal_outcome",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The outcome for subsection (3) includes any appeal. This input records the required classification.",
+      "boolean_inputs": [
+        "outcomeIncludesAppeals"
+      ],
+      "formula": {
+        "var": "outcomeIncludesAppeals"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "199A",
+      "provision_key": "v3:747d5cd3c9c3b918cc43b69986bdf46a23b8c34b0e58fdb10ce33bfe3f419b06",
+      "extractor_version": 5,
+      "excerpt_sha256": "004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor / subsection (4)"
+    },
+    {
+      "id": "corp_insurance_premium_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The premium prohibition extends to interposed entities and excludes legal-cost liability.",
+      "boolean_inputs": [
+        "companyOrRelated",
+        "officerOrAuditorCurrentOrPast",
+        "legalCosts",
+        "wilfulBreachDuty",
+        "contravention182Or183",
+        "paysOrAgreesPremium"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyOrRelated"
+          },
+          {
+            "var": "officerOrAuditorCurrentOrPast"
+          },
+          {
+            "not": {
+              "var": "legalCosts"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "wilfulBreachDuty"
+              },
+              {
+                "var": "contravention182Or183"
+              }
+            ]
+          },
+          {
+            "var": "paysOrAgreesPremium"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "199B",
+      "provision_key": "v3:22b2eac9140ba869826491c443b43e14e356a4440b2ba6a5048998673cbb8892",
+      "extractor_version": 5,
+      "excerpt_sha256": "be85f162ffea5c4b545cfff7a2ab890080429feae4779b8682068d532468f6b4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199B Insurance premiums for certain liabilities of director, secretary, other officer or auditor / subsection (1)"
+    },
+    {
+      "id": "corp_insurance_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) is an offence of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "199B",
+      "provision_key": "v3:22b2eac9140ba869826491c443b43e14e356a4440b2ba6a5048998673cbb8892",
+      "extractor_version": 5,
+      "excerpt_sha256": "be85f162ffea5c4b545cfff7a2ab890080429feae4779b8682068d532468f6b4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199B Insurance premiums for certain liabilities of director, secretary, other officer or auditor / subsection (2)"
+    },
+    {
+      "id": "family_parenting_plan",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A parenting plan must meet subsection (1) and be free from threat, duress or coercion under (1A).",
+      "boolean_inputs": [
+        "written",
+        "betweenParents",
+        "signedByParents",
+        "dated",
+        "dealsWithListedMatter",
+        "freeOfCoercion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "betweenParents"
+          },
+          {
+            "var": "signedByParents"
+          },
+          {
+            "var": "dated"
+          },
+          {
+            "var": "dealsWithListedMatter"
+          },
+          {
+            "var": "freeOfCoercion"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "63C",
+      "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+      "extractor_version": 5,
+      "excerpt_sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (1)"
+    },
+    {
+      "id": "family_plan_free",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A plan must be made free of threat, duress and coercion.",
+      "boolean_inputs": [
+        "threat",
+        "duress",
+        "coercion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "threat"
+            }
+          },
+          {
+            "not": {
+              "var": "duress"
+            }
+          },
+          {
+            "not": {
+              "var": "coercion"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "63C",
+      "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+      "extractor_version": 5,
+      "excerpt_sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (1A)"
+    },
+    {
+      "id": "family_plan_major_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Allocation of responsibility for major long-term issues may be included without limiting paragraph (2)(c).",
+      "boolean_inputs": [
+        "allocatesResponsibilityForMajorIssue"
+      ],
+      "formula": {
+        "var": "allocatesResponsibilityForMajorIssue"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "63C",
+      "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+      "extractor_version": 5,
+      "excerpt_sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (2B)"
+    },
+    {
+      "id": "family_plan_communication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed communication methods are non-exhaustive.",
+      "boolean_inputs": [
+        "letter",
+        "telephone",
+        "email",
+        "otherElectronic",
+        "otherCommunication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "letter"
+          },
+          {
+            "var": "telephone"
+          },
+          {
+            "var": "email"
+          },
+          {
+            "var": "otherElectronic"
+          },
+          {
+            "var": "otherCommunication"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "63C",
+      "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+      "extractor_version": 5,
+      "excerpt_sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (2C)"
+    },
+    {
+      "id": "family_plan_not_excluded_by_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Location, timing, additional parties or other matters do not alone prevent a qualifying plan.",
+      "boolean_inputs": [
+        "planRequirementsMet"
+      ],
+      "formula": {
+        "var": "planRequirementsMet"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "63C",
+      "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+      "extractor_version": 5,
+      "excerpt_sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (3)"
+    },
+    {
+      "id": "family_plan_maintenance_provision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A provision dealing with maintenance under paragraph (2)(f) is a child maintenance provision.",
+      "boolean_inputs": [
+        "isParentingPlan",
+        "dealsWithChildMaintenance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isParentingPlan"
+          },
+          {
+            "var": "dealsWithChildMaintenance"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "63C",
+      "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+      "extractor_version": 5,
+      "excerpt_sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms / subsection (5)"
+    },
+    {
+      "id": "family_parenting_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under the Part dealing with a listed matter or changing a qualifying order is included, subject to the express exclusion.",
+      "boolean_inputs": [
+        "orderUnderPart",
+        "dealsWithListedMatter",
+        "changesQualifyingOrder",
+        "excludedSubdivisionOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderPart"
+          },
+          {
+            "or": [
+              {
+                "var": "dealsWithListedMatter"
+              },
+              {
+                "var": "changesQualifyingOrder"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "excludedSubdivisionOrder"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64B",
+      "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (1)"
+    },
+    {
+      "id": "family_order_major_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may deal with allocation of responsibility for major long-term issues.",
+      "boolean_inputs": [
+        "allocatesResponsibilityForMajorIssue"
+      ],
+      "formula": {
+        "var": "allocatesResponsibilityForMajorIssue"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64B",
+      "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (3)"
+    },
+    {
+      "id": "family_order_fdr",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may require consultation with a family dispute resolution practitioner for the stated purposes.",
+      "boolean_inputs": [
+        "consultFDRForDispute",
+        "consultFDRForAgreement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consultFDRForDispute"
+          },
+          {
+            "var": "consultFDRForAgreement"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64B",
+      "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (4A)"
+    },
+    {
+      "id": "family_child_maintenance_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "To the extent it deals with maintenance the parenting order is a child maintenance order. Other child support restrictions require separate assessment.",
+      "boolean_inputs": [
+        "isParentingOrder",
+        "dealsWithChildMaintenance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isParentingOrder"
+          },
+          {
+            "var": "dealsWithChildMaintenance"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64B",
+      "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (5)"
+    },
+    {
+      "id": "family_order_in_favour",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order of a listed kind is made in favour of the person concerned.",
+      "boolean_inputs": [
+        "providesLiveWith",
+        "providesSpendTime",
+        "providesCommunication",
+        "allocatesResponsibility",
+        "sharesResponsibility"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "providesLiveWith"
+          },
+          {
+            "var": "providesSpendTime"
+          },
+          {
+            "var": "providesCommunication"
+          },
+          {
+            "var": "allocatesResponsibility"
+          },
+          {
+            "var": "sharesResponsibility"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "64B",
+      "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bf9603e1257482709638d553c41ed3b1282fea221064ad2f962742641580382",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 5 — Parenting orders—what they are / section 64B Meaning of parenting order and related terms / subsection (6)"
+    },
+    {
+      "id": "migration_eligible_noncitizen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Eligibility under this subdivision has three alternative routes.",
+      "boolean_inputs": [
+        "immigrationCleared",
+        "prescribedClass",
+        "ministerDetermined"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "immigrationCleared"
+          },
+          {
+            "var": "prescribedClass"
+          },
+          {
+            "var": "ministerDetermined"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "72",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (1)"
+    },
+    {
+      "id": "migration_eligible_determination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may determine eligibility only on the listed conditions. Personal exercise is required by subsection (3).",
+      "boolean_inputs": [
+        "unlawfulOnEntry",
+        "validProtectionApplicationAfterArrival",
+        "detentionAfterApplicationOverSixMonths",
+        "noPrimaryDecision",
+        "ministerThinksPublicInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unlawfulOnEntry"
+          },
+          {
+            "var": "validProtectionApplicationAfterArrival"
+          },
+          {
+            "var": "detentionAfterApplicationOverSixMonths"
+          },
+          {
+            "var": "noPrimaryDecision"
+          },
+          {
+            "var": "ministerThinksPublicInterest"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "72",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (2)"
+    },
+    {
+      "id": "migration_personal_determination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only the Minister personally may exercise this power.",
+      "boolean_inputs": [
+        "determinationUnderParagraphC",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationUnderParagraphC"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "72",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (3)"
+    },
+    {
+      "id": "migration_statement_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A determination triggers the statement to each House setting out the determination and public-interest reasons.",
+      "boolean_inputs": [
+        "determinationUnderParagraphC"
+      ],
+      "formula": {
+        "var": "determinationUnderParagraphC"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "72",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (4)"
+    },
+    {
+      "id": "migration_statement_exclude_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statement must exclude the subject’s name and identifying information.",
+      "boolean_inputs": [
+        "identifiesSubject"
+      ],
+      "formula": {
+        "var": "identifiesSubject"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "72",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (5)"
+    },
+    {
+      "id": "migration_statement_exclude_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other connected persons’ identifying information is excluded where the Minister makes the specified public-interest assessment.",
+      "boolean_inputs": [
+        "identifiesOther",
+        "ministerThinksNotPublicInterestToPublish"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identifiesOther"
+          },
+          {
+            "var": "ministerThinksNotPublicInterestToPublish"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "72",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (5)"
+    },
+    {
+      "id": "migration_no_duty_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "There is no duty to consider making the determination, even on request.",
+      "boolean_inputs": [
+        "underParagraphC"
+      ],
+      "formula": {
+        "var": "underParagraphC"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "72",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (7)"
+    },
+    {
+      "id": "migration_bridging_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may grant a bridging visa when satisfied of the prescribed criteria for an eligible non-citizen.",
+      "boolean_inputs": [
+        "eligibleNoncitizen",
+        "ministerSatisfiedCriteria"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleNoncitizen"
+          },
+          {
+            "var": "ministerSatisfiedCriteria"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "73",
+      "provision_key": "v3:38c2a63b545d0b7b6be0bfde3fda76cb454a6fdf62c508d7397d068feb14bf6b",
+      "extractor_version": 5,
+      "excerpt_sha256": "2c46cc262173aaee755662b7d34e1127ebba62259d765e279d3ef81f7eb563f2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 73 Bridging visas"
+    },
+    {
+      "id": "migration_further_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (2), an eligible detained non-citizen may apply again after refusal.",
+      "boolean_inputs": [
+        "eligibleNoncitizen",
+        "inDetention",
+        "bridgingApplication",
+        "refused"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleNoncitizen"
+          },
+          {
+            "var": "inDetention"
+          },
+          {
+            "var": "bridgingApplication"
+          },
+          {
+            "var": "refused"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "74",
+      "provision_key": "v3:3e43ea132ef4eeaf4d1edd75d6e6e61427bef702eace4f45a13a7fcce99a40c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e751f8e7224a10c489693acb3ea01446caad05e787bf7a7d1fee28c751c87dba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 74 Further applications for bridging visa / subsection (1)"
+    },
+    {
+      "id": "migration_further_application_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unless prescribed circumstances apply, the further application cannot be made earlier than 30 days after the relevant event.",
+      "boolean_inputs": [
+        "prescribedCircumstances",
+        "reviewApplied",
+        "thirtyDaysAfterRefusal",
+        "thirtyDaysAfterFinalDetermination"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "prescribedCircumstances"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "reviewApplied"
+                    }
+                  },
+                  {
+                    "var": "thirtyDaysAfterRefusal"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "reviewApplied"
+                  },
+                  {
+                    "var": "thirtyDaysAfterFinalDetermination"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "74",
+      "provision_key": "v3:3e43ea132ef4eeaf4d1edd75d6e6e61427bef702eace4f45a13a7fcce99a40c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e751f8e7224a10c489693acb3ea01446caad05e787bf7a7d1fee28c751c87dba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 74 Further applications for bridging visa / subsection (2)"
+    },
+    {
+      "id": "migration_deemed_bridging",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The visa is deemed granted at the end of the prescribed period when the conditions hold.",
+      "boolean_inputs": [
+        "eligibleNoncitizen",
+        "inDetention",
+        "prescribedClassApplication",
+        "periodEnded",
+        "noGrantOrRefusalWithinPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleNoncitizen"
+          },
+          {
+            "var": "inDetention"
+          },
+          {
+            "var": "prescribedClassApplication"
+          },
+          {
+            "var": "periodEnded"
+          },
+          {
+            "var": "noGrantOrRefusalWithinPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "75",
+      "provision_key": "v3:c383fc228a07297c5dbfe13eb251b88ec541ffd93e42f0ca40c65236787965c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "098276287db41d9d6499aabdba92c990b9ec3dc662bc557a2984805f650ef615",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 75 When eligible non ‑ citizen in immigration detention granted visa / subsection (1)"
+    },
+    {
+      "id": "migration_extend_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The period may be extended for the particular application by agreement.",
+      "boolean_inputs": [
+        "applicantAgrees",
+        "ministerAgrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicantAgrees"
+          },
+          {
+            "var": "ministerAgrees"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "75",
+      "provision_key": "v3:c383fc228a07297c5dbfe13eb251b88ec541ffd93e42f0ca40c65236787965c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "098276287db41d9d6499aabdba92c990b9ec3dc662bc557a2984805f650ef615",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 75 When eligible non ‑ citizen in immigration detention granted visa / subsection (2)"
+    },
+    {
+      "id": "migration_bridging_no_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Holding a bridging visa does not prevent or affect an application for, or grant of, another visa class.",
+      "boolean_inputs": [
+        "holdsBridgingVisa",
+        "otherVisaClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holdsBridgingVisa"
+          },
+          {
+            "var": "otherVisaClass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "76",
+      "provision_key": "v3:b9cf59c499773fb161646bb14657c3a50d88a4e66d169a3d26a75627f89df5c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "10f0be346be6db8b35a6fcd7d9b91561e23d03a52b17f957df039abd3dfe556e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 76 Bridging visa not affect visa applications / subsection (1)"
+    },
+    {
+      "id": "migration_bridging_not_held_for_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Holding a bridging visa is not taken to be holding a visa for an application for another class.",
+      "boolean_inputs": [
+        "holdsBridgingVisa",
+        "applicationOtherClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "holdsBridgingVisa"
+          },
+          {
+            "var": "applicationOtherClass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "76",
+      "provision_key": "v3:b9cf59c499773fb161646bb14657c3a50d88a4e66d169a3d26a75627f89df5c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "10f0be346be6db8b35a6fcd7d9b91561e23d03a52b17f957df039abd3dfe556e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 76 Bridging visa not affect visa applications / subsection (2)"
+    },
+    {
+      "id": "migration_visa_held_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-citizen holds a visa at all times during its visa period for the purposes of the Act.",
+      "boolean_inputs": [
+        "withinVisaPeriod"
+      ],
+      "formula": {
+        "var": "withinVisaPeriod"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "77",
+      "provision_key": "v3:08d09e78c0175026241955ade577acbbbf50e36543738d638a508c34ef96bfe4",
+      "extractor_version": 5,
+      "excerpt_sha256": "be485719eba0d36a3b564fe641770cf6fa6ec4df2d84353c86f945656c303d00",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 77 Visas held during visa period"
+    },
+    {
+      "id": "migration_statement_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A statement must be laid before each House within 15 sitting days of that House after the applicable 1 July or 1 January anchor. The anchor depends on the half-year of determination.",
+      "boolean_inputs": [
+        "afterRelevantAnchor",
+        "withinFifteenSittingDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterRelevantAnchor"
+          },
+          {
+            "var": "withinFifteenSittingDays"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "72",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (6)"
     }
   ]
 }

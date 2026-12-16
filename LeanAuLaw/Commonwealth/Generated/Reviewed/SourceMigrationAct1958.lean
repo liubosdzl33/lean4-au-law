@@ -830,6 +830,315 @@ theorem migration_no_further_action_depends_on_compliesWithAA_AB_andThisSubdivis
 theorem migration_no_further_action_rejecting_assignment :
     migration_no_further_action false = false := rfl
 
+/- Reviewed on 2026-12-17. Eligibility under this subdivision has three alternative routes.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa. -/
+def migration_eligible_noncitizen (immigrationCleared prescribedClass ministerDetermined : Bool) : Bool :=
+  (immigrationCleared || prescribedClass || ministerDetermined)
+theorem migration_eligible_noncitizen_satisfying_assignment :
+    migration_eligible_noncitizen false false true = true := rfl
+theorem migration_eligible_noncitizen_depends_on_immigrationCleared :
+    (migration_eligible_noncitizen false false false = false) ∧
+      migration_eligible_noncitizen true false false = true := by constructor <;> rfl
+theorem migration_eligible_noncitizen_depends_on_prescribedClass :
+    (migration_eligible_noncitizen false false false = false) ∧
+      migration_eligible_noncitizen false true false = true := by constructor <;> rfl
+theorem migration_eligible_noncitizen_depends_on_ministerDetermined :
+    (migration_eligible_noncitizen false false false = false) ∧
+      migration_eligible_noncitizen false false true = true := by constructor <;> rfl
+theorem migration_eligible_noncitizen_rejecting_assignment :
+    migration_eligible_noncitizen false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may determine eligibility only on the listed conditions. Personal exercise is required by subsection (3).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa. -/
+def migration_eligible_determination (unlawfulOnEntry validProtectionApplicationAfterArrival detentionAfterApplicationOverSixMonths noPrimaryDecision ministerThinksPublicInterest : Bool) : Bool :=
+  (unlawfulOnEntry && validProtectionApplicationAfterArrival && detentionAfterApplicationOverSixMonths && noPrimaryDecision && ministerThinksPublicInterest)
+theorem migration_eligible_determination_satisfying_assignment :
+    migration_eligible_determination true true true true true = true := rfl
+theorem migration_eligible_determination_depends_on_unlawfulOnEntry :
+    (migration_eligible_determination false true true true true = false) ∧
+      migration_eligible_determination true true true true true = true := by constructor <;> rfl
+theorem migration_eligible_determination_depends_on_validProtectionApplicationAfterArrival :
+    (migration_eligible_determination true false true true true = false) ∧
+      migration_eligible_determination true true true true true = true := by constructor <;> rfl
+theorem migration_eligible_determination_depends_on_detentionAfterApplicationOverSixMonths :
+    (migration_eligible_determination true true false true true = false) ∧
+      migration_eligible_determination true true true true true = true := by constructor <;> rfl
+theorem migration_eligible_determination_depends_on_noPrimaryDecision :
+    (migration_eligible_determination true true true false true = false) ∧
+      migration_eligible_determination true true true true true = true := by constructor <;> rfl
+theorem migration_eligible_determination_depends_on_ministerThinksPublicInterest :
+    (migration_eligible_determination true true true true false = false) ∧
+      migration_eligible_determination true true true true true = true := by constructor <;> rfl
+theorem migration_eligible_determination_rejecting_assignment :
+    migration_eligible_determination false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Only the Minister personally may exercise this power.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa. -/
+def migration_personal_determination (determinationUnderParagraphC ministerPersonally : Bool) : Bool :=
+  (determinationUnderParagraphC && ministerPersonally)
+theorem migration_personal_determination_satisfying_assignment :
+    migration_personal_determination true true = true := rfl
+theorem migration_personal_determination_depends_on_determinationUnderParagraphC :
+    (migration_personal_determination false true = false) ∧
+      migration_personal_determination true true = true := by constructor <;> rfl
+theorem migration_personal_determination_depends_on_ministerPersonally :
+    (migration_personal_determination true false = false) ∧
+      migration_personal_determination true true = true := by constructor <;> rfl
+theorem migration_personal_determination_rejecting_assignment :
+    migration_personal_determination false false = false := rfl
+
+/- Reviewed on 2026-12-17. A determination triggers the statement to each House setting out the determination and public-interest reasons.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa. -/
+def migration_statement_required (determinationUnderParagraphC : Bool) : Bool :=
+  determinationUnderParagraphC
+theorem migration_statement_required_satisfying_assignment :
+    migration_statement_required true = true := rfl
+theorem migration_statement_required_depends_on_determinationUnderParagraphC :
+    (migration_statement_required false = false) ∧
+      migration_statement_required true = true := by constructor <;> rfl
+theorem migration_statement_required_rejecting_assignment :
+    migration_statement_required false = false := rfl
+
+/- Reviewed on 2026-12-17. The statement must exclude the subject’s name and identifying information.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa. -/
+def migration_statement_exclude_subject (identifiesSubject : Bool) : Bool :=
+  identifiesSubject
+theorem migration_statement_exclude_subject_satisfying_assignment :
+    migration_statement_exclude_subject true = true := rfl
+theorem migration_statement_exclude_subject_depends_on_identifiesSubject :
+    (migration_statement_exclude_subject false = false) ∧
+      migration_statement_exclude_subject true = true := by constructor <;> rfl
+theorem migration_statement_exclude_subject_rejecting_assignment :
+    migration_statement_exclude_subject false = false := rfl
+
+/- Reviewed on 2026-12-17. Other connected persons’ identifying information is excluded where the Minister makes the specified public-interest assessment.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa. -/
+def migration_statement_exclude_other (identifiesOther ministerThinksNotPublicInterestToPublish : Bool) : Bool :=
+  (identifiesOther && ministerThinksNotPublicInterestToPublish)
+theorem migration_statement_exclude_other_satisfying_assignment :
+    migration_statement_exclude_other true true = true := rfl
+theorem migration_statement_exclude_other_depends_on_identifiesOther :
+    (migration_statement_exclude_other false true = false) ∧
+      migration_statement_exclude_other true true = true := by constructor <;> rfl
+theorem migration_statement_exclude_other_depends_on_ministerThinksNotPublicInterestToPublish :
+    (migration_statement_exclude_other true false = false) ∧
+      migration_statement_exclude_other true true = true := by constructor <;> rfl
+theorem migration_statement_exclude_other_rejecting_assignment :
+    migration_statement_exclude_other false false = false := rfl
+
+/- Reviewed on 2026-12-17. There is no duty to consider making the determination, even on request.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa. -/
+def migration_no_duty_consider (underParagraphC : Bool) : Bool :=
+  underParagraphC
+theorem migration_no_duty_consider_satisfying_assignment :
+    migration_no_duty_consider true = true := rfl
+theorem migration_no_duty_consider_depends_on_underParagraphC :
+    (migration_no_duty_consider false = false) ∧
+      migration_no_duty_consider true = true := by constructor <;> rfl
+theorem migration_no_duty_consider_rejecting_assignment :
+    migration_no_duty_consider false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may grant a bridging visa when satisfied of the prescribed criteria for an eligible non-citizen.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 73 Bridging visas.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 2c46cc262173aaee755662b7d34e1127ebba62259d765e279d3ef81f7eb563f2. -/
+def migration_bridging_grant (eligibleNoncitizen ministerSatisfiedCriteria : Bool) : Bool :=
+  (eligibleNoncitizen && ministerSatisfiedCriteria)
+theorem migration_bridging_grant_satisfying_assignment :
+    migration_bridging_grant true true = true := rfl
+theorem migration_bridging_grant_depends_on_eligibleNoncitizen :
+    (migration_bridging_grant false true = false) ∧
+      migration_bridging_grant true true = true := by constructor <;> rfl
+theorem migration_bridging_grant_depends_on_ministerSatisfiedCriteria :
+    (migration_bridging_grant true false = false) ∧
+      migration_bridging_grant true true = true := by constructor <;> rfl
+theorem migration_bridging_grant_rejecting_assignment :
+    migration_bridging_grant false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subject to subsection (2), an eligible detained non-citizen may apply again after refusal.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 74 Further applications for bridging visa / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e751f8e7224a10c489693acb3ea01446caad05e787bf7a7d1fee28c751c87dba. -/
+def migration_further_application (eligibleNoncitizen inDetention bridgingApplication refused : Bool) : Bool :=
+  (eligibleNoncitizen && inDetention && bridgingApplication && refused)
+theorem migration_further_application_satisfying_assignment :
+    migration_further_application true true true true = true := rfl
+theorem migration_further_application_depends_on_eligibleNoncitizen :
+    (migration_further_application false true true true = false) ∧
+      migration_further_application true true true true = true := by constructor <;> rfl
+theorem migration_further_application_depends_on_inDetention :
+    (migration_further_application true false true true = false) ∧
+      migration_further_application true true true true = true := by constructor <;> rfl
+theorem migration_further_application_depends_on_bridgingApplication :
+    (migration_further_application true true false true = false) ∧
+      migration_further_application true true true true = true := by constructor <;> rfl
+theorem migration_further_application_depends_on_refused :
+    (migration_further_application true true true false = false) ∧
+      migration_further_application true true true true = true := by constructor <;> rfl
+theorem migration_further_application_rejecting_assignment :
+    migration_further_application false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Unless prescribed circumstances apply, the further application cannot be made earlier than 30 days after the relevant event.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 74 Further applications for bridging visa / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e751f8e7224a10c489693acb3ea01446caad05e787bf7a7d1fee28c751c87dba. -/
+def migration_further_application_time (prescribedCircumstances reviewApplied thirtyDaysAfterRefusal thirtyDaysAfterFinalDetermination : Bool) : Bool :=
+  (prescribedCircumstances || (((!reviewApplied) && thirtyDaysAfterRefusal) || (reviewApplied && thirtyDaysAfterFinalDetermination)))
+theorem migration_further_application_time_satisfying_assignment :
+    migration_further_application_time false false true false = true := rfl
+theorem migration_further_application_time_depends_on_prescribedCircumstances :
+    (migration_further_application_time false false false false = false) ∧
+      migration_further_application_time true false false false = true := by constructor <;> rfl
+theorem migration_further_application_time_depends_on_reviewApplied :
+    (migration_further_application_time false false false true = false) ∧
+      migration_further_application_time false true false true = true := by constructor <;> rfl
+theorem migration_further_application_time_depends_on_thirtyDaysAfterRefusal :
+    (migration_further_application_time false false false false = false) ∧
+      migration_further_application_time false false true false = true := by constructor <;> rfl
+theorem migration_further_application_time_depends_on_thirtyDaysAfterFinalDetermination :
+    (migration_further_application_time false true false false = false) ∧
+      migration_further_application_time false true false true = true := by constructor <;> rfl
+theorem migration_further_application_time_rejecting_assignment :
+    migration_further_application_time false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The visa is deemed granted at the end of the prescribed period when the conditions hold.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 75 When eligible non ‑ citizen in immigration detention granted visa / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 098276287db41d9d6499aabdba92c990b9ec3dc662bc557a2984805f650ef615. -/
+def migration_deemed_bridging (eligibleNoncitizen inDetention prescribedClassApplication periodEnded noGrantOrRefusalWithinPeriod : Bool) : Bool :=
+  (eligibleNoncitizen && inDetention && prescribedClassApplication && periodEnded && noGrantOrRefusalWithinPeriod)
+theorem migration_deemed_bridging_satisfying_assignment :
+    migration_deemed_bridging true true true true true = true := rfl
+theorem migration_deemed_bridging_depends_on_eligibleNoncitizen :
+    (migration_deemed_bridging false true true true true = false) ∧
+      migration_deemed_bridging true true true true true = true := by constructor <;> rfl
+theorem migration_deemed_bridging_depends_on_inDetention :
+    (migration_deemed_bridging true false true true true = false) ∧
+      migration_deemed_bridging true true true true true = true := by constructor <;> rfl
+theorem migration_deemed_bridging_depends_on_prescribedClassApplication :
+    (migration_deemed_bridging true true false true true = false) ∧
+      migration_deemed_bridging true true true true true = true := by constructor <;> rfl
+theorem migration_deemed_bridging_depends_on_periodEnded :
+    (migration_deemed_bridging true true true false true = false) ∧
+      migration_deemed_bridging true true true true true = true := by constructor <;> rfl
+theorem migration_deemed_bridging_depends_on_noGrantOrRefusalWithinPeriod :
+    (migration_deemed_bridging true true true true false = false) ∧
+      migration_deemed_bridging true true true true true = true := by constructor <;> rfl
+theorem migration_deemed_bridging_rejecting_assignment :
+    migration_deemed_bridging false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The period may be extended for the particular application by agreement.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 75 When eligible non ‑ citizen in immigration detention granted visa / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 098276287db41d9d6499aabdba92c990b9ec3dc662bc557a2984805f650ef615. -/
+def migration_extend_period (applicantAgrees ministerAgrees : Bool) : Bool :=
+  (applicantAgrees && ministerAgrees)
+theorem migration_extend_period_satisfying_assignment :
+    migration_extend_period true true = true := rfl
+theorem migration_extend_period_depends_on_applicantAgrees :
+    (migration_extend_period false true = false) ∧
+      migration_extend_period true true = true := by constructor <;> rfl
+theorem migration_extend_period_depends_on_ministerAgrees :
+    (migration_extend_period true false = false) ∧
+      migration_extend_period true true = true := by constructor <;> rfl
+theorem migration_extend_period_rejecting_assignment :
+    migration_extend_period false false = false := rfl
+
+/- Reviewed on 2026-12-17. Holding a bridging visa does not prevent or affect an application for, or grant of, another visa class.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 76 Bridging visa not affect visa applications / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 10f0be346be6db8b35a6fcd7d9b91561e23d03a52b17f957df039abd3dfe556e. -/
+def migration_bridging_no_bar (holdsBridgingVisa otherVisaClass : Bool) : Bool :=
+  (holdsBridgingVisa && otherVisaClass)
+theorem migration_bridging_no_bar_satisfying_assignment :
+    migration_bridging_no_bar true true = true := rfl
+theorem migration_bridging_no_bar_depends_on_holdsBridgingVisa :
+    (migration_bridging_no_bar false true = false) ∧
+      migration_bridging_no_bar true true = true := by constructor <;> rfl
+theorem migration_bridging_no_bar_depends_on_otherVisaClass :
+    (migration_bridging_no_bar true false = false) ∧
+      migration_bridging_no_bar true true = true := by constructor <;> rfl
+theorem migration_bridging_no_bar_rejecting_assignment :
+    migration_bridging_no_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. Holding a bridging visa is not taken to be holding a visa for an application for another class.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 76 Bridging visa not affect visa applications / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 10f0be346be6db8b35a6fcd7d9b91561e23d03a52b17f957df039abd3dfe556e. -/
+def migration_bridging_not_held_for_application (holdsBridgingVisa applicationOtherClass : Bool) : Bool :=
+  (holdsBridgingVisa && applicationOtherClass)
+theorem migration_bridging_not_held_for_application_satisfying_assignment :
+    migration_bridging_not_held_for_application true true = true := rfl
+theorem migration_bridging_not_held_for_application_depends_on_holdsBridgingVisa :
+    (migration_bridging_not_held_for_application false true = false) ∧
+      migration_bridging_not_held_for_application true true = true := by constructor <;> rfl
+theorem migration_bridging_not_held_for_application_depends_on_applicationOtherClass :
+    (migration_bridging_not_held_for_application true false = false) ∧
+      migration_bridging_not_held_for_application true true = true := by constructor <;> rfl
+theorem migration_bridging_not_held_for_application_rejecting_assignment :
+    migration_bridging_not_held_for_application false false = false := rfl
+
+/- Reviewed on 2026-12-17. A non-citizen holds a visa at all times during its visa period for the purposes of the Act.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 77 Visas held during visa period.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: be485719eba0d36a3b564fe641770cf6fa6ec4df2d84353c86f945656c303d00. -/
+def migration_visa_held_period (withinVisaPeriod : Bool) : Bool :=
+  withinVisaPeriod
+theorem migration_visa_held_period_satisfying_assignment :
+    migration_visa_held_period true = true := rfl
+theorem migration_visa_held_period_depends_on_withinVisaPeriod :
+    (migration_visa_held_period false = false) ∧
+      migration_visa_held_period true = true := by constructor <;> rfl
+theorem migration_visa_held_period_rejecting_assignment :
+    migration_visa_held_period false = false := rfl
+
+/- Reviewed on 2026-12-17. A statement must be laid before each House within 15 sitting days of that House after the applicable 1 July or 1 January anchor. The anchor depends on the half-year of determination.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AF — Bridging visas / section 72 Interpretation / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 5e9f3f2c7446a635463a3f3426695bf514c8e9abcea8b94adb24c120173e0bfa. -/
+def migration_statement_deadline (afterRelevantAnchor withinFifteenSittingDays : Bool) : Bool :=
+  (afterRelevantAnchor && withinFifteenSittingDays)
+theorem migration_statement_deadline_satisfying_assignment :
+    migration_statement_deadline true true = true := rfl
+theorem migration_statement_deadline_depends_on_afterRelevantAnchor :
+    (migration_statement_deadline false true = false) ∧
+      migration_statement_deadline true true = true := by constructor <;> rfl
+theorem migration_statement_deadline_depends_on_withinFifteenSittingDays :
+    (migration_statement_deadline true false = false) ∧
+      migration_statement_deadline true true = true := by constructor <;> rfl
+theorem migration_statement_deadline_rejecting_assignment :
+    migration_statement_deadline false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -1373,5 +1682,197 @@ theorem migration_no_further_action_input_assignments_are_distinct : (booleanAss
 theorem migration_no_further_action_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem migration_no_further_action_truth_table_true_count : booleanTrueCount migration_no_further_action_truth_table = 1 := by decide
 theorem migration_no_further_action_truth_table_false_count : booleanFalseCount migration_no_further_action_truth_table = 1 := by decide
+
+def migration_eligible_noncitizen_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [immigrationCleared, prescribedClass, ministerDetermined] =>
+        migration_eligible_noncitizen immigrationCleared prescribedClass ministerDetermined
+    | _ => false)
+theorem migration_eligible_noncitizen_truth_table_row_count : migration_eligible_noncitizen_truth_table.length = 8 := by simp [migration_eligible_noncitizen_truth_table, booleanAssignments_length]
+theorem migration_eligible_noncitizen_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_eligible_noncitizen_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_eligible_noncitizen_truth_table_true_count : booleanTrueCount migration_eligible_noncitizen_truth_table = 7 := by decide
+theorem migration_eligible_noncitizen_truth_table_false_count : booleanFalseCount migration_eligible_noncitizen_truth_table = 1 := by decide
+
+def migration_eligible_determination_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [unlawfulOnEntry, validProtectionApplicationAfterArrival, detentionAfterApplicationOverSixMonths, noPrimaryDecision, ministerThinksPublicInterest] =>
+        migration_eligible_determination unlawfulOnEntry validProtectionApplicationAfterArrival detentionAfterApplicationOverSixMonths noPrimaryDecision ministerThinksPublicInterest
+    | _ => false)
+theorem migration_eligible_determination_truth_table_row_count : migration_eligible_determination_truth_table.length = 32 := by simp [migration_eligible_determination_truth_table, booleanAssignments_length]
+theorem migration_eligible_determination_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_eligible_determination_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_eligible_determination_truth_table_true_count : booleanTrueCount migration_eligible_determination_truth_table = 1 := by decide
+theorem migration_eligible_determination_truth_table_false_count : booleanFalseCount migration_eligible_determination_truth_table = 31 := by decide
+
+def migration_personal_determination_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determinationUnderParagraphC, ministerPersonally] =>
+        migration_personal_determination determinationUnderParagraphC ministerPersonally
+    | _ => false)
+theorem migration_personal_determination_truth_table_row_count : migration_personal_determination_truth_table.length = 4 := by simp [migration_personal_determination_truth_table, booleanAssignments_length]
+theorem migration_personal_determination_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_personal_determination_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_personal_determination_truth_table_true_count : booleanTrueCount migration_personal_determination_truth_table = 1 := by decide
+theorem migration_personal_determination_truth_table_false_count : booleanFalseCount migration_personal_determination_truth_table = 3 := by decide
+
+def migration_statement_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationUnderParagraphC] =>
+        migration_statement_required determinationUnderParagraphC
+    | _ => false)
+theorem migration_statement_required_truth_table_row_count : migration_statement_required_truth_table.length = 2 := by simp [migration_statement_required_truth_table, booleanAssignments_length]
+theorem migration_statement_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_statement_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_statement_required_truth_table_true_count : booleanTrueCount migration_statement_required_truth_table = 1 := by decide
+theorem migration_statement_required_truth_table_false_count : booleanFalseCount migration_statement_required_truth_table = 1 := by decide
+
+def migration_statement_exclude_subject_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [identifiesSubject] =>
+        migration_statement_exclude_subject identifiesSubject
+    | _ => false)
+theorem migration_statement_exclude_subject_truth_table_row_count : migration_statement_exclude_subject_truth_table.length = 2 := by simp [migration_statement_exclude_subject_truth_table, booleanAssignments_length]
+theorem migration_statement_exclude_subject_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_statement_exclude_subject_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_statement_exclude_subject_truth_table_true_count : booleanTrueCount migration_statement_exclude_subject_truth_table = 1 := by decide
+theorem migration_statement_exclude_subject_truth_table_false_count : booleanFalseCount migration_statement_exclude_subject_truth_table = 1 := by decide
+
+def migration_statement_exclude_other_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [identifiesOther, ministerThinksNotPublicInterestToPublish] =>
+        migration_statement_exclude_other identifiesOther ministerThinksNotPublicInterestToPublish
+    | _ => false)
+theorem migration_statement_exclude_other_truth_table_row_count : migration_statement_exclude_other_truth_table.length = 4 := by simp [migration_statement_exclude_other_truth_table, booleanAssignments_length]
+theorem migration_statement_exclude_other_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_statement_exclude_other_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_statement_exclude_other_truth_table_true_count : booleanTrueCount migration_statement_exclude_other_truth_table = 1 := by decide
+theorem migration_statement_exclude_other_truth_table_false_count : booleanFalseCount migration_statement_exclude_other_truth_table = 3 := by decide
+
+def migration_no_duty_consider_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [underParagraphC] =>
+        migration_no_duty_consider underParagraphC
+    | _ => false)
+theorem migration_no_duty_consider_truth_table_row_count : migration_no_duty_consider_truth_table.length = 2 := by simp [migration_no_duty_consider_truth_table, booleanAssignments_length]
+theorem migration_no_duty_consider_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_no_duty_consider_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_no_duty_consider_truth_table_true_count : booleanTrueCount migration_no_duty_consider_truth_table = 1 := by decide
+theorem migration_no_duty_consider_truth_table_false_count : booleanFalseCount migration_no_duty_consider_truth_table = 1 := by decide
+
+def migration_bridging_grant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [eligibleNoncitizen, ministerSatisfiedCriteria] =>
+        migration_bridging_grant eligibleNoncitizen ministerSatisfiedCriteria
+    | _ => false)
+theorem migration_bridging_grant_truth_table_row_count : migration_bridging_grant_truth_table.length = 4 := by simp [migration_bridging_grant_truth_table, booleanAssignments_length]
+theorem migration_bridging_grant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_bridging_grant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_bridging_grant_truth_table_true_count : booleanTrueCount migration_bridging_grant_truth_table = 1 := by decide
+theorem migration_bridging_grant_truth_table_false_count : booleanFalseCount migration_bridging_grant_truth_table = 3 := by decide
+
+def migration_further_application_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [eligibleNoncitizen, inDetention, bridgingApplication, refused] =>
+        migration_further_application eligibleNoncitizen inDetention bridgingApplication refused
+    | _ => false)
+theorem migration_further_application_truth_table_row_count : migration_further_application_truth_table.length = 16 := by simp [migration_further_application_truth_table, booleanAssignments_length]
+theorem migration_further_application_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_further_application_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_further_application_truth_table_true_count : booleanTrueCount migration_further_application_truth_table = 1 := by decide
+theorem migration_further_application_truth_table_false_count : booleanFalseCount migration_further_application_truth_table = 15 := by decide
+
+def migration_further_application_time_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [prescribedCircumstances, reviewApplied, thirtyDaysAfterRefusal, thirtyDaysAfterFinalDetermination] =>
+        migration_further_application_time prescribedCircumstances reviewApplied thirtyDaysAfterRefusal thirtyDaysAfterFinalDetermination
+    | _ => false)
+theorem migration_further_application_time_truth_table_row_count : migration_further_application_time_truth_table.length = 16 := by simp [migration_further_application_time_truth_table, booleanAssignments_length]
+theorem migration_further_application_time_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_further_application_time_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_further_application_time_truth_table_true_count : booleanTrueCount migration_further_application_time_truth_table = 12 := by decide
+theorem migration_further_application_time_truth_table_false_count : booleanFalseCount migration_further_application_time_truth_table = 4 := by decide
+
+def migration_deemed_bridging_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [eligibleNoncitizen, inDetention, prescribedClassApplication, periodEnded, noGrantOrRefusalWithinPeriod] =>
+        migration_deemed_bridging eligibleNoncitizen inDetention prescribedClassApplication periodEnded noGrantOrRefusalWithinPeriod
+    | _ => false)
+theorem migration_deemed_bridging_truth_table_row_count : migration_deemed_bridging_truth_table.length = 32 := by simp [migration_deemed_bridging_truth_table, booleanAssignments_length]
+theorem migration_deemed_bridging_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_deemed_bridging_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_deemed_bridging_truth_table_true_count : booleanTrueCount migration_deemed_bridging_truth_table = 1 := by decide
+theorem migration_deemed_bridging_truth_table_false_count : booleanFalseCount migration_deemed_bridging_truth_table = 31 := by decide
+
+def migration_extend_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [applicantAgrees, ministerAgrees] =>
+        migration_extend_period applicantAgrees ministerAgrees
+    | _ => false)
+theorem migration_extend_period_truth_table_row_count : migration_extend_period_truth_table.length = 4 := by simp [migration_extend_period_truth_table, booleanAssignments_length]
+theorem migration_extend_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_extend_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_extend_period_truth_table_true_count : booleanTrueCount migration_extend_period_truth_table = 1 := by decide
+theorem migration_extend_period_truth_table_false_count : booleanFalseCount migration_extend_period_truth_table = 3 := by decide
+
+def migration_bridging_no_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [holdsBridgingVisa, otherVisaClass] =>
+        migration_bridging_no_bar holdsBridgingVisa otherVisaClass
+    | _ => false)
+theorem migration_bridging_no_bar_truth_table_row_count : migration_bridging_no_bar_truth_table.length = 4 := by simp [migration_bridging_no_bar_truth_table, booleanAssignments_length]
+theorem migration_bridging_no_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_bridging_no_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_bridging_no_bar_truth_table_true_count : booleanTrueCount migration_bridging_no_bar_truth_table = 1 := by decide
+theorem migration_bridging_no_bar_truth_table_false_count : booleanFalseCount migration_bridging_no_bar_truth_table = 3 := by decide
+
+def migration_bridging_not_held_for_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [holdsBridgingVisa, applicationOtherClass] =>
+        migration_bridging_not_held_for_application holdsBridgingVisa applicationOtherClass
+    | _ => false)
+theorem migration_bridging_not_held_for_application_truth_table_row_count : migration_bridging_not_held_for_application_truth_table.length = 4 := by simp [migration_bridging_not_held_for_application_truth_table, booleanAssignments_length]
+theorem migration_bridging_not_held_for_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_bridging_not_held_for_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_bridging_not_held_for_application_truth_table_true_count : booleanTrueCount migration_bridging_not_held_for_application_truth_table = 1 := by decide
+theorem migration_bridging_not_held_for_application_truth_table_false_count : booleanFalseCount migration_bridging_not_held_for_application_truth_table = 3 := by decide
+
+def migration_visa_held_period_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [withinVisaPeriod] =>
+        migration_visa_held_period withinVisaPeriod
+    | _ => false)
+theorem migration_visa_held_period_truth_table_row_count : migration_visa_held_period_truth_table.length = 2 := by simp [migration_visa_held_period_truth_table, booleanAssignments_length]
+theorem migration_visa_held_period_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_visa_held_period_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_visa_held_period_truth_table_true_count : booleanTrueCount migration_visa_held_period_truth_table = 1 := by decide
+theorem migration_visa_held_period_truth_table_false_count : booleanFalseCount migration_visa_held_period_truth_table = 1 := by decide
+
+def migration_statement_deadline_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [afterRelevantAnchor, withinFifteenSittingDays] =>
+        migration_statement_deadline afterRelevantAnchor withinFifteenSittingDays
+    | _ => false)
+theorem migration_statement_deadline_truth_table_row_count : migration_statement_deadline_truth_table.length = 4 := by simp [migration_statement_deadline_truth_table, booleanAssignments_length]
+theorem migration_statement_deadline_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_statement_deadline_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_statement_deadline_truth_table_true_count : booleanTrueCount migration_statement_deadline_truth_table = 1 := by decide
+theorem migration_statement_deadline_truth_table_false_count : booleanFalseCount migration_statement_deadline_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

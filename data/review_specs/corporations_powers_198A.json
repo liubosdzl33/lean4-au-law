@@ -1,0 +1,68 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "198A",
+  "provision_key": "v3:9cde848a00854e7a9875c62995eb303319e39bd1d4115a3f39f6eb767427edac",
+  "provision_sha256": "e1a07b0f2e7c5a9e8e8ea923fcd3c4f432c42296295eaf40d1522e817beef904",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "198A": {
+      "start": 0,
+      "end": 560,
+      "sha256": "e1a07b0f2e7c5a9e8e8ea923fcd3c4f432c42296295eaf40d1522e817beef904"
+    },
+    "198A(1)": {
+      "start": 62,
+      "end": 290,
+      "sha256": "e7d7c355fdcea139ef3e53ff31fdc8aa8c4c34502aa8214492a7dc8c855f37e3"
+    },
+    "198A(2)": {
+      "start": 290,
+      "end": 560,
+      "sha256": "f0a648e792b42304271bd943d484991bf5fa13d4689d496734641766348f53f8"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_management_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ruleApplies"
+      ],
+      "formula": {
+        "var": "ruleApplies"
+      },
+      "review_note": "Under the replaceable rule, business is managed by or under the directors’ direction.",
+      "passage_ids": [
+        "198A(1)"
+      ]
+    },
+    {
+      "id": "corp_director_company_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ruleApplies",
+        "reservedToGeneralMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "not": {
+              "var": "reservedToGeneralMeeting"
+            }
+          }
+        ]
+      },
+      "review_note": "Directors may exercise company powers except those reserved to the company in general meeting by the Act or constitution.",
+      "passage_ids": [
+        "198A(2)"
+      ]
+    }
+  ]
+}

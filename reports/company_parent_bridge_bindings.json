@@ -1,0 +1,1621 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/company_parent_bridge/power.json",
+      "candidate_sha256": "35bc09ebe4b15c87cdb4896d0f4814401d7e0ecf3d1619e9bc2d87e95184299a",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:9cde848a00854e7a9875c62995eb303319e39bd1d4115a3f39f6eb767427edac",
+      "reviewed_rule": "corp_director_company_power",
+      "reviewed_formula_sha256": "14ff197981cb051fbc31a2231b52d4415c5e36cb121a1adf06e8f8a53ca28bfb",
+      "assumptions": "Assume the replaceable rule applies. General-meeting reservations under the Act or constitution are represented by meetingAllows. The draft may treat other restrictions as reservations.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "actAllows": false,
+            "constitutionAllows": false,
+            "meetingAllows": true
+          },
+          "candidate_inputs": {
+            "powers_not_restricted_by_act": false,
+            "powers_not_restricted_by_constitution": false,
+            "powers_not_required_in_general_meeting": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "reservedToGeneralMeeting": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "actAllows": false,
+            "constitutionAllows": true,
+            "meetingAllows": true
+          },
+          "candidate_inputs": {
+            "powers_not_restricted_by_act": false,
+            "powers_not_restricted_by_constitution": true,
+            "powers_not_required_in_general_meeting": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "reservedToGeneralMeeting": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "actAllows": true,
+            "constitutionAllows": false,
+            "meetingAllows": true
+          },
+          "candidate_inputs": {
+            "powers_not_restricted_by_act": true,
+            "powers_not_restricted_by_constitution": false,
+            "powers_not_required_in_general_meeting": true
+          },
+          "reviewed_inputs": {
+            "ruleApplies": true,
+            "reservedToGeneralMeeting": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/delegate.json",
+      "candidate_sha256": "e6c3da26a215ca9bd32bdefcdd435ba16d0bf0f02c8019b573042d3fed0de523",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:4cfd98afc860ab244554089b005e2eb53e6f43a7cb91cc3bcd23563a09ae439c",
+      "reviewed_rule": "corp_delegate_authority",
+      "reviewed_formula_sha256": "6ae6aa31de788bce87159ba492e93349ff17bf8bfb43c84bb0bde09b8ff969e1",
+      "assumptions": "Assume directors possess the power and recipient is eligible. Recording is separate from authority. A CCIV is governed by section 1224L.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "precludes": false,
+            "constitutionExists": false,
+            "recording": false,
+            "cciv": false
+          },
+          "candidate_inputs": {
+            "constitution_provides_otherwise": false,
+            "company_constitution_exists": false,
+            "delegation_recording_required": false,
+            "company_is_cciv": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "constitutionPrecludes": false,
+            "directorsPower": true,
+            "permittedRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "precludes": false,
+            "constitutionExists": false,
+            "recording": true,
+            "cciv": false
+          },
+          "candidate_inputs": {
+            "constitution_provides_otherwise": false,
+            "company_constitution_exists": false,
+            "delegation_recording_required": true,
+            "company_is_cciv": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "constitutionPrecludes": false,
+            "directorsPower": true,
+            "permittedRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "precludes": false,
+            "constitutionExists": true,
+            "recording": false,
+            "cciv": false
+          },
+          "candidate_inputs": {
+            "constitution_provides_otherwise": false,
+            "company_constitution_exists": true,
+            "delegation_recording_required": false,
+            "company_is_cciv": false
+          },
+          "reviewed_inputs": {
+            "sectionApplies": true,
+            "constitutionPrecludes": false,
+            "directorsPower": true,
+            "permittedRecipient": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/costs.json",
+      "candidate_sha256": "b9e9c329b86e66042160a755d7fb91b84205115121f50b4167ef93da9440e992",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:747d5cd3c9c3b918cc43b69986bdf46a23b8c34b0e58fdb10ce33bfe3f419b06",
+      "reviewed_rule": "corp_indemnity_costs_bar",
+      "reviewed_formula_sha256": "c109aea16230d3286c7e0027eb9ae99d59720dd2acbf4657121360649d8b2e2a",
+      "assumptions": "Assume a company officer or auditor and costs within subsection (3). Liability means non-indemnifiable liability; ASIC includes a liquidator order proceeding. Criminal proceedings are interpreted as a guilty outcome for this comparison.",
+      "assignments": 128,
+      "differences": 33,
+      "counterexamples": [
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": false,
+            "grounds": false,
+            "investigation": false,
+            "relief": false,
+            "denied": true
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": false,
+            "court_order_established": false,
+            "relief_denied": true
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": false,
+            "reliefDenied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": false,
+            "grounds": false,
+            "investigation": true,
+            "relief": false,
+            "denied": true
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": false,
+            "court_order_established": false,
+            "relief_denied": true
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": false,
+            "reliefDenied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": false,
+            "grounds": true,
+            "investigation": false,
+            "relief": false,
+            "denied": true
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": false,
+            "court_order_established": true,
+            "relief_denied": true
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": false,
+            "reliefDenied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": false,
+            "grounds": true,
+            "investigation": true,
+            "relief": false,
+            "denied": true
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": false,
+            "court_order_established": true,
+            "relief_denied": true
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": false,
+            "reliefDenied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": true,
+            "grounds": false,
+            "investigation": false,
+            "relief": false,
+            "denied": true
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": true,
+            "court_order_established": false,
+            "relief_denied": true
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": true,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": false,
+            "reliefDenied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": true,
+            "grounds": false,
+            "investigation": true,
+            "relief": false,
+            "denied": true
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": true,
+            "court_order_established": false,
+            "relief_denied": true
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": true,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": false,
+            "reliefDenied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": true,
+            "grounds": true,
+            "investigation": true,
+            "relief": false,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": true,
+            "court_order_established": true,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": true,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": false,
+            "reliefDenied": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": true,
+            "grounds": true,
+            "investigation": true,
+            "relief": false,
+            "denied": true
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": true,
+            "court_order_established": true,
+            "relief_denied": true
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": true,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": false,
+            "reliefDenied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": false,
+            "asic": true,
+            "grounds": true,
+            "investigation": true,
+            "relief": true,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": false,
+            "asic_proceedings": true,
+            "court_order_established": true,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": false,
+            "asicOrLiquidatorOrderProceedings": true,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": true,
+            "reliefDenied": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": false,
+            "grounds": false,
+            "investigation": false,
+            "relief": false,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": false,
+            "court_order_established": false,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": false,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": false,
+            "grounds": false,
+            "investigation": false,
+            "relief": true,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": false,
+            "court_order_established": false,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": true,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": false,
+            "grounds": false,
+            "investigation": true,
+            "relief": false,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": false,
+            "court_order_established": false,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": false,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": false,
+            "grounds": false,
+            "investigation": true,
+            "relief": true,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": false,
+            "court_order_established": false,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": true,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": false,
+            "grounds": true,
+            "investigation": false,
+            "relief": false,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": false,
+            "court_order_established": true,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": false,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": false,
+            "grounds": true,
+            "investigation": false,
+            "relief": true,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": false,
+            "court_order_established": true,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": true,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": false,
+            "grounds": true,
+            "investigation": true,
+            "relief": false,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": false,
+            "court_order_established": true,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": false,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": false,
+            "grounds": true,
+            "investigation": true,
+            "relief": true,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": false,
+            "court_order_established": true,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": false,
+            "groundsEstablished": true,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": true,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": true,
+            "grounds": false,
+            "investigation": false,
+            "relief": false,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": true,
+            "court_order_established": false,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": true,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": false,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": true,
+            "grounds": false,
+            "investigation": false,
+            "relief": true,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": true,
+            "court_order_established": false,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": true,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": false,
+            "reliefProceedings": true,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "liability": false,
+            "guilty": true,
+            "asic": true,
+            "grounds": false,
+            "investigation": true,
+            "relief": false,
+            "denied": false
+          },
+          "candidate_inputs": {
+            "liability_found": false,
+            "criminal_proceedings": true,
+            "asic_proceedings": true,
+            "court_order_established": false,
+            "relief_denied": false
+          },
+          "reviewed_inputs": {
+            "companyOrRelated": true,
+            "officerOrAuditor": true,
+            "defenceCosts": true,
+            "foundNonIndemnifiableLiability": false,
+            "foundGuilty": true,
+            "asicOrLiquidatorOrderProceedings": true,
+            "groundsEstablished": false,
+            "investigationBeforeProceedings": true,
+            "reliefProceedings": false,
+            "reliefDenied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/plan.json",
+      "candidate_sha256": "967de05b95b1b953aec4d878fc09f81e8fb57801b37154f1e389c83b37985d20",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+      "reviewed_rule": "family_parenting_plan",
+      "reviewed_formula_sha256": "2b1e07f7face89d7e126d9a9dcafaf3ef295e4cb148e08fd9f05962159a10176",
+      "assumptions": "The free variable includes absence of threat, duress and coercion under subsection (1A).",
+      "assignments": 64,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "written": true,
+            "parents": true,
+            "signed": true,
+            "dated": true,
+            "matter": true,
+            "free": false
+          },
+          "candidate_inputs": {
+            "written": true,
+            "parents_made": true,
+            "signed_parents": true,
+            "dated": true,
+            "deals_with_matters": true
+          },
+          "reviewed_inputs": {
+            "written": true,
+            "betweenParents": true,
+            "signedByParents": true,
+            "dated": true,
+            "dealsWithListedMatter": true,
+            "freeOfCoercion": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/order.json",
+      "candidate_sha256": "7a915d2c6e253b778ea33421dee0a6de64570fb81a9b7d6cb8ec33ff3cfbf001",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+      "reviewed_rule": "family_parenting_order",
+      "reviewed_formula_sha256": "faa9459fbbc380bbc939c0d9dafab46c67fd4653704ff2cce2f595273a94b205",
+      "assumptions": "Changes are assumed to concern a qualifying order; exclusion includes the specified declarations and orders.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "under": true,
+            "deals": true,
+            "changes": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "order_under_part": true,
+            "deals_with_matter": true,
+            "discharges_varies_suspends_revives": false,
+            "not_declaration_or_order_subdivision_e": false
+          },
+          "reviewed_inputs": {
+            "orderUnderPart": true,
+            "dealsWithListedMatter": true,
+            "changesQualifyingOrder": false,
+            "excludedSubdivisionOrder": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "under": true,
+            "deals": true,
+            "changes": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "order_under_part": true,
+            "deals_with_matter": true,
+            "discharges_varies_suspends_revives": true,
+            "not_declaration_or_order_subdivision_e": false
+          },
+          "reviewed_inputs": {
+            "orderUnderPart": true,
+            "dealsWithListedMatter": true,
+            "changesQualifyingOrder": true,
+            "excludedSubdivisionOrder": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/eligible.json",
+      "candidate_sha256": "e2c0b9f9a7fdf995945865e45e24c1e7db9dab611a38988a0a635c1d2d99fb2f",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "reviewed_rule": "migration_eligible_determination",
+      "reviewed_formula_sha256": "6fbb372347d41a8fe1d729377848b65ee66d300b2c4f5816952bce010c87e299",
+      "assumptions": "Valid application means a valid protection visa application after arrival. Detention is measured after that application; public interest is the Minister’s assessment. Personal exercise is separate.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/further.json",
+      "candidate_sha256": "e982adc6d2b52359f3a11df6b47ad128cdfca9d3ce74b562f5475c8818b47e6f",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:3e43ea132ef4eeaf4d1edd75d6e6e61427bef702eace4f45a13a7fcce99a40c4",
+      "reviewed_rule": "migration_further_application_time",
+      "reviewed_formula_sha256": "061305226636cbc35d14edd5f97798dcfd95329897fd13a6ccc73a07cdd60ba1",
+      "assumptions": "The draft’s notice input is treated literally. Final determination alone does not establish the 30-day wait. The comparison concerns subsection (2) timing only.",
+      "assignments": 64,
+      "differences": 36,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": false,
+            "refusal30": false,
+            "final30": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": false,
+            "refusal30": false,
+            "final30": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": false,
+            "refusal30": true,
+            "final30": false,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": false,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": false,
+            "refusal30": true,
+            "final30": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": false,
+            "refusal30": true,
+            "final30": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": false,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": false,
+            "refusal30": true,
+            "final30": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": true,
+            "refusal30": false,
+            "final30": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": true,
+            "refusal30": false,
+            "final30": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": true,
+            "refusal30": true,
+            "final30": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": false,
+            "review": true,
+            "refusal30": true,
+            "final30": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": false
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": false,
+            "refusal30": false,
+            "final30": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": false,
+            "refusal30": false,
+            "final30": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": false,
+            "refusal30": true,
+            "final30": false,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": false,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": false,
+            "refusal30": true,
+            "final30": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": false,
+            "refusal30": true,
+            "final30": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": false,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": false,
+            "refusal30": true,
+            "final30": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": false,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": true,
+            "refusal30": false,
+            "final30": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": true,
+            "refusal30": false,
+            "final30": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": false,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": true,
+            "refusal30": false,
+            "final30": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": false,
+            "thirtyDaysAfterFinalDetermination": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "finalised": true,
+            "review": true,
+            "refusal30": true,
+            "final30": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "review_application_final_determination": true
+          },
+          "reviewed_inputs": {
+            "prescribedCircumstances": true,
+            "reviewApplied": true,
+            "thirtyDaysAfterRefusal": true,
+            "thirtyDaysAfterFinalDetermination": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/company_parent_bridge/deemed.json",
+      "candidate_sha256": "c88c58063d5d81d895c2e8e9dcfe1c84cb837edf3c8549e946bd2c6a33fd99a6",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:c383fc228a07297c5dbfe13eb251b88ec541ffd93e42f0ca40c65236787965c0",
+      "reviewed_rule": "migration_deemed_bridging",
+      "reviewed_formula_sha256": "3105e690d0744adc68e097e72f036b2d69b5eb5bf38222212dab55c6724aa2ac",
+      "assumptions": "Within the period is interpreted as before its end. Decision means a grant or refusal within the prescribed period. Eligibility, detention and prescribed class are independent conditions.",
+      "assignments": 64,
+      "differences": 9,
+      "counterexamples": [
+        {
+          "assignment": {
+            "eligible": false,
+            "detained": false,
+            "prescribed": false,
+            "application": true,
+            "decision": false,
+            "during": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": false,
+            "inDetention": false,
+            "prescribedClassApplication": false,
+            "periodEnded": false,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "eligible": false,
+            "detained": false,
+            "prescribed": true,
+            "application": true,
+            "decision": false,
+            "during": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": false,
+            "inDetention": false,
+            "prescribedClassApplication": true,
+            "periodEnded": false,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "eligible": false,
+            "detained": true,
+            "prescribed": false,
+            "application": true,
+            "decision": false,
+            "during": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": false,
+            "inDetention": true,
+            "prescribedClassApplication": false,
+            "periodEnded": false,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "eligible": false,
+            "detained": true,
+            "prescribed": true,
+            "application": true,
+            "decision": false,
+            "during": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": false,
+            "inDetention": true,
+            "prescribedClassApplication": true,
+            "periodEnded": false,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "eligible": true,
+            "detained": false,
+            "prescribed": false,
+            "application": true,
+            "decision": false,
+            "during": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": true,
+            "inDetention": false,
+            "prescribedClassApplication": false,
+            "periodEnded": false,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "eligible": true,
+            "detained": false,
+            "prescribed": true,
+            "application": true,
+            "decision": false,
+            "during": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": true,
+            "inDetention": false,
+            "prescribedClassApplication": true,
+            "periodEnded": false,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "eligible": true,
+            "detained": true,
+            "prescribed": false,
+            "application": true,
+            "decision": false,
+            "during": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": true,
+            "inDetention": true,
+            "prescribedClassApplication": false,
+            "periodEnded": false,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "eligible": true,
+            "detained": true,
+            "prescribed": true,
+            "application": true,
+            "decision": false,
+            "during": false
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": true,
+            "inDetention": true,
+            "prescribedClassApplication": true,
+            "periodEnded": true,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "eligible": true,
+            "detained": true,
+            "prescribed": true,
+            "application": true,
+            "decision": false,
+            "during": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "minister_decision_not_made": true,
+            "within_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "eligibleNoncitizen": true,
+            "inDetention": true,
+            "prescribedClassApplication": true,
+            "periodEnded": false,
+            "noGrantOrRefusalWithinPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "1be8e22beb045fb43cc36412b0d590a28cd4f469940e50cb795680603472eba0"
+}

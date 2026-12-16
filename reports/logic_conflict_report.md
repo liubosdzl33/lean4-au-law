@@ -1,9 +1,20 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the trustee, kinship and visa-effect review
+**Prepared:** 17 December 2026, after the company, parenting and bridging review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Company management, parenting plans and bridging applications
+
+The [new models](../docs/COMPANY_PARENTING_BRIDGING.md) add thirteen checks of
+reserved company powers, delegation, indemnity, parenting definitions and
+bridging-visa timing. Section 198D's effectiveness and direction-compliance
+predicates can overlap under the supplied classifications. Section 76's
+other-class protections can coexist with its application-specific rule.
+These results do not establish a statutory contradiction. The
+[local draft comparisons](company_parent_bridge_bindings.json) show differences in seven
+of eight checked drafts under the supplied bindings.
 
 ## Western Australian statutory powers
 
@@ -132,7 +143,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate one hundred
+The [automated interaction checks](rule_conflict_checks.json) enumerate one hundred and thirteen
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

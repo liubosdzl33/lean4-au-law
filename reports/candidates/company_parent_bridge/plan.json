@@ -1,0 +1,163 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:43:33.183289+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "63C",
+  "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+  "locator": "Part VII — Children / Division 4 — Parenting plans / section 63C Meaning of parenting plan and related terms",
+  "extractor_version": 5,
+  "provision_sha256": "7418da3d28de9092d4fe9066f2ebd51b6e5ba21449758d2a778476120bcb9ba8",
+  "focus": "1",
+  "focus_span": {
+    "start": 48,
+    "end": 300,
+    "sha256": "e46e7a5836982cd409918c1f83a17ac7cc8a01df0b5cd32dabf6960f7b399a01"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an agreement a parenting plan? Name the rule plan.",
+  "usage": {
+    "elapsed_ms": 2563.51,
+    "prompt_sha256": "1fe5ee99eba776d49f34226f13bf9792d435ce882b5e9d45d90688537db61b36",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 357,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 224,
+    "load_duration_ns": 131808256
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2563.51,
+        "prompt_sha256": "1fe5ee99eba776d49f34226f13bf9792d435ce882b5e9d45d90688537db61b36",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 357,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 224,
+        "load_duration_ns": 131808256
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "plan",
+    "meaning": "true means the agreement satisfies all conditions in any_of",
+    "inputs": [
+      "written",
+      "parents_made",
+      "signed_parents",
+      "dated",
+      "deals_with_matters"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "written",
+          "value": true
+        },
+        {
+          "input": "parents_made",
+          "value": true
+        },
+        {
+          "input": "signed_parents",
+          "value": true
+        },
+        {
+          "input": "dated",
+          "value": true
+        },
+        {
+          "input": "deals_with_matters",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "written",
+          "value": true
+        },
+        {
+          "input": "parents_made",
+          "value": true
+        },
+        {
+          "input": "signed_parents",
+          "value": true
+        },
+        {
+          "input": "dated",
+          "value": true
+        },
+        {
+          "input": "deals_with_matters",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the subsection does not specify what constitutes a 'matter' in subsection (2)",
+      "the term 'agreement' is not defined in the subsection"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "parents_made"
+          },
+          {
+            "var": "signed_parents"
+          },
+          {
+            "var": "dated"
+          },
+          {
+            "var": "deals_with_matters"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "parents_made"
+          },
+          {
+            "var": "signed_parents"
+          },
+          {
+            "var": "dated"
+          },
+          {
+            "var": "deals_with_matters"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 90,
+    "sha256": "7d35f8ec296fc003320996e9f2cfe9b6776742d4f9ea4401853055aa10705fca"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

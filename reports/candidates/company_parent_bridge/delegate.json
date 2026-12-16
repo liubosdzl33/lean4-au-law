@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:43:16.104621+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198D",
+  "provision_key": "v3:4cfd98afc860ab244554089b005e2eb53e6f43a7cb91cc3bcd23563a09ae439c",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation",
+  "extractor_version": 5,
+  "provision_sha256": "46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf",
+  "focus": "1",
+  "focus_span": {
+    "start": 16,
+    "end": 417,
+    "sha256": "ca7ec6a520350b3b5cc87772194ec5da0dd620fcb7ac852ff536499d710683f9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may directors delegate? Name the rule delegate.",
+  "usage": {
+    "elapsed_ms": 2141.83,
+    "prompt_sha256": "1a768a8c88ee25bd3f26439a86107dafc27e947fdc9afeb7b641152019083324",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 404,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 131353067
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2141.83,
+        "prompt_sha256": "1a768a8c88ee25bd3f26439a86107dafc27e947fdc9afeb7b641152019083324",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 404,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 131353067
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "delegate",
+    "meaning": "true means directors may delegate powers as per subsection 1(1)",
+    "inputs": [
+      "constitution_provides_otherwise",
+      "company_constitution_exists",
+      "delegation_recording_required",
+      "company_is_cciv"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "constitution_provides_otherwise",
+          "value": false
+        },
+        {
+          "input": "company_constitution_exists",
+          "value": true
+        },
+        {
+          "input": "delegation_recording_required",
+          "value": true
+        },
+        {
+          "input": "company_is_cciv",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of the company’s constitution",
+      "does not model the exact nature of the power being delegated",
+      "does not model the identity of the person to whom the power is delegated"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "constitution_provides_otherwise"
+        }
+      },
+      {
+        "var": "company_constitution_exists"
+      },
+      {
+        "var": "delegation_recording_required"
+      },
+      {
+        "not": {
+          "var": "company_is_cciv"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 16,
+    "end": 137,
+    "sha256": "7ba014704596c476e778561548eeb49126a39a4e41cd5594b900423bd0702143"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

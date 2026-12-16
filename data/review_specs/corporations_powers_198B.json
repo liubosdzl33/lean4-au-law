@@ -1,0 +1,102 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "198B",
+  "provision_key": "v3:c1d42029797386242577e02c1c1de8f46f85060fee79b751959d6bda29f4d287",
+  "provision_sha256": "aebb1e56a16b572fa5dafb72ced624cd0ca6586a243bfdd33ff9ea78ed935635",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "198B": {
+      "start": 0,
+      "end": 416,
+      "sha256": "aebb1e56a16b572fa5dafb72ced624cd0ca6586a243bfdd33ff9ea78ed935635"
+    },
+    "198B(1)": {
+      "start": 65,
+      "end": 273,
+      "sha256": "b63a4955f0a9b29c7dd6665881a961c1c6c80cba5799e94a51a1002b104dc633"
+    },
+    "198B(2)": {
+      "start": 273,
+      "end": 416,
+      "sha256": "8d989bdbd1f7f8452412cf0505dfa9f5238d319976baf0e039f8dc8fd5c5a688"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_negotiable_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ruleApplies",
+        "atLeastTwoDirectors",
+        "twoDirectorsAct",
+        "proprietary",
+        "soleDirector",
+        "soleDirectorActs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "atLeastTwoDirectors"
+                  },
+                  {
+                    "var": "twoDirectorsAct"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "proprietary"
+                  },
+                  {
+                    "var": "soleDirector"
+                  },
+                  {
+                    "var": "soleDirectorActs"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The default authorises two directors or the sole director of a proprietary company.",
+      "passage_ids": [
+        "198B(1)"
+      ]
+    },
+    {
+      "id": "corp_negotiable_alternative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ruleApplies",
+        "directorsDetermineAlternative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleApplies"
+          },
+          {
+            "var": "directorsDetermineAlternative"
+          }
+        ]
+      },
+      "review_note": "Directors may determine a different execution method under the replaceable rule.",
+      "passage_ids": [
+        "198B(2)"
+      ]
+    }
+  ]
+}

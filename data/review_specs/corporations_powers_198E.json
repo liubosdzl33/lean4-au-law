@@ -1,0 +1,115 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "198E",
+  "provision_key": "v3:5df1c23412012c2cb0af451dcdfc18342fe5c37c63deaa59a06fb0911f262cd0",
+  "provision_sha256": "5fe9df9a99f7abc68ea9e8c5c8c1abd15e451d707ded6bfed1ac2a91d792ee76",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "198E": {
+      "start": 0,
+      "end": 829,
+      "sha256": "5fe9df9a99f7abc68ea9e8c5c8c1abd15e451d707ded6bfed1ac2a91d792ee76"
+    },
+    "198E(1)": {
+      "start": 74,
+      "end": 525,
+      "sha256": "eaa87a19cf76a273db1e9f4aa36a474a8699359b8d9a2e40a71be99e4db1639f"
+    },
+    "198E(2)": {
+      "start": 525,
+      "end": 829,
+      "sha256": "4f4b10bceb4ae2686e2949151dd51293a1025d20d4e1bff2f362e46d9960a20e"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_sole_director_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proprietary",
+        "onlyDirector",
+        "onlyShareholder",
+        "reservedToGeneralMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "onlyDirector"
+          },
+          {
+            "var": "onlyShareholder"
+          },
+          {
+            "not": {
+              "var": "reservedToGeneralMeeting"
+            }
+          }
+        ]
+      },
+      "review_note": "The sole director and shareholder may exercise company powers except those reserved to general meeting.",
+      "passage_ids": [
+        "198E(1)"
+      ]
+    },
+    {
+      "id": "corp_sole_director_management",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proprietary",
+        "onlyDirector",
+        "onlyShareholder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "onlyDirector"
+          },
+          {
+            "var": "onlyShareholder"
+          }
+        ]
+      },
+      "review_note": "Business is managed by or under the direction of that director.",
+      "passage_ids": [
+        "198E(1)"
+      ]
+    },
+    {
+      "id": "corp_sole_director_instrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proprietary",
+        "onlyDirector",
+        "onlyShareholder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "onlyDirector"
+          },
+          {
+            "var": "onlyShareholder"
+          }
+        ]
+      },
+      "review_note": "The director may execute a negotiable instrument and determine a different method.",
+      "passage_ids": [
+        "198E(2)"
+      ]
+    }
+  ]
+}

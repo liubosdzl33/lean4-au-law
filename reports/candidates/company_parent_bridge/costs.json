@@ -1,0 +1,143 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:43:25.339712+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "199A",
+  "provision_key": "v3:747d5cd3c9c3b918cc43b69986bdf46a23b8c34b0e58fdb10ce33bfe3f419b06",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor",
+  "extractor_version": 5,
+  "provision_sha256": "004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3",
+  "focus": "3",
+  "focus_span": {
+    "start": 1297,
+    "end": 2719,
+    "sha256": "fb6eed22edffef55910bdf91eb8fd5a1be43b0a69c1025042ccf6083bb0aabc3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is indemnity for legal costs prohibited? Name the rule costs.",
+  "usage": {
+    "elapsed_ms": 2356.71,
+    "prompt_sha256": "4a2099c6184cd0bd3bc8583092aa4cefd4446eadb2639aa3b74f6ee30cc76572",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 922,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 134420787
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2637.45,
+        "prompt_sha256": "aa493ac9892f0a7f12956c37d55dc5b6b0aa3bd34b9012e45d306fc2da9782de",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 689,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 248,
+        "load_duration_ns": 139187593
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2356.71,
+        "prompt_sha256": "4a2099c6184cd0bd3bc8583092aa4cefd4446eadb2639aa3b74f6ee30cc76572",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 922,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 134420787
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rule_costs",
+    "meaning": "true means the legal costs are prohibited under subsection 3(3) of section 199A",
+    "inputs": [
+      "liability_found",
+      "criminal_proceedings",
+      "asic_proceedings",
+      "court_order_established",
+      "relief_denied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "liability_found",
+          "value": true
+        },
+        {
+          "input": "criminal_proceedings",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "asic_proceedings",
+          "value": true
+        },
+        {
+          "input": "court_order_established",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "relief_denied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes costs in responding to actions by ASIC or liquidator as part of an investigation (L6)",
+      "excludes costs where liability is not found (L2)",
+      "excludes costs where relief is granted (L5)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "liability_found"
+          },
+          {
+            "var": "criminal_proceedings"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "asic_proceedings"
+          },
+          {
+            "var": "court_order_established"
+          }
+        ]
+      },
+      {
+        "var": "relief_denied"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1297,
+    "end": 1607,
+    "sha256": "a1e6eff7ff1a3661d73627203c594f6b012782e49169bfd05c32dccf364b0c35"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 23,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

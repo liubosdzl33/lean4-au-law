@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "77",
+  "provision_key": "v3:08d09e78c0175026241955ade577acbbbf50e36543738d638a508c34ef96bfe4",
+  "provision_sha256": "be485719eba0d36a3b564fe641770cf6fa6ec4df2d84353c86f945656c303d00",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "77": {
+      "start": 0,
+      "end": 157,
+      "sha256": "be485719eba0d36a3b564fe641770cf6fa6ec4df2d84353c86f945656c303d00"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_visa_held_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinVisaPeriod"
+      ],
+      "formula": {
+        "var": "withinVisaPeriod"
+      },
+      "review_note": "A non-citizen holds a visa at all times during its visa period for the purposes of the Act.",
+      "passage_ids": [
+        "77"
+      ]
+    }
+  ]
+}

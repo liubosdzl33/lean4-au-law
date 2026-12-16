@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "power",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:9cde848a00854e7a9875c62995eb303319e39bd1d4115a3f39f6eb767427edac",
+      "focus": "2",
+      "task": "When may directors exercise company powers? Name the rule power."
+    },
+    {
+      "name": "delegate",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:4cfd98afc860ab244554089b005e2eb53e6f43a7cb91cc3bcd23563a09ae439c",
+      "focus": "1",
+      "task": "When may directors delegate? Name the rule delegate."
+    },
+    {
+      "name": "costs",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:747d5cd3c9c3b918cc43b69986bdf46a23b8c34b0e58fdb10ce33bfe3f419b06",
+      "focus": "3",
+      "task": "When is indemnity for legal costs prohibited? Name the rule costs."
+    },
+    {
+      "name": "plan",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:e54d4896cefd0fb9012719085bb3fbb36c28cfb1a4cf45b9233ed9379bc0b543",
+      "focus": "1",
+      "task": "When is an agreement a parenting plan? Name the rule plan."
+    },
+    {
+      "name": "order",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:333d045286d39d5ac927d73699b409e844cd51123b01ebf1b1c2a88e51093d14",
+      "focus": "1",
+      "task": "When is an order a parenting order? Name the rule order."
+    },
+    {
+      "name": "eligible",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:2b80b789cad7bd188cf1979eb5843c990147f58c42a9f9b069df8ba4fd97c02b",
+      "focus": "2",
+      "task": "When may the Minister determine eligibility? Name the rule eligible."
+    },
+    {
+      "name": "further",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:3e43ea132ef4eeaf4d1edd75d6e6e61427bef702eace4f45a13a7fcce99a40c4",
+      "focus": "2",
+      "task": "When may a further bridging application be made? Name the rule further."
+    },
+    {
+      "name": "deemed",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:c383fc228a07297c5dbfe13eb251b88ec541ffd93e42f0ca40c65236787965c0",
+      "focus": "1",
+      "task": "When is a bridging visa deemed granted? Name the rule deemed."
+    }
+  ]
+}

@@ -2688,6 +2688,429 @@ theorem corp_trustee_indigenous_exclusion_depends_on_aboriginalTorresStraitIslan
 theorem corp_trustee_indigenous_exclusion_rejecting_assignment :
     corp_trustee_indigenous_exclusion false = false := rfl
 
+/- Reviewed on 2026-12-17. Under the replaceable rule, business is managed by or under the directors’ direction.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198A Powers of directors ( replaceable rule—see section 135 ) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e1a07b0f2e7c5a9e8e8ea923fcd3c4f432c42296295eaf40d1522e817beef904. -/
+def corp_management_direction (ruleApplies : Bool) : Bool :=
+  ruleApplies
+theorem corp_management_direction_satisfying_assignment :
+    corp_management_direction true = true := rfl
+theorem corp_management_direction_depends_on_ruleApplies :
+    (corp_management_direction false = false) ∧
+      corp_management_direction true = true := by constructor <;> rfl
+theorem corp_management_direction_rejecting_assignment :
+    corp_management_direction false = false := rfl
+
+/- Reviewed on 2026-12-17. Directors may exercise company powers except those reserved to the company in general meeting by the Act or constitution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198A Powers of directors ( replaceable rule—see section 135 ) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e1a07b0f2e7c5a9e8e8ea923fcd3c4f432c42296295eaf40d1522e817beef904. -/
+def corp_director_company_power (ruleApplies reservedToGeneralMeeting : Bool) : Bool :=
+  (ruleApplies && (!reservedToGeneralMeeting))
+theorem corp_director_company_power_satisfying_assignment :
+    corp_director_company_power true false = true := rfl
+theorem corp_director_company_power_depends_on_ruleApplies :
+    (corp_director_company_power false false = false) ∧
+      corp_director_company_power true false = true := by constructor <;> rfl
+theorem corp_director_company_power_depends_on_reservedToGeneralMeeting :
+    (corp_director_company_power true false = true) ∧
+      corp_director_company_power true true = false := by constructor <;> rfl
+theorem corp_director_company_power_rejecting_assignment :
+    corp_director_company_power false false = false := rfl
+
+/- Reviewed on 2026-12-17. The default authorises two directors or the sole director of a proprietary company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198B Negotiable instruments ( replaceable rule—see section 135 ) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: aebb1e56a16b572fa5dafb72ced624cd0ca6586a243bfdd33ff9ea78ed935635. -/
+def corp_negotiable_default (ruleApplies atLeastTwoDirectors twoDirectorsAct proprietary soleDirector soleDirectorActs : Bool) : Bool :=
+  (ruleApplies && ((atLeastTwoDirectors && twoDirectorsAct) || (proprietary && soleDirector && soleDirectorActs)))
+theorem corp_negotiable_default_satisfying_assignment :
+    corp_negotiable_default true false false true true true = true := rfl
+theorem corp_negotiable_default_depends_on_ruleApplies :
+    (corp_negotiable_default false false false true true true = false) ∧
+      corp_negotiable_default true false false true true true = true := by constructor <;> rfl
+theorem corp_negotiable_default_depends_on_atLeastTwoDirectors :
+    (corp_negotiable_default true false true false false false = false) ∧
+      corp_negotiable_default true true true false false false = true := by constructor <;> rfl
+theorem corp_negotiable_default_depends_on_twoDirectorsAct :
+    (corp_negotiable_default true true false false false false = false) ∧
+      corp_negotiable_default true true true false false false = true := by constructor <;> rfl
+theorem corp_negotiable_default_depends_on_proprietary :
+    (corp_negotiable_default true false false false true true = false) ∧
+      corp_negotiable_default true false false true true true = true := by constructor <;> rfl
+theorem corp_negotiable_default_depends_on_soleDirector :
+    (corp_negotiable_default true false false true false true = false) ∧
+      corp_negotiable_default true false false true true true = true := by constructor <;> rfl
+theorem corp_negotiable_default_depends_on_soleDirectorActs :
+    (corp_negotiable_default true false false true true false = false) ∧
+      corp_negotiable_default true false false true true true = true := by constructor <;> rfl
+theorem corp_negotiable_default_rejecting_assignment :
+    corp_negotiable_default false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Directors may determine a different execution method under the replaceable rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198B Negotiable instruments ( replaceable rule—see section 135 ) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: aebb1e56a16b572fa5dafb72ced624cd0ca6586a243bfdd33ff9ea78ed935635. -/
+def corp_negotiable_alternative (ruleApplies directorsDetermineAlternative : Bool) : Bool :=
+  (ruleApplies && directorsDetermineAlternative)
+theorem corp_negotiable_alternative_satisfying_assignment :
+    corp_negotiable_alternative true true = true := rfl
+theorem corp_negotiable_alternative_depends_on_ruleApplies :
+    (corp_negotiable_alternative false true = false) ∧
+      corp_negotiable_alternative true true = true := by constructor <;> rfl
+theorem corp_negotiable_alternative_depends_on_directorsDetermineAlternative :
+    (corp_negotiable_alternative true false = false) ∧
+      corp_negotiable_alternative true true = true := by constructor <;> rfl
+theorem corp_negotiable_alternative_rejecting_assignment :
+    corp_negotiable_alternative false false = false := rfl
+
+/- Reviewed on 2026-12-17. Directors may confer powers they can exercise on a managing director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198C Managing director ( replaceable rule—see section 135 ) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a17955674c22ea30ad32e0b4d0118cbc8826d97339b79642a21f349a167fcaf8. -/
+def corp_md_confer (ruleApplies directorCanExercise managingDirector : Bool) : Bool :=
+  (ruleApplies && directorCanExercise && managingDirector)
+theorem corp_md_confer_satisfying_assignment :
+    corp_md_confer true true true = true := rfl
+theorem corp_md_confer_depends_on_ruleApplies :
+    (corp_md_confer false true true = false) ∧
+      corp_md_confer true true true = true := by constructor <;> rfl
+theorem corp_md_confer_depends_on_directorCanExercise :
+    (corp_md_confer true false true = false) ∧
+      corp_md_confer true true true = true := by constructor <;> rfl
+theorem corp_md_confer_depends_on_managingDirector :
+    (corp_md_confer true true false = false) ∧
+      corp_md_confer true true true = true := by constructor <;> rfl
+theorem corp_md_confer_rejecting_assignment :
+    corp_md_confer false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Directors may revoke or vary a conferral.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198C Managing director ( replaceable rule—see section 135 ) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a17955674c22ea30ad32e0b4d0118cbc8826d97339b79642a21f349a167fcaf8. -/
+def corp_md_revoke_vary (ruleApplies priorConferral : Bool) : Bool :=
+  (ruleApplies && priorConferral)
+theorem corp_md_revoke_vary_satisfying_assignment :
+    corp_md_revoke_vary true true = true := rfl
+theorem corp_md_revoke_vary_depends_on_ruleApplies :
+    (corp_md_revoke_vary false true = false) ∧
+      corp_md_revoke_vary true true = true := by constructor <;> rfl
+theorem corp_md_revoke_vary_depends_on_priorConferral :
+    (corp_md_revoke_vary true false = false) ∧
+      corp_md_revoke_vary true true = true := by constructor <;> rfl
+theorem corp_md_revoke_vary_rejecting_assignment :
+    corp_md_revoke_vary false false = false := rfl
+
+/- Reviewed on 2026-12-17. Delegation to a committee, director, employee or other person is permitted unless the constitution provides otherwise. Section 1224L replaces this provision for a CCIV.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf. -/
+def corp_delegate_authority (sectionApplies constitutionPrecludes directorsPower permittedRecipient : Bool) : Bool :=
+  (sectionApplies && (!constitutionPrecludes) && directorsPower && permittedRecipient)
+theorem corp_delegate_authority_satisfying_assignment :
+    corp_delegate_authority true false true true = true := rfl
+theorem corp_delegate_authority_depends_on_sectionApplies :
+    (corp_delegate_authority false false true true = false) ∧
+      corp_delegate_authority true false true true = true := by constructor <;> rfl
+theorem corp_delegate_authority_depends_on_constitutionPrecludes :
+    (corp_delegate_authority true false true true = true) ∧
+      corp_delegate_authority true true true true = false := by constructor <;> rfl
+theorem corp_delegate_authority_depends_on_directorsPower :
+    (corp_delegate_authority true false false true = false) ∧
+      corp_delegate_authority true false true true = true := by constructor <;> rfl
+theorem corp_delegate_authority_depends_on_permittedRecipient :
+    (corp_delegate_authority true false true false = false) ∧
+      corp_delegate_authority true false true true = true := by constructor <;> rfl
+theorem corp_delegate_authority_rejecting_assignment :
+    corp_delegate_authority false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A delegate must exercise delegated powers in accordance with directors’ directions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf. -/
+def corp_delegate_direction (validDelegation withinDirections : Bool) : Bool :=
+  (validDelegation && withinDirections)
+theorem corp_delegate_direction_satisfying_assignment :
+    corp_delegate_direction true true = true := rfl
+theorem corp_delegate_direction_depends_on_validDelegation :
+    (corp_delegate_direction false true = false) ∧
+      corp_delegate_direction true true = true := by constructor <;> rfl
+theorem corp_delegate_direction_depends_on_withinDirections :
+    (corp_delegate_direction true false = false) ∧
+      corp_delegate_direction true true = true := by constructor <;> rfl
+theorem corp_delegate_direction_rejecting_assignment :
+    corp_delegate_direction false false = false := rfl
+
+/- Reviewed on 2026-12-17. Exercise by a valid delegate is as effective as exercise by directors. Compliance with directions is separately required by subsection (2).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf. -/
+def corp_delegate_effect (validDelegation exercised : Bool) : Bool :=
+  (validDelegation && exercised)
+theorem corp_delegate_effect_satisfying_assignment :
+    corp_delegate_effect true true = true := rfl
+theorem corp_delegate_effect_depends_on_validDelegation :
+    (corp_delegate_effect false true = false) ∧
+      corp_delegate_effect true true = true := by constructor <;> rfl
+theorem corp_delegate_effect_depends_on_exercised :
+    (corp_delegate_effect true false = false) ∧
+      corp_delegate_effect true true = true := by constructor <;> rfl
+theorem corp_delegate_effect_rejecting_assignment :
+    corp_delegate_effect false false = false := rfl
+
+/- Reviewed on 2026-12-17. A delegated exercise outside directions fails the subsection (2) requirement.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198D Delegation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 46f41ac06adae80a6d901f799b0678aa4c6381016cc1046bd6f36363ae9782cf. -/
+def corp_delegate_direction_breach (validDelegation exercised withinDirections : Bool) : Bool :=
+  (validDelegation && exercised && (!withinDirections))
+theorem corp_delegate_direction_breach_satisfying_assignment :
+    corp_delegate_direction_breach true true false = true := rfl
+theorem corp_delegate_direction_breach_depends_on_validDelegation :
+    (corp_delegate_direction_breach false true false = false) ∧
+      corp_delegate_direction_breach true true false = true := by constructor <;> rfl
+theorem corp_delegate_direction_breach_depends_on_exercised :
+    (corp_delegate_direction_breach true false false = false) ∧
+      corp_delegate_direction_breach true true false = true := by constructor <;> rfl
+theorem corp_delegate_direction_breach_depends_on_withinDirections :
+    (corp_delegate_direction_breach true true false = true) ∧
+      corp_delegate_direction_breach true true true = false := by constructor <;> rfl
+theorem corp_delegate_direction_breach_rejecting_assignment :
+    corp_delegate_direction_breach false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The sole director and shareholder may exercise company powers except those reserved to general meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198E Single director/shareholder proprietary companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5fe9df9a99f7abc68ea9e8c5c8c1abd15e451d707ded6bfed1ac2a91d792ee76. -/
+def corp_sole_director_power (proprietary onlyDirector onlyShareholder reservedToGeneralMeeting : Bool) : Bool :=
+  (proprietary && onlyDirector && onlyShareholder && (!reservedToGeneralMeeting))
+theorem corp_sole_director_power_satisfying_assignment :
+    corp_sole_director_power true true true false = true := rfl
+theorem corp_sole_director_power_depends_on_proprietary :
+    (corp_sole_director_power false true true false = false) ∧
+      corp_sole_director_power true true true false = true := by constructor <;> rfl
+theorem corp_sole_director_power_depends_on_onlyDirector :
+    (corp_sole_director_power true false true false = false) ∧
+      corp_sole_director_power true true true false = true := by constructor <;> rfl
+theorem corp_sole_director_power_depends_on_onlyShareholder :
+    (corp_sole_director_power true true false false = false) ∧
+      corp_sole_director_power true true true false = true := by constructor <;> rfl
+theorem corp_sole_director_power_depends_on_reservedToGeneralMeeting :
+    (corp_sole_director_power true true true false = true) ∧
+      corp_sole_director_power true true true true = false := by constructor <;> rfl
+theorem corp_sole_director_power_rejecting_assignment :
+    corp_sole_director_power false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Business is managed by or under the direction of that director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198E Single director/shareholder proprietary companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5fe9df9a99f7abc68ea9e8c5c8c1abd15e451d707ded6bfed1ac2a91d792ee76. -/
+def corp_sole_director_management (proprietary onlyDirector onlyShareholder : Bool) : Bool :=
+  (proprietary && onlyDirector && onlyShareholder)
+theorem corp_sole_director_management_satisfying_assignment :
+    corp_sole_director_management true true true = true := rfl
+theorem corp_sole_director_management_depends_on_proprietary :
+    (corp_sole_director_management false true true = false) ∧
+      corp_sole_director_management true true true = true := by constructor <;> rfl
+theorem corp_sole_director_management_depends_on_onlyDirector :
+    (corp_sole_director_management true false true = false) ∧
+      corp_sole_director_management true true true = true := by constructor <;> rfl
+theorem corp_sole_director_management_depends_on_onlyShareholder :
+    (corp_sole_director_management true true false = false) ∧
+      corp_sole_director_management true true true = true := by constructor <;> rfl
+theorem corp_sole_director_management_rejecting_assignment :
+    corp_sole_director_management false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The director may execute a negotiable instrument and determine a different method.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198E Single director/shareholder proprietary companies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 5fe9df9a99f7abc68ea9e8c5c8c1abd15e451d707ded6bfed1ac2a91d792ee76. -/
+def corp_sole_director_instrument (proprietary onlyDirector onlyShareholder : Bool) : Bool :=
+  (proprietary && onlyDirector && onlyShareholder)
+theorem corp_sole_director_instrument_satisfying_assignment :
+    corp_sole_director_instrument true true true = true := rfl
+theorem corp_sole_director_instrument_depends_on_proprietary :
+    (corp_sole_director_instrument false true true = false) ∧
+      corp_sole_director_instrument true true true = true := by constructor <;> rfl
+theorem corp_sole_director_instrument_depends_on_onlyDirector :
+    (corp_sole_director_instrument true false true = false) ∧
+      corp_sole_director_instrument true true true = true := by constructor <;> rfl
+theorem corp_sole_director_instrument_depends_on_onlyShareholder :
+    (corp_sole_director_instrument true true false = false) ∧
+      corp_sole_director_instrument true true true = true := by constructor <;> rfl
+theorem corp_sole_director_instrument_rejecting_assignment :
+    corp_sole_director_instrument false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A company or related body may not exempt the officer or auditor from liability to the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3. -/
+def corp_exemption_prohibited (companyOrRelated officerOrAuditor liabilityToCompany : Bool) : Bool :=
+  (companyOrRelated && officerOrAuditor && liabilityToCompany)
+theorem corp_exemption_prohibited_satisfying_assignment :
+    corp_exemption_prohibited true true true = true := rfl
+theorem corp_exemption_prohibited_depends_on_companyOrRelated :
+    (corp_exemption_prohibited false true true = false) ∧
+      corp_exemption_prohibited true true true = true := by constructor <;> rfl
+theorem corp_exemption_prohibited_depends_on_officerOrAuditor :
+    (corp_exemption_prohibited true false true = false) ∧
+      corp_exemption_prohibited true true true = true := by constructor <;> rfl
+theorem corp_exemption_prohibited_depends_on_liabilityToCompany :
+    (corp_exemption_prohibited true true false = false) ∧
+      corp_exemption_prohibited true true true = true := by constructor <;> rfl
+theorem corp_exemption_prohibited_rejecting_assignment :
+    corp_exemption_prohibited false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed liabilities cannot be indemnified under subsection (2); legal costs are separately addressed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3. -/
+def corp_indemnity_liability_bar (companyOrRelated officerOrAuditor legalCosts owedToCompanyOrRelated penaltyOrSpecifiedCompensation owedToOther goodFaith : Bool) : Bool :=
+  (companyOrRelated && officerOrAuditor && (!legalCosts) && (owedToCompanyOrRelated || penaltyOrSpecifiedCompensation || (owedToOther && (!goodFaith))))
+theorem corp_indemnity_liability_bar_satisfying_assignment :
+    corp_indemnity_liability_bar true true false false false true false = true := rfl
+theorem corp_indemnity_liability_bar_depends_on_companyOrRelated :
+    (corp_indemnity_liability_bar false true false false false true false = false) ∧
+      corp_indemnity_liability_bar true true false false false true false = true := by constructor <;> rfl
+theorem corp_indemnity_liability_bar_depends_on_officerOrAuditor :
+    (corp_indemnity_liability_bar true false false false false true false = false) ∧
+      corp_indemnity_liability_bar true true false false false true false = true := by constructor <;> rfl
+theorem corp_indemnity_liability_bar_depends_on_legalCosts :
+    (corp_indemnity_liability_bar true true false false false true false = true) ∧
+      corp_indemnity_liability_bar true true true false false true false = false := by constructor <;> rfl
+theorem corp_indemnity_liability_bar_depends_on_owedToCompanyOrRelated :
+    (corp_indemnity_liability_bar true true false false false false false = false) ∧
+      corp_indemnity_liability_bar true true false true false false false = true := by constructor <;> rfl
+theorem corp_indemnity_liability_bar_depends_on_penaltyOrSpecifiedCompensation :
+    (corp_indemnity_liability_bar true true false false false false false = false) ∧
+      corp_indemnity_liability_bar true true false false true false false = true := by constructor <;> rfl
+theorem corp_indemnity_liability_bar_depends_on_owedToOther :
+    (corp_indemnity_liability_bar true true false false false false false = false) ∧
+      corp_indemnity_liability_bar true true false false false true false = true := by constructor <;> rfl
+theorem corp_indemnity_liability_bar_depends_on_goodFaith :
+    (corp_indemnity_liability_bar true true false false false true false = true) ∧
+      corp_indemnity_liability_bar true true false false false true true = false := by constructor <;> rfl
+theorem corp_indemnity_liability_bar_rejecting_assignment :
+    corp_indemnity_liability_bar false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Specified adverse outcomes bar indemnity for defence costs, subject to the investigation qualification in paragraph (c).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3. -/
+def corp_indemnity_costs_bar (companyOrRelated officerOrAuditor defenceCosts foundNonIndemnifiableLiability foundGuilty asicOrLiquidatorOrderProceedings groundsEstablished investigationBeforeProceedings reliefProceedings reliefDenied : Bool) : Bool :=
+  (companyOrRelated && officerOrAuditor && defenceCosts && (foundNonIndemnifiableLiability || foundGuilty || (asicOrLiquidatorOrderProceedings && groundsEstablished && (!investigationBeforeProceedings)) || (reliefProceedings && reliefDenied)))
+theorem corp_indemnity_costs_bar_satisfying_assignment :
+    corp_indemnity_costs_bar true true true false false false false false true true = true := rfl
+theorem corp_indemnity_costs_bar_depends_on_companyOrRelated :
+    (corp_indemnity_costs_bar false true true false false false false false true true = false) ∧
+      corp_indemnity_costs_bar true true true false false false false false true true = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_officerOrAuditor :
+    (corp_indemnity_costs_bar true false true false false false false false true true = false) ∧
+      corp_indemnity_costs_bar true true true false false false false false true true = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_defenceCosts :
+    (corp_indemnity_costs_bar true true false false false false false false true true = false) ∧
+      corp_indemnity_costs_bar true true true false false false false false true true = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_foundNonIndemnifiableLiability :
+    (corp_indemnity_costs_bar true true true false false false false false false false = false) ∧
+      corp_indemnity_costs_bar true true true true false false false false false false = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_foundGuilty :
+    (corp_indemnity_costs_bar true true true false false false false false false false = false) ∧
+      corp_indemnity_costs_bar true true true false true false false false false false = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_asicOrLiquidatorOrderProceedings :
+    (corp_indemnity_costs_bar true true true false false false true false false false = false) ∧
+      corp_indemnity_costs_bar true true true false false true true false false false = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_groundsEstablished :
+    (corp_indemnity_costs_bar true true true false false true false false false false = false) ∧
+      corp_indemnity_costs_bar true true true false false true true false false false = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_investigationBeforeProceedings :
+    (corp_indemnity_costs_bar true true true false false true true false false false = true) ∧
+      corp_indemnity_costs_bar true true true false false true true true false false = false := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_reliefProceedings :
+    (corp_indemnity_costs_bar true true true false false false false false false true = false) ∧
+      corp_indemnity_costs_bar true true true false false false false false true true = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_depends_on_reliefDenied :
+    (corp_indemnity_costs_bar true true true false false false false false true false = false) ∧
+      corp_indemnity_costs_bar true true true false false false false false true true = true := by constructor <;> rfl
+theorem corp_indemnity_costs_bar_rejecting_assignment :
+    corp_indemnity_costs_bar false false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The outcome for subsection (3) includes any appeal. This input records the required classification.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199A Indemnification and exemption of officer or auditor / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 004ae7289e5c59b3ed5796b55b3a2ddfd1549c27bbaeef2bded6f6d2a4b3bca3. -/
+def corp_indemnity_appeal_outcome (outcomeIncludesAppeals : Bool) : Bool :=
+  outcomeIncludesAppeals
+theorem corp_indemnity_appeal_outcome_satisfying_assignment :
+    corp_indemnity_appeal_outcome true = true := rfl
+theorem corp_indemnity_appeal_outcome_depends_on_outcomeIncludesAppeals :
+    (corp_indemnity_appeal_outcome false = false) ∧
+      corp_indemnity_appeal_outcome true = true := by constructor <;> rfl
+theorem corp_indemnity_appeal_outcome_rejecting_assignment :
+    corp_indemnity_appeal_outcome false = false := rfl
+
+/- Reviewed on 2026-12-17. The premium prohibition extends to interposed entities and excludes legal-cost liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199B Insurance premiums for certain liabilities of director, secretary, other officer or auditor / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: be85f162ffea5c4b545cfff7a2ab890080429feae4779b8682068d532468f6b4. -/
+def corp_insurance_premium_bar (companyOrRelated officerOrAuditorCurrentOrPast legalCosts wilfulBreachDuty contravention182Or183 paysOrAgreesPremium : Bool) : Bool :=
+  (companyOrRelated && officerOrAuditorCurrentOrPast && (!legalCosts) && (wilfulBreachDuty || contravention182Or183) && paysOrAgreesPremium)
+theorem corp_insurance_premium_bar_satisfying_assignment :
+    corp_insurance_premium_bar true true false false true true = true := rfl
+theorem corp_insurance_premium_bar_depends_on_companyOrRelated :
+    (corp_insurance_premium_bar false true false false true true = false) ∧
+      corp_insurance_premium_bar true true false false true true = true := by constructor <;> rfl
+theorem corp_insurance_premium_bar_depends_on_officerOrAuditorCurrentOrPast :
+    (corp_insurance_premium_bar true false false false true true = false) ∧
+      corp_insurance_premium_bar true true false false true true = true := by constructor <;> rfl
+theorem corp_insurance_premium_bar_depends_on_legalCosts :
+    (corp_insurance_premium_bar true true false false true true = true) ∧
+      corp_insurance_premium_bar true true true false true true = false := by constructor <;> rfl
+theorem corp_insurance_premium_bar_depends_on_wilfulBreachDuty :
+    (corp_insurance_premium_bar true true false false false true = false) ∧
+      corp_insurance_premium_bar true true false true false true = true := by constructor <;> rfl
+theorem corp_insurance_premium_bar_depends_on_contravention182Or183 :
+    (corp_insurance_premium_bar true true false false false true = false) ∧
+      corp_insurance_premium_bar true true false false true true = true := by constructor <;> rfl
+theorem corp_insurance_premium_bar_depends_on_paysOrAgreesPremium :
+    (corp_insurance_premium_bar true true false false true false = false) ∧
+      corp_insurance_premium_bar true true false false true true = true := by constructor <;> rfl
+theorem corp_insurance_premium_bar_rejecting_assignment :
+    corp_insurance_premium_bar false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (1) is an offence of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 1 — Indemnities and insurance for officers and auditors / section 199B Insurance premiums for certain liabilities of director, secretary, other officer or auditor / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: be85f162ffea5c4b545cfff7a2ab890080429feae4779b8682068d532468f6b4. -/
+def corp_insurance_strict_liability (offenceBasedOnSubsection1 : Bool) : Bool :=
+  offenceBasedOnSubsection1
+theorem corp_insurance_strict_liability_satisfying_assignment :
+    corp_insurance_strict_liability true = true := rfl
+theorem corp_insurance_strict_liability_depends_on_offenceBasedOnSubsection1 :
+    (corp_insurance_strict_liability false = false) ∧
+      corp_insurance_strict_liability true = true := by constructor <;> rfl
+theorem corp_insurance_strict_liability_rejecting_assignment :
+    corp_insurance_strict_liability false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -4367,5 +4790,233 @@ theorem corp_trustee_indigenous_exclusion_input_assignments_are_distinct : (bool
 theorem corp_trustee_indigenous_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_trustee_indigenous_exclusion_truth_table_true_count : booleanTrueCount corp_trustee_indigenous_exclusion_truth_table = 1 := by decide
 theorem corp_trustee_indigenous_exclusion_truth_table_false_count : booleanFalseCount corp_trustee_indigenous_exclusion_truth_table = 1 := by decide
+
+def corp_management_direction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ruleApplies] =>
+        corp_management_direction ruleApplies
+    | _ => false)
+theorem corp_management_direction_truth_table_row_count : corp_management_direction_truth_table.length = 2 := by simp [corp_management_direction_truth_table, booleanAssignments_length]
+theorem corp_management_direction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_management_direction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_management_direction_truth_table_true_count : booleanTrueCount corp_management_direction_truth_table = 1 := by decide
+theorem corp_management_direction_truth_table_false_count : booleanFalseCount corp_management_direction_truth_table = 1 := by decide
+
+def corp_director_company_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, reservedToGeneralMeeting] =>
+        corp_director_company_power ruleApplies reservedToGeneralMeeting
+    | _ => false)
+theorem corp_director_company_power_truth_table_row_count : corp_director_company_power_truth_table.length = 4 := by simp [corp_director_company_power_truth_table, booleanAssignments_length]
+theorem corp_director_company_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_director_company_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_director_company_power_truth_table_true_count : booleanTrueCount corp_director_company_power_truth_table = 1 := by decide
+theorem corp_director_company_power_truth_table_false_count : booleanFalseCount corp_director_company_power_truth_table = 3 := by decide
+
+def corp_negotiable_default_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, atLeastTwoDirectors, twoDirectorsAct, proprietary, soleDirector, soleDirectorActs] =>
+        corp_negotiable_default ruleApplies atLeastTwoDirectors twoDirectorsAct proprietary soleDirector soleDirectorActs
+    | _ => false)
+theorem corp_negotiable_default_truth_table_row_count : corp_negotiable_default_truth_table.length = 64 := by simp [corp_negotiable_default_truth_table, booleanAssignments_length]
+theorem corp_negotiable_default_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_negotiable_default_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_negotiable_default_truth_table_true_count : booleanTrueCount corp_negotiable_default_truth_table = 11 := by decide
+theorem corp_negotiable_default_truth_table_false_count : booleanFalseCount corp_negotiable_default_truth_table = 53 := by decide
+
+def corp_negotiable_alternative_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, directorsDetermineAlternative] =>
+        corp_negotiable_alternative ruleApplies directorsDetermineAlternative
+    | _ => false)
+theorem corp_negotiable_alternative_truth_table_row_count : corp_negotiable_alternative_truth_table.length = 4 := by simp [corp_negotiable_alternative_truth_table, booleanAssignments_length]
+theorem corp_negotiable_alternative_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_negotiable_alternative_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_negotiable_alternative_truth_table_true_count : booleanTrueCount corp_negotiable_alternative_truth_table = 1 := by decide
+theorem corp_negotiable_alternative_truth_table_false_count : booleanFalseCount corp_negotiable_alternative_truth_table = 3 := by decide
+
+def corp_md_confer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, directorCanExercise, managingDirector] =>
+        corp_md_confer ruleApplies directorCanExercise managingDirector
+    | _ => false)
+theorem corp_md_confer_truth_table_row_count : corp_md_confer_truth_table.length = 8 := by simp [corp_md_confer_truth_table, booleanAssignments_length]
+theorem corp_md_confer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_md_confer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_md_confer_truth_table_true_count : booleanTrueCount corp_md_confer_truth_table = 1 := by decide
+theorem corp_md_confer_truth_table_false_count : booleanFalseCount corp_md_confer_truth_table = 7 := by decide
+
+def corp_md_revoke_vary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleApplies, priorConferral] =>
+        corp_md_revoke_vary ruleApplies priorConferral
+    | _ => false)
+theorem corp_md_revoke_vary_truth_table_row_count : corp_md_revoke_vary_truth_table.length = 4 := by simp [corp_md_revoke_vary_truth_table, booleanAssignments_length]
+theorem corp_md_revoke_vary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_md_revoke_vary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_md_revoke_vary_truth_table_true_count : booleanTrueCount corp_md_revoke_vary_truth_table = 1 := by decide
+theorem corp_md_revoke_vary_truth_table_false_count : booleanFalseCount corp_md_revoke_vary_truth_table = 3 := by decide
+
+def corp_delegate_authority_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, constitutionPrecludes, directorsPower, permittedRecipient] =>
+        corp_delegate_authority sectionApplies constitutionPrecludes directorsPower permittedRecipient
+    | _ => false)
+theorem corp_delegate_authority_truth_table_row_count : corp_delegate_authority_truth_table.length = 16 := by simp [corp_delegate_authority_truth_table, booleanAssignments_length]
+theorem corp_delegate_authority_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_delegate_authority_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_delegate_authority_truth_table_true_count : booleanTrueCount corp_delegate_authority_truth_table = 1 := by decide
+theorem corp_delegate_authority_truth_table_false_count : booleanFalseCount corp_delegate_authority_truth_table = 15 := by decide
+
+def corp_delegate_direction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validDelegation, withinDirections] =>
+        corp_delegate_direction validDelegation withinDirections
+    | _ => false)
+theorem corp_delegate_direction_truth_table_row_count : corp_delegate_direction_truth_table.length = 4 := by simp [corp_delegate_direction_truth_table, booleanAssignments_length]
+theorem corp_delegate_direction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_delegate_direction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_delegate_direction_truth_table_true_count : booleanTrueCount corp_delegate_direction_truth_table = 1 := by decide
+theorem corp_delegate_direction_truth_table_false_count : booleanFalseCount corp_delegate_direction_truth_table = 3 := by decide
+
+def corp_delegate_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validDelegation, exercised] =>
+        corp_delegate_effect validDelegation exercised
+    | _ => false)
+theorem corp_delegate_effect_truth_table_row_count : corp_delegate_effect_truth_table.length = 4 := by simp [corp_delegate_effect_truth_table, booleanAssignments_length]
+theorem corp_delegate_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_delegate_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_delegate_effect_truth_table_true_count : booleanTrueCount corp_delegate_effect_truth_table = 1 := by decide
+theorem corp_delegate_effect_truth_table_false_count : booleanFalseCount corp_delegate_effect_truth_table = 3 := by decide
+
+def corp_delegate_direction_breach_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [validDelegation, exercised, withinDirections] =>
+        corp_delegate_direction_breach validDelegation exercised withinDirections
+    | _ => false)
+theorem corp_delegate_direction_breach_truth_table_row_count : corp_delegate_direction_breach_truth_table.length = 8 := by simp [corp_delegate_direction_breach_truth_table, booleanAssignments_length]
+theorem corp_delegate_direction_breach_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_delegate_direction_breach_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_delegate_direction_breach_truth_table_true_count : booleanTrueCount corp_delegate_direction_breach_truth_table = 1 := by decide
+theorem corp_delegate_direction_breach_truth_table_false_count : booleanFalseCount corp_delegate_direction_breach_truth_table = 7 := by decide
+
+def corp_sole_director_power_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [proprietary, onlyDirector, onlyShareholder, reservedToGeneralMeeting] =>
+        corp_sole_director_power proprietary onlyDirector onlyShareholder reservedToGeneralMeeting
+    | _ => false)
+theorem corp_sole_director_power_truth_table_row_count : corp_sole_director_power_truth_table.length = 16 := by simp [corp_sole_director_power_truth_table, booleanAssignments_length]
+theorem corp_sole_director_power_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_sole_director_power_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_sole_director_power_truth_table_true_count : booleanTrueCount corp_sole_director_power_truth_table = 1 := by decide
+theorem corp_sole_director_power_truth_table_false_count : booleanFalseCount corp_sole_director_power_truth_table = 15 := by decide
+
+def corp_sole_director_management_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proprietary, onlyDirector, onlyShareholder] =>
+        corp_sole_director_management proprietary onlyDirector onlyShareholder
+    | _ => false)
+theorem corp_sole_director_management_truth_table_row_count : corp_sole_director_management_truth_table.length = 8 := by simp [corp_sole_director_management_truth_table, booleanAssignments_length]
+theorem corp_sole_director_management_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_sole_director_management_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_sole_director_management_truth_table_true_count : booleanTrueCount corp_sole_director_management_truth_table = 1 := by decide
+theorem corp_sole_director_management_truth_table_false_count : booleanFalseCount corp_sole_director_management_truth_table = 7 := by decide
+
+def corp_sole_director_instrument_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proprietary, onlyDirector, onlyShareholder] =>
+        corp_sole_director_instrument proprietary onlyDirector onlyShareholder
+    | _ => false)
+theorem corp_sole_director_instrument_truth_table_row_count : corp_sole_director_instrument_truth_table.length = 8 := by simp [corp_sole_director_instrument_truth_table, booleanAssignments_length]
+theorem corp_sole_director_instrument_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_sole_director_instrument_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_sole_director_instrument_truth_table_true_count : booleanTrueCount corp_sole_director_instrument_truth_table = 1 := by decide
+theorem corp_sole_director_instrument_truth_table_false_count : booleanFalseCount corp_sole_director_instrument_truth_table = 7 := by decide
+
+def corp_exemption_prohibited_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [companyOrRelated, officerOrAuditor, liabilityToCompany] =>
+        corp_exemption_prohibited companyOrRelated officerOrAuditor liabilityToCompany
+    | _ => false)
+theorem corp_exemption_prohibited_truth_table_row_count : corp_exemption_prohibited_truth_table.length = 8 := by simp [corp_exemption_prohibited_truth_table, booleanAssignments_length]
+theorem corp_exemption_prohibited_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_exemption_prohibited_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_exemption_prohibited_truth_table_true_count : booleanTrueCount corp_exemption_prohibited_truth_table = 1 := by decide
+theorem corp_exemption_prohibited_truth_table_false_count : booleanFalseCount corp_exemption_prohibited_truth_table = 7 := by decide
+
+def corp_indemnity_liability_bar_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [companyOrRelated, officerOrAuditor, legalCosts, owedToCompanyOrRelated, penaltyOrSpecifiedCompensation, owedToOther, goodFaith] =>
+        corp_indemnity_liability_bar companyOrRelated officerOrAuditor legalCosts owedToCompanyOrRelated penaltyOrSpecifiedCompensation owedToOther goodFaith
+    | _ => false)
+theorem corp_indemnity_liability_bar_truth_table_row_count : corp_indemnity_liability_bar_truth_table.length = 128 := by simp [corp_indemnity_liability_bar_truth_table, booleanAssignments_length]
+theorem corp_indemnity_liability_bar_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_indemnity_liability_bar_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_indemnity_liability_bar_truth_table_true_count : booleanTrueCount corp_indemnity_liability_bar_truth_table = 13 := by decide
+theorem corp_indemnity_liability_bar_truth_table_false_count : booleanFalseCount corp_indemnity_liability_bar_truth_table = 115 := by decide
+
+def corp_indemnity_costs_bar_truth_table : List Bool :=
+  (booleanAssignments 10).map (fun inputs =>
+    match inputs with
+    | [companyOrRelated, officerOrAuditor, defenceCosts, foundNonIndemnifiableLiability, foundGuilty, asicOrLiquidatorOrderProceedings, groundsEstablished, investigationBeforeProceedings, reliefProceedings, reliefDenied] =>
+        corp_indemnity_costs_bar companyOrRelated officerOrAuditor defenceCosts foundNonIndemnifiableLiability foundGuilty asicOrLiquidatorOrderProceedings groundsEstablished investigationBeforeProceedings reliefProceedings reliefDenied
+    | _ => false)
+theorem corp_indemnity_costs_bar_truth_table_row_count : corp_indemnity_costs_bar_truth_table.length = 1024 := by simp [corp_indemnity_costs_bar_truth_table, booleanAssignments_length]
+theorem corp_indemnity_costs_bar_input_assignments_are_distinct : (booleanAssignments 10).Nodup := booleanAssignments_nodup 10
+theorem corp_indemnity_costs_bar_input_rows_have_expected_width : (booleanAssignments 10).all (fun row => row.length == 10) = true := booleanAssignments_width_all 10
+theorem corp_indemnity_costs_bar_truth_table_true_count : booleanTrueCount corp_indemnity_costs_bar_truth_table = 107 := by decide
+theorem corp_indemnity_costs_bar_truth_table_false_count : booleanFalseCount corp_indemnity_costs_bar_truth_table = 917 := by decide
+
+def corp_indemnity_appeal_outcome_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [outcomeIncludesAppeals] =>
+        corp_indemnity_appeal_outcome outcomeIncludesAppeals
+    | _ => false)
+theorem corp_indemnity_appeal_outcome_truth_table_row_count : corp_indemnity_appeal_outcome_truth_table.length = 2 := by simp [corp_indemnity_appeal_outcome_truth_table, booleanAssignments_length]
+theorem corp_indemnity_appeal_outcome_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_indemnity_appeal_outcome_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_indemnity_appeal_outcome_truth_table_true_count : booleanTrueCount corp_indemnity_appeal_outcome_truth_table = 1 := by decide
+theorem corp_indemnity_appeal_outcome_truth_table_false_count : booleanFalseCount corp_indemnity_appeal_outcome_truth_table = 1 := by decide
+
+def corp_insurance_premium_bar_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [companyOrRelated, officerOrAuditorCurrentOrPast, legalCosts, wilfulBreachDuty, contravention182Or183, paysOrAgreesPremium] =>
+        corp_insurance_premium_bar companyOrRelated officerOrAuditorCurrentOrPast legalCosts wilfulBreachDuty contravention182Or183 paysOrAgreesPremium
+    | _ => false)
+theorem corp_insurance_premium_bar_truth_table_row_count : corp_insurance_premium_bar_truth_table.length = 64 := by simp [corp_insurance_premium_bar_truth_table, booleanAssignments_length]
+theorem corp_insurance_premium_bar_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_insurance_premium_bar_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_insurance_premium_bar_truth_table_true_count : booleanTrueCount corp_insurance_premium_bar_truth_table = 3 := by decide
+theorem corp_insurance_premium_bar_truth_table_false_count : booleanFalseCount corp_insurance_premium_bar_truth_table = 61 := by decide
+
+def corp_insurance_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsection1] =>
+        corp_insurance_strict_liability offenceBasedOnSubsection1
+    | _ => false)
+theorem corp_insurance_strict_liability_truth_table_row_count : corp_insurance_strict_liability_truth_table.length = 2 := by simp [corp_insurance_strict_liability_truth_table, booleanAssignments_length]
+theorem corp_insurance_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_insurance_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_insurance_strict_liability_truth_table_true_count : booleanTrueCount corp_insurance_strict_liability_truth_table = 1 := by decide
+theorem corp_insurance_strict_liability_truth_table_false_count : booleanFalseCount corp_insurance_strict_liability_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

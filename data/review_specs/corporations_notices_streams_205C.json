@@ -1,0 +1,104 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "205C",
+  "provision_key": "v3:39da004ac2316a6d001449e1274c397c0fe00b944a93ade172476ad57df5daa0",
+  "provision_sha256": "e6a7f52b07e28a26a7e23cde96435537703c48148f5d5dc9902b53158ff387c8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "205C": {
+      "start": 0,
+      "end": 662,
+      "sha256": "e6a7f52b07e28a26a7e23cde96435537703c48148f5d5dc9902b53158ff387c8"
+    },
+    "205C(1)": {
+      "start": 61,
+      "end": 318,
+      "sha256": "6406199825821519aa718adb35f211c4282f71c70178c091ffc938a244d54a33"
+    },
+    "205C(2)": {
+      "start": 318,
+      "end": 514,
+      "sha256": "237c5d3f0f7dc8779f2fe7cee0983af099d96099de2d059cbc3eca4efa1fc348"
+    },
+    "205C(3)": {
+      "start": 514,
+      "end": 662,
+      "sha256": "21d8029e90396a25bda523984a1ab701ba0ca70dc0be600d55768fe7f6b71ded"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_officer_initial_info",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorSecretaryOrAlternate",
+        "informationNeededFor205B1Or2",
+        "previouslyGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorSecretaryOrAlternate"
+          },
+          {
+            "var": "informationNeededFor205B1Or2"
+          },
+          {
+            "not": {
+              "var": "previouslyGiven"
+            }
+          }
+        ]
+      },
+      "review_note": "The officer must give needed initial information within seven days of appointment unless already given.",
+      "passage_ids": [
+        "205C(1)"
+      ]
+    },
+    {
+      "id": "corp_officer_change_info",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "directorSecretaryOrAlternate",
+        "personalDetailsChanged",
+        "informationNeededFor205B4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorSecretaryOrAlternate"
+          },
+          {
+            "var": "personalDetailsChanged"
+          },
+          {
+            "var": "informationNeededFor205B4"
+          }
+        ]
+      },
+      "review_note": "The officer must give needed changed details within seven days.",
+      "passage_ids": [
+        "205C(2)"
+      ]
+    },
+    {
+      "id": "corp_officer_info_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionOneOrTwo"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionOneOrTwo"
+      },
+      "review_note": "An offence based on subsection (1) or (2) is of strict liability.",
+      "passage_ids": [
+        "205C(3)"
+      ]
+    }
+  ]
+}

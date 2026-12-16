@@ -1,0 +1,58 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501H",
+  "provision_key": "v3:0dcbbb4eab629cef0f3e8267a951a8e6125726fba8321cdc110161b3b605fb7c",
+  "provision_sha256": "4c761d708906550219c78484556118c5d09ecbd33dc88dcb6777dd91d3989446",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501H": {
+      "start": 0,
+      "end": 599,
+      "sha256": "4c761d708906550219c78484556118c5d09ecbd33dc88dcb6777dd91d3989446"
+    },
+    "501H(1)": {
+      "start": 80,
+      "end": 450,
+      "sha256": "806e33050aab4172b1838642f5e95619a2ec686d8ee0e9bac7ff1637d6f82448"
+    },
+    "501H(2)": {
+      "start": 450,
+      "end": 599,
+      "sha256": "f4aeabc07fcda49863d659755abb343efdf3905bf2553365c1dd75ecdc3f93f8"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_additional_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "powerUnder501To501BA"
+      ],
+      "formula": {
+        "var": "powerUnder501To501BA"
+      },
+      "review_note": "The specified powers are additional to other refusal or cancellation powers under the Act.",
+      "passage_ids": [
+        "501H(1)"
+      ]
+    },
+    {
+      "id": "migration_part5_cross_reference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "decisionUnder501AorBorBAorCorF"
+      ],
+      "formula": {
+        "var": "decisionUnder501AorBorBAorCorF"
+      },
+      "review_note": "Part 5 references to section 501 decisions include the listed sections.",
+      "passage_ids": [
+        "501H(2)"
+      ]
+    }
+  ]
+}

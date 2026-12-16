@@ -1,0 +1,41 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501D",
+  "provision_key": "v3:a7e7746e6925588f6471a3347ace4b9aaa9bfe2ed18118f7980e9b4cf599959b",
+  "provision_sha256": "640443ec81d9572cd50a0cce4a0cdb4b83133e8dfaa4d9f5ddee1c8d4143826c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501D": {
+      "start": 0,
+      "end": 616,
+      "sha256": "640443ec81d9572cd50a0cce4a0cdb4b83133e8dfaa4d9f5ddee1c8d4143826c"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_character_submission_rule",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "regulationRequiresTimingAndManner",
+        "submissionOutsidePrescribedPeriodOrManner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationRequiresTimingAndManner"
+          },
+          {
+            "var": "submissionOutsidePrescribedPeriodOrManner"
+          }
+        ]
+      },
+      "review_note": "Regulations may require material outside the prescribed period or manner not to be considered for the specified decisions.",
+      "passage_ids": [
+        "501D"
+      ]
+    }
+  ]
+}

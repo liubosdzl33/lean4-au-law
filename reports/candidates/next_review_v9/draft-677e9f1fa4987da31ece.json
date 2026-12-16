@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:50:55.679866+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "1",
+  "provision_key": "v3:8c6d11fdd9d260207f446dbc954b937a6a8c5891fe13de7d31e0a010c47a7dd6",
+  "locator": "Chapter 1 — Introductory / Part 1.1 — Formal matters / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "17a0b4eb47a1e668604a3e6aaff3ebc6eb169a9c88eb0dbc43e0f1aaeebc650b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 69,
+    "sha256": "17a0b4eb47a1e668604a3e6aaff3ebc6eb169a9c88eb0dbc43e0f1aaeebc650b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_677e9f1fa4987da31ece.",
+  "usage": {
+    "elapsed_ms": 1631.53,
+    "prompt_sha256": "651eef7c5ac5aa6c8cf7d49eac3ccaaa53b2e30450f0aa2b4f491b7896e97ac5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 313,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 133444119
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1631.53,
+        "prompt_sha256": "651eef7c5ac5aa6c8cf7d49eac3ccaaa53b2e30450f0aa2b4f491b7896e97ac5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 313,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 133444119
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_677e9f1fa4987da31ece",
+    "meaning": "the act is cited with the short title 'social_security_act_1991'",
+    "inputs": [
+      "short_title_cited"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_cited",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the citation",
+      "does not model the act's full title or other sections",
+      "does not model the implications of the citation in other legal contexts"
+    ]
+  },
+  "formula": {
+    "var": "short_title_cited"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 69,
+    "sha256": "aefa4806631a2616a7e051c9d8d1cdd7cdfef080403fef2c784b06d659a6f424"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

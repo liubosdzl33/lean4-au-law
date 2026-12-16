@@ -1,0 +1,113 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501G",
+  "provision_key": "v3:67106de8bb20cc5f2e01c0c7e08b84ee48924763d7590e8f4821f969285d8da0",
+  "provision_sha256": "7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501G": {
+      "start": 0,
+      "end": 2205,
+      "sha256": "7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9"
+    },
+    "501G(1)": {
+      "start": 62,
+      "end": 1285,
+      "sha256": "40f589361e04bea51d2a4fee287642324ea1e847c61b512b2cd05df5b3d349a3"
+    },
+    "501G(2)": {
+      "start": 1285,
+      "end": 1832,
+      "sha256": "0e456e6ea9ad651f7d13d18594c3acc6e02e351bc570cce2c2ef1bd550c9785a"
+    },
+    "501G(4)": {
+      "start": 1903,
+      "end": 2017,
+      "sha256": "fe218175cb0c8b864f5501e686709c3c34b263edb284085b59563c45f5004f6c"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedRefusalCancellationOrNonRevocation"
+      ],
+      "formula": {
+        "var": "specifiedRefusalCancellationOrNonRevocation"
+      },
+      "review_note": "The Minister must give written notice of the specified decision.",
+      "passage_ids": [
+        "501G(1)"
+      ]
+    },
+    {
+      "id": "migration_notice_review_details",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedDelegateDecision",
+        "artReviewRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedDelegateDecision"
+          },
+          {
+            "var": "artReviewRight"
+          }
+        ]
+      },
+      "review_note": "The notice must include the specified ART review information when review is available.",
+      "passage_ids": [
+        "501G(1)"
+      ]
+    },
+    {
+      "id": "migration_notice_documents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specifiedDelegateDecision",
+        "artReviewable",
+        "personInMigrationZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedDelegateDecision"
+          },
+          {
+            "var": "artReviewable"
+          },
+          {
+            "var": "personInMigrationZone"
+          }
+        ]
+      },
+      "review_note": "The notice must include two copies of relevant documents in the delegate’s possession or control, excluding non-disclosable information.",
+      "passage_ids": [
+        "501G(2)"
+      ]
+    },
+    {
+      "id": "migration_character_notice_validity_501g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noticeNoncompliance"
+      ],
+      "formula": {
+        "var": "noticeNoncompliance"
+      },
+      "review_note": "Failure to comply with this section does not affect the decision’s validity.",
+      "passage_ids": [
+        "501G(4)"
+      ]
+    }
+  ]
+}

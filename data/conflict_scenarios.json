@@ -11814,6 +11814,553 @@
       },
       "expect": "disjoint",
       "interpretation": "The indexation effect occurs on the indexation day."
+    },
+    {
+      "id": "notices-streams-chair-default",
+      "variables": [
+        "hasChairTitle",
+        "officeEstablishedByAct",
+        "personChoosesTitle"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "interpret_chair_choice",
+          "inputs": {
+            "officeEstablishedByAct": {
+              "var": "officeEstablishedByAct"
+            },
+            "hasChairTitle": {
+              "var": "hasChairTitle"
+            },
+            "personChoosesTitle": {
+              "var": "personChoosesTitle"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "interpret_chair_default",
+          "inputs": {
+            "officeEstablishedByAct": {
+              "var": "officeEstablishedByAct"
+            },
+            "hasChairTitle": {
+              "var": "hasChairTitle"
+            },
+            "personChoosesTitle": {
+              "var": "personChoosesTitle"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The default title applies when the appointee has not chosen a title."
+    },
+    {
+      "id": "notices-streams-deputy-default",
+      "variables": [
+        "hasDeputyChairTitle",
+        "officeEstablishedByAct",
+        "personChoosesTitle"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "interpret_deputy_choice",
+          "inputs": {
+            "officeEstablishedByAct": {
+              "var": "officeEstablishedByAct"
+            },
+            "hasDeputyChairTitle": {
+              "var": "hasDeputyChairTitle"
+            },
+            "personChoosesTitle": {
+              "var": "personChoosesTitle"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "interpret_deputy_default",
+          "inputs": {
+            "officeEstablishedByAct": {
+              "var": "officeEstablishedByAct"
+            },
+            "hasDeputyChairTitle": {
+              "var": "hasDeputyChairTitle"
+            },
+            "personChoosesTitle": {
+              "var": "personChoosesTitle"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The deputy title pathways depend on the appointee’s choice."
+    },
+    {
+      "id": "notices-streams-secretary-effect",
+      "variables": [
+        "actBySecretary",
+        "appointmentInvalidForConstitutionOrActNoncompliance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_secretary_act_effective",
+          "inputs": {
+            "actBySecretary": {
+              "var": "actBySecretary"
+            },
+            "appointmentInvalidForConstitutionOrActNoncompliance": {
+              "var": "appointmentInvalidForConstitutionOrActNoncompliance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "actBySecretary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 204E concerns an act of a secretary."
+    },
+    {
+      "id": "notices-streams-cessation-exception",
+      "variables": [
+        "alternateStoppedUnderTerms",
+        "officerCeased",
+        "officerNotifiedUnder205A"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_cessation_notice",
+          "inputs": {
+            "officerCeased": {
+              "var": "officerCeased"
+            },
+            "alternateStoppedUnderTerms": {
+              "var": "alternateStoppedUnderTerms"
+            },
+            "officerNotifiedUnder205A": {
+              "var": "officerNotifiedUnder205A"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_cessation_notice_exception",
+          "inputs": {
+            "alternateStoppedUnderTerms": {
+              "var": "alternateStoppedUnderTerms"
+            },
+            "officerNotifiedUnder205A": {
+              "var": "officerNotifiedUnder205A"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The cessation notice screen excludes the specified exceptions."
+    },
+    {
+      "id": "notices-streams-cessation-event",
+      "variables": [
+        "alternateStoppedUnderTerms",
+        "officerCeased",
+        "officerNotifiedUnder205A"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_cessation_notice",
+          "inputs": {
+            "officerCeased": {
+              "var": "officerCeased"
+            },
+            "alternateStoppedUnderTerms": {
+              "var": "alternateStoppedUnderTerms"
+            },
+            "officerNotifiedUnder205A": {
+              "var": "officerNotifiedUnder205A"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "officerCeased"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notice screen requires cessation."
+    },
+    {
+      "id": "notices-streams-initial-information",
+      "variables": [
+        "directorSecretaryOrAlternate",
+        "informationNeededFor205B1Or2",
+        "previouslyGiven"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_officer_initial_info",
+          "inputs": {
+            "directorSecretaryOrAlternate": {
+              "var": "directorSecretaryOrAlternate"
+            },
+            "informationNeededFor205B1Or2": {
+              "var": "informationNeededFor205B1Or2"
+            },
+            "previouslyGiven": {
+              "var": "previouslyGiven"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "previouslyGiven"
+      },
+      "expect": "disjoint",
+      "interpretation": "Previously supplied information is excluded from the initial information screen."
+    },
+    {
+      "id": "notices-streams-address-default",
+      "variables": [
+        "entitledAlternativeAddress",
+        "specifiedNoticeOrApplication"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_address_default",
+          "inputs": {
+            "specifiedNoticeOrApplication": {
+              "var": "specifiedNoticeOrApplication"
+            },
+            "entitledAlternativeAddress": {
+              "var": "entitledAlternativeAddress"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "entitledAlternativeAddress"
+      },
+      "expect": "disjoint",
+      "interpretation": "The default residential address screen excludes entitlement to use an alternative."
+    },
+    {
+      "id": "notices-streams-address-change",
+      "variables": [
+        "residentialAddressChanged",
+        "usesAlternativeAddress"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_address_change_notice",
+          "inputs": {
+            "usesAlternativeAddress": {
+              "var": "usesAlternativeAddress"
+            },
+            "residentialAddressChanged": {
+              "var": "residentialAddressChanged"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "usesAlternativeAddress"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The change notice screen requires use of the alternative address."
+    },
+    {
+      "id": "notices-streams-visa-protection-exception",
+      "variables": [
+        "continuouslyInZone",
+        "earlierSpecifiedMinisterDecision",
+        "ministerPersonallyGrantedPermanentVisaBeforeApplication",
+        "protectionVisa",
+        "setAsideOrRevokedBeforeApplication",
+        "visaSpecifiedInRegulations"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "migration_visa_application_bar",
+              "inputs": {
+                "continuouslyInZone": {
+                  "var": "continuouslyInZone"
+                },
+                "earlierSpecifiedMinisterDecision": {
+                  "var": "earlierSpecifiedMinisterDecision"
+                },
+                "setAsideOrRevokedBeforeApplication": {
+                  "var": "setAsideOrRevokedBeforeApplication"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_visa_protection_exception",
+                "inputs": {
+                  "protectionVisa": {
+                    "var": "protectionVisa"
+                  },
+                  "visaSpecifiedInRegulations": {
+                    "var": "visaSpecifiedInRegulations"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_visa_permanent_exception",
+                "inputs": {
+                  "ministerPersonallyGrantedPermanentVisaBeforeApplication": {
+                    "var": "ministerPersonallyGrantedPermanentVisaBeforeApplication"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_visa_protection_exception",
+          "inputs": {
+            "protectionVisa": {
+              "var": "protectionVisa"
+            },
+            "visaSpecifiedInRegulations": {
+              "var": "visaSpecifiedInRegulations"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The combined application bar screen excludes protection and specified visas."
+    },
+    {
+      "id": "notices-streams-other-application-exception",
+      "variables": [
+        "otherApplicationPending",
+        "protectionOrPrescribed",
+        "triggerDecisionUnderSpecifiedSection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_other_application_refused",
+          "inputs": {
+            "triggerDecisionUnderSpecifiedSection": {
+              "var": "triggerDecisionUnderSpecifiedSection"
+            },
+            "otherApplicationPending": {
+              "var": "otherApplicationPending"
+            },
+            "protectionOrPrescribed": {
+              "var": "protectionOrPrescribed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "protectionOrPrescribed"
+      },
+      "expect": "disjoint",
+      "interpretation": "Protected or prescribed applications are excluded from the refusal screen."
+    },
+    {
+      "id": "notices-streams-other-visa-exception",
+      "variables": [
+        "holdsOtherVisa",
+        "protectionOrPrescribed",
+        "triggerDecisionUnderSpecifiedSection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_other_visa_cancelled",
+          "inputs": {
+            "triggerDecisionUnderSpecifiedSection": {
+              "var": "triggerDecisionUnderSpecifiedSection"
+            },
+            "holdsOtherVisa": {
+              "var": "holdsOtherVisa"
+            },
+            "protectionOrPrescribed": {
+              "var": "protectionOrPrescribed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "protectionOrPrescribed"
+      },
+      "expect": "disjoint",
+      "interpretation": "Protected or prescribed visas are excluded from the cancellation screen."
+    },
+    {
+      "id": "notices-streams-notice-documents",
+      "variables": [
+        "artReviewable",
+        "personInMigrationZone",
+        "specifiedDelegateDecision"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_notice_documents",
+          "inputs": {
+            "specifiedDelegateDecision": {
+              "var": "specifiedDelegateDecision"
+            },
+            "artReviewable": {
+              "var": "artReviewable"
+            },
+            "personInMigrationZone": {
+              "var": "personInMigrationZone"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "artReviewable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The document screen requires reviewability."
+    },
+    {
+      "id": "notices-streams-maintenance-intention",
+      "variables": [
+        "contraryIntention",
+        "specifiedMaintenanceExpression"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_maintenance_meaning",
+          "inputs": {
+            "specifiedMaintenanceExpression": {
+              "var": "specifiedMaintenanceExpression"
+            },
+            "contraryIntention": {
+              "var": "contraryIntention"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contraryIntention"
+      },
+      "expect": "disjoint",
+      "interpretation": "The default meaning is subject to contrary intention."
+    },
+    {
+      "id": "notices-streams-secondary-kind",
+      "variables": [
+        "hypotheticalPrimaryLongShortOrLifetime",
+        "primaryAssessedLongShortOrLifetime",
+        "primaryFlaStream"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_secondary_stream_kind",
+          "inputs": {
+            "primaryFlaStream": {
+              "var": "primaryFlaStream"
+            },
+            "primaryAssessedLongShortOrLifetime": {
+              "var": "primaryAssessedLongShortOrLifetime"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "social_secondary_hypothetical",
+          "inputs": {
+            "primaryFlaStream": {
+              "var": "primaryFlaStream"
+            },
+            "hypotheticalPrimaryLongShortOrLifetime": {
+              "var": "hypotheticalPrimaryLongShortOrLifetime"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The hypothetical pathway applies when there is no primary FLA stream."
+    },
+    {
+      "id": "notices-streams-lifetime-exempt",
+      "variables": [
+        "assetTestExempt",
+        "continuesForLife",
+        "definedBenefit",
+        "paymentsUseMortalityFactors"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_lifetime_stream",
+          "inputs": {
+            "continuesForLife": {
+              "var": "continuesForLife"
+            },
+            "paymentsUseMortalityFactors": {
+              "var": "paymentsUseMortalityFactors"
+            },
+            "assetTestExempt": {
+              "var": "assetTestExempt"
+            },
+            "definedBenefit": {
+              "var": "definedBenefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "assetTestExempt"
+      },
+      "expect": "disjoint",
+      "interpretation": "The lifetime stream screen excludes asset-test-exempt streams."
+    },
+    {
+      "id": "notices-streams-lifetime-defined",
+      "variables": [
+        "assetTestExempt",
+        "definedBenefit",
+        "instrumentConditionsMet"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_lifetime_alternative",
+          "inputs": {
+            "instrumentConditionsMet": {
+              "var": "instrumentConditionsMet"
+            },
+            "assetTestExempt": {
+              "var": "assetTestExempt"
+            },
+            "definedBenefit": {
+              "var": "definedBenefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "definedBenefit"
+      },
+      "expect": "disjoint",
+      "interpretation": "The instrument pathway excludes defined benefit streams."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "537303a20df74cacf4fbafabb5ce1061b84711e2358957efb48a0e4f6e3308e7",
+  "scenarios_sha256": "ae02898375629ff1d3bae4a6ec855b6a10c2679d154f505a1edb38942b3c9547",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -7287,6 +7287,346 @@
           "source_key": "national-disability-insurance-scheme-act-2013",
           "provision": "34B",
           "sha256": "2e6ed42fe0faa3b556948a969d0b8c52419d7a35cefe34bedbc93c9103c2a024"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-chair-default",
+      "interpretation": "The default title applies when the appointee has not chosen a title.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "interpret_chair_choice",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "18B",
+          "sha256": "30a19267ff10634c4ebdb8290a841fab03e29798f8e8d1f3be29c0fef22dfead"
+        },
+        {
+          "id": "interpret_chair_default",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "18B",
+          "sha256": "6284a8d039b8e8ae712c5d0b08f003640a15450bd8f618336d6100941cde429b"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-deputy-default",
+      "interpretation": "The deputy title pathways depend on the appointee’s choice.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "interpret_deputy_choice",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "18B",
+          "sha256": "338ef38e69af7f3ae809564135ed1c0354c67e206dfc2c2c5c564465e167b2db"
+        },
+        {
+          "id": "interpret_deputy_default",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "18B",
+          "sha256": "5e9c088989a6680122d0f0f18d2bcf0e0cfaa72be67f1dcda20de75376761a17"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-secretary-effect",
+      "interpretation": "Section 204E concerns an act of a secretary.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_secretary_act_effective",
+          "source_key": "corporations-act-2001",
+          "provision": "204E",
+          "sha256": "6fc8c67e9863f6bb711d87651a20482960cea49b91f2f5b43b9e4fa6b6072600"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-cessation-exception",
+      "interpretation": "The cessation notice screen excludes the specified exceptions.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_cessation_notice",
+          "source_key": "corporations-act-2001",
+          "provision": "205B",
+          "sha256": "080b4183fe3c8ca2c1267b623881ad9a432921b1e1cce374d563b098ea75be80"
+        },
+        {
+          "id": "corp_cessation_notice_exception",
+          "source_key": "corporations-act-2001",
+          "provision": "205B",
+          "sha256": "afde44396cb53614f15b58292b6b44a49a907ceb0c2818098972cf44454f6cbc"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-cessation-event",
+      "interpretation": "The notice screen requires cessation.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_cessation_notice",
+          "source_key": "corporations-act-2001",
+          "provision": "205B",
+          "sha256": "080b4183fe3c8ca2c1267b623881ad9a432921b1e1cce374d563b098ea75be80"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-initial-information",
+      "interpretation": "Previously supplied information is excluded from the initial information screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_officer_initial_info",
+          "source_key": "corporations-act-2001",
+          "provision": "205C",
+          "sha256": "2a7c85a2f6bdb8ceac16b8097563feae832dda32a3ae1c201ec253c7c188b329"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-address-default",
+      "interpretation": "The default residential address screen excludes entitlement to use an alternative.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_address_default",
+          "source_key": "corporations-act-2001",
+          "provision": "205D",
+          "sha256": "63a6bbce9ffea71a4ead173546acbcaac22d5af0353f1decc0623f04d43dd2cb"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-address-change",
+      "interpretation": "The change notice screen requires use of the alternative address.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_address_change_notice",
+          "source_key": "corporations-act-2001",
+          "provision": "205D",
+          "sha256": "8e930d1471e1bc25187adc7e1cddcfe36cc601eb5b0c5161cbae6f81954ec01e"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-visa-protection-exception",
+      "interpretation": "The combined application bar screen excludes protection and specified visas.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 48,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_visa_application_bar",
+          "source_key": "migration-act-1958",
+          "provision": "501E",
+          "sha256": "b49cc159961382c5c457fc04dd3d86ececd21389f49cf9cbb70a797b3fdc512f"
+        },
+        {
+          "id": "migration_visa_permanent_exception",
+          "source_key": "migration-act-1958",
+          "provision": "501E",
+          "sha256": "e7912d710f4f2e26771622f3e61ffbffda671994a064b7b46c18df4f4d07c0d5"
+        },
+        {
+          "id": "migration_visa_protection_exception",
+          "source_key": "migration-act-1958",
+          "provision": "501E",
+          "sha256": "266c47db69c18056027d257cafee04f9fd418b353427e6e3150c3b6ac244fd1d"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-other-application-exception",
+      "interpretation": "Protected or prescribed applications are excluded from the refusal screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_other_application_refused",
+          "source_key": "migration-act-1958",
+          "provision": "501F",
+          "sha256": "5713c0fb377afe3ebd2e6af426f71cd733689e5c1a4b6ed63e9e06a15a3bb001"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-other-visa-exception",
+      "interpretation": "Protected or prescribed visas are excluded from the cancellation screen.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_other_visa_cancelled",
+          "source_key": "migration-act-1958",
+          "provision": "501F",
+          "sha256": "e14701bc768466c33c9dba3b23ae5a51c2108637bfabfa69f4c0e2c0ab5832fa"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-notice-documents",
+      "interpretation": "The document screen requires reviewability.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_notice_documents",
+          "source_key": "migration-act-1958",
+          "provision": "501G",
+          "sha256": "46a3453b344fdf2fe7e8cbe3a07166645c522cfd5e4b5fc7ea8e436d52671b22"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-maintenance-intention",
+      "interpretation": "The default meaning is subject to contrary intention.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_maintenance_meaning",
+          "source_key": "social-security-act-1991",
+          "provision": "10",
+          "sha256": "0b3433c43dde22ef48bb4b79cac703560c2420e32e555738ba5369f16823f0c3"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-secondary-kind",
+      "interpretation": "The hypothetical pathway applies when there is no primary FLA stream.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_secondary_hypothetical",
+          "source_key": "social-security-act-1991",
+          "provision": "9D",
+          "sha256": "73bfe4d97570e38a8c002f266be113725262d03a1d7e83f294cbf80b45566046"
+        },
+        {
+          "id": "social_secondary_stream_kind",
+          "source_key": "social-security-act-1991",
+          "provision": "9D",
+          "sha256": "8b82e0caee07f3cd4c347b1e8843465d209d0bff57e16c3008b969121d8f0bcf"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-lifetime-exempt",
+      "interpretation": "The lifetime stream screen excludes asset-test-exempt streams.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_lifetime_stream",
+          "source_key": "social-security-act-1991",
+          "provision": "9E",
+          "sha256": "f05cbf96170c6f39bdbc663d383e81da20a7674d7a45617e88a94463aeee61a0"
+        }
+      ]
+    },
+    {
+      "id": "notices-streams-lifetime-defined",
+      "interpretation": "The instrument pathway excludes defined benefit streams.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_lifetime_alternative",
+          "source_key": "social-security-act-1991",
+          "provision": "9E",
+          "sha256": "7ad14a25139ad3938f37aa5ce7f9e66cbe8afe880e9c9091f9c5141d9d23159a"
         }
       ]
     }

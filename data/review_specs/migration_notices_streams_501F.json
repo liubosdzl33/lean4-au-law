@@ -1,0 +1,134 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501F",
+  "provision_key": "v3:f9df203ff86bdf86102e9d6f8a3c0a75d79e021e90fa69322fb431fcffd5211c",
+  "provision_sha256": "a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501F": {
+      "start": 0,
+      "end": 1248,
+      "sha256": "a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0"
+    },
+    "501F(2)": {
+      "start": 294,
+      "end": 601,
+      "sha256": "e3d93f32e22894b6d77a2456fe8bc9592fb4b03ea7d7fe2b805786cec196089e"
+    },
+    "501F(3)": {
+      "start": 601,
+      "end": 839,
+      "sha256": "dac646b512a0abf0f35c70ebac7006bc32413b8921f22a013f2cc6a432350e71"
+    },
+    "501F(4)": {
+      "start": 839,
+      "end": 1045,
+      "sha256": "63c87346af09f481ff16a546f69fef4d63233ff18eba410118f1579ff27b6d07"
+    },
+    "501F(5)": {
+      "start": 1045,
+      "end": 1248,
+      "sha256": "fb312bbdc42a69969189007fd5d4b89a52e1c90b974778aa6370d9c805882dd8"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_other_application_refused",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "triggerDecisionUnderSpecifiedSection",
+        "otherApplicationPending",
+        "protectionOrPrescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggerDecisionUnderSpecifiedSection"
+          },
+          {
+            "var": "otherApplicationPending"
+          },
+          {
+            "not": {
+              "var": "protectionOrPrescribed"
+            }
+          }
+        ]
+      },
+      "review_note": "A pending other application is taken to be refused unless the visa is protected or prescribed.",
+      "passage_ids": [
+        "501F(2)"
+      ]
+    },
+    {
+      "id": "migration_other_visa_cancelled",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "triggerDecisionUnderSpecifiedSection",
+        "holdsOtherVisa",
+        "protectionOrPrescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggerDecisionUnderSpecifiedSection"
+          },
+          {
+            "var": "holdsOtherVisa"
+          },
+          {
+            "not": {
+              "var": "protectionOrPrescribed"
+            }
+          }
+        ]
+      },
+      "review_note": "Another held visa is taken to be cancelled unless protected or prescribed.",
+      "passage_ids": [
+        "501F(3)"
+      ]
+    },
+    {
+      "id": "migration_other_decision_reversed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "triggerDecisionSetAsideOrRevoked",
+        "deemedOtherDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggerDecisionSetAsideOrRevoked"
+          },
+          {
+            "var": "deemedOtherDecision"
+          }
+        ]
+      },
+      "review_note": "The deemed decision is also set aside or revoked when the triggering decision is.",
+      "passage_ids": [
+        "501F(4)"
+      ]
+    },
+    {
+      "id": "migration_other_review_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "deemedDecisionUnder2Or3"
+      ],
+      "formula": {
+        "var": "deemedDecisionUnder2Or3"
+      },
+      "review_note": "A deemed decision is not reviewable by application under Part 5.",
+      "passage_ids": [
+        "501F(5)"
+      ]
+    }
+  ]
+}

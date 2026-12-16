@@ -1,0 +1,78 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "205A",
+  "provision_key": "v3:5a36511f33aca4998008cea06847482d3132a57c0f05e10253e36c54d419ff46",
+  "provision_sha256": "ebf27b500b65ec1ad65cf4ea34fe205837938bc0930a768df9a6bc81ff6d3916",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "205A": {
+      "start": 0,
+      "end": 630,
+      "sha256": "ebf27b500b65ec1ad65cf4ea34fe205837938bc0930a768df9a6bc81ff6d3916"
+    },
+    "205A(1)": {
+      "start": 92,
+      "end": 274,
+      "sha256": "5d9876c8bd0ada7e565b62cf6f85c28f35f782f3c49528c4e2f10959c7ccec58"
+    },
+    "205A(2)": {
+      "start": 274,
+      "end": 630,
+      "sha256": "d9c65a25b3e90ece1758d24dce32af18279b20698b7be88fb380101dbaeaeb3d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_officer_self_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorSecretaryOrAlternate",
+        "retiredOrResigned",
+        "prescribedWrittenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorSecretaryOrAlternate"
+          },
+          {
+            "var": "retiredOrResigned"
+          },
+          {
+            "var": "prescribedWrittenNotice"
+          }
+        ]
+      },
+      "review_note": "The officer may give ASIC prescribed written notice of retirement or resignation.",
+      "passage_ids": [
+        "205A(1)"
+      ]
+    },
+    {
+      "id": "corp_resignation_notice_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noticeOfResignation",
+        "copyOfLetterGivenToCompany"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeOfResignation"
+          },
+          {
+            "var": "copyOfLetterGivenToCompany"
+          }
+        ]
+      },
+      "review_note": "A resignation notice must be accompanied by the letter given to the company to be effective.",
+      "passage_ids": [
+        "205A(2)"
+      ]
+    }
+  ]
+}

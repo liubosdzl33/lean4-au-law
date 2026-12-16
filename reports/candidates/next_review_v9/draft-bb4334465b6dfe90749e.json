@@ -1,0 +1,141 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:49:39.608239+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "9D",
+  "provision_key": "v3:63443d7c29fb5b3b7c9b3d7b96817ca329b6def128038417721ac24ebe32c0fa",
+  "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9D Asset ‑ tested status of secondary FLA income streams",
+  "extractor_version": 5,
+  "provision_sha256": "d48625195a8011bef4e872eeffaeafc034f9fc547177dfbde739f5aebf60ab17",
+  "focus": "1",
+  "focus_span": {
+    "start": 97,
+    "end": 544,
+    "sha256": "4eca974dd352aa0f92b75b5df1a1389f0fc7ea41f98ebe4eaa393926d4ca8925"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_bb4334465b6dfe90749e.",
+  "usage": {
+    "elapsed_ms": 3442.86,
+    "prompt_sha256": "8f14a06dfd12c09b59a2da9754d686e95ed31643d5348ccb2feed079e601870b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 428,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 307,
+    "load_duration_ns": 130064372
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3442.86,
+        "prompt_sha256": "8f14a06dfd12c09b59a2da9754d686e95ed31643d5348ccb2feed079e601870b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 428,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 307,
+        "load_duration_ns": 130064372
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_bb4334465b6dfe90749e",
+    "meaning": "A secondary FLA income stream is treated as if it were assessed as an income stream of the same kind as its related primary FLA income stream.",
+    "inputs": [
+      "primary_fl_a_income_stream",
+      "asset_tested_income_stream_long_term",
+      "asset_tested_income_stream_short_term",
+      "asset_tested_income_stream_lifetime"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "primary_fl_a_income_stream",
+          "value": true
+        },
+        {
+          "input": "asset_tested_income_stream_long_term",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "primary_fl_a_income_stream",
+          "value": true
+        },
+        {
+          "input": "asset_tested_income_stream_short_term",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "primary_fl_a_income_stream",
+          "value": true
+        },
+        {
+          "input": "asset_tested_income_stream_lifetime",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the relationship between primary and secondary income streams.",
+      "Does not model the conditions under which a secondary FLA income stream is related to a primary FLA income stream.",
+      "Does not model the implications of assessing a secondary FLA income stream for the purposes of this Act."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "primary_fl_a_income_stream"
+          },
+          {
+            "var": "asset_tested_income_stream_long_term"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "primary_fl_a_income_stream"
+          },
+          {
+            "var": "asset_tested_income_stream_short_term"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "primary_fl_a_income_stream"
+          },
+          {
+            "var": "asset_tested_income_stream_lifetime"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 97,
+    "end": 212,
+    "sha256": "1a4c57693e967058f9dc85f85fe8ad3d792d0fb85d7952a14b139ed26c306304"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

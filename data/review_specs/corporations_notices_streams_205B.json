@@ -1,0 +1,164 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "205B",
+  "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+  "provision_sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "205B": {
+      "start": 0,
+      "end": 2446,
+      "sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f"
+    },
+    "205B(1)": {
+      "start": 98,
+      "end": 669,
+      "sha256": "f8b0942872f4d7861394349eac694227756ca9e3223561af2a4e6fef27892fbe"
+    },
+    "205B(2)": {
+      "start": 669,
+      "end": 1038,
+      "sha256": "7953e3469d12316ca3ea30a763fd11110f38a87cb7c6333ca56c9380a614c4cc"
+    },
+    "205B(4)": {
+      "start": 1319,
+      "end": 1586,
+      "sha256": "2e114d980a23f2e7e87076b5ce594d49604236d3991c64bc17bbc5ac2167a925"
+    },
+    "205B(5)": {
+      "start": 1586,
+      "end": 1785,
+      "sha256": "6aa871e9435a67a9001591522743cca93f5dddd8bb79412c74129331760e0d2b"
+    },
+    "205B(6)": {
+      "start": 1785,
+      "end": 2288,
+      "sha256": "afedda5663efc2b8db25677065bc7242475fed20a8174c225b243e47faf16ee3"
+    },
+    "205B(7)": {
+      "start": 2288,
+      "end": 2446,
+      "sha256": "47687505b6d3927ce87cbf68cd7f17ae6fb2db8974d1eda83735a0fcbdb61cca"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_appointment_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorOrSecretaryAppointed"
+      ],
+      "formula": {
+        "var": "directorOrSecretaryAppointed"
+      },
+      "review_note": "The company must lodge prescribed personal details within 28 days of appointment.",
+      "passage_ids": [
+        "205B(1)"
+      ]
+    },
+    {
+      "id": "corp_alternate_director_notice_205b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "alternateDirectorAppointed"
+      ],
+      "formula": {
+        "var": "alternateDirectorAppointed"
+      },
+      "review_note": "The company must lodge prescribed details and appointment terms within 28 days.",
+      "passage_ids": [
+        "205B(2)"
+      ]
+    },
+    {
+      "id": "corp_details_change_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "personalDetailsChanged"
+      ],
+      "formula": {
+        "var": "personalDetailsChanged"
+      },
+      "review_note": "The company must lodge prescribed notice within 28 days of a change.",
+      "passage_ids": [
+        "205B(4)"
+      ]
+    },
+    {
+      "id": "corp_cessation_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "officerCeased",
+        "alternateStoppedUnderTerms",
+        "officerNotifiedUnder205A"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerCeased"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "alternateStoppedUnderTerms"
+                },
+                {
+                  "var": "officerNotifiedUnder205A"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The company must lodge prescribed cessation notice within 28 days unless subsection (6) applies.",
+      "passage_ids": [
+        "205B(5)"
+      ]
+    },
+    {
+      "id": "corp_cessation_notice_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "alternateStoppedUnderTerms",
+        "officerNotifiedUnder205A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "alternateStoppedUnderTerms"
+          },
+          {
+            "var": "officerNotifiedUnder205A"
+          }
+        ]
+      },
+      "review_note": "The company’s cessation notice duty does not apply in the two specified cases.",
+      "passage_ids": [
+        "205B(6)"
+      ]
+    },
+    {
+      "id": "corp_notice_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "offenceBasedOnSpecifiedSubsections"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSpecifiedSubsections"
+      },
+      "review_note": "An offence based on subsection (1), (2), (4) or (5) is of strict liability.",
+      "passage_ids": [
+        "205B(7)"
+      ]
+    }
+  ]
+}

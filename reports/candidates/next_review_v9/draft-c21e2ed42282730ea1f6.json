@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:50:31.563790+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "10",
+  "provision_key": "v3:38011235dfcb6d979293d4648288048a1650b988bf66f9a233cf1e8c5d2e59ef",
+  "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 10 Maintenance income definitions",
+  "extractor_version": 5,
+  "provision_sha256": "6cfd4fbffd0a51d85c0a7404743bacaa59407710370b9a65363976223ab2f044",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 237,
+    "sha256": "6cfd4fbffd0a51d85c0a7404743bacaa59407710370b9a65363976223ab2f044"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c21e2ed42282730ea1f6.",
+  "usage": {
+    "elapsed_ms": 1668.44,
+    "prompt_sha256": "aa80e3898e98f285fbf85ab8e97486a4e8ce5e0579dba613f50908b42f84770f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 334,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 148,
+    "load_duration_ns": 133501889
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1668.44,
+        "prompt_sha256": "aa80e3898e98f285fbf85ab8e97486a4e8ce5e0579dba613f50908b42f84770f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 334,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 148,
+        "load_duration_ns": 133501889
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_c21e2ed42282730ea1f6",
+    "meaning": "maintenance income is defined by the Family Assistance Act when used in the Social Security Act",
+    "inputs": [
+      "definition_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "definition_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "excludes cases where contrary intention is explicitly stated",
+      "does not model the specific definitions from the Family Assistance Act",
+      "does not account for exceptions or modifications in the Social Security Act"
+    ]
+  },
+  "formula": {
+    "var": "definition_applies"
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 237,
+    "sha256": "912bb4dbd07fca733f76adb6a15467fcc1f9542c6dd53b4ea41ec02f2920e51e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

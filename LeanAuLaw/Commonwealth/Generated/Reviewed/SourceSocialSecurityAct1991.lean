@@ -1744,6 +1744,198 @@ theorem social_fla_streams_depends_on_ongoingSeriesPaid :
 theorem social_fla_streams_rejecting_assignment :
     social_fla_streams false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The listed maintenance expressions have their Family Assistance Act meanings unless contrary intention appears.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 10 Maintenance income definitions.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 6cfd4fbffd0a51d85c0a7404743bacaa59407710370b9a65363976223ab2f044. -/
+def social_maintenance_meaning (specifiedMaintenanceExpression contraryIntention : Bool) : Bool :=
+  (specifiedMaintenanceExpression && (!contraryIntention))
+theorem social_maintenance_meaning_satisfying_assignment :
+    social_maintenance_meaning true false = true := rfl
+theorem social_maintenance_meaning_depends_on_specifiedMaintenanceExpression :
+    (social_maintenance_meaning false false = false) ∧
+      social_maintenance_meaning true false = true := by constructor <;> rfl
+theorem social_maintenance_meaning_depends_on_contraryIntention :
+    (social_maintenance_meaning true false = true) ∧
+      social_maintenance_meaning true true = false := by constructor <;> rfl
+theorem social_maintenance_meaning_rejecting_assignment :
+    social_maintenance_meaning false false = false := rfl
+
+/- Reviewed on 2026-12-17. An arm’s-length loan requires the parties to deal at arm’s length in relation to the loan.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 10A Definitions for carer allowance and seniors health card provisions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717. -/
+def social_arm_length_loan (loan partiesDealingAtArmLength : Bool) : Bool :=
+  (loan && partiesDealingAtArmLength)
+theorem social_arm_length_loan_satisfying_assignment :
+    social_arm_length_loan true true = true := rfl
+theorem social_arm_length_loan_depends_on_loan :
+    (social_arm_length_loan false true = false) ∧
+      social_arm_length_loan true true = true := by constructor <;> rfl
+theorem social_arm_length_loan_depends_on_partiesDealingAtArmLength :
+    (social_arm_length_loan true false = false) ∧
+      social_arm_length_loan true true = true := by constructor <;> rfl
+theorem social_arm_length_loan_rejecting_assignment :
+    social_arm_length_loan false false = false := rfl
+
+/- Reviewed on 2026-12-17. An arm’s-length transaction requires arm’s-length dealing in relation to that transaction.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 10A Definitions for carer allowance and seniors health card provisions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717. -/
+def social_arm_length_transaction (transaction partiesDealingAtArmLength : Bool) : Bool :=
+  (transaction && partiesDealingAtArmLength)
+theorem social_arm_length_transaction_satisfying_assignment :
+    social_arm_length_transaction true true = true := rfl
+theorem social_arm_length_transaction_depends_on_transaction :
+    (social_arm_length_transaction false true = false) ∧
+      social_arm_length_transaction true true = true := by constructor <;> rfl
+theorem social_arm_length_transaction_depends_on_partiesDealingAtArmLength :
+    (social_arm_length_transaction true false = false) ∧
+      social_arm_length_transaction true true = true := by constructor <;> rfl
+theorem social_arm_length_transaction_rejecting_assignment :
+    social_arm_length_transaction false false = false := rfl
+
+/- Reviewed on 2026-12-17. The arrangement definition includes the specified agreements and courses of conduct, including unilateral schemes.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 10A Definitions for carer allowance and seniors health card provisions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717. -/
+def social_arrangement (agreementOrUnderstandingOrPromise schemePlanOrCourseOfConduct : Bool) : Bool :=
+  (agreementOrUnderstandingOrPromise || schemePlanOrCourseOfConduct)
+theorem social_arrangement_satisfying_assignment :
+    social_arrangement false true = true := rfl
+theorem social_arrangement_depends_on_agreementOrUnderstandingOrPromise :
+    (social_arrangement false false = false) ∧
+      social_arrangement true false = true := by constructor <;> rfl
+theorem social_arrangement_depends_on_schemePlanOrCourseOfConduct :
+    (social_arrangement false false = false) ∧
+      social_arrangement false true = true := by constructor <;> rfl
+theorem social_arrangement_rejecting_assignment :
+    social_arrangement false false = false := rfl
+
+/- Reviewed on 2026-12-17. The definition includes listed fringe benefit kinds subject to the specified exempt-benefit exclusions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 10A Definitions for carer allowance and seniors health card provisions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717. -/
+def social_assessable_fringe (fringeBenefit listedBenefitKind exemptListedBenefit : Bool) : Bool :=
+  (fringeBenefit && listedBenefitKind && (!exemptListedBenefit))
+theorem social_assessable_fringe_satisfying_assignment :
+    social_assessable_fringe true true false = true := rfl
+theorem social_assessable_fringe_depends_on_fringeBenefit :
+    (social_assessable_fringe false true false = false) ∧
+      social_assessable_fringe true true false = true := by constructor <;> rfl
+theorem social_assessable_fringe_depends_on_listedBenefitKind :
+    (social_assessable_fringe true false false = false) ∧
+      social_assessable_fringe true true false = true := by constructor <;> rfl
+theorem social_assessable_fringe_depends_on_exemptListedBenefit :
+    (social_assessable_fringe true true false = true) ∧
+      social_assessable_fringe true true true = false := by constructor <;> rfl
+theorem social_assessable_fringe_rejecting_assignment :
+    social_assessable_fringe false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A related secondary stream takes the primary stream’s specified asset-tested kind.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9D Asset ‑ tested status of secondary FLA income streams / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d48625195a8011bef4e872eeffaeafc034f9fc547177dfbde739f5aebf60ab17. -/
+def social_secondary_stream_kind (primaryFlaStream primaryAssessedLongShortOrLifetime : Bool) : Bool :=
+  (primaryFlaStream && primaryAssessedLongShortOrLifetime)
+theorem social_secondary_stream_kind_satisfying_assignment :
+    social_secondary_stream_kind true true = true := rfl
+theorem social_secondary_stream_kind_depends_on_primaryFlaStream :
+    (social_secondary_stream_kind false true = false) ∧
+      social_secondary_stream_kind true true = true := by constructor <;> rfl
+theorem social_secondary_stream_kind_depends_on_primaryAssessedLongShortOrLifetime :
+    (social_secondary_stream_kind true false = false) ∧
+      social_secondary_stream_kind true true = true := by constructor <;> rfl
+theorem social_secondary_stream_kind_rejecting_assignment :
+    social_secondary_stream_kind false false = false := rfl
+
+/- Reviewed on 2026-12-17. Without a primary stream the secondary stream takes the specified hypothetical kind.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9D Asset ‑ tested status of secondary FLA income streams / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d48625195a8011bef4e872eeffaeafc034f9fc547177dfbde739f5aebf60ab17. -/
+def social_secondary_hypothetical (primaryFlaStream hypotheticalPrimaryLongShortOrLifetime : Bool) : Bool :=
+  ((!primaryFlaStream) && hypotheticalPrimaryLongShortOrLifetime)
+theorem social_secondary_hypothetical_satisfying_assignment :
+    social_secondary_hypothetical false true = true := rfl
+theorem social_secondary_hypothetical_depends_on_primaryFlaStream :
+    (social_secondary_hypothetical false true = true) ∧
+      social_secondary_hypothetical true true = false := by constructor <;> rfl
+theorem social_secondary_hypothetical_depends_on_hypotheticalPrimaryLongShortOrLifetime :
+    (social_secondary_hypothetical false false = false) ∧
+      social_secondary_hypothetical false true = true := by constructor <;> rfl
+theorem social_secondary_hypothetical_rejecting_assignment :
+    social_secondary_hypothetical false false = false := rfl
+
+/- Reviewed on 2026-12-17. The lifetime classification has the stated contract and exclusion conditions, subject to subsection (2).
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9E Asset ‑ tested income stream (lifetime) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: bd5bb4fc7df15ee94705c2abeaf51fda2107dd80b35edcae2f872997da45035c. -/
+def social_lifetime_stream (continuesForLife paymentsUseMortalityFactors assetTestExempt definedBenefit : Bool) : Bool :=
+  (continuesForLife && paymentsUseMortalityFactors && (!assetTestExempt) && (!definedBenefit))
+theorem social_lifetime_stream_satisfying_assignment :
+    social_lifetime_stream true true false false = true := rfl
+theorem social_lifetime_stream_depends_on_continuesForLife :
+    (social_lifetime_stream false true false false = false) ∧
+      social_lifetime_stream true true false false = true := by constructor <;> rfl
+theorem social_lifetime_stream_depends_on_paymentsUseMortalityFactors :
+    (social_lifetime_stream true false false false = false) ∧
+      social_lifetime_stream true true false false = true := by constructor <;> rfl
+theorem social_lifetime_stream_depends_on_assetTestExempt :
+    (social_lifetime_stream true true false false = true) ∧
+      social_lifetime_stream true true true false = false := by constructor <;> rfl
+theorem social_lifetime_stream_depends_on_definedBenefit :
+    (social_lifetime_stream true true false false = true) ∧
+      social_lifetime_stream true true false true = false := by constructor <;> rfl
+theorem social_lifetime_stream_rejecting_assignment :
+    social_lifetime_stream false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a specified kind the classification applies only to the extent determined in the instrument.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9E Asset ‑ tested income stream (lifetime) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: bd5bb4fc7df15ee94705c2abeaf51fda2107dd80b35edcae2f872997da45035c. -/
+def social_lifetime_instrument_limit (subsectionOneConditions kindSpecifiedInInstrument : Bool) : Bool :=
+  (subsectionOneConditions && kindSpecifiedInInstrument)
+theorem social_lifetime_instrument_limit_satisfying_assignment :
+    social_lifetime_instrument_limit true true = true := rfl
+theorem social_lifetime_instrument_limit_depends_on_subsectionOneConditions :
+    (social_lifetime_instrument_limit false true = false) ∧
+      social_lifetime_instrument_limit true true = true := by constructor <;> rfl
+theorem social_lifetime_instrument_limit_depends_on_kindSpecifiedInInstrument :
+    (social_lifetime_instrument_limit true false = false) ∧
+      social_lifetime_instrument_limit true true = true := by constructor <;> rfl
+theorem social_lifetime_instrument_limit_rejecting_assignment :
+    social_lifetime_instrument_limit false false = false := rfl
+
+/- Reviewed on 2026-12-17. The instrument-based pathway is subject to the exempt and defined-benefit exclusions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9E Asset ‑ tested income stream (lifetime) / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: bd5bb4fc7df15ee94705c2abeaf51fda2107dd80b35edcae2f872997da45035c. -/
+def social_lifetime_alternative (instrumentConditionsMet assetTestExempt definedBenefit : Bool) : Bool :=
+  (instrumentConditionsMet && (!assetTestExempt) && (!definedBenefit))
+theorem social_lifetime_alternative_satisfying_assignment :
+    social_lifetime_alternative true false false = true := rfl
+theorem social_lifetime_alternative_depends_on_instrumentConditionsMet :
+    (social_lifetime_alternative false false false = false) ∧
+      social_lifetime_alternative true false false = true := by constructor <;> rfl
+theorem social_lifetime_alternative_depends_on_assetTestExempt :
+    (social_lifetime_alternative true false false = true) ∧
+      social_lifetime_alternative true true false = false := by constructor <;> rfl
+theorem social_lifetime_alternative_depends_on_definedBenefit :
+    (social_lifetime_alternative true false false = true) ∧
+      social_lifetime_alternative true false true = false := by constructor <;> rfl
+theorem social_lifetime_alternative_rejecting_assignment :
+    social_lifetime_alternative false false false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -2643,5 +2835,125 @@ theorem social_fla_streams_input_assignments_are_distinct : (booleanAssignments 
 theorem social_fla_streams_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem social_fla_streams_truth_table_true_count : booleanTrueCount social_fla_streams_truth_table = 1 := by decide
 theorem social_fla_streams_truth_table_false_count : booleanFalseCount social_fla_streams_truth_table = 7 := by decide
+
+def social_maintenance_meaning_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedMaintenanceExpression, contraryIntention] =>
+        social_maintenance_meaning specifiedMaintenanceExpression contraryIntention
+    | _ => false)
+theorem social_maintenance_meaning_truth_table_row_count : social_maintenance_meaning_truth_table.length = 4 := by simp [social_maintenance_meaning_truth_table, booleanAssignments_length]
+theorem social_maintenance_meaning_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_maintenance_meaning_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_maintenance_meaning_truth_table_true_count : booleanTrueCount social_maintenance_meaning_truth_table = 1 := by decide
+theorem social_maintenance_meaning_truth_table_false_count : booleanFalseCount social_maintenance_meaning_truth_table = 3 := by decide
+
+def social_arm_length_loan_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [loan, partiesDealingAtArmLength] =>
+        social_arm_length_loan loan partiesDealingAtArmLength
+    | _ => false)
+theorem social_arm_length_loan_truth_table_row_count : social_arm_length_loan_truth_table.length = 4 := by simp [social_arm_length_loan_truth_table, booleanAssignments_length]
+theorem social_arm_length_loan_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_arm_length_loan_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_arm_length_loan_truth_table_true_count : booleanTrueCount social_arm_length_loan_truth_table = 1 := by decide
+theorem social_arm_length_loan_truth_table_false_count : booleanFalseCount social_arm_length_loan_truth_table = 3 := by decide
+
+def social_arm_length_transaction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transaction, partiesDealingAtArmLength] =>
+        social_arm_length_transaction transaction partiesDealingAtArmLength
+    | _ => false)
+theorem social_arm_length_transaction_truth_table_row_count : social_arm_length_transaction_truth_table.length = 4 := by simp [social_arm_length_transaction_truth_table, booleanAssignments_length]
+theorem social_arm_length_transaction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_arm_length_transaction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_arm_length_transaction_truth_table_true_count : booleanTrueCount social_arm_length_transaction_truth_table = 1 := by decide
+theorem social_arm_length_transaction_truth_table_false_count : booleanFalseCount social_arm_length_transaction_truth_table = 3 := by decide
+
+def social_arrangement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementOrUnderstandingOrPromise, schemePlanOrCourseOfConduct] =>
+        social_arrangement agreementOrUnderstandingOrPromise schemePlanOrCourseOfConduct
+    | _ => false)
+theorem social_arrangement_truth_table_row_count : social_arrangement_truth_table.length = 4 := by simp [social_arrangement_truth_table, booleanAssignments_length]
+theorem social_arrangement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_arrangement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_arrangement_truth_table_true_count : booleanTrueCount social_arrangement_truth_table = 3 := by decide
+theorem social_arrangement_truth_table_false_count : booleanFalseCount social_arrangement_truth_table = 1 := by decide
+
+def social_assessable_fringe_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fringeBenefit, listedBenefitKind, exemptListedBenefit] =>
+        social_assessable_fringe fringeBenefit listedBenefitKind exemptListedBenefit
+    | _ => false)
+theorem social_assessable_fringe_truth_table_row_count : social_assessable_fringe_truth_table.length = 8 := by simp [social_assessable_fringe_truth_table, booleanAssignments_length]
+theorem social_assessable_fringe_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_assessable_fringe_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_assessable_fringe_truth_table_true_count : booleanTrueCount social_assessable_fringe_truth_table = 1 := by decide
+theorem social_assessable_fringe_truth_table_false_count : booleanFalseCount social_assessable_fringe_truth_table = 7 := by decide
+
+def social_secondary_stream_kind_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [primaryFlaStream, primaryAssessedLongShortOrLifetime] =>
+        social_secondary_stream_kind primaryFlaStream primaryAssessedLongShortOrLifetime
+    | _ => false)
+theorem social_secondary_stream_kind_truth_table_row_count : social_secondary_stream_kind_truth_table.length = 4 := by simp [social_secondary_stream_kind_truth_table, booleanAssignments_length]
+theorem social_secondary_stream_kind_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_secondary_stream_kind_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_secondary_stream_kind_truth_table_true_count : booleanTrueCount social_secondary_stream_kind_truth_table = 1 := by decide
+theorem social_secondary_stream_kind_truth_table_false_count : booleanFalseCount social_secondary_stream_kind_truth_table = 3 := by decide
+
+def social_secondary_hypothetical_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [primaryFlaStream, hypotheticalPrimaryLongShortOrLifetime] =>
+        social_secondary_hypothetical primaryFlaStream hypotheticalPrimaryLongShortOrLifetime
+    | _ => false)
+theorem social_secondary_hypothetical_truth_table_row_count : social_secondary_hypothetical_truth_table.length = 4 := by simp [social_secondary_hypothetical_truth_table, booleanAssignments_length]
+theorem social_secondary_hypothetical_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_secondary_hypothetical_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_secondary_hypothetical_truth_table_true_count : booleanTrueCount social_secondary_hypothetical_truth_table = 1 := by decide
+theorem social_secondary_hypothetical_truth_table_false_count : booleanFalseCount social_secondary_hypothetical_truth_table = 3 := by decide
+
+def social_lifetime_stream_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [continuesForLife, paymentsUseMortalityFactors, assetTestExempt, definedBenefit] =>
+        social_lifetime_stream continuesForLife paymentsUseMortalityFactors assetTestExempt definedBenefit
+    | _ => false)
+theorem social_lifetime_stream_truth_table_row_count : social_lifetime_stream_truth_table.length = 16 := by simp [social_lifetime_stream_truth_table, booleanAssignments_length]
+theorem social_lifetime_stream_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_lifetime_stream_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_lifetime_stream_truth_table_true_count : booleanTrueCount social_lifetime_stream_truth_table = 1 := by decide
+theorem social_lifetime_stream_truth_table_false_count : booleanFalseCount social_lifetime_stream_truth_table = 15 := by decide
+
+def social_lifetime_instrument_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subsectionOneConditions, kindSpecifiedInInstrument] =>
+        social_lifetime_instrument_limit subsectionOneConditions kindSpecifiedInInstrument
+    | _ => false)
+theorem social_lifetime_instrument_limit_truth_table_row_count : social_lifetime_instrument_limit_truth_table.length = 4 := by simp [social_lifetime_instrument_limit_truth_table, booleanAssignments_length]
+theorem social_lifetime_instrument_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_lifetime_instrument_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_lifetime_instrument_limit_truth_table_true_count : booleanTrueCount social_lifetime_instrument_limit_truth_table = 1 := by decide
+theorem social_lifetime_instrument_limit_truth_table_false_count : booleanFalseCount social_lifetime_instrument_limit_truth_table = 3 := by decide
+
+def social_lifetime_alternative_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [instrumentConditionsMet, assetTestExempt, definedBenefit] =>
+        social_lifetime_alternative instrumentConditionsMet assetTestExempt definedBenefit
+    | _ => false)
+theorem social_lifetime_alternative_truth_table_row_count : social_lifetime_alternative_truth_table.length = 8 := by simp [social_lifetime_alternative_truth_table, booleanAssignments_length]
+theorem social_lifetime_alternative_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_lifetime_alternative_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_lifetime_alternative_truth_table_true_count : booleanTrueCount social_lifetime_alternative_truth_table = 1 := by decide
+theorem social_lifetime_alternative_truth_table_false_count : booleanFalseCount social_lifetime_alternative_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

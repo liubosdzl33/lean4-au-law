@@ -1,0 +1,150 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "18B",
+  "provision_key": "v3:98a43474e3cb698ed8c26b82d93c10ee2339611abbd37d03d287945aeac7a3e9",
+  "provision_sha256": "5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "18B": {
+      "start": 0,
+      "end": 1373,
+      "sha256": "5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222"
+    },
+    "18B(2)": {
+      "start": 189,
+      "end": 394,
+      "sha256": "2a0ca3ebf69baa2fb05660ba779a0ff54bb40d585304a049b98c1c22bdeb353b"
+    },
+    "18B(3)": {
+      "start": 394,
+      "end": 688,
+      "sha256": "0cf66e9dfdfc4a55747e81d79084b535356b2930c149a1547a443ef61c9bf071"
+    },
+    "18B(5)": {
+      "start": 860,
+      "end": 1086,
+      "sha256": "46f2efd532b00287ffc4e2834c416b2fb3e1eb86c78fc1400537591c2fdb551f"
+    },
+    "18B(6)": {
+      "start": 1086,
+      "end": 1373,
+      "sha256": "2f5765f33b21b35f1056c665cb79dfa3f0ccf4ec3ee1d7620b9eabe2eb6c4121"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_chair_choice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "officeEstablishedByAct",
+        "hasChairTitle",
+        "personChoosesTitle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeEstablishedByAct"
+          },
+          {
+            "var": "hasChairTitle"
+          },
+          {
+            "var": "personChoosesTitle"
+          }
+        ]
+      },
+      "review_note": "The holder of a statutory chair office may choose that chair title, another chair title or a similar title.",
+      "passage_ids": [
+        "18B(2)"
+      ]
+    },
+    {
+      "id": "interpret_chair_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "officeEstablishedByAct",
+        "hasChairTitle",
+        "personChoosesTitle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeEstablishedByAct"
+          },
+          {
+            "var": "hasChairTitle"
+          },
+          {
+            "not": {
+              "var": "personChoosesTitle"
+            }
+          }
+        ]
+      },
+      "review_note": "Absent a choice, a person addressing the holder may use an appropriate chair title.",
+      "passage_ids": [
+        "18B(3)"
+      ]
+    },
+    {
+      "id": "interpret_deputy_choice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "officeEstablishedByAct",
+        "hasDeputyChairTitle",
+        "personChoosesTitle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeEstablishedByAct"
+          },
+          {
+            "var": "hasDeputyChairTitle"
+          },
+          {
+            "var": "personChoosesTitle"
+          }
+        ]
+      },
+      "review_note": "The holder of a statutory deputy chair office may choose a deputy chair or similar title.",
+      "passage_ids": [
+        "18B(5)"
+      ]
+    },
+    {
+      "id": "interpret_deputy_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "officeEstablishedByAct",
+        "hasDeputyChairTitle",
+        "personChoosesTitle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeEstablishedByAct"
+          },
+          {
+            "var": "hasDeputyChairTitle"
+          },
+          {
+            "not": {
+              "var": "personChoosesTitle"
+            }
+          }
+        ]
+      },
+      "review_note": "Absent a choice, an appropriate deputy chair title may be used.",
+      "passage_ids": [
+        "18B(6)"
+      ]
+    }
+  ]
+}

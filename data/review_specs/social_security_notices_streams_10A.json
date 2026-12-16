@@ -1,0 +1,121 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "10A",
+  "provision_key": "v3:11ac4993df85a57521afc5a51dde6aba2948e3767540072a513117e0721312b8",
+  "provision_sha256": "79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "10A": {
+      "start": 0,
+      "end": 18124,
+      "sha256": "79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717"
+    },
+    "10A(2)": {
+      "start": 276,
+      "end": 11055,
+      "sha256": "2db5dc0b2ebd43f97f835fef99736197d20b9f4a7e980a7192eaaa58173f06ad"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_arm_length_loan",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "loan",
+        "partiesDealingAtArmLength"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loan"
+          },
+          {
+            "var": "partiesDealingAtArmLength"
+          }
+        ]
+      },
+      "review_note": "An arm’s-length loan requires the parties to deal at arm’s length in relation to the loan.",
+      "passage_ids": [
+        "10A(2)"
+      ]
+    },
+    {
+      "id": "social_arm_length_transaction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "transaction",
+        "partiesDealingAtArmLength"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transaction"
+          },
+          {
+            "var": "partiesDealingAtArmLength"
+          }
+        ]
+      },
+      "review_note": "An arm’s-length transaction requires arm’s-length dealing in relation to that transaction.",
+      "passage_ids": [
+        "10A(2)"
+      ]
+    },
+    {
+      "id": "social_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "agreementOrUnderstandingOrPromise",
+        "schemePlanOrCourseOfConduct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "agreementOrUnderstandingOrPromise"
+          },
+          {
+            "var": "schemePlanOrCourseOfConduct"
+          }
+        ]
+      },
+      "review_note": "The arrangement definition includes the specified agreements and courses of conduct, including unilateral schemes.",
+      "passage_ids": [
+        "10A(2)"
+      ]
+    },
+    {
+      "id": "social_assessable_fringe",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fringeBenefit",
+        "listedBenefitKind",
+        "exemptListedBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fringeBenefit"
+          },
+          {
+            "var": "listedBenefitKind"
+          },
+          {
+            "not": {
+              "var": "exemptListedBenefit"
+            }
+          }
+        ]
+      },
+      "review_note": "The definition includes listed fringe benefit kinds subject to the specified exempt-benefit exclusions.",
+      "passage_ids": [
+        "10A(2)"
+      ]
+    }
+  ]
+}

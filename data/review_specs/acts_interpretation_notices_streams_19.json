@@ -1,0 +1,120 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "19",
+  "provision_key": "v3:7cd506d5b6493feb2e2e8181f04fa217dbcc1f4ea1b964d608c2873788189e28",
+  "provision_sha256": "967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "19": {
+      "start": 0,
+      "end": 2838,
+      "sha256": "967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9"
+    },
+    "19(1)": {
+      "start": 35,
+      "end": 1925,
+      "sha256": "d991598acd255974756a281e526235468796f7081a5f7d8e73f9fd0addd2ec41"
+    },
+    "19(4)": {
+      "start": 2633,
+      "end": 2838,
+      "sha256": "1449f2314004a6b52fbfcb5a798bfda1fc11bb3d04afee85dab8955b92a63aef"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_minister_administering",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "refersToMinisterWithoutIdentity",
+        "administersProvisionOnRelevantDayForMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refersToMinisterWithoutIdentity"
+          },
+          {
+            "var": "administersProvisionOnRelevantDayForMatter"
+          }
+        ]
+      },
+      "review_note": "An unqualified reference points to a Minister administering the provision on the relevant day for the matter.",
+      "passage_ids": [
+        "19(1)"
+      ]
+    },
+    {
+      "id": "interpret_minister_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "referenceByAdministeredLaw",
+        "administersLawOnRelevantDayForMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceByAdministeredLaw"
+          },
+          {
+            "var": "administersLawOnRelevantDayForMatter"
+          }
+        ]
+      },
+      "review_note": "A reference by administered law points to a Minister administering that law on the relevant day.",
+      "passage_ids": [
+        "19(1)"
+      ]
+    },
+    {
+      "id": "interpret_minister_matter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "referenceByMatter",
+        "administersDepartmentForMatterOnDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceByMatter"
+          },
+          {
+            "var": "administersDepartmentForMatterOnDay"
+          }
+        ]
+      },
+      "review_note": "A matter-based reference points to a Minister administering the department dealing with the matter.",
+      "passage_ids": [
+        "19(1)"
+      ]
+    },
+    {
+      "id": "interpret_acting_minister",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "actingForMinister",
+        "ministerOrExecutiveCouncilMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actingForMinister"
+          },
+          {
+            "var": "ministerOrExecutiveCouncilMember"
+          }
+        ]
+      },
+      "review_note": "A Minister reference includes a Minister or Executive Council member acting for that Minister.",
+      "passage_ids": [
+        "19(4)"
+      ]
+    }
+  ]
+}

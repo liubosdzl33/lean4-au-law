@@ -1,0 +1,154 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "205D",
+  "provision_key": "v3:9fee1241eafffadda3934780e2f150a6ce13a2705fa64af2af0e62736ee76f2b",
+  "provision_sha256": "48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "205D": {
+      "start": 0,
+      "end": 1894,
+      "sha256": "48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da"
+    },
+    "205D(1)": {
+      "start": 66,
+      "end": 403,
+      "sha256": "4255bd56b1a9004cb9b3f46353861c4d88295d8f1f574a8da3fbae9d837c6cf2"
+    },
+    "205D(2)": {
+      "start": 403,
+      "end": 1223,
+      "sha256": "cdb33f4d3afd0453f516a9c2efa7ed1a634ace7c0435130a37673c39dc26b07f"
+    },
+    "205D(3)": {
+      "start": 1223,
+      "end": 1633,
+      "sha256": "cc8ef8e81c271f119e316f3843d927e070a5b608fc62e506aed45f4841553504"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_address_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedNoticeOrApplication",
+        "entitledAlternativeAddress"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedNoticeOrApplication"
+          },
+          {
+            "not": {
+              "var": "entitledAlternativeAddress"
+            }
+          }
+        ]
+      },
+      "review_note": "The usual residential address is required unless the person is entitled to an alternative.",
+      "passage_ids": [
+        "205D(1)"
+      ]
+    },
+    {
+      "id": "corp_address_alternative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "nameOnRollAddressOmittedUnder104",
+        "nameNotOnRoll",
+        "asicWrittenSafetyDetermination"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nameOnRollAddressOmittedUnder104"
+          },
+          {
+            "and": [
+              {
+                "var": "nameNotOnRoll"
+              },
+              {
+                "var": "asicWrittenSafetyDetermination"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The specified electoral-roll or written ASIC determination pathway permits an alternative address.",
+      "passage_ids": [
+        "205D(2)"
+      ]
+    },
+    {
+      "id": "corp_address_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "alternativeAddressInAustralia",
+        "documentsCanBeServed",
+        "onlyOneAlternative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alternativeAddressInAustralia"
+          },
+          {
+            "var": "documentsCanBeServed"
+          },
+          {
+            "var": "onlyOneAlternative"
+          }
+        ]
+      },
+      "review_note": "An alternative address must be in Australia, serve documents and be the only alternative at the time.",
+      "passage_ids": [
+        "205D(2)"
+      ]
+    },
+    {
+      "id": "corp_address_initial_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "usesAlternativeAddress"
+      ],
+      "formula": {
+        "var": "usesAlternativeAddress"
+      },
+      "review_note": "The person must lodge the usual residential address before or with first use of the alternative.",
+      "passage_ids": [
+        "205D(3)"
+      ]
+    },
+    {
+      "id": "corp_address_change_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "usesAlternativeAddress",
+        "residentialAddressChanged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesAlternativeAddress"
+          },
+          {
+            "var": "residentialAddressChanged"
+          }
+        ]
+      },
+      "review_note": "A change of usual residential address must be notified within 14 days.",
+      "passage_ids": [
+        "205D(3)"
+      ]
+    }
+  ]
+}

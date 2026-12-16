@@ -3887,6 +3887,270 @@ theorem migration_501ca_review_limit_depends_on_decisionNotToRevokeUnder4 :
 theorem migration_501ca_review_limit_rejecting_assignment :
     migration_501ca_review_limit false = false := rfl
 
+/- Reviewed on 2026-12-17. Regulations may require material outside the prescribed period or manner not to be considered for the specified decisions.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501D Refusal or cancellation of visa—method of satisfying Minister that person passes the character test.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 640443ec81d9572cd50a0cce4a0cdb4b83133e8dfaa4d9f5ddee1c8d4143826c. -/
+def migration_character_submission_rule (regulationRequiresTimingAndManner submissionOutsidePrescribedPeriodOrManner : Bool) : Bool :=
+  (regulationRequiresTimingAndManner && submissionOutsidePrescribedPeriodOrManner)
+theorem migration_character_submission_rule_satisfying_assignment :
+    migration_character_submission_rule true true = true := rfl
+theorem migration_character_submission_rule_depends_on_regulationRequiresTimingAndManner :
+    (migration_character_submission_rule false true = false) ∧
+      migration_character_submission_rule true true = true := by constructor <;> rfl
+theorem migration_character_submission_rule_depends_on_submissionOutsidePrescribedPeriodOrManner :
+    (migration_character_submission_rule true false = false) ∧
+      migration_character_submission_rule true true = true := by constructor <;> rfl
+theorem migration_character_submission_rule_rejecting_assignment :
+    migration_character_submission_rule false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified earlier decision bars further applications during the continuous migration-zone period, subject to exceptions.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8. -/
+def migration_visa_application_bar (continuouslyInZone earlierSpecifiedMinisterDecision setAsideOrRevokedBeforeApplication : Bool) : Bool :=
+  (continuouslyInZone && earlierSpecifiedMinisterDecision && (!setAsideOrRevokedBeforeApplication))
+theorem migration_visa_application_bar_satisfying_assignment :
+    migration_visa_application_bar true true false = true := rfl
+theorem migration_visa_application_bar_depends_on_continuouslyInZone :
+    (migration_visa_application_bar false true false = false) ∧
+      migration_visa_application_bar true true false = true := by constructor <;> rfl
+theorem migration_visa_application_bar_depends_on_earlierSpecifiedMinisterDecision :
+    (migration_visa_application_bar true false false = false) ∧
+      migration_visa_application_bar true true false = true := by constructor <;> rfl
+theorem migration_visa_application_bar_depends_on_setAsideOrRevokedBeforeApplication :
+    (migration_visa_application_bar true true false = true) ∧
+      migration_visa_application_bar true true true = false := by constructor <;> rfl
+theorem migration_visa_application_bar_rejecting_assignment :
+    migration_visa_application_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) does not prevent an application for a protection or prescribed visa.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8. -/
+def migration_visa_protection_exception (protectionVisa visaSpecifiedInRegulations : Bool) : Bool :=
+  (protectionVisa || visaSpecifiedInRegulations)
+theorem migration_visa_protection_exception_satisfying_assignment :
+    migration_visa_protection_exception false true = true := rfl
+theorem migration_visa_protection_exception_depends_on_protectionVisa :
+    (migration_visa_protection_exception false false = false) ∧
+      migration_visa_protection_exception true false = true := by constructor <;> rfl
+theorem migration_visa_protection_exception_depends_on_visaSpecifiedInRegulations :
+    (migration_visa_protection_exception false false = false) ∧
+      migration_visa_protection_exception false true = true := by constructor <;> rfl
+theorem migration_visa_protection_exception_rejecting_assignment :
+    migration_visa_protection_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. A prior personal grant of a permanent visa removes the subsection (1) bar.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8. -/
+def migration_visa_permanent_exception (ministerPersonallyGrantedPermanentVisaBeforeApplication : Bool) : Bool :=
+  ministerPersonallyGrantedPermanentVisaBeforeApplication
+theorem migration_visa_permanent_exception_satisfying_assignment :
+    migration_visa_permanent_exception true = true := rfl
+theorem migration_visa_permanent_exception_depends_on_ministerPersonallyGrantedPermanentVisaBeforeApplication :
+    (migration_visa_permanent_exception false = false) ∧
+      migration_visa_permanent_exception true = true := by constructor <;> rfl
+theorem migration_visa_permanent_exception_rejecting_assignment :
+    migration_visa_permanent_exception false = false := rfl
+
+/- Reviewed on 2026-12-17. The further exception applies after the specified earlier visa grant.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8. -/
+def migration_visa_later_exception (earlierVisaUnder2Or3 wouldOtherwiseHaveBeenBarred : Bool) : Bool :=
+  (earlierVisaUnder2Or3 && wouldOtherwiseHaveBeenBarred)
+theorem migration_visa_later_exception_satisfying_assignment :
+    migration_visa_later_exception true true = true := rfl
+theorem migration_visa_later_exception_depends_on_earlierVisaUnder2Or3 :
+    (migration_visa_later_exception false true = false) ∧
+      migration_visa_later_exception true true = true := by constructor <;> rfl
+theorem migration_visa_later_exception_depends_on_wouldOtherwiseHaveBeenBarred :
+    (migration_visa_later_exception true false = false) ∧
+      migration_visa_later_exception true true = true := by constructor <;> rfl
+theorem migration_visa_later_exception_rejecting_assignment :
+    migration_visa_later_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. A pending other application is taken to be refused unless the visa is protected or prescribed.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0. -/
+def migration_other_application_refused (triggerDecisionUnderSpecifiedSection otherApplicationPending protectionOrPrescribed : Bool) : Bool :=
+  (triggerDecisionUnderSpecifiedSection && otherApplicationPending && (!protectionOrPrescribed))
+theorem migration_other_application_refused_satisfying_assignment :
+    migration_other_application_refused true true false = true := rfl
+theorem migration_other_application_refused_depends_on_triggerDecisionUnderSpecifiedSection :
+    (migration_other_application_refused false true false = false) ∧
+      migration_other_application_refused true true false = true := by constructor <;> rfl
+theorem migration_other_application_refused_depends_on_otherApplicationPending :
+    (migration_other_application_refused true false false = false) ∧
+      migration_other_application_refused true true false = true := by constructor <;> rfl
+theorem migration_other_application_refused_depends_on_protectionOrPrescribed :
+    (migration_other_application_refused true true false = true) ∧
+      migration_other_application_refused true true true = false := by constructor <;> rfl
+theorem migration_other_application_refused_rejecting_assignment :
+    migration_other_application_refused false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Another held visa is taken to be cancelled unless protected or prescribed.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0. -/
+def migration_other_visa_cancelled (triggerDecisionUnderSpecifiedSection holdsOtherVisa protectionOrPrescribed : Bool) : Bool :=
+  (triggerDecisionUnderSpecifiedSection && holdsOtherVisa && (!protectionOrPrescribed))
+theorem migration_other_visa_cancelled_satisfying_assignment :
+    migration_other_visa_cancelled true true false = true := rfl
+theorem migration_other_visa_cancelled_depends_on_triggerDecisionUnderSpecifiedSection :
+    (migration_other_visa_cancelled false true false = false) ∧
+      migration_other_visa_cancelled true true false = true := by constructor <;> rfl
+theorem migration_other_visa_cancelled_depends_on_holdsOtherVisa :
+    (migration_other_visa_cancelled true false false = false) ∧
+      migration_other_visa_cancelled true true false = true := by constructor <;> rfl
+theorem migration_other_visa_cancelled_depends_on_protectionOrPrescribed :
+    (migration_other_visa_cancelled true true false = true) ∧
+      migration_other_visa_cancelled true true true = false := by constructor <;> rfl
+theorem migration_other_visa_cancelled_rejecting_assignment :
+    migration_other_visa_cancelled false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The deemed decision is also set aside or revoked when the triggering decision is.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0. -/
+def migration_other_decision_reversed (triggerDecisionSetAsideOrRevoked deemedOtherDecision : Bool) : Bool :=
+  (triggerDecisionSetAsideOrRevoked && deemedOtherDecision)
+theorem migration_other_decision_reversed_satisfying_assignment :
+    migration_other_decision_reversed true true = true := rfl
+theorem migration_other_decision_reversed_depends_on_triggerDecisionSetAsideOrRevoked :
+    (migration_other_decision_reversed false true = false) ∧
+      migration_other_decision_reversed true true = true := by constructor <;> rfl
+theorem migration_other_decision_reversed_depends_on_deemedOtherDecision :
+    (migration_other_decision_reversed true false = false) ∧
+      migration_other_decision_reversed true true = true := by constructor <;> rfl
+theorem migration_other_decision_reversed_rejecting_assignment :
+    migration_other_decision_reversed false false = false := rfl
+
+/- Reviewed on 2026-12-17. A deemed decision is not reviewable by application under Part 5.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0. -/
+def migration_other_review_limit (deemedDecisionUnder2Or3 : Bool) : Bool :=
+  deemedDecisionUnder2Or3
+theorem migration_other_review_limit_satisfying_assignment :
+    migration_other_review_limit true = true := rfl
+theorem migration_other_review_limit_depends_on_deemedDecisionUnder2Or3 :
+    (migration_other_review_limit false = false) ∧
+      migration_other_review_limit true = true := by constructor <;> rfl
+theorem migration_other_review_limit_rejecting_assignment :
+    migration_other_review_limit false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must give written notice of the specified decision.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501G Refusal or cancellation of visa—notification of decision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9. -/
+def migration_notice_required (specifiedRefusalCancellationOrNonRevocation : Bool) : Bool :=
+  specifiedRefusalCancellationOrNonRevocation
+theorem migration_notice_required_satisfying_assignment :
+    migration_notice_required true = true := rfl
+theorem migration_notice_required_depends_on_specifiedRefusalCancellationOrNonRevocation :
+    (migration_notice_required false = false) ∧
+      migration_notice_required true = true := by constructor <;> rfl
+theorem migration_notice_required_rejecting_assignment :
+    migration_notice_required false = false := rfl
+
+/- Reviewed on 2026-12-17. The notice must include the specified ART review information when review is available.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501G Refusal or cancellation of visa—notification of decision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9. -/
+def migration_notice_review_details (specifiedDelegateDecision artReviewRight : Bool) : Bool :=
+  (specifiedDelegateDecision && artReviewRight)
+theorem migration_notice_review_details_satisfying_assignment :
+    migration_notice_review_details true true = true := rfl
+theorem migration_notice_review_details_depends_on_specifiedDelegateDecision :
+    (migration_notice_review_details false true = false) ∧
+      migration_notice_review_details true true = true := by constructor <;> rfl
+theorem migration_notice_review_details_depends_on_artReviewRight :
+    (migration_notice_review_details true false = false) ∧
+      migration_notice_review_details true true = true := by constructor <;> rfl
+theorem migration_notice_review_details_rejecting_assignment :
+    migration_notice_review_details false false = false := rfl
+
+/- Reviewed on 2026-12-17. The notice must include two copies of relevant documents in the delegate’s possession or control, excluding non-disclosable information.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501G Refusal or cancellation of visa—notification of decision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9. -/
+def migration_notice_documents (specifiedDelegateDecision artReviewable personInMigrationZone : Bool) : Bool :=
+  (specifiedDelegateDecision && artReviewable && personInMigrationZone)
+theorem migration_notice_documents_satisfying_assignment :
+    migration_notice_documents true true true = true := rfl
+theorem migration_notice_documents_depends_on_specifiedDelegateDecision :
+    (migration_notice_documents false true true = false) ∧
+      migration_notice_documents true true true = true := by constructor <;> rfl
+theorem migration_notice_documents_depends_on_artReviewable :
+    (migration_notice_documents true false true = false) ∧
+      migration_notice_documents true true true = true := by constructor <;> rfl
+theorem migration_notice_documents_depends_on_personInMigrationZone :
+    (migration_notice_documents true true false = false) ∧
+      migration_notice_documents true true true = true := by constructor <;> rfl
+theorem migration_notice_documents_rejecting_assignment :
+    migration_notice_documents false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to comply with this section does not affect the decision’s validity.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501G Refusal or cancellation of visa—notification of decision / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9. -/
+def migration_character_notice_validity_501g (noticeNoncompliance : Bool) : Bool :=
+  noticeNoncompliance
+theorem migration_character_notice_validity_501g_satisfying_assignment :
+    migration_character_notice_validity_501g true = true := rfl
+theorem migration_character_notice_validity_501g_depends_on_noticeNoncompliance :
+    (migration_character_notice_validity_501g false = false) ∧
+      migration_character_notice_validity_501g true = true := by constructor <;> rfl
+theorem migration_character_notice_validity_501g_rejecting_assignment :
+    migration_character_notice_validity_501g false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified powers are additional to other refusal or cancellation powers under the Act.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501H Refusal or cancellation of visa—miscellaneous provisions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 4c761d708906550219c78484556118c5d09ecbd33dc88dcb6777dd91d3989446. -/
+def migration_additional_power (powerUnder501To501BA : Bool) : Bool :=
+  powerUnder501To501BA
+theorem migration_additional_power_satisfying_assignment :
+    migration_additional_power true = true := rfl
+theorem migration_additional_power_depends_on_powerUnder501To501BA :
+    (migration_additional_power false = false) ∧
+      migration_additional_power true = true := by constructor <;> rfl
+theorem migration_additional_power_rejecting_assignment :
+    migration_additional_power false = false := rfl
+
+/- Reviewed on 2026-12-17. Part 5 references to section 501 decisions include the listed sections.
+   Source: Migration Act 1958, C2026C00522, Part 9 — Miscellaneous / Division 2 — Other / section 501H Refusal or cancellation of visa—miscellaneous provisions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 4c761d708906550219c78484556118c5d09ecbd33dc88dcb6777dd91d3989446. -/
+def migration_part5_cross_reference (decisionUnder501AorBorBAorCorF : Bool) : Bool :=
+  decisionUnder501AorBorBAorCorF
+theorem migration_part5_cross_reference_satisfying_assignment :
+    migration_part5_cross_reference true = true := rfl
+theorem migration_part5_cross_reference_depends_on_decisionUnder501AorBorBAorCorF :
+    (migration_part5_cross_reference false = false) ∧
+      migration_part5_cross_reference true = true := by constructor <;> rfl
+theorem migration_part5_cross_reference_rejecting_assignment :
+    migration_part5_cross_reference false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -6422,5 +6686,185 @@ theorem migration_501ca_review_limit_input_assignments_are_distinct : (booleanAs
 theorem migration_501ca_review_limit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem migration_501ca_review_limit_truth_table_true_count : booleanTrueCount migration_501ca_review_limit_truth_table = 1 := by decide
 theorem migration_501ca_review_limit_truth_table_false_count : booleanFalseCount migration_501ca_review_limit_truth_table = 1 := by decide
+
+def migration_character_submission_rule_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [regulationRequiresTimingAndManner, submissionOutsidePrescribedPeriodOrManner] =>
+        migration_character_submission_rule regulationRequiresTimingAndManner submissionOutsidePrescribedPeriodOrManner
+    | _ => false)
+theorem migration_character_submission_rule_truth_table_row_count : migration_character_submission_rule_truth_table.length = 4 := by simp [migration_character_submission_rule_truth_table, booleanAssignments_length]
+theorem migration_character_submission_rule_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_character_submission_rule_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_character_submission_rule_truth_table_true_count : booleanTrueCount migration_character_submission_rule_truth_table = 1 := by decide
+theorem migration_character_submission_rule_truth_table_false_count : booleanFalseCount migration_character_submission_rule_truth_table = 3 := by decide
+
+def migration_visa_application_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [continuouslyInZone, earlierSpecifiedMinisterDecision, setAsideOrRevokedBeforeApplication] =>
+        migration_visa_application_bar continuouslyInZone earlierSpecifiedMinisterDecision setAsideOrRevokedBeforeApplication
+    | _ => false)
+theorem migration_visa_application_bar_truth_table_row_count : migration_visa_application_bar_truth_table.length = 8 := by simp [migration_visa_application_bar_truth_table, booleanAssignments_length]
+theorem migration_visa_application_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_visa_application_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_visa_application_bar_truth_table_true_count : booleanTrueCount migration_visa_application_bar_truth_table = 1 := by decide
+theorem migration_visa_application_bar_truth_table_false_count : booleanFalseCount migration_visa_application_bar_truth_table = 7 := by decide
+
+def migration_visa_protection_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [protectionVisa, visaSpecifiedInRegulations] =>
+        migration_visa_protection_exception protectionVisa visaSpecifiedInRegulations
+    | _ => false)
+theorem migration_visa_protection_exception_truth_table_row_count : migration_visa_protection_exception_truth_table.length = 4 := by simp [migration_visa_protection_exception_truth_table, booleanAssignments_length]
+theorem migration_visa_protection_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_visa_protection_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_visa_protection_exception_truth_table_true_count : booleanTrueCount migration_visa_protection_exception_truth_table = 3 := by decide
+theorem migration_visa_protection_exception_truth_table_false_count : booleanFalseCount migration_visa_protection_exception_truth_table = 1 := by decide
+
+def migration_visa_permanent_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ministerPersonallyGrantedPermanentVisaBeforeApplication] =>
+        migration_visa_permanent_exception ministerPersonallyGrantedPermanentVisaBeforeApplication
+    | _ => false)
+theorem migration_visa_permanent_exception_truth_table_row_count : migration_visa_permanent_exception_truth_table.length = 2 := by simp [migration_visa_permanent_exception_truth_table, booleanAssignments_length]
+theorem migration_visa_permanent_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_visa_permanent_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_visa_permanent_exception_truth_table_true_count : booleanTrueCount migration_visa_permanent_exception_truth_table = 1 := by decide
+theorem migration_visa_permanent_exception_truth_table_false_count : booleanFalseCount migration_visa_permanent_exception_truth_table = 1 := by decide
+
+def migration_visa_later_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [earlierVisaUnder2Or3, wouldOtherwiseHaveBeenBarred] =>
+        migration_visa_later_exception earlierVisaUnder2Or3 wouldOtherwiseHaveBeenBarred
+    | _ => false)
+theorem migration_visa_later_exception_truth_table_row_count : migration_visa_later_exception_truth_table.length = 4 := by simp [migration_visa_later_exception_truth_table, booleanAssignments_length]
+theorem migration_visa_later_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_visa_later_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_visa_later_exception_truth_table_true_count : booleanTrueCount migration_visa_later_exception_truth_table = 1 := by decide
+theorem migration_visa_later_exception_truth_table_false_count : booleanFalseCount migration_visa_later_exception_truth_table = 3 := by decide
+
+def migration_other_application_refused_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [triggerDecisionUnderSpecifiedSection, otherApplicationPending, protectionOrPrescribed] =>
+        migration_other_application_refused triggerDecisionUnderSpecifiedSection otherApplicationPending protectionOrPrescribed
+    | _ => false)
+theorem migration_other_application_refused_truth_table_row_count : migration_other_application_refused_truth_table.length = 8 := by simp [migration_other_application_refused_truth_table, booleanAssignments_length]
+theorem migration_other_application_refused_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_other_application_refused_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_other_application_refused_truth_table_true_count : booleanTrueCount migration_other_application_refused_truth_table = 1 := by decide
+theorem migration_other_application_refused_truth_table_false_count : booleanFalseCount migration_other_application_refused_truth_table = 7 := by decide
+
+def migration_other_visa_cancelled_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [triggerDecisionUnderSpecifiedSection, holdsOtherVisa, protectionOrPrescribed] =>
+        migration_other_visa_cancelled triggerDecisionUnderSpecifiedSection holdsOtherVisa protectionOrPrescribed
+    | _ => false)
+theorem migration_other_visa_cancelled_truth_table_row_count : migration_other_visa_cancelled_truth_table.length = 8 := by simp [migration_other_visa_cancelled_truth_table, booleanAssignments_length]
+theorem migration_other_visa_cancelled_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_other_visa_cancelled_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_other_visa_cancelled_truth_table_true_count : booleanTrueCount migration_other_visa_cancelled_truth_table = 1 := by decide
+theorem migration_other_visa_cancelled_truth_table_false_count : booleanFalseCount migration_other_visa_cancelled_truth_table = 7 := by decide
+
+def migration_other_decision_reversed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [triggerDecisionSetAsideOrRevoked, deemedOtherDecision] =>
+        migration_other_decision_reversed triggerDecisionSetAsideOrRevoked deemedOtherDecision
+    | _ => false)
+theorem migration_other_decision_reversed_truth_table_row_count : migration_other_decision_reversed_truth_table.length = 4 := by simp [migration_other_decision_reversed_truth_table, booleanAssignments_length]
+theorem migration_other_decision_reversed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_other_decision_reversed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_other_decision_reversed_truth_table_true_count : booleanTrueCount migration_other_decision_reversed_truth_table = 1 := by decide
+theorem migration_other_decision_reversed_truth_table_false_count : booleanFalseCount migration_other_decision_reversed_truth_table = 3 := by decide
+
+def migration_other_review_limit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [deemedDecisionUnder2Or3] =>
+        migration_other_review_limit deemedDecisionUnder2Or3
+    | _ => false)
+theorem migration_other_review_limit_truth_table_row_count : migration_other_review_limit_truth_table.length = 2 := by simp [migration_other_review_limit_truth_table, booleanAssignments_length]
+theorem migration_other_review_limit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_other_review_limit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_other_review_limit_truth_table_true_count : booleanTrueCount migration_other_review_limit_truth_table = 1 := by decide
+theorem migration_other_review_limit_truth_table_false_count : booleanFalseCount migration_other_review_limit_truth_table = 1 := by decide
+
+def migration_notice_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [specifiedRefusalCancellationOrNonRevocation] =>
+        migration_notice_required specifiedRefusalCancellationOrNonRevocation
+    | _ => false)
+theorem migration_notice_required_truth_table_row_count : migration_notice_required_truth_table.length = 2 := by simp [migration_notice_required_truth_table, booleanAssignments_length]
+theorem migration_notice_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_notice_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_notice_required_truth_table_true_count : booleanTrueCount migration_notice_required_truth_table = 1 := by decide
+theorem migration_notice_required_truth_table_false_count : booleanFalseCount migration_notice_required_truth_table = 1 := by decide
+
+def migration_notice_review_details_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedDelegateDecision, artReviewRight] =>
+        migration_notice_review_details specifiedDelegateDecision artReviewRight
+    | _ => false)
+theorem migration_notice_review_details_truth_table_row_count : migration_notice_review_details_truth_table.length = 4 := by simp [migration_notice_review_details_truth_table, booleanAssignments_length]
+theorem migration_notice_review_details_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_notice_review_details_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_notice_review_details_truth_table_true_count : booleanTrueCount migration_notice_review_details_truth_table = 1 := by decide
+theorem migration_notice_review_details_truth_table_false_count : booleanFalseCount migration_notice_review_details_truth_table = 3 := by decide
+
+def migration_notice_documents_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedDelegateDecision, artReviewable, personInMigrationZone] =>
+        migration_notice_documents specifiedDelegateDecision artReviewable personInMigrationZone
+    | _ => false)
+theorem migration_notice_documents_truth_table_row_count : migration_notice_documents_truth_table.length = 8 := by simp [migration_notice_documents_truth_table, booleanAssignments_length]
+theorem migration_notice_documents_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_notice_documents_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_notice_documents_truth_table_true_count : booleanTrueCount migration_notice_documents_truth_table = 1 := by decide
+theorem migration_notice_documents_truth_table_false_count : booleanFalseCount migration_notice_documents_truth_table = 7 := by decide
+
+def migration_character_notice_validity_501g_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeNoncompliance] =>
+        migration_character_notice_validity_501g noticeNoncompliance
+    | _ => false)
+theorem migration_character_notice_validity_501g_truth_table_row_count : migration_character_notice_validity_501g_truth_table.length = 2 := by simp [migration_character_notice_validity_501g_truth_table, booleanAssignments_length]
+theorem migration_character_notice_validity_501g_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_character_notice_validity_501g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_character_notice_validity_501g_truth_table_true_count : booleanTrueCount migration_character_notice_validity_501g_truth_table = 1 := by decide
+theorem migration_character_notice_validity_501g_truth_table_false_count : booleanFalseCount migration_character_notice_validity_501g_truth_table = 1 := by decide
+
+def migration_additional_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [powerUnder501To501BA] =>
+        migration_additional_power powerUnder501To501BA
+    | _ => false)
+theorem migration_additional_power_truth_table_row_count : migration_additional_power_truth_table.length = 2 := by simp [migration_additional_power_truth_table, booleanAssignments_length]
+theorem migration_additional_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_additional_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_additional_power_truth_table_true_count : booleanTrueCount migration_additional_power_truth_table = 1 := by decide
+theorem migration_additional_power_truth_table_false_count : booleanFalseCount migration_additional_power_truth_table = 1 := by decide
+
+def migration_part5_cross_reference_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decisionUnder501AorBorBAorCorF] =>
+        migration_part5_cross_reference decisionUnder501AorBorBAorCorF
+    | _ => false)
+theorem migration_part5_cross_reference_truth_table_row_count : migration_part5_cross_reference_truth_table.length = 2 := by simp [migration_part5_cross_reference_truth_table, booleanAssignments_length]
+theorem migration_part5_cross_reference_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_part5_cross_reference_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_part5_cross_reference_truth_table_true_count : booleanTrueCount migration_part5_cross_reference_truth_table = 1 := by decide
+theorem migration_part5_cross_reference_truth_table_false_count : booleanFalseCount migration_part5_cross_reference_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

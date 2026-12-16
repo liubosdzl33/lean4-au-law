@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:49:16.377565+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "18B",
+  "provision_key": "v3:98a43474e3cb698ed8c26b82d93c10ee2339611abbd37d03d287945aeac7a3e9",
+  "locator": "Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs",
+  "extractor_version": 5,
+  "provision_sha256": "5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222",
+  "focus": "1",
+  "focus_span": {
+    "start": 52,
+    "end": 189,
+    "sha256": "017b1fdf4583f9fb316fc55b1592ed21c04096e88d4cf4376584a66232e575f7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_83ed551f6ef7ca0b9638.",
+  "usage": {
+    "elapsed_ms": 2238.84,
+    "prompt_sha256": "15645f36aec6c77077afed869f7ffaa2feb7a06cbc49d301a9befb729d50a2a4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 344,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 217,
+    "load_duration_ns": 131090864
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2238.84,
+        "prompt_sha256": "15645f36aec6c77077afed869f7ffaa2feb7a06cbc49d301a9befb729d50a2a4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 344,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 131090864
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_83ed551f6ef7ca0b9638",
+    "meaning": "true means the title is one of the specified chair titles",
+    "inputs": [
+      "title_is_chair",
+      "title_is_chairperson",
+      "title_is_chairman",
+      "title_is_chairwoman"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "title_is_chair",
+          "value": true
+        },
+        {
+          "input": "title_is_chairperson",
+          "value": true
+        },
+        {
+          "input": "title_is_chairman",
+          "value": true
+        },
+        {
+          "input": "title_is_chairwoman",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the context or jurisdictional application of the titles",
+      "does not model the exclusion of other titles not listed",
+      "does not model the application to specific roles or entities"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "title_is_chair"
+      },
+      {
+        "var": "title_is_chairperson"
+      },
+      {
+        "var": "title_is_chairman"
+      },
+      {
+        "var": "title_is_chairwoman"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 130,
+    "sha256": "f8fc50af504ca17de230edba9269c0fb0cead436418d3ec03483e5c9c03f872a"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:49:31.252795+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501D",
+  "provision_key": "v3:a7e7746e6925588f6471a3347ace4b9aaa9bfe2ed18118f7980e9b4cf599959b",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501D Refusal or cancellation of visa—method of satisfying Minister that person passes the character test",
+  "extractor_version": 5,
+  "provision_sha256": "640443ec81d9572cd50a0cce4a0cdb4b83133e8dfaa4d9f5ddee1c8d4143826c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 616,
+    "sha256": "640443ec81d9572cd50a0cce4a0cdb4b83133e8dfaa4d9f5ddee1c8d4143826c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_d07494792eaa1b7f6f48.",
+  "usage": {
+    "elapsed_ms": 2285.58,
+    "prompt_sha256": "3edeacb9a31216e17af4b0e845845db0706cd507c5eadbcf40c9b4fa7dd26f2d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 459,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 211,
+    "load_duration_ns": 134913573
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2285.58,
+        "prompt_sha256": "3edeacb9a31216e17af4b0e845845db0706cd507c5eadbcf40c9b4fa7dd26f2d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 459,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 211,
+        "load_duration_ns": 134913573
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_d07494792eaa1b7f6f48",
+    "meaning": "information or material submitted to the Minister must not be considered unless it is submitted within the period and in the manner ascertained in accordance with the regulations",
+    "inputs": [
+      "info_submitted",
+      "period_compliance",
+      "manner_compliance"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "info_submitted",
+          "value": true
+        },
+        {
+          "input": "period_compliance",
+          "value": true
+        },
+        {
+          "input": "manner_compliance",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the specific content of the information or material",
+      "does not model the exact period or manner ascertained in regulations",
+      "does not model the role of the regulations in defining the period and manner"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "info_submitted"
+      },
+      {
+        "var": "period_compliance"
+      },
+      {
+        "var": "manner_compliance"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 282,
+    "end": 616,
+    "sha256": "a12aec7cb52c9bace339eff631b307586869e89381c499e4615222d0fdc5b7fe"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

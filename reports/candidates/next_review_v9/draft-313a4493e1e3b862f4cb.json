@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:50:23.896364+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501F",
+  "provision_key": "v3:f9df203ff86bdf86102e9d6f8a3c0a75d79e021e90fa69322fb431fcffd5211c",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas",
+  "extractor_version": 5,
+  "provision_sha256": "a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0",
+  "focus": "1",
+  "focus_span": {
+    "start": 104,
+    "end": 294,
+    "sha256": "b7d0174bd016165d7d1b32c322f440194388fc7f29c64a7908ea96e8482729ce"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_313a4493e1e3b862f4cb.",
+  "usage": {
+    "elapsed_ms": 2665.83,
+    "prompt_sha256": "fe15884becf51027e4c4ec4266ca38947191d01c5c3136166e826b3651f30b40",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 367,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 262,
+    "load_duration_ns": 132424391
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2665.83,
+        "prompt_sha256": "fe15884becf51027e4c4ec4266ca38947191d01c5c3136166e826b3651f30b40",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 367,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 262,
+        "load_duration_ns": 132424391
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_313a4493e1e3b862f4cb",
+    "meaning": "true means the Minister has made a decision under section 501, 501A, 501B or 501BA to refuse to grant a visa or to cancel a visa.",
+    "inputs": [
+      "decision_made",
+      "section_applicable",
+      "visa_refusal",
+      "visa_cancellation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "decision_made",
+          "value": true
+        },
+        {
+          "input": "section_applicable",
+          "value": true
+        },
+        {
+          "input": "visa_refusal",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "decision_made",
+          "value": true
+        },
+        {
+          "input": "section_applicable",
+          "value": true
+        },
+        {
+          "input": "visa_cancellation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the specific visa types involved.",
+      "Does not model the person affected by the decision.",
+      "Does not model the reason for the decision."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "decision_made"
+          },
+          {
+            "var": "section_applicable"
+          },
+          {
+            "var": "visa_refusal"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "decision_made"
+          },
+          {
+            "var": "section_applicable"
+          },
+          {
+            "var": "visa_cancellation"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 104,
+    "end": 293,
+    "sha256": "9eb2036556314d187569ed1a55fea9c5255a7f9f2fd460624accee7cc5ab1128"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:51:01.705819+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "2A",
+  "provision_key": "v3:188234c21497fb931997666ec4b25061ada120f31407a9536ef06e6e9c51ddf2",
+  "locator": "Part 1 — Preliminary / section 2A Binding the Crown",
+  "extractor_version": 5,
+  "provision_sha256": "ef74a18ca3c830b434258901b86515c3fd411d9fb518968e0ee88cbe5df84547",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 72,
+    "sha256": "ef74a18ca3c830b434258901b86515c3fd411d9fb518968e0ee88cbe5df84547"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_39aa3e7378bba8b1dc20.",
+  "usage": {
+    "elapsed_ms": 1507.15,
+    "prompt_sha256": "30bb30eb61700c532a6b4f1957901301e74d5ea95b45a7f7ab0e7a63a8635f29",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 306,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 132477726
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1507.15,
+        "prompt_sha256": "30bb30eb61700c532a6b4f1957901301e74d5ea95b45a7f7ab0e7a63a8635f29",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 306,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 132477726
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_39aa3e7378bba8b1dc20",
+    "meaning": "the act binds the crown in each of its capacities",
+    "inputs": [
+      "crown_bound"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "crown_bound",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the specific capacities of the crown",
+      "does not model the legal effect of the binding",
+      "does not model the scope of the act's application"
+    ]
+  },
+  "formula": {
+    "var": "crown_bound"
+  },
+  "evidence_span": {
+    "start": 21,
+    "end": 72,
+    "sha256": "fb5ca781256257f838ac632c3922b7ab69ce32fa6d9b5730fefb09ea3fd7c5f8"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

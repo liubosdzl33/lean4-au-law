@@ -107034,6 +107034,1364 @@
       "excerpt_sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (5)"
+    },
+    {
+      "id": "interpret_chair_choice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The holder of a statutory chair office may choose that chair title, another chair title or a similar title.",
+      "boolean_inputs": [
+        "officeEstablishedByAct",
+        "hasChairTitle",
+        "personChoosesTitle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeEstablishedByAct"
+          },
+          {
+            "var": "hasChairTitle"
+          },
+          {
+            "var": "personChoosesTitle"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "18B",
+      "provision_key": "v3:98a43474e3cb698ed8c26b82d93c10ee2339611abbd37d03d287945aeac7a3e9",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs / subsection (2)"
+    },
+    {
+      "id": "interpret_chair_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent a choice, a person addressing the holder may use an appropriate chair title.",
+      "boolean_inputs": [
+        "officeEstablishedByAct",
+        "hasChairTitle",
+        "personChoosesTitle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeEstablishedByAct"
+          },
+          {
+            "var": "hasChairTitle"
+          },
+          {
+            "not": {
+              "var": "personChoosesTitle"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "18B",
+      "provision_key": "v3:98a43474e3cb698ed8c26b82d93c10ee2339611abbd37d03d287945aeac7a3e9",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs / subsection (3)"
+    },
+    {
+      "id": "interpret_deputy_choice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The holder of a statutory deputy chair office may choose a deputy chair or similar title.",
+      "boolean_inputs": [
+        "officeEstablishedByAct",
+        "hasDeputyChairTitle",
+        "personChoosesTitle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeEstablishedByAct"
+          },
+          {
+            "var": "hasDeputyChairTitle"
+          },
+          {
+            "var": "personChoosesTitle"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "18B",
+      "provision_key": "v3:98a43474e3cb698ed8c26b82d93c10ee2339611abbd37d03d287945aeac7a3e9",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs / subsection (5)"
+    },
+    {
+      "id": "interpret_deputy_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent a choice, an appropriate deputy chair title may be used.",
+      "boolean_inputs": [
+        "officeEstablishedByAct",
+        "hasDeputyChairTitle",
+        "personChoosesTitle"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officeEstablishedByAct"
+          },
+          {
+            "var": "hasDeputyChairTitle"
+          },
+          {
+            "not": {
+              "var": "personChoosesTitle"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "18B",
+      "provision_key": "v3:98a43474e3cb698ed8c26b82d93c10ee2339611abbd37d03d287945aeac7a3e9",
+      "extractor_version": 5,
+      "excerpt_sha256": "5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs / subsection (6)"
+    },
+    {
+      "id": "interpret_minister_administering",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unqualified reference points to a Minister administering the provision on the relevant day for the matter.",
+      "boolean_inputs": [
+        "refersToMinisterWithoutIdentity",
+        "administersProvisionOnRelevantDayForMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refersToMinisterWithoutIdentity"
+          },
+          {
+            "var": "administersProvisionOnRelevantDayForMatter"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "19",
+      "provision_key": "v3:7cd506d5b6493feb2e2e8181f04fa217dbcc1f4ea1b964d608c2873788189e28",
+      "extractor_version": 5,
+      "excerpt_sha256": "967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 19 References to Ministers in Acts / subsection (1)"
+    },
+    {
+      "id": "interpret_minister_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reference by administered law points to a Minister administering that law on the relevant day.",
+      "boolean_inputs": [
+        "referenceByAdministeredLaw",
+        "administersLawOnRelevantDayForMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceByAdministeredLaw"
+          },
+          {
+            "var": "administersLawOnRelevantDayForMatter"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "19",
+      "provision_key": "v3:7cd506d5b6493feb2e2e8181f04fa217dbcc1f4ea1b964d608c2873788189e28",
+      "extractor_version": 5,
+      "excerpt_sha256": "967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 19 References to Ministers in Acts / subsection (1)"
+    },
+    {
+      "id": "interpret_minister_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A matter-based reference points to a Minister administering the department dealing with the matter.",
+      "boolean_inputs": [
+        "referenceByMatter",
+        "administersDepartmentForMatterOnDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referenceByMatter"
+          },
+          {
+            "var": "administersDepartmentForMatterOnDay"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "19",
+      "provision_key": "v3:7cd506d5b6493feb2e2e8181f04fa217dbcc1f4ea1b964d608c2873788189e28",
+      "extractor_version": 5,
+      "excerpt_sha256": "967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 19 References to Ministers in Acts / subsection (1)"
+    },
+    {
+      "id": "interpret_acting_minister",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A Minister reference includes a Minister or Executive Council member acting for that Minister.",
+      "boolean_inputs": [
+        "actingForMinister",
+        "ministerOrExecutiveCouncilMember"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actingForMinister"
+          },
+          {
+            "var": "ministerOrExecutiveCouncilMember"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "19",
+      "provision_key": "v3:7cd506d5b6493feb2e2e8181f04fa217dbcc1f4ea1b964d608c2873788189e28",
+      "extractor_version": 5,
+      "excerpt_sha256": "967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 19 References to Ministers in Acts / subsection (4)"
+    },
+    {
+      "id": "corp_secretary_act_effective",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified invalidity of appointment or continuation does not defeat the effectiveness of a secretary’s act.",
+      "boolean_inputs": [
+        "actBySecretary",
+        "appointmentInvalidForConstitutionOrActNoncompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actBySecretary"
+          },
+          {
+            "var": "appointmentInvalidForConstitutionOrActNoncompliance"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204E",
+      "provision_key": "v3:4bedae5ff7ff484546b527583f4ddfb6054dbf5b41a9858d6f0bae37cfc385a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "287cbae14ac75aa41ea9c825ff49469ce2b249d6892efe26743c3c8a699f34f7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204E Effectiveness of acts by secretaries / subsection (1)"
+    },
+    {
+      "id": "corp_secretary_binding_reserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not determine whether the act binds or creates liability for the company.",
+      "boolean_inputs": [
+        "effectiveSecretaryAct"
+      ],
+      "formula": {
+        "var": "effectiveSecretaryAct"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204E",
+      "provision_key": "v3:4bedae5ff7ff484546b527583f4ddfb6054dbf5b41a9858d6f0bae37cfc385a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "287cbae14ac75aa41ea9c825ff49469ce2b249d6892efe26743c3c8a699f34f7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204E Effectiveness of acts by secretaries / subsection (2)"
+    },
+    {
+      "id": "corp_secretary_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The secretary holds office on terms, including remuneration, determined by directors under the replaceable rule.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "directorsDetermineTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "directorsDetermineTerms"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204F",
+      "provision_key": "v3:2983a47e42dc7c86a8f4f509bebf0ef11429e9bc8fbf611283b16a90d922c166",
+      "extractor_version": 5,
+      "excerpt_sha256": "d6b6a975a64322ff78e7dd958759f12afdd9290e23b80a267f2d5b1164996af8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204F Terms and conditions of office for secretaries ( replaceable rule—see section 135 )"
+    },
+    {
+      "id": "corp_officer_self_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The officer may give ASIC prescribed written notice of retirement or resignation.",
+      "boolean_inputs": [
+        "directorSecretaryOrAlternate",
+        "retiredOrResigned",
+        "prescribedWrittenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorSecretaryOrAlternate"
+          },
+          {
+            "var": "retiredOrResigned"
+          },
+          {
+            "var": "prescribedWrittenNotice"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205A",
+      "provision_key": "v3:5a36511f33aca4998008cea06847482d3132a57c0f05e10253e36c54d419ff46",
+      "extractor_version": 5,
+      "excerpt_sha256": "ebf27b500b65ec1ad65cf4ea34fe205837938bc0930a768df9a6bc81ff6d3916",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205A Director, secretary or alternate director may notify ASIC of resignation or retirement / subsection (1)"
+    },
+    {
+      "id": "corp_resignation_notice_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A resignation notice must be accompanied by the letter given to the company to be effective.",
+      "boolean_inputs": [
+        "noticeOfResignation",
+        "copyOfLetterGivenToCompany"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeOfResignation"
+          },
+          {
+            "var": "copyOfLetterGivenToCompany"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205A",
+      "provision_key": "v3:5a36511f33aca4998008cea06847482d3132a57c0f05e10253e36c54d419ff46",
+      "extractor_version": 5,
+      "excerpt_sha256": "ebf27b500b65ec1ad65cf4ea34fe205837938bc0930a768df9a6bc81ff6d3916",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205A Director, secretary or alternate director may notify ASIC of resignation or retirement / subsection (2)"
+    },
+    {
+      "id": "corp_appointment_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must lodge prescribed personal details within 28 days of appointment.",
+      "boolean_inputs": [
+        "directorOrSecretaryAppointed"
+      ],
+      "formula": {
+        "var": "directorOrSecretaryAppointed"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205B",
+      "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+      "extractor_version": 5,
+      "excerpt_sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (1)"
+    },
+    {
+      "id": "corp_alternate_director_notice_205b",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must lodge prescribed details and appointment terms within 28 days.",
+      "boolean_inputs": [
+        "alternateDirectorAppointed"
+      ],
+      "formula": {
+        "var": "alternateDirectorAppointed"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205B",
+      "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+      "extractor_version": 5,
+      "excerpt_sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (2)"
+    },
+    {
+      "id": "corp_details_change_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must lodge prescribed notice within 28 days of a change.",
+      "boolean_inputs": [
+        "personalDetailsChanged"
+      ],
+      "formula": {
+        "var": "personalDetailsChanged"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205B",
+      "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+      "extractor_version": 5,
+      "excerpt_sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (4)"
+    },
+    {
+      "id": "corp_cessation_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must lodge prescribed cessation notice within 28 days unless subsection (6) applies.",
+      "boolean_inputs": [
+        "officerCeased",
+        "alternateStoppedUnderTerms",
+        "officerNotifiedUnder205A"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerCeased"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "alternateStoppedUnderTerms"
+                },
+                {
+                  "var": "officerNotifiedUnder205A"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205B",
+      "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+      "extractor_version": 5,
+      "excerpt_sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (5)"
+    },
+    {
+      "id": "corp_cessation_notice_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company’s cessation notice duty does not apply in the two specified cases.",
+      "boolean_inputs": [
+        "alternateStoppedUnderTerms",
+        "officerNotifiedUnder205A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "alternateStoppedUnderTerms"
+          },
+          {
+            "var": "officerNotifiedUnder205A"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205B",
+      "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+      "extractor_version": 5,
+      "excerpt_sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (6)"
+    },
+    {
+      "id": "corp_notice_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1), (2), (4) or (5) is of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSpecifiedSubsections"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSpecifiedSubsections"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205B",
+      "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+      "extractor_version": 5,
+      "excerpt_sha256": "96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (7)"
+    },
+    {
+      "id": "corp_officer_initial_info",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The officer must give needed initial information within seven days of appointment unless already given.",
+      "boolean_inputs": [
+        "directorSecretaryOrAlternate",
+        "informationNeededFor205B1Or2",
+        "previouslyGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorSecretaryOrAlternate"
+          },
+          {
+            "var": "informationNeededFor205B1Or2"
+          },
+          {
+            "not": {
+              "var": "previouslyGiven"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205C",
+      "provision_key": "v3:39da004ac2316a6d001449e1274c397c0fe00b944a93ade172476ad57df5daa0",
+      "extractor_version": 5,
+      "excerpt_sha256": "e6a7f52b07e28a26a7e23cde96435537703c48148f5d5dc9902b53158ff387c8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205C Director and secretary must give information to company / subsection (1)"
+    },
+    {
+      "id": "corp_officer_change_info",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The officer must give needed changed details within seven days.",
+      "boolean_inputs": [
+        "directorSecretaryOrAlternate",
+        "personalDetailsChanged",
+        "informationNeededFor205B4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorSecretaryOrAlternate"
+          },
+          {
+            "var": "personalDetailsChanged"
+          },
+          {
+            "var": "informationNeededFor205B4"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205C",
+      "provision_key": "v3:39da004ac2316a6d001449e1274c397c0fe00b944a93ade172476ad57df5daa0",
+      "extractor_version": 5,
+      "excerpt_sha256": "e6a7f52b07e28a26a7e23cde96435537703c48148f5d5dc9902b53158ff387c8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205C Director and secretary must give information to company / subsection (2)"
+    },
+    {
+      "id": "corp_officer_info_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) or (2) is of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionOneOrTwo"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionOneOrTwo"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205C",
+      "provision_key": "v3:39da004ac2316a6d001449e1274c397c0fe00b944a93ade172476ad57df5daa0",
+      "extractor_version": 5,
+      "excerpt_sha256": "e6a7f52b07e28a26a7e23cde96435537703c48148f5d5dc9902b53158ff387c8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205C Director and secretary must give information to company / subsection (3)"
+    },
+    {
+      "id": "corp_address_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The usual residential address is required unless the person is entitled to an alternative.",
+      "boolean_inputs": [
+        "specifiedNoticeOrApplication",
+        "entitledAlternativeAddress"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedNoticeOrApplication"
+          },
+          {
+            "not": {
+              "var": "entitledAlternativeAddress"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205D",
+      "provision_key": "v3:9fee1241eafffadda3934780e2f150a6ce13a2705fa64af2af0e62736ee76f2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (1)"
+    },
+    {
+      "id": "corp_address_alternative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified electoral-roll or written ASIC determination pathway permits an alternative address.",
+      "boolean_inputs": [
+        "nameOnRollAddressOmittedUnder104",
+        "nameNotOnRoll",
+        "asicWrittenSafetyDetermination"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nameOnRollAddressOmittedUnder104"
+          },
+          {
+            "and": [
+              {
+                "var": "nameNotOnRoll"
+              },
+              {
+                "var": "asicWrittenSafetyDetermination"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205D",
+      "provision_key": "v3:9fee1241eafffadda3934780e2f150a6ce13a2705fa64af2af0e62736ee76f2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (2)"
+    },
+    {
+      "id": "corp_address_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An alternative address must be in Australia, serve documents and be the only alternative at the time.",
+      "boolean_inputs": [
+        "alternativeAddressInAustralia",
+        "documentsCanBeServed",
+        "onlyOneAlternative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alternativeAddressInAustralia"
+          },
+          {
+            "var": "documentsCanBeServed"
+          },
+          {
+            "var": "onlyOneAlternative"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205D",
+      "provision_key": "v3:9fee1241eafffadda3934780e2f150a6ce13a2705fa64af2af0e62736ee76f2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (2)"
+    },
+    {
+      "id": "corp_address_initial_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person must lodge the usual residential address before or with first use of the alternative.",
+      "boolean_inputs": [
+        "usesAlternativeAddress"
+      ],
+      "formula": {
+        "var": "usesAlternativeAddress"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205D",
+      "provision_key": "v3:9fee1241eafffadda3934780e2f150a6ce13a2705fa64af2af0e62736ee76f2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (3)"
+    },
+    {
+      "id": "corp_address_change_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A change of usual residential address must be notified within 14 days.",
+      "boolean_inputs": [
+        "usesAlternativeAddress",
+        "residentialAddressChanged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "usesAlternativeAddress"
+          },
+          {
+            "var": "residentialAddressChanged"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "205D",
+      "provision_key": "v3:9fee1241eafffadda3934780e2f150a6ce13a2705fa64af2af0e62736ee76f2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (3)"
+    },
+    {
+      "id": "migration_character_submission_rule",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may require material outside the prescribed period or manner not to be considered for the specified decisions.",
+      "boolean_inputs": [
+        "regulationRequiresTimingAndManner",
+        "submissionOutsidePrescribedPeriodOrManner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulationRequiresTimingAndManner"
+          },
+          {
+            "var": "submissionOutsidePrescribedPeriodOrManner"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501D",
+      "provision_key": "v3:a7e7746e6925588f6471a3347ace4b9aaa9bfe2ed18118f7980e9b4cf599959b",
+      "extractor_version": 5,
+      "excerpt_sha256": "640443ec81d9572cd50a0cce4a0cdb4b83133e8dfaa4d9f5ddee1c8d4143826c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501D Refusal or cancellation of visa—method of satisfying Minister that person passes the character test"
+    },
+    {
+      "id": "migration_visa_application_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified earlier decision bars further applications during the continuous migration-zone period, subject to exceptions.",
+      "boolean_inputs": [
+        "continuouslyInZone",
+        "earlierSpecifiedMinisterDecision",
+        "setAsideOrRevokedBeforeApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "continuouslyInZone"
+          },
+          {
+            "var": "earlierSpecifiedMinisterDecision"
+          },
+          {
+            "not": {
+              "var": "setAsideOrRevokedBeforeApplication"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501E",
+      "provision_key": "v3:a9d2ebf18e90de9270b29b383beca9edf07b1657adc6acf458b970e742e4102b",
+      "extractor_version": 5,
+      "excerpt_sha256": "1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas / subsection (1)"
+    },
+    {
+      "id": "migration_visa_protection_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not prevent an application for a protection or prescribed visa.",
+      "boolean_inputs": [
+        "protectionVisa",
+        "visaSpecifiedInRegulations"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "protectionVisa"
+          },
+          {
+            "var": "visaSpecifiedInRegulations"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501E",
+      "provision_key": "v3:a9d2ebf18e90de9270b29b383beca9edf07b1657adc6acf458b970e742e4102b",
+      "extractor_version": 5,
+      "excerpt_sha256": "1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas / subsection (2)"
+    },
+    {
+      "id": "migration_visa_permanent_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prior personal grant of a permanent visa removes the subsection (1) bar.",
+      "boolean_inputs": [
+        "ministerPersonallyGrantedPermanentVisaBeforeApplication"
+      ],
+      "formula": {
+        "var": "ministerPersonallyGrantedPermanentVisaBeforeApplication"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501E",
+      "provision_key": "v3:a9d2ebf18e90de9270b29b383beca9edf07b1657adc6acf458b970e742e4102b",
+      "extractor_version": 5,
+      "excerpt_sha256": "1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas / subsection (3)"
+    },
+    {
+      "id": "migration_visa_later_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The further exception applies after the specified earlier visa grant.",
+      "boolean_inputs": [
+        "earlierVisaUnder2Or3",
+        "wouldOtherwiseHaveBeenBarred"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierVisaUnder2Or3"
+          },
+          {
+            "var": "wouldOtherwiseHaveBeenBarred"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501E",
+      "provision_key": "v3:a9d2ebf18e90de9270b29b383beca9edf07b1657adc6acf458b970e742e4102b",
+      "extractor_version": 5,
+      "excerpt_sha256": "1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas / subsection (4)"
+    },
+    {
+      "id": "migration_other_application_refused",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A pending other application is taken to be refused unless the visa is protected or prescribed.",
+      "boolean_inputs": [
+        "triggerDecisionUnderSpecifiedSection",
+        "otherApplicationPending",
+        "protectionOrPrescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggerDecisionUnderSpecifiedSection"
+          },
+          {
+            "var": "otherApplicationPending"
+          },
+          {
+            "not": {
+              "var": "protectionOrPrescribed"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501F",
+      "provision_key": "v3:f9df203ff86bdf86102e9d6f8a3c0a75d79e021e90fa69322fb431fcffd5211c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas / subsection (2)"
+    },
+    {
+      "id": "migration_other_visa_cancelled",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Another held visa is taken to be cancelled unless protected or prescribed.",
+      "boolean_inputs": [
+        "triggerDecisionUnderSpecifiedSection",
+        "holdsOtherVisa",
+        "protectionOrPrescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggerDecisionUnderSpecifiedSection"
+          },
+          {
+            "var": "holdsOtherVisa"
+          },
+          {
+            "not": {
+              "var": "protectionOrPrescribed"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501F",
+      "provision_key": "v3:f9df203ff86bdf86102e9d6f8a3c0a75d79e021e90fa69322fb431fcffd5211c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas / subsection (3)"
+    },
+    {
+      "id": "migration_other_decision_reversed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The deemed decision is also set aside or revoked when the triggering decision is.",
+      "boolean_inputs": [
+        "triggerDecisionSetAsideOrRevoked",
+        "deemedOtherDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "triggerDecisionSetAsideOrRevoked"
+          },
+          {
+            "var": "deemedOtherDecision"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501F",
+      "provision_key": "v3:f9df203ff86bdf86102e9d6f8a3c0a75d79e021e90fa69322fb431fcffd5211c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas / subsection (4)"
+    },
+    {
+      "id": "migration_other_review_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A deemed decision is not reviewable by application under Part 5.",
+      "boolean_inputs": [
+        "deemedDecisionUnder2Or3"
+      ],
+      "formula": {
+        "var": "deemedDecisionUnder2Or3"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501F",
+      "provision_key": "v3:f9df203ff86bdf86102e9d6f8a3c0a75d79e021e90fa69322fb431fcffd5211c",
+      "extractor_version": 5,
+      "excerpt_sha256": "a49f2aeb5006f63dea130f466f0a59b4e34174451734292fe8f3dec43deadfd0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501F Refusal or cancellation of visa—refusal of other visa applications and cancellation of other visas / subsection (5)"
+    },
+    {
+      "id": "migration_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must give written notice of the specified decision.",
+      "boolean_inputs": [
+        "specifiedRefusalCancellationOrNonRevocation"
+      ],
+      "formula": {
+        "var": "specifiedRefusalCancellationOrNonRevocation"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501G",
+      "provision_key": "v3:67106de8bb20cc5f2e01c0c7e08b84ee48924763d7590e8f4821f969285d8da0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501G Refusal or cancellation of visa—notification of decision / subsection (1)"
+    },
+    {
+      "id": "migration_notice_review_details",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must include the specified ART review information when review is available.",
+      "boolean_inputs": [
+        "specifiedDelegateDecision",
+        "artReviewRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedDelegateDecision"
+          },
+          {
+            "var": "artReviewRight"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501G",
+      "provision_key": "v3:67106de8bb20cc5f2e01c0c7e08b84ee48924763d7590e8f4821f969285d8da0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501G Refusal or cancellation of visa—notification of decision / subsection (1)"
+    },
+    {
+      "id": "migration_notice_documents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must include two copies of relevant documents in the delegate’s possession or control, excluding non-disclosable information.",
+      "boolean_inputs": [
+        "specifiedDelegateDecision",
+        "artReviewable",
+        "personInMigrationZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedDelegateDecision"
+          },
+          {
+            "var": "artReviewable"
+          },
+          {
+            "var": "personInMigrationZone"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501G",
+      "provision_key": "v3:67106de8bb20cc5f2e01c0c7e08b84ee48924763d7590e8f4821f969285d8da0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501G Refusal or cancellation of visa—notification of decision / subsection (2)"
+    },
+    {
+      "id": "migration_character_notice_validity_501g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to comply with this section does not affect the decision’s validity.",
+      "boolean_inputs": [
+        "noticeNoncompliance"
+      ],
+      "formula": {
+        "var": "noticeNoncompliance"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501G",
+      "provision_key": "v3:67106de8bb20cc5f2e01c0c7e08b84ee48924763d7590e8f4821f969285d8da0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d8b0f5ca02b2eef29f357b88399e1a5b83fdcb9cf369bf99ebc9003509dc7b9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501G Refusal or cancellation of visa—notification of decision / subsection (4)"
+    },
+    {
+      "id": "migration_additional_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified powers are additional to other refusal or cancellation powers under the Act.",
+      "boolean_inputs": [
+        "powerUnder501To501BA"
+      ],
+      "formula": {
+        "var": "powerUnder501To501BA"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501H",
+      "provision_key": "v3:0dcbbb4eab629cef0f3e8267a951a8e6125726fba8321cdc110161b3b605fb7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c761d708906550219c78484556118c5d09ecbd33dc88dcb6777dd91d3989446",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501H Refusal or cancellation of visa—miscellaneous provisions / subsection (1)"
+    },
+    {
+      "id": "migration_part5_cross_reference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Part 5 references to section 501 decisions include the listed sections.",
+      "boolean_inputs": [
+        "decisionUnder501AorBorBAorCorF"
+      ],
+      "formula": {
+        "var": "decisionUnder501AorBorBAorCorF"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501H",
+      "provision_key": "v3:0dcbbb4eab629cef0f3e8267a951a8e6125726fba8321cdc110161b3b605fb7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c761d708906550219c78484556118c5d09ecbd33dc88dcb6777dd91d3989446",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501H Refusal or cancellation of visa—miscellaneous provisions / subsection (2)"
+    },
+    {
+      "id": "social_maintenance_meaning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed maintenance expressions have their Family Assistance Act meanings unless contrary intention appears.",
+      "boolean_inputs": [
+        "specifiedMaintenanceExpression",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedMaintenanceExpression"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "10",
+      "provision_key": "v3:38011235dfcb6d979293d4648288048a1650b988bf66f9a233cf1e8c5d2e59ef",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cfd4fbffd0a51d85c0a7404743bacaa59407710370b9a65363976223ab2f044",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 10 Maintenance income definitions"
+    },
+    {
+      "id": "social_arm_length_loan",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An arm’s-length loan requires the parties to deal at arm’s length in relation to the loan.",
+      "boolean_inputs": [
+        "loan",
+        "partiesDealingAtArmLength"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loan"
+          },
+          {
+            "var": "partiesDealingAtArmLength"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "10A",
+      "provision_key": "v3:11ac4993df85a57521afc5a51dde6aba2948e3767540072a513117e0721312b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 10A Definitions for carer allowance and seniors health card provisions / subsection (2)"
+    },
+    {
+      "id": "social_arm_length_transaction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An arm’s-length transaction requires arm’s-length dealing in relation to that transaction.",
+      "boolean_inputs": [
+        "transaction",
+        "partiesDealingAtArmLength"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transaction"
+          },
+          {
+            "var": "partiesDealingAtArmLength"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "10A",
+      "provision_key": "v3:11ac4993df85a57521afc5a51dde6aba2948e3767540072a513117e0721312b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 10A Definitions for carer allowance and seniors health card provisions / subsection (2)"
+    },
+    {
+      "id": "social_arrangement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The arrangement definition includes the specified agreements and courses of conduct, including unilateral schemes.",
+      "boolean_inputs": [
+        "agreementOrUnderstandingOrPromise",
+        "schemePlanOrCourseOfConduct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "agreementOrUnderstandingOrPromise"
+          },
+          {
+            "var": "schemePlanOrCourseOfConduct"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "10A",
+      "provision_key": "v3:11ac4993df85a57521afc5a51dde6aba2948e3767540072a513117e0721312b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 10A Definitions for carer allowance and seniors health card provisions / subsection (2)"
+    },
+    {
+      "id": "social_assessable_fringe",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The definition includes listed fringe benefit kinds subject to the specified exempt-benefit exclusions.",
+      "boolean_inputs": [
+        "fringeBenefit",
+        "listedBenefitKind",
+        "exemptListedBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fringeBenefit"
+          },
+          {
+            "var": "listedBenefitKind"
+          },
+          {
+            "not": {
+              "var": "exemptListedBenefit"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "10A",
+      "provision_key": "v3:11ac4993df85a57521afc5a51dde6aba2948e3767540072a513117e0721312b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "79fcbc2349606a6d2be9b002b0cadfc36e3ce643e571056ab1968b4658d5f717",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 10A Definitions for carer allowance and seniors health card provisions / subsection (2)"
+    },
+    {
+      "id": "social_secondary_stream_kind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A related secondary stream takes the primary stream’s specified asset-tested kind.",
+      "boolean_inputs": [
+        "primaryFlaStream",
+        "primaryAssessedLongShortOrLifetime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "primaryFlaStream"
+          },
+          {
+            "var": "primaryAssessedLongShortOrLifetime"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9D",
+      "provision_key": "v3:63443d7c29fb5b3b7c9b3d7b96817ca329b6def128038417721ac24ebe32c0fa",
+      "extractor_version": 5,
+      "excerpt_sha256": "d48625195a8011bef4e872eeffaeafc034f9fc547177dfbde739f5aebf60ab17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9D Asset ‑ tested status of secondary FLA income streams / subsection (1)"
+    },
+    {
+      "id": "social_secondary_hypothetical",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Without a primary stream the secondary stream takes the specified hypothetical kind.",
+      "boolean_inputs": [
+        "primaryFlaStream",
+        "hypotheticalPrimaryLongShortOrLifetime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "primaryFlaStream"
+            }
+          },
+          {
+            "var": "hypotheticalPrimaryLongShortOrLifetime"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9D",
+      "provision_key": "v3:63443d7c29fb5b3b7c9b3d7b96817ca329b6def128038417721ac24ebe32c0fa",
+      "extractor_version": 5,
+      "excerpt_sha256": "d48625195a8011bef4e872eeffaeafc034f9fc547177dfbde739f5aebf60ab17",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9D Asset ‑ tested status of secondary FLA income streams / subsection (2)"
+    },
+    {
+      "id": "social_lifetime_stream",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The lifetime classification has the stated contract and exclusion conditions, subject to subsection (2).",
+      "boolean_inputs": [
+        "continuesForLife",
+        "paymentsUseMortalityFactors",
+        "assetTestExempt",
+        "definedBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "continuesForLife"
+          },
+          {
+            "var": "paymentsUseMortalityFactors"
+          },
+          {
+            "not": {
+              "var": "assetTestExempt"
+            }
+          },
+          {
+            "not": {
+              "var": "definedBenefit"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9E",
+      "provision_key": "v3:2a191376af17e40d1e170878baa3513300c3e6443598b932e87c3bf5a4c39e17",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5bb4fc7df15ee94705c2abeaf51fda2107dd80b35edcae2f872997da45035c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9E Asset ‑ tested income stream (lifetime) / subsection (1)"
+    },
+    {
+      "id": "social_lifetime_instrument_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a specified kind the classification applies only to the extent determined in the instrument.",
+      "boolean_inputs": [
+        "subsectionOneConditions",
+        "kindSpecifiedInInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsectionOneConditions"
+          },
+          {
+            "var": "kindSpecifiedInInstrument"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9E",
+      "provision_key": "v3:2a191376af17e40d1e170878baa3513300c3e6443598b932e87c3bf5a4c39e17",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5bb4fc7df15ee94705c2abeaf51fda2107dd80b35edcae2f872997da45035c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9E Asset ‑ tested income stream (lifetime) / subsection (2)"
+    },
+    {
+      "id": "social_lifetime_alternative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The instrument-based pathway is subject to the exempt and defined-benefit exclusions.",
+      "boolean_inputs": [
+        "instrumentConditionsMet",
+        "assetTestExempt",
+        "definedBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentConditionsMet"
+          },
+          {
+            "not": {
+              "var": "assetTestExempt"
+            }
+          },
+          {
+            "not": {
+              "var": "definedBenefit"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9E",
+      "provision_key": "v3:2a191376af17e40d1e170878baa3513300c3e6443598b932e87c3bf5a4c39e17",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd5bb4fc7df15ee94705c2abeaf51fda2107dd80b35edcae2f872997da45035c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9E Asset ‑ tested income stream (lifetime) / subsection (4)"
     }
   ]
 }

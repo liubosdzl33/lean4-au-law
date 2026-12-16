@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:49:24.355633+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "204E",
+  "provision_key": "v3:4bedae5ff7ff484546b527583f4ddfb6054dbf5b41a9858d6f0bae37cfc385a9",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204E Effectiveness of acts by secretaries",
+  "extractor_version": 5,
+  "provision_sha256": "287cbae14ac75aa41ea9c825ff49469ce2b249d6892efe26743c3c8a699f34f7",
+  "focus": "1",
+  "focus_span": {
+    "start": 42,
+    "end": 284,
+    "sha256": "3dbed125517c2bd614830e8811d016fc40572ecfeaaabb4a7d8f35b659abcd9b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_dcf00258066b88f76c80.",
+  "usage": {
+    "elapsed_ms": 2154.83,
+    "prompt_sha256": "72c4feb42cad8674c93f5a02a80d49fd1027c49655a0cf7c67ddaba94a1e6365",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 357,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 209,
+    "load_duration_ns": 133759227
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2154.83,
+        "prompt_sha256": "72c4feb42cad8674c93f5a02a80d49fd1027c49655a0cf7c67ddaba94a1e6365",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 357,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 209,
+        "load_duration_ns": 133759227
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_dcf00258066b88f76c80",
+    "meaning": "An act done by a secretary is effective despite invalid appointment or continuance.",
+    "inputs": [
+      "appointment_invalid",
+      "continuance_invalid",
+      "compliance_constitution",
+      "compliance_act"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "appointment_invalid",
+          "value": true
+        },
+        {
+          "input": "continuance_invalid",
+          "value": true
+        },
+        {
+          "input": "compliance_constitution",
+          "value": false
+        },
+        {
+          "input": "compliance_act",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the nature of the act or its content.",
+      "Does not model the specific provisions of the constitution or Act.",
+      "Does not model the consequences of the act's effectiveness."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "appointment_invalid"
+      },
+      {
+        "var": "continuance_invalid"
+      },
+      {
+        "not": {
+          "var": "compliance_constitution"
+        }
+      },
+      {
+        "not": {
+          "var": "compliance_act"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 42,
+    "end": 283,
+    "sha256": "cab902873a91931ce5d9b9881715fdcae32af97c11054ea2a1a4d5dd09a57cf9"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

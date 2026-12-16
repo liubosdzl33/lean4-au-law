@@ -1,9 +1,15 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the interpretation and plans increment
+**Prepared:** 17 December 2026, after the notices and streams increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Notices and streams
+
+The [new increment](../docs/NOTICES_AND_STREAMS.md) adds 16 checks for
+statutory titles, corporate notices, migration decisions and income streams.
+The checks use supplied Boolean findings and do not establish legal completeness.
 
 ## Interpretation and plans
 

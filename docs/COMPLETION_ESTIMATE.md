@@ -2,14 +2,14 @@
 
 ## Current measured pace — 17 December 2026
 
-The [interpretation and plans increment](INTERPRETATION_AND_PLANS.md) brings
-the ledger to 3,027 rules and 825 matched headings out of 21,601 in 16 pinned
-Commonwealth sources. That leaves 20,776 unmatched. A matched heading may
+The [notices and streams increment](NOTICES_AND_STREAMS.md) brings the ledger
+to 3,079 rules and 842 matched headings out of 21,601 in 16 pinned
+Commonwealth sources. That leaves 20,759 unmatched. A matched heading may
 still be partly modeled.
 
 Committed snapshots increased from 535 to 760 headings between 23:07 and
 03:52 AEDT, about 47 per hour. From 01:43 to 03:52 the count rose from 600
-to 760, about 74 per hour. At those rates, 20,776 remaining headings imply
+to 760, about 74 per hour. At those rates, 20,759 remaining headings imply
 about 12–19 days of uninterrupted first-pass matching. These rates are
 based on short periods of reviewed work and may change with complexity.
 

@@ -1,0 +1,129 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v9/draft-94d79de4ea9bb83958f8.json",
+      "candidate_sha256": "50f94fa4113c708f21330d408a00e81cee5760f27da929d5ee789f2a70dde681",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:2983a47e42dc7c86a8f4f509bebf0ef11429e9bc8fbf611283b16a90d922c166",
+      "reviewed_rule": "corp_secretary_terms",
+      "reviewed_formula_sha256": "ae5d120e099ee2eea0d86631e640f8e7f37cc3596f4be68ec828fb67b20d1662",
+      "assumptions": "Compare the terms screen assuming the replaceable rule applies. The draft does not represent its applicability.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v9/draft-d07494792eaa1b7f6f48.json",
+      "candidate_sha256": "b5ac626798fbd7e3666e3d6952899bd84253b5b87bd56946161826b38e254256",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:a7e7746e6925588f6471a3347ace4b9aaa9bfe2ed18118f7980e9b4cf599959b",
+      "reviewed_rule": "migration_character_submission_rule",
+      "reviewed_formula_sha256": "35e267840222dc43601ad70d98d7cdb66ce268542b02287c123ca62ea50f62be",
+      "assumptions": "Compare the non-consideration trigger assuming a submission and an applicable regulation. The draft formula is true for compliant submissions as well.",
+      "assignments": 4,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "submitted": true,
+            "period": false,
+            "manner": false,
+            "regulation": true
+          },
+          "candidate_inputs": {
+            "info_submitted": true,
+            "period_compliance": false,
+            "manner_compliance": false
+          },
+          "reviewed_inputs": {
+            "regulationRequiresTimingAndManner": true,
+            "submissionOutsidePrescribedPeriodOrManner": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "submitted": true,
+            "period": false,
+            "manner": true,
+            "regulation": true
+          },
+          "candidate_inputs": {
+            "info_submitted": true,
+            "period_compliance": false,
+            "manner_compliance": true
+          },
+          "reviewed_inputs": {
+            "regulationRequiresTimingAndManner": true,
+            "submissionOutsidePrescribedPeriodOrManner": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "submitted": true,
+            "period": true,
+            "manner": false,
+            "regulation": true
+          },
+          "candidate_inputs": {
+            "info_submitted": true,
+            "period_compliance": true,
+            "manner_compliance": false
+          },
+          "reviewed_inputs": {
+            "regulationRequiresTimingAndManner": true,
+            "submissionOutsidePrescribedPeriodOrManner": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "submitted": true,
+            "period": true,
+            "manner": true,
+            "regulation": true
+          },
+          "candidate_inputs": {
+            "info_submitted": true,
+            "period_compliance": true,
+            "manner_compliance": true
+          },
+          "reviewed_inputs": {
+            "regulationRequiresTimingAndManner": true,
+            "submissionOutsidePrescribedPeriodOrManner": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v9/draft-bb4334465b6dfe90749e.json",
+      "candidate_sha256": "d4fef6bda6b0cb3c38be9e51f9a6faba10217b6061c9c8f6b891e0cbb90c95cb",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:63443d7c29fb5b3b7c9b3d7b96817ca329b6def128038417721ac24ebe32c0fa",
+      "reviewed_rule": "social_secondary_stream_kind",
+      "reviewed_formula_sha256": "7c1d3e68d0c1edbcbd2d59e054d059bc2670dc8d344e70af814d8e539838dd5d",
+      "assumptions": "Compare eligibility for the same-kind pathway only. Neither Boolean output establishes the relationship or carries the specific kind.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "84b29ba491393dbb8a88da6abb0d2fe402d56fcccd54508c740765727a802613"
+}

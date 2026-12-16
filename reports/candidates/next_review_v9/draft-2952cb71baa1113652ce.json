@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:49:59.173462+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501E",
+  "provision_key": "v3:a9d2ebf18e90de9270b29b383beca9edf07b1657adc6acf458b970e742e4102b",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501E Refusal or cancellation of visa—prohibition on applying for other visas",
+  "extractor_version": 5,
+  "provision_sha256": "1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8",
+  "focus": "1",
+  "focus_span": {
+    "start": 77,
+    "end": 625,
+    "sha256": "b0994082a555ce8cdd3cea9479aa29ca82f723db1c1e664308222c152c945943"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_2952cb71baa1113652ce.",
+  "usage": {
+    "elapsed_ms": 2913.91,
+    "prompt_sha256": "134c59cdbf0a69a3216f3ee2670a6fa88c7841ccdcb2021afae3597b30d6e56e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 444,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 261,
+    "load_duration_ns": 130959382
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2913.91,
+        "prompt_sha256": "134c59cdbf0a69a3216f3ee2670a6fa88c7841ccdcb2021afae3597b30d6e56e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 444,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 261,
+        "load_duration_ns": 130959382
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_2952cb71baa1113652ce",
+    "meaning": "A person is prohibited from applying for a visa during a period in the migration zone if a visa decision was made against them and not overturned.",
+    "inputs": [
+      "minister_decision_made",
+      "decision_not_set_aside",
+      "application_time_in_period",
+      "person_in_migration_zone"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_decision_made",
+          "value": true
+        },
+        {
+          "input": "decision_not_set_aside",
+          "value": true
+        },
+        {
+          "input": "application_time_in_period",
+          "value": true
+        },
+        {
+          "input": "person_in_migration_zone",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the specific visa types or sections referenced (501, 501A, 501B, 501BA).",
+      "Does not model the exact timing of the decision relative to the application time.",
+      "Does not model the nature of the visa decision (refusal or cancellation)."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "minister_decision_made"
+      },
+      {
+        "var": "decision_not_set_aside"
+      },
+      {
+        "var": "application_time_in_period"
+      },
+      {
+        "var": "person_in_migration_zone"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 77,
+    "end": 332,
+    "sha256": "49ca1642a9a0d5c0d791ab8dd970355f7f45890d675f864761e4b5fadd947e4b"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

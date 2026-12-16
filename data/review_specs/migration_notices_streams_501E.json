@@ -1,0 +1,128 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501E",
+  "provision_key": "v3:a9d2ebf18e90de9270b29b383beca9edf07b1657adc6acf458b970e742e4102b",
+  "provision_sha256": "1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501E": {
+      "start": 0,
+      "end": 2216,
+      "sha256": "1183ca37ebef74f85962180eff03e08e8507f650da48d9c71130eda1c15dcaa8"
+    },
+    "501E(1)": {
+      "start": 77,
+      "end": 625,
+      "sha256": "b0994082a555ce8cdd3cea9479aa29ca82f723db1c1e664308222c152c945943"
+    },
+    "501E(2)": {
+      "start": 1343,
+      "end": 1651,
+      "sha256": "2f5c044bfeac670d291a304c1097adab62e246094650e3cc3cdb18fa367be429"
+    },
+    "501E(3)": {
+      "start": 1651,
+      "end": 1870,
+      "sha256": "e40404514cc742932d63a101c9af36fe548e62755c830d676e7cf805bb8e7f84"
+    },
+    "501E(4)": {
+      "start": 1870,
+      "end": 2216,
+      "sha256": "6dc169bc2946a127baec6ed6104c2f4cb0b5c77f36d03b4ddc46523927ccde0d"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_visa_application_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "continuouslyInZone",
+        "earlierSpecifiedMinisterDecision",
+        "setAsideOrRevokedBeforeApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "continuouslyInZone"
+          },
+          {
+            "var": "earlierSpecifiedMinisterDecision"
+          },
+          {
+            "not": {
+              "var": "setAsideOrRevokedBeforeApplication"
+            }
+          }
+        ]
+      },
+      "review_note": "The specified earlier decision bars further applications during the continuous migration-zone period, subject to exceptions.",
+      "passage_ids": [
+        "501E(1)"
+      ]
+    },
+    {
+      "id": "migration_visa_protection_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "protectionVisa",
+        "visaSpecifiedInRegulations"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "protectionVisa"
+          },
+          {
+            "var": "visaSpecifiedInRegulations"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) does not prevent an application for a protection or prescribed visa.",
+      "passage_ids": [
+        "501E(2)"
+      ]
+    },
+    {
+      "id": "migration_visa_permanent_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "ministerPersonallyGrantedPermanentVisaBeforeApplication"
+      ],
+      "formula": {
+        "var": "ministerPersonallyGrantedPermanentVisaBeforeApplication"
+      },
+      "review_note": "A prior personal grant of a permanent visa removes the subsection (1) bar.",
+      "passage_ids": [
+        "501E(3)"
+      ]
+    },
+    {
+      "id": "migration_visa_later_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "earlierVisaUnder2Or3",
+        "wouldOtherwiseHaveBeenBarred"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierVisaUnder2Or3"
+          },
+          {
+            "var": "wouldOtherwiseHaveBeenBarred"
+          }
+        ]
+      },
+      "review_note": "The further exception applies after the specified earlier visa grant.",
+      "passage_ids": [
+        "501E(4)"
+      ]
+    }
+  ]
+}

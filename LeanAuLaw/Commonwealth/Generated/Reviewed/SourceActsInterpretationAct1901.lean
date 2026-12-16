@@ -283,6 +283,162 @@ theorem interpret_grammatical_forms_depends_on_grammaticalVariant :
 theorem interpret_grammatical_forms_rejecting_assignment :
     interpret_grammatical_forms false false = false := rfl
 
+/- Reviewed on 2026-12-17. The holder of a statutory chair office may choose that chair title, another chair title or a similar title.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222. -/
+def interpret_chair_choice (officeEstablishedByAct hasChairTitle personChoosesTitle : Bool) : Bool :=
+  (officeEstablishedByAct && hasChairTitle && personChoosesTitle)
+theorem interpret_chair_choice_satisfying_assignment :
+    interpret_chair_choice true true true = true := rfl
+theorem interpret_chair_choice_depends_on_officeEstablishedByAct :
+    (interpret_chair_choice false true true = false) ∧
+      interpret_chair_choice true true true = true := by constructor <;> rfl
+theorem interpret_chair_choice_depends_on_hasChairTitle :
+    (interpret_chair_choice true false true = false) ∧
+      interpret_chair_choice true true true = true := by constructor <;> rfl
+theorem interpret_chair_choice_depends_on_personChoosesTitle :
+    (interpret_chair_choice true true false = false) ∧
+      interpret_chair_choice true true true = true := by constructor <;> rfl
+theorem interpret_chair_choice_rejecting_assignment :
+    interpret_chair_choice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Absent a choice, a person addressing the holder may use an appropriate chair title.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222. -/
+def interpret_chair_default (officeEstablishedByAct hasChairTitle personChoosesTitle : Bool) : Bool :=
+  (officeEstablishedByAct && hasChairTitle && (!personChoosesTitle))
+theorem interpret_chair_default_satisfying_assignment :
+    interpret_chair_default true true false = true := rfl
+theorem interpret_chair_default_depends_on_officeEstablishedByAct :
+    (interpret_chair_default false true false = false) ∧
+      interpret_chair_default true true false = true := by constructor <;> rfl
+theorem interpret_chair_default_depends_on_hasChairTitle :
+    (interpret_chair_default true false false = false) ∧
+      interpret_chair_default true true false = true := by constructor <;> rfl
+theorem interpret_chair_default_depends_on_personChoosesTitle :
+    (interpret_chair_default true true false = true) ∧
+      interpret_chair_default true true true = false := by constructor <;> rfl
+theorem interpret_chair_default_rejecting_assignment :
+    interpret_chair_default false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The holder of a statutory deputy chair office may choose a deputy chair or similar title.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222. -/
+def interpret_deputy_choice (officeEstablishedByAct hasDeputyChairTitle personChoosesTitle : Bool) : Bool :=
+  (officeEstablishedByAct && hasDeputyChairTitle && personChoosesTitle)
+theorem interpret_deputy_choice_satisfying_assignment :
+    interpret_deputy_choice true true true = true := rfl
+theorem interpret_deputy_choice_depends_on_officeEstablishedByAct :
+    (interpret_deputy_choice false true true = false) ∧
+      interpret_deputy_choice true true true = true := by constructor <;> rfl
+theorem interpret_deputy_choice_depends_on_hasDeputyChairTitle :
+    (interpret_deputy_choice true false true = false) ∧
+      interpret_deputy_choice true true true = true := by constructor <;> rfl
+theorem interpret_deputy_choice_depends_on_personChoosesTitle :
+    (interpret_deputy_choice true true false = false) ∧
+      interpret_deputy_choice true true true = true := by constructor <;> rfl
+theorem interpret_deputy_choice_rejecting_assignment :
+    interpret_deputy_choice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Absent a choice, an appropriate deputy chair title may be used.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 18B Titles of Chairs and Deputy Chairs / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 5dbe5c77f358af708b3de185768296f6c4b1d80f833e6a9f125a0c3ac597e222. -/
+def interpret_deputy_default (officeEstablishedByAct hasDeputyChairTitle personChoosesTitle : Bool) : Bool :=
+  (officeEstablishedByAct && hasDeputyChairTitle && (!personChoosesTitle))
+theorem interpret_deputy_default_satisfying_assignment :
+    interpret_deputy_default true true false = true := rfl
+theorem interpret_deputy_default_depends_on_officeEstablishedByAct :
+    (interpret_deputy_default false true false = false) ∧
+      interpret_deputy_default true true false = true := by constructor <;> rfl
+theorem interpret_deputy_default_depends_on_hasDeputyChairTitle :
+    (interpret_deputy_default true false false = false) ∧
+      interpret_deputy_default true true false = true := by constructor <;> rfl
+theorem interpret_deputy_default_depends_on_personChoosesTitle :
+    (interpret_deputy_default true true false = true) ∧
+      interpret_deputy_default true true true = false := by constructor <;> rfl
+theorem interpret_deputy_default_rejecting_assignment :
+    interpret_deputy_default false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An unqualified reference points to a Minister administering the provision on the relevant day for the matter.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 19 References to Ministers in Acts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9. -/
+def interpret_minister_administering (refersToMinisterWithoutIdentity administersProvisionOnRelevantDayForMatter : Bool) : Bool :=
+  (refersToMinisterWithoutIdentity && administersProvisionOnRelevantDayForMatter)
+theorem interpret_minister_administering_satisfying_assignment :
+    interpret_minister_administering true true = true := rfl
+theorem interpret_minister_administering_depends_on_refersToMinisterWithoutIdentity :
+    (interpret_minister_administering false true = false) ∧
+      interpret_minister_administering true true = true := by constructor <;> rfl
+theorem interpret_minister_administering_depends_on_administersProvisionOnRelevantDayForMatter :
+    (interpret_minister_administering true false = false) ∧
+      interpret_minister_administering true true = true := by constructor <;> rfl
+theorem interpret_minister_administering_rejecting_assignment :
+    interpret_minister_administering false false = false := rfl
+
+/- Reviewed on 2026-12-17. A reference by administered law points to a Minister administering that law on the relevant day.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 19 References to Ministers in Acts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9. -/
+def interpret_minister_law (referenceByAdministeredLaw administersLawOnRelevantDayForMatter : Bool) : Bool :=
+  (referenceByAdministeredLaw && administersLawOnRelevantDayForMatter)
+theorem interpret_minister_law_satisfying_assignment :
+    interpret_minister_law true true = true := rfl
+theorem interpret_minister_law_depends_on_referenceByAdministeredLaw :
+    (interpret_minister_law false true = false) ∧
+      interpret_minister_law true true = true := by constructor <;> rfl
+theorem interpret_minister_law_depends_on_administersLawOnRelevantDayForMatter :
+    (interpret_minister_law true false = false) ∧
+      interpret_minister_law true true = true := by constructor <;> rfl
+theorem interpret_minister_law_rejecting_assignment :
+    interpret_minister_law false false = false := rfl
+
+/- Reviewed on 2026-12-17. A matter-based reference points to a Minister administering the department dealing with the matter.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 19 References to Ministers in Acts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9. -/
+def interpret_minister_matter (referenceByMatter administersDepartmentForMatterOnDay : Bool) : Bool :=
+  (referenceByMatter && administersDepartmentForMatterOnDay)
+theorem interpret_minister_matter_satisfying_assignment :
+    interpret_minister_matter true true = true := rfl
+theorem interpret_minister_matter_depends_on_referenceByMatter :
+    (interpret_minister_matter false true = false) ∧
+      interpret_minister_matter true true = true := by constructor <;> rfl
+theorem interpret_minister_matter_depends_on_administersDepartmentForMatterOnDay :
+    (interpret_minister_matter true false = false) ∧
+      interpret_minister_matter true true = true := by constructor <;> rfl
+theorem interpret_minister_matter_rejecting_assignment :
+    interpret_minister_matter false false = false := rfl
+
+/- Reviewed on 2026-12-17. A Minister reference includes a Minister or Executive Council member acting for that Minister.
+   Source: Acts Interpretation Act 1901, C2026C00117, Part 5 — General interpretation rules / section 19 References to Ministers in Acts / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub
+   Source SHA-256: 0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d
+   Extracted provision SHA-256: 967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9. -/
+def interpret_acting_minister (actingForMinister ministerOrExecutiveCouncilMember : Bool) : Bool :=
+  (actingForMinister && ministerOrExecutiveCouncilMember)
+theorem interpret_acting_minister_satisfying_assignment :
+    interpret_acting_minister true true = true := rfl
+theorem interpret_acting_minister_depends_on_actingForMinister :
+    (interpret_acting_minister false true = false) ∧
+      interpret_acting_minister true true = true := by constructor <;> rfl
+theorem interpret_acting_minister_depends_on_ministerOrExecutiveCouncilMember :
+    (interpret_acting_minister true false = false) ∧
+      interpret_acting_minister true true = true := by constructor <;> rfl
+theorem interpret_acting_minister_rejecting_assignment :
+    interpret_acting_minister false false = false := rfl
+
 def aia_s2g_single_corresponding_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -474,5 +630,101 @@ theorem interpret_grammatical_forms_input_assignments_are_distinct : (booleanAss
 theorem interpret_grammatical_forms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem interpret_grammatical_forms_truth_table_true_count : booleanTrueCount interpret_grammatical_forms_truth_table = 1 := by decide
 theorem interpret_grammatical_forms_truth_table_false_count : booleanFalseCount interpret_grammatical_forms_truth_table = 3 := by decide
+
+def interpret_chair_choice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [officeEstablishedByAct, hasChairTitle, personChoosesTitle] =>
+        interpret_chair_choice officeEstablishedByAct hasChairTitle personChoosesTitle
+    | _ => false)
+theorem interpret_chair_choice_truth_table_row_count : interpret_chair_choice_truth_table.length = 8 := by simp [interpret_chair_choice_truth_table, booleanAssignments_length]
+theorem interpret_chair_choice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem interpret_chair_choice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem interpret_chair_choice_truth_table_true_count : booleanTrueCount interpret_chair_choice_truth_table = 1 := by decide
+theorem interpret_chair_choice_truth_table_false_count : booleanFalseCount interpret_chair_choice_truth_table = 7 := by decide
+
+def interpret_chair_default_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [officeEstablishedByAct, hasChairTitle, personChoosesTitle] =>
+        interpret_chair_default officeEstablishedByAct hasChairTitle personChoosesTitle
+    | _ => false)
+theorem interpret_chair_default_truth_table_row_count : interpret_chair_default_truth_table.length = 8 := by simp [interpret_chair_default_truth_table, booleanAssignments_length]
+theorem interpret_chair_default_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem interpret_chair_default_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem interpret_chair_default_truth_table_true_count : booleanTrueCount interpret_chair_default_truth_table = 1 := by decide
+theorem interpret_chair_default_truth_table_false_count : booleanFalseCount interpret_chair_default_truth_table = 7 := by decide
+
+def interpret_deputy_choice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [officeEstablishedByAct, hasDeputyChairTitle, personChoosesTitle] =>
+        interpret_deputy_choice officeEstablishedByAct hasDeputyChairTitle personChoosesTitle
+    | _ => false)
+theorem interpret_deputy_choice_truth_table_row_count : interpret_deputy_choice_truth_table.length = 8 := by simp [interpret_deputy_choice_truth_table, booleanAssignments_length]
+theorem interpret_deputy_choice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem interpret_deputy_choice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem interpret_deputy_choice_truth_table_true_count : booleanTrueCount interpret_deputy_choice_truth_table = 1 := by decide
+theorem interpret_deputy_choice_truth_table_false_count : booleanFalseCount interpret_deputy_choice_truth_table = 7 := by decide
+
+def interpret_deputy_default_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [officeEstablishedByAct, hasDeputyChairTitle, personChoosesTitle] =>
+        interpret_deputy_default officeEstablishedByAct hasDeputyChairTitle personChoosesTitle
+    | _ => false)
+theorem interpret_deputy_default_truth_table_row_count : interpret_deputy_default_truth_table.length = 8 := by simp [interpret_deputy_default_truth_table, booleanAssignments_length]
+theorem interpret_deputy_default_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem interpret_deputy_default_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem interpret_deputy_default_truth_table_true_count : booleanTrueCount interpret_deputy_default_truth_table = 1 := by decide
+theorem interpret_deputy_default_truth_table_false_count : booleanFalseCount interpret_deputy_default_truth_table = 7 := by decide
+
+def interpret_minister_administering_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refersToMinisterWithoutIdentity, administersProvisionOnRelevantDayForMatter] =>
+        interpret_minister_administering refersToMinisterWithoutIdentity administersProvisionOnRelevantDayForMatter
+    | _ => false)
+theorem interpret_minister_administering_truth_table_row_count : interpret_minister_administering_truth_table.length = 4 := by simp [interpret_minister_administering_truth_table, booleanAssignments_length]
+theorem interpret_minister_administering_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem interpret_minister_administering_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem interpret_minister_administering_truth_table_true_count : booleanTrueCount interpret_minister_administering_truth_table = 1 := by decide
+theorem interpret_minister_administering_truth_table_false_count : booleanFalseCount interpret_minister_administering_truth_table = 3 := by decide
+
+def interpret_minister_law_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referenceByAdministeredLaw, administersLawOnRelevantDayForMatter] =>
+        interpret_minister_law referenceByAdministeredLaw administersLawOnRelevantDayForMatter
+    | _ => false)
+theorem interpret_minister_law_truth_table_row_count : interpret_minister_law_truth_table.length = 4 := by simp [interpret_minister_law_truth_table, booleanAssignments_length]
+theorem interpret_minister_law_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem interpret_minister_law_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem interpret_minister_law_truth_table_true_count : booleanTrueCount interpret_minister_law_truth_table = 1 := by decide
+theorem interpret_minister_law_truth_table_false_count : booleanFalseCount interpret_minister_law_truth_table = 3 := by decide
+
+def interpret_minister_matter_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referenceByMatter, administersDepartmentForMatterOnDay] =>
+        interpret_minister_matter referenceByMatter administersDepartmentForMatterOnDay
+    | _ => false)
+theorem interpret_minister_matter_truth_table_row_count : interpret_minister_matter_truth_table.length = 4 := by simp [interpret_minister_matter_truth_table, booleanAssignments_length]
+theorem interpret_minister_matter_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem interpret_minister_matter_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem interpret_minister_matter_truth_table_true_count : booleanTrueCount interpret_minister_matter_truth_table = 1 := by decide
+theorem interpret_minister_matter_truth_table_false_count : booleanFalseCount interpret_minister_matter_truth_table = 3 := by decide
+
+def interpret_acting_minister_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actingForMinister, ministerOrExecutiveCouncilMember] =>
+        interpret_acting_minister actingForMinister ministerOrExecutiveCouncilMember
+    | _ => false)
+theorem interpret_acting_minister_truth_table_row_count : interpret_acting_minister_truth_table.length = 4 := by simp [interpret_acting_minister_truth_table, booleanAssignments_length]
+theorem interpret_acting_minister_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem interpret_acting_minister_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem interpret_acting_minister_truth_table_true_count : booleanTrueCount interpret_acting_minister_truth_table = 1 := by decide
+theorem interpret_acting_minister_truth_table_false_count : booleanFalseCount interpret_acting_minister_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -5568,6 +5568,345 @@ theorem corp_secretary_appointment_depends_on_appointedByDirectors :
 theorem corp_secretary_appointment_rejecting_assignment :
     corp_secretary_appointment false = false := rfl
 
+/- Reviewed on 2026-12-17. The specified invalidity of appointment or continuation does not defeat the effectiveness of a secretary’s act.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204E Effectiveness of acts by secretaries / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 287cbae14ac75aa41ea9c825ff49469ce2b249d6892efe26743c3c8a699f34f7. -/
+def corp_secretary_act_effective (actBySecretary appointmentInvalidForConstitutionOrActNoncompliance : Bool) : Bool :=
+  (actBySecretary && appointmentInvalidForConstitutionOrActNoncompliance)
+theorem corp_secretary_act_effective_satisfying_assignment :
+    corp_secretary_act_effective true true = true := rfl
+theorem corp_secretary_act_effective_depends_on_actBySecretary :
+    (corp_secretary_act_effective false true = false) ∧
+      corp_secretary_act_effective true true = true := by constructor <;> rfl
+theorem corp_secretary_act_effective_depends_on_appointmentInvalidForConstitutionOrActNoncompliance :
+    (corp_secretary_act_effective true false = false) ∧
+      corp_secretary_act_effective true true = true := by constructor <;> rfl
+theorem corp_secretary_act_effective_rejecting_assignment :
+    corp_secretary_act_effective false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) does not determine whether the act binds or creates liability for the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204E Effectiveness of acts by secretaries / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 287cbae14ac75aa41ea9c825ff49469ce2b249d6892efe26743c3c8a699f34f7. -/
+def corp_secretary_binding_reserved (effectiveSecretaryAct : Bool) : Bool :=
+  effectiveSecretaryAct
+theorem corp_secretary_binding_reserved_satisfying_assignment :
+    corp_secretary_binding_reserved true = true := rfl
+theorem corp_secretary_binding_reserved_depends_on_effectiveSecretaryAct :
+    (corp_secretary_binding_reserved false = false) ∧
+      corp_secretary_binding_reserved true = true := by constructor <;> rfl
+theorem corp_secretary_binding_reserved_rejecting_assignment :
+    corp_secretary_binding_reserved false = false := rfl
+
+/- Reviewed on 2026-12-17. The secretary holds office on terms, including remuneration, determined by directors under the replaceable rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204F Terms and conditions of office for secretaries ( replaceable rule—see section 135 ).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d6b6a975a64322ff78e7dd958759f12afdd9290e23b80a267f2d5b1164996af8. -/
+def corp_secretary_terms (replaceableRuleApplies directorsDetermineTerms : Bool) : Bool :=
+  (replaceableRuleApplies && directorsDetermineTerms)
+theorem corp_secretary_terms_satisfying_assignment :
+    corp_secretary_terms true true = true := rfl
+theorem corp_secretary_terms_depends_on_replaceableRuleApplies :
+    (corp_secretary_terms false true = false) ∧
+      corp_secretary_terms true true = true := by constructor <;> rfl
+theorem corp_secretary_terms_depends_on_directorsDetermineTerms :
+    (corp_secretary_terms true false = false) ∧
+      corp_secretary_terms true true = true := by constructor <;> rfl
+theorem corp_secretary_terms_rejecting_assignment :
+    corp_secretary_terms false false = false := rfl
+
+/- Reviewed on 2026-12-17. The officer may give ASIC prescribed written notice of retirement or resignation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205A Director, secretary or alternate director may notify ASIC of resignation or retirement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ebf27b500b65ec1ad65cf4ea34fe205837938bc0930a768df9a6bc81ff6d3916. -/
+def corp_officer_self_notice (directorSecretaryOrAlternate retiredOrResigned prescribedWrittenNotice : Bool) : Bool :=
+  (directorSecretaryOrAlternate && retiredOrResigned && prescribedWrittenNotice)
+theorem corp_officer_self_notice_satisfying_assignment :
+    corp_officer_self_notice true true true = true := rfl
+theorem corp_officer_self_notice_depends_on_directorSecretaryOrAlternate :
+    (corp_officer_self_notice false true true = false) ∧
+      corp_officer_self_notice true true true = true := by constructor <;> rfl
+theorem corp_officer_self_notice_depends_on_retiredOrResigned :
+    (corp_officer_self_notice true false true = false) ∧
+      corp_officer_self_notice true true true = true := by constructor <;> rfl
+theorem corp_officer_self_notice_depends_on_prescribedWrittenNotice :
+    (corp_officer_self_notice true true false = false) ∧
+      corp_officer_self_notice true true true = true := by constructor <;> rfl
+theorem corp_officer_self_notice_rejecting_assignment :
+    corp_officer_self_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A resignation notice must be accompanied by the letter given to the company to be effective.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205A Director, secretary or alternate director may notify ASIC of resignation or retirement / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ebf27b500b65ec1ad65cf4ea34fe205837938bc0930a768df9a6bc81ff6d3916. -/
+def corp_resignation_notice_copy (noticeOfResignation copyOfLetterGivenToCompany : Bool) : Bool :=
+  (noticeOfResignation && copyOfLetterGivenToCompany)
+theorem corp_resignation_notice_copy_satisfying_assignment :
+    corp_resignation_notice_copy true true = true := rfl
+theorem corp_resignation_notice_copy_depends_on_noticeOfResignation :
+    (corp_resignation_notice_copy false true = false) ∧
+      corp_resignation_notice_copy true true = true := by constructor <;> rfl
+theorem corp_resignation_notice_copy_depends_on_copyOfLetterGivenToCompany :
+    (corp_resignation_notice_copy true false = false) ∧
+      corp_resignation_notice_copy true true = true := by constructor <;> rfl
+theorem corp_resignation_notice_copy_rejecting_assignment :
+    corp_resignation_notice_copy false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must lodge prescribed personal details within 28 days of appointment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f. -/
+def corp_appointment_notice (directorOrSecretaryAppointed : Bool) : Bool :=
+  directorOrSecretaryAppointed
+theorem corp_appointment_notice_satisfying_assignment :
+    corp_appointment_notice true = true := rfl
+theorem corp_appointment_notice_depends_on_directorOrSecretaryAppointed :
+    (corp_appointment_notice false = false) ∧
+      corp_appointment_notice true = true := by constructor <;> rfl
+theorem corp_appointment_notice_rejecting_assignment :
+    corp_appointment_notice false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must lodge prescribed details and appointment terms within 28 days.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f. -/
+def corp_alternate_director_notice_205b (alternateDirectorAppointed : Bool) : Bool :=
+  alternateDirectorAppointed
+theorem corp_alternate_director_notice_205b_satisfying_assignment :
+    corp_alternate_director_notice_205b true = true := rfl
+theorem corp_alternate_director_notice_205b_depends_on_alternateDirectorAppointed :
+    (corp_alternate_director_notice_205b false = false) ∧
+      corp_alternate_director_notice_205b true = true := by constructor <;> rfl
+theorem corp_alternate_director_notice_205b_rejecting_assignment :
+    corp_alternate_director_notice_205b false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must lodge prescribed notice within 28 days of a change.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f. -/
+def corp_details_change_notice (personalDetailsChanged : Bool) : Bool :=
+  personalDetailsChanged
+theorem corp_details_change_notice_satisfying_assignment :
+    corp_details_change_notice true = true := rfl
+theorem corp_details_change_notice_depends_on_personalDetailsChanged :
+    (corp_details_change_notice false = false) ∧
+      corp_details_change_notice true = true := by constructor <;> rfl
+theorem corp_details_change_notice_rejecting_assignment :
+    corp_details_change_notice false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must lodge prescribed cessation notice within 28 days unless subsection (6) applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f. -/
+def corp_cessation_notice (officerCeased alternateStoppedUnderTerms officerNotifiedUnder205A : Bool) : Bool :=
+  (officerCeased && (!(alternateStoppedUnderTerms || officerNotifiedUnder205A)))
+theorem corp_cessation_notice_satisfying_assignment :
+    corp_cessation_notice true false false = true := rfl
+theorem corp_cessation_notice_depends_on_officerCeased :
+    (corp_cessation_notice false false false = false) ∧
+      corp_cessation_notice true false false = true := by constructor <;> rfl
+theorem corp_cessation_notice_depends_on_alternateStoppedUnderTerms :
+    (corp_cessation_notice true false false = true) ∧
+      corp_cessation_notice true true false = false := by constructor <;> rfl
+theorem corp_cessation_notice_depends_on_officerNotifiedUnder205A :
+    (corp_cessation_notice true false false = true) ∧
+      corp_cessation_notice true false true = false := by constructor <;> rfl
+theorem corp_cessation_notice_rejecting_assignment :
+    corp_cessation_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company’s cessation notice duty does not apply in the two specified cases.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f. -/
+def corp_cessation_notice_exception (alternateStoppedUnderTerms officerNotifiedUnder205A : Bool) : Bool :=
+  (alternateStoppedUnderTerms || officerNotifiedUnder205A)
+theorem corp_cessation_notice_exception_satisfying_assignment :
+    corp_cessation_notice_exception false true = true := rfl
+theorem corp_cessation_notice_exception_depends_on_alternateStoppedUnderTerms :
+    (corp_cessation_notice_exception false false = false) ∧
+      corp_cessation_notice_exception true false = true := by constructor <;> rfl
+theorem corp_cessation_notice_exception_depends_on_officerNotifiedUnder205A :
+    (corp_cessation_notice_exception false false = false) ∧
+      corp_cessation_notice_exception false true = true := by constructor <;> rfl
+theorem corp_cessation_notice_exception_rejecting_assignment :
+    corp_cessation_notice_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (1), (2), (4) or (5) is of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205B Notice of name and address of directors and secretaries to ASIC / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 96c64269e5609056ff8620542d2df539551304a715c43b4a8ad7605023c7968f. -/
+def corp_notice_strict (offenceBasedOnSpecifiedSubsections : Bool) : Bool :=
+  offenceBasedOnSpecifiedSubsections
+theorem corp_notice_strict_satisfying_assignment :
+    corp_notice_strict true = true := rfl
+theorem corp_notice_strict_depends_on_offenceBasedOnSpecifiedSubsections :
+    (corp_notice_strict false = false) ∧
+      corp_notice_strict true = true := by constructor <;> rfl
+theorem corp_notice_strict_rejecting_assignment :
+    corp_notice_strict false = false := rfl
+
+/- Reviewed on 2026-12-17. The officer must give needed initial information within seven days of appointment unless already given.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205C Director and secretary must give information to company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e6a7f52b07e28a26a7e23cde96435537703c48148f5d5dc9902b53158ff387c8. -/
+def corp_officer_initial_info (directorSecretaryOrAlternate informationNeededFor205B1Or2 previouslyGiven : Bool) : Bool :=
+  (directorSecretaryOrAlternate && informationNeededFor205B1Or2 && (!previouslyGiven))
+theorem corp_officer_initial_info_satisfying_assignment :
+    corp_officer_initial_info true true false = true := rfl
+theorem corp_officer_initial_info_depends_on_directorSecretaryOrAlternate :
+    (corp_officer_initial_info false true false = false) ∧
+      corp_officer_initial_info true true false = true := by constructor <;> rfl
+theorem corp_officer_initial_info_depends_on_informationNeededFor205B1Or2 :
+    (corp_officer_initial_info true false false = false) ∧
+      corp_officer_initial_info true true false = true := by constructor <;> rfl
+theorem corp_officer_initial_info_depends_on_previouslyGiven :
+    (corp_officer_initial_info true true false = true) ∧
+      corp_officer_initial_info true true true = false := by constructor <;> rfl
+theorem corp_officer_initial_info_rejecting_assignment :
+    corp_officer_initial_info false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The officer must give needed changed details within seven days.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205C Director and secretary must give information to company / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e6a7f52b07e28a26a7e23cde96435537703c48148f5d5dc9902b53158ff387c8. -/
+def corp_officer_change_info (directorSecretaryOrAlternate personalDetailsChanged informationNeededFor205B4 : Bool) : Bool :=
+  (directorSecretaryOrAlternate && personalDetailsChanged && informationNeededFor205B4)
+theorem corp_officer_change_info_satisfying_assignment :
+    corp_officer_change_info true true true = true := rfl
+theorem corp_officer_change_info_depends_on_directorSecretaryOrAlternate :
+    (corp_officer_change_info false true true = false) ∧
+      corp_officer_change_info true true true = true := by constructor <;> rfl
+theorem corp_officer_change_info_depends_on_personalDetailsChanged :
+    (corp_officer_change_info true false true = false) ∧
+      corp_officer_change_info true true true = true := by constructor <;> rfl
+theorem corp_officer_change_info_depends_on_informationNeededFor205B4 :
+    (corp_officer_change_info true true false = false) ∧
+      corp_officer_change_info true true true = true := by constructor <;> rfl
+theorem corp_officer_change_info_rejecting_assignment :
+    corp_officer_change_info false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (1) or (2) is of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205C Director and secretary must give information to company / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e6a7f52b07e28a26a7e23cde96435537703c48148f5d5dc9902b53158ff387c8. -/
+def corp_officer_info_strict (offenceBasedOnSubsectionOneOrTwo : Bool) : Bool :=
+  offenceBasedOnSubsectionOneOrTwo
+theorem corp_officer_info_strict_satisfying_assignment :
+    corp_officer_info_strict true = true := rfl
+theorem corp_officer_info_strict_depends_on_offenceBasedOnSubsectionOneOrTwo :
+    (corp_officer_info_strict false = false) ∧
+      corp_officer_info_strict true = true := by constructor <;> rfl
+theorem corp_officer_info_strict_rejecting_assignment :
+    corp_officer_info_strict false = false := rfl
+
+/- Reviewed on 2026-12-17. The usual residential address is required unless the person is entitled to an alternative.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da. -/
+def corp_address_default (specifiedNoticeOrApplication entitledAlternativeAddress : Bool) : Bool :=
+  (specifiedNoticeOrApplication && (!entitledAlternativeAddress))
+theorem corp_address_default_satisfying_assignment :
+    corp_address_default true false = true := rfl
+theorem corp_address_default_depends_on_specifiedNoticeOrApplication :
+    (corp_address_default false false = false) ∧
+      corp_address_default true false = true := by constructor <;> rfl
+theorem corp_address_default_depends_on_entitledAlternativeAddress :
+    (corp_address_default true false = true) ∧
+      corp_address_default true true = false := by constructor <;> rfl
+theorem corp_address_default_rejecting_assignment :
+    corp_address_default false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified electoral-roll or written ASIC determination pathway permits an alternative address.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da. -/
+def corp_address_alternative (nameOnRollAddressOmittedUnder104 nameNotOnRoll asicWrittenSafetyDetermination : Bool) : Bool :=
+  (nameOnRollAddressOmittedUnder104 || (nameNotOnRoll && asicWrittenSafetyDetermination))
+theorem corp_address_alternative_satisfying_assignment :
+    corp_address_alternative false true true = true := rfl
+theorem corp_address_alternative_depends_on_nameOnRollAddressOmittedUnder104 :
+    (corp_address_alternative false false false = false) ∧
+      corp_address_alternative true false false = true := by constructor <;> rfl
+theorem corp_address_alternative_depends_on_nameNotOnRoll :
+    (corp_address_alternative false false true = false) ∧
+      corp_address_alternative false true true = true := by constructor <;> rfl
+theorem corp_address_alternative_depends_on_asicWrittenSafetyDetermination :
+    (corp_address_alternative false true false = false) ∧
+      corp_address_alternative false true true = true := by constructor <;> rfl
+theorem corp_address_alternative_rejecting_assignment :
+    corp_address_alternative false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An alternative address must be in Australia, serve documents and be the only alternative at the time.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da. -/
+def corp_address_service (alternativeAddressInAustralia documentsCanBeServed onlyOneAlternative : Bool) : Bool :=
+  (alternativeAddressInAustralia && documentsCanBeServed && onlyOneAlternative)
+theorem corp_address_service_satisfying_assignment :
+    corp_address_service true true true = true := rfl
+theorem corp_address_service_depends_on_alternativeAddressInAustralia :
+    (corp_address_service false true true = false) ∧
+      corp_address_service true true true = true := by constructor <;> rfl
+theorem corp_address_service_depends_on_documentsCanBeServed :
+    (corp_address_service true false true = false) ∧
+      corp_address_service true true true = true := by constructor <;> rfl
+theorem corp_address_service_depends_on_onlyOneAlternative :
+    (corp_address_service true true false = false) ∧
+      corp_address_service true true true = true := by constructor <;> rfl
+theorem corp_address_service_rejecting_assignment :
+    corp_address_service false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The person must lodge the usual residential address before or with first use of the alternative.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da. -/
+def corp_address_initial_notice (usesAlternativeAddress : Bool) : Bool :=
+  usesAlternativeAddress
+theorem corp_address_initial_notice_satisfying_assignment :
+    corp_address_initial_notice true = true := rfl
+theorem corp_address_initial_notice_depends_on_usesAlternativeAddress :
+    (corp_address_initial_notice false = false) ∧
+      corp_address_initial_notice true = true := by constructor <;> rfl
+theorem corp_address_initial_notice_rejecting_assignment :
+    corp_address_initial_notice false = false := rfl
+
+/- Reviewed on 2026-12-17. A change of usual residential address must be notified within 14 days.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.5 — Public information about directors and secretaries / section 205D Address for officers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 48e46c0d6cd7ee038151ecbc1ac1f40bf863b0eebd7d793a22b144deb21138da. -/
+def corp_address_change_notice (usesAlternativeAddress residentialAddressChanged : Bool) : Bool :=
+  (usesAlternativeAddress && residentialAddressChanged)
+theorem corp_address_change_notice_satisfying_assignment :
+    corp_address_change_notice true true = true := rfl
+theorem corp_address_change_notice_depends_on_usesAlternativeAddress :
+    (corp_address_change_notice false true = false) ∧
+      corp_address_change_notice true true = true := by constructor <;> rfl
+theorem corp_address_change_notice_depends_on_residentialAddressChanged :
+    (corp_address_change_notice true false = false) ∧
+      corp_address_change_notice true true = true := by constructor <;> rfl
+theorem corp_address_change_notice_rejecting_assignment :
+    corp_address_change_notice false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -9047,5 +9386,233 @@ theorem corp_secretary_appointment_input_assignments_are_distinct : (booleanAssi
 theorem corp_secretary_appointment_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_secretary_appointment_truth_table_true_count : booleanTrueCount corp_secretary_appointment_truth_table = 1 := by decide
 theorem corp_secretary_appointment_truth_table_false_count : booleanFalseCount corp_secretary_appointment_truth_table = 1 := by decide
+
+def corp_secretary_act_effective_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [actBySecretary, appointmentInvalidForConstitutionOrActNoncompliance] =>
+        corp_secretary_act_effective actBySecretary appointmentInvalidForConstitutionOrActNoncompliance
+    | _ => false)
+theorem corp_secretary_act_effective_truth_table_row_count : corp_secretary_act_effective_truth_table.length = 4 := by simp [corp_secretary_act_effective_truth_table, booleanAssignments_length]
+theorem corp_secretary_act_effective_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_secretary_act_effective_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_secretary_act_effective_truth_table_true_count : booleanTrueCount corp_secretary_act_effective_truth_table = 1 := by decide
+theorem corp_secretary_act_effective_truth_table_false_count : booleanFalseCount corp_secretary_act_effective_truth_table = 3 := by decide
+
+def corp_secretary_binding_reserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [effectiveSecretaryAct] =>
+        corp_secretary_binding_reserved effectiveSecretaryAct
+    | _ => false)
+theorem corp_secretary_binding_reserved_truth_table_row_count : corp_secretary_binding_reserved_truth_table.length = 2 := by simp [corp_secretary_binding_reserved_truth_table, booleanAssignments_length]
+theorem corp_secretary_binding_reserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_secretary_binding_reserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_secretary_binding_reserved_truth_table_true_count : booleanTrueCount corp_secretary_binding_reserved_truth_table = 1 := by decide
+theorem corp_secretary_binding_reserved_truth_table_false_count : booleanFalseCount corp_secretary_binding_reserved_truth_table = 1 := by decide
+
+def corp_secretary_terms_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, directorsDetermineTerms] =>
+        corp_secretary_terms replaceableRuleApplies directorsDetermineTerms
+    | _ => false)
+theorem corp_secretary_terms_truth_table_row_count : corp_secretary_terms_truth_table.length = 4 := by simp [corp_secretary_terms_truth_table, booleanAssignments_length]
+theorem corp_secretary_terms_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_secretary_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_secretary_terms_truth_table_true_count : booleanTrueCount corp_secretary_terms_truth_table = 1 := by decide
+theorem corp_secretary_terms_truth_table_false_count : booleanFalseCount corp_secretary_terms_truth_table = 3 := by decide
+
+def corp_officer_self_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [directorSecretaryOrAlternate, retiredOrResigned, prescribedWrittenNotice] =>
+        corp_officer_self_notice directorSecretaryOrAlternate retiredOrResigned prescribedWrittenNotice
+    | _ => false)
+theorem corp_officer_self_notice_truth_table_row_count : corp_officer_self_notice_truth_table.length = 8 := by simp [corp_officer_self_notice_truth_table, booleanAssignments_length]
+theorem corp_officer_self_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_officer_self_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_officer_self_notice_truth_table_true_count : booleanTrueCount corp_officer_self_notice_truth_table = 1 := by decide
+theorem corp_officer_self_notice_truth_table_false_count : booleanFalseCount corp_officer_self_notice_truth_table = 7 := by decide
+
+def corp_resignation_notice_copy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noticeOfResignation, copyOfLetterGivenToCompany] =>
+        corp_resignation_notice_copy noticeOfResignation copyOfLetterGivenToCompany
+    | _ => false)
+theorem corp_resignation_notice_copy_truth_table_row_count : corp_resignation_notice_copy_truth_table.length = 4 := by simp [corp_resignation_notice_copy_truth_table, booleanAssignments_length]
+theorem corp_resignation_notice_copy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_resignation_notice_copy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_resignation_notice_copy_truth_table_true_count : booleanTrueCount corp_resignation_notice_copy_truth_table = 1 := by decide
+theorem corp_resignation_notice_copy_truth_table_false_count : booleanFalseCount corp_resignation_notice_copy_truth_table = 3 := by decide
+
+def corp_appointment_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [directorOrSecretaryAppointed] =>
+        corp_appointment_notice directorOrSecretaryAppointed
+    | _ => false)
+theorem corp_appointment_notice_truth_table_row_count : corp_appointment_notice_truth_table.length = 2 := by simp [corp_appointment_notice_truth_table, booleanAssignments_length]
+theorem corp_appointment_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_appointment_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_appointment_notice_truth_table_true_count : booleanTrueCount corp_appointment_notice_truth_table = 1 := by decide
+theorem corp_appointment_notice_truth_table_false_count : booleanFalseCount corp_appointment_notice_truth_table = 1 := by decide
+
+def corp_alternate_director_notice_205b_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [alternateDirectorAppointed] =>
+        corp_alternate_director_notice_205b alternateDirectorAppointed
+    | _ => false)
+theorem corp_alternate_director_notice_205b_truth_table_row_count : corp_alternate_director_notice_205b_truth_table.length = 2 := by simp [corp_alternate_director_notice_205b_truth_table, booleanAssignments_length]
+theorem corp_alternate_director_notice_205b_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_alternate_director_notice_205b_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_alternate_director_notice_205b_truth_table_true_count : booleanTrueCount corp_alternate_director_notice_205b_truth_table = 1 := by decide
+theorem corp_alternate_director_notice_205b_truth_table_false_count : booleanFalseCount corp_alternate_director_notice_205b_truth_table = 1 := by decide
+
+def corp_details_change_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [personalDetailsChanged] =>
+        corp_details_change_notice personalDetailsChanged
+    | _ => false)
+theorem corp_details_change_notice_truth_table_row_count : corp_details_change_notice_truth_table.length = 2 := by simp [corp_details_change_notice_truth_table, booleanAssignments_length]
+theorem corp_details_change_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_details_change_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_details_change_notice_truth_table_true_count : booleanTrueCount corp_details_change_notice_truth_table = 1 := by decide
+theorem corp_details_change_notice_truth_table_false_count : booleanFalseCount corp_details_change_notice_truth_table = 1 := by decide
+
+def corp_cessation_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [officerCeased, alternateStoppedUnderTerms, officerNotifiedUnder205A] =>
+        corp_cessation_notice officerCeased alternateStoppedUnderTerms officerNotifiedUnder205A
+    | _ => false)
+theorem corp_cessation_notice_truth_table_row_count : corp_cessation_notice_truth_table.length = 8 := by simp [corp_cessation_notice_truth_table, booleanAssignments_length]
+theorem corp_cessation_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_cessation_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_cessation_notice_truth_table_true_count : booleanTrueCount corp_cessation_notice_truth_table = 1 := by decide
+theorem corp_cessation_notice_truth_table_false_count : booleanFalseCount corp_cessation_notice_truth_table = 7 := by decide
+
+def corp_cessation_notice_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [alternateStoppedUnderTerms, officerNotifiedUnder205A] =>
+        corp_cessation_notice_exception alternateStoppedUnderTerms officerNotifiedUnder205A
+    | _ => false)
+theorem corp_cessation_notice_exception_truth_table_row_count : corp_cessation_notice_exception_truth_table.length = 4 := by simp [corp_cessation_notice_exception_truth_table, booleanAssignments_length]
+theorem corp_cessation_notice_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_cessation_notice_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_cessation_notice_exception_truth_table_true_count : booleanTrueCount corp_cessation_notice_exception_truth_table = 3 := by decide
+theorem corp_cessation_notice_exception_truth_table_false_count : booleanFalseCount corp_cessation_notice_exception_truth_table = 1 := by decide
+
+def corp_notice_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSpecifiedSubsections] =>
+        corp_notice_strict offenceBasedOnSpecifiedSubsections
+    | _ => false)
+theorem corp_notice_strict_truth_table_row_count : corp_notice_strict_truth_table.length = 2 := by simp [corp_notice_strict_truth_table, booleanAssignments_length]
+theorem corp_notice_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_notice_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_notice_strict_truth_table_true_count : booleanTrueCount corp_notice_strict_truth_table = 1 := by decide
+theorem corp_notice_strict_truth_table_false_count : booleanFalseCount corp_notice_strict_truth_table = 1 := by decide
+
+def corp_officer_initial_info_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [directorSecretaryOrAlternate, informationNeededFor205B1Or2, previouslyGiven] =>
+        corp_officer_initial_info directorSecretaryOrAlternate informationNeededFor205B1Or2 previouslyGiven
+    | _ => false)
+theorem corp_officer_initial_info_truth_table_row_count : corp_officer_initial_info_truth_table.length = 8 := by simp [corp_officer_initial_info_truth_table, booleanAssignments_length]
+theorem corp_officer_initial_info_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_officer_initial_info_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_officer_initial_info_truth_table_true_count : booleanTrueCount corp_officer_initial_info_truth_table = 1 := by decide
+theorem corp_officer_initial_info_truth_table_false_count : booleanFalseCount corp_officer_initial_info_truth_table = 7 := by decide
+
+def corp_officer_change_info_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [directorSecretaryOrAlternate, personalDetailsChanged, informationNeededFor205B4] =>
+        corp_officer_change_info directorSecretaryOrAlternate personalDetailsChanged informationNeededFor205B4
+    | _ => false)
+theorem corp_officer_change_info_truth_table_row_count : corp_officer_change_info_truth_table.length = 8 := by simp [corp_officer_change_info_truth_table, booleanAssignments_length]
+theorem corp_officer_change_info_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_officer_change_info_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_officer_change_info_truth_table_true_count : booleanTrueCount corp_officer_change_info_truth_table = 1 := by decide
+theorem corp_officer_change_info_truth_table_false_count : booleanFalseCount corp_officer_change_info_truth_table = 7 := by decide
+
+def corp_officer_info_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsectionOneOrTwo] =>
+        corp_officer_info_strict offenceBasedOnSubsectionOneOrTwo
+    | _ => false)
+theorem corp_officer_info_strict_truth_table_row_count : corp_officer_info_strict_truth_table.length = 2 := by simp [corp_officer_info_strict_truth_table, booleanAssignments_length]
+theorem corp_officer_info_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_officer_info_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_officer_info_strict_truth_table_true_count : booleanTrueCount corp_officer_info_strict_truth_table = 1 := by decide
+theorem corp_officer_info_strict_truth_table_false_count : booleanFalseCount corp_officer_info_strict_truth_table = 1 := by decide
+
+def corp_address_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedNoticeOrApplication, entitledAlternativeAddress] =>
+        corp_address_default specifiedNoticeOrApplication entitledAlternativeAddress
+    | _ => false)
+theorem corp_address_default_truth_table_row_count : corp_address_default_truth_table.length = 4 := by simp [corp_address_default_truth_table, booleanAssignments_length]
+theorem corp_address_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_address_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_address_default_truth_table_true_count : booleanTrueCount corp_address_default_truth_table = 1 := by decide
+theorem corp_address_default_truth_table_false_count : booleanFalseCount corp_address_default_truth_table = 3 := by decide
+
+def corp_address_alternative_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nameOnRollAddressOmittedUnder104, nameNotOnRoll, asicWrittenSafetyDetermination] =>
+        corp_address_alternative nameOnRollAddressOmittedUnder104 nameNotOnRoll asicWrittenSafetyDetermination
+    | _ => false)
+theorem corp_address_alternative_truth_table_row_count : corp_address_alternative_truth_table.length = 8 := by simp [corp_address_alternative_truth_table, booleanAssignments_length]
+theorem corp_address_alternative_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_address_alternative_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_address_alternative_truth_table_true_count : booleanTrueCount corp_address_alternative_truth_table = 5 := by decide
+theorem corp_address_alternative_truth_table_false_count : booleanFalseCount corp_address_alternative_truth_table = 3 := by decide
+
+def corp_address_service_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [alternativeAddressInAustralia, documentsCanBeServed, onlyOneAlternative] =>
+        corp_address_service alternativeAddressInAustralia documentsCanBeServed onlyOneAlternative
+    | _ => false)
+theorem corp_address_service_truth_table_row_count : corp_address_service_truth_table.length = 8 := by simp [corp_address_service_truth_table, booleanAssignments_length]
+theorem corp_address_service_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_address_service_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_address_service_truth_table_true_count : booleanTrueCount corp_address_service_truth_table = 1 := by decide
+theorem corp_address_service_truth_table_false_count : booleanFalseCount corp_address_service_truth_table = 7 := by decide
+
+def corp_address_initial_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [usesAlternativeAddress] =>
+        corp_address_initial_notice usesAlternativeAddress
+    | _ => false)
+theorem corp_address_initial_notice_truth_table_row_count : corp_address_initial_notice_truth_table.length = 2 := by simp [corp_address_initial_notice_truth_table, booleanAssignments_length]
+theorem corp_address_initial_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_address_initial_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_address_initial_notice_truth_table_true_count : booleanTrueCount corp_address_initial_notice_truth_table = 1 := by decide
+theorem corp_address_initial_notice_truth_table_false_count : booleanFalseCount corp_address_initial_notice_truth_table = 1 := by decide
+
+def corp_address_change_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [usesAlternativeAddress, residentialAddressChanged] =>
+        corp_address_change_notice usesAlternativeAddress residentialAddressChanged
+    | _ => false)
+theorem corp_address_change_notice_truth_table_row_count : corp_address_change_notice_truth_table.length = 4 := by simp [corp_address_change_notice_truth_table, booleanAssignments_length]
+theorem corp_address_change_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_address_change_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_address_change_notice_truth_table_true_count : booleanTrueCount corp_address_change_notice_truth_table = 1 := by decide
+theorem corp_address_change_notice_truth_table_false_count : booleanFalseCount corp_address_change_notice_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

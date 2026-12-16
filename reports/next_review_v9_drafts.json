@@ -1,0 +1,109 @@
+{
+  "updated_at_utc": "2026-12-16T17:51:21.884908+00:00",
+  "jobs_sha256": "7469678ec0bf6cbf6df5fe8fb50a42f731b2a3efb02de0135c27936de42ac722",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "draft-83ed551f6ef7ca0b9638",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "deebf08b43f9892bfbb449423e5aaa9161663d5821f7d32913b0e48cd024caa4"
+    },
+    {
+      "name": "draft-dcf00258066b88f76c80",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8337696f448da7902146c4c9dbd5a074642d9c861f0f7d57a292df18d20b430a"
+    },
+    {
+      "name": "draft-d07494792eaa1b7f6f48",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b5ac626798fbd7e3666e3d6952899bd84253b5b87bd56946161826b38e254256"
+    },
+    {
+      "name": "draft-bb4334465b6dfe90749e",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d4fef6bda6b0cb3c38be9e51f9a6faba10217b6061c9c8f6b891e0cbb90c95cb"
+    },
+    {
+      "name": "draft-3017f48fd1506d955f04",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e7d1ad214dbe5efa4c4ef31c8021482aec67eacbbc61a5cbf31e256e6d2eb219"
+    },
+    {
+      "name": "draft-94d79de4ea9bb83958f8",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "50f94fa4113c708f21330d408a00e81cee5760f27da929d5ee789f2a70dde681"
+    },
+    {
+      "name": "draft-2952cb71baa1113652ce",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "990a5d982c18bb28e9ea31248ddc54fcda6054867ec9f4747725d21b24e21025"
+    },
+    {
+      "name": "draft-d3a0aac1adbb79069c2d",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 373, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 340, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/next_review_v9/draft-d3a0aac1adbb79069c2d.next_review_v9_drafts.7469678ec0bf.failure.json",
+      "failure_report_sha256": "0a7091a80ffa675a07c6f024b926547828bac7a47624c430f4aee9578392806b"
+    },
+    {
+      "name": "draft-c687b17d2f5c34effa11",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f26bd20449c88100f70c685fba05b38109cffb9c9956a680d1c8bd47efb1d9be"
+    },
+    {
+      "name": "draft-16933e0be004b46ea899",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6200fc86edb45900c1ccd4ce006c81f0aa95dbd05e54aad1234018e3d242f2b1"
+    },
+    {
+      "name": "draft-313a4493e1e3b862f4cb",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "96eb5e0afba45e75ca7142a989c7eb9fe62e98231a3103b831592c817225939e"
+    },
+    {
+      "name": "draft-c21e2ed42282730ea1f6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "629ccc6f9bcdf28c0129cc780690f5a5acbb10aeb054afd70fc041b31a48d7d3"
+    },
+    {
+      "name": "draft-b90f0f3507b142b3be67",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "850cbcca0d480943c302726f0737eaeea6f956a78ad3def3b3e1da2dedfd1b2d"
+    },
+    {
+      "name": "draft-20f20d6652c2109c617c",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f43574d3712b50e91e3df8e286fa6dfc3597a42a4da308eeff537083b9770c71"
+    },
+    {
+      "name": "draft-abc01a8c55ed108806f6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7ec0131760c79b1ab9c0bd809216f8e0b74ff06e236cfe3440adc6b75516c9fe"
+    },
+    {
+      "name": "draft-677e9f1fa4987da31ece",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "781f660c25e4656009e1962c0a02df16e48df56caf94dd20701081b2925c5e66"
+    },
+    {
+      "name": "draft-39aa3e7378bba8b1dc20",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e727baa6826fcd4ac4a3f61d27f43ce3662e7fa1f384a5a4617fc3f5e30ad545"
+    },
+    {
+      "name": "draft-f141f2cb1bc446512c94",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b8654f62405e3d8262e1e277a6c4a337b5b83f5172d1b545c35a6a9626e35e4b"
+    },
+    {
+      "name": "draft-8d92dbbc88727cd39112",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b57c67304400c34b99613c9d4f3dbf4ee67add8e91632b03341da910bff7c5a7"
+    },
+    {
+      "name": "draft-aacf523a57ffc52607b0",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "43315677aea50e6b90da779e740163da0ad3183562afb180402395147f78d8ac"
+    }
+  ]
+}

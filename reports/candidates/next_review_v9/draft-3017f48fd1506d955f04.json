@@ -1,0 +1,136 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:49:48.369189+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "19",
+  "provision_key": "v3:7cd506d5b6493feb2e2e8181f04fa217dbcc1f4ea1b964d608c2873788189e28",
+  "locator": "Part 5 — General interpretation rules / section 19 References to Ministers in Acts",
+  "extractor_version": 5,
+  "provision_sha256": "967caecc09c1e084cb48242bf0ac9932f722bb1e8b09c77e86d211c8aa1fbac9",
+  "focus": "1",
+  "focus_span": {
+    "start": 35,
+    "end": 1925,
+    "sha256": "d991598acd255974756a281e526235468796f7081a5f7d8e73f9fd0addd2ec41"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_3017f48fd1506d955f04.",
+  "usage": {
+    "elapsed_ms": 3088.43,
+    "prompt_sha256": "58f17adfa2b2cf8b2f9f836d497188f03604d039ebf05efe4fe334746dff772a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 765,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 257,
+    "load_duration_ns": 130349931
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3088.43,
+        "prompt_sha256": "58f17adfa2b2cf8b2f9f836d497188f03604d039ebf05efe4fe334746dff772a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 765,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 257,
+        "load_duration_ns": 130349931
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_3017f48fd1506d955f04",
+    "meaning": "true means the provision refers to a Minister as described in the table, and the Minister is determined based on the relevant matter and relevant day.",
+    "inputs": [
+      "reference_to_minister",
+      "relevant_matter",
+      "relevant_day",
+      "title_exists",
+      "provision_commenced"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reference_to_minister",
+          "value": true
+        },
+        {
+          "input": "relevant_matter",
+          "value": true
+        },
+        {
+          "input": "relevant_day",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "reference_to_minister",
+          "value": true
+        },
+        {
+          "input": "title_exists",
+          "value": true
+        },
+        {
+          "input": "provision_commenced",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact title of the Minister is not modeled",
+      "the exact provision or law being referenced is not modeled",
+      "the exact substituted reference order is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "reference_to_minister"
+          },
+          {
+            "var": "relevant_matter"
+          },
+          {
+            "var": "relevant_day"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "reference_to_minister"
+          },
+          {
+            "var": "title_exists"
+          },
+          {
+            "var": "provision_commenced"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 35,
+    "end": 252,
+    "sha256": "011aa31fc7b2ff813b2b85f8ebd0fc2af6a75854da2824ac2b7ee381636493b4"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

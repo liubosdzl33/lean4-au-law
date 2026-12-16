@@ -1,0 +1,121 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v9/draft-94d79de4ea9bb83958f8.json",
+      "reviewed_rule": "corp_secretary_terms",
+      "variables": [
+        "terms",
+        "applies"
+      ],
+      "candidate_bindings": {
+        "directors_determine_terms": {
+          "var": "terms"
+        }
+      },
+      "reviewed_bindings": {
+        "replaceableRuleApplies": {
+          "var": "applies"
+        },
+        "directorsDetermineTerms": {
+          "var": "terms"
+        }
+      },
+      "domain": {
+        "var": "applies"
+      },
+      "assumptions": "Compare the terms screen assuming the replaceable rule applies. The draft does not represent its applicability."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v9/draft-d07494792eaa1b7f6f48.json",
+      "reviewed_rule": "migration_character_submission_rule",
+      "variables": [
+        "submitted",
+        "period",
+        "manner",
+        "regulation"
+      ],
+      "candidate_bindings": {
+        "info_submitted": {
+          "var": "submitted"
+        },
+        "period_compliance": {
+          "var": "period"
+        },
+        "manner_compliance": {
+          "var": "manner"
+        }
+      },
+      "reviewed_bindings": {
+        "regulationRequiresTimingAndManner": {
+          "var": "regulation"
+        },
+        "submissionOutsidePrescribedPeriodOrManner": {
+          "not": {
+            "and": [
+              {
+                "var": "period"
+              },
+              {
+                "var": "manner"
+              }
+            ]
+          }
+        }
+      },
+      "domain": {
+        "and": [
+          {
+            "var": "submitted"
+          },
+          {
+            "var": "regulation"
+          }
+        ]
+      },
+      "assumptions": "Compare the non-consideration trigger assuming a submission and an applicable regulation. The draft formula is true for compliant submissions as well."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v9/draft-bb4334465b6dfe90749e.json",
+      "reviewed_rule": "social_secondary_stream_kind",
+      "variables": [
+        "primary",
+        "long",
+        "short",
+        "life"
+      ],
+      "candidate_bindings": {
+        "primary_fl_a_income_stream": {
+          "var": "primary"
+        },
+        "asset_tested_income_stream_long_term": {
+          "var": "long"
+        },
+        "asset_tested_income_stream_short_term": {
+          "var": "short"
+        },
+        "asset_tested_income_stream_lifetime": {
+          "var": "life"
+        }
+      },
+      "reviewed_bindings": {
+        "primaryFlaStream": {
+          "var": "primary"
+        },
+        "primaryAssessedLongShortOrLifetime": {
+          "or": [
+            {
+              "var": "long"
+            },
+            {
+              "var": "short"
+            },
+            {
+              "var": "life"
+            }
+          ]
+        }
+      },
+      "assumptions": "Compare eligibility for the same-kind pathway only. Neither Boolean output establishes the relationship or carries the specific kind."
+    }
+  ]
+}

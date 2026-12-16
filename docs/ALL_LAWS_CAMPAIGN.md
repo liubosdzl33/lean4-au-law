@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and validation check at 12:22 AEDT
+## Live status: 16 December 2026, runtime and validation check at 12:44 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,24 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 12:44 AEDT, sections 53–59 added 13 source-reviewed predicates over 352
+Boolean assignments and three penalty-unit constants. We reused the complete,
+valid Qwen3 8B proposals already produced by the resident campaign worker: the
+eight excerpts used 4,755 prompt and 1,298 generated tokens in 18.812 seconds
+total, with no truncation. Source review distinguished the CEO and Commissioner
+request powers, their different notices and penalties, and the self-
+incrimination, prescribed State-law, and Commonwealth-law exceptions. The
+pinned source and full-provision hashes regenerated all 937 records across 275
+title-section pairs. The 38-job Lean build passed; the axiom audit checked
+10,351 public declarations. The bounded logic inventory now has 895 predicates
+over 97,600 assignments: 894 Lean truth tables cover 64,832 rows, with 32,768
+rows for the 15-input Migration Act section 46 table enumerated in Python. Lean
+witnesses check selected NDIS request and statutory exception routes; these do
+not prove whole-Act or national consistency. At this snapshot the worker was
+active, Qwen3 remained loaded at 100% GPU placement, and the RTX 3080 showed 0%
+utilization with 7,506 MiB of 10,240 MiB in use. Details are in
+[`NDIS_ACT_53_59.md`](NDIS_ACT_53_59.md).
 
 At 12:22 AEDT, sections 48, 48A, 49, 49A, 49B, 50, 51, and 52 added 26
 source-reviewed formulas over 1,088 Boolean assignments. Resident Qwen3 8B

@@ -87,11 +87,9 @@ satisfying and rejecting valuations. No contradiction appeared in these
 selected examples; this is not an exhaustive cross-provision or nationwide
 conflict search.
 
-The source-hash generator rebuilt 921 reviewed records across 267
-title-section pairs. The 38-job Lean build passed, and the axiom audit checked
-10,203 public declarations with no `sorry`, `native_decide`, or unapproved
-project axiom dependency. The bounded Boolean inventory contains 882
-predicates and 97,264 assignments: 881 Lean tables check 64,496 rows, while
-the 15-input Migration Act section 46 table's 32,768 rows are enumerated in
-Python. See the [completion estimate](COMPLETION_ESTIMATE.md) and
+At the time of this section increment, the source-hash generator rebuilt 921
+reviewed records across 267 title-section pairs. The next NDIS Act increment
+for sections 53–59 is recorded in [`NDIS_ACT_53_59.md`](NDIS_ACT_53_59.md).
+The current cumulative counts and selected-scope conflict findings are
+maintained in the [completion estimate](COMPLETION_ESTIMATE.md) and
 [logic-conflict report](../reports/logic_conflict_report.md).

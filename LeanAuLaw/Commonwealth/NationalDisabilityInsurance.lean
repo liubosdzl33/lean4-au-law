@@ -6,14 +6,15 @@ set_option maxRecDepth 10000
 # National Disability Insurance Scheme access and support criteria
 
 Source A: National Disability Insurance Scheme Act 2013, compilation
-C2026C00517, sections 24-34 and selected rules in sections 36-52.
+C2026C00517, sections 24-34 and selected rules in sections 36-59.
 
 Source B: National Disability Insurance Scheme (Supports for Participants)
 Rules 2013, compilation F2025C00323, section 5.1(a)-(d).
 
 The generated predicates model disability and early-intervention access
-requirements, CEO request powers and deadlines, section 30 and 30A revocation
-safeguards, participant-plan principles, and selected plan-content duties.
+requirements, CEO and Commissioner request powers and deadlines, written
+notice safeguards, penalties, section 30 and 30A revocation safeguards,
+participant-plan principles, and selected plan-content duties.
 The existing support predicates model the Act's all-of satisfaction
 criteria and the Rules' disjunctive exclusions. `passesEncodedScreens` means only that both
 selected rule screens pass. It is not a conclusion that a support must or will
@@ -1305,6 +1306,57 @@ theorem sections_51_and_52_change_notification_routes :
       ndis_act_section_52_subsection_1_approve_notification_manner false = false ∧
       ndis_act_section_52_subsection_2_written_notice_of_approved_manner true = true ∧
       ndis_act_section_52_subsection_2_written_notice_of_approved_manner false = false := by
+  decide
+
+/-- Sections 53 and 54: a participant request needs the CEO's grounds, a listed
+matter, and a written notice with the statutory contents and minimum period.
+The self-incrimination safeguard prevents the section 53 civil-penalty route. -/
+theorem sections_53_and_54_participant_request_notice_and_safeguard :
+    ndis_act_s53_subsection_1_ceo_request_authority true true true true = true ∧
+      ndis_act_s54_written_notice_and_deadline_validity
+        true true true true false false = true ∧
+      ndis_act_s53_subsection_3_civil_penalty_contravention true true false = true ∧
+      ndis_act_s53_subsection_3_civil_penalty_contravention true true true = false ∧
+      ndis_act_s53_subsection_3_civil_penalty_units = 60 := by
+  decide
+
+/-- Section 55 is a separate CEO route for people outside the participant
+classes; its notice can create the offence route but not the Commissioner's
+section 57(1A) civil-penalty route. -/
+theorem sections_55_56_and_57_ceo_route :
+    ndis_act_s55_ceo_request_authority true true true true = true ∧
+      ndis_act_s56_ceo_notice_and_timing_validity
+        true true true true false false = true ∧
+      ndis_act_s57_subsection_1_offence_contravention true true false = true ∧
+      ndis_act_s57_subsection_1a_commissioner_civil_penalty false true false = false ∧
+      ndis_act_s57_subsection_1_penalty_units = 30 := by
+  decide
+
+/-- Sections 55A, 56 and 57: the Commissioner route admits a reasonable
+shortened period only with the statutory serious-harm belief and reasonableness
+conditions, and the section 57 civil penalty remains Commissioner-specific. -/
+theorem sections_55a_56_and_57_commissioner_route :
+    ndis_act_s55a_commissioner_request_authority true true true true = true ∧
+      ndis_act_s56_commissioner_notice_contents_present true true true = true ∧
+      ndis_act_s56_commissioner_deadline_exception
+        true false false false true true false = true ∧
+      ndis_act_s56_commissioner_deadline_exception
+        true false false false false true false = false ∧
+      ndis_act_s57_subsection_1a_commissioner_civil_penalty true true false = true ∧
+      ndis_act_s57_subsection_1a_civil_penalty_units = 60 := by
+  decide
+
+/-- The self-incrimination ground is an express reasonable excuse for an
+individual; prescribed State-law and Commonwealth-law limits are independent
+exceptions to the information-gathering duties. -/
+theorem sections_57_58_and_59_legal_limits :
+    ndis_act_s57_subsection_3_individual_self_incrimination_excuse true true = true ∧
+      ndis_act_s57_subsection_1_offence_contravention true true true = false ∧
+      ndis_act_s57_subsection_1a_commissioner_civil_penalty true true true = false ∧
+      ndis_act_s58_prescribed_state_law_exception true true true = true ∧
+      ndis_act_s58_prescribed_state_law_exception true true false = false ∧
+      ndis_act_s59_commonwealth_law_exception true true = true ∧
+      ndis_act_s59_commonwealth_law_exception true false = false := by
   decide
 
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/

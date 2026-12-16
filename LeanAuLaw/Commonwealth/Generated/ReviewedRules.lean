@@ -21528,6 +21528,339 @@ theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_depen
 theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_rejecting_assignment :
     ndis_act_section_52_subsection_2_written_notice_of_approved_manner false = false := rfl
 
+/- Reviewed on 2026-12-16. Models s 53(1): the CEO request route requires a participant or prospective participant, reasonable grounds, information or document control, and relevance to at least one listed s 53(2) matter. The listed matters remain one explicit input, not a legal conclusion.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 53 Power to obtain information from participants and prospective participants to ensure the integrity of the National Disability Insurance Scheme.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2ea266271bc4150d344f8789a07e42e005f6f52e695956deaa8fade8ff6defcf. -/
+def ndis_act_s53_subsection_1_ceo_request_authority (person_is_participant_or_prospective_participant ceo_has_reasonable_grounds person_has_information_or_controls_document information_or_document_may_be_relevant_to_a_listed_matter : Bool) : Bool :=
+  (person_is_participant_or_prospective_participant && ceo_has_reasonable_grounds && person_has_information_or_controls_document && information_or_document_may_be_relevant_to_a_listed_matter)
+theorem ndis_act_s53_subsection_1_ceo_request_authority_satisfying_assignment :
+    ndis_act_s53_subsection_1_ceo_request_authority true true true true = true := rfl
+theorem ndis_act_s53_subsection_1_ceo_request_authority_depends_on_person_is_participant_or_prospective_participant :
+    (ndis_act_s53_subsection_1_ceo_request_authority false true true true = false) ∧
+      ndis_act_s53_subsection_1_ceo_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s53_subsection_1_ceo_request_authority_depends_on_ceo_has_reasonable_grounds :
+    (ndis_act_s53_subsection_1_ceo_request_authority true false true true = false) ∧
+      ndis_act_s53_subsection_1_ceo_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s53_subsection_1_ceo_request_authority_depends_on_person_has_information_or_controls_document :
+    (ndis_act_s53_subsection_1_ceo_request_authority true true false true = false) ∧
+      ndis_act_s53_subsection_1_ceo_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s53_subsection_1_ceo_request_authority_depends_on_information_or_document_may_be_relevant_to_a_listed_matter :
+    (ndis_act_s53_subsection_1_ceo_request_authority true true true false = false) ∧
+      ndis_act_s53_subsection_1_ceo_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s53_subsection_1_ceo_request_authority_rejecting_assignment :
+    ndis_act_s53_subsection_1_ceo_request_authority false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 53(3) read with the s 54(2)(g) notice safeguard: civil-penalty contravention requires a s 53 requirement and noncompliance, but the person is not required to provide material where doing so might tend to incriminate or expose that person to a penalty.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 53 Power to obtain information from participants and prospective participants to ensure the integrity of the National Disability Insurance Scheme.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2ea266271bc4150d344f8789a07e42e005f6f52e695956deaa8fade8ff6defcf. -/
+def ndis_act_s53_subsection_3_civil_penalty_contravention (person_is_subject_to_a_section_53_subsection_1_requirement person_refuses_or_fails_to_comply refusal_or_compliance_would_tend_to_incriminate_or_expose_person_to_penalty : Bool) : Bool :=
+  (person_is_subject_to_a_section_53_subsection_1_requirement && person_refuses_or_fails_to_comply && (!refusal_or_compliance_would_tend_to_incriminate_or_expose_person_to_penalty))
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_satisfying_assignment :
+    ndis_act_s53_subsection_3_civil_penalty_contravention true true false = true := rfl
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_depends_on_person_is_subject_to_a_section_53_subsection_1_requirement :
+    (ndis_act_s53_subsection_3_civil_penalty_contravention false true false = false) ∧
+      ndis_act_s53_subsection_3_civil_penalty_contravention true true false = true := by constructor <;> rfl
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_depends_on_person_refuses_or_fails_to_comply :
+    (ndis_act_s53_subsection_3_civil_penalty_contravention true false false = false) ∧
+      ndis_act_s53_subsection_3_civil_penalty_contravention true true false = true := by constructor <;> rfl
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_depends_on_refusal_or_compliance_would_tend_to_incriminate_or_expose_person_to_penalty :
+    (ndis_act_s53_subsection_3_civil_penalty_contravention true true false = true) ∧
+      ndis_act_s53_subsection_3_civil_penalty_contravention true true true = false := by constructor <;> rfl
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_rejecting_assignment :
+    ndis_act_s53_subsection_3_civil_penalty_contravention false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models ss 54(1)–(4): a s 53 requirement needs a written notice with every prescribed content item, a period of at least 14 days, and—if appearance to answer questions is required—a specified appearance time at least 14 days after notice. The aggregate content input covers nature, method, period, Agency officer, statutory basis, civil-penalty warning, and the self-incrimination/penalty warning.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 54 Written notice of requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 0843f51cba51a4ce31b8ae467a93d1de1cd42d5b6828974df23aade92dd49bad. -/
+def ndis_act_s54_written_notice_and_deadline_validity (person_is_subject_to_a_section_53_requirement notice_is_written all_required_section_54_subsection_2_contents_are_present specified_information_period_is_at_least_14_days notice_requires_appearance_to_answer_questions appearance_time_and_place_are_at_least_14_days_after_notice : Bool) : Bool :=
+  ((!person_is_subject_to_a_section_53_requirement) || (notice_is_written && all_required_section_54_subsection_2_contents_are_present && specified_information_period_is_at_least_14_days && ((!notice_requires_appearance_to_answer_questions) || appearance_time_and_place_are_at_least_14_days_after_notice)))
+theorem ndis_act_s54_written_notice_and_deadline_validity_satisfying_assignment :
+    ndis_act_s54_written_notice_and_deadline_validity false false false false false false = true := rfl
+theorem ndis_act_s54_written_notice_and_deadline_validity_depends_on_person_is_subject_to_a_section_53_requirement :
+    (ndis_act_s54_written_notice_and_deadline_validity false false false false false false = true) ∧
+      ndis_act_s54_written_notice_and_deadline_validity true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s54_written_notice_and_deadline_validity_depends_on_notice_is_written :
+    (ndis_act_s54_written_notice_and_deadline_validity true false true true false false = false) ∧
+      ndis_act_s54_written_notice_and_deadline_validity true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s54_written_notice_and_deadline_validity_depends_on_all_required_section_54_subsection_2_contents_are_present :
+    (ndis_act_s54_written_notice_and_deadline_validity true true false true false false = false) ∧
+      ndis_act_s54_written_notice_and_deadline_validity true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s54_written_notice_and_deadline_validity_depends_on_specified_information_period_is_at_least_14_days :
+    (ndis_act_s54_written_notice_and_deadline_validity true true true false false false = false) ∧
+      ndis_act_s54_written_notice_and_deadline_validity true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s54_written_notice_and_deadline_validity_depends_on_notice_requires_appearance_to_answer_questions :
+    (ndis_act_s54_written_notice_and_deadline_validity true true true true false false = true) ∧
+      ndis_act_s54_written_notice_and_deadline_validity true true true true true false = false := by constructor <;> rfl
+theorem ndis_act_s54_written_notice_and_deadline_validity_depends_on_appearance_time_and_place_are_at_least_14_days_after_notice :
+    (ndis_act_s54_written_notice_and_deadline_validity true true true true true false = false) ∧
+      ndis_act_s54_written_notice_and_deadline_validity true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s54_written_notice_and_deadline_validity_rejecting_assignment :
+    ndis_act_s54_written_notice_and_deadline_validity true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 55(1): the CEO route applies only to someone other than a participant or prospective participant and requires reasonable grounds, information or document control, and relevance to at least one listed s 55(2) matter.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 55 Power of CEO to obtain information from other persons to ensure the integrity of the National Disability Insurance Scheme.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8e379c1dfcb1d1995d5b884b9721b2bd513118cbe1f882df4afa1e79d53dac22. -/
+def ndis_act_s55_ceo_request_authority (person_is_neither_participant_nor_prospective_participant ceo_has_reasonable_grounds person_has_information_or_controls_document information_or_document_may_be_relevant_to_a_listed_matter : Bool) : Bool :=
+  (person_is_neither_participant_nor_prospective_participant && ceo_has_reasonable_grounds && person_has_information_or_controls_document && information_or_document_may_be_relevant_to_a_listed_matter)
+theorem ndis_act_s55_ceo_request_authority_satisfying_assignment :
+    ndis_act_s55_ceo_request_authority true true true true = true := rfl
+theorem ndis_act_s55_ceo_request_authority_depends_on_person_is_neither_participant_nor_prospective_participant :
+    (ndis_act_s55_ceo_request_authority false true true true = false) ∧
+      ndis_act_s55_ceo_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s55_ceo_request_authority_depends_on_ceo_has_reasonable_grounds :
+    (ndis_act_s55_ceo_request_authority true false true true = false) ∧
+      ndis_act_s55_ceo_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s55_ceo_request_authority_depends_on_person_has_information_or_controls_document :
+    (ndis_act_s55_ceo_request_authority true true false true = false) ∧
+      ndis_act_s55_ceo_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s55_ceo_request_authority_depends_on_information_or_document_may_be_relevant_to_a_listed_matter :
+    (ndis_act_s55_ceo_request_authority true true true false = false) ∧
+      ndis_act_s55_ceo_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s55_ceo_request_authority_rejecting_assignment :
+    ndis_act_s55_ceo_request_authority false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 55A(1): the Commissioner route excludes prospective participants and people receiving supports or services from an NDIS provider; it requires the Commissioner’s reasonable belief, information or document control, and relevance to a listed s 55A(2) matter.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 55A Power of Commissioner to obtain information from other persons to ensure the integrity of the National Disability Insurance Scheme etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 00d1bd830e08917918ab85d89c43cf39ef7e70543b79da7dca3f8225981b57a4. -/
+def ndis_act_s55a_commissioner_request_authority (person_is_neither_prospective_participant_nor_ndis_supports_or_services_recipient commissioner_reasonably_believes_relevant_information_or_document_exists person_has_information_or_controls_document information_or_document_may_be_relevant_to_a_listed_commissioner_matter : Bool) : Bool :=
+  (person_is_neither_prospective_participant_nor_ndis_supports_or_services_recipient && commissioner_reasonably_believes_relevant_information_or_document_exists && person_has_information_or_controls_document && information_or_document_may_be_relevant_to_a_listed_commissioner_matter)
+theorem ndis_act_s55a_commissioner_request_authority_satisfying_assignment :
+    ndis_act_s55a_commissioner_request_authority true true true true = true := rfl
+theorem ndis_act_s55a_commissioner_request_authority_depends_on_person_is_neither_prospective_participant_nor_ndis_supports_or_services_recipient :
+    (ndis_act_s55a_commissioner_request_authority false true true true = false) ∧
+      ndis_act_s55a_commissioner_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s55a_commissioner_request_authority_depends_on_commissioner_reasonably_believes_relevant_information_or_document_exists :
+    (ndis_act_s55a_commissioner_request_authority true false true true = false) ∧
+      ndis_act_s55a_commissioner_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s55a_commissioner_request_authority_depends_on_person_has_information_or_controls_document :
+    (ndis_act_s55a_commissioner_request_authority true true false true = false) ∧
+      ndis_act_s55a_commissioner_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s55a_commissioner_request_authority_depends_on_information_or_document_may_be_relevant_to_a_listed_commissioner_matter :
+    (ndis_act_s55a_commissioner_request_authority true true true false = false) ∧
+      ndis_act_s55a_commissioner_request_authority true true true true = true := by constructor <;> rfl
+theorem ndis_act_s55a_commissioner_request_authority_rejecting_assignment :
+    ndis_act_s55a_commissioner_request_authority false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the CEO-only s 56 notice route for s 55 requirements: written notice, all applicable statutory contents, at least 14 days to comply, and—if appearance is required—a time and place at least 14 days after notice. The aggregate contents input includes nature, method, period, Agency officer, offence warning, statutory basis, and the individual self-incrimination/penalty warning when the recipient is an individual.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 56 Written notice of requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a7db47a642f08feb99c5df416237b67889001cf9bbfaf8c9585e6700efa9ee06. -/
+def ndis_act_s56_ceo_notice_and_timing_validity (requirement_is_under_section_55 notice_is_written all_ceo_section_56_subsection_2_contents_required_for_this_person_are_present specified_information_period_is_at_least_14_days notice_requires_appearance_to_answer_questions appearance_time_and_place_are_at_least_14_days_after_notice : Bool) : Bool :=
+  ((!requirement_is_under_section_55) || (notice_is_written && all_ceo_section_56_subsection_2_contents_required_for_this_person_are_present && specified_information_period_is_at_least_14_days && ((!notice_requires_appearance_to_answer_questions) || appearance_time_and_place_are_at_least_14_days_after_notice)))
+theorem ndis_act_s56_ceo_notice_and_timing_validity_satisfying_assignment :
+    ndis_act_s56_ceo_notice_and_timing_validity false false false false false false = true := rfl
+theorem ndis_act_s56_ceo_notice_and_timing_validity_depends_on_requirement_is_under_section_55 :
+    (ndis_act_s56_ceo_notice_and_timing_validity false false false false false false = true) ∧
+      ndis_act_s56_ceo_notice_and_timing_validity true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s56_ceo_notice_and_timing_validity_depends_on_notice_is_written :
+    (ndis_act_s56_ceo_notice_and_timing_validity true false true true false false = false) ∧
+      ndis_act_s56_ceo_notice_and_timing_validity true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s56_ceo_notice_and_timing_validity_depends_on_all_ceo_section_56_subsection_2_contents_required_for_this_person_are_present :
+    (ndis_act_s56_ceo_notice_and_timing_validity true true false true false false = false) ∧
+      ndis_act_s56_ceo_notice_and_timing_validity true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s56_ceo_notice_and_timing_validity_depends_on_specified_information_period_is_at_least_14_days :
+    (ndis_act_s56_ceo_notice_and_timing_validity true true true false false false = false) ∧
+      ndis_act_s56_ceo_notice_and_timing_validity true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s56_ceo_notice_and_timing_validity_depends_on_notice_requires_appearance_to_answer_questions :
+    (ndis_act_s56_ceo_notice_and_timing_validity true true true true false false = true) ∧
+      ndis_act_s56_ceo_notice_and_timing_validity true true true true true false = false := by constructor <;> rfl
+theorem ndis_act_s56_ceo_notice_and_timing_validity_depends_on_appearance_time_and_place_are_at_least_14_days_after_notice :
+    (ndis_act_s56_ceo_notice_and_timing_validity true true true true true false = false) ∧
+      ndis_act_s56_ceo_notice_and_timing_validity true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s56_ceo_notice_and_timing_validity_rejecting_assignment :
+    ndis_act_s56_ceo_notice_and_timing_validity true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the Commissioner-only s 56 notice contents for s 55A requirements: written notice, nature and method of the requirement, compliance period, Commission officer, statutory basis, and appearance time/place when appearance to answer questions is required.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 56 Written notice of requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a7db47a642f08feb99c5df416237b67889001cf9bbfaf8c9585e6700efa9ee06. -/
+def ndis_act_s56_commissioner_notice_contents_present (requirement_is_under_section_55a notice_is_written all_commissioner_section_56_subsection_2_contents_are_present_including_appearance_details_if_required : Bool) : Bool :=
+  ((!requirement_is_under_section_55a) || (notice_is_written && all_commissioner_section_56_subsection_2_contents_are_present_including_appearance_details_if_required))
+theorem ndis_act_s56_commissioner_notice_contents_present_satisfying_assignment :
+    ndis_act_s56_commissioner_notice_contents_present false false false = true := rfl
+theorem ndis_act_s56_commissioner_notice_contents_present_depends_on_requirement_is_under_section_55a :
+    (ndis_act_s56_commissioner_notice_contents_present false false false = true) ∧
+      ndis_act_s56_commissioner_notice_contents_present true false false = false := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_notice_contents_present_depends_on_notice_is_written :
+    (ndis_act_s56_commissioner_notice_contents_present true false true = false) ∧
+      ndis_act_s56_commissioner_notice_contents_present true true true = true := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_notice_contents_present_depends_on_all_commissioner_section_56_subsection_2_contents_are_present_including_appearance_details_if_required :
+    (ndis_act_s56_commissioner_notice_contents_present true true false = false) ∧
+      ndis_act_s56_commissioner_notice_contents_present true true true = true := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_notice_contents_present_rejecting_assignment :
+    ndis_act_s56_commissioner_notice_contents_present true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models ss 56(3), (5)–(7): the Commissioner may depart from the 14-day default for a compliance period and/or appearance time only if the Commissioner reasonably believes default timing would significantly increase serious-harm risk to a participant and the specific shorter period or earlier appearance time is reasonable. CEO notices have no such exception.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 56 Written notice of requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a7db47a642f08feb99c5df416237b67889001cf9bbfaf8c9585e6700efa9ee06. -/
+def ndis_act_s56_commissioner_deadline_exception (requirement_is_under_section_55a commissioner_notice_period_is_at_least_14_days notice_requires_appearance_to_answer_questions commissioner_appearance_time_is_at_least_14_days_after_notice commissioner_reasonably_believes_default_timing_would_significantly_increase_serious_harm_risk shorter_compliance_period_is_reasonable earlier_appearance_time_is_reasonable : Bool) : Bool :=
+  ((!requirement_is_under_section_55a) || ((commissioner_notice_period_is_at_least_14_days || (commissioner_reasonably_believes_default_timing_would_significantly_increase_serious_harm_risk && shorter_compliance_period_is_reasonable)) && ((!notice_requires_appearance_to_answer_questions) || (commissioner_appearance_time_is_at_least_14_days_after_notice || (commissioner_reasonably_believes_default_timing_would_significantly_increase_serious_harm_risk && earlier_appearance_time_is_reasonable)))))
+theorem ndis_act_s56_commissioner_deadline_exception_satisfying_assignment :
+    ndis_act_s56_commissioner_deadline_exception false false false false false false false = true := rfl
+theorem ndis_act_s56_commissioner_deadline_exception_depends_on_requirement_is_under_section_55a :
+    (ndis_act_s56_commissioner_deadline_exception false false false false false false false = true) ∧
+      ndis_act_s56_commissioner_deadline_exception true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_deadline_exception_depends_on_commissioner_notice_period_is_at_least_14_days :
+    (ndis_act_s56_commissioner_deadline_exception true false false false false false false = false) ∧
+      ndis_act_s56_commissioner_deadline_exception true true false false false false false = true := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_deadline_exception_depends_on_notice_requires_appearance_to_answer_questions :
+    (ndis_act_s56_commissioner_deadline_exception true false false false true true false = true) ∧
+      ndis_act_s56_commissioner_deadline_exception true false true false true true false = false := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_deadline_exception_depends_on_commissioner_appearance_time_is_at_least_14_days_after_notice :
+    (ndis_act_s56_commissioner_deadline_exception true false true false true true false = false) ∧
+      ndis_act_s56_commissioner_deadline_exception true false true true true true false = true := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_deadline_exception_depends_on_commissioner_reasonably_believes_default_timing_would_significantly_increase_serious_harm_risk :
+    (ndis_act_s56_commissioner_deadline_exception true false false false false true false = false) ∧
+      ndis_act_s56_commissioner_deadline_exception true false false false true true false = true := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_deadline_exception_depends_on_shorter_compliance_period_is_reasonable :
+    (ndis_act_s56_commissioner_deadline_exception true false false false true false false = false) ∧
+      ndis_act_s56_commissioner_deadline_exception true false false false true true false = true := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_deadline_exception_depends_on_earlier_appearance_time_is_reasonable :
+    (ndis_act_s56_commissioner_deadline_exception true false true false true true false = false) ∧
+      ndis_act_s56_commissioner_deadline_exception true false true false true true true = true := by constructor <;> rfl
+theorem ndis_act_s56_commissioner_deadline_exception_rejecting_assignment :
+    ndis_act_s56_commissioner_deadline_exception true false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 57(1)–(2): failure or refusal to meet a s 55 or s 55A requirement is within the offence rule only when no reasonable excuse applies. This predicate does not determine prosecution or guilt.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 57 Refusal or failure to comply with requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 75552ddd5cdc2b08c5569a4e11423f1f6891c6523d31f0cad9b8c6fc740f3b4d. -/
+def ndis_act_s57_subsection_1_offence_contravention (person_is_subject_to_a_section_55_or_55a_requirement person_refuses_or_fails_to_comply person_has_a_reasonable_excuse : Bool) : Bool :=
+  (person_is_subject_to_a_section_55_or_55a_requirement && person_refuses_or_fails_to_comply && (!person_has_a_reasonable_excuse))
+theorem ndis_act_s57_subsection_1_offence_contravention_satisfying_assignment :
+    ndis_act_s57_subsection_1_offence_contravention true true false = true := rfl
+theorem ndis_act_s57_subsection_1_offence_contravention_depends_on_person_is_subject_to_a_section_55_or_55a_requirement :
+    (ndis_act_s57_subsection_1_offence_contravention false true false = false) ∧
+      ndis_act_s57_subsection_1_offence_contravention true true false = true := by constructor <;> rfl
+theorem ndis_act_s57_subsection_1_offence_contravention_depends_on_person_refuses_or_fails_to_comply :
+    (ndis_act_s57_subsection_1_offence_contravention true false false = false) ∧
+      ndis_act_s57_subsection_1_offence_contravention true true false = true := by constructor <;> rfl
+theorem ndis_act_s57_subsection_1_offence_contravention_depends_on_person_has_a_reasonable_excuse :
+    (ndis_act_s57_subsection_1_offence_contravention true true false = true) ∧
+      ndis_act_s57_subsection_1_offence_contravention true true true = false := by constructor <;> rfl
+theorem ndis_act_s57_subsection_1_offence_contravention_rejecting_assignment :
+    ndis_act_s57_subsection_1_offence_contravention false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 57(1A)–(2): the 60-unit civil-penalty route is limited to noncompliance with a Commissioner s 55A requirement and does not apply when a reasonable excuse exists.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 57 Refusal or failure to comply with requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 75552ddd5cdc2b08c5569a4e11423f1f6891c6523d31f0cad9b8c6fc740f3b4d. -/
+def ndis_act_s57_subsection_1a_commissioner_civil_penalty (person_is_subject_to_a_commissioner_section_55a_requirement person_refuses_or_fails_to_comply person_has_a_reasonable_excuse : Bool) : Bool :=
+  (person_is_subject_to_a_commissioner_section_55a_requirement && person_refuses_or_fails_to_comply && (!person_has_a_reasonable_excuse))
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_satisfying_assignment :
+    ndis_act_s57_subsection_1a_commissioner_civil_penalty true true false = true := rfl
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_depends_on_person_is_subject_to_a_commissioner_section_55a_requirement :
+    (ndis_act_s57_subsection_1a_commissioner_civil_penalty false true false = false) ∧
+      ndis_act_s57_subsection_1a_commissioner_civil_penalty true true false = true := by constructor <;> rfl
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_depends_on_person_refuses_or_fails_to_comply :
+    (ndis_act_s57_subsection_1a_commissioner_civil_penalty true false false = false) ∧
+      ndis_act_s57_subsection_1a_commissioner_civil_penalty true true false = true := by constructor <;> rfl
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_depends_on_person_has_a_reasonable_excuse :
+    (ndis_act_s57_subsection_1a_commissioner_civil_penalty true true false = true) ∧
+      ndis_act_s57_subsection_1a_commissioner_civil_penalty true true true = false := by constructor <;> rfl
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_rejecting_assignment :
+    ndis_act_s57_subsection_1a_commissioner_civil_penalty false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the express s 57(3) reasonable-excuse case for an individual who refuses or fails on the ground that compliance might tend to incriminate the individual or expose the individual to a penalty.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 57 Refusal or failure to comply with requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 75552ddd5cdc2b08c5569a4e11423f1f6891c6523d31f0cad9b8c6fc740f3b4d. -/
+def ndis_act_s57_subsection_3_individual_self_incrimination_excuse (person_is_an_individual refusal_or_failure_is_on_ground_it_might_incriminate_or_expose_individual_to_penalty : Bool) : Bool :=
+  (person_is_an_individual && refusal_or_failure_is_on_ground_it_might_incriminate_or_expose_individual_to_penalty)
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_satisfying_assignment :
+    ndis_act_s57_subsection_3_individual_self_incrimination_excuse true true = true := rfl
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_depends_on_person_is_an_individual :
+    (ndis_act_s57_subsection_3_individual_self_incrimination_excuse false true = false) ∧
+      ndis_act_s57_subsection_3_individual_self_incrimination_excuse true true = true := by constructor <;> rfl
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_depends_on_refusal_or_failure_is_on_ground_it_might_incriminate_or_expose_individual_to_penalty :
+    (ndis_act_s57_subsection_3_individual_self_incrimination_excuse true false = false) ∧
+      ndis_act_s57_subsection_3_individual_self_incrimination_excuse true true = true := by constructor <;> rfl
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_rejecting_assignment :
+    ndis_act_s57_subsection_3_individual_self_incrimination_excuse false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 58(1)–(2): the Act displaces State or Territory legal barriers to information, document, or evidence duties, except where a prescribed State or Territory law would otherwise prevent compliance. Whether a law is prescribed remains an external input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 3 — Interaction with other laws / section 58 Obligations not affected by State or Territory laws.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 817b8fca8926e973ec17449dc472ad6643c6a83031b72c778ced25923cd1d97d. -/
+def ndis_act_s58_prescribed_state_law_exception (person_is_required_to_give_information_produce_document_or_give_evidence_for_this_act state_or_territory_law_would_otherwise_prevent_compliance that_state_or_territory_law_is_prescribed_by_ndis_rules : Bool) : Bool :=
+  (person_is_required_to_give_information_produce_document_or_give_evidence_for_this_act && state_or_territory_law_would_otherwise_prevent_compliance && that_state_or_territory_law_is_prescribed_by_ndis_rules)
+theorem ndis_act_s58_prescribed_state_law_exception_satisfying_assignment :
+    ndis_act_s58_prescribed_state_law_exception true true true = true := rfl
+theorem ndis_act_s58_prescribed_state_law_exception_depends_on_person_is_required_to_give_information_produce_document_or_give_evidence_for_this_act :
+    (ndis_act_s58_prescribed_state_law_exception false true true = false) ∧
+      ndis_act_s58_prescribed_state_law_exception true true true = true := by constructor <;> rfl
+theorem ndis_act_s58_prescribed_state_law_exception_depends_on_state_or_territory_law_would_otherwise_prevent_compliance :
+    (ndis_act_s58_prescribed_state_law_exception true false true = false) ∧
+      ndis_act_s58_prescribed_state_law_exception true true true = true := by constructor <;> rfl
+theorem ndis_act_s58_prescribed_state_law_exception_depends_on_that_state_or_territory_law_is_prescribed_by_ndis_rules :
+    (ndis_act_s58_prescribed_state_law_exception true true false = false) ∧
+      ndis_act_s58_prescribed_state_law_exception true true true = true := by constructor <;> rfl
+theorem ndis_act_s58_prescribed_state_law_exception_rejecting_assignment :
+    ndis_act_s58_prescribed_state_law_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 59: this Part does not require information or a document to the extent compliance would contravene a Commonwealth law. Identifying the other law and legal contravention remains an external input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 3 — Interaction with other laws / section 59 Interaction with Commonwealth laws.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 21da521d5376c25a126a9d04f29bdd23d7bb5724dd18d7c4270e5c5ec19ca886. -/
+def ndis_act_s59_commonwealth_law_exception (this_part_would_otherwise_require_information_or_document compliance_would_contravene_a_commonwealth_law : Bool) : Bool :=
+  (this_part_would_otherwise_require_information_or_document && compliance_would_contravene_a_commonwealth_law)
+theorem ndis_act_s59_commonwealth_law_exception_satisfying_assignment :
+    ndis_act_s59_commonwealth_law_exception true true = true := rfl
+theorem ndis_act_s59_commonwealth_law_exception_depends_on_this_part_would_otherwise_require_information_or_document :
+    (ndis_act_s59_commonwealth_law_exception false true = false) ∧
+      ndis_act_s59_commonwealth_law_exception true true = true := by constructor <;> rfl
+theorem ndis_act_s59_commonwealth_law_exception_depends_on_compliance_would_contravene_a_commonwealth_law :
+    (ndis_act_s59_commonwealth_law_exception true false = false) ∧
+      ndis_act_s59_commonwealth_law_exception true true = true := by constructor <;> rfl
+theorem ndis_act_s59_commonwealth_law_exception_rejecting_assignment :
+    ndis_act_s59_commonwealth_law_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records the civil penalty of 60 penalty units under s 53(3); this does not convert penalty units to dollars or decide contravention.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 1 — Participants and prospective participants / section 53 Power to obtain information from participants and prospective participants to ensure the integrity of the National Disability Insurance Scheme.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2ea266271bc4150d344f8789a07e42e005f6f52e695956deaa8fade8ff6defcf. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s53_subsection_3_civil_penalty_units : Nat := 60
+theorem ndis_act_s53_subsection_3_civil_penalty_units_equals_60 : ndis_act_s53_subsection_3_civil_penalty_units = 60 := rfl
+
+/- Reviewed on 2026-12-16. Records the 30 penalty units stated under s 57(1); this does not calculate guilt, sentence, or a dollar amount.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 57 Refusal or failure to comply with requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 75552ddd5cdc2b08c5569a4e11423f1f6891c6523d31f0cad9b8c6fc740f3b4d. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s57_subsection_1_penalty_units : Nat := 30
+theorem ndis_act_s57_subsection_1_penalty_units_equals_30 : ndis_act_s57_subsection_1_penalty_units = 30 := rfl
+
+/- Reviewed on 2026-12-16. Records the 60 penalty units stated under s 57(1A); this does not decide liability or convert penalty units to dollars.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 1 — General matters / Division 2 — Other persons / section 57 Refusal or failure to comply with requirement.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 75552ddd5cdc2b08c5569a4e11423f1f6891c6523d31f0cad9b8c6fc740f3b4d. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s57_subsection_1a_civil_penalty_units : Nat := 60
+theorem ndis_act_s57_subsection_1a_civil_penalty_units_equals_60 : ndis_act_s57_subsection_1a_civil_penalty_units = 60 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -32107,6 +32440,162 @@ theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_input
 theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table_true_count : booleanTrueCount ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table = 1 := by decide
 theorem ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table_false_count : booleanFalseCount ndis_act_section_52_subsection_2_written_notice_of_approved_manner_truth_table = 1 := by decide
+
+def ndis_act_s53_subsection_1_ceo_request_authority_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [person_is_participant_or_prospective_participant, ceo_has_reasonable_grounds, person_has_information_or_controls_document, information_or_document_may_be_relevant_to_a_listed_matter] =>
+        ndis_act_s53_subsection_1_ceo_request_authority person_is_participant_or_prospective_participant ceo_has_reasonable_grounds person_has_information_or_controls_document information_or_document_may_be_relevant_to_a_listed_matter
+    | _ => false)
+theorem ndis_act_s53_subsection_1_ceo_request_authority_truth_table_row_count : ndis_act_s53_subsection_1_ceo_request_authority_truth_table.length = 16 := by simp [ndis_act_s53_subsection_1_ceo_request_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_s53_subsection_1_ceo_request_authority_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s53_subsection_1_ceo_request_authority_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s53_subsection_1_ceo_request_authority_truth_table_true_count : booleanTrueCount ndis_act_s53_subsection_1_ceo_request_authority_truth_table = 1 := by decide
+theorem ndis_act_s53_subsection_1_ceo_request_authority_truth_table_false_count : booleanFalseCount ndis_act_s53_subsection_1_ceo_request_authority_truth_table = 15 := by decide
+
+def ndis_act_s53_subsection_3_civil_penalty_contravention_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_is_subject_to_a_section_53_subsection_1_requirement, person_refuses_or_fails_to_comply, refusal_or_compliance_would_tend_to_incriminate_or_expose_person_to_penalty] =>
+        ndis_act_s53_subsection_3_civil_penalty_contravention person_is_subject_to_a_section_53_subsection_1_requirement person_refuses_or_fails_to_comply refusal_or_compliance_would_tend_to_incriminate_or_expose_person_to_penalty
+    | _ => false)
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_truth_table_row_count : ndis_act_s53_subsection_3_civil_penalty_contravention_truth_table.length = 8 := by simp [ndis_act_s53_subsection_3_civil_penalty_contravention_truth_table, booleanAssignments_length]
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_truth_table_true_count : booleanTrueCount ndis_act_s53_subsection_3_civil_penalty_contravention_truth_table = 1 := by decide
+theorem ndis_act_s53_subsection_3_civil_penalty_contravention_truth_table_false_count : booleanFalseCount ndis_act_s53_subsection_3_civil_penalty_contravention_truth_table = 7 := by decide
+
+def ndis_act_s54_written_notice_and_deadline_validity_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [person_is_subject_to_a_section_53_requirement, notice_is_written, all_required_section_54_subsection_2_contents_are_present, specified_information_period_is_at_least_14_days, notice_requires_appearance_to_answer_questions, appearance_time_and_place_are_at_least_14_days_after_notice] =>
+        ndis_act_s54_written_notice_and_deadline_validity person_is_subject_to_a_section_53_requirement notice_is_written all_required_section_54_subsection_2_contents_are_present specified_information_period_is_at_least_14_days notice_requires_appearance_to_answer_questions appearance_time_and_place_are_at_least_14_days_after_notice
+    | _ => false)
+theorem ndis_act_s54_written_notice_and_deadline_validity_truth_table_row_count : ndis_act_s54_written_notice_and_deadline_validity_truth_table.length = 64 := by simp [ndis_act_s54_written_notice_and_deadline_validity_truth_table, booleanAssignments_length]
+theorem ndis_act_s54_written_notice_and_deadline_validity_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s54_written_notice_and_deadline_validity_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s54_written_notice_and_deadline_validity_truth_table_true_count : booleanTrueCount ndis_act_s54_written_notice_and_deadline_validity_truth_table = 35 := by decide
+theorem ndis_act_s54_written_notice_and_deadline_validity_truth_table_false_count : booleanFalseCount ndis_act_s54_written_notice_and_deadline_validity_truth_table = 29 := by decide
+
+def ndis_act_s55_ceo_request_authority_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [person_is_neither_participant_nor_prospective_participant, ceo_has_reasonable_grounds, person_has_information_or_controls_document, information_or_document_may_be_relevant_to_a_listed_matter] =>
+        ndis_act_s55_ceo_request_authority person_is_neither_participant_nor_prospective_participant ceo_has_reasonable_grounds person_has_information_or_controls_document information_or_document_may_be_relevant_to_a_listed_matter
+    | _ => false)
+theorem ndis_act_s55_ceo_request_authority_truth_table_row_count : ndis_act_s55_ceo_request_authority_truth_table.length = 16 := by simp [ndis_act_s55_ceo_request_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_s55_ceo_request_authority_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s55_ceo_request_authority_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s55_ceo_request_authority_truth_table_true_count : booleanTrueCount ndis_act_s55_ceo_request_authority_truth_table = 1 := by decide
+theorem ndis_act_s55_ceo_request_authority_truth_table_false_count : booleanFalseCount ndis_act_s55_ceo_request_authority_truth_table = 15 := by decide
+
+def ndis_act_s55a_commissioner_request_authority_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [person_is_neither_prospective_participant_nor_ndis_supports_or_services_recipient, commissioner_reasonably_believes_relevant_information_or_document_exists, person_has_information_or_controls_document, information_or_document_may_be_relevant_to_a_listed_commissioner_matter] =>
+        ndis_act_s55a_commissioner_request_authority person_is_neither_prospective_participant_nor_ndis_supports_or_services_recipient commissioner_reasonably_believes_relevant_information_or_document_exists person_has_information_or_controls_document information_or_document_may_be_relevant_to_a_listed_commissioner_matter
+    | _ => false)
+theorem ndis_act_s55a_commissioner_request_authority_truth_table_row_count : ndis_act_s55a_commissioner_request_authority_truth_table.length = 16 := by simp [ndis_act_s55a_commissioner_request_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_s55a_commissioner_request_authority_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s55a_commissioner_request_authority_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s55a_commissioner_request_authority_truth_table_true_count : booleanTrueCount ndis_act_s55a_commissioner_request_authority_truth_table = 1 := by decide
+theorem ndis_act_s55a_commissioner_request_authority_truth_table_false_count : booleanFalseCount ndis_act_s55a_commissioner_request_authority_truth_table = 15 := by decide
+
+def ndis_act_s56_ceo_notice_and_timing_validity_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [requirement_is_under_section_55, notice_is_written, all_ceo_section_56_subsection_2_contents_required_for_this_person_are_present, specified_information_period_is_at_least_14_days, notice_requires_appearance_to_answer_questions, appearance_time_and_place_are_at_least_14_days_after_notice] =>
+        ndis_act_s56_ceo_notice_and_timing_validity requirement_is_under_section_55 notice_is_written all_ceo_section_56_subsection_2_contents_required_for_this_person_are_present specified_information_period_is_at_least_14_days notice_requires_appearance_to_answer_questions appearance_time_and_place_are_at_least_14_days_after_notice
+    | _ => false)
+theorem ndis_act_s56_ceo_notice_and_timing_validity_truth_table_row_count : ndis_act_s56_ceo_notice_and_timing_validity_truth_table.length = 64 := by simp [ndis_act_s56_ceo_notice_and_timing_validity_truth_table, booleanAssignments_length]
+theorem ndis_act_s56_ceo_notice_and_timing_validity_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s56_ceo_notice_and_timing_validity_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s56_ceo_notice_and_timing_validity_truth_table_true_count : booleanTrueCount ndis_act_s56_ceo_notice_and_timing_validity_truth_table = 35 := by decide
+theorem ndis_act_s56_ceo_notice_and_timing_validity_truth_table_false_count : booleanFalseCount ndis_act_s56_ceo_notice_and_timing_validity_truth_table = 29 := by decide
+
+def ndis_act_s56_commissioner_notice_contents_present_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requirement_is_under_section_55a, notice_is_written, all_commissioner_section_56_subsection_2_contents_are_present_including_appearance_details_if_required] =>
+        ndis_act_s56_commissioner_notice_contents_present requirement_is_under_section_55a notice_is_written all_commissioner_section_56_subsection_2_contents_are_present_including_appearance_details_if_required
+    | _ => false)
+theorem ndis_act_s56_commissioner_notice_contents_present_truth_table_row_count : ndis_act_s56_commissioner_notice_contents_present_truth_table.length = 8 := by simp [ndis_act_s56_commissioner_notice_contents_present_truth_table, booleanAssignments_length]
+theorem ndis_act_s56_commissioner_notice_contents_present_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s56_commissioner_notice_contents_present_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s56_commissioner_notice_contents_present_truth_table_true_count : booleanTrueCount ndis_act_s56_commissioner_notice_contents_present_truth_table = 5 := by decide
+theorem ndis_act_s56_commissioner_notice_contents_present_truth_table_false_count : booleanFalseCount ndis_act_s56_commissioner_notice_contents_present_truth_table = 3 := by decide
+
+def ndis_act_s56_commissioner_deadline_exception_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [requirement_is_under_section_55a, commissioner_notice_period_is_at_least_14_days, notice_requires_appearance_to_answer_questions, commissioner_appearance_time_is_at_least_14_days_after_notice, commissioner_reasonably_believes_default_timing_would_significantly_increase_serious_harm_risk, shorter_compliance_period_is_reasonable, earlier_appearance_time_is_reasonable] =>
+        ndis_act_s56_commissioner_deadline_exception requirement_is_under_section_55a commissioner_notice_period_is_at_least_14_days notice_requires_appearance_to_answer_questions commissioner_appearance_time_is_at_least_14_days_after_notice commissioner_reasonably_believes_default_timing_would_significantly_increase_serious_harm_risk shorter_compliance_period_is_reasonable earlier_appearance_time_is_reasonable
+    | _ => false)
+theorem ndis_act_s56_commissioner_deadline_exception_truth_table_row_count : ndis_act_s56_commissioner_deadline_exception_truth_table.length = 128 := by simp [ndis_act_s56_commissioner_deadline_exception_truth_table, booleanAssignments_length]
+theorem ndis_act_s56_commissioner_deadline_exception_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_s56_commissioner_deadline_exception_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_s56_commissioner_deadline_exception_truth_table_true_count : booleanTrueCount ndis_act_s56_commissioner_deadline_exception_truth_table = 97 := by decide
+theorem ndis_act_s56_commissioner_deadline_exception_truth_table_false_count : booleanFalseCount ndis_act_s56_commissioner_deadline_exception_truth_table = 31 := by decide
+
+def ndis_act_s57_subsection_1_offence_contravention_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_is_subject_to_a_section_55_or_55a_requirement, person_refuses_or_fails_to_comply, person_has_a_reasonable_excuse] =>
+        ndis_act_s57_subsection_1_offence_contravention person_is_subject_to_a_section_55_or_55a_requirement person_refuses_or_fails_to_comply person_has_a_reasonable_excuse
+    | _ => false)
+theorem ndis_act_s57_subsection_1_offence_contravention_truth_table_row_count : ndis_act_s57_subsection_1_offence_contravention_truth_table.length = 8 := by simp [ndis_act_s57_subsection_1_offence_contravention_truth_table, booleanAssignments_length]
+theorem ndis_act_s57_subsection_1_offence_contravention_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s57_subsection_1_offence_contravention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s57_subsection_1_offence_contravention_truth_table_true_count : booleanTrueCount ndis_act_s57_subsection_1_offence_contravention_truth_table = 1 := by decide
+theorem ndis_act_s57_subsection_1_offence_contravention_truth_table_false_count : booleanFalseCount ndis_act_s57_subsection_1_offence_contravention_truth_table = 7 := by decide
+
+def ndis_act_s57_subsection_1a_commissioner_civil_penalty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_is_subject_to_a_commissioner_section_55a_requirement, person_refuses_or_fails_to_comply, person_has_a_reasonable_excuse] =>
+        ndis_act_s57_subsection_1a_commissioner_civil_penalty person_is_subject_to_a_commissioner_section_55a_requirement person_refuses_or_fails_to_comply person_has_a_reasonable_excuse
+    | _ => false)
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_truth_table_row_count : ndis_act_s57_subsection_1a_commissioner_civil_penalty_truth_table.length = 8 := by simp [ndis_act_s57_subsection_1a_commissioner_civil_penalty_truth_table, booleanAssignments_length]
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_truth_table_true_count : booleanTrueCount ndis_act_s57_subsection_1a_commissioner_civil_penalty_truth_table = 1 := by decide
+theorem ndis_act_s57_subsection_1a_commissioner_civil_penalty_truth_table_false_count : booleanFalseCount ndis_act_s57_subsection_1a_commissioner_civil_penalty_truth_table = 7 := by decide
+
+def ndis_act_s57_subsection_3_individual_self_incrimination_excuse_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_is_an_individual, refusal_or_failure_is_on_ground_it_might_incriminate_or_expose_individual_to_penalty] =>
+        ndis_act_s57_subsection_3_individual_self_incrimination_excuse person_is_an_individual refusal_or_failure_is_on_ground_it_might_incriminate_or_expose_individual_to_penalty
+    | _ => false)
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_truth_table_row_count : ndis_act_s57_subsection_3_individual_self_incrimination_excuse_truth_table.length = 4 := by simp [ndis_act_s57_subsection_3_individual_self_incrimination_excuse_truth_table, booleanAssignments_length]
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_truth_table_true_count : booleanTrueCount ndis_act_s57_subsection_3_individual_self_incrimination_excuse_truth_table = 1 := by decide
+theorem ndis_act_s57_subsection_3_individual_self_incrimination_excuse_truth_table_false_count : booleanFalseCount ndis_act_s57_subsection_3_individual_self_incrimination_excuse_truth_table = 3 := by decide
+
+def ndis_act_s58_prescribed_state_law_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_is_required_to_give_information_produce_document_or_give_evidence_for_this_act, state_or_territory_law_would_otherwise_prevent_compliance, that_state_or_territory_law_is_prescribed_by_ndis_rules] =>
+        ndis_act_s58_prescribed_state_law_exception person_is_required_to_give_information_produce_document_or_give_evidence_for_this_act state_or_territory_law_would_otherwise_prevent_compliance that_state_or_territory_law_is_prescribed_by_ndis_rules
+    | _ => false)
+theorem ndis_act_s58_prescribed_state_law_exception_truth_table_row_count : ndis_act_s58_prescribed_state_law_exception_truth_table.length = 8 := by simp [ndis_act_s58_prescribed_state_law_exception_truth_table, booleanAssignments_length]
+theorem ndis_act_s58_prescribed_state_law_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s58_prescribed_state_law_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s58_prescribed_state_law_exception_truth_table_true_count : booleanTrueCount ndis_act_s58_prescribed_state_law_exception_truth_table = 1 := by decide
+theorem ndis_act_s58_prescribed_state_law_exception_truth_table_false_count : booleanFalseCount ndis_act_s58_prescribed_state_law_exception_truth_table = 7 := by decide
+
+def ndis_act_s59_commonwealth_law_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [this_part_would_otherwise_require_information_or_document, compliance_would_contravene_a_commonwealth_law] =>
+        ndis_act_s59_commonwealth_law_exception this_part_would_otherwise_require_information_or_document compliance_would_contravene_a_commonwealth_law
+    | _ => false)
+theorem ndis_act_s59_commonwealth_law_exception_truth_table_row_count : ndis_act_s59_commonwealth_law_exception_truth_table.length = 4 := by simp [ndis_act_s59_commonwealth_law_exception_truth_table, booleanAssignments_length]
+theorem ndis_act_s59_commonwealth_law_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s59_commonwealth_law_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s59_commonwealth_law_exception_truth_table_true_count : booleanTrueCount ndis_act_s59_commonwealth_law_exception_truth_table = 1 := by decide
+theorem ndis_act_s59_commonwealth_law_exception_truth_table_false_count : booleanFalseCount ndis_act_s59_commonwealth_law_exception_truth_table = 3 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

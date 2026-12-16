@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
 **Snapshot:** 16 December 2026; local source-verification, build, and axiom-audit
-checks after NDIS Act sections 48–52. The ledger covers 921 Commonwealth
-rule records across 267 title-section pairs, including Criminal Code sections
+checks after NDIS Act sections 53–59. The ledger covers 937 Commonwealth
+rule records across 275 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,23 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Sections 53–59 reused the eight complete Qwen3 8B proposal results already
+saved by the resident local campaign worker, avoiding another model call. The
+proposals used 4,755 prompt and 1,298 generated tokens in 18.812 seconds total;
+all were valid JSON and untruncated, while cached-token counts were not
+reported. Source review corrected omitted recipient, notice, penalty, and
+cross-law conditions. It added 13 predicates over 352 assignments and three
+penalty-unit constants. The pinned source and full-provision hashes regenerated
+all 937 records across 275 title-section pairs. The 38-job Lean build passed;
+the axiom audit checked 10,351 public declarations. The selected Boolean
+inventory contains 895 predicates and 97,600 assignments: 894 Lean truth
+tables check 64,832 rows, while Migration Act section 46's 32,768 assignments
+are enumerated in Python. At 12:44 AEDT the campaign worker was active, Qwen3
+8B remained loaded with 100% GPU placement, and the RTX 3080 sample showed 0%
+utilization with 7,506 MiB of 10,240 MiB in use. The model proposals are not an
+end-to-end legal-review throughput measure. See
+[`NDIS_ACT_53_59.md`](NDIS_ACT_53_59.md).
 
 Sections 48, 48A, 49, 49A, 49B, 50, 51, and 52 used resident Qwen3 8B on the
 RTX 3080 in one sequential batch. All eight complete excerpts were untruncated
@@ -89,15 +106,12 @@ generated tokens in 2.581 seconds; the section 33(2D)(b)-(e) proposal used
 and (7) proposal used 815 prompt and 190 generated tokens in 2.078 seconds;
 the complete section 36 proposal used 1,203 prompt and 194 generated tokens
 in 2.233 seconds.
-Local source and full-provision hashes regenerated all 921 records. The 38-job
-Lean build passed, and the axiom audit passed across 10,203 public declarations
-with only standard Lean dependencies. The bounded Commonwealth logic inventory
-contains 882 predicates and 97,264 assignments: 881 Lean tables cover 64,496
-rows, and the
-15-input Migration Act section 46
-table's 32,768 rows are enumerated in Python. Every predicate has both
-satisfying and rejecting assignments. This selected-scope consistency check
-does not establish a national legal-conflict result.
+At the 48–52 snapshot, local source and full-provision hashes regenerated 921
+records. The 38-job Lean build passed, and the axiom audit passed across 10,203
+public declarations with only standard Lean dependencies. The latest cumulative
+counts are in the section 53–59 update above. Every checked Boolean predicate
+has both satisfying and rejecting assignments. This selected-scope consistency
+check does not establish a national legal-conflict result.
 
 There is no supportable calendar ETA for nationwide completion. The available
 catalogue scenario implies at least 23.6 single-reviewer person-years at an

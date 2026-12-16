@@ -46,6 +46,8 @@ The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
 Australian Consumer Law guarantees are documented in
 [`docs/CONSUMER_GUARANTEES.md`](docs/CONSUMER_GUARANTEES.md).
+Unfair contract terms are documented in
+[`docs/UNFAIR_CONTRACT_TERMS.md`](docs/UNFAIR_CONTRACT_TERMS.md).
 The lossless extracted-text segment planner is documented in
 [`docs/SOURCE_SEGMENTS.md`](docs/SOURCE_SEGMENTS.md).
 Specific income tax deductions are documented in

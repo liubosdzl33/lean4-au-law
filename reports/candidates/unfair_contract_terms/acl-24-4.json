@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:30:58.406701+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "24",
+  "provision_key": "v3:f222c5c835d11b48f9778844d0ddbb9c3b6a1d5e1c98b000e0a3abb1c98d3781",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair",
+  "extractor_version": 5,
+  "provision_sha256": "c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa",
+  "focus": "4",
+  "focus_span": {
+    "start": 913,
+    "end": 1150,
+    "sha256": "0f8f934dc1e553714bc88e7a17ea633ed73d7b191c35360a873051362f14d616"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is lack of reasonable necessity presumed?",
+  "usage": {
+    "elapsed_ms": 1600.7,
+    "prompt_tokens": 300,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 128936221
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1600.7,
+        "prompt_tokens": 300,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 128936221
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "lack_of_reasonable_necessity_presumed",
+    "meaning": "true means the term is presumed not to be reasonably necessary unless the advantaged party proves otherwise",
+    "inputs": [
+      "party_proves_otherwise"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "party_proves_otherwise",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'legitimate interests'",
+      "does not model the definition of 'unfair contract terms'",
+      "does not model the context of 'subsections (1)(b)'"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "party_proves_otherwise"
+    }
+  },
+  "evidence_span": {
+    "start": 913,
+    "end": 1150,
+    "sha256": "0f8f934dc1e553714bc88e7a17ea633ed73d7b191c35360a873051362f14d616"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

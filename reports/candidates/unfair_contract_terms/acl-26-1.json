@@ -1,0 +1,125 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:31:03.272332+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "26",
+  "provision_key": "v3:e11590867128247c9a97419fa0f05bbf91aca67ed607e8debebcd9dbd4676458",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 26 Terms that define main subject matter of consumer contracts or small business contracts etc. are unaffected",
+  "extractor_version": 5,
+  "provision_sha256": "c017bf919048973c2f9f95c6132e0e481973b8b8f2fd75acc7bfb6155bd451d3",
+  "focus": "1",
+  "focus_span": {
+    "start": 111,
+    "end": 1508,
+    "sha256": "b369d60904550f40ac5f64f298b17b503f7fd1ad7314b1c82d66f21c72939415"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a term excluded from section 23?",
+  "usage": {
+    "elapsed_ms": 3245.84,
+    "prompt_tokens": 609,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 314,
+    "load_duration_ns": 125463944
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3245.84,
+        "prompt_tokens": 609,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 314,
+        "load_duration_ns": 125463944
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "term_excluded_from_section_23",
+    "meaning": "true means the term is excluded from section 23",
+    "inputs": [
+      "term_defines_main_subject_matter",
+      "term_sets_upfront_price",
+      "term_required_by_law",
+      "term_included_by_operation_of_law",
+      "term_inclusion_results_in_other_terms_included",
+      "term_inclusion_results_in_other_terms_required"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "term_defines_main_subject_matter",
+          "value": true
+        },
+        {
+          "input": "term_sets_upfront_price",
+          "value": true
+        },
+        {
+          "input": "term_required_by_law",
+          "value": true
+        },
+        {
+          "input": "term_included_by_operation_of_law",
+          "value": true
+        },
+        {
+          "input": "term_inclusion_results_in_other_terms_included",
+          "value": true
+        },
+        {
+          "input": "term_inclusion_results_in_other_terms_required",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific law referenced in the example is not modeled",
+      "the interpretation of 'main subject matter' is not modeled",
+      "the interpretation of 'upfront price' is not modeled",
+      "the interpretation of 'required, or expressly permitted, by a law' is not modeled",
+      "the interpretation of 'operation of a law' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "term_defines_main_subject_matter"
+      },
+      {
+        "var": "term_sets_upfront_price"
+      },
+      {
+        "var": "term_required_by_law"
+      },
+      {
+        "var": "term_included_by_operation_of_law"
+      },
+      {
+        "var": "term_inclusion_results_in_other_terms_included"
+      },
+      {
+        "var": "term_inclusion_results_in_other_terms_required"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 111,
+    "end": 209,
+    "sha256": "0c68d72382d9641872f4436b64a22cc4b8878473951d38f2a4544e84edeeeeea"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

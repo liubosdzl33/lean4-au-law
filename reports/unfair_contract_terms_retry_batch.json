@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-16T09:32:47.813209+00:00",
+  "jobs_sha256": "1de021b1dd8452009987764f89d0c965d2e9e70390de60357b4996ea8a0921ca",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-23-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "25dc3dd52010cf55d344278bd011704376d703d7062a7e677e78f9c5e58a979b"
+    },
+    {
+      "name": "acl-27-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "93c1319e26dfa96e34e4df5cc0f865da2d78bd3603d283cafa0e22c00e2d937a"
+    }
+  ]
+}

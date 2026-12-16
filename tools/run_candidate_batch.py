@@ -103,6 +103,8 @@ def main() -> int:
             state["results"].append(result)
             output = args.output_dir / (job["name"] + ".json")
             lean_file = output.with_suffix(".lean")
+            failure_report = output.with_suffix(".failure.json")
+            failure_report_written = False
             try:
                 key = job["source_key"]
                 if key not in cache:
@@ -131,8 +133,12 @@ def main() -> int:
                                "--manifest", str(args.manifest.resolve()), "--source-key", key,
                                "--provision", job["provision_key"], "--focus", job["focus"],
                                "--task", job["task"], "--model", args.model,
-                               "--output", str(output.resolve()), "--check-lean"]
+                               "--output", str(output.resolve()), "--check-lean",
+                               "--failure-report", str(failure_report.resolve())]
+                    previous_failure = failure_report.stat().st_mtime_ns if failure_report.is_file() else None
                     run = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+                    failure_report_written = (failure_report.is_file()
+                                              and failure_report.stat().st_mtime_ns != previous_failure)
                     if run.returncode:
                         raise ValueError("draft generation failed: " + (run.stderr or run.stdout)[-700:])
                     record = json.loads(output.read_text())
@@ -144,6 +150,10 @@ def main() -> int:
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 result["status"] = "failed"
                 result["error"] = str(exc)
+                if failure_report_written:
+                    resolved = failure_report.resolve()
+                    result["failure_report"] = str(resolved.relative_to(ROOT) if resolved.is_relative_to(ROOT) else resolved)
+                    result["failure_report_sha256"] = sha256(failure_report.read_bytes()).hexdigest()
                 failures += 1
             state["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
             write_checkpoint(args.checkpoint, state)

@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "acl-23-6",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "focus": "6",
+      "task": "When does paragraph 23(6)(b) exclude a supply from turnover?"
+    },
+    {
+      "name": "acl-27-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:daf66ac3f0fcc7ba6ebe9512d7e5dcbf1f65293ce1e5bb80b94b92a985196ed0",
+      "focus": "3",
+      "task": "Can an opportunity for minor or insubstantial negotiation coexist with a standard form finding?"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "updated_at_utc": "2026-12-16T09:31:17.857944+00:00",
+  "jobs_sha256": "452a24c41e829043724ce326d43151830b3f29914df633f36216afc04c7ffae9",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-23-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a4a09ffc1fd5fa44985ec3779f6d55cab0769731121b25ae332fa73660ff5423"
+    },
+    {
+      "name": "acl-23-6",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 288, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 255, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must describe specific source conditions, not generic placeholders\n"
+    },
+    {
+      "name": "acl-24-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "907e1eb7498eccc7c8a86964a6f83dda82cbfcfb8aa2101c556650f64912d514"
+    },
+    {
+      "name": "acl-24-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "36fc45c5001ffcc7e2818955a7af9c605dcee678c376462ff2f2b15e3f6e0c02"
+    },
+    {
+      "name": "acl-26-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3497a24546236be2c04f3f3101120c165980d5bfef50a5f31a839b19a1b19dc4"
+    },
+    {
+      "name": "acl-27-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ad7be51b1c0a02605428f540a80cadfa7c9c97ac32c4b26d0713a7ffd43d365d"
+    },
+    {
+      "name": "acl-27-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 288, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 255, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n"
+    },
+    {
+      "name": "acl-28-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b7d4a36385c5ec9c48db5756ccf652d0d4f20cbb4052f40248540d79bc2982b1"
+    }
+  ]
+}

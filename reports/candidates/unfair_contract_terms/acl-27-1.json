@@ -1,0 +1,80 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:31:06.644082+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "27",
+  "provision_key": "v3:daf66ac3f0fcc7ba6ebe9512d7e5dcbf1f65293ce1e5bb80b94b92a985196ed0",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 27 Standard form contracts",
+  "extractor_version": 5,
+  "provision_sha256": "973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6",
+  "focus": "1",
+  "focus_span": {
+    "start": 27,
+    "end": 214,
+    "sha256": "b139a7adf5629425f6224e216e05724b1b267c92ba64bac84e2d025c682cfcdc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a contract presumed to be standard form?",
+  "usage": {
+    "elapsed_ms": 1749.55,
+    "prompt_tokens": 289,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 158,
+    "load_duration_ns": 134082048
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1749.55,
+        "prompt_tokens": 289,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 134082048
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "contract_presumed_standard_form",
+    "meaning": "true means the contract is presumed to be standard form under the conditions stated",
+    "inputs": [
+      "allegation_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "allegation_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the burden of proof shifts to the other party",
+      "the presumption does not apply if the contract is not a contract at all",
+      "the presumption does not apply if the contract is not in writing",
+      "the presumption does not apply if the contract is not offered on a repeated basis"
+    ]
+  },
+  "formula": {
+    "var": "allegation_made"
+  },
+  "evidence_span": {
+    "start": 27,
+    "end": 213,
+    "sha256": "2ad8fdf571f95aaacae6a474fd3306091e97ac0640e3f9e7848f2f70c9c30693"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

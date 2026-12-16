@@ -1,6 +1,10 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import json
 
-from tools.propose_boolean_rule import focused_span, focus_lines, lean_candidate, validate_candidate
+from tools.propose_boolean_rule import focused_span, focus_lines, lean_candidate, main, validate_candidate
 from tools.run_candidate_batch import verify_record
 
 
@@ -20,6 +24,30 @@ def candidate():
 
 
 class BooleanCandidateTests(unittest.TestCase):
+    def test_exhausted_attempts_preserve_usage(self):
+        source = {"key": "test-source", "sha256": "a" * 64}
+        provision = {"label": "1", "provision_key": "v3:test", "text": TEXT}
+        usage = {"prompt_tokens": 17, "generated_tokens": 9, "elapsed_ms": 20}
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "candidate.json"
+            failure = Path(directory) / "failure.json"
+            argv = ["propose", "--source-key", "test-source", "--provision", "1",
+                    "--focus", "1", "--task", "Test gate", "--output", str(output),
+                    "--failure-report", str(failure), "--attempts", "2"]
+            with patch("sys.argv", argv), \
+                 patch("tools.propose_boolean_rule.validate_manifest", return_value=[source]), \
+                 patch("tools.propose_boolean_rule.fetch_or_load_source", return_value=(b"", "cache")), \
+                 patch("tools.propose_boolean_rule.extract_provisions", return_value=[provision]), \
+                 patch("tools.propose_boolean_rule.ollama_models", return_value=["qwen3:8b"]), \
+                 patch("tools.propose_boolean_rule.acquire_model_workload_lock"), \
+                 patch("tools.propose_boolean_rule.request_candidate", return_value=(None, usage)):
+                with self.assertRaisesRegex(ValueError, "no valid candidate"):
+                    main()
+            record = json.loads(failure.read_text())
+            self.assertEqual(record["status"], "failed_validation")
+            self.assertEqual([a["usage"] for a in record["attempts"]], [usage, usage])
+            self.assertFalse(output.exists())
+
     def test_focus_and_offsets(self):
         start, end = focused_span(TEXT, "1")
         self.assertEqual(TEXT[start:end], "(1) Request excess hours unless reasonable.\n")

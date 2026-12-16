@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:31:17.843654+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "28",
+  "provision_key": "v3:fb8a3b62b6591f0bf4774dd431ba4cd092f614c881b359cc5ad3062ab0c6f466",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply",
+  "extractor_version": 5,
+  "provision_sha256": "67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b",
+  "focus": "5",
+  "focus_span": {
+    "start": 852,
+    "end": 1164,
+    "sha256": "812de82867d045e7e40f5f461e3b0b94573bc935610cb68488310d138b40dc50"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which payment system contracts are excluded?",
+  "usage": {
+    "elapsed_ms": 2298.66,
+    "prompt_tokens": 334,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 222,
+    "load_duration_ns": 124640882
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2298.66,
+        "prompt_tokens": 334,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 222,
+        "load_duration_ns": 124640882
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excluded_payment_system_contracts",
+    "meaning": "true means the contract is excluded from the application of Part 2‑3 of the Australian Consumer Law",
+    "inputs": [
+      "approved_payment_system",
+      "system_operation",
+      "contract_in_course_of_operation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "approved_payment_system",
+          "value": true
+        },
+        {
+          "input": "system_operation",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "contract_in_course_of_operation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific criteria for approval under section 9 of the Payment Systems and Netting Act 1998",
+      "does not model the definition of 'payment or settlement system'",
+      "does not model the distinction between 'establishes', 'contains', or 'incorporates' rules"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "approved_payment_system"
+          },
+          {
+            "var": "system_operation"
+          }
+        ]
+      },
+      {
+        "var": "contract_in_course_of_operation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 852,
+    "end": 895,
+    "sha256": "7405e57fc1146f911ad4842ce0a4030c545cb7fe368b7dbb7f8df86abb1f2130"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

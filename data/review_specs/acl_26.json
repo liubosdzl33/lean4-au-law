@@ -1,0 +1,92 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "26",
+  "provision_key": "v3:e11590867128247c9a97419fa0f05bbf91aca67ed607e8debebcd9dbd4676458",
+  "provision_sha256": "c017bf919048973c2f9f95c6132e0e481973b8b8f2fd75acc7bfb6155bd451d3",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26": {
+      "start": 0,
+      "end": 1868,
+      "sha256": "c017bf919048973c2f9f95c6132e0e481973b8b8f2fd75acc7bfb6155bd451d3"
+    },
+    "26(1)": {
+      "start": 111,
+      "end": 1507,
+      "sha256": "c291344deea393e695f318eef67af2fdc45e4cb76d684f16a6c93ee55f1678d8"
+    },
+    "26(2)": {
+      "start": 1508,
+      "end": 1868,
+      "sha256": "1d65c8c0bf1d19779a30a4d5bb7582869921be3751e9cd49f63de97cdb99f1af"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s26_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "main_subject",
+        "upfront_price",
+        "required_or_expressly_permitted",
+        "included_by_regulating_law",
+        "inclusion_causes_other_terms_by_regulating_law"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "main_subject"
+          },
+          {
+            "var": "upfront_price"
+          },
+          {
+            "var": "required_or_expressly_permitted"
+          },
+          {
+            "var": "included_by_regulating_law"
+          },
+          {
+            "var": "inclusion_causes_other_terms_by_regulating_law"
+          }
+        ]
+      },
+      "review_note": "Section 23 does not apply to the extent of a listed exclusion, including inclusion that causes other terms to be included or required by regulating law.",
+      "passage_ids": [
+        "26(1)"
+      ]
+    },
+    {
+      "id": "acl_s26_upfront",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consideration_for_supply_sale_grant",
+        "disclosed_by_entry",
+        "other_contingent_consideration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideration_for_supply_sale_grant"
+          },
+          {
+            "var": "disclosed_by_entry"
+          },
+          {
+            "not": {
+              "var": "other_contingent_consideration"
+            }
+          }
+        ]
+      },
+      "review_note": "Upfront price is disclosed consideration for the supply, sale or grant, excluding other contingent consideration.",
+      "passage_ids": [
+        "26(2)"
+      ]
+    }
+  ]
+}

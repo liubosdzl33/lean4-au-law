@@ -71339,6 +71339,1014 @@
       "excerpt_sha256": "bf5b9be151d9b81120717e7e743fd4a396592e1e1178d1acc0d3ab26d7f67f87",
       "reviewed_on": "2026-12-16",
       "locator": "Part 6 — Australian Consumer Law / section 77A Prescribed amount—acquiring goods or services as a consumer"
+    },
+    {
+      "id": "acl_s23_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unfair term of a covered standard form contract is void.",
+      "boolean_inputs": [
+        "unfair",
+        "standard_form"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unfair"
+          },
+          {
+            "var": "standard_form"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (1)"
+    },
+    {
+      "id": "acl_s23_continues",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The contract continues to bind if it can operate without the unfair term.",
+      "boolean_inputs": [
+        "capable_without_term"
+      ],
+      "formula": {
+        "var": "capable_without_term"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (2)"
+    },
+    {
+      "id": "acl_s23_make",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Making a covered standard form contract with an unfair term proposed by the person contravenes subsection (2A).",
+      "boolean_inputs": [
+        "makes_contract",
+        "covered_contract",
+        "standard_form",
+        "unfair",
+        "proposed_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makes_contract"
+          },
+          {
+            "var": "covered_contract"
+          },
+          {
+            "var": "standard_form"
+          },
+          {
+            "var": "unfair"
+          },
+          {
+            "var": "proposed_term"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (2A)"
+    },
+    {
+      "id": "acl_s23_separate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A separate contravention arises for each unfair term proposed by the person.",
+      "boolean_inputs": [
+        "contravenes_2a",
+        "unfair",
+        "proposed_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contravenes_2a"
+          },
+          {
+            "var": "unfair"
+          },
+          {
+            "var": "proposed_term"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (2B)"
+    },
+    {
+      "id": "acl_s23_rely",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Applying or relying, including purporting to do so, on an unfair term of a covered standard form contract contravenes subsection (2C).",
+      "boolean_inputs": [
+        "applies_or_relies_or_purports",
+        "covered_contract",
+        "standard_form",
+        "unfair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applies_or_relies_or_purports"
+          },
+          {
+            "var": "covered_contract"
+          },
+          {
+            "var": "standard_form"
+          },
+          {
+            "var": "unfair"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (2C)"
+    },
+    {
+      "id": "acl_s23_consumer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Consumer contracts require an individual acquiring the goods, services or land interest wholly or predominantly for personal, domestic or household use or consumption.",
+      "boolean_inputs": [
+        "supply_goods_services_or_land",
+        "individual",
+        "predominantly_personal_domestic_household"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply_goods_services_or_land"
+          },
+          {
+            "var": "individual"
+          },
+          {
+            "var": "predominantly_personal_domestic_household"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (3)"
+    },
+    {
+      "id": "acl_s23_small",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying supply or land contract is a small business contract if at least one party satisfies the employee or turnover condition.",
+      "boolean_inputs": [
+        "supply_goods_services_or_land",
+        "business_and_under_employee_limit",
+        "under_turnover_limit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply_goods_services_or_land"
+          },
+          {
+            "or": [
+              {
+                "var": "business_and_under_employee_limit"
+              },
+              {
+                "var": "under_turnover_limit"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (4)"
+    },
+    {
+      "id": "acl_s23_employee_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employee route requires contracting in the course of business and fewer than 100 employees.",
+      "boolean_inputs": [
+        "in_business",
+        "under_employee_limit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_business"
+          },
+          {
+            "var": "under_employee_limit"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (4)"
+    },
+    {
+      "id": "acl_s23_casual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Casual employees count only if employed regularly and systematically.",
+      "boolean_inputs": [
+        "casual",
+        "regular_and_systematic"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "casual"
+            }
+          },
+          {
+            "var": "regular_and_systematic"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (5)"
+    },
+    {
+      "id": "acl_s23_fraction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Count part-time employees, including eligible casuals, as an appropriate fraction of full-time equivalent.",
+      "boolean_inputs": [
+        "part_time"
+      ],
+      "formula": {
+        "var": "part_time"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (5)"
+    },
+    {
+      "id": "acl_s23_turnover_supply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude input taxed, non-consideration (unless taxable under section 72-5), non-enterprise and non-zone supplies from turnover.",
+      "boolean_inputs": [
+        "input_taxed",
+        "for_consideration",
+        "taxable_section_72_5",
+        "enterprise_connected",
+        "indirect_tax_zone_connected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "input_taxed"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "for_consideration"
+              },
+              {
+                "var": "taxable_section_72_5"
+              }
+            ]
+          },
+          {
+            "var": "enterprise_connected"
+          },
+          {
+            "var": "indirect_tax_zone_connected"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (6)"
+    },
+    {
+      "id": "acl_s24_unfair",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unfairness requires significant imbalance, lack of reasonable necessity for legitimate interests, and detriment if applied or relied on.",
+      "boolean_inputs": [
+        "significant_imbalance",
+        "reasonably_necessary",
+        "detriment_if_applied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "significant_imbalance"
+          },
+          {
+            "not": {
+              "var": "reasonably_necessary"
+            }
+          },
+          {
+            "var": "detriment_if_applied"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "24",
+      "provision_key": "v3:f222c5c835d11b48f9778844d0ddbb9c3b6a1d5e1c98b000e0a3abb1c98d3781",
+      "extractor_version": 5,
+      "excerpt_sha256": "c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair / subsection (1)"
+    },
+    {
+      "id": "acl_s24_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider transparency and the whole contract and may consider other relevant matters.",
+      "boolean_inputs": [
+        "transparency_considered",
+        "whole_contract_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transparency_considered"
+          },
+          {
+            "var": "whole_contract_considered"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "24",
+      "provision_key": "v3:f222c5c835d11b48f9778844d0ddbb9c3b6a1d5e1c98b000e0a3abb1c98d3781",
+      "extractor_version": 5,
+      "excerpt_sha256": "c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair / subsection (2)"
+    },
+    {
+      "id": "acl_s24_transparent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All four transparency criteria must hold.",
+      "boolean_inputs": [
+        "plain_language",
+        "legible",
+        "clearly_presented",
+        "readily_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "plain_language"
+          },
+          {
+            "var": "legible"
+          },
+          {
+            "var": "clearly_presented"
+          },
+          {
+            "var": "readily_available"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "24",
+      "provision_key": "v3:f222c5c835d11b48f9778844d0ddbb9c3b6a1d5e1c98b000e0a3abb1c98d3781",
+      "extractor_version": 5,
+      "excerpt_sha256": "c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair / subsection (3)"
+    },
+    {
+      "id": "acl_s24_necessity_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lack of reasonable necessity is presumed unless the advantaged party proves otherwise.",
+      "boolean_inputs": [
+        "advantaged_party_proves_necessity"
+      ],
+      "formula": {
+        "not": {
+          "var": "advantaged_party_proves_necessity"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "24",
+      "provision_key": "v3:f222c5c835d11b48f9778844d0ddbb9c3b6a1d5e1c98b000e0a3abb1c98d3781",
+      "extractor_version": 5,
+      "excerpt_sha256": "c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair / subsection (4)"
+    },
+    {
+      "id": "acl_s25_example_a",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "one_party_only_avoids_or_limits_performance"
+      ],
+      "formula": {
+        "var": "one_party_only_avoids_or_limits_performance"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_b",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "one_party_only_terminates"
+      ],
+      "formula": {
+        "var": "one_party_only_terminates"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_c",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "one_party_only_penalised_for_breach_or_termination"
+      ],
+      "formula": {
+        "var": "one_party_only_penalised_for_breach_or_termination"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_d",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "one_party_only_varies_terms"
+      ],
+      "formula": {
+        "var": "one_party_only_varies_terms"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_e",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "one_party_only_renews_or_declines"
+      ],
+      "formula": {
+        "var": "one_party_only_renews_or_declines"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_f",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "upfront_price_varied_without_other_termination_right"
+      ],
+      "formula": {
+        "var": "upfront_price_varied_without_other_termination_right"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_g",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "unilateral_variation_of_supply_characteristics"
+      ],
+      "formula": {
+        "var": "unilateral_variation_of_supply_characteristics"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_h",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "unilateral_breach_determination_or_interpretation"
+      ],
+      "formula": {
+        "var": "unilateral_breach_determination_or_interpretation"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_i",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "limits_vicarious_liability_for_agents"
+      ],
+      "formula": {
+        "var": "limits_vicarious_liability_for_agents"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_j",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "assignment_to_other_party_detriment_without_consent"
+      ],
+      "formula": {
+        "var": "assignment_to_other_party_detriment_without_consent"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_k",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "limits_right_to_sue"
+      ],
+      "formula": {
+        "var": "limits_right_to_sue"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_l",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "limits_evidence_in_proceedings"
+      ],
+      "formula": {
+        "var": "limits_evidence_in_proceedings"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_m",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "imposes_evidential_burden_on_one_party"
+      ],
+      "formula": {
+        "var": "imposes_evidential_burden_on_one_party"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s25_example_n",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "boolean_inputs": [
+        "prescribed_kind_or_effect"
+      ],
+      "formula": {
+        "var": "prescribed_kind_or_effect"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "25",
+      "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+      "extractor_version": 5,
+      "excerpt_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms"
+    },
+    {
+      "id": "acl_s26_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 23 does not apply to the extent of a listed exclusion, including inclusion that causes other terms to be included or required by regulating law.",
+      "boolean_inputs": [
+        "main_subject",
+        "upfront_price",
+        "required_or_expressly_permitted",
+        "included_by_regulating_law",
+        "inclusion_causes_other_terms_by_regulating_law"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "main_subject"
+          },
+          {
+            "var": "upfront_price"
+          },
+          {
+            "var": "required_or_expressly_permitted"
+          },
+          {
+            "var": "included_by_regulating_law"
+          },
+          {
+            "var": "inclusion_causes_other_terms_by_regulating_law"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "26",
+      "provision_key": "v3:e11590867128247c9a97419fa0f05bbf91aca67ed607e8debebcd9dbd4676458",
+      "extractor_version": 5,
+      "excerpt_sha256": "c017bf919048973c2f9f95c6132e0e481973b8b8f2fd75acc7bfb6155bd451d3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 26 Terms that define main subject matter of consumer contracts or small business contracts etc. are unaffected / subsection (1)"
+    },
+    {
+      "id": "acl_s26_upfront",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Upfront price is disclosed consideration for the supply, sale or grant, excluding other contingent consideration.",
+      "boolean_inputs": [
+        "consideration_for_supply_sale_grant",
+        "disclosed_by_entry",
+        "other_contingent_consideration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideration_for_supply_sale_grant"
+          },
+          {
+            "var": "disclosed_by_entry"
+          },
+          {
+            "not": {
+              "var": "other_contingent_consideration"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "26",
+      "provision_key": "v3:e11590867128247c9a97419fa0f05bbf91aca67ed607e8debebcd9dbd4676458",
+      "extractor_version": 5,
+      "excerpt_sha256": "c017bf919048973c2f9f95c6132e0e481973b8b8f2fd75acc7bfb6155bd451d3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 26 Terms that define main subject matter of consumer contracts or small business contracts etc. are unaffected / subsection (2)"
+    },
+    {
+      "id": "acl_s27_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An allegation in proceedings creates the standard form presumption unless another party proves otherwise.",
+      "boolean_inputs": [
+        "alleged_in_proceeding",
+        "contrary_proven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alleged_in_proceeding"
+          },
+          {
+            "not": {
+              "var": "contrary_proven"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "27",
+      "provision_key": "v3:daf66ac3f0fcc7ba6ebe9512d7e5dcbf1f65293ce1e5bb80b94b92a985196ed0",
+      "extractor_version": 5,
+      "excerpt_sha256": "973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 27 Standard form contracts / subsection (1)"
+    },
+    {
+      "id": "acl_s27_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider all listed factors, including prescribed matters, and may consider other relevant matters.",
+      "boolean_inputs": [
+        "bargaining_power_considered",
+        "similar_contracts_and_number_considered",
+        "prepared_before_discussion_considered",
+        "accept_reject_considered",
+        "negotiation_considered",
+        "specific_characteristics_considered",
+        "prescribed_matters_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bargaining_power_considered"
+          },
+          {
+            "var": "similar_contracts_and_number_considered"
+          },
+          {
+            "var": "prepared_before_discussion_considered"
+          },
+          {
+            "var": "accept_reject_considered"
+          },
+          {
+            "var": "negotiation_considered"
+          },
+          {
+            "var": "specific_characteristics_considered"
+          },
+          {
+            "var": "prescribed_matters_considered"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "27",
+      "provision_key": "v3:daf66ac3f0fcc7ba6ebe9512d7e5dcbf1f65293ce1e5bb80b94b92a985196ed0",
+      "extractor_version": 5,
+      "excerpt_sha256": "973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 27 Standard form contracts / subsection (2)"
+    },
+    {
+      "id": "acl_s27_despite",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These opportunities do not prevent a finding of standard form; this rule does not itself establish standard form.",
+      "boolean_inputs": [
+        "minor_negotiation",
+        "choice_from_set_range",
+        "other_contract_negotiation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "minor_negotiation"
+          },
+          {
+            "var": "choice_from_set_range"
+          },
+          {
+            "var": "other_contract_negotiation"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "27",
+      "provision_key": "v3:daf66ac3f0fcc7ba6ebe9512d7e5dcbf1f65293ce1e5bb80b94b92a985196ed0",
+      "extractor_version": 5,
+      "excerpt_sha256": "973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 27 Standard form contracts / subsection (3)"
+    },
+    {
+      "id": "acl_s28_maritime",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Part excludes marine salvage or towage, ship charterparties and contracts for carriage of goods by ship.",
+      "boolean_inputs": [
+        "marine_salvage_or_towage",
+        "ship_charterparty",
+        "carriage_by_ship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "marine_salvage_or_towage"
+          },
+          {
+            "var": "ship_charterparty"
+          },
+          {
+            "var": "carriage_by_ship"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "28",
+      "provision_key": "v3:fb8a3b62b6591f0bf4774dd431ba4cd092f614c881b359cc5ad3062ab0c6f466",
+      "extractor_version": 5,
+      "excerpt_sha256": "67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (1)"
+    },
+    {
+      "id": "acl_s28_sea_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Carriage by ship includes contracts covered by a sea carriage document under the amended Hague Rules.",
+      "boolean_inputs": [
+        "covered_sea_carriage_document"
+      ],
+      "formula": {
+        "var": "covered_sea_carriage_document"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "28",
+      "provision_key": "v3:fb8a3b62b6591f0bf4774dd431ba4cd092f614c881b359cc5ad3062ab0c6f466",
+      "extractor_version": 5,
+      "excerpt_sha256": "67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (2)"
+    },
+    {
+      "id": "acl_s28_constitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Part excludes constitutions within the Corporations Act definition.",
+      "boolean_inputs": [
+        "constitution_of_company_or_scheme_or_body"
+      ],
+      "formula": {
+        "var": "constitution_of_company_or_scheme_or_body"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "28",
+      "provision_key": "v3:fb8a3b62b6591f0bf4774dd431ba4cd092f614c881b359cc5ad3062ab0c6f466",
+      "extractor_version": 5,
+      "excerpt_sha256": "67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (3)"
+    },
+    {
+      "id": "acl_s28_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Part excludes a small business contract to which a prescribed law applies.",
+      "boolean_inputs": [
+        "small_business_contract",
+        "prescribed_law_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "small_business_contract"
+          },
+          {
+            "var": "prescribed_law_applies"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "28",
+      "provision_key": "v3:fb8a3b62b6591f0bf4774dd431ba4cd092f614c881b359cc5ad3062ab0c6f466",
+      "extractor_version": 5,
+      "excerpt_sha256": "67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (4)"
+    },
+    {
+      "id": "acl_s28_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Part excludes contracts establishing, containing or incorporating rules of an approved payment or settlement system or made in the course of or for its operation.",
+      "boolean_inputs": [
+        "rules_of_approved_system",
+        "made_for_or_in_course_of_operating_approved_system"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "rules_of_approved_system"
+          },
+          {
+            "var": "made_for_or_in_course_of_operating_approved_system"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "28",
+      "provision_key": "v3:fb8a3b62b6591f0bf4774dd431ba4cd092f614c881b359cc5ad3062ab0c6f466",
+      "extractor_version": 5,
+      "excerpt_sha256": "67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (5)"
+    },
+    {
+      "id": "acl_s23_not_consideration_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (6)(b) excludes supplies not for consideration only if they are also not taxable under section 72-5. Other turnover exclusions operate separately.",
+      "boolean_inputs": [
+        "not_for_consideration",
+        "not_taxable_section_72_5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_for_consideration"
+          },
+          {
+            "var": "not_taxable_section_72_5"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "23",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (6)"
     }
   ]
 }

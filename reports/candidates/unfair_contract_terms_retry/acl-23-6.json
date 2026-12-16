@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T09:32:44.408969+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "23",
+  "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts",
+  "extractor_version": 5,
+  "provision_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+  "focus": "6",
+  "focus_span": {
+    "start": 2539,
+    "end": 3067,
+    "sha256": "f4ef7941f97e3cbdbbb3323444173798a205acc772507e3a2dbcbff64050c229"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does paragraph 23(6)(b) exclude a supply from turnover?",
+  "usage": {
+    "elapsed_ms": 2319.17,
+    "prompt_tokens": 406,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 222,
+    "load_duration_ns": 144911554
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2319.17,
+        "prompt_tokens": 406,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 222,
+        "load_duration_ns": 144911554
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exclude_supply_from_turnover",
+    "meaning": "true means the supply is excluded from turnover under paragraph 23(6)(b) of the Competition and Consumer Act 2010",
+    "inputs": [
+      "is_not_for_consideration",
+      "is_not_taxable_under_section_72_5",
+      "is_not_connected_with_indirect_tax_zone"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_not_for_consideration",
+          "value": true
+        },
+        {
+          "input": "is_not_taxable_under_section_72_5",
+          "value": true
+        },
+        {
+          "input": "is_not_connected_with_indirect_tax_zone",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the definition of 'supply' or 'consideration'",
+      "does not model the relationship between the supply and the enterprise carried on",
+      "does not model the definition of 'indirect tax zone'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_not_for_consideration"
+      },
+      {
+        "var": "is_not_taxable_under_section_72_5"
+      },
+      {
+        "var": "is_not_connected_with_indirect_tax_zone"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2756,
+    "end": 2911,
+    "sha256": "444b590c07ff42639d3977e06031c73221f438d0b0235cffb14966684c3c5f15"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

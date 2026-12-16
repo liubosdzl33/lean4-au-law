@@ -1,24 +1,30 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the consumer-guarantee review
+**Prepared:** 16 December 2026, after the unfair-terms review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,765 source-reviewed
-Commonwealth rule records across 461 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,805 source-reviewed
+Commonwealth rule records across 467 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,627 Boolean truth tables. Lean's kernel checks 1,626
-exhaustive tables over 75,932 rows. The 15-input Migration Act section 46
+The generator checks 1,667 Boolean truth tables. Lean's kernel checks 1,666
+exhaustive tables over 76,314 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 17,709 public theorem declarations were audited.
-Together the tables cover 108,700 assignments. Each table has at least one
+The build passed and 18,079 public theorem declarations were audited.
+Together the tables cover 109,082 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+The unfair-terms proofs check the necessity burden, term-level exclusions,
+employee and turnover boundaries, and the distinction between illustrative
+terms and unfairness. No conflict was found in the tested combinations.
+The [draft comparisons](unfair_contract_terms_comparisons.json) record
+incorrect alternatives and omitted conditions in local model output.
+
 The consumer-guarantee proofs cover the prescribed price boundary,
 resupply exclusions, simultaneous description and sample guarantees, and
 the separation of due care from the professional-services exception.

@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "acl-23-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "focus": "4",
+      "task": "When is a contract a small business contract?"
+    },
+    {
+      "name": "acl-23-6",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+      "focus": "6",
+      "task": "Which supplies are excluded from turnover?"
+    },
+    {
+      "name": "acl-24-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:f222c5c835d11b48f9778844d0ddbb9c3b6a1d5e1c98b000e0a3abb1c98d3781",
+      "focus": "1",
+      "task": "What makes a contract term unfair?"
+    },
+    {
+      "name": "acl-24-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:f222c5c835d11b48f9778844d0ddbb9c3b6a1d5e1c98b000e0a3abb1c98d3781",
+      "focus": "4",
+      "task": "When is lack of reasonable necessity presumed?"
+    },
+    {
+      "name": "acl-26-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:e11590867128247c9a97419fa0f05bbf91aca67ed607e8debebcd9dbd4676458",
+      "focus": "1",
+      "task": "When is a term excluded from section 23?"
+    },
+    {
+      "name": "acl-27-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:daf66ac3f0fcc7ba6ebe9512d7e5dcbf1f65293ce1e5bb80b94b92a985196ed0",
+      "focus": "1",
+      "task": "When is a contract presumed to be standard form?"
+    },
+    {
+      "name": "acl-27-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:daf66ac3f0fcc7ba6ebe9512d7e5dcbf1f65293ce1e5bb80b94b92a985196ed0",
+      "focus": "3",
+      "task": "Which negotiation opportunities do not preclude standard form?"
+    },
+    {
+      "name": "acl-28-5",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:fb8a3b62b6591f0bf4774dd431ba4cd092f614c881b359cc5ad3062ab0c6f466",
+      "focus": "5",
+      "task": "Which payment system contracts are excluded?"
+    }
+  ]
+}

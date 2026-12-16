@@ -1,0 +1,474 @@
+{
+  "method": "Selected source-bound cases with explicit input interpretations.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/unfair_contract_terms/acl-23-4.json",
+      "candidate_sha256": "a4a09ffc1fd5fa44985ec3779f6d55cab0769731121b25ae332fa73660ff5423",
+      "reviewed_rule": "acl_s23_small",
+      "reviewed_formula_sha256": "d46b9241375f62fd6bce04e9300640acba167c4aa8983e0b11c47010aa875679",
+      "findings": "The draft requires both supply types and both size routes.",
+      "assumptions": "One party is assessed. The employee route assumes contracting in business. The turnover is the statutory amount.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "is_supply_of_goods_or_services": true,
+            "is_sale_or_grant_of_interest_in_land": false,
+            "party_employs_fewer_than_100_persons": true,
+            "party_turnover_less_than_10_million": false
+          },
+          "reviewed_inputs": {
+            "supply_goods_services_or_land": true,
+            "business_and_under_employee_limit": true,
+            "under_turnover_limit": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "is_supply_of_goods_or_services": false,
+            "is_sale_or_grant_of_interest_in_land": true,
+            "party_employs_fewer_than_100_persons": false,
+            "party_turnover_less_than_10_million": true
+          },
+          "reviewed_inputs": {
+            "supply_goods_services_or_land": true,
+            "business_and_under_employee_limit": false,
+            "under_turnover_limit": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "is_supply_of_goods_or_services": true,
+            "is_sale_or_grant_of_interest_in_land": true,
+            "party_employs_fewer_than_100_persons": false,
+            "party_turnover_less_than_10_million": false
+          },
+          "reviewed_inputs": {
+            "supply_goods_services_or_land": true,
+            "business_and_under_employee_limit": false,
+            "under_turnover_limit": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "is_supply_of_goods_or_services": true,
+            "is_sale_or_grant_of_interest_in_land": false,
+            "party_employs_fewer_than_100_persons": true,
+            "party_turnover_less_than_10_million": true
+          },
+          "reviewed_inputs": {
+            "supply_goods_services_or_land": true,
+            "business_and_under_employee_limit": true,
+            "under_turnover_limit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unfair_contract_terms_retry/acl-23-6.json",
+      "candidate_sha256": "25dc3dd52010cf55d344278bd011704376d703d7062a7e677e78f9c5e58a979b",
+      "reviewed_rule": "acl_s23_not_consideration_exclusion",
+      "reviewed_formula_sha256": "21e3acecb2b0a30b838c6cad211060d0ca515819af0c3d2d1869e776da031d7d",
+      "findings": "The paragraph (b) draft adds a tax-zone condition belonging to paragraph (d).",
+      "assumptions": "This comparison concerns paragraph (b) alone, not all turnover exclusions.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "is_not_for_consideration": true,
+            "is_not_taxable_under_section_72_5": true,
+            "is_not_connected_with_indirect_tax_zone": false
+          },
+          "reviewed_inputs": {
+            "not_for_consideration": true,
+            "not_taxable_section_72_5": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "is_not_for_consideration": true,
+            "is_not_taxable_under_section_72_5": false,
+            "is_not_connected_with_indirect_tax_zone": false
+          },
+          "reviewed_inputs": {
+            "not_for_consideration": true,
+            "not_taxable_section_72_5": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "is_not_for_consideration": true,
+            "is_not_taxable_under_section_72_5": true,
+            "is_not_connected_with_indirect_tax_zone": true
+          },
+          "reviewed_inputs": {
+            "not_for_consideration": true,
+            "not_taxable_section_72_5": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unfair_contract_terms/acl-24-1.json",
+      "candidate_sha256": "907e1eb7498eccc7c8a86964a6f83dda82cbfcfb8aa2101c556650f64912d514",
+      "reviewed_rule": "acl_s24_unfair",
+      "reviewed_formula_sha256": "a30db1dc7f2a1662e4b91cfbdf4e6fa1f2b9bb50567f1e269eead6105d13a140",
+      "findings": "The conjunction matches the reviewed test under the stated input meanings.",
+      "assumptions": "Detriment is if applied or relied on. Necessity concerns the advantaged party's legitimate interests.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "significant_imbalance": true,
+            "not_reasonably_necessary": true,
+            "causes_detriment": true
+          },
+          "reviewed_inputs": {
+            "significant_imbalance": true,
+            "reasonably_necessary": false,
+            "detriment_if_applied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "significant_imbalance": true,
+            "not_reasonably_necessary": false,
+            "causes_detriment": true
+          },
+          "reviewed_inputs": {
+            "significant_imbalance": true,
+            "reasonably_necessary": true,
+            "detriment_if_applied": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "significant_imbalance": false,
+            "not_reasonably_necessary": true,
+            "causes_detriment": true
+          },
+          "reviewed_inputs": {
+            "significant_imbalance": false,
+            "reasonably_necessary": false,
+            "detriment_if_applied": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unfair_contract_terms/acl-24-4.json",
+      "candidate_sha256": "36fc45c5001ffcc7e2818955a7af9c605dcee678c376462ff2f2b15e3f6e0c02",
+      "reviewed_rule": "acl_s24_necessity_presumption",
+      "reviewed_formula_sha256": "16b1d65b3a5666c5efe90dd851bbb811250ac55923b36a16a8fbb775f21e7caf",
+      "findings": "The default matches the statutory burden.",
+      "assumptions": "The party is the advantaged party and the decision concerns reasonable necessity.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "party_proves_otherwise": false
+          },
+          "reviewed_inputs": {
+            "advantaged_party_proves_necessity": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "party_proves_otherwise": true
+          },
+          "reviewed_inputs": {
+            "advantaged_party_proves_necessity": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unfair_contract_terms/acl-26-1.json",
+      "candidate_sha256": "3497a24546236be2c04f3f3101120c165980d5bfef50a5f31a839b19a1b19dc4",
+      "reviewed_rule": "acl_s26_exempt",
+      "reviewed_formula_sha256": "559fceaf00b8f994e3eed19e8db2b72d8a22c72ec88e80227b3737da8e3caefc",
+      "findings": "The draft conjoins exclusions that are alternatives.",
+      "assumptions": "Each flag describes the extent of the term under the relevant paragraph. Required includes expressly permitted.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "term_defines_main_subject_matter": true,
+            "term_sets_upfront_price": false,
+            "term_required_by_law": false,
+            "term_included_by_operation_of_law": false,
+            "term_inclusion_results_in_other_terms_included": false,
+            "term_inclusion_results_in_other_terms_required": false
+          },
+          "reviewed_inputs": {
+            "main_subject": true,
+            "upfront_price": false,
+            "required_or_expressly_permitted": false,
+            "included_by_regulating_law": false,
+            "inclusion_causes_other_terms_by_regulating_law": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "term_defines_main_subject_matter": false,
+            "term_sets_upfront_price": true,
+            "term_required_by_law": false,
+            "term_included_by_operation_of_law": false,
+            "term_inclusion_results_in_other_terms_included": false,
+            "term_inclusion_results_in_other_terms_required": false
+          },
+          "reviewed_inputs": {
+            "main_subject": false,
+            "upfront_price": true,
+            "required_or_expressly_permitted": false,
+            "included_by_regulating_law": false,
+            "inclusion_causes_other_terms_by_regulating_law": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "term_defines_main_subject_matter": false,
+            "term_sets_upfront_price": false,
+            "term_required_by_law": true,
+            "term_included_by_operation_of_law": false,
+            "term_inclusion_results_in_other_terms_included": false,
+            "term_inclusion_results_in_other_terms_required": false
+          },
+          "reviewed_inputs": {
+            "main_subject": false,
+            "upfront_price": false,
+            "required_or_expressly_permitted": true,
+            "included_by_regulating_law": false,
+            "inclusion_causes_other_terms_by_regulating_law": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "term_defines_main_subject_matter": false,
+            "term_sets_upfront_price": false,
+            "term_required_by_law": false,
+            "term_included_by_operation_of_law": false,
+            "term_inclusion_results_in_other_terms_included": false,
+            "term_inclusion_results_in_other_terms_required": false
+          },
+          "reviewed_inputs": {
+            "main_subject": false,
+            "upfront_price": false,
+            "required_or_expressly_permitted": false,
+            "included_by_regulating_law": false,
+            "inclusion_causes_other_terms_by_regulating_law": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "term_defines_main_subject_matter": true,
+            "term_sets_upfront_price": true,
+            "term_required_by_law": true,
+            "term_included_by_operation_of_law": true,
+            "term_inclusion_results_in_other_terms_included": true,
+            "term_inclusion_results_in_other_terms_required": true
+          },
+          "reviewed_inputs": {
+            "main_subject": true,
+            "upfront_price": true,
+            "required_or_expressly_permitted": true,
+            "included_by_regulating_law": true,
+            "inclusion_causes_other_terms_by_regulating_law": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unfair_contract_terms/acl-27-1.json",
+      "candidate_sha256": "ad7be51b1c0a02605428f540a80cadfa7c9c97ac32c4b26d0713a7ffd43d365d",
+      "reviewed_rule": "acl_s27_presumption",
+      "reviewed_formula_sha256": "d0bdb87e669c5fe143964c7422a1d678213b7550a35cfe54b13ea13343cf51fa",
+      "findings": "The draft omits rebuttal of the presumption.",
+      "assumptions": "An allegation is made in proceedings. The draft has no contrary-proof input.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "allegation_made": false
+          },
+          "reviewed_inputs": {
+            "alleged_in_proceeding": false,
+            "contrary_proven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "allegation_made": true
+          },
+          "reviewed_inputs": {
+            "alleged_in_proceeding": true,
+            "contrary_proven": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "allegation_made": true
+          },
+          "reviewed_inputs": {
+            "alleged_in_proceeding": true,
+            "contrary_proven": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unfair_contract_terms_retry/acl-27-3.json",
+      "candidate_sha256": "93c1319e26dfa96e34e4df5cc0f865da2d78bd3603d283cafa0e22c00e2d937a",
+      "reviewed_rule": "acl_s27_despite",
+      "reviewed_formula_sha256": "0342212301af94669a122ee47297d9001fbab8cfc27a599f1cecbab82d827f36",
+      "findings": "The draft identifies only one of the three opportunities.",
+      "assumptions": "The draft describes minor negotiation alone. These opportunities do not establish standard form.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "opportunity_for_minor_negotiation": true
+          },
+          "reviewed_inputs": {
+            "minor_negotiation": true,
+            "choice_from_set_range": false,
+            "other_contract_negotiation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "opportunity_for_minor_negotiation": false
+          },
+          "reviewed_inputs": {
+            "minor_negotiation": false,
+            "choice_from_set_range": true,
+            "other_contract_negotiation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "opportunity_for_minor_negotiation": false
+          },
+          "reviewed_inputs": {
+            "minor_negotiation": false,
+            "choice_from_set_range": false,
+            "other_contract_negotiation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "opportunity_for_minor_negotiation": false
+          },
+          "reviewed_inputs": {
+            "minor_negotiation": false,
+            "choice_from_set_range": false,
+            "other_contract_negotiation": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/unfair_contract_terms/acl-28-5.json",
+      "candidate_sha256": "b7d4a36385c5ec9c48db5756ccf652d0d4f20cbb4052f40248540d79bc2982b1",
+      "reviewed_rule": "acl_s28_payment",
+      "reviewed_formula_sha256": "56b557b6f6a4bb3b9a37f48c944ce40bdfffb23d18045a3830c13f6a1cf40c79",
+      "findings": "The first route requires rules governing an approved system. The operation route must also concern an approved system.",
+      "assumptions": "The operation flag means the contract is made for or in the course of operating an approved system. The rules flag concerns the contract's contents.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "approved_payment_system": true,
+            "system_operation": true,
+            "contract_in_course_of_operation": false
+          },
+          "reviewed_inputs": {
+            "rules_of_approved_system": true,
+            "made_for_or_in_course_of_operating_approved_system": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "approved_payment_system": false,
+            "system_operation": false,
+            "contract_in_course_of_operation": true
+          },
+          "reviewed_inputs": {
+            "rules_of_approved_system": false,
+            "made_for_or_in_course_of_operating_approved_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "approved_payment_system": true,
+            "system_operation": false,
+            "contract_in_course_of_operation": false
+          },
+          "reviewed_inputs": {
+            "rules_of_approved_system": false,
+            "made_for_or_in_course_of_operating_approved_system": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "approved_payment_system": false,
+            "system_operation": false,
+            "contract_in_course_of_operation": false
+          },
+          "reviewed_inputs": {
+            "rules_of_approved_system": false,
+            "made_for_or_in_course_of_operating_approved_system": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ]
+}

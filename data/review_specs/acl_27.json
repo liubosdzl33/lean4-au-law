@@ -1,0 +1,128 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "27",
+  "provision_key": "v3:daf66ac3f0fcc7ba6ebe9512d7e5dcbf1f65293ce1e5bb80b94b92a985196ed0",
+  "provision_sha256": "973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "27": {
+      "start": 0,
+      "end": 1869,
+      "sha256": "973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6"
+    },
+    "27(1)": {
+      "start": 27,
+      "end": 213,
+      "sha256": "2ad8fdf571f95aaacae6a474fd3306091e97ac0640e3f9e7848f2f70c9c30693"
+    },
+    "27(2)": {
+      "start": 214,
+      "end": 1392,
+      "sha256": "7a9cb22cc35c94a2b3aa8ebac3a2a7a7f52a64b05a9dcf801c1f27da65b12abe"
+    },
+    "27(3)": {
+      "start": 1393,
+      "end": 1869,
+      "sha256": "76060cbf72f2f60329c61d63e34402a355f9287d89606556ed2e13e4e9f31b3e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s27_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "alleged_in_proceeding",
+        "contrary_proven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "alleged_in_proceeding"
+          },
+          {
+            "not": {
+              "var": "contrary_proven"
+            }
+          }
+        ]
+      },
+      "review_note": "An allegation in proceedings creates the standard form presumption unless another party proves otherwise.",
+      "passage_ids": [
+        "27(1)"
+      ]
+    },
+    {
+      "id": "acl_s27_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "bargaining_power_considered",
+        "similar_contracts_and_number_considered",
+        "prepared_before_discussion_considered",
+        "accept_reject_considered",
+        "negotiation_considered",
+        "specific_characteristics_considered",
+        "prescribed_matters_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bargaining_power_considered"
+          },
+          {
+            "var": "similar_contracts_and_number_considered"
+          },
+          {
+            "var": "prepared_before_discussion_considered"
+          },
+          {
+            "var": "accept_reject_considered"
+          },
+          {
+            "var": "negotiation_considered"
+          },
+          {
+            "var": "specific_characteristics_considered"
+          },
+          {
+            "var": "prescribed_matters_considered"
+          }
+        ]
+      },
+      "review_note": "The court must consider all listed factors, including prescribed matters, and may consider other relevant matters.",
+      "passage_ids": [
+        "27(2)"
+      ]
+    },
+    {
+      "id": "acl_s27_despite",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "minor_negotiation",
+        "choice_from_set_range",
+        "other_contract_negotiation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "minor_negotiation"
+          },
+          {
+            "var": "choice_from_set_range"
+          },
+          {
+            "var": "other_contract_negotiation"
+          }
+        ]
+      },
+      "review_note": "These opportunities do not prevent a finding of standard form; this rule does not itself establish standard form.",
+      "passage_ids": [
+        "27(3)"
+      ]
+    }
+  ]
+}

@@ -1147,6 +1147,744 @@ theorem acl_s65_exclusion_depends_on_telecommunications :
 theorem acl_s65_exclusion_rejecting_assignment :
     acl_s65_exclusion false false false false = false := rfl
 
+/- Reviewed on 2026-12-16. An unfair term of a covered standard form contract is void.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_void (unfair standard_form : Bool) : Bool :=
+  (unfair && standard_form)
+theorem acl_s23_void_satisfying_assignment :
+    acl_s23_void true true = true := rfl
+theorem acl_s23_void_depends_on_unfair :
+    (acl_s23_void false true = false) ∧
+      acl_s23_void true true = true := by constructor <;> rfl
+theorem acl_s23_void_depends_on_standard_form :
+    (acl_s23_void true false = false) ∧
+      acl_s23_void true true = true := by constructor <;> rfl
+theorem acl_s23_void_rejecting_assignment :
+    acl_s23_void false false = false := rfl
+
+/- Reviewed on 2026-12-16. The contract continues to bind if it can operate without the unfair term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_continues (capable_without_term : Bool) : Bool :=
+  capable_without_term
+theorem acl_s23_continues_satisfying_assignment :
+    acl_s23_continues true = true := rfl
+theorem acl_s23_continues_depends_on_capable_without_term :
+    (acl_s23_continues false = false) ∧
+      acl_s23_continues true = true := by constructor <;> rfl
+theorem acl_s23_continues_rejecting_assignment :
+    acl_s23_continues false = false := rfl
+
+/- Reviewed on 2026-12-16. Making a covered standard form contract with an unfair term proposed by the person contravenes subsection (2A).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_make (makes_contract covered_contract standard_form unfair proposed_term : Bool) : Bool :=
+  (makes_contract && covered_contract && standard_form && unfair && proposed_term)
+theorem acl_s23_make_satisfying_assignment :
+    acl_s23_make true true true true true = true := rfl
+theorem acl_s23_make_depends_on_makes_contract :
+    (acl_s23_make false true true true true = false) ∧
+      acl_s23_make true true true true true = true := by constructor <;> rfl
+theorem acl_s23_make_depends_on_covered_contract :
+    (acl_s23_make true false true true true = false) ∧
+      acl_s23_make true true true true true = true := by constructor <;> rfl
+theorem acl_s23_make_depends_on_standard_form :
+    (acl_s23_make true true false true true = false) ∧
+      acl_s23_make true true true true true = true := by constructor <;> rfl
+theorem acl_s23_make_depends_on_unfair :
+    (acl_s23_make true true true false true = false) ∧
+      acl_s23_make true true true true true = true := by constructor <;> rfl
+theorem acl_s23_make_depends_on_proposed_term :
+    (acl_s23_make true true true true false = false) ∧
+      acl_s23_make true true true true true = true := by constructor <;> rfl
+theorem acl_s23_make_rejecting_assignment :
+    acl_s23_make false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A separate contravention arises for each unfair term proposed by the person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_separate (contravenes_2a unfair proposed_term : Bool) : Bool :=
+  (contravenes_2a && unfair && proposed_term)
+theorem acl_s23_separate_satisfying_assignment :
+    acl_s23_separate true true true = true := rfl
+theorem acl_s23_separate_depends_on_contravenes_2a :
+    (acl_s23_separate false true true = false) ∧
+      acl_s23_separate true true true = true := by constructor <;> rfl
+theorem acl_s23_separate_depends_on_unfair :
+    (acl_s23_separate true false true = false) ∧
+      acl_s23_separate true true true = true := by constructor <;> rfl
+theorem acl_s23_separate_depends_on_proposed_term :
+    (acl_s23_separate true true false = false) ∧
+      acl_s23_separate true true true = true := by constructor <;> rfl
+theorem acl_s23_separate_rejecting_assignment :
+    acl_s23_separate false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Applying or relying, including purporting to do so, on an unfair term of a covered standard form contract contravenes subsection (2C).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (2C).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_rely (applies_or_relies_or_purports covered_contract standard_form unfair : Bool) : Bool :=
+  (applies_or_relies_or_purports && covered_contract && standard_form && unfair)
+theorem acl_s23_rely_satisfying_assignment :
+    acl_s23_rely true true true true = true := rfl
+theorem acl_s23_rely_depends_on_applies_or_relies_or_purports :
+    (acl_s23_rely false true true true = false) ∧
+      acl_s23_rely true true true true = true := by constructor <;> rfl
+theorem acl_s23_rely_depends_on_covered_contract :
+    (acl_s23_rely true false true true = false) ∧
+      acl_s23_rely true true true true = true := by constructor <;> rfl
+theorem acl_s23_rely_depends_on_standard_form :
+    (acl_s23_rely true true false true = false) ∧
+      acl_s23_rely true true true true = true := by constructor <;> rfl
+theorem acl_s23_rely_depends_on_unfair :
+    (acl_s23_rely true true true false = false) ∧
+      acl_s23_rely true true true true = true := by constructor <;> rfl
+theorem acl_s23_rely_rejecting_assignment :
+    acl_s23_rely false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Consumer contracts require an individual acquiring the goods, services or land interest wholly or predominantly for personal, domestic or household use or consumption.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_consumer (supply_goods_services_or_land individual predominantly_personal_domestic_household : Bool) : Bool :=
+  (supply_goods_services_or_land && individual && predominantly_personal_domestic_household)
+theorem acl_s23_consumer_satisfying_assignment :
+    acl_s23_consumer true true true = true := rfl
+theorem acl_s23_consumer_depends_on_supply_goods_services_or_land :
+    (acl_s23_consumer false true true = false) ∧
+      acl_s23_consumer true true true = true := by constructor <;> rfl
+theorem acl_s23_consumer_depends_on_individual :
+    (acl_s23_consumer true false true = false) ∧
+      acl_s23_consumer true true true = true := by constructor <;> rfl
+theorem acl_s23_consumer_depends_on_predominantly_personal_domestic_household :
+    (acl_s23_consumer true true false = false) ∧
+      acl_s23_consumer true true true = true := by constructor <;> rfl
+theorem acl_s23_consumer_rejecting_assignment :
+    acl_s23_consumer false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A qualifying supply or land contract is a small business contract if at least one party satisfies the employee or turnover condition.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_small (supply_goods_services_or_land business_and_under_employee_limit under_turnover_limit : Bool) : Bool :=
+  (supply_goods_services_or_land && (business_and_under_employee_limit || under_turnover_limit))
+theorem acl_s23_small_satisfying_assignment :
+    acl_s23_small true false true = true := rfl
+theorem acl_s23_small_depends_on_supply_goods_services_or_land :
+    (acl_s23_small false false true = false) ∧
+      acl_s23_small true false true = true := by constructor <;> rfl
+theorem acl_s23_small_depends_on_business_and_under_employee_limit :
+    (acl_s23_small true false false = false) ∧
+      acl_s23_small true true false = true := by constructor <;> rfl
+theorem acl_s23_small_depends_on_under_turnover_limit :
+    (acl_s23_small true false false = false) ∧
+      acl_s23_small true false true = true := by constructor <;> rfl
+theorem acl_s23_small_rejecting_assignment :
+    acl_s23_small false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employee route requires contracting in the course of business and fewer than 100 employees.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_employee_route (in_business under_employee_limit : Bool) : Bool :=
+  (in_business && under_employee_limit)
+theorem acl_s23_employee_route_satisfying_assignment :
+    acl_s23_employee_route true true = true := rfl
+theorem acl_s23_employee_route_depends_on_in_business :
+    (acl_s23_employee_route false true = false) ∧
+      acl_s23_employee_route true true = true := by constructor <;> rfl
+theorem acl_s23_employee_route_depends_on_under_employee_limit :
+    (acl_s23_employee_route true false = false) ∧
+      acl_s23_employee_route true true = true := by constructor <;> rfl
+theorem acl_s23_employee_route_rejecting_assignment :
+    acl_s23_employee_route false false = false := rfl
+
+/- Reviewed on 2026-12-16. Casual employees count only if employed regularly and systematically.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_casual (casual regular_and_systematic : Bool) : Bool :=
+  ((!casual) || regular_and_systematic)
+theorem acl_s23_casual_satisfying_assignment :
+    acl_s23_casual false false = true := rfl
+theorem acl_s23_casual_depends_on_casual :
+    (acl_s23_casual false false = true) ∧
+      acl_s23_casual true false = false := by constructor <;> rfl
+theorem acl_s23_casual_depends_on_regular_and_systematic :
+    (acl_s23_casual true false = false) ∧
+      acl_s23_casual true true = true := by constructor <;> rfl
+theorem acl_s23_casual_rejecting_assignment :
+    acl_s23_casual true false = false := rfl
+
+/- Reviewed on 2026-12-16. Count part-time employees, including eligible casuals, as an appropriate fraction of full-time equivalent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_fraction (part_time : Bool) : Bool :=
+  part_time
+theorem acl_s23_fraction_satisfying_assignment :
+    acl_s23_fraction true = true := rfl
+theorem acl_s23_fraction_depends_on_part_time :
+    (acl_s23_fraction false = false) ∧
+      acl_s23_fraction true = true := by constructor <;> rfl
+theorem acl_s23_fraction_rejecting_assignment :
+    acl_s23_fraction false = false := rfl
+
+/- Reviewed on 2026-12-16. Exclude input taxed, non-consideration (unless taxable under section 72-5), non-enterprise and non-zone supplies from turnover.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_turnover_supply (input_taxed for_consideration taxable_section_72_5 enterprise_connected indirect_tax_zone_connected : Bool) : Bool :=
+  ((!input_taxed) && (for_consideration || taxable_section_72_5) && enterprise_connected && indirect_tax_zone_connected)
+theorem acl_s23_turnover_supply_satisfying_assignment :
+    acl_s23_turnover_supply false false true true true = true := rfl
+theorem acl_s23_turnover_supply_depends_on_input_taxed :
+    (acl_s23_turnover_supply false false true true true = true) ∧
+      acl_s23_turnover_supply true false true true true = false := by constructor <;> rfl
+theorem acl_s23_turnover_supply_depends_on_for_consideration :
+    (acl_s23_turnover_supply false false false true true = false) ∧
+      acl_s23_turnover_supply false true false true true = true := by constructor <;> rfl
+theorem acl_s23_turnover_supply_depends_on_taxable_section_72_5 :
+    (acl_s23_turnover_supply false false false true true = false) ∧
+      acl_s23_turnover_supply false false true true true = true := by constructor <;> rfl
+theorem acl_s23_turnover_supply_depends_on_enterprise_connected :
+    (acl_s23_turnover_supply false false true false true = false) ∧
+      acl_s23_turnover_supply false false true true true = true := by constructor <;> rfl
+theorem acl_s23_turnover_supply_depends_on_indirect_tax_zone_connected :
+    (acl_s23_turnover_supply false false true true false = false) ∧
+      acl_s23_turnover_supply false false true true true = true := by constructor <;> rfl
+theorem acl_s23_turnover_supply_rejecting_assignment :
+    acl_s23_turnover_supply false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Unfairness requires significant imbalance, lack of reasonable necessity for legitimate interests, and detriment if applied or relied on.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa. -/
+def acl_s24_unfair (significant_imbalance reasonably_necessary detriment_if_applied : Bool) : Bool :=
+  (significant_imbalance && (!reasonably_necessary) && detriment_if_applied)
+theorem acl_s24_unfair_satisfying_assignment :
+    acl_s24_unfair true false true = true := rfl
+theorem acl_s24_unfair_depends_on_significant_imbalance :
+    (acl_s24_unfair false false true = false) ∧
+      acl_s24_unfair true false true = true := by constructor <;> rfl
+theorem acl_s24_unfair_depends_on_reasonably_necessary :
+    (acl_s24_unfair true false true = true) ∧
+      acl_s24_unfair true true true = false := by constructor <;> rfl
+theorem acl_s24_unfair_depends_on_detriment_if_applied :
+    (acl_s24_unfair true false false = false) ∧
+      acl_s24_unfair true false true = true := by constructor <;> rfl
+theorem acl_s24_unfair_rejecting_assignment :
+    acl_s24_unfair false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The court must consider transparency and the whole contract and may consider other relevant matters.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa. -/
+def acl_s24_mandatory (transparency_considered whole_contract_considered : Bool) : Bool :=
+  (transparency_considered && whole_contract_considered)
+theorem acl_s24_mandatory_satisfying_assignment :
+    acl_s24_mandatory true true = true := rfl
+theorem acl_s24_mandatory_depends_on_transparency_considered :
+    (acl_s24_mandatory false true = false) ∧
+      acl_s24_mandatory true true = true := by constructor <;> rfl
+theorem acl_s24_mandatory_depends_on_whole_contract_considered :
+    (acl_s24_mandatory true false = false) ∧
+      acl_s24_mandatory true true = true := by constructor <;> rfl
+theorem acl_s24_mandatory_rejecting_assignment :
+    acl_s24_mandatory false false = false := rfl
+
+/- Reviewed on 2026-12-16. All four transparency criteria must hold.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa. -/
+def acl_s24_transparent (plain_language legible clearly_presented readily_available : Bool) : Bool :=
+  (plain_language && legible && clearly_presented && readily_available)
+theorem acl_s24_transparent_satisfying_assignment :
+    acl_s24_transparent true true true true = true := rfl
+theorem acl_s24_transparent_depends_on_plain_language :
+    (acl_s24_transparent false true true true = false) ∧
+      acl_s24_transparent true true true true = true := by constructor <;> rfl
+theorem acl_s24_transparent_depends_on_legible :
+    (acl_s24_transparent true false true true = false) ∧
+      acl_s24_transparent true true true true = true := by constructor <;> rfl
+theorem acl_s24_transparent_depends_on_clearly_presented :
+    (acl_s24_transparent true true false true = false) ∧
+      acl_s24_transparent true true true true = true := by constructor <;> rfl
+theorem acl_s24_transparent_depends_on_readily_available :
+    (acl_s24_transparent true true true false = false) ∧
+      acl_s24_transparent true true true true = true := by constructor <;> rfl
+theorem acl_s24_transparent_rejecting_assignment :
+    acl_s24_transparent false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Lack of reasonable necessity is presumed unless the advantaged party proves otherwise.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 24 Meaning of unfair / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa. -/
+def acl_s24_necessity_presumption (advantaged_party_proves_necessity : Bool) : Bool :=
+  (!advantaged_party_proves_necessity)
+theorem acl_s24_necessity_presumption_satisfying_assignment :
+    acl_s24_necessity_presumption false = true := rfl
+theorem acl_s24_necessity_presumption_depends_on_advantaged_party_proves_necessity :
+    (acl_s24_necessity_presumption false = true) ∧
+      acl_s24_necessity_presumption true = false := by constructor <;> rfl
+theorem acl_s24_necessity_presumption_rejecting_assignment :
+    acl_s24_necessity_presumption true = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_a (one_party_only_avoids_or_limits_performance : Bool) : Bool :=
+  one_party_only_avoids_or_limits_performance
+theorem acl_s25_example_a_satisfying_assignment :
+    acl_s25_example_a true = true := rfl
+theorem acl_s25_example_a_depends_on_one_party_only_avoids_or_limits_performance :
+    (acl_s25_example_a false = false) ∧
+      acl_s25_example_a true = true := by constructor <;> rfl
+theorem acl_s25_example_a_rejecting_assignment :
+    acl_s25_example_a false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_b (one_party_only_terminates : Bool) : Bool :=
+  one_party_only_terminates
+theorem acl_s25_example_b_satisfying_assignment :
+    acl_s25_example_b true = true := rfl
+theorem acl_s25_example_b_depends_on_one_party_only_terminates :
+    (acl_s25_example_b false = false) ∧
+      acl_s25_example_b true = true := by constructor <;> rfl
+theorem acl_s25_example_b_rejecting_assignment :
+    acl_s25_example_b false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_c (one_party_only_penalised_for_breach_or_termination : Bool) : Bool :=
+  one_party_only_penalised_for_breach_or_termination
+theorem acl_s25_example_c_satisfying_assignment :
+    acl_s25_example_c true = true := rfl
+theorem acl_s25_example_c_depends_on_one_party_only_penalised_for_breach_or_termination :
+    (acl_s25_example_c false = false) ∧
+      acl_s25_example_c true = true := by constructor <;> rfl
+theorem acl_s25_example_c_rejecting_assignment :
+    acl_s25_example_c false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_d (one_party_only_varies_terms : Bool) : Bool :=
+  one_party_only_varies_terms
+theorem acl_s25_example_d_satisfying_assignment :
+    acl_s25_example_d true = true := rfl
+theorem acl_s25_example_d_depends_on_one_party_only_varies_terms :
+    (acl_s25_example_d false = false) ∧
+      acl_s25_example_d true = true := by constructor <;> rfl
+theorem acl_s25_example_d_rejecting_assignment :
+    acl_s25_example_d false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_e (one_party_only_renews_or_declines : Bool) : Bool :=
+  one_party_only_renews_or_declines
+theorem acl_s25_example_e_satisfying_assignment :
+    acl_s25_example_e true = true := rfl
+theorem acl_s25_example_e_depends_on_one_party_only_renews_or_declines :
+    (acl_s25_example_e false = false) ∧
+      acl_s25_example_e true = true := by constructor <;> rfl
+theorem acl_s25_example_e_rejecting_assignment :
+    acl_s25_example_e false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_f (upfront_price_varied_without_other_termination_right : Bool) : Bool :=
+  upfront_price_varied_without_other_termination_right
+theorem acl_s25_example_f_satisfying_assignment :
+    acl_s25_example_f true = true := rfl
+theorem acl_s25_example_f_depends_on_upfront_price_varied_without_other_termination_right :
+    (acl_s25_example_f false = false) ∧
+      acl_s25_example_f true = true := by constructor <;> rfl
+theorem acl_s25_example_f_rejecting_assignment :
+    acl_s25_example_f false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_g (unilateral_variation_of_supply_characteristics : Bool) : Bool :=
+  unilateral_variation_of_supply_characteristics
+theorem acl_s25_example_g_satisfying_assignment :
+    acl_s25_example_g true = true := rfl
+theorem acl_s25_example_g_depends_on_unilateral_variation_of_supply_characteristics :
+    (acl_s25_example_g false = false) ∧
+      acl_s25_example_g true = true := by constructor <;> rfl
+theorem acl_s25_example_g_rejecting_assignment :
+    acl_s25_example_g false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_h (unilateral_breach_determination_or_interpretation : Bool) : Bool :=
+  unilateral_breach_determination_or_interpretation
+theorem acl_s25_example_h_satisfying_assignment :
+    acl_s25_example_h true = true := rfl
+theorem acl_s25_example_h_depends_on_unilateral_breach_determination_or_interpretation :
+    (acl_s25_example_h false = false) ∧
+      acl_s25_example_h true = true := by constructor <;> rfl
+theorem acl_s25_example_h_rejecting_assignment :
+    acl_s25_example_h false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_i (limits_vicarious_liability_for_agents : Bool) : Bool :=
+  limits_vicarious_liability_for_agents
+theorem acl_s25_example_i_satisfying_assignment :
+    acl_s25_example_i true = true := rfl
+theorem acl_s25_example_i_depends_on_limits_vicarious_liability_for_agents :
+    (acl_s25_example_i false = false) ∧
+      acl_s25_example_i true = true := by constructor <;> rfl
+theorem acl_s25_example_i_rejecting_assignment :
+    acl_s25_example_i false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_j (assignment_to_other_party_detriment_without_consent : Bool) : Bool :=
+  assignment_to_other_party_detriment_without_consent
+theorem acl_s25_example_j_satisfying_assignment :
+    acl_s25_example_j true = true := rfl
+theorem acl_s25_example_j_depends_on_assignment_to_other_party_detriment_without_consent :
+    (acl_s25_example_j false = false) ∧
+      acl_s25_example_j true = true := by constructor <;> rfl
+theorem acl_s25_example_j_rejecting_assignment :
+    acl_s25_example_j false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_k (limits_right_to_sue : Bool) : Bool :=
+  limits_right_to_sue
+theorem acl_s25_example_k_satisfying_assignment :
+    acl_s25_example_k true = true := rfl
+theorem acl_s25_example_k_depends_on_limits_right_to_sue :
+    (acl_s25_example_k false = false) ∧
+      acl_s25_example_k true = true := by constructor <;> rfl
+theorem acl_s25_example_k_rejecting_assignment :
+    acl_s25_example_k false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_l (limits_evidence_in_proceedings : Bool) : Bool :=
+  limits_evidence_in_proceedings
+theorem acl_s25_example_l_satisfying_assignment :
+    acl_s25_example_l true = true := rfl
+theorem acl_s25_example_l_depends_on_limits_evidence_in_proceedings :
+    (acl_s25_example_l false = false) ∧
+      acl_s25_example_l true = true := by constructor <;> rfl
+theorem acl_s25_example_l_rejecting_assignment :
+    acl_s25_example_l false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_m (imposes_evidential_burden_on_one_party : Bool) : Bool :=
+  imposes_evidential_burden_on_one_party
+theorem acl_s25_example_m_satisfying_assignment :
+    acl_s25_example_m true = true := rfl
+theorem acl_s25_example_m_depends_on_imposes_evidential_burden_on_one_party :
+    (acl_s25_example_m false = false) ∧
+      acl_s25_example_m true = true := by constructor <;> rfl
+theorem acl_s25_example_m_rejecting_assignment :
+    acl_s25_example_m false = false := rfl
+
+/- Reviewed on 2026-12-16. Illustrative category only, subject to the unfairness test in section 24.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 25 Examples of unfair terms.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2. -/
+def acl_s25_example_n (prescribed_kind_or_effect : Bool) : Bool :=
+  prescribed_kind_or_effect
+theorem acl_s25_example_n_satisfying_assignment :
+    acl_s25_example_n true = true := rfl
+theorem acl_s25_example_n_depends_on_prescribed_kind_or_effect :
+    (acl_s25_example_n false = false) ∧
+      acl_s25_example_n true = true := by constructor <;> rfl
+theorem acl_s25_example_n_rejecting_assignment :
+    acl_s25_example_n false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 23 does not apply to the extent of a listed exclusion, including inclusion that causes other terms to be included or required by regulating law.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 26 Terms that define main subject matter of consumer contracts or small business contracts etc. are unaffected / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c017bf919048973c2f9f95c6132e0e481973b8b8f2fd75acc7bfb6155bd451d3. -/
+def acl_s26_exempt (main_subject upfront_price required_or_expressly_permitted included_by_regulating_law inclusion_causes_other_terms_by_regulating_law : Bool) : Bool :=
+  (main_subject || upfront_price || required_or_expressly_permitted || included_by_regulating_law || inclusion_causes_other_terms_by_regulating_law)
+theorem acl_s26_exempt_satisfying_assignment :
+    acl_s26_exempt false false false false true = true := rfl
+theorem acl_s26_exempt_depends_on_main_subject :
+    (acl_s26_exempt false false false false false = false) ∧
+      acl_s26_exempt true false false false false = true := by constructor <;> rfl
+theorem acl_s26_exempt_depends_on_upfront_price :
+    (acl_s26_exempt false false false false false = false) ∧
+      acl_s26_exempt false true false false false = true := by constructor <;> rfl
+theorem acl_s26_exempt_depends_on_required_or_expressly_permitted :
+    (acl_s26_exempt false false false false false = false) ∧
+      acl_s26_exempt false false true false false = true := by constructor <;> rfl
+theorem acl_s26_exempt_depends_on_included_by_regulating_law :
+    (acl_s26_exempt false false false false false = false) ∧
+      acl_s26_exempt false false false true false = true := by constructor <;> rfl
+theorem acl_s26_exempt_depends_on_inclusion_causes_other_terms_by_regulating_law :
+    (acl_s26_exempt false false false false false = false) ∧
+      acl_s26_exempt false false false false true = true := by constructor <;> rfl
+theorem acl_s26_exempt_rejecting_assignment :
+    acl_s26_exempt false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Upfront price is disclosed consideration for the supply, sale or grant, excluding other contingent consideration.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 26 Terms that define main subject matter of consumer contracts or small business contracts etc. are unaffected / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c017bf919048973c2f9f95c6132e0e481973b8b8f2fd75acc7bfb6155bd451d3. -/
+def acl_s26_upfront (consideration_for_supply_sale_grant disclosed_by_entry other_contingent_consideration : Bool) : Bool :=
+  (consideration_for_supply_sale_grant && disclosed_by_entry && (!other_contingent_consideration))
+theorem acl_s26_upfront_satisfying_assignment :
+    acl_s26_upfront true true false = true := rfl
+theorem acl_s26_upfront_depends_on_consideration_for_supply_sale_grant :
+    (acl_s26_upfront false true false = false) ∧
+      acl_s26_upfront true true false = true := by constructor <;> rfl
+theorem acl_s26_upfront_depends_on_disclosed_by_entry :
+    (acl_s26_upfront true false false = false) ∧
+      acl_s26_upfront true true false = true := by constructor <;> rfl
+theorem acl_s26_upfront_depends_on_other_contingent_consideration :
+    (acl_s26_upfront true true false = true) ∧
+      acl_s26_upfront true true true = false := by constructor <;> rfl
+theorem acl_s26_upfront_rejecting_assignment :
+    acl_s26_upfront false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An allegation in proceedings creates the standard form presumption unless another party proves otherwise.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 27 Standard form contracts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6. -/
+def acl_s27_presumption (alleged_in_proceeding contrary_proven : Bool) : Bool :=
+  (alleged_in_proceeding && (!contrary_proven))
+theorem acl_s27_presumption_satisfying_assignment :
+    acl_s27_presumption true false = true := rfl
+theorem acl_s27_presumption_depends_on_alleged_in_proceeding :
+    (acl_s27_presumption false false = false) ∧
+      acl_s27_presumption true false = true := by constructor <;> rfl
+theorem acl_s27_presumption_depends_on_contrary_proven :
+    (acl_s27_presumption true false = true) ∧
+      acl_s27_presumption true true = false := by constructor <;> rfl
+theorem acl_s27_presumption_rejecting_assignment :
+    acl_s27_presumption false false = false := rfl
+
+/- Reviewed on 2026-12-16. The court must consider all listed factors, including prescribed matters, and may consider other relevant matters.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 27 Standard form contracts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6. -/
+def acl_s27_mandatory (bargaining_power_considered similar_contracts_and_number_considered prepared_before_discussion_considered accept_reject_considered negotiation_considered specific_characteristics_considered prescribed_matters_considered : Bool) : Bool :=
+  (bargaining_power_considered && similar_contracts_and_number_considered && prepared_before_discussion_considered && accept_reject_considered && negotiation_considered && specific_characteristics_considered && prescribed_matters_considered)
+theorem acl_s27_mandatory_satisfying_assignment :
+    acl_s27_mandatory true true true true true true true = true := rfl
+theorem acl_s27_mandatory_depends_on_bargaining_power_considered :
+    (acl_s27_mandatory false true true true true true true = false) ∧
+      acl_s27_mandatory true true true true true true true = true := by constructor <;> rfl
+theorem acl_s27_mandatory_depends_on_similar_contracts_and_number_considered :
+    (acl_s27_mandatory true false true true true true true = false) ∧
+      acl_s27_mandatory true true true true true true true = true := by constructor <;> rfl
+theorem acl_s27_mandatory_depends_on_prepared_before_discussion_considered :
+    (acl_s27_mandatory true true false true true true true = false) ∧
+      acl_s27_mandatory true true true true true true true = true := by constructor <;> rfl
+theorem acl_s27_mandatory_depends_on_accept_reject_considered :
+    (acl_s27_mandatory true true true false true true true = false) ∧
+      acl_s27_mandatory true true true true true true true = true := by constructor <;> rfl
+theorem acl_s27_mandatory_depends_on_negotiation_considered :
+    (acl_s27_mandatory true true true true false true true = false) ∧
+      acl_s27_mandatory true true true true true true true = true := by constructor <;> rfl
+theorem acl_s27_mandatory_depends_on_specific_characteristics_considered :
+    (acl_s27_mandatory true true true true true false true = false) ∧
+      acl_s27_mandatory true true true true true true true = true := by constructor <;> rfl
+theorem acl_s27_mandatory_depends_on_prescribed_matters_considered :
+    (acl_s27_mandatory true true true true true true false = false) ∧
+      acl_s27_mandatory true true true true true true true = true := by constructor <;> rfl
+theorem acl_s27_mandatory_rejecting_assignment :
+    acl_s27_mandatory false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. These opportunities do not prevent a finding of standard form; this rule does not itself establish standard form.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 27 Standard form contracts / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 973049a924b9ba41882bc2d697f7f2564ab0ee8765f3db5eec66f8f8db20ebe6. -/
+def acl_s27_despite (minor_negotiation choice_from_set_range other_contract_negotiation : Bool) : Bool :=
+  (minor_negotiation || choice_from_set_range || other_contract_negotiation)
+theorem acl_s27_despite_satisfying_assignment :
+    acl_s27_despite false false true = true := rfl
+theorem acl_s27_despite_depends_on_minor_negotiation :
+    (acl_s27_despite false false false = false) ∧
+      acl_s27_despite true false false = true := by constructor <;> rfl
+theorem acl_s27_despite_depends_on_choice_from_set_range :
+    (acl_s27_despite false false false = false) ∧
+      acl_s27_despite false true false = true := by constructor <;> rfl
+theorem acl_s27_despite_depends_on_other_contract_negotiation :
+    (acl_s27_despite false false false = false) ∧
+      acl_s27_despite false false true = true := by constructor <;> rfl
+theorem acl_s27_despite_rejecting_assignment :
+    acl_s27_despite false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Part excludes marine salvage or towage, ship charterparties and contracts for carriage of goods by ship.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b. -/
+def acl_s28_maritime (marine_salvage_or_towage ship_charterparty carriage_by_ship : Bool) : Bool :=
+  (marine_salvage_or_towage || ship_charterparty || carriage_by_ship)
+theorem acl_s28_maritime_satisfying_assignment :
+    acl_s28_maritime false false true = true := rfl
+theorem acl_s28_maritime_depends_on_marine_salvage_or_towage :
+    (acl_s28_maritime false false false = false) ∧
+      acl_s28_maritime true false false = true := by constructor <;> rfl
+theorem acl_s28_maritime_depends_on_ship_charterparty :
+    (acl_s28_maritime false false false = false) ∧
+      acl_s28_maritime false true false = true := by constructor <;> rfl
+theorem acl_s28_maritime_depends_on_carriage_by_ship :
+    (acl_s28_maritime false false false = false) ∧
+      acl_s28_maritime false false true = true := by constructor <;> rfl
+theorem acl_s28_maritime_rejecting_assignment :
+    acl_s28_maritime false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Carriage by ship includes contracts covered by a sea carriage document under the amended Hague Rules.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b. -/
+def acl_s28_sea_document (covered_sea_carriage_document : Bool) : Bool :=
+  covered_sea_carriage_document
+theorem acl_s28_sea_document_satisfying_assignment :
+    acl_s28_sea_document true = true := rfl
+theorem acl_s28_sea_document_depends_on_covered_sea_carriage_document :
+    (acl_s28_sea_document false = false) ∧
+      acl_s28_sea_document true = true := by constructor <;> rfl
+theorem acl_s28_sea_document_rejecting_assignment :
+    acl_s28_sea_document false = false := rfl
+
+/- Reviewed on 2026-12-16. The Part excludes constitutions within the Corporations Act definition.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b. -/
+def acl_s28_constitution (constitution_of_company_or_scheme_or_body : Bool) : Bool :=
+  constitution_of_company_or_scheme_or_body
+theorem acl_s28_constitution_satisfying_assignment :
+    acl_s28_constitution true = true := rfl
+theorem acl_s28_constitution_depends_on_constitution_of_company_or_scheme_or_body :
+    (acl_s28_constitution false = false) ∧
+      acl_s28_constitution true = true := by constructor <;> rfl
+theorem acl_s28_constitution_rejecting_assignment :
+    acl_s28_constitution false = false := rfl
+
+/- Reviewed on 2026-12-16. The Part excludes a small business contract to which a prescribed law applies.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b. -/
+def acl_s28_prescribed (small_business_contract prescribed_law_applies : Bool) : Bool :=
+  (small_business_contract && prescribed_law_applies)
+theorem acl_s28_prescribed_satisfying_assignment :
+    acl_s28_prescribed true true = true := rfl
+theorem acl_s28_prescribed_depends_on_small_business_contract :
+    (acl_s28_prescribed false true = false) ∧
+      acl_s28_prescribed true true = true := by constructor <;> rfl
+theorem acl_s28_prescribed_depends_on_prescribed_law_applies :
+    (acl_s28_prescribed true false = false) ∧
+      acl_s28_prescribed true true = true := by constructor <;> rfl
+theorem acl_s28_prescribed_rejecting_assignment :
+    acl_s28_prescribed false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Part excludes contracts establishing, containing or incorporating rules of an approved payment or settlement system or made in the course of or for its operation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 28 Contracts to which this Part does not apply / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b. -/
+def acl_s28_payment (rules_of_approved_system made_for_or_in_course_of_operating_approved_system : Bool) : Bool :=
+  (rules_of_approved_system || made_for_or_in_course_of_operating_approved_system)
+theorem acl_s28_payment_satisfying_assignment :
+    acl_s28_payment false true = true := rfl
+theorem acl_s28_payment_depends_on_rules_of_approved_system :
+    (acl_s28_payment false false = false) ∧
+      acl_s28_payment true false = true := by constructor <;> rfl
+theorem acl_s28_payment_depends_on_made_for_or_in_course_of_operating_approved_system :
+    (acl_s28_payment false false = false) ∧
+      acl_s28_payment false true = true := by constructor <;> rfl
+theorem acl_s28_payment_rejecting_assignment :
+    acl_s28_payment false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraph (6)(b) excludes supplies not for consideration only if they are also not taxable under section 72-5. Other turnover exclusions operate separately.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa. -/
+def acl_s23_not_consideration_exclusion (not_for_consideration not_taxable_section_72_5 : Bool) : Bool :=
+  (not_for_consideration && not_taxable_section_72_5)
+theorem acl_s23_not_consideration_exclusion_satisfying_assignment :
+    acl_s23_not_consideration_exclusion true true = true := rfl
+theorem acl_s23_not_consideration_exclusion_depends_on_not_for_consideration :
+    (acl_s23_not_consideration_exclusion false true = false) ∧
+      acl_s23_not_consideration_exclusion true true = true := by constructor <;> rfl
+theorem acl_s23_not_consideration_exclusion_depends_on_not_taxable_section_72_5 :
+    (acl_s23_not_consideration_exclusion true false = false) ∧
+      acl_s23_not_consideration_exclusion true true = true := by constructor <;> rfl
+theorem acl_s23_not_consideration_exclusion_rejecting_assignment :
+    acl_s23_not_consideration_exclusion false false = false := rfl
+
 def competition_consumer_act_acl_section18_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -1866,5 +2604,485 @@ theorem acl_s65_exclusion_input_assignments_are_distinct : (booleanAssignments 4
 theorem acl_s65_exclusion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem acl_s65_exclusion_truth_table_true_count : booleanTrueCount acl_s65_exclusion_truth_table = 7 := by decide
 theorem acl_s65_exclusion_truth_table_false_count : booleanFalseCount acl_s65_exclusion_truth_table = 9 := by decide
+
+def acl_s23_void_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unfair, standard_form] =>
+        acl_s23_void unfair standard_form
+    | _ => false)
+theorem acl_s23_void_truth_table_row_count : acl_s23_void_truth_table.length = 4 := by simp [acl_s23_void_truth_table, booleanAssignments_length]
+theorem acl_s23_void_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s23_void_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s23_void_truth_table_true_count : booleanTrueCount acl_s23_void_truth_table = 1 := by decide
+theorem acl_s23_void_truth_table_false_count : booleanFalseCount acl_s23_void_truth_table = 3 := by decide
+
+def acl_s23_continues_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [capable_without_term] =>
+        acl_s23_continues capable_without_term
+    | _ => false)
+theorem acl_s23_continues_truth_table_row_count : acl_s23_continues_truth_table.length = 2 := by simp [acl_s23_continues_truth_table, booleanAssignments_length]
+theorem acl_s23_continues_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s23_continues_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s23_continues_truth_table_true_count : booleanTrueCount acl_s23_continues_truth_table = 1 := by decide
+theorem acl_s23_continues_truth_table_false_count : booleanFalseCount acl_s23_continues_truth_table = 1 := by decide
+
+def acl_s23_make_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [makes_contract, covered_contract, standard_form, unfair, proposed_term] =>
+        acl_s23_make makes_contract covered_contract standard_form unfair proposed_term
+    | _ => false)
+theorem acl_s23_make_truth_table_row_count : acl_s23_make_truth_table.length = 32 := by simp [acl_s23_make_truth_table, booleanAssignments_length]
+theorem acl_s23_make_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s23_make_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s23_make_truth_table_true_count : booleanTrueCount acl_s23_make_truth_table = 1 := by decide
+theorem acl_s23_make_truth_table_false_count : booleanFalseCount acl_s23_make_truth_table = 31 := by decide
+
+def acl_s23_separate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [contravenes_2a, unfair, proposed_term] =>
+        acl_s23_separate contravenes_2a unfair proposed_term
+    | _ => false)
+theorem acl_s23_separate_truth_table_row_count : acl_s23_separate_truth_table.length = 8 := by simp [acl_s23_separate_truth_table, booleanAssignments_length]
+theorem acl_s23_separate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s23_separate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s23_separate_truth_table_true_count : booleanTrueCount acl_s23_separate_truth_table = 1 := by decide
+theorem acl_s23_separate_truth_table_false_count : booleanFalseCount acl_s23_separate_truth_table = 7 := by decide
+
+def acl_s23_rely_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [applies_or_relies_or_purports, covered_contract, standard_form, unfair] =>
+        acl_s23_rely applies_or_relies_or_purports covered_contract standard_form unfair
+    | _ => false)
+theorem acl_s23_rely_truth_table_row_count : acl_s23_rely_truth_table.length = 16 := by simp [acl_s23_rely_truth_table, booleanAssignments_length]
+theorem acl_s23_rely_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s23_rely_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s23_rely_truth_table_true_count : booleanTrueCount acl_s23_rely_truth_table = 1 := by decide
+theorem acl_s23_rely_truth_table_false_count : booleanFalseCount acl_s23_rely_truth_table = 15 := by decide
+
+def acl_s23_consumer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supply_goods_services_or_land, individual, predominantly_personal_domestic_household] =>
+        acl_s23_consumer supply_goods_services_or_land individual predominantly_personal_domestic_household
+    | _ => false)
+theorem acl_s23_consumer_truth_table_row_count : acl_s23_consumer_truth_table.length = 8 := by simp [acl_s23_consumer_truth_table, booleanAssignments_length]
+theorem acl_s23_consumer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s23_consumer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s23_consumer_truth_table_true_count : booleanTrueCount acl_s23_consumer_truth_table = 1 := by decide
+theorem acl_s23_consumer_truth_table_false_count : booleanFalseCount acl_s23_consumer_truth_table = 7 := by decide
+
+def acl_s23_small_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supply_goods_services_or_land, business_and_under_employee_limit, under_turnover_limit] =>
+        acl_s23_small supply_goods_services_or_land business_and_under_employee_limit under_turnover_limit
+    | _ => false)
+theorem acl_s23_small_truth_table_row_count : acl_s23_small_truth_table.length = 8 := by simp [acl_s23_small_truth_table, booleanAssignments_length]
+theorem acl_s23_small_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s23_small_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s23_small_truth_table_true_count : booleanTrueCount acl_s23_small_truth_table = 3 := by decide
+theorem acl_s23_small_truth_table_false_count : booleanFalseCount acl_s23_small_truth_table = 5 := by decide
+
+def acl_s23_employee_route_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [in_business, under_employee_limit] =>
+        acl_s23_employee_route in_business under_employee_limit
+    | _ => false)
+theorem acl_s23_employee_route_truth_table_row_count : acl_s23_employee_route_truth_table.length = 4 := by simp [acl_s23_employee_route_truth_table, booleanAssignments_length]
+theorem acl_s23_employee_route_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s23_employee_route_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s23_employee_route_truth_table_true_count : booleanTrueCount acl_s23_employee_route_truth_table = 1 := by decide
+theorem acl_s23_employee_route_truth_table_false_count : booleanFalseCount acl_s23_employee_route_truth_table = 3 := by decide
+
+def acl_s23_casual_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [casual, regular_and_systematic] =>
+        acl_s23_casual casual regular_and_systematic
+    | _ => false)
+theorem acl_s23_casual_truth_table_row_count : acl_s23_casual_truth_table.length = 4 := by simp [acl_s23_casual_truth_table, booleanAssignments_length]
+theorem acl_s23_casual_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s23_casual_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s23_casual_truth_table_true_count : booleanTrueCount acl_s23_casual_truth_table = 3 := by decide
+theorem acl_s23_casual_truth_table_false_count : booleanFalseCount acl_s23_casual_truth_table = 1 := by decide
+
+def acl_s23_fraction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [part_time] =>
+        acl_s23_fraction part_time
+    | _ => false)
+theorem acl_s23_fraction_truth_table_row_count : acl_s23_fraction_truth_table.length = 2 := by simp [acl_s23_fraction_truth_table, booleanAssignments_length]
+theorem acl_s23_fraction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s23_fraction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s23_fraction_truth_table_true_count : booleanTrueCount acl_s23_fraction_truth_table = 1 := by decide
+theorem acl_s23_fraction_truth_table_false_count : booleanFalseCount acl_s23_fraction_truth_table = 1 := by decide
+
+def acl_s23_turnover_supply_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [input_taxed, for_consideration, taxable_section_72_5, enterprise_connected, indirect_tax_zone_connected] =>
+        acl_s23_turnover_supply input_taxed for_consideration taxable_section_72_5 enterprise_connected indirect_tax_zone_connected
+    | _ => false)
+theorem acl_s23_turnover_supply_truth_table_row_count : acl_s23_turnover_supply_truth_table.length = 32 := by simp [acl_s23_turnover_supply_truth_table, booleanAssignments_length]
+theorem acl_s23_turnover_supply_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s23_turnover_supply_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s23_turnover_supply_truth_table_true_count : booleanTrueCount acl_s23_turnover_supply_truth_table = 3 := by decide
+theorem acl_s23_turnover_supply_truth_table_false_count : booleanFalseCount acl_s23_turnover_supply_truth_table = 29 := by decide
+
+def acl_s24_unfair_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [significant_imbalance, reasonably_necessary, detriment_if_applied] =>
+        acl_s24_unfair significant_imbalance reasonably_necessary detriment_if_applied
+    | _ => false)
+theorem acl_s24_unfair_truth_table_row_count : acl_s24_unfair_truth_table.length = 8 := by simp [acl_s24_unfair_truth_table, booleanAssignments_length]
+theorem acl_s24_unfair_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s24_unfair_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s24_unfair_truth_table_true_count : booleanTrueCount acl_s24_unfair_truth_table = 1 := by decide
+theorem acl_s24_unfair_truth_table_false_count : booleanFalseCount acl_s24_unfair_truth_table = 7 := by decide
+
+def acl_s24_mandatory_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transparency_considered, whole_contract_considered] =>
+        acl_s24_mandatory transparency_considered whole_contract_considered
+    | _ => false)
+theorem acl_s24_mandatory_truth_table_row_count : acl_s24_mandatory_truth_table.length = 4 := by simp [acl_s24_mandatory_truth_table, booleanAssignments_length]
+theorem acl_s24_mandatory_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s24_mandatory_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s24_mandatory_truth_table_true_count : booleanTrueCount acl_s24_mandatory_truth_table = 1 := by decide
+theorem acl_s24_mandatory_truth_table_false_count : booleanFalseCount acl_s24_mandatory_truth_table = 3 := by decide
+
+def acl_s24_transparent_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [plain_language, legible, clearly_presented, readily_available] =>
+        acl_s24_transparent plain_language legible clearly_presented readily_available
+    | _ => false)
+theorem acl_s24_transparent_truth_table_row_count : acl_s24_transparent_truth_table.length = 16 := by simp [acl_s24_transparent_truth_table, booleanAssignments_length]
+theorem acl_s24_transparent_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s24_transparent_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s24_transparent_truth_table_true_count : booleanTrueCount acl_s24_transparent_truth_table = 1 := by decide
+theorem acl_s24_transparent_truth_table_false_count : booleanFalseCount acl_s24_transparent_truth_table = 15 := by decide
+
+def acl_s24_necessity_presumption_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [advantaged_party_proves_necessity] =>
+        acl_s24_necessity_presumption advantaged_party_proves_necessity
+    | _ => false)
+theorem acl_s24_necessity_presumption_truth_table_row_count : acl_s24_necessity_presumption_truth_table.length = 2 := by simp [acl_s24_necessity_presumption_truth_table, booleanAssignments_length]
+theorem acl_s24_necessity_presumption_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s24_necessity_presumption_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s24_necessity_presumption_truth_table_true_count : booleanTrueCount acl_s24_necessity_presumption_truth_table = 1 := by decide
+theorem acl_s24_necessity_presumption_truth_table_false_count : booleanFalseCount acl_s24_necessity_presumption_truth_table = 1 := by decide
+
+def acl_s25_example_a_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [one_party_only_avoids_or_limits_performance] =>
+        acl_s25_example_a one_party_only_avoids_or_limits_performance
+    | _ => false)
+theorem acl_s25_example_a_truth_table_row_count : acl_s25_example_a_truth_table.length = 2 := by simp [acl_s25_example_a_truth_table, booleanAssignments_length]
+theorem acl_s25_example_a_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_a_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_a_truth_table_true_count : booleanTrueCount acl_s25_example_a_truth_table = 1 := by decide
+theorem acl_s25_example_a_truth_table_false_count : booleanFalseCount acl_s25_example_a_truth_table = 1 := by decide
+
+def acl_s25_example_b_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [one_party_only_terminates] =>
+        acl_s25_example_b one_party_only_terminates
+    | _ => false)
+theorem acl_s25_example_b_truth_table_row_count : acl_s25_example_b_truth_table.length = 2 := by simp [acl_s25_example_b_truth_table, booleanAssignments_length]
+theorem acl_s25_example_b_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_b_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_b_truth_table_true_count : booleanTrueCount acl_s25_example_b_truth_table = 1 := by decide
+theorem acl_s25_example_b_truth_table_false_count : booleanFalseCount acl_s25_example_b_truth_table = 1 := by decide
+
+def acl_s25_example_c_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [one_party_only_penalised_for_breach_or_termination] =>
+        acl_s25_example_c one_party_only_penalised_for_breach_or_termination
+    | _ => false)
+theorem acl_s25_example_c_truth_table_row_count : acl_s25_example_c_truth_table.length = 2 := by simp [acl_s25_example_c_truth_table, booleanAssignments_length]
+theorem acl_s25_example_c_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_c_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_c_truth_table_true_count : booleanTrueCount acl_s25_example_c_truth_table = 1 := by decide
+theorem acl_s25_example_c_truth_table_false_count : booleanFalseCount acl_s25_example_c_truth_table = 1 := by decide
+
+def acl_s25_example_d_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [one_party_only_varies_terms] =>
+        acl_s25_example_d one_party_only_varies_terms
+    | _ => false)
+theorem acl_s25_example_d_truth_table_row_count : acl_s25_example_d_truth_table.length = 2 := by simp [acl_s25_example_d_truth_table, booleanAssignments_length]
+theorem acl_s25_example_d_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_d_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_d_truth_table_true_count : booleanTrueCount acl_s25_example_d_truth_table = 1 := by decide
+theorem acl_s25_example_d_truth_table_false_count : booleanFalseCount acl_s25_example_d_truth_table = 1 := by decide
+
+def acl_s25_example_e_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [one_party_only_renews_or_declines] =>
+        acl_s25_example_e one_party_only_renews_or_declines
+    | _ => false)
+theorem acl_s25_example_e_truth_table_row_count : acl_s25_example_e_truth_table.length = 2 := by simp [acl_s25_example_e_truth_table, booleanAssignments_length]
+theorem acl_s25_example_e_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_e_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_e_truth_table_true_count : booleanTrueCount acl_s25_example_e_truth_table = 1 := by decide
+theorem acl_s25_example_e_truth_table_false_count : booleanFalseCount acl_s25_example_e_truth_table = 1 := by decide
+
+def acl_s25_example_f_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [upfront_price_varied_without_other_termination_right] =>
+        acl_s25_example_f upfront_price_varied_without_other_termination_right
+    | _ => false)
+theorem acl_s25_example_f_truth_table_row_count : acl_s25_example_f_truth_table.length = 2 := by simp [acl_s25_example_f_truth_table, booleanAssignments_length]
+theorem acl_s25_example_f_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_f_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_f_truth_table_true_count : booleanTrueCount acl_s25_example_f_truth_table = 1 := by decide
+theorem acl_s25_example_f_truth_table_false_count : booleanFalseCount acl_s25_example_f_truth_table = 1 := by decide
+
+def acl_s25_example_g_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [unilateral_variation_of_supply_characteristics] =>
+        acl_s25_example_g unilateral_variation_of_supply_characteristics
+    | _ => false)
+theorem acl_s25_example_g_truth_table_row_count : acl_s25_example_g_truth_table.length = 2 := by simp [acl_s25_example_g_truth_table, booleanAssignments_length]
+theorem acl_s25_example_g_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_g_truth_table_true_count : booleanTrueCount acl_s25_example_g_truth_table = 1 := by decide
+theorem acl_s25_example_g_truth_table_false_count : booleanFalseCount acl_s25_example_g_truth_table = 1 := by decide
+
+def acl_s25_example_h_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [unilateral_breach_determination_or_interpretation] =>
+        acl_s25_example_h unilateral_breach_determination_or_interpretation
+    | _ => false)
+theorem acl_s25_example_h_truth_table_row_count : acl_s25_example_h_truth_table.length = 2 := by simp [acl_s25_example_h_truth_table, booleanAssignments_length]
+theorem acl_s25_example_h_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_h_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_h_truth_table_true_count : booleanTrueCount acl_s25_example_h_truth_table = 1 := by decide
+theorem acl_s25_example_h_truth_table_false_count : booleanFalseCount acl_s25_example_h_truth_table = 1 := by decide
+
+def acl_s25_example_i_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [limits_vicarious_liability_for_agents] =>
+        acl_s25_example_i limits_vicarious_liability_for_agents
+    | _ => false)
+theorem acl_s25_example_i_truth_table_row_count : acl_s25_example_i_truth_table.length = 2 := by simp [acl_s25_example_i_truth_table, booleanAssignments_length]
+theorem acl_s25_example_i_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_i_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_i_truth_table_true_count : booleanTrueCount acl_s25_example_i_truth_table = 1 := by decide
+theorem acl_s25_example_i_truth_table_false_count : booleanFalseCount acl_s25_example_i_truth_table = 1 := by decide
+
+def acl_s25_example_j_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [assignment_to_other_party_detriment_without_consent] =>
+        acl_s25_example_j assignment_to_other_party_detriment_without_consent
+    | _ => false)
+theorem acl_s25_example_j_truth_table_row_count : acl_s25_example_j_truth_table.length = 2 := by simp [acl_s25_example_j_truth_table, booleanAssignments_length]
+theorem acl_s25_example_j_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_j_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_j_truth_table_true_count : booleanTrueCount acl_s25_example_j_truth_table = 1 := by decide
+theorem acl_s25_example_j_truth_table_false_count : booleanFalseCount acl_s25_example_j_truth_table = 1 := by decide
+
+def acl_s25_example_k_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [limits_right_to_sue] =>
+        acl_s25_example_k limits_right_to_sue
+    | _ => false)
+theorem acl_s25_example_k_truth_table_row_count : acl_s25_example_k_truth_table.length = 2 := by simp [acl_s25_example_k_truth_table, booleanAssignments_length]
+theorem acl_s25_example_k_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_k_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_k_truth_table_true_count : booleanTrueCount acl_s25_example_k_truth_table = 1 := by decide
+theorem acl_s25_example_k_truth_table_false_count : booleanFalseCount acl_s25_example_k_truth_table = 1 := by decide
+
+def acl_s25_example_l_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [limits_evidence_in_proceedings] =>
+        acl_s25_example_l limits_evidence_in_proceedings
+    | _ => false)
+theorem acl_s25_example_l_truth_table_row_count : acl_s25_example_l_truth_table.length = 2 := by simp [acl_s25_example_l_truth_table, booleanAssignments_length]
+theorem acl_s25_example_l_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_l_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_l_truth_table_true_count : booleanTrueCount acl_s25_example_l_truth_table = 1 := by decide
+theorem acl_s25_example_l_truth_table_false_count : booleanFalseCount acl_s25_example_l_truth_table = 1 := by decide
+
+def acl_s25_example_m_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [imposes_evidential_burden_on_one_party] =>
+        acl_s25_example_m imposes_evidential_burden_on_one_party
+    | _ => false)
+theorem acl_s25_example_m_truth_table_row_count : acl_s25_example_m_truth_table.length = 2 := by simp [acl_s25_example_m_truth_table, booleanAssignments_length]
+theorem acl_s25_example_m_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_m_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_m_truth_table_true_count : booleanTrueCount acl_s25_example_m_truth_table = 1 := by decide
+theorem acl_s25_example_m_truth_table_false_count : booleanFalseCount acl_s25_example_m_truth_table = 1 := by decide
+
+def acl_s25_example_n_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribed_kind_or_effect] =>
+        acl_s25_example_n prescribed_kind_or_effect
+    | _ => false)
+theorem acl_s25_example_n_truth_table_row_count : acl_s25_example_n_truth_table.length = 2 := by simp [acl_s25_example_n_truth_table, booleanAssignments_length]
+theorem acl_s25_example_n_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s25_example_n_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s25_example_n_truth_table_true_count : booleanTrueCount acl_s25_example_n_truth_table = 1 := by decide
+theorem acl_s25_example_n_truth_table_false_count : booleanFalseCount acl_s25_example_n_truth_table = 1 := by decide
+
+def acl_s26_exempt_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [main_subject, upfront_price, required_or_expressly_permitted, included_by_regulating_law, inclusion_causes_other_terms_by_regulating_law] =>
+        acl_s26_exempt main_subject upfront_price required_or_expressly_permitted included_by_regulating_law inclusion_causes_other_terms_by_regulating_law
+    | _ => false)
+theorem acl_s26_exempt_truth_table_row_count : acl_s26_exempt_truth_table.length = 32 := by simp [acl_s26_exempt_truth_table, booleanAssignments_length]
+theorem acl_s26_exempt_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s26_exempt_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s26_exempt_truth_table_true_count : booleanTrueCount acl_s26_exempt_truth_table = 31 := by decide
+theorem acl_s26_exempt_truth_table_false_count : booleanFalseCount acl_s26_exempt_truth_table = 1 := by decide
+
+def acl_s26_upfront_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consideration_for_supply_sale_grant, disclosed_by_entry, other_contingent_consideration] =>
+        acl_s26_upfront consideration_for_supply_sale_grant disclosed_by_entry other_contingent_consideration
+    | _ => false)
+theorem acl_s26_upfront_truth_table_row_count : acl_s26_upfront_truth_table.length = 8 := by simp [acl_s26_upfront_truth_table, booleanAssignments_length]
+theorem acl_s26_upfront_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s26_upfront_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s26_upfront_truth_table_true_count : booleanTrueCount acl_s26_upfront_truth_table = 1 := by decide
+theorem acl_s26_upfront_truth_table_false_count : booleanFalseCount acl_s26_upfront_truth_table = 7 := by decide
+
+def acl_s27_presumption_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [alleged_in_proceeding, contrary_proven] =>
+        acl_s27_presumption alleged_in_proceeding contrary_proven
+    | _ => false)
+theorem acl_s27_presumption_truth_table_row_count : acl_s27_presumption_truth_table.length = 4 := by simp [acl_s27_presumption_truth_table, booleanAssignments_length]
+theorem acl_s27_presumption_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s27_presumption_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s27_presumption_truth_table_true_count : booleanTrueCount acl_s27_presumption_truth_table = 1 := by decide
+theorem acl_s27_presumption_truth_table_false_count : booleanFalseCount acl_s27_presumption_truth_table = 3 := by decide
+
+def acl_s27_mandatory_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [bargaining_power_considered, similar_contracts_and_number_considered, prepared_before_discussion_considered, accept_reject_considered, negotiation_considered, specific_characteristics_considered, prescribed_matters_considered] =>
+        acl_s27_mandatory bargaining_power_considered similar_contracts_and_number_considered prepared_before_discussion_considered accept_reject_considered negotiation_considered specific_characteristics_considered prescribed_matters_considered
+    | _ => false)
+theorem acl_s27_mandatory_truth_table_row_count : acl_s27_mandatory_truth_table.length = 128 := by simp [acl_s27_mandatory_truth_table, booleanAssignments_length]
+theorem acl_s27_mandatory_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_s27_mandatory_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_s27_mandatory_truth_table_true_count : booleanTrueCount acl_s27_mandatory_truth_table = 1 := by decide
+theorem acl_s27_mandatory_truth_table_false_count : booleanFalseCount acl_s27_mandatory_truth_table = 127 := by decide
+
+def acl_s27_despite_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [minor_negotiation, choice_from_set_range, other_contract_negotiation] =>
+        acl_s27_despite minor_negotiation choice_from_set_range other_contract_negotiation
+    | _ => false)
+theorem acl_s27_despite_truth_table_row_count : acl_s27_despite_truth_table.length = 8 := by simp [acl_s27_despite_truth_table, booleanAssignments_length]
+theorem acl_s27_despite_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s27_despite_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s27_despite_truth_table_true_count : booleanTrueCount acl_s27_despite_truth_table = 7 := by decide
+theorem acl_s27_despite_truth_table_false_count : booleanFalseCount acl_s27_despite_truth_table = 1 := by decide
+
+def acl_s28_maritime_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [marine_salvage_or_towage, ship_charterparty, carriage_by_ship] =>
+        acl_s28_maritime marine_salvage_or_towage ship_charterparty carriage_by_ship
+    | _ => false)
+theorem acl_s28_maritime_truth_table_row_count : acl_s28_maritime_truth_table.length = 8 := by simp [acl_s28_maritime_truth_table, booleanAssignments_length]
+theorem acl_s28_maritime_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s28_maritime_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s28_maritime_truth_table_true_count : booleanTrueCount acl_s28_maritime_truth_table = 7 := by decide
+theorem acl_s28_maritime_truth_table_false_count : booleanFalseCount acl_s28_maritime_truth_table = 1 := by decide
+
+def acl_s28_sea_document_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [covered_sea_carriage_document] =>
+        acl_s28_sea_document covered_sea_carriage_document
+    | _ => false)
+theorem acl_s28_sea_document_truth_table_row_count : acl_s28_sea_document_truth_table.length = 2 := by simp [acl_s28_sea_document_truth_table, booleanAssignments_length]
+theorem acl_s28_sea_document_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s28_sea_document_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s28_sea_document_truth_table_true_count : booleanTrueCount acl_s28_sea_document_truth_table = 1 := by decide
+theorem acl_s28_sea_document_truth_table_false_count : booleanFalseCount acl_s28_sea_document_truth_table = 1 := by decide
+
+def acl_s28_constitution_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [constitution_of_company_or_scheme_or_body] =>
+        acl_s28_constitution constitution_of_company_or_scheme_or_body
+    | _ => false)
+theorem acl_s28_constitution_truth_table_row_count : acl_s28_constitution_truth_table.length = 2 := by simp [acl_s28_constitution_truth_table, booleanAssignments_length]
+theorem acl_s28_constitution_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s28_constitution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s28_constitution_truth_table_true_count : booleanTrueCount acl_s28_constitution_truth_table = 1 := by decide
+theorem acl_s28_constitution_truth_table_false_count : booleanFalseCount acl_s28_constitution_truth_table = 1 := by decide
+
+def acl_s28_prescribed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [small_business_contract, prescribed_law_applies] =>
+        acl_s28_prescribed small_business_contract prescribed_law_applies
+    | _ => false)
+theorem acl_s28_prescribed_truth_table_row_count : acl_s28_prescribed_truth_table.length = 4 := by simp [acl_s28_prescribed_truth_table, booleanAssignments_length]
+theorem acl_s28_prescribed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s28_prescribed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s28_prescribed_truth_table_true_count : booleanTrueCount acl_s28_prescribed_truth_table = 1 := by decide
+theorem acl_s28_prescribed_truth_table_false_count : booleanFalseCount acl_s28_prescribed_truth_table = 3 := by decide
+
+def acl_s28_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [rules_of_approved_system, made_for_or_in_course_of_operating_approved_system] =>
+        acl_s28_payment rules_of_approved_system made_for_or_in_course_of_operating_approved_system
+    | _ => false)
+theorem acl_s28_payment_truth_table_row_count : acl_s28_payment_truth_table.length = 4 := by simp [acl_s28_payment_truth_table, booleanAssignments_length]
+theorem acl_s28_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s28_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s28_payment_truth_table_true_count : booleanTrueCount acl_s28_payment_truth_table = 3 := by decide
+theorem acl_s28_payment_truth_table_false_count : booleanFalseCount acl_s28_payment_truth_table = 1 := by decide
+
+def acl_s23_not_consideration_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [not_for_consideration, not_taxable_section_72_5] =>
+        acl_s23_not_consideration_exclusion not_for_consideration not_taxable_section_72_5
+    | _ => false)
+theorem acl_s23_not_consideration_exclusion_truth_table_row_count : acl_s23_not_consideration_exclusion_truth_table.length = 4 := by simp [acl_s23_not_consideration_exclusion_truth_table, booleanAssignments_length]
+theorem acl_s23_not_consideration_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s23_not_consideration_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s23_not_consideration_exclusion_truth_table_true_count : booleanTrueCount acl_s23_not_consideration_exclusion_truth_table = 1 := by decide
+theorem acl_s23_not_consideration_exclusion_truth_table_false_count : booleanFalseCount acl_s23_not_consideration_exclusion_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

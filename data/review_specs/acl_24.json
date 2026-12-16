@@ -1,0 +1,138 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "24",
+  "provision_key": "v3:f222c5c835d11b48f9778844d0ddbb9c3b6a1d5e1c98b000e0a3abb1c98d3781",
+  "provision_sha256": "c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "24": {
+      "start": 0,
+      "end": 1150,
+      "sha256": "c980eddce0d3be40a0131db09814c9869d590317d3856f326edb12ab852bdbaa"
+    },
+    "24(1)": {
+      "start": 21,
+      "end": 455,
+      "sha256": "3db5e560022494177452930ac272e23f1e2bdb4af785df8c413598cf95e9fcde"
+    },
+    "24(2)": {
+      "start": 456,
+      "end": 721,
+      "sha256": "5d101980264e64b8b731c50e7e990e05c692ced088c55d28a64a7b7ea8d8d9f1"
+    },
+    "24(3)": {
+      "start": 722,
+      "end": 912,
+      "sha256": "000b112480aa89dfc429b0b7443eb9b918f10cd073a2b79689f6f39ae7a21990"
+    },
+    "24(4)": {
+      "start": 913,
+      "end": 1150,
+      "sha256": "0f8f934dc1e553714bc88e7a17ea633ed73d7b191c35360a873051362f14d616"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s24_unfair",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "significant_imbalance",
+        "reasonably_necessary",
+        "detriment_if_applied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "significant_imbalance"
+          },
+          {
+            "not": {
+              "var": "reasonably_necessary"
+            }
+          },
+          {
+            "var": "detriment_if_applied"
+          }
+        ]
+      },
+      "review_note": "Unfairness requires significant imbalance, lack of reasonable necessity for legitimate interests, and detriment if applied or relied on.",
+      "passage_ids": [
+        "24(1)"
+      ]
+    },
+    {
+      "id": "acl_s24_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "transparency_considered",
+        "whole_contract_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transparency_considered"
+          },
+          {
+            "var": "whole_contract_considered"
+          }
+        ]
+      },
+      "review_note": "The court must consider transparency and the whole contract and may consider other relevant matters.",
+      "passage_ids": [
+        "24(2)"
+      ]
+    },
+    {
+      "id": "acl_s24_transparent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "plain_language",
+        "legible",
+        "clearly_presented",
+        "readily_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "plain_language"
+          },
+          {
+            "var": "legible"
+          },
+          {
+            "var": "clearly_presented"
+          },
+          {
+            "var": "readily_available"
+          }
+        ]
+      },
+      "review_note": "All four transparency criteria must hold.",
+      "passage_ids": [
+        "24(3)"
+      ]
+    },
+    {
+      "id": "acl_s24_necessity_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "advantaged_party_proves_necessity"
+      ],
+      "formula": {
+        "not": {
+          "var": "advantaged_party_proves_necessity"
+        }
+      },
+      "review_note": "Lack of reasonable necessity is presumed unless the advantaged party proves otherwise.",
+      "passage_ids": [
+        "24(4)"
+      ]
+    }
+  ]
+}

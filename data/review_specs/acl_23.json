@@ -1,0 +1,384 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "23",
+  "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+  "provision_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "23": {
+      "start": 0,
+      "end": 3220,
+      "sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa"
+    },
+    "23(1)": {
+      "start": 67,
+      "end": 213,
+      "sha256": "1601e2a5b1dd75a0573ef7777d51d07e9cabbc215a88cedf201ad72bcd0ab50d"
+    },
+    "23(2)": {
+      "start": 214,
+      "end": 315,
+      "sha256": "9fd6af8295f68293491496c06ff3c40ebcc4515136c51b240ed146241106575f"
+    },
+    "23(2A)": {
+      "start": 316,
+      "end": 701,
+      "sha256": "f95ae2baf9ca29102b0e9ce46b180d8500420e2f4956e71a4579f7eb29ab02a9"
+    },
+    "23(2B)": {
+      "start": 702,
+      "end": 868,
+      "sha256": "286d85533031a891feb6c0acd8438615ca6b85c19c49fbb7cf3056fd77d6196f"
+    },
+    "23(2C)": {
+      "start": 869,
+      "end": 1254,
+      "sha256": "6ce61561a8257734b93a69ec42089b574b30ef9dc3f3a2f7aab2c5eec1a0079f"
+    },
+    "23(3)": {
+      "start": 1255,
+      "end": 1532,
+      "sha256": "242e6a9f68197c6a9769afb46f523523efb7f4cbd35625e60feac0edc44eb40d"
+    },
+    "23(4)": {
+      "start": 1533,
+      "end": 2147,
+      "sha256": "7ce906807eb8cd1291c25c7fa99f80821d4bad7b73e75af853788899e82b3691"
+    },
+    "23(5)": {
+      "start": 2148,
+      "end": 2538,
+      "sha256": "76627f31f59231cf2048cfe301aca15bd1667bdf01da97b58210ddcfd40520e9"
+    },
+    "23(6)": {
+      "start": 2539,
+      "end": 3066,
+      "sha256": "22012514e5a1b0021e9e699a5509cb1c034b91701e7b8e0aec3cce1dbf80a377"
+    },
+    "23(7)": {
+      "start": 3067,
+      "end": 3220,
+      "sha256": "e418de9cf6998c407457d07166062243d4cdb0dbb53ac6b2f04178a6718da328"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s23_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unfair",
+        "standard_form"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unfair"
+          },
+          {
+            "var": "standard_form"
+          }
+        ]
+      },
+      "review_note": "An unfair term of a covered standard form contract is void.",
+      "passage_ids": [
+        "23(1)"
+      ]
+    },
+    {
+      "id": "acl_s23_continues",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "capable_without_term"
+      ],
+      "formula": {
+        "var": "capable_without_term"
+      },
+      "review_note": "The contract continues to bind if it can operate without the unfair term.",
+      "passage_ids": [
+        "23(2)"
+      ]
+    },
+    {
+      "id": "acl_s23_make",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "makes_contract",
+        "covered_contract",
+        "standard_form",
+        "unfair",
+        "proposed_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makes_contract"
+          },
+          {
+            "var": "covered_contract"
+          },
+          {
+            "var": "standard_form"
+          },
+          {
+            "var": "unfair"
+          },
+          {
+            "var": "proposed_term"
+          }
+        ]
+      },
+      "review_note": "Making a covered standard form contract with an unfair term proposed by the person contravenes subsection (2A).",
+      "passage_ids": [
+        "23(2A)"
+      ]
+    },
+    {
+      "id": "acl_s23_separate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "contravenes_2a",
+        "unfair",
+        "proposed_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contravenes_2a"
+          },
+          {
+            "var": "unfair"
+          },
+          {
+            "var": "proposed_term"
+          }
+        ]
+      },
+      "review_note": "A separate contravention arises for each unfair term proposed by the person.",
+      "passage_ids": [
+        "23(2B)"
+      ]
+    },
+    {
+      "id": "acl_s23_rely",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2C",
+      "boolean_inputs": [
+        "applies_or_relies_or_purports",
+        "covered_contract",
+        "standard_form",
+        "unfair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applies_or_relies_or_purports"
+          },
+          {
+            "var": "covered_contract"
+          },
+          {
+            "var": "standard_form"
+          },
+          {
+            "var": "unfair"
+          }
+        ]
+      },
+      "review_note": "Applying or relying, including purporting to do so, on an unfair term of a covered standard form contract contravenes subsection (2C).",
+      "passage_ids": [
+        "23(2C)"
+      ]
+    },
+    {
+      "id": "acl_s23_consumer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "supply_goods_services_or_land",
+        "individual",
+        "predominantly_personal_domestic_household"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply_goods_services_or_land"
+          },
+          {
+            "var": "individual"
+          },
+          {
+            "var": "predominantly_personal_domestic_household"
+          }
+        ]
+      },
+      "review_note": "Consumer contracts require an individual acquiring the goods, services or land interest wholly or predominantly for personal, domestic or household use or consumption.",
+      "passage_ids": [
+        "23(3)"
+      ]
+    },
+    {
+      "id": "acl_s23_small",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "supply_goods_services_or_land",
+        "business_and_under_employee_limit",
+        "under_turnover_limit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supply_goods_services_or_land"
+          },
+          {
+            "or": [
+              {
+                "var": "business_and_under_employee_limit"
+              },
+              {
+                "var": "under_turnover_limit"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A qualifying supply or land contract is a small business contract if at least one party satisfies the employee or turnover condition.",
+      "passage_ids": [
+        "23(4)"
+      ]
+    },
+    {
+      "id": "acl_s23_employee_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "in_business",
+        "under_employee_limit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_business"
+          },
+          {
+            "var": "under_employee_limit"
+          }
+        ]
+      },
+      "review_note": "The employee route requires contracting in the course of business and fewer than 100 employees.",
+      "passage_ids": [
+        "23(4)"
+      ]
+    },
+    {
+      "id": "acl_s23_casual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "casual",
+        "regular_and_systematic"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "casual"
+            }
+          },
+          {
+            "var": "regular_and_systematic"
+          }
+        ]
+      },
+      "review_note": "Casual employees count only if employed regularly and systematically.",
+      "passage_ids": [
+        "23(5)"
+      ]
+    },
+    {
+      "id": "acl_s23_fraction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "part_time"
+      ],
+      "formula": {
+        "var": "part_time"
+      },
+      "review_note": "Count part-time employees, including eligible casuals, as an appropriate fraction of full-time equivalent.",
+      "passage_ids": [
+        "23(5)"
+      ]
+    },
+    {
+      "id": "acl_s23_turnover_supply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "input_taxed",
+        "for_consideration",
+        "taxable_section_72_5",
+        "enterprise_connected",
+        "indirect_tax_zone_connected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "input_taxed"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "for_consideration"
+              },
+              {
+                "var": "taxable_section_72_5"
+              }
+            ]
+          },
+          {
+            "var": "enterprise_connected"
+          },
+          {
+            "var": "indirect_tax_zone_connected"
+          }
+        ]
+      },
+      "review_note": "Exclude input taxed, non-consideration (unless taxable under section 72-5), non-enterprise and non-zone supplies from turnover.",
+      "passage_ids": [
+        "23(6)"
+      ]
+    },
+    {
+      "id": "acl_s23_not_consideration_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "not_for_consideration",
+        "not_taxable_section_72_5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_for_consideration"
+          },
+          {
+            "var": "not_taxable_section_72_5"
+          }
+        ]
+      },
+      "review_note": "Paragraph (6)(b) excludes supplies not for consideration only if they are also not taxable under section 72-5. Other turnover exclusions operate separately.",
+      "passage_ids": [
+        "23(6)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "28",
+  "provision_key": "v3:fb8a3b62b6591f0bf4774dd431ba4cd092f614c881b359cc5ad3062ab0c6f466",
+  "provision_sha256": "67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "28": {
+      "start": 0,
+      "end": 1164,
+      "sha256": "67b1d6a1ced3f392af6bd541d740ec63a65675172196382fb3e7a23157f2c31b"
+    },
+    "28(1)": {
+      "start": 47,
+      "end": 209,
+      "sha256": "9c19258f23b4e8cab2831f2db0da3e6b7799c3024964298b02a7939b6b3abfd5"
+    },
+    "28(2)": {
+      "start": 210,
+      "end": 519,
+      "sha256": "ebcb7fd7b065cecc2c661a45003bd778a5bfb5c2c29d45595d207f4c55738fa7"
+    },
+    "28(3)": {
+      "start": 520,
+      "end": 714,
+      "sha256": "addbaa2a365ca7a4a3553811cdd81fb33b32dbb7876e21ef6b8bc5ab0de526e1"
+    },
+    "28(4)": {
+      "start": 715,
+      "end": 851,
+      "sha256": "3c0e7dc78aa6269354de045449a1932be2b07d248a8cfac05766009b5688b417"
+    },
+    "28(5)": {
+      "start": 852,
+      "end": 1164,
+      "sha256": "812de82867d045e7e40f5f461e3b0b94573bc935610cb68488310d138b40dc50"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s28_maritime",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "marine_salvage_or_towage",
+        "ship_charterparty",
+        "carriage_by_ship"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "marine_salvage_or_towage"
+          },
+          {
+            "var": "ship_charterparty"
+          },
+          {
+            "var": "carriage_by_ship"
+          }
+        ]
+      },
+      "review_note": "The Part excludes marine salvage or towage, ship charterparties and contracts for carriage of goods by ship.",
+      "passage_ids": [
+        "28(1)"
+      ]
+    },
+    {
+      "id": "acl_s28_sea_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "covered_sea_carriage_document"
+      ],
+      "formula": {
+        "var": "covered_sea_carriage_document"
+      },
+      "review_note": "Carriage by ship includes contracts covered by a sea carriage document under the amended Hague Rules.",
+      "passage_ids": [
+        "28(2)"
+      ]
+    },
+    {
+      "id": "acl_s28_constitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "constitution_of_company_or_scheme_or_body"
+      ],
+      "formula": {
+        "var": "constitution_of_company_or_scheme_or_body"
+      },
+      "review_note": "The Part excludes constitutions within the Corporations Act definition.",
+      "passage_ids": [
+        "28(3)"
+      ]
+    },
+    {
+      "id": "acl_s28_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "small_business_contract",
+        "prescribed_law_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "small_business_contract"
+          },
+          {
+            "var": "prescribed_law_applies"
+          }
+        ]
+      },
+      "review_note": "The Part excludes a small business contract to which a prescribed law applies.",
+      "passage_ids": [
+        "28(4)"
+      ]
+    },
+    {
+      "id": "acl_s28_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "rules_of_approved_system",
+        "made_for_or_in_course_of_operating_approved_system"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "rules_of_approved_system"
+          },
+          {
+            "var": "made_for_or_in_course_of_operating_approved_system"
+          }
+        ]
+      },
+      "review_note": "The Part excludes contracts establishing, containing or incorporating rules of an approved payment or settlement system or made in the course of or for its operation.",
+      "passage_ids": [
+        "28(5)"
+      ]
+    }
+  ]
+}

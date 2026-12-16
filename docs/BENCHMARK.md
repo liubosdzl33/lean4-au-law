@@ -155,34 +155,50 @@ Reproduce the audit with the pinned source files cached locally.
 python3 tools/audit_benchmark_evidence.py --verify-sources --verify-build
 ```
 
+## Completed local model matrix
+
+The [matrix](../reports/local_model_matrix.json) contains 14 installed model
+tags across all ten source samples. The [verified summary](../reports/local_matrix_summary.json)
+recomputes JSON validity and citation-version presence from saved responses.
+There are 160 recorded calls, including 10 seeded Qwen3 8B calls and 20
+additional DeepSeek retries. Of 140 model/source cells, 130 ended with valid
+JSON. A valid response is a structural result and does not establish legal
+accuracy. Each source uses one bounded excerpt.
+
+| Model | Valid JSON | Version in citation | Calls | Prompt tokens | Generated tokens | Request seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| deepseek-r1:7b | 0/10 | 0 | 30 | 16584 | 18255 | 206.40 |
+| finance-agent:latest | 10/10 | 4 | 10 | 5628 | 2075 | 101.79 |
+| finance-clean:latest | 10/10 | 4 | 10 | 5628 | 2075 | 97.37 |
+| gemma2:9b | 10/10 | 10 | 10 | 5760 | 1735 | 49.86 |
+| llama3.1:8b | 10/10 | 10 | 10 | 5197 | 1424 | 20.17 |
+| mistral:7b | 10/10 | 10 | 10 | 6145 | 3679 | 44.48 |
+| phi4:latest | 10/10 | 10 | 10 | 5207 | 1707 | 136.13 |
+| qwen2.5-coder:14b | 10/10 | 9 | 10 | 5628 | 1910 | 142.13 |
+| qwen2.5-coder:7b | 10/10 | 10 | 10 | 5628 | 1576 | 19.91 |
+| qwen2.5:14b | 10/10 | 7 | 10 | 5628 | 1416 | 105.58 |
+| qwen2.5:7b | 10/10 | 10 | 10 | 5628 | 1550 | 19.96 |
+| qwen3:30b-a3b-instruct-2507-q4_K_M | 10/10 | 4 | 10 | 5628 | 2075 | 96.61 |
+| qwen3:4b-instruct-2507-q4_K_M | 10/10 | 8 | 10 | 5628 | 1952 | 16.35 |
+| qwen3:8b | 10/10 | 6 | 10 | 5708 | 1579 | 20.31 |
+
+Times sum recorded request durations and include seeded calls. The matrix
+records 89,625 prompt tokens and 43,008 generated tokens. These are Ollama
+measurements, with no deduction for cached prompt tokens. Model load times
+are recorded separately in the summary. Source preparation and review are
+outside these totals.
+
+```sh
+python3 tools/summarize_local_matrix.py --check
+```
+
 ## Luna and estimate limits
 
-The current local benchmark contains one Qwen3 8B proposal sample from each of
-the ten sources, plus Qwen3 4B and Qwen3 30B A3B comparisons on the Governor-
-General Act sample. Fourteen local Ollama model tags were present on the host
-at the latest inventory. The v2 queue was stopped at its saved checkpoint after
-finding that its parser merges equal section labels across schedules. The
-current systemd sequence runs the checkpointed schedule-aware v3 proposal
-queue, then the 700-candidate Biosecurity queue, then the sequential matrix
-over installed tags. The matrix reuses the compatible Qwen3 8B baseline and
-does not download model weights. It measures bounded samples, not a full legal
-translation.
+No Luna usage readings or Luna model results are available. The last browser
+inventory found no Luna Usage page or session. To finish that comparison,
+record visible usage before and after the same ten-source run. The Codex
+shared-account [observation](../reports/codex_usage_observation_20261216.json)
+cannot attribute usage to Luna or this benchmark.
 
-No Luna usage values were measured. A fresh in-app browser inventory by 16:55
-AEDT on 16 December found no Luna Usage page or session; the only tab was a
-Google sign-in page. There are no before or after readings, reset details, or
-Luna token totals in this report, and no allowance or cost is inferred. To
-finish that comparison, record the visible Usage values before and after the
-same run.
-
-The Codex app usage tool returned a shared account window at 06:23 UTC on
-16 December. It showed 35% used over 10,080 minutes and no model identifier.
-The [observation](../reports/codex_usage_observation_20261216.json) records
-the reset timestamp. It cannot attribute usage to Luna or to this benchmark.
-
-The measured structural source pass took 13.83 seconds across ten documents;
-one-provision Qwen3 8B proposals took 20.31 seconds total, plus the source
-fetch and extraction stage. These timings estimate only this bounded
-structural and sample-proposal work. They do not estimate semantic
-formalization, validation of source-to-rule fidelity, or a national law
-corpus. Do not multiply them by a title count.
+The deterministic source pass took 13.83 seconds. These timings cover bounded
+samples and cannot estimate full statutory formalization or nationwide review.

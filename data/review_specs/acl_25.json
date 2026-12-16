@@ -1,0 +1,298 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "25",
+  "provision_key": "v3:8621a3ecc3e07523b72f31d5c848d6f32a20825d14510f2e5e72f3c279380b78",
+  "provision_sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "25": {
+      "start": 0,
+      "end": 2103,
+      "sha256": "b54f10e9c7195c7216ce0aa322aead2103de78f002c0d457dcabbdea194668e2"
+    },
+    "25(a)": {
+      "start": 176,
+      "end": 314,
+      "sha256": "ddbd1702f29ed0d7c26fafe7995ad98df3fbc78f79b5e786c84ec20e2605c311"
+    },
+    "25(b)": {
+      "start": 315,
+      "end": 433,
+      "sha256": "1654bb02e364920d0af370b3dd8eaf646a6db8e5899056316ac12e2932d03b20"
+    },
+    "25(c)": {
+      "start": 434,
+      "end": 572,
+      "sha256": "7580a34d6b97fa12701cc2a959659bdaa7d0f78376f4839ea487c4c7c2bb1822"
+    },
+    "25(d)": {
+      "start": 573,
+      "end": 699,
+      "sha256": "8ceee3db916d9abd335077a3eed8f8d2e3acdad4381107bb8a245b217fed13cc"
+    },
+    "25(e)": {
+      "start": 700,
+      "end": 827,
+      "sha256": "91ef038ee9fd2b23a00e5e2cab555c4314f155056084370cde04efb9d863b2f1"
+    },
+    "25(f)": {
+      "start": 828,
+      "end": 1010,
+      "sha256": "4518b8651e97a4815d771d4718c8c61dfbfbdb1fbbc6199b46c5d0988f017171"
+    },
+    "25(g)": {
+      "start": 1011,
+      "end": 1227,
+      "sha256": "ebb6320dc8346d3b13a0173bff701c4490e5e6518e81d992772edb07b71b7a94"
+    },
+    "25(h)": {
+      "start": 1228,
+      "end": 1389,
+      "sha256": "f747d44f7f2cd9de428065b0b4a8769b5212cc6b0d0c8cf447763a6a5ee8ce67"
+    },
+    "25(i)": {
+      "start": 1390,
+      "end": 1492,
+      "sha256": "5085c2c07fdfb077cc6ee5a7fe711ce2cdf09c16b5fadc2e1cc1118ff62e0934"
+    },
+    "25(j)": {
+      "start": 1493,
+      "end": 1653,
+      "sha256": "624fc8c4995e375d769aedda944633a8cf9dbdfe7f43fb64ff96eb5263de1a7c"
+    },
+    "25(k)": {
+      "start": 1654,
+      "end": 1748,
+      "sha256": "79ac75470dfb9e0d70b1a76ea670e69626c8510344998a98d466e8c00b5c77f3"
+    },
+    "25(l)": {
+      "start": 1749,
+      "end": 1878,
+      "sha256": "b831e1341235e5529af762c8b940005453cb570d4146293ad3a9c83d388d1bc0"
+    },
+    "25(m)": {
+      "start": 1879,
+      "end": 2010,
+      "sha256": "7b5a7c70074440aed6ec28f701f36c444ee432f57802aa5b825aea6d2f02f3a4"
+    },
+    "25(n)": {
+      "start": 2011,
+      "end": 2103,
+      "sha256": "6716db035448ee8218ab2caa8a2c2589acc88524f391956d8df815b37dd17ec7"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s25_example_a",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "one_party_only_avoids_or_limits_performance"
+      ],
+      "formula": {
+        "var": "one_party_only_avoids_or_limits_performance"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(a)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_b",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "one_party_only_terminates"
+      ],
+      "formula": {
+        "var": "one_party_only_terminates"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(b)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_c",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "one_party_only_penalised_for_breach_or_termination"
+      ],
+      "formula": {
+        "var": "one_party_only_penalised_for_breach_or_termination"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(c)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_d",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "one_party_only_varies_terms"
+      ],
+      "formula": {
+        "var": "one_party_only_varies_terms"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(d)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_e",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "one_party_only_renews_or_declines"
+      ],
+      "formula": {
+        "var": "one_party_only_renews_or_declines"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(e)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_f",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "upfront_price_varied_without_other_termination_right"
+      ],
+      "formula": {
+        "var": "upfront_price_varied_without_other_termination_right"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(f)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_g",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "unilateral_variation_of_supply_characteristics"
+      ],
+      "formula": {
+        "var": "unilateral_variation_of_supply_characteristics"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(g)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_h",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "unilateral_breach_determination_or_interpretation"
+      ],
+      "formula": {
+        "var": "unilateral_breach_determination_or_interpretation"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(h)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_i",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "limits_vicarious_liability_for_agents"
+      ],
+      "formula": {
+        "var": "limits_vicarious_liability_for_agents"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(i)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_j",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "assignment_to_other_party_detriment_without_consent"
+      ],
+      "formula": {
+        "var": "assignment_to_other_party_detriment_without_consent"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(j)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_k",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "limits_right_to_sue"
+      ],
+      "formula": {
+        "var": "limits_right_to_sue"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(k)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_l",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "limits_evidence_in_proceedings"
+      ],
+      "formula": {
+        "var": "limits_evidence_in_proceedings"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(l)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_m",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "imposes_evidential_burden_on_one_party"
+      ],
+      "formula": {
+        "var": "imposes_evidential_burden_on_one_party"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(m)"
+      ]
+    },
+    {
+      "id": "acl_s25_example_n",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "prescribed_kind_or_effect"
+      ],
+      "formula": {
+        "var": "prescribed_kind_or_effect"
+      },
+      "review_note": "Illustrative category only, subject to the unfairness test in section 24.",
+      "passage_ids": [
+        "25(n)"
+      ]
+    }
+  ]
+}

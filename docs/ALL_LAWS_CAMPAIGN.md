@@ -4,6 +4,20 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Unfair contract terms increment — 16 December 2026
+
+ACL sections 23–28 add 40 source-bound records. The ledger contains 1,805
+records across 467 title-section pairs. The generator checks 1,667 Boolean
+tables over 109,082 assignments, including 76,314 Lean rows. Passage checks
+verified 786 links across 852 passages. Eight local drafts were compared in
+28 cases. See [unfair contract terms](UNFAIR_CONTRACT_TERMS.md).
+
+# Australia-wide legislation campaign
+
+This plan turns the broad “every published law” goal into an auditable
+campaign. It does not claim that the current finite proposal services already
+cover Australia.
+
 ## Consumer guarantees increment — 16 December 2026
 
 ACL section 3 and sections 51–65 plus regulation 77A add 61 records.
@@ -49,8 +63,8 @@ in 52 cases. See [company execution](CORPORATIONS_EXECUTION.md).
 
 ## Source-heading gap audit — 16 December 2026
 
-The [gap audit](FORMALIZATION_GAP.md) matches 1,765 rules to 462 extracted
-headings across 15 pinned Commonwealth sources. Another 21,145 headings have
+The [gap audit](FORMALIZATION_GAP.md) matches 1,805 rules to 468 extracted
+headings across 16 pinned Commonwealth sources. Another 21,139 headings have
 no matching rule. A source-bound rule does not establish full heading coverage.
 The audit also exposed a legacy section 345 excerpt containing the next
 division heading. Its binding now uses the exact section text and provision key.

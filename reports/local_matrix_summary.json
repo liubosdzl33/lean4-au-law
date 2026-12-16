@@ -1,0 +1,345 @@
+{
+  "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
+  "sources": 10,
+  "models": 14,
+  "cells": 140,
+  "results": [
+    {
+      "model": "deepseek-r1:7b",
+      "samples": 10,
+      "valid_json": 0,
+      "valid_json_with_version_citation": 0,
+      "calls": 30,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 16584,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 18255,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 206404.38,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 11720874211,
+        "missing": 0
+      }
+    },
+    {
+      "model": "finance-agent:latest",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 4,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5628,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 2075,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 101785.59,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 6625323615,
+        "missing": 0
+      }
+    },
+    {
+      "model": "finance-clean:latest",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 4,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5628,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 2075,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 97370.12,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 6639946727,
+        "missing": 0
+      }
+    },
+    {
+      "model": "gemma2:9b",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 10,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5760,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1735,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 49855.75,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 18660001781,
+        "missing": 0
+      }
+    },
+    {
+      "model": "llama3.1:8b",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 10,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5197,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1424,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 20165.09,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 6196982487,
+        "missing": 0
+      }
+    },
+    {
+      "model": "mistral:7b",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 10,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 6145,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 3679,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 44476.26,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 3828024107,
+        "missing": 0
+      }
+    },
+    {
+      "model": "phi4:latest",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 10,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5207,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1707,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 136132.27,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 8821254173,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 9,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5628,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1910,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 142125.17,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 10508769379,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 10,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5628,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1576,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 19913.75,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 5453443928,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen2.5:14b",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 7,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5628,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1416,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 105581.56,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 8109851317,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen2.5:7b",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 10,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5628,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1550,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 19957.62,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 5713513013,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen3:30b-a3b-instruct-2507-q4_K_M",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 4,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5628,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 2075,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 96610.64,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 6234469606,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 8,
+      "calls": 10,
+      "seeded_calls": 0,
+      "prompt_tokens": {
+        "sum": 5628,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1952,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 16352.289999999999,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 3517782388,
+        "missing": 0
+      }
+    },
+    {
+      "model": "qwen3:8b",
+      "samples": 10,
+      "valid_json": 10,
+      "valid_json_with_version_citation": 6,
+      "calls": 10,
+      "seeded_calls": 10,
+      "prompt_tokens": {
+        "sum": 5708,
+        "missing": 0
+      },
+      "generated_tokens": {
+        "sum": 1579,
+        "missing": 0
+      },
+      "elapsed_ms": {
+        "sum": 20314.8,
+        "missing": 0
+      },
+      "load_duration_ns": {
+        "sum": 4463539494,
+        "missing": 0
+      }
+    }
+  ],
+  "limits": "JSON validity and citation presence are structural checks. Usage includes recorded retries and seeded calls; elapsed times are summed request times. Luna is not measured."
+}

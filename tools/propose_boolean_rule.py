@@ -171,7 +171,7 @@ def lean_candidate(name: str, inputs: list[str], formula: dict) -> str:
 
 
 def request_candidate(model: str, source: dict, provision: dict, focus: str, excerpt: str,
-                      task: str, feedback: str = "", *, context_label: str | None = None) -> tuple[dict, dict]:
+                      task: str, feedback: str = "", *, context_label: str | None = None) -> tuple[dict | None, dict]:
     labelled = "\n".join(f"{label}: {excerpt[start:end]}" for label, (start, end) in focus_lines(excerpt).items())
     scope = "segment" if context_label else "subsection"
     prompt = (
@@ -201,7 +201,11 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
                  "prompt_cached_tokens": result.get("prompt_eval_cached_count"),
                  "generated_tokens": result.get("eval_count"),
                  "load_duration_ns": result.get("load_duration")}
-    return json.loads(result["message"]["content"]), telemetry
+    try:
+        candidate = json.loads(result["message"]["content"])
+    except json.JSONDecodeError:
+        candidate = None
+    return candidate, telemetry
 
 
 def main() -> int:
@@ -214,6 +218,7 @@ def main() -> int:
     parser.add_argument("--task", required=True, help="precise gate to propose for review")
     parser.add_argument("--output", type=Path, required=True, help="new candidate JSON path")
     parser.add_argument("--check-lean", action="store_true")
+    parser.add_argument("--failure-report", type=Path, help="save usage for exhausted draft attempts")
     parser.add_argument("--attempts", type=int, default=3, choices=(1, 2, 3))
     args = parser.parse_args()
     if args.output.suffix != ".json":
@@ -252,6 +257,14 @@ def main() -> int:
                 attempts.append({"usage": telemetry, "validation_error": None})
                 break
         else:
+            if args.failure_report:
+                args.failure_report.parent.mkdir(parents=True, exist_ok=True)
+                args.failure_report.write_text(json.dumps({
+                    "status": "failed_validation", "model": args.model,
+                    "source_key": source["key"], "source_sha256": source["sha256"],
+                    "provision_key": provision["provision_key"], "focus": args.focus,
+                    "focus_sha256": hash_text(excerpt), "attempts": attempts,
+                }, indent=2) + "\n")
             raise ValueError(f"no valid candidate after {len(attempts)} attempts: {feedback}")
     finally:
         lock.close()

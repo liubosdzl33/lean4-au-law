@@ -53042,6 +53042,192 @@
         ]
       },
       "review_note": "Models the s 77(2) duty: whenever the CEO issues a s 77(1) revocation instrument, the CEO must give the person a copy. The truth table represents compliance with that conditional duty."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "78",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant",
+      "provision_key": "v3:aeded81c49fdb272be49699dc1bfa36a28dd0dadbe1fb692a4f97efbcb6de39f",
+      "extractor_version": 5,
+      "excerpt_sha256": "292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s78_subsection_1_plan_nominee_act_scope",
+      "boolean_inputs": [
+        "participant_may_do_act_under_this_act",
+        "act_relates_to_plan_preparation_variation_reassessment_or_replacement",
+        "act_relates_to_management_of_plan_support_funding",
+        "act_relates_to_withdrawal_under_s29a",
+        "act_is_within_plan_nominee_instrument_scope"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participant_may_do_act_under_this_act"
+          },
+          {
+            "or": [
+              {
+                "var": "act_relates_to_plan_preparation_variation_reassessment_or_replacement"
+              },
+              {
+                "var": "act_relates_to_management_of_plan_support_funding"
+              },
+              {
+                "var": "act_relates_to_withdrawal_under_s29a"
+              }
+            ]
+          },
+          {
+            "var": "act_is_within_plan_nominee_instrument_scope"
+          }
+        ]
+      },
+      "review_note": "Models s 78(1): a plan nominee may do an act the participant may do under the Act when it relates to plan preparation, variation, reassessment or replacement; funding management; or withdrawal under s 29A, except to the extent excluded by the appointment instrument. The personal-notice limit in s 78(4) is encoded separately."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "78",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant",
+      "provision_key": "v3:aeded81c49fdb272be49699dc1bfa36a28dd0dadbe1fb692a4f97efbcb6de39f",
+      "extractor_version": 5,
+      "excerpt_sha256": "292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s78_subsection_2_participant_request_route",
+      "boolean_inputs": [
+        "request_may_be_made_by_participant_under_this_act",
+        "actor_is_participant_plan_nominee",
+        "request_is_made_on_behalf_of_participant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request_may_be_made_by_participant_under_this_act"
+          },
+          {
+            "var": "actor_is_participant_plan_nominee"
+          },
+          {
+            "var": "request_is_made_on_behalf_of_participant"
+          }
+        ]
+      },
+      "review_note": "Models s 78(2): any request that a participant may make under the Act may instead be made on the participant’s behalf by the participant’s plan nominee. The request route is kept distinct from s 78(1)’s listed act categories and appointment-instrument extent."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "78",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant",
+      "provision_key": "v3:aeded81c49fdb272be49699dc1bfa36a28dd0dadbe1fb692a4f97efbcb6de39f",
+      "extractor_version": 5,
+      "excerpt_sha256": "292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s78_subsection_3_deemed_participant_effect",
+      "boolean_inputs": [
+        "nominee_act_is_done_because_of_section_78",
+        "purpose_is_under_part_5_of_this_act",
+        "act_has_effect_as_if_done_by_participant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "nominee_act_is_done_because_of_section_78"
+            }
+          },
+          {
+            "var": "purpose_is_under_part_5_of_this_act"
+          },
+          {
+            "var": "act_has_effect_as_if_done_by_participant"
+          }
+        ]
+      },
+      "review_note": "Models s 78(3): a plan-nominee act done because of this section has effect as if the participant did it for purposes of the Act other than Part 5. The Part 5 case is left outside this subsection’s effect rather than assigned the opposite effect."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "78",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant",
+      "provision_key": "v3:aeded81c49fdb272be49699dc1bfa36a28dd0dadbe1fb692a4f97efbcb6de39f",
+      "extractor_version": 5,
+      "excerpt_sha256": "292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s78_subsection_4_personal_notice_limit",
+      "boolean_inputs": [
+        "nominee_act_is_done_under_section_78_subsection_1",
+        "ceo_notice_requires_participant_to_do_act_personally"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "nominee_act_is_done_under_section_78_subsection_1"
+            }
+          },
+          {
+            "not": {
+              "var": "ceo_notice_requires_participant_to_do_act_personally"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 78(4): where the CEO has given a notice to a participant with a plan nominee, s 78(1) does not extend to an act the notice requires the participant personally to do. The rule is scoped to subsection (1), as the text states."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "78",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant",
+      "provision_key": "v3:aeded81c49fdb272be49699dc1bfa36a28dd0dadbe1fb692a4f97efbcb6de39f",
+      "extractor_version": 5,
+      "excerpt_sha256": "292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s78_subsection_5_ceo_initiated_nominee_gate",
+      "boolean_inputs": [
+        "nominee_was_appointed_on_ceo_initiative",
+        "nominee_does_the_act",
+        "act_relates_to_plan_preparation_variation_reassessment_or_replacement",
+        "act_relates_to_management_of_plan_support_funding",
+        "act_relates_to_withdrawal_under_s29a",
+        "nominee_considers_participant_not_capable_of_or_not_supported_to_do_act"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "nominee_does_the_act"
+            }
+          },
+          {
+            "not": {
+              "var": "nominee_was_appointed_on_ceo_initiative"
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "act_relates_to_plan_preparation_variation_reassessment_or_replacement"
+                },
+                {
+                  "var": "act_relates_to_management_of_plan_support_funding"
+                },
+                {
+                  "var": "act_relates_to_withdrawal_under_s29a"
+                }
+              ]
+            }
+          },
+          {
+            "var": "nominee_considers_participant_not_capable_of_or_not_supported_to_do_act"
+          }
+        ]
+      },
+      "review_note": "Models s 78(5)’s restriction on acts of a nominee appointed on the CEO’s initiative: for the listed plan, funding-management and s 29A withdrawal categories, the nominee may act only if the nominee considers the participant incapable of doing, or being supported to do, that act. This is an applicability/compliance screen; it does not impose the condition on other plan nominees or other act categories."
     }
   ]
 }

@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-16T05:00:56.559805+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "78",
+      "title": "Actions of plan nominee on behalf of participant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798",
+      "excerpt_chars": 1748,
+      "source_section_chars": 1748,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:aeded81c49fdb272be49699dc1bfa36a28dd0dadbe1fb692a4f97efbcb6de39f",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2152.01,
+      "load_duration_ns": 143407829,
+      "total_duration_ns": 2151365774,
+      "prompt_tokens": 707,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 140462000,
+      "generated_tokens": 197,
+      "eval_duration_ns": 1795852000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 78\"],\n  \"conditions\": [\"Acts relating to plan preparation, funding management, or withdrawal may be done by nominee\", \"Nominee must act within the scope of the instrument of appointment\"],\n  \"consequence\": [\"Acts by nominee have effect as if done by participant\", \"Nominee may not act if notice requires personal participation\"],\n  \"exceptions_or_limits\": [\"Nominee cannot act if CEO's notice specifies personal action required\", \"Nominee may only act if participant is not capable or supported\"],\n  \"unresolved_terms\": [\"'Not capable of doing, or being supported to do' is not defined\"],\n  \"lean_model_sketch\": \"Section 78 allows nominees to act on behalf of participants in specified matters, provided they act within the scope of their appointment and the participant's capacity.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2152.01,
+          "prompt_tokens": 707,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 140462000,
+          "generated_tokens": 197,
+          "eval_duration_ns": 1795852000,
+          "load_duration_ns": 143407829,
+          "total_duration_ns": 2151365774,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 78\"],\n  \"conditions\": [\"Acts relating to plan preparation, funding management, or withdrawal may be done by nominee\", \"Nominee must act within the scope of the instrument of appointment\"],\n  \"consequence\": [\"Acts by nominee have effect as if done by participant\", \"Nominee may not act if notice requires personal participation\"],\n  \"exceptions_or_limits\": [\"Nominee cannot act if CEO's notice specifies personal action required\", \"Nominee may only act if participant is not capable or supported\"],\n  \"unresolved_terms\": [\"'Not capable of doing, or being supported to do' is not defined\"],\n  \"lean_model_sketch\": \"Section 78 allows nominees to act on behalf of participants in specified matters, provided they act within the scope of their appointment and the participant's capacity.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 707,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 197,
+    "prompt_eval_duration_ns_total": 140462000,
+    "eval_duration_ns_total": 1795852000,
+    "model_elapsed_ms_total": 2152.01,
+    "wall_elapsed_ms": 2152.1,
+    "wall_elapsed_ms_total": 2152.1
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

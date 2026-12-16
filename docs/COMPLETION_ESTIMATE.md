@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 15:51 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 77. The ledger covers 1,094
-Commonwealth rule records across 303 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 16:05 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 78. The ledger covers 1,099
+Commonwealth rule records across 304 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,20 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 78 adds five predicates over 116 assignments for listed plan/funding
+and withdrawal acts, the separate request route, the Part 5 effect boundary,
+the personal-action notice limit, and the CEO-initiated nominee capacity gate.
+The complete 1,748-character source is pinned to C2026C00517. The Qwen3 8B
+proposal used 707 prompt and 197 generated tokens in 2.152 seconds, with 0.143
+seconds of reported model-load time. Source review restored the exact scope of
+the request and capacity rules and kept Part 5 outside subsection (3)'s deeming
+effect. The 38-job Lean build passed; the axiom audit checked 11,763 public
+theorem declarations without `sorry`, `native_decide`, or unapproved project
+axioms. The generator checks 1,025 Boolean tables over 102,406 assignments:
+1,024 Lean tables cover 69,638 rows, with 32,768 Migration Act section 46
+rows enumerated in Python. The selected nominee cases show no contradiction,
+not a law-wide consistency result. See [`NDIS_ACT_78.md`](NDIS_ACT_78.md).
 
 Section 77 adds two predicates over 20 assignments for the written-instrument
 and alternative-ground requirements for revoking an in-effect section 74(1)(b)

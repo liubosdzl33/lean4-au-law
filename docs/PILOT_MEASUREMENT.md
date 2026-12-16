@@ -58,7 +58,8 @@ Act.
 The live parser/hash command reports per-document fetch and analysis elapsed
 times. These include network variability and Poppler/ZIP work, so compare only
 as observed run measurements. The Lean build is timed separately during
-reproduction. No Luna Usage measurement is available in this environment
-because there is no signed-in Usage screen. Record visible before/after Usage
-values and elapsed time in a later benchmark run; do not infer hidden token
-totals.
+reproduction. No Luna Usage measurement is available in this environment:
+the 16 December 2026, 16:05 AEDT browser inventory had no Luna Usage page or
+session, only a Google sign-in tab. Record visible before/after Usage values
+and elapsed time if a Luna session becomes available; do not infer hidden
+token totals.

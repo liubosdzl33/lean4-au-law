@@ -24939,6 +24939,123 @@ theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_depends_on_copy_
 theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_rejecting_assignment :
     ndis_act_s77_subsection_2_copy_of_revocation_instrument true false = false := rfl
 
+/- Reviewed on 2026-12-16. Models s 78(1): a plan nominee may do an act the participant may do under the Act when it relates to plan preparation, variation, reassessment or replacement; funding management; or withdrawal under s 29A, except to the extent excluded by the appointment instrument. The personal-notice limit in s 78(4) is encoded separately.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798. -/
+def ndis_act_s78_subsection_1_plan_nominee_act_scope (participant_may_do_act_under_this_act act_relates_to_plan_preparation_variation_reassessment_or_replacement act_relates_to_management_of_plan_support_funding act_relates_to_withdrawal_under_s29a act_is_within_plan_nominee_instrument_scope : Bool) : Bool :=
+  (participant_may_do_act_under_this_act && (act_relates_to_plan_preparation_variation_reassessment_or_replacement || act_relates_to_management_of_plan_support_funding || act_relates_to_withdrawal_under_s29a) && act_is_within_plan_nominee_instrument_scope)
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_satisfying_assignment :
+    ndis_act_s78_subsection_1_plan_nominee_act_scope true false false true true = true := rfl
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_depends_on_participant_may_do_act_under_this_act :
+    (ndis_act_s78_subsection_1_plan_nominee_act_scope false false false true true = false) ∧
+      ndis_act_s78_subsection_1_plan_nominee_act_scope true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_depends_on_act_relates_to_plan_preparation_variation_reassessment_or_replacement :
+    (ndis_act_s78_subsection_1_plan_nominee_act_scope true false false false true = false) ∧
+      ndis_act_s78_subsection_1_plan_nominee_act_scope true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_depends_on_act_relates_to_management_of_plan_support_funding :
+    (ndis_act_s78_subsection_1_plan_nominee_act_scope true false false false true = false) ∧
+      ndis_act_s78_subsection_1_plan_nominee_act_scope true false true false true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_depends_on_act_relates_to_withdrawal_under_s29a :
+    (ndis_act_s78_subsection_1_plan_nominee_act_scope true false false false true = false) ∧
+      ndis_act_s78_subsection_1_plan_nominee_act_scope true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_depends_on_act_is_within_plan_nominee_instrument_scope :
+    (ndis_act_s78_subsection_1_plan_nominee_act_scope true false false true false = false) ∧
+      ndis_act_s78_subsection_1_plan_nominee_act_scope true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_rejecting_assignment :
+    ndis_act_s78_subsection_1_plan_nominee_act_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 78(2): any request that a participant may make under the Act may instead be made on the participant’s behalf by the participant’s plan nominee. The request route is kept distinct from s 78(1)’s listed act categories and appointment-instrument extent.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798. -/
+def ndis_act_s78_subsection_2_participant_request_route (request_may_be_made_by_participant_under_this_act actor_is_participant_plan_nominee request_is_made_on_behalf_of_participant : Bool) : Bool :=
+  (request_may_be_made_by_participant_under_this_act && actor_is_participant_plan_nominee && request_is_made_on_behalf_of_participant)
+theorem ndis_act_s78_subsection_2_participant_request_route_satisfying_assignment :
+    ndis_act_s78_subsection_2_participant_request_route true true true = true := rfl
+theorem ndis_act_s78_subsection_2_participant_request_route_depends_on_request_may_be_made_by_participant_under_this_act :
+    (ndis_act_s78_subsection_2_participant_request_route false true true = false) ∧
+      ndis_act_s78_subsection_2_participant_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_2_participant_request_route_depends_on_actor_is_participant_plan_nominee :
+    (ndis_act_s78_subsection_2_participant_request_route true false true = false) ∧
+      ndis_act_s78_subsection_2_participant_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_2_participant_request_route_depends_on_request_is_made_on_behalf_of_participant :
+    (ndis_act_s78_subsection_2_participant_request_route true true false = false) ∧
+      ndis_act_s78_subsection_2_participant_request_route true true true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_2_participant_request_route_rejecting_assignment :
+    ndis_act_s78_subsection_2_participant_request_route false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 78(3): a plan-nominee act done because of this section has effect as if the participant did it for purposes of the Act other than Part 5. The Part 5 case is left outside this subsection’s effect rather than assigned the opposite effect.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798. -/
+def ndis_act_s78_subsection_3_deemed_participant_effect (nominee_act_is_done_because_of_section_78 purpose_is_under_part_5_of_this_act act_has_effect_as_if_done_by_participant : Bool) : Bool :=
+  ((!nominee_act_is_done_because_of_section_78) || purpose_is_under_part_5_of_this_act || act_has_effect_as_if_done_by_participant)
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_satisfying_assignment :
+    ndis_act_s78_subsection_3_deemed_participant_effect false false false = true := rfl
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_depends_on_nominee_act_is_done_because_of_section_78 :
+    (ndis_act_s78_subsection_3_deemed_participant_effect false false false = true) ∧
+      ndis_act_s78_subsection_3_deemed_participant_effect true false false = false := by constructor <;> rfl
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_depends_on_purpose_is_under_part_5_of_this_act :
+    (ndis_act_s78_subsection_3_deemed_participant_effect true false false = false) ∧
+      ndis_act_s78_subsection_3_deemed_participant_effect true true false = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_depends_on_act_has_effect_as_if_done_by_participant :
+    (ndis_act_s78_subsection_3_deemed_participant_effect true false false = false) ∧
+      ndis_act_s78_subsection_3_deemed_participant_effect true false true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_rejecting_assignment :
+    ndis_act_s78_subsection_3_deemed_participant_effect true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 78(4): where the CEO has given a notice to a participant with a plan nominee, s 78(1) does not extend to an act the notice requires the participant personally to do. The rule is scoped to subsection (1), as the text states.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798. -/
+def ndis_act_s78_subsection_4_personal_notice_limit (nominee_act_is_done_under_section_78_subsection_1 ceo_notice_requires_participant_to_do_act_personally : Bool) : Bool :=
+  ((!nominee_act_is_done_under_section_78_subsection_1) || (!ceo_notice_requires_participant_to_do_act_personally))
+theorem ndis_act_s78_subsection_4_personal_notice_limit_satisfying_assignment :
+    ndis_act_s78_subsection_4_personal_notice_limit false false = true := rfl
+theorem ndis_act_s78_subsection_4_personal_notice_limit_depends_on_nominee_act_is_done_under_section_78_subsection_1 :
+    (ndis_act_s78_subsection_4_personal_notice_limit false true = true) ∧
+      ndis_act_s78_subsection_4_personal_notice_limit true true = false := by constructor <;> rfl
+theorem ndis_act_s78_subsection_4_personal_notice_limit_depends_on_ceo_notice_requires_participant_to_do_act_personally :
+    (ndis_act_s78_subsection_4_personal_notice_limit true false = true) ∧
+      ndis_act_s78_subsection_4_personal_notice_limit true true = false := by constructor <;> rfl
+theorem ndis_act_s78_subsection_4_personal_notice_limit_rejecting_assignment :
+    ndis_act_s78_subsection_4_personal_notice_limit true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 78(5)’s restriction on acts of a nominee appointed on the CEO’s initiative: for the listed plan, funding-management and s 29A withdrawal categories, the nominee may act only if the nominee considers the participant incapable of doing, or being supported to do, that act. This is an applicability/compliance screen; it does not impose the condition on other plan nominees or other act categories.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 78 Actions of plan nominee on behalf of participant.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798. -/
+def ndis_act_s78_subsection_5_ceo_initiated_nominee_gate (nominee_was_appointed_on_ceo_initiative nominee_does_the_act act_relates_to_plan_preparation_variation_reassessment_or_replacement act_relates_to_management_of_plan_support_funding act_relates_to_withdrawal_under_s29a nominee_considers_participant_not_capable_of_or_not_supported_to_do_act : Bool) : Bool :=
+  ((!nominee_does_the_act) || (!nominee_was_appointed_on_ceo_initiative) || (!(act_relates_to_plan_preparation_variation_reassessment_or_replacement || act_relates_to_management_of_plan_support_funding || act_relates_to_withdrawal_under_s29a)) || nominee_considers_participant_not_capable_of_or_not_supported_to_do_act)
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_satisfying_assignment :
+    ndis_act_s78_subsection_5_ceo_initiated_nominee_gate false false false false false false = true := rfl
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_depends_on_nominee_was_appointed_on_ceo_initiative :
+    (ndis_act_s78_subsection_5_ceo_initiated_nominee_gate false true false false true false = true) ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false true false = false := by constructor <;> rfl
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_depends_on_nominee_does_the_act :
+    (ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true false false false true false = true) ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false true false = false := by constructor <;> rfl
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_depends_on_act_relates_to_plan_preparation_variation_reassessment_or_replacement :
+    (ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false false false = true) ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true true false false false = false := by constructor <;> rfl
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_depends_on_act_relates_to_management_of_plan_support_funding :
+    (ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false false false = true) ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false true false false = false := by constructor <;> rfl
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_depends_on_act_relates_to_withdrawal_under_s29a :
+    (ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false false false = true) ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false true false = false := by constructor <;> rfl
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_depends_on_nominee_considers_participant_not_capable_of_or_not_supported_to_do_act :
+    (ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false true false = false) ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_rejecting_assignment :
+    ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false true false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -37174,6 +37291,66 @@ theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_input_assignment
 theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table_true_count : booleanTrueCount ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table = 3 := by decide
 theorem ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table_false_count : booleanFalseCount ndis_act_s77_subsection_2_copy_of_revocation_instrument_truth_table = 1 := by decide
+
+def ndis_act_s78_subsection_1_plan_nominee_act_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [participant_may_do_act_under_this_act, act_relates_to_plan_preparation_variation_reassessment_or_replacement, act_relates_to_management_of_plan_support_funding, act_relates_to_withdrawal_under_s29a, act_is_within_plan_nominee_instrument_scope] =>
+        ndis_act_s78_subsection_1_plan_nominee_act_scope participant_may_do_act_under_this_act act_relates_to_plan_preparation_variation_reassessment_or_replacement act_relates_to_management_of_plan_support_funding act_relates_to_withdrawal_under_s29a act_is_within_plan_nominee_instrument_scope
+    | _ => false)
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_truth_table_row_count : ndis_act_s78_subsection_1_plan_nominee_act_scope_truth_table.length = 32 := by simp [ndis_act_s78_subsection_1_plan_nominee_act_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_truth_table_true_count : booleanTrueCount ndis_act_s78_subsection_1_plan_nominee_act_scope_truth_table = 7 := by decide
+theorem ndis_act_s78_subsection_1_plan_nominee_act_scope_truth_table_false_count : booleanFalseCount ndis_act_s78_subsection_1_plan_nominee_act_scope_truth_table = 25 := by decide
+
+def ndis_act_s78_subsection_2_participant_request_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [request_may_be_made_by_participant_under_this_act, actor_is_participant_plan_nominee, request_is_made_on_behalf_of_participant] =>
+        ndis_act_s78_subsection_2_participant_request_route request_may_be_made_by_participant_under_this_act actor_is_participant_plan_nominee request_is_made_on_behalf_of_participant
+    | _ => false)
+theorem ndis_act_s78_subsection_2_participant_request_route_truth_table_row_count : ndis_act_s78_subsection_2_participant_request_route_truth_table.length = 8 := by simp [ndis_act_s78_subsection_2_participant_request_route_truth_table, booleanAssignments_length]
+theorem ndis_act_s78_subsection_2_participant_request_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s78_subsection_2_participant_request_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s78_subsection_2_participant_request_route_truth_table_true_count : booleanTrueCount ndis_act_s78_subsection_2_participant_request_route_truth_table = 1 := by decide
+theorem ndis_act_s78_subsection_2_participant_request_route_truth_table_false_count : booleanFalseCount ndis_act_s78_subsection_2_participant_request_route_truth_table = 7 := by decide
+
+def ndis_act_s78_subsection_3_deemed_participant_effect_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nominee_act_is_done_because_of_section_78, purpose_is_under_part_5_of_this_act, act_has_effect_as_if_done_by_participant] =>
+        ndis_act_s78_subsection_3_deemed_participant_effect nominee_act_is_done_because_of_section_78 purpose_is_under_part_5_of_this_act act_has_effect_as_if_done_by_participant
+    | _ => false)
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_truth_table_row_count : ndis_act_s78_subsection_3_deemed_participant_effect_truth_table.length = 8 := by simp [ndis_act_s78_subsection_3_deemed_participant_effect_truth_table, booleanAssignments_length]
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_truth_table_true_count : booleanTrueCount ndis_act_s78_subsection_3_deemed_participant_effect_truth_table = 7 := by decide
+theorem ndis_act_s78_subsection_3_deemed_participant_effect_truth_table_false_count : booleanFalseCount ndis_act_s78_subsection_3_deemed_participant_effect_truth_table = 1 := by decide
+
+def ndis_act_s78_subsection_4_personal_notice_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [nominee_act_is_done_under_section_78_subsection_1, ceo_notice_requires_participant_to_do_act_personally] =>
+        ndis_act_s78_subsection_4_personal_notice_limit nominee_act_is_done_under_section_78_subsection_1 ceo_notice_requires_participant_to_do_act_personally
+    | _ => false)
+theorem ndis_act_s78_subsection_4_personal_notice_limit_truth_table_row_count : ndis_act_s78_subsection_4_personal_notice_limit_truth_table.length = 4 := by simp [ndis_act_s78_subsection_4_personal_notice_limit_truth_table, booleanAssignments_length]
+theorem ndis_act_s78_subsection_4_personal_notice_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s78_subsection_4_personal_notice_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s78_subsection_4_personal_notice_limit_truth_table_true_count : booleanTrueCount ndis_act_s78_subsection_4_personal_notice_limit_truth_table = 3 := by decide
+theorem ndis_act_s78_subsection_4_personal_notice_limit_truth_table_false_count : booleanFalseCount ndis_act_s78_subsection_4_personal_notice_limit_truth_table = 1 := by decide
+
+def ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [nominee_was_appointed_on_ceo_initiative, nominee_does_the_act, act_relates_to_plan_preparation_variation_reassessment_or_replacement, act_relates_to_management_of_plan_support_funding, act_relates_to_withdrawal_under_s29a, nominee_considers_participant_not_capable_of_or_not_supported_to_do_act] =>
+        ndis_act_s78_subsection_5_ceo_initiated_nominee_gate nominee_was_appointed_on_ceo_initiative nominee_does_the_act act_relates_to_plan_preparation_variation_reassessment_or_replacement act_relates_to_management_of_plan_support_funding act_relates_to_withdrawal_under_s29a nominee_considers_participant_not_capable_of_or_not_supported_to_do_act
+    | _ => false)
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_truth_table_row_count : ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_truth_table.length = 64 := by simp [ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_truth_table_true_count : booleanTrueCount ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_truth_table = 57 := by decide
+theorem ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_truth_table_false_count : booleanFalseCount ndis_act_s78_subsection_5_ceo_initiated_nominee_gate_truth_table = 7 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

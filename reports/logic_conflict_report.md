@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 15:51 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–77
+**Prepared:** 16 December 2026 at 16:05 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–78
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,094 source-reviewed
-Commonwealth rule records across 303 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,099 source-reviewed
+Commonwealth rule records across 304 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,020 Boolean truth tables; Lean's kernel checks 1,019
-exhaustive tables over 69,522 rows. The 15-input Migration Act section 46
+The generator checks 1,025 Boolean truth tables; Lean's kernel checks 1,024
+exhaustive tables over 69,638 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 102,290 assignments. Each table has at least one
+Together the tables cover 102,406 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -288,6 +288,21 @@ checks continuation after the scheduled expiry while a decision is pending.
 It found no contradiction in those cases. This does not decide withdrawal
 effects or disputes over the six-month calendar window. See
 [`NDIS_ACT_73K.md`](../docs/NDIS_ACT_73K.md).
+
+Section 78 adds five predicates over 116 assignments for plan nominee acts
+within listed plan, funding management or withdrawal categories and the
+appointment instrument's extent; the separate request route; subsection (3)'s
+effect outside Part 5; subsection (4)'s personal-action notice limit; and
+subsection (5)'s CEO-initiated nominee capacity gate. The complete
+1,748-character source matches C2026C00517. The Qwen3 8B proposal used 707
+prompt and 197 generated tokens in 2.152 seconds; source review corrected the
+scope of the broader request route and capacity condition and preserved the
+Part 5 boundary. The 38-job build passed, and the axiom audit checked 11,763
+public theorem declarations. Lean witnesses compose the subsection (1) grant
+with the subsection (4) personal-notice exclusion and check that subsection
+(5)'s capacity gate applies only to CEO-initiated nominees in the listed acts.
+The selected cases show no contradiction in these rules; they do not establish
+consistency across Australian law. See [`NDIS_ACT_78.md`](../docs/NDIS_ACT_78.md).
 
 Section 77 adds two predicates over 20 assignments for revocation of an
 in-effect section 74(1)(b) determination by written instrument on either a

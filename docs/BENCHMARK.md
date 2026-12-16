@@ -143,12 +143,12 @@ over installed tags. The matrix reuses the compatible Qwen3 8B baseline and
 does not download model weights. It measures bounded samples, not a full legal
 translation.
 
-No Luna usage values were measured. The Usage screen is not available in this
-session. A 15 December in-app browser inventory showed no Luna tab or Usage
-page; the only tab was an OpenAI sign-in page. There are no before or after
-readings, reset details, or Luna token totals in this report, and no allowance
-or cost is inferred. To finish that comparison, record the visible Usage
-values before and after the same run.
+No Luna usage values were measured. A fresh in-app browser inventory at 16:05
+AEDT on 16 December found no Luna Usage page or session; the only tab was a
+Google sign-in page. There are no before or after readings, reset details, or
+Luna token totals in this report, and no allowance or cost is inferred. To
+finish that comparison, record the visible Usage values before and after the
+same run.
 
 The measured structural source pass took 13.83 seconds across ten documents;
 one-provision Qwen3 8B proposals took 20.31 seconds total, plus the source

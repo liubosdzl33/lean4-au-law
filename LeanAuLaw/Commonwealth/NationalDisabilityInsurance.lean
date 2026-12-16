@@ -2092,4 +2092,22 @@ theorem section_77_revocation_gates_compose_with_section_74 :
       ndis_act_s74_subsection_1_child_actor_authority true false true true = true := by
   decide
 
+/-- Section 78's nominee routes retain their separate statutory scope limits. -/
+theorem section_78_plan_nominee_routes_respect_limits :
+    ndis_act_s78_subsection_1_plan_nominee_act_scope true true false false true = true ∧
+      ndis_act_s78_subsection_1_plan_nominee_act_scope true true false false false = false ∧
+      ndis_act_s78_subsection_2_participant_request_route true true true = true ∧
+      ndis_act_s78_subsection_2_participant_request_route true false true = false ∧
+      ndis_act_s78_subsection_3_deemed_participant_effect true false false = false ∧
+      ndis_act_s78_subsection_3_deemed_participant_effect true false true = true ∧
+      ndis_act_s78_subsection_3_deemed_participant_effect true true false = true ∧
+      ndis_act_s78_subsection_4_personal_notice_limit false true = true ∧
+      ndis_act_s78_subsection_4_personal_notice_limit
+        (ndis_act_s78_subsection_1_plan_nominee_act_scope true true false false true) true = false ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true true false false true = true ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true true false false false = false ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate false true true false false false = true ∧
+      ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false false false = true := by
+  decide
+
 end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

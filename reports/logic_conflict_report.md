@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 14:19 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73K
+**Prepared:** 16 December 2026 at 14:24 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73L
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,038 source-reviewed
-Commonwealth rule records across 296 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,044 source-reviewed
+Commonwealth rule records across 297 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 969 predicates, Lean's kernel checks 968 exhaustive truth tables over
-67,374 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 975 predicates, Lean's kernel checks 974 exhaustive truth tables over
+67,470 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 100,142 assignments. Each predicate has at least one
+Together the tables cover 100,238 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -288,6 +288,18 @@ checks continuation after the scheduled expiry while a decision is pending.
 It found no contradiction in those cases. This does not decide withdrawal
 effects or disputes over the six-month calendar window. See
 [`NDIS_ACT_73K.md`](../docs/NDIS_ACT_73K.md).
+
+Section 73L adds six predicates over 96 assignments for written-notice
+variation routes, the appropriateness gate, the open variation-topic list,
+the varied certificate, refusal reasons, and the effective day. The complete
+saved Qwen3 8B proposal was reused (588 prompt and 171 generated tokens in
+2.276 seconds). Source-hash generation rebuilt 1,044 records across 297
+title-section pairs. The 38-job build passed, and the axiom audit checked
+11,209 public declarations. A composed Lean screen requires both a valid
+route and the appropriateness condition; selected witnesses also check
+certificates, refusals, and effective dates. They found no contradiction in
+the modeled cases. The section 73M process and appropriateness judgments
+remain external. See [`NDIS_ACT_73L.md`](../docs/NDIS_ACT_73L.md).
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel

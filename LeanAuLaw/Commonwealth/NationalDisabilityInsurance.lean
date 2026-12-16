@@ -1737,6 +1737,48 @@ theorem section_73k_s73c_application_and_extension_routes :
       ndis_act_s73k_application_window_months = 6 := by
   decide
 
+/-- A section 73L variation decision must satisfy both subsection (1)'s
+authority, notice, and initiation route and subsection (2)'s appropriateness
+condition. -/
+def ndis_act_s73l_valid_variation_decision
+    (provider_is_registered written_notice_is_given commissioner_acts_on_own_initiative
+      provider_applies_under_s73m commissioner_considers_variation_appropriate : Bool) : Bool :=
+  ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true
+    provider_is_registered written_notice_is_given commissioner_acts_on_own_initiative
+    provider_applies_under_s73m &&
+  ndis_act_s73l_subsection_2_appropriateness_gate true
+    commissioner_considers_variation_appropriate
+
+theorem section_73l_variation_and_refusal_notice_routes :
+    ndis_act_s73l_valid_variation_decision true true true false true = true ∧
+      ndis_act_s73l_valid_variation_decision true true false true true = true ∧
+      ndis_act_s73l_valid_variation_decision false true true true true = false ∧
+      ndis_act_s73l_valid_variation_decision true false true true true = false ∧
+      ndis_act_s73l_valid_variation_decision true true true false false = false ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list
+        true true false false false = true ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list
+        true false true false false = true ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list
+        true false false true false = true ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list
+        true false false false true = true ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list
+        true false false false false = false ∧
+      ndis_act_s73l_subsection_4_certificate_as_varied true true = true ∧
+      ndis_act_s73l_subsection_4_certificate_as_varied true false = false ∧
+      ndis_act_s73l_subsection_4_certificate_as_varied false false = true ∧
+      ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal
+        true true true true = true ∧
+      ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal
+        true true true false = false ∧
+      ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal
+        true false false false = true ∧
+      ndis_act_s73l_subsection_6_effective_day_matches_notice true true true = true ∧
+      ndis_act_s73l_subsection_6_effective_day_matches_notice true true false = false ∧
+      ndis_act_s73l_subsection_6_effective_day_matches_notice false false false = true := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

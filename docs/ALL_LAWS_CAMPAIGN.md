@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 14:19 AEDT and the latest Lean build and audit passed
+## Live status: 16 December 2026; runtime and Lean validation sampled at 14:24 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,24 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 14:24 AEDT, section 73L added six predicates over 96 assignments for
+variation routes, the appropriateness condition, the open variation-topic
+list, the varied certificate, refusal notices, and the effective day. The
+complete 1,332-character source matches current compilation C2026C00517. We
+reused the complete saved Qwen3 8B proposal (588 prompt and 171 generated
+tokens in 2.276 seconds, including 0.126 seconds of reported model-load time);
+the increment needed no new model call. Source review added the three
+subsection (3) topics and the notice-specified effective-day condition. The
+generator rebuilt 1,044 records across 297 title-section pairs. The 38-job
+Lean build passed and the axiom audit checked 11,209 public theorem
+declarations without `sorry`, `native_decide`, or unapproved project axioms.
+The inventory contains 975 predicates over 100,238 assignments: 974 Lean
+tables cover 67,470 rows; the 32,768-row Migration Act section 46 table remains
+Python-enumerated. The selected witness found no contradiction in the varied
+registration and notice cases. Luna usage was not measured. Qwen3 8B remained
+resident at 100% GPU placement; the RTX 3080 sample showed 0% utilization and
+7,502 MiB of 10,240 MiB in use. See [`NDIS_ACT_73L.md`](NDIS_ACT_73L.md).
 
 At 14:19 AEDT, section 73K added two predicates over 24 assignments and a
 six-month constant for the pre-expiry application trigger and continuation

@@ -50974,6 +50974,234 @@
       "value": 6,
       "unit": "months",
       "review_note": "Records the six-month period before the scheduled cessation day in s 73K(1)(b)."
+    },
+    {
+      "id": "ndis_act_s73l_subsection_1_initiative_or_provider_application_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73L",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration",
+      "provision_key": "v3:cb4b91adeb3309944ee7115fa9c65b19dba7dbeac362b7fbbba9f1cc8b5337b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_to_vary_registration",
+        "person_is_registered_ndis_provider",
+        "variation_notice_is_written_and_given_to_provider",
+        "commissioner_acts_on_own_initiative",
+        "provider_made_application_under_s73m"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_to_vary_registration"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "person_is_registered_ndis_provider"
+              },
+              {
+                "var": "variation_notice_is_written_and_given_to_provider"
+              },
+              {
+                "or": [
+                  {
+                    "var": "commissioner_acts_on_own_initiative"
+                  },
+                  {
+                    "var": "provider_made_application_under_s73m"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73L(1): a variation of an existing registered NDIS provider must be made by written notice to the provider and may be initiated by the Commissioner at any time or on the provider's s 73M application."
+    },
+    {
+      "id": "ndis_act_s73l_subsection_2_appropriateness_gate",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73L",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration",
+      "provision_key": "v3:cb4b91adeb3309944ee7115fa9c65b19dba7dbeac362b7fbbba9f1cc8b5337b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_to_vary_registration",
+        "commissioner_considers_variation_appropriate_in_all_circumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_to_vary_registration"
+            }
+          },
+          {
+            "var": "commissioner_considers_variation_appropriate_in_all_circumstances"
+          }
+        ]
+      },
+      "review_note": "Models s 73L(2): the Commissioner may vary the registration if the Commissioner considers the variation appropriate in all the circumstances. The model records this as a necessary condition for a variation decision, not as a duty to vary whenever the condition is met."
+    },
+    {
+      "id": "ndis_act_s73l_subsection_3_open_variation_matter_list",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73L",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration",
+      "provision_key": "v3:cb4b91adeb3309944ee7115fa9c65b19dba7dbeac362b7fbbba9f1cc8b5337b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_to_vary_registration",
+        "imposes_varies_or_revokes_s73g_conditions",
+        "reduces_or_extends_registration_period",
+        "extends_modifies_or_reduces_registered_support_or_service_scope",
+        "variation_is_of_another_matter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_to_vary_registration"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "imposes_varies_or_revokes_s73g_conditions"
+              },
+              {
+                "var": "reduces_or_extends_registration_period"
+              },
+              {
+                "var": "extends_modifies_or_reduces_registered_support_or_service_scope"
+              },
+              {
+                "var": "variation_is_of_another_matter"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models the three non-exhaustive examples in s 73L(3): imposing, varying or revoking s 73G conditions; reducing or extending registration duration; and extending, modifying or reducing registered supports or services. An other-matter input preserves “without limiting subsection (1)”."
+    },
+    {
+      "id": "ndis_act_s73l_subsection_4_certificate_as_varied",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73L",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration",
+      "provision_key": "v3:cb4b91adeb3309944ee7115fa9c65b19dba7dbeac362b7fbbba9f1cc8b5337b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_to_vary_registration",
+        "certificate_of_registration_is_given_as_varied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_to_vary_registration"
+            }
+          },
+          {
+            "var": "certificate_of_registration_is_given_as_varied"
+          }
+        ]
+      },
+      "review_note": "Models s 73L(4): when the Commissioner decides to vary the registration, a certificate of registration as varied must be given to the provider."
+    },
+    {
+      "id": "ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73L",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration",
+      "provision_key": "v3:cb4b91adeb3309944ee7115fa9c65b19dba7dbeac362b7fbbba9f1cc8b5337b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "provider_application_under_s73m_has_been_received",
+        "commissioner_refuses_to_vary_after_that_application",
+        "written_notice_of_refusal_is_given",
+        "refusal_notice_includes_reasons"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "provider_application_under_s73m_has_been_received"
+                },
+                {
+                  "var": "commissioner_refuses_to_vary_after_that_application"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "written_notice_of_refusal_is_given"
+              },
+              {
+                "var": "refusal_notice_includes_reasons"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73L(5): after receiving an application under s 73M, if the Commissioner refuses to vary the registration, the provider must be given written notice including reasons. The s 73M application process remains an input."
+    },
+    {
+      "id": "ndis_act_s73l_subsection_6_effective_day_matches_notice",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73L",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration",
+      "provision_key": "v3:cb4b91adeb3309944ee7115fa9c65b19dba7dbeac362b7fbbba9f1cc8b5337b7",
+      "extractor_version": 5,
+      "excerpt_sha256": "a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_to_vary_registration",
+        "notice_under_s73l_1_specifies_effective_day",
+        "variation_takes_effect_on_the_day_specified_in_notice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_to_vary_registration"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "notice_under_s73l_1_specifies_effective_day"
+              },
+              {
+                "var": "variation_takes_effect_on_the_day_specified_in_notice"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73L(6): a variation takes effect on the day specified in the written notice under subsection (1). The calendar date itself remains an input."
     }
   ]
 }

@@ -23703,6 +23703,141 @@ theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_reje
 def ndis_act_s73k_application_window_months : Nat := 6
 theorem ndis_act_s73k_application_window_months_equals_6 : ndis_act_s73k_application_window_months = 6 := rfl
 
+/- Reviewed on 2026-12-16. Models s 73L(1): a variation of an existing registered NDIS provider must be made by written notice to the provider and may be initiated by the Commissioner at any time or on the provider's s 73M application.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d. -/
+def ndis_act_s73l_subsection_1_initiative_or_provider_application_routes (commissioner_decides_to_vary_registration person_is_registered_ndis_provider variation_notice_is_written_and_given_to_provider commissioner_acts_on_own_initiative provider_made_application_under_s73m : Bool) : Bool :=
+  ((!commissioner_decides_to_vary_registration) || (person_is_registered_ndis_provider && variation_notice_is_written_and_given_to_provider && (commissioner_acts_on_own_initiative || provider_made_application_under_s73m)))
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_satisfying_assignment :
+    ndis_act_s73l_subsection_1_initiative_or_provider_application_routes false false false false false = true := rfl
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_depends_on_commissioner_decides_to_vary_registration :
+    (ndis_act_s73l_subsection_1_initiative_or_provider_application_routes false false false false false = true) ∧
+      ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_depends_on_person_is_registered_ndis_provider :
+    (ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true false true false true = false) ∧
+      ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true true true false true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_depends_on_variation_notice_is_written_and_given_to_provider :
+    (ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true true false false true = false) ∧
+      ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true true true false true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_depends_on_commissioner_acts_on_own_initiative :
+    (ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true true true false false = false) ∧
+      ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true true true true false = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_depends_on_provider_made_application_under_s73m :
+    (ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true true true false false = false) ∧
+      ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true true true false true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_rejecting_assignment :
+    ndis_act_s73l_subsection_1_initiative_or_provider_application_routes true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73L(2): the Commissioner may vary the registration if the Commissioner considers the variation appropriate in all the circumstances. The model records this as a necessary condition for a variation decision, not as a duty to vary whenever the condition is met.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d. -/
+def ndis_act_s73l_subsection_2_appropriateness_gate (commissioner_decides_to_vary_registration commissioner_considers_variation_appropriate_in_all_circumstances : Bool) : Bool :=
+  ((!commissioner_decides_to_vary_registration) || commissioner_considers_variation_appropriate_in_all_circumstances)
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_satisfying_assignment :
+    ndis_act_s73l_subsection_2_appropriateness_gate false false = true := rfl
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_depends_on_commissioner_decides_to_vary_registration :
+    (ndis_act_s73l_subsection_2_appropriateness_gate false false = true) ∧
+      ndis_act_s73l_subsection_2_appropriateness_gate true false = false := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_depends_on_commissioner_considers_variation_appropriate_in_all_circumstances :
+    (ndis_act_s73l_subsection_2_appropriateness_gate true false = false) ∧
+      ndis_act_s73l_subsection_2_appropriateness_gate true true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_rejecting_assignment :
+    ndis_act_s73l_subsection_2_appropriateness_gate true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the three non-exhaustive examples in s 73L(3): imposing, varying or revoking s 73G conditions; reducing or extending registration duration; and extending, modifying or reducing registered supports or services. An other-matter input preserves “without limiting subsection (1)”.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d. -/
+def ndis_act_s73l_subsection_3_open_variation_matter_list (commissioner_decides_to_vary_registration imposes_varies_or_revokes_s73g_conditions reduces_or_extends_registration_period extends_modifies_or_reduces_registered_support_or_service_scope variation_is_of_another_matter : Bool) : Bool :=
+  ((!commissioner_decides_to_vary_registration) || (imposes_varies_or_revokes_s73g_conditions || reduces_or_extends_registration_period || extends_modifies_or_reduces_registered_support_or_service_scope || variation_is_of_another_matter))
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_satisfying_assignment :
+    ndis_act_s73l_subsection_3_open_variation_matter_list false false false false false = true := rfl
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_depends_on_commissioner_decides_to_vary_registration :
+    (ndis_act_s73l_subsection_3_open_variation_matter_list false false false false false = true) ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_depends_on_imposes_varies_or_revokes_s73g_conditions :
+    (ndis_act_s73l_subsection_3_open_variation_matter_list true false false false false = false) ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list true true false false false = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_depends_on_reduces_or_extends_registration_period :
+    (ndis_act_s73l_subsection_3_open_variation_matter_list true false false false false = false) ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list true false true false false = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_depends_on_extends_modifies_or_reduces_registered_support_or_service_scope :
+    (ndis_act_s73l_subsection_3_open_variation_matter_list true false false false false = false) ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list true false false true false = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_depends_on_variation_is_of_another_matter :
+    (ndis_act_s73l_subsection_3_open_variation_matter_list true false false false false = false) ∧
+      ndis_act_s73l_subsection_3_open_variation_matter_list true false false false true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_rejecting_assignment :
+    ndis_act_s73l_subsection_3_open_variation_matter_list true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73L(4): when the Commissioner decides to vary the registration, a certificate of registration as varied must be given to the provider.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d. -/
+def ndis_act_s73l_subsection_4_certificate_as_varied (commissioner_decides_to_vary_registration certificate_of_registration_is_given_as_varied : Bool) : Bool :=
+  ((!commissioner_decides_to_vary_registration) || certificate_of_registration_is_given_as_varied)
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_satisfying_assignment :
+    ndis_act_s73l_subsection_4_certificate_as_varied false false = true := rfl
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_depends_on_commissioner_decides_to_vary_registration :
+    (ndis_act_s73l_subsection_4_certificate_as_varied false false = true) ∧
+      ndis_act_s73l_subsection_4_certificate_as_varied true false = false := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_depends_on_certificate_of_registration_is_given_as_varied :
+    (ndis_act_s73l_subsection_4_certificate_as_varied true false = false) ∧
+      ndis_act_s73l_subsection_4_certificate_as_varied true true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_rejecting_assignment :
+    ndis_act_s73l_subsection_4_certificate_as_varied true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73L(5): after receiving an application under s 73M, if the Commissioner refuses to vary the registration, the provider must be given written notice including reasons. The s 73M application process remains an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d. -/
+def ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal (provider_application_under_s73m_has_been_received commissioner_refuses_to_vary_after_that_application written_notice_of_refusal_is_given refusal_notice_includes_reasons : Bool) : Bool :=
+  ((!(provider_application_under_s73m_has_been_received && commissioner_refuses_to_vary_after_that_application)) || (written_notice_of_refusal_is_given && refusal_notice_includes_reasons))
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_satisfying_assignment :
+    ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal false false false false = true := rfl
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_depends_on_provider_application_under_s73m_has_been_received :
+    (ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal false true false false = true) ∧
+      ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal true true false false = false := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_depends_on_commissioner_refuses_to_vary_after_that_application :
+    (ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal true false false false = true) ∧
+      ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal true true false false = false := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_depends_on_written_notice_of_refusal_is_given :
+    (ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal true true false true = false) ∧
+      ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_depends_on_refusal_notice_includes_reasons :
+    (ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal true true true false = false) ∧
+      ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_rejecting_assignment :
+    ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal true true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73L(6): a variation takes effect on the day specified in the written notice under subsection (1). The calendar date itself remains an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73L Variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a9473394f355eb24e16195ad22163f808faad61868baae4cb962cf22e6989d5d. -/
+def ndis_act_s73l_subsection_6_effective_day_matches_notice (commissioner_decides_to_vary_registration notice_under_s73l_1_specifies_effective_day variation_takes_effect_on_the_day_specified_in_notice : Bool) : Bool :=
+  ((!commissioner_decides_to_vary_registration) || (notice_under_s73l_1_specifies_effective_day && variation_takes_effect_on_the_day_specified_in_notice))
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_satisfying_assignment :
+    ndis_act_s73l_subsection_6_effective_day_matches_notice false false false = true := rfl
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_depends_on_commissioner_decides_to_vary_registration :
+    (ndis_act_s73l_subsection_6_effective_day_matches_notice false false false = true) ∧
+      ndis_act_s73l_subsection_6_effective_day_matches_notice true false false = false := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_depends_on_notice_under_s73l_1_specifies_effective_day :
+    (ndis_act_s73l_subsection_6_effective_day_matches_notice true false true = false) ∧
+      ndis_act_s73l_subsection_6_effective_day_matches_notice true true true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_depends_on_variation_takes_effect_on_the_day_specified_in_notice :
+    (ndis_act_s73l_subsection_6_effective_day_matches_notice true true false = false) ∧
+      ndis_act_s73l_subsection_6_effective_day_matches_notice true true true = true := by constructor <;> rfl
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_rejecting_assignment :
+    ndis_act_s73l_subsection_6_effective_day_matches_notice true false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -35326,6 +35461,78 @@ theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_inpu
 theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table_true_count : booleanTrueCount ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table = 15 := by decide
 theorem ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table_false_count : booleanFalseCount ndis_act_s73k_subsection_2_continuation_until_commissioner_decision_truth_table = 1 := by decide
+
+def ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commissioner_decides_to_vary_registration, person_is_registered_ndis_provider, variation_notice_is_written_and_given_to_provider, commissioner_acts_on_own_initiative, provider_made_application_under_s73m] =>
+        ndis_act_s73l_subsection_1_initiative_or_provider_application_routes commissioner_decides_to_vary_registration person_is_registered_ndis_provider variation_notice_is_written_and_given_to_provider commissioner_acts_on_own_initiative provider_made_application_under_s73m
+    | _ => false)
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_truth_table_row_count : ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_truth_table.length = 32 := by simp [ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_truth_table_true_count : booleanTrueCount ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_truth_table = 19 := by decide
+theorem ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_truth_table_false_count : booleanFalseCount ndis_act_s73l_subsection_1_initiative_or_provider_application_routes_truth_table = 13 := by decide
+
+def ndis_act_s73l_subsection_2_appropriateness_gate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commissioner_decides_to_vary_registration, commissioner_considers_variation_appropriate_in_all_circumstances] =>
+        ndis_act_s73l_subsection_2_appropriateness_gate commissioner_decides_to_vary_registration commissioner_considers_variation_appropriate_in_all_circumstances
+    | _ => false)
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_truth_table_row_count : ndis_act_s73l_subsection_2_appropriateness_gate_truth_table.length = 4 := by simp [ndis_act_s73l_subsection_2_appropriateness_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_truth_table_true_count : booleanTrueCount ndis_act_s73l_subsection_2_appropriateness_gate_truth_table = 3 := by decide
+theorem ndis_act_s73l_subsection_2_appropriateness_gate_truth_table_false_count : booleanFalseCount ndis_act_s73l_subsection_2_appropriateness_gate_truth_table = 1 := by decide
+
+def ndis_act_s73l_subsection_3_open_variation_matter_list_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commissioner_decides_to_vary_registration, imposes_varies_or_revokes_s73g_conditions, reduces_or_extends_registration_period, extends_modifies_or_reduces_registered_support_or_service_scope, variation_is_of_another_matter] =>
+        ndis_act_s73l_subsection_3_open_variation_matter_list commissioner_decides_to_vary_registration imposes_varies_or_revokes_s73g_conditions reduces_or_extends_registration_period extends_modifies_or_reduces_registered_support_or_service_scope variation_is_of_another_matter
+    | _ => false)
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_truth_table_row_count : ndis_act_s73l_subsection_3_open_variation_matter_list_truth_table.length = 32 := by simp [ndis_act_s73l_subsection_3_open_variation_matter_list_truth_table, booleanAssignments_length]
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_truth_table_true_count : booleanTrueCount ndis_act_s73l_subsection_3_open_variation_matter_list_truth_table = 31 := by decide
+theorem ndis_act_s73l_subsection_3_open_variation_matter_list_truth_table_false_count : booleanFalseCount ndis_act_s73l_subsection_3_open_variation_matter_list_truth_table = 1 := by decide
+
+def ndis_act_s73l_subsection_4_certificate_as_varied_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commissioner_decides_to_vary_registration, certificate_of_registration_is_given_as_varied] =>
+        ndis_act_s73l_subsection_4_certificate_as_varied commissioner_decides_to_vary_registration certificate_of_registration_is_given_as_varied
+    | _ => false)
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_truth_table_row_count : ndis_act_s73l_subsection_4_certificate_as_varied_truth_table.length = 4 := by simp [ndis_act_s73l_subsection_4_certificate_as_varied_truth_table, booleanAssignments_length]
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_truth_table_true_count : booleanTrueCount ndis_act_s73l_subsection_4_certificate_as_varied_truth_table = 3 := by decide
+theorem ndis_act_s73l_subsection_4_certificate_as_varied_truth_table_false_count : booleanFalseCount ndis_act_s73l_subsection_4_certificate_as_varied_truth_table = 1 := by decide
+
+def ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [provider_application_under_s73m_has_been_received, commissioner_refuses_to_vary_after_that_application, written_notice_of_refusal_is_given, refusal_notice_includes_reasons] =>
+        ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal provider_application_under_s73m_has_been_received commissioner_refuses_to_vary_after_that_application written_notice_of_refusal_is_given refusal_notice_includes_reasons
+    | _ => false)
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_truth_table_row_count : ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_truth_table.length = 16 := by simp [ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_truth_table, booleanAssignments_length]
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_truth_table_true_count : booleanTrueCount ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_truth_table = 13 := by decide
+theorem ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_truth_table_false_count : booleanFalseCount ndis_act_s73l_subsection_5_notice_and_reasons_after_application_refusal_truth_table = 3 := by decide
+
+def ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commissioner_decides_to_vary_registration, notice_under_s73l_1_specifies_effective_day, variation_takes_effect_on_the_day_specified_in_notice] =>
+        ndis_act_s73l_subsection_6_effective_day_matches_notice commissioner_decides_to_vary_registration notice_under_s73l_1_specifies_effective_day variation_takes_effect_on_the_day_specified_in_notice
+    | _ => false)
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table_row_count : ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table.length = 8 := by simp [ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table, booleanAssignments_length]
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table_true_count : booleanTrueCount ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table = 5 := by decide
+theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table_false_count : booleanFalseCount ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table = 3 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

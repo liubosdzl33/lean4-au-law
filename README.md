@@ -149,6 +149,9 @@ Section 77's revocation gates and child-actor consistency witness are in
 [`docs/NDIS_ACT_77.md`](docs/NDIS_ACT_77.md).
 Section 78's plan-nominee permissions, notice limit, and CEO-initiated nominee
 gate are documented in [`docs/NDIS_ACT_78.md`](docs/NDIS_ACT_78.md).
+Section 79's correspondence-nominee exclusions, section 29A exception, and
+comparison with plan nominees are documented in
+[`docs/NDIS_ACT_79.md`](docs/NDIS_ACT_79.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)

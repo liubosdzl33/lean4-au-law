@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 16:05 AEDT
+## Live status: 16 December 2026; runtime sampled at 16:14 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -39,6 +39,24 @@ Selected cases found no contradiction. At 15:43 Qwen3 8B remained resident at
 100% GPU placement; the RTX 3080 showed 4% utilization and 7,504 MiB of
 10,240 MiB in use. Luna usage was unavailable. See
 [`NDIS_ACT_75.md`](NDIS_ACT_75.md).
+
+At 16:14 AEDT, section 79 added four predicates over 60 assignments for
+correspondence-nominee act exclusions, the separate section 29A request
+exception, Part 5's effect boundary, and the personal-action notice limit. Its
+complete 1,316-character source matches C2026C00517. The complete-text Qwen3
+8B proposal used 608 prompt and 178 generated tokens in 1.932 seconds,
+including 0.136 seconds of reported model-load time. Source review restored
+the section 29A request exclusion and restricted subsection (3)'s effect to
+purposes outside Part 5. The generator rebuilt 1,103 records across 305
+title-section pairs and checks 1,029 Boolean tables over 102,466 assignments:
+1,028 Lean tables cover 69,698 rows; 32,768 Migration Act section 46 rows
+remain Python-enumerated. The 38-job Lean build passed, and the axiom audit
+checked 11,806 public theorem declarations without `sorry`, `native_decide`,
+or unapproved project axiom dependency. A composed section 78/79 witness found
+no contradiction in selected nominee-class cases. At 16:14 the queue service
+was active with zero restarts and exit status 0; Qwen3 8B remained resident at
+100% GPU placement, with 0% utilization and 7,498 MiB of 10,240 MiB in use.
+Luna usage remained unavailable. See [`NDIS_ACT_79.md`](NDIS_ACT_79.md).
 
 At 16:05 AEDT, section 78 added five predicates over 116 assignments for
 listed plan and funding acts by nominees, the separate participant-request

@@ -2110,4 +2110,18 @@ theorem section_78_plan_nominee_routes_respect_limits :
       ndis_act_s78_subsection_5_ceo_initiated_nominee_gate true true false false false false = true := by
   decide
 
+/-- Section 79's correspondence-nominee exclusions remain distinct from section 78's plan-nominee routes. -/
+theorem section_79_correspondence_nominee_exclusions_compose_with_section_78 :
+    ndis_act_s78_subsection_1_plan_nominee_act_scope true false false true true = true ∧
+      ndis_act_s79_subsection_1_correspondence_nominee_act_scope true true false false true = false ∧
+      ndis_act_s78_subsection_2_participant_request_route true true true = true ∧
+      ndis_act_s79_subsection_2_non_s29a_request_route true true true true = false ∧
+      ndis_act_s79_subsection_2_non_s29a_request_route true true true false = true ∧
+      ndis_act_s79_subsection_3_deemed_participant_effect true false false = false ∧
+      ndis_act_s79_subsection_3_deemed_participant_effect true false true = true ∧
+      ndis_act_s79_subsection_3_deemed_participant_effect true true false = true ∧
+      ndis_act_s79_subsection_4_personal_notice_limit false true = true ∧
+      ndis_act_s79_subsection_4_personal_notice_limit true true = false := by
+  decide
+
 end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

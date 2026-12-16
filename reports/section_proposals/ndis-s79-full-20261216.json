@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-16T05:09:56.551706+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "79",
+      "title": "Actions of correspondence nominee on behalf of participant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "16b2f6864dcc591350b59bfda7d7d85cbead10509c263c85fe2e399d19b9a648",
+      "excerpt_chars": 1316,
+      "source_section_chars": 1316,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:75897b0bf7650c51a53746d5160a5ec46fe1e1840a2f2582b9563252e454f988",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 79 Actions of correspondence nominee on behalf of participant",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 1931.3,
+      "load_duration_ns": 136185816,
+      "total_duration_ns": 1930661254,
+      "prompt_tokens": 608,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 106458000,
+      "generated_tokens": 178,
+      "eval_duration_ns": 1612545000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 79\"],\n  \"conditions\": [\"The correspondence nominee may act on behalf of the participant\", \"The nominee may make requests under the Act\"],\n  \"consequence\": [\"Acts by the nominee have effect as if done by the participant\", \"The nominee may not act in certain specified areas\"],\n  \"exceptions_or_limits\": [\"Acts related to plan preparation or funding management are excluded\", \"Notice from the CEO may limit the nominee's authority\"],\n  \"unresolved_terms\": [\"'Correspondence nominee' is defined elsewhere but not in this excerpt\"],\n  \"lean_model_sketch\": \"Section 79 allows a correspondence nominee to act on a participant's behalf, except for specific areas. The nominee's actions are treated as the participant's, unless restricted by CEO notice.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 1931.3,
+          "prompt_tokens": 608,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 106458000,
+          "generated_tokens": 178,
+          "eval_duration_ns": 1612545000,
+          "load_duration_ns": 136185816,
+          "total_duration_ns": 1930661254,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 79\"],\n  \"conditions\": [\"The correspondence nominee may act on behalf of the participant\", \"The nominee may make requests under the Act\"],\n  \"consequence\": [\"Acts by the nominee have effect as if done by the participant\", \"The nominee may not act in certain specified areas\"],\n  \"exceptions_or_limits\": [\"Acts related to plan preparation or funding management are excluded\", \"Notice from the CEO may limit the nominee's authority\"],\n  \"unresolved_terms\": [\"'Correspondence nominee' is defined elsewhere but not in this excerpt\"],\n  \"lean_model_sketch\": \"Section 79 allows a correspondence nominee to act on a participant's behalf, except for specific areas. The nominee's actions are treated as the participant's, unless restricted by CEO notice.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 608,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 178,
+    "prompt_eval_duration_ns_total": 106458000,
+    "eval_duration_ns_total": 1612545000,
+    "model_elapsed_ms_total": 1931.3,
+    "wall_elapsed_ms": 1931.39,
+    "wall_elapsed_ms_total": 1931.39
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

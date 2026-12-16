@@ -53228,6 +53228,148 @@
         ]
       },
       "review_note": "Models s 78(5)’s restriction on acts of a nominee appointed on the CEO’s initiative: for the listed plan, funding-management and s 29A withdrawal categories, the nominee may act only if the nominee considers the participant incapable of doing, or being supported to do, that act. This is an applicability/compliance screen; it does not impose the condition on other plan nominees or other act categories."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "79",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 79 Actions of correspondence nominee on behalf of participant",
+      "provision_key": "v3:75897b0bf7650c51a53746d5160a5ec46fe1e1840a2f2582b9563252e454f988",
+      "extractor_version": 5,
+      "excerpt_sha256": "16b2f6864dcc591350b59bfda7d7d85cbead10509c263c85fe2e399d19b9a648",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s79_subsection_1_correspondence_nominee_act_scope",
+      "boolean_inputs": [
+        "participant_may_do_act_under_this_act",
+        "actor_is_participant_correspondence_nominee",
+        "act_relates_to_plan_preparation_variation_reassessment_or_replacement",
+        "act_relates_to_management_of_plan_support_funding",
+        "act_relates_to_withdrawal_under_s29a"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participant_may_do_act_under_this_act"
+          },
+          {
+            "var": "actor_is_participant_correspondence_nominee"
+          },
+          {
+            "not": {
+              "var": "act_relates_to_plan_preparation_variation_reassessment_or_replacement"
+            }
+          },
+          {
+            "not": {
+              "var": "act_relates_to_management_of_plan_support_funding"
+            }
+          },
+          {
+            "not": {
+              "var": "act_relates_to_withdrawal_under_s29a"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 79(1): the participant’s correspondence nominee may do an act the participant may do under the Act, except acts relating to plan preparation, variation, reassessment or replacement; support-funding management; or withdrawal under s 29A. The personal-notice limit in s 79(4) is separate. The source note makes this subsection subject to s 85; that attendance right is not encoded here."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "79",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 79 Actions of correspondence nominee on behalf of participant",
+      "provision_key": "v3:75897b0bf7650c51a53746d5160a5ec46fe1e1840a2f2582b9563252e454f988",
+      "extractor_version": 5,
+      "excerpt_sha256": "16b2f6864dcc591350b59bfda7d7d85cbead10509c263c85fe2e399d19b9a648",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s79_subsection_2_non_s29a_request_route",
+      "boolean_inputs": [
+        "request_may_be_made_by_participant_under_this_act",
+        "actor_is_participant_correspondence_nominee",
+        "request_is_made_on_behalf_of_participant",
+        "request_is_under_s29a"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request_may_be_made_by_participant_under_this_act"
+          },
+          {
+            "var": "actor_is_participant_correspondence_nominee"
+          },
+          {
+            "var": "request_is_made_on_behalf_of_participant"
+          },
+          {
+            "not": {
+              "var": "request_is_under_s29a"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 79(2): a correspondence nominee may make on the participant’s behalf a request the participant may make under the Act, except a request under s 29A. The express withdrawal-request exclusion is preserved."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "79",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 79 Actions of correspondence nominee on behalf of participant",
+      "provision_key": "v3:75897b0bf7650c51a53746d5160a5ec46fe1e1840a2f2582b9563252e454f988",
+      "extractor_version": 5,
+      "excerpt_sha256": "16b2f6864dcc591350b59bfda7d7d85cbead10509c263c85fe2e399d19b9a648",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s79_subsection_3_deemed_participant_effect",
+      "boolean_inputs": [
+        "correspondence_nominee_act_is_done_because_of_section_79",
+        "purpose_is_under_part_5_of_this_act",
+        "act_has_effect_as_if_done_by_participant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "correspondence_nominee_act_is_done_because_of_section_79"
+            }
+          },
+          {
+            "var": "purpose_is_under_part_5_of_this_act"
+          },
+          {
+            "var": "act_has_effect_as_if_done_by_participant"
+          }
+        ]
+      },
+      "review_note": "Models s 79(3): a correspondence-nominee act done because of this section has effect as if the participant did it for purposes of the Act other than Part 5. The Part 5 case is left outside this subsection’s effect rather than assigned the opposite effect."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "79",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 79 Actions of correspondence nominee on behalf of participant",
+      "provision_key": "v3:75897b0bf7650c51a53746d5160a5ec46fe1e1840a2f2582b9563252e454f988",
+      "extractor_version": 5,
+      "excerpt_sha256": "16b2f6864dcc591350b59bfda7d7d85cbead10509c263c85fe2e399d19b9a648",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s79_subsection_4_personal_notice_limit",
+      "boolean_inputs": [
+        "correspondence_nominee_act_is_done_under_section_79_subsection_1",
+        "ceo_notice_requires_participant_to_do_act_personally"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "correspondence_nominee_act_is_done_under_section_79_subsection_1"
+            }
+          },
+          {
+            "not": {
+              "var": "ceo_notice_requires_participant_to_do_act_personally"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 79(4): where the CEO gives a notice to a participant with a correspondence nominee, s 79(1) does not extend to an act the notice requires the participant personally to do."
     }
   ]
 }

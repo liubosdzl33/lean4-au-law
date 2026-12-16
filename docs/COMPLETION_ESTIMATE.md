@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 16:05 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 78. The ledger covers 1,099
-Commonwealth rule records across 304 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 16:14 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 79. The ledger covers 1,103
+Commonwealth rule records across 305 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,21 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 79 adds four predicates over 60 assignments for correspondence-nominee
+act exclusions, the separate section 29A request exception, the Part 5 effect
+boundary, and the personal-action notice limit. The complete 1,316-character
+source is pinned to C2026C00517. The Qwen3 8B proposal used 608 prompt and 178
+generated tokens in 1.932 seconds, with 0.136 seconds of reported model-load
+time. Source review restored the explicit section 29A request exception and
+the section 79(3) boundary. The 38-job Lean build passed; the axiom audit
+checked 11,806 public theorem declarations without `sorry`, `native_decide`, or
+unapproved project axioms. The generator checks 1,029 Boolean tables over
+102,466 assignments: 1,028 Lean tables cover 69,698 rows, with 32,768
+Migration Act section 46 rows enumerated in Python. A composed witness checks
+the different section 78 and 79 nominee-class rules; the selected examples
+show no contradiction, not a law-wide consistency result. See
+[`NDIS_ACT_79.md`](NDIS_ACT_79.md).
 
 Section 78 adds five predicates over 116 assignments for listed plan/funding
 and withdrawal acts, the separate request route, the Part 5 effect boundary,

@@ -1,0 +1,29 @@
+{
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "increase-other-failed",
+      "status": "failed",
+      "failure_report": "reports/candidates/amit/increase-other-failed.json",
+      "failure_report_sha256": "779a8096f1ddf9c7c5632591306505215f57b02bbb8a66254203858d07fbfa96"
+    },
+    {
+      "name": "receipt-scope-failed",
+      "status": "failed",
+      "failure_report": "reports/candidates/amit/receipt-scope-failed.json",
+      "failure_report_sha256": "fe7c1e79fe72e382e194b201b549cea6ecfc5fded7d923d2ab1487015e105f76"
+    },
+    {
+      "name": "right-included-failed",
+      "status": "failed",
+      "failure_report": "reports/candidates/amit/right-included-failed.json",
+      "failure_report_sha256": "ba06deac05fc0c2da461f80c8927235329603a2206b4c8db11bd1cc6bca420b2"
+    },
+    {
+      "name": "right-retry-failed",
+      "status": "failed",
+      "failure_report": "reports/candidates/amit/right-retry-failed.json",
+      "failure_report_sha256": "f2b616d8e58906be31c3b96046fa4c79a46331aba008dfb1dcc3ecf4f551b532"
+    }
+  ]
+}

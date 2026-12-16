@@ -1,0 +1,119 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-107A",
+  "provision_key": "v3:589597e069f5f19b4281440e85029c15a500c81a411e32f1f6546fff7b23b446",
+  "provision_sha256": "8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-107A": {
+      "start": 0,
+      "end": 1603,
+      "sha256": "8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe"
+    },
+    "104-107A(1)": {
+      "start": 69,
+      "end": 657,
+      "sha256": "85fc383fb929712041e94c147a75a61956523312f8fd279a65eb185ec89e5ea6"
+    },
+    "104-107A(2)": {
+      "start": 657,
+      "end": 1020,
+      "sha256": "eeda6055e1477203469ec99fb9f071bed821d724e91bb8febacc878418914295"
+    },
+    "104-107A(3)": {
+      "start": 1020,
+      "end": 1449,
+      "sha256": "b1196f9e7b937bb59e6e3392860c715d4df3170960074c50cc2f133f79000169"
+    },
+    "104-107A(4)": {
+      "start": 1449,
+      "end": 1603,
+      "sha256": "2892c1d1bbdee94059ac42666a225cbae1a9bc6bb64cd2052076c5a0a46be3af"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_amit_e10_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "unitOrInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "unitOrInterest"
+          }
+        ]
+      },
+      "review_note": "The member holds the CGT asset that is the AMIT unit or interest for the income year.",
+      "passage_ids": [
+        "104-107A(1)"
+      ]
+    },
+    {
+      "id": "tax_amit_e10_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "unitOrInterest",
+        "reducedUnderB2",
+        "nilAtStart",
+        "netExcess",
+        "netExceedsCost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "unitOrInterest"
+          },
+          {
+            "or": [
+              {
+                "var": "reducedUnderB2"
+              },
+              {
+                "var": "nilAtStart"
+              }
+            ]
+          },
+          {
+            "var": "netExcess"
+          },
+          {
+            "var": "netExceedsCost"
+          }
+        ]
+      },
+      "review_note": "E10 requires the specified member asset, reduction or nil starting base, excess net amount and excess over cost.",
+      "passage_ids": [
+        "104-107A(1)"
+      ]
+    },
+    {
+      "id": "tax_amit_e10_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "review_note": "Disregard the E10 gain for a pre-20 September 1985 acquisition.",
+      "passage_ids": [
+        "104-107A(4)"
+      ]
+    }
+  ]
+}

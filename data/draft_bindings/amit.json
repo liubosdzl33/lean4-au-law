@@ -1,0 +1,309 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/amit/e10-event.json",
+      "reviewed_rule": "tax_amit_e10_event",
+      "variables": [
+        "member",
+        "unit",
+        "reduced",
+        "nil",
+        "excess",
+        "over"
+      ],
+      "candidate_bindings": {
+        "member_asset": {
+          "and": [
+            {
+              "var": "member"
+            },
+            {
+              "var": "unit"
+            }
+          ]
+        },
+        "cost_reduction_or_nil_at_start": {
+          "or": [
+            {
+              "var": "reduced"
+            },
+            {
+              "var": "nil"
+            }
+          ]
+        },
+        "net_excess": {
+          "var": "excess"
+        },
+        "cost_threshold": {
+          "var": "over"
+        }
+      },
+      "reviewed_bindings": {
+        "member": {
+          "var": "member"
+        },
+        "unitOrInterest": {
+          "var": "unit"
+        },
+        "reducedUnderB2": {
+          "var": "reduced"
+        },
+        "nilAtStart": {
+          "var": "nil"
+        },
+        "netExcess": {
+          "var": "excess"
+        },
+        "netExceedsCost": {
+          "var": "over"
+        }
+      },
+      "assumptions": "Unit or interest denotes the member\u2019s CGT asset for the relevant year. Threshold means net excess exceeds cost."
+    },
+    {
+      "candidate": "reports/candidates/amit/adjust-scope.json",
+      "reviewed_rule": "tax_amit_adjustment_scope",
+      "variables": [
+        "member",
+        "year",
+        "asset",
+        "unit"
+      ],
+      "candidate_bindings": {
+        "member_of_amit": {
+          "var": "member"
+        },
+        "income_year": {
+          "var": "year"
+        },
+        "cg_asset": {
+          "var": "asset"
+        },
+        "unit_or_interest": {
+          "var": "unit"
+        }
+      },
+      "reviewed_bindings": {
+        "member": {
+          "and": [
+            {
+              "var": "member"
+            },
+            {
+              "var": "year"
+            }
+          ]
+        },
+        "unitOrInterest": {
+          "and": [
+            {
+              "var": "asset"
+            },
+            {
+              "var": "unit"
+            }
+          ]
+        }
+      },
+      "assumptions": "Membership and the asset are considered for the relevant income year."
+    },
+    {
+      "candidate": "reports/candidates/amit/increase-retry.json",
+      "reviewed_rule": "tax_amit_increase_other",
+      "variables": [
+        "assessable",
+        "nane",
+        "asset",
+        "attributed",
+        "via276",
+        "reduced276",
+        "netGain"
+      ],
+      "candidate_bindings": {
+        "income_assessable": {
+          "var": "assessable"
+        },
+        "income_non_assessable": {
+          "var": "nane"
+        },
+        "attributable_to_cgt_asset": {
+          "var": "asset"
+        },
+        "reasonably_attributable": {
+          "var": "attributed"
+        },
+        "section_276_80_operation": {
+          "var": "via276"
+        },
+        "section_276_100_reduction": {
+          "var": "reduced276"
+        }
+      },
+      "reviewed_bindings": {
+        "includedIncomeOrNane": {
+          "or": [
+            {
+              "var": "assessable"
+            },
+            {
+              "var": "nane"
+            }
+          ]
+        },
+        "attributable": {
+          "and": [
+            {
+              "var": "asset"
+            },
+            {
+              "var": "attributed"
+            }
+          ]
+        },
+        "notNetCapitalGain": {
+          "not": {
+            "var": "netGain"
+          }
+        }
+      },
+      "assumptions": "Income is classified on the Australian-resident assumption after any required 276-100 adjustment. The draft does not explicitly test the AMIT net capital gain exclusion."
+    },
+    {
+      "candidate": "reports/candidates/amit/receipt-retry.json",
+      "reviewed_rule": "tax_amit_receipt_scope",
+      "variables": [
+        "starts",
+        "qualified",
+        "notRemuneration",
+        "attributable",
+        "notStock",
+        "not230",
+        "increase"
+      ],
+      "candidate_bindings": {
+        "right_to_receive_money_property": {
+          "var": "starts"
+        },
+        "indefeasible_or_reasonably_likely_not_defeated": {
+          "var": "qualified"
+        },
+        "not_remuneration_or_consideration": {
+          "var": "notRemuneration"
+        },
+        "reasonably_attributable_to_cgt_asset": {
+          "var": "attributable"
+        },
+        "cgt_asset_not_trading_stock_or_division_230": {
+          "and": [
+            {
+              "var": "notStock"
+            },
+            {
+              "var": "not230"
+            }
+          ]
+        },
+        "amit_cost_base_reduced": {
+          "var": "increase"
+        }
+      },
+      "reviewed_bindings": {
+        "rightStartsInYear": {
+          "var": "starts"
+        },
+        "indefeasibleOrLikelyNotDefeated": {
+          "var": "qualified"
+        },
+        "notRemuneration": {
+          "var": "notRemuneration"
+        },
+        "attributableMembership": {
+          "var": "attributable"
+        },
+        "notTradingStock": {
+          "var": "notStock"
+        },
+        "notDivision230": {
+          "var": "not230"
+        },
+        "increasesReduction": {
+          "var": "increase"
+        }
+      },
+      "assumptions": "The right is to receive money or property from the AMIT trustee. The draft\u2019s cost-base reduction is interpreted as an increase in the reduction amount."
+    },
+    {
+      "candidate": "reports/candidates/amit/revenue-scope.json",
+      "reviewed_rule": "tax_amit_revenue_scope",
+      "variables": [
+        "member",
+        "asset",
+        "unit",
+        "revenue",
+        "not230"
+      ],
+      "candidate_bindings": {
+        "member_amit": {
+          "var": "member"
+        },
+        "cgt_asset": {
+          "var": "asset"
+        },
+        "revenue_asset": {
+          "var": "revenue"
+        },
+        "not_div230_financial_arrangement": {
+          "var": "not230"
+        }
+      },
+      "reviewed_bindings": {
+        "member": {
+          "var": "member"
+        },
+        "unitOrInterest": {
+          "and": [
+            {
+              "var": "asset"
+            },
+            {
+              "var": "unit"
+            }
+          ]
+        },
+        "revenueAsset": {
+          "var": "revenue"
+        },
+        "notDivision230": {
+          "var": "not230"
+        }
+      },
+      "assumptions": "The asset is the member\u2019s AMIT unit or interest. The draft omits a separate unit-or-interest test."
+    },
+    {
+      "candidate": "reports/candidates/amit/revenue-income.json",
+      "reviewed_rule": "tax_amit_revenue_income",
+      "variables": [
+        "g3a",
+        "over"
+      ],
+      "candidate_bindings": {
+        "paragraph_104_107g_3a_applies": {
+          "var": "g3a"
+        },
+        "amit_cost_base_net_amount_exceeds_cost": {
+          "var": "over"
+        }
+      },
+      "reviewed_bindings": {
+        "reductionToNilUnderG": {
+          "var": "g3a"
+        },
+        "excessOverCost": {
+          "var": "over"
+        }
+      },
+      "assumptions": "Both facts refer to the time and cost under subsection 107G(5)."
+    }
+  ]
+}

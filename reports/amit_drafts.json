@@ -1,0 +1,37 @@
+{
+  "updated_at_utc": "2026-12-16T13:59:10.593742+00:00",
+  "jobs_sha256": "a274597ad99f1a2b8ff2955b362949ebe558cdfe44d89eb9468de28f9f390fa6",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "adjust-scope",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "eb3052223d31c32f824a2173352253553c319fc5a6d17a6d79144e0efcfd9d54"
+    },
+    {
+      "name": "e10-event",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "3da3b2f52885950171a8e311c6ca61dc41098b59b1938ea5f6cd9697704c1405"
+    },
+    {
+      "name": "increase-retry",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "31db9e22e39bc163086535b2eb7e182c4b4c18f0194b243ce6a4f1114ffab9fb"
+    },
+    {
+      "name": "receipt-retry",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "2fafd5b8e93dc0afa1bfb4e5880d9213785662cf51631f534fb9fd4df5143c16"
+    },
+    {
+      "name": "revenue-income",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "3e6fe3544ca161822c1c7f936e820b496251ae4e6f5185480d068cf94285155f"
+    },
+    {
+      "name": "revenue-scope",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "2eff02eef6be11821b3967eb0f63549275a3b8c72dbeafe24500114cc0b21c9f"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "4e13314ca3cd48c118ac063a0306df2aac196c1c5bc0b0a98ee8920d5ee602cd",
+  "scenarios_sha256": "52d4319fa932a3dfabf556fe0b6783bf3438eb15821d02c5c0bd503008e4eff1",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -890,6 +890,135 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-70",
           "sha256": "62e7534d05b0749b6285f0a3040a1cd3af7043738f33a1e8e62fce5fb4580876"
+        }
+      ]
+    },
+    {
+      "id": "amit-e10-e4-exclusion",
+      "interpretation": "An E10 AMIT unit or interest cannot also satisfy effective E4.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 12,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_amit_e10_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-107A",
+          "sha256": "a235d4c618bb340c2e2c43ec8b6a8674c3547e11aa9a834e5e3f8f4696816372"
+        },
+        {
+          "id": "tax_e4_amit",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "cb69ffaf477087fedba3c5d709a52e8d800312be0553463c4f16d1f1589b9aa6"
+        },
+        {
+          "id": "tax_e4_payment",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-70",
+          "sha256": "d327e0305c2b5e0b2b241d9a364784b78c1c9a347585f7ad809cfd59cb9c895a"
+        }
+      ]
+    },
+    {
+      "id": "amit-e10-no-excess",
+      "interpretation": "E10 requires an excess of reduction over increase.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_amit_e10_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-107A",
+          "sha256": "a235d4c618bb340c2e2c43ec8b6a8674c3547e11aa9a834e5e3f8f4696816372"
+        }
+      ]
+    },
+    {
+      "id": "amit-e10-no-reduction-or-nil",
+      "interpretation": "E10 requires a reduction under B(2) or a nil starting cost base.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_amit_e10_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-107A",
+          "sha256": "a235d4c618bb340c2e2c43ec8b6a8674c3547e11aa9a834e5e3f8f4696816372"
+        }
+      ]
+    },
+    {
+      "id": "amit-right-proceeds-overlap",
+      "interpretation": "A qualifying right can be capital proceeds excluded by subsection 107D(2).",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 16,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "starts": true,
+          "qualified": true,
+          "attributable": true,
+          "listed": true,
+          "beforeEnd": true,
+          "setsTime": true,
+          "proceeds": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_amit_proceeds_excluded",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-107D",
+          "sha256": "44aefac4af9da95be882aa7081aa0233a1b2337c75fbd77feec5253d4b956e05"
+        },
+        {
+          "id": "tax_amit_right_included",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-107D",
+          "sha256": "004584194940ac664cecce9aba54c73e54071ccc2a1a61e3d0604842a2aa228c"
+        }
+      ]
+    },
+    {
+      "id": "amit-right-after-exclusion",
+      "interpretation": "The effective reduction excludes the proceeds of the specified triggering event.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 15,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_amit_proceeds_excluded",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-107D",
+          "sha256": "44aefac4af9da95be882aa7081aa0233a1b2337c75fbd77feec5253d4b956e05"
+        },
+        {
+          "id": "tax_amit_right_included",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-107D",
+          "sha256": "004584194940ac664cecce9aba54c73e54071ccc2a1a61e3d0604842a2aa228c"
         }
       ]
     }

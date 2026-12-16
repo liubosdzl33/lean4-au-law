@@ -1,0 +1,128 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:58:25.397735+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-107F",
+  "provision_key": "v3:f1ff866261abe2bb79de7dc6ae652300091249d6b1662a77200dacad815e2a9b",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107F Receipt of money etc. increasing AMIT cost base reduction amount not to be treated as income",
+  "extractor_version": 5,
+  "provision_sha256": "d779ce15aa6217c4cc9e69f45119c9e643d8875d3714919485ed79a63fafe46e",
+  "focus": "1",
+  "focus_span": {
+    "start": 104,
+    "end": 913,
+    "sha256": "dba7a0a570b3efcc58cdfa85b56dbddd40ebd5663d1f9f321a69269ccc2cf662"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Model the eligibility conditions of 104-107F(1). Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 3763.57,
+    "prompt_sha256": "d14127d0235d393dbf4647b6c701f864bf1f8477c7293406b42e16f79ba7c2ac",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 572,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 344,
+    "load_duration_ns": 129605558
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3763.57,
+        "prompt_sha256": "d14127d0235d393dbf4647b6c701f864bf1f8477c7293406b42e16f79ba7c2ac",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 572,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 344,
+        "load_duration_ns": 129605558
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "eligibility_for_amit_cost_base_reduction",
+    "meaning": "true means the conditions in subsection 104-107F(1) are satisfied",
+    "inputs": [
+      "right_to_receive_money_property",
+      "indefeasible_or_reasonably_likely_not_defeated",
+      "not_remuneration_or_consideration",
+      "reasonably_attributable_to_cgt_asset",
+      "cgt_asset_not_trading_stock_or_division_230",
+      "amit_cost_base_reduced"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "right_to_receive_money_property",
+          "value": true
+        },
+        {
+          "input": "indefeasible_or_reasonably_likely_not_defeated",
+          "value": true
+        },
+        {
+          "input": "not_remuneration_or_consideration",
+          "value": true
+        },
+        {
+          "input": "reasonably_attributable_to_cgt_asset",
+          "value": true
+        },
+        {
+          "input": "cgt_asset_not_trading_stock_or_division_230",
+          "value": true
+        },
+        {
+          "input": "amit_cost_base_reduced",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the interpretation of 'reasonably likely not to be defeated' is not modeled",
+      "the definition of 'indefeasible' is not modeled",
+      "the determination of 'reasonably attributable to a CGT asset' is not modeled",
+      "the operation of section 104-107D is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "right_to_receive_money_property"
+      },
+      {
+        "var": "indefeasible_or_reasonably_likely_not_defeated"
+      },
+      {
+        "var": "not_remuneration_or_consideration"
+      },
+      {
+        "var": "reasonably_attributable_to_cgt_asset"
+      },
+      {
+        "var": "cgt_asset_not_trading_stock_or_division_230"
+      },
+      {
+        "var": "amit_cost_base_reduced"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 104,
+    "end": 141,
+    "sha256": "db5f308bbc807b0d5a62b3b753c19048503b73c110761106ff483a72eda1598a"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

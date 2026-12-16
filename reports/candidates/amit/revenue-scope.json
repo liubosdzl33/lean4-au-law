@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:57:23.853908+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-107G",
+  "provision_key": "v3:a6088db8afdfcaed74b02e41d4bca17b52aa53d0b5c36545a5b07fb9b2a801c2",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107G Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—adjustment of cost of asset",
+  "extractor_version": 5,
+  "provision_sha256": "b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b",
+  "focus": "1",
+  "focus_span": {
+    "start": 143,
+    "end": 429,
+    "sha256": "11e4353abf1e855030f63fdb9ccc63c403d338d09990f4288142340cb7681d7d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 104-107G apply to a revenue asset?",
+  "usage": {
+    "elapsed_ms": 2323.6,
+    "prompt_sha256": "6bd756763c666c730b89d9806fc656bfd9beb1a66437af0cdfcce4347da05c59",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 433,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 130842641
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2323.6,
+        "prompt_sha256": "6bd756763c666c730b89d9806fc656bfd9beb1a66437af0cdfcce4347da05c59",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 433,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 130842641
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "apply_section_104_107g",
+    "meaning": "true means the section applies to a revenue asset",
+    "inputs": [
+      "member_amit",
+      "cgt_asset",
+      "revenue_asset",
+      "not_div230_financial_arrangement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "member_amit",
+          "value": true
+        },
+        {
+          "input": "cgt_asset",
+          "value": true
+        },
+        {
+          "input": "revenue_asset",
+          "value": true
+        },
+        {
+          "input": "not_div230_financial_arrangement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of AMIT",
+      "does not model the definition of CGT asset",
+      "does not model the definition of revenue asset",
+      "does not model the definition of Division 230 financial arrangement"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "member_amit"
+      },
+      {
+        "var": "cgt_asset"
+      },
+      {
+        "var": "revenue_asset"
+      },
+      {
+        "var": "not_div230_financial_arrangement"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 143,
+    "end": 171,
+    "sha256": "cba5453b94b610054399e3950e7b197c1a6bc16fba6ceb709b20a5d0a6033df1"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

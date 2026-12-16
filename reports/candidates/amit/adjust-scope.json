@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:56:33.181233+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-107B",
+  "provision_key": "v3:014ea0f9f125635bbe0268d1491d42b939392de6f9fc018f3e8bec0e11a9aa22",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107B Annual cost base adjustment for member’s unit or interest in AMIT",
+  "extractor_version": 5,
+  "provision_sha256": "4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05",
+  "focus": "1",
+  "focus_span": {
+    "start": 77,
+    "end": 245,
+    "sha256": "06df93598bd550bcd53111259315831acfdb4f0558f2f5d0034054fb1bd6f6f0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 104-107B apply to a member of an AMIT?",
+  "usage": {
+    "elapsed_ms": 1921.99,
+    "prompt_sha256": "1b738036e2fd15f431c323edf6dc9cbaad75ac9213a78cd5273860e313184bfd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 133268317
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1921.99,
+        "prompt_sha256": "1b738036e2fd15f431c323edf6dc9cbaad75ac9213a78cd5273860e313184bfd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 133268317
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_applies_to_member_amit",
+    "meaning": "true means the section applies to a member of an AMIT",
+    "inputs": [
+      "member_of_amit",
+      "income_year",
+      "cg_asset",
+      "unit_or_interest"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "member_of_amit",
+          "value": true
+        },
+        {
+          "input": "income_year",
+          "value": true
+        },
+        {
+          "input": "cg_asset",
+          "value": true
+        },
+        {
+          "input": "unit_or_interest",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of AMIT",
+      "does not model the definition of CGT asset",
+      "does not model the definition of income year"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "member_of_amit"
+      },
+      {
+        "var": "income_year"
+      },
+      {
+        "var": "cg_asset"
+      },
+      {
+        "var": "unit_or_interest"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 77,
+    "end": 244,
+    "sha256": "ec77e1424936b8c575813ee1b0ff16e2bebabd40b4c080f00878cfa996c9c974"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

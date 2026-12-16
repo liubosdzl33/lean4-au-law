@@ -50,3 +50,5 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/cgt_trust_disposals_drafts.json,reports/candidates/cgt_trust_disposals --output reports/cgt_trust_disposals_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/cgt_e4.json --output reports/cgt_e4_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/cgt_e4_drafts.json,reports/candidates/cgt_e4 --batch reports/cgt_e4_failed_drafts.json,reports/candidates/cgt_e4 --output reports/cgt_e4_usage.json --include-reused --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/amit.json --output reports/amit_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/amit_drafts.json,reports/candidates/amit --batch reports/amit_failed_drafts.json,reports/candidates/amit --output reports/amit_usage.json --include-reused --check

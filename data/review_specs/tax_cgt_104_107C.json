@@ -1,0 +1,48 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-107C",
+  "provision_key": "v3:42d5db25858719839ca7b6fc8bdc7af5aed1c0212296ec54bb41b28b6d812c40",
+  "provision_sha256": "91cbfe97e19043b4df2d4de6e2e15d486400e4723728d522bd9dec5ffb9b524b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-107C": {
+      "start": 0,
+      "end": 473,
+      "sha256": "91cbfe97e19043b4df2d4de6e2e15d486400e4723728d522bd9dec5ffb9b524b"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_amit_net_excess",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reductionExceedsIncrease"
+      ],
+      "formula": {
+        "var": "reductionExceedsIncrease"
+      },
+      "review_note": "The net amount is the excess of the reduction amount over the increase amount.",
+      "passage_ids": [
+        "104-107C"
+      ]
+    },
+    {
+      "id": "tax_amit_net_shortfall",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reductionBelowIncrease"
+      ],
+      "formula": {
+        "var": "reductionBelowIncrease"
+      },
+      "review_note": "The net amount is the shortfall of the reduction amount against the increase amount.",
+      "passage_ids": [
+        "104-107C"
+      ]
+    }
+  ]
+}

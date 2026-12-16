@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "adjust-scope",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:014ea0f9f125635bbe0268d1491d42b939392de6f9fc018f3e8bec0e11a9aa22",
+      "focus": "1",
+      "task": "When does section 104-107B apply to a member of an AMIT?"
+    },
+    {
+      "name": "e10-event",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:589597e069f5f19b4281440e85029c15a500c81a411e32f1f6546fff7b23b446",
+      "focus": "1",
+      "task": "When does CGT event E10 happen under subsection 104-107A(1)? Include member asset, cost reduction or nil at start, net excess and cost threshold."
+    },
+    {
+      "name": "increase-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:1e6cc65ab692eeff1a6460c7d65242f3a8b4cb5adbe613cd3343ca20b8499f4d",
+      "focus": "2",
+      "task": "Model the conditions for an income amount to count under subsection 104-107E(2). Use short lowercase identifiers."
+    },
+    {
+      "name": "receipt-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:f1ff866261abe2bb79de7dc6ae652300091249d6b1662a77200dacad815e2a9b",
+      "focus": "1",
+      "task": "Model the eligibility conditions of 104-107F(1). Use short lowercase identifiers."
+    },
+    {
+      "name": "revenue-income",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:45dc7d5489849fe054778a5bd02c686cb8254f7e27ab9cb2b0eebc3cabb171fc",
+      "focus": "1",
+      "task": "When is an amount included in assessable income under 104-107H(1)?"
+    },
+    {
+      "name": "revenue-scope",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:a6088db8afdfcaed74b02e41d4bca17b52aa53d0b5c36545a5b07fb9b2a801c2",
+      "focus": "1",
+      "task": "When does section 104-107G apply to a revenue asset?"
+    }
+  ]
+}

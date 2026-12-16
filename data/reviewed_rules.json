@@ -85738,6 +85738,496 @@
       "excerpt_sha256": "7b55d5edf24d6ffede4b6d2c8d594eda89f4d3e336c187868ff38cf4678ee885",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-72 Reducing your capital gain under CGT event E4 if you are a trustee / subsection (1)"
+    },
+    {
+      "id": "tax_amit_e10_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The member holds the CGT asset that is the AMIT unit or interest for the income year.",
+      "boolean_inputs": [
+        "member",
+        "unitOrInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "unitOrInterest"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107A",
+      "provision_key": "v3:589597e069f5f19b4281440e85029c15a500c81a411e32f1f6546fff7b23b446",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107A AMIT—cost base reduction exceeds cost base: CGT event E10 / subsection (1)"
+    },
+    {
+      "id": "tax_amit_e10_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "E10 requires the specified member asset, reduction or nil starting base, excess net amount and excess over cost.",
+      "boolean_inputs": [
+        "member",
+        "unitOrInterest",
+        "reducedUnderB2",
+        "nilAtStart",
+        "netExcess",
+        "netExceedsCost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "unitOrInterest"
+          },
+          {
+            "or": [
+              {
+                "var": "reducedUnderB2"
+              },
+              {
+                "var": "nilAtStart"
+              }
+            ]
+          },
+          {
+            "var": "netExcess"
+          },
+          {
+            "var": "netExceedsCost"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107A",
+      "provision_key": "v3:589597e069f5f19b4281440e85029c15a500c81a411e32f1f6546fff7b23b446",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107A AMIT—cost base reduction exceeds cost base: CGT event E10 / subsection (1)"
+    },
+    {
+      "id": "tax_amit_e10_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard the E10 gain for a pre-20 September 1985 acquisition.",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107A",
+      "provision_key": "v3:589597e069f5f19b4281440e85029c15a500c81a411e32f1f6546fff7b23b446",
+      "extractor_version": 5,
+      "excerpt_sha256": "8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107A AMIT—cost base reduction exceeds cost base: CGT event E10 / subsection (4)"
+    },
+    {
+      "id": "tax_amit_adjustment_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The adjustment applies to a member because the member holds the CGT asset that is the AMIT unit or interest.",
+      "boolean_inputs": [
+        "member",
+        "unitOrInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "unitOrInterest"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107B",
+      "provision_key": "v3:014ea0f9f125635bbe0268d1491d42b939392de6f9fc018f3e8bec0e11a9aa22",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107B Annual cost base adjustment for member’s unit or interest in AMIT / subsection (1)"
+    },
+    {
+      "id": "tax_amit_reduction_to_nil",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An excess net amount above cost reduces both bases to nil.",
+      "boolean_inputs": [
+        "netExcess",
+        "exceedsCost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "netExcess"
+          },
+          {
+            "var": "exceedsCost"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107B",
+      "provision_key": "v3:014ea0f9f125635bbe0268d1491d42b939392de6f9fc018f3e8bec0e11a9aa22",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107B Annual cost base adjustment for member’s unit or interest in AMIT / subsection (2)"
+    },
+    {
+      "id": "tax_amit_early_adjustment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Adjust just before a CGT event to the asset while held before year end.",
+      "boolean_inputs": [
+        "eventToAsset",
+        "whileHeld",
+        "beforeYearEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eventToAsset"
+          },
+          {
+            "var": "whileHeld"
+          },
+          {
+            "var": "beforeYearEnd"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107B",
+      "provision_key": "v3:014ea0f9f125635bbe0268d1491d42b939392de6f9fc018f3e8bec0e11a9aa22",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107B Annual cost base adjustment for member’s unit or interest in AMIT / subsection (4)"
+    },
+    {
+      "id": "tax_amit_net_excess",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The net amount is the excess of the reduction amount over the increase amount.",
+      "boolean_inputs": [
+        "reductionExceedsIncrease"
+      ],
+      "formula": {
+        "var": "reductionExceedsIncrease"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107C",
+      "provision_key": "v3:42d5db25858719839ca7b6fc8bdc7af5aed1c0212296ec54bb41b28b6d812c40",
+      "extractor_version": 5,
+      "excerpt_sha256": "91cbfe97e19043b4df2d4de6e2e15d486400e4723728d522bd9dec5ffb9b524b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107C AMIT cost base net amount"
+    },
+    {
+      "id": "tax_amit_net_shortfall",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The net amount is the shortfall of the reduction amount against the increase amount.",
+      "boolean_inputs": [
+        "reductionBelowIncrease"
+      ],
+      "formula": {
+        "var": "reductionBelowIncrease"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107C",
+      "provision_key": "v3:42d5db25858719839ca7b6fc8bdc7af5aed1c0212296ec54bb41b28b6d812c40",
+      "extractor_version": 5,
+      "excerpt_sha256": "91cbfe97e19043b4df2d4de6e2e15d486400e4723728d522bd9dec5ffb9b524b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107C AMIT cost base net amount"
+    },
+    {
+      "id": "tax_amit_right_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Include money or property value for a qualifying right to the extent reasonably attributable to the asset.",
+      "boolean_inputs": [
+        "rightStartsInYear",
+        "indefeasibleOrLikelyNotDefeated",
+        "attributable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rightStartsInYear"
+          },
+          {
+            "var": "indefeasibleOrLikelyNotDefeated"
+          },
+          {
+            "var": "attributable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107D",
+      "provision_key": "v3:08230f0532dc2be83bfe045cc4bab5836c7d9640345068a5f5fe01564ab593fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107D AMIT cost base reduction amount / subsection (1)"
+    },
+    {
+      "id": "tax_amit_offset_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Include tax offsets under section 276-80 to the extent reasonably attributable to the asset.",
+      "boolean_inputs": [
+        "offset27680",
+        "attributable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offset27680"
+          },
+          {
+            "var": "attributable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107D",
+      "provision_key": "v3:08230f0532dc2be83bfe045cc4bab5836c7d9640345068a5f5fe01564ab593fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107D AMIT cost base reduction amount / subsection (1)"
+    },
+    {
+      "id": "tax_amit_proceeds_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude capital proceeds of the specified event that sets the adjustment time under subsection 107B(4).",
+      "boolean_inputs": [
+        "specifiedEvent",
+        "beforeYearEnd",
+        "setsAdjustmentTime",
+        "eventCapitalProceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedEvent"
+          },
+          {
+            "var": "beforeYearEnd"
+          },
+          {
+            "var": "setsAdjustmentTime"
+          },
+          {
+            "var": "eventCapitalProceeds"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107D",
+      "provision_key": "v3:08230f0532dc2be83bfe045cc4bab5836c7d9640345068a5f5fe01564ab593fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107D AMIT cost base reduction amount / subsection (2)"
+    },
+    {
+      "id": "tax_amit_increase_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first amount covers attributable amounts included in assessable or non-assessable non-exempt income, excluding the AMIT net capital gain.",
+      "boolean_inputs": [
+        "includedIncomeOrNane",
+        "attributable",
+        "notNetCapitalGain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "includedIncomeOrNane"
+          },
+          {
+            "var": "attributable"
+          },
+          {
+            "var": "notNetCapitalGain"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107E",
+      "provision_key": "v3:1e6cc65ab692eeff1a6460c7d65242f3a8b4cb5adbe613cd3343ca20b8499f4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107E AMIT cost base increase amount / subsection (2)"
+    },
+    {
+      "id": "tax_amit_increase_capital",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The second amount includes determined member components of a capital-gains character taken into account under section 276-80.",
+      "boolean_inputs": [
+        "determinedCapitalComponent",
+        "takenIntoAccount27680"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinedCapitalComponent"
+          },
+          {
+            "var": "takenIntoAccount27680"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107E",
+      "provision_key": "v3:1e6cc65ab692eeff1a6460c7d65242f3a8b4cb5adbe613cd3343ca20b8499f4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107E AMIT cost base increase amount / subsection (4)"
+    },
+    {
+      "id": "tax_amit_receipt_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The income treatment applies to the specified right that increases the reduction amount, excluding remuneration and the listed assets.",
+      "boolean_inputs": [
+        "rightStartsInYear",
+        "indefeasibleOrLikelyNotDefeated",
+        "notRemuneration",
+        "attributableMembership",
+        "notTradingStock",
+        "notDivision230",
+        "increasesReduction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rightStartsInYear"
+          },
+          {
+            "var": "indefeasibleOrLikelyNotDefeated"
+          },
+          {
+            "var": "notRemuneration"
+          },
+          {
+            "var": "attributableMembership"
+          },
+          {
+            "var": "notTradingStock"
+          },
+          {
+            "var": "notDivision230"
+          },
+          {
+            "var": "increasesReduction"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107F",
+      "provision_key": "v3:f1ff866261abe2bb79de7dc6ae652300091249d6b1662a77200dacad815e2a9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d779ce15aa6217c4cc9e69f45119c9e643d8875d3714919485ed79a63fafe46e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107F Receipt of money etc. increasing AMIT cost base reduction amount not to be treated as income / subsection (1)"
+    },
+    {
+      "id": "tax_amit_revenue_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Revenue-asset cost adjustment applies to the specified AMIT membership asset outside Division 230.",
+      "boolean_inputs": [
+        "member",
+        "unitOrInterest",
+        "revenueAsset",
+        "notDivision230"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "unitOrInterest"
+          },
+          {
+            "var": "revenueAsset"
+          },
+          {
+            "var": "notDivision230"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107G",
+      "provision_key": "v3:a6088db8afdfcaed74b02e41d4bca17b52aa53d0b5c36545a5b07fb9b2a801c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107G Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—adjustment of cost of asset / subsection (1)"
+    },
+    {
+      "id": "tax_amit_revenue_right_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard the specified remuneration or consideration right in the revenue-asset net calculation.",
+      "boolean_inputs": [
+        "rightStartsInYear",
+        "moneyOrPropertyFromTrustee",
+        "remunerationOrConsideration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rightStartsInYear"
+          },
+          {
+            "var": "moneyOrPropertyFromTrustee"
+          },
+          {
+            "var": "remunerationOrConsideration"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107G",
+      "provision_key": "v3:a6088db8afdfcaed74b02e41d4bca17b52aa53d0b5c36545a5b07fb9b2a801c2",
+      "extractor_version": 5,
+      "excerpt_sha256": "b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107G Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—adjustment of cost of asset / subsection (6)"
+    },
+    {
+      "id": "tax_amit_revenue_income",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The excess over cost where paragraph 107G(3)(a) applies is included in assessable income.",
+      "boolean_inputs": [
+        "reductionToNilUnderG",
+        "excessOverCost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reductionToNilUnderG"
+          },
+          {
+            "var": "excessOverCost"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-107H",
+      "provision_key": "v3:45dc7d5489849fe054778a5bd02c686cb8254f7e27ab9cb2b0eebc3cabb171fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "e6d9d73d9a66de3fead2291dd655f3e0604cc0a3a08aa74c1c6406dc990df5fe",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107H Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—amount included in assessable income / subsection (1)"
     }
   ]
 }

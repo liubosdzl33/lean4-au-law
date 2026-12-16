@@ -1,0 +1,434 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/amit/e10-event.json",
+      "candidate_sha256": "3da3b2f52885950171a8e311c6ca61dc41098b59b1938ea5f6cd9697704c1405",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:589597e069f5f19b4281440e85029c15a500c81a411e32f1f6546fff7b23b446",
+      "reviewed_rule": "tax_amit_e10_event",
+      "reviewed_formula_sha256": "b3a86b28f961c9a7c138db04f5165465475623c6563099fa1ecdb7c506d72b3a",
+      "assumptions": "Unit or interest denotes the member’s CGT asset for the relevant year. Threshold means net excess exceeds cost.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/amit/adjust-scope.json",
+      "candidate_sha256": "eb3052223d31c32f824a2173352253553c319fc5a6d17a6d79144e0efcfd9d54",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:014ea0f9f125635bbe0268d1491d42b939392de6f9fc018f3e8bec0e11a9aa22",
+      "reviewed_rule": "tax_amit_adjustment_scope",
+      "reviewed_formula_sha256": "81310ef2ba04352e42af0f4a15369e8b4d4fe47ebe0d479486cb6d397696bc43",
+      "assumptions": "Membership and the asset are considered for the relevant income year.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/amit/increase-retry.json",
+      "candidate_sha256": "31db9e22e39bc163086535b2eb7e182c4b4c18f0194b243ce6a4f1114ffab9fb",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:1e6cc65ab692eeff1a6460c7d65242f3a8b4cb5adbe613cd3343ca20b8499f4d",
+      "reviewed_rule": "tax_amit_increase_other",
+      "reviewed_formula_sha256": "e5bbdb252988a95675199787c71f7d57cd06af00d308bdf433cdfa51a9ddeb57",
+      "assumptions": "Income is classified on the Australian-resident assumption after any required 276-100 adjustment. The draft does not explicitly test the AMIT net capital gain exclusion.",
+      "assignments": 128,
+      "differences": 12,
+      "counterexamples": [
+        {
+          "assignment": {
+            "assessable": false,
+            "nane": true,
+            "asset": true,
+            "attributed": true,
+            "via276": false,
+            "reduced276": false,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": false,
+            "income_non_assessable": true,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": false,
+            "section_276_100_reduction": false
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": false,
+            "nane": true,
+            "asset": true,
+            "attributed": true,
+            "via276": false,
+            "reduced276": true,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": false,
+            "income_non_assessable": true,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": false,
+            "section_276_100_reduction": true
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": false,
+            "nane": true,
+            "asset": true,
+            "attributed": true,
+            "via276": true,
+            "reduced276": false,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": false,
+            "income_non_assessable": true,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": true,
+            "section_276_100_reduction": false
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": false,
+            "nane": true,
+            "asset": true,
+            "attributed": true,
+            "via276": true,
+            "reduced276": true,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": false,
+            "income_non_assessable": true,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": true,
+            "section_276_100_reduction": true
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "nane": false,
+            "asset": true,
+            "attributed": true,
+            "via276": false,
+            "reduced276": false,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": true,
+            "income_non_assessable": false,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": false,
+            "section_276_100_reduction": false
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "nane": false,
+            "asset": true,
+            "attributed": true,
+            "via276": false,
+            "reduced276": true,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": true,
+            "income_non_assessable": false,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": false,
+            "section_276_100_reduction": true
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "nane": false,
+            "asset": true,
+            "attributed": true,
+            "via276": true,
+            "reduced276": false,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": true,
+            "income_non_assessable": false,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": true,
+            "section_276_100_reduction": false
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "nane": false,
+            "asset": true,
+            "attributed": true,
+            "via276": true,
+            "reduced276": true,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": true,
+            "income_non_assessable": false,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": true,
+            "section_276_100_reduction": true
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "nane": true,
+            "asset": true,
+            "attributed": true,
+            "via276": false,
+            "reduced276": false,
+            "netGain": false
+          },
+          "candidate_inputs": {
+            "income_assessable": true,
+            "income_non_assessable": true,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": false,
+            "section_276_100_reduction": false
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "nane": true,
+            "asset": true,
+            "attributed": true,
+            "via276": false,
+            "reduced276": true,
+            "netGain": true
+          },
+          "candidate_inputs": {
+            "income_assessable": true,
+            "income_non_assessable": true,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": false,
+            "section_276_100_reduction": true
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "nane": true,
+            "asset": true,
+            "attributed": true,
+            "via276": true,
+            "reduced276": false,
+            "netGain": true
+          },
+          "candidate_inputs": {
+            "income_assessable": true,
+            "income_non_assessable": true,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": true,
+            "section_276_100_reduction": false
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "assessable": true,
+            "nane": true,
+            "asset": true,
+            "attributed": true,
+            "via276": true,
+            "reduced276": true,
+            "netGain": true
+          },
+          "candidate_inputs": {
+            "income_assessable": true,
+            "income_non_assessable": true,
+            "attributable_to_cgt_asset": true,
+            "reasonably_attributable": true,
+            "section_276_80_operation": true,
+            "section_276_100_reduction": true
+          },
+          "reviewed_inputs": {
+            "includedIncomeOrNane": true,
+            "attributable": true,
+            "notNetCapitalGain": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/amit/receipt-retry.json",
+      "candidate_sha256": "2fafd5b8e93dc0afa1bfb4e5880d9213785662cf51631f534fb9fd4df5143c16",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:f1ff866261abe2bb79de7dc6ae652300091249d6b1662a77200dacad815e2a9b",
+      "reviewed_rule": "tax_amit_receipt_scope",
+      "reviewed_formula_sha256": "17d932786980e4d9d6936118be4fbf35ff25abe0992bc6d9c5f1e799245b2c9f",
+      "assumptions": "The right is to receive money or property from the AMIT trustee. The draft’s cost-base reduction is interpreted as an increase in the reduction amount.",
+      "assignments": 128,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/amit/revenue-scope.json",
+      "candidate_sha256": "2eff02eef6be11821b3967eb0f63549275a3b8c72dbeafe24500114cc0b21c9f",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:a6088db8afdfcaed74b02e41d4bca17b52aa53d0b5c36545a5b07fb9b2a801c2",
+      "reviewed_rule": "tax_amit_revenue_scope",
+      "reviewed_formula_sha256": "9ce481d5401fc65e3860d1eb2d3b8d0da46b64356ff2d76e87346a94f7d821f5",
+      "assumptions": "The asset is the member’s AMIT unit or interest. The draft omits a separate unit-or-interest test.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "member": true,
+            "asset": true,
+            "unit": false,
+            "revenue": true,
+            "not230": true
+          },
+          "candidate_inputs": {
+            "member_amit": true,
+            "cgt_asset": true,
+            "revenue_asset": true,
+            "not_div230_financial_arrangement": true
+          },
+          "reviewed_inputs": {
+            "member": true,
+            "unitOrInterest": false,
+            "revenueAsset": true,
+            "notDivision230": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/amit/revenue-income.json",
+      "candidate_sha256": "3e6fe3544ca161822c1c7f936e820b496251ae4e6f5185480d068cf94285155f",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:45dc7d5489849fe054778a5bd02c686cb8254f7e27ab9cb2b0eebc3cabb171fc",
+      "reviewed_rule": "tax_amit_revenue_income",
+      "reviewed_formula_sha256": "68cbad571f402650832352e7f96c94a35254a026bf5164c0c8563c209117e85c",
+      "assumptions": "Both facts refer to the time and cost under subsection 107G(5).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "ed561d39c27034496551a52f2471fc30dccf8f3cb51c770fd6ae601f02bf84e9"
+}

@@ -1,0 +1,93 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-107E",
+  "provision_key": "v3:1e6cc65ab692eeff1a6460c7d65242f3a8b4cb5adbe613cd3343ca20b8499f4d",
+  "provision_sha256": "05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-107E": {
+      "start": 0,
+      "end": 1250,
+      "sha256": "05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567"
+    },
+    "104-107E(1)": {
+      "start": 42,
+      "end": 242,
+      "sha256": "1b41467d3bea49311c391fcfbb836d49d75c254ce772ad41a0ad5d9dfb9a464a"
+    },
+    "104-107E(2)": {
+      "start": 242,
+      "end": 708,
+      "sha256": "53d3dbb6819acedb8ab35844661fe636f6c41a0e82f63988bbe5f35232346db2"
+    },
+    "104-107E(3)": {
+      "start": 708,
+      "end": 876,
+      "sha256": "2e26e4d2b74c6b98efeb1df7e516fde65c36b337ee8b88441109656cfc50108f"
+    },
+    "104-107E(4)": {
+      "start": 876,
+      "end": 1132,
+      "sha256": "dd6da779687f237e4b4152c45aba8a84356068ab4b6b2d6ac5bae91aaa683670"
+    },
+    "104-107E(5)": {
+      "start": 1132,
+      "end": 1250,
+      "sha256": "3d6b88db815c44d6c834a486f4ba5137b1883bc5498a721615b3ad4604937771"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_amit_increase_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "includedIncomeOrNane",
+        "attributable",
+        "notNetCapitalGain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "includedIncomeOrNane"
+          },
+          {
+            "var": "attributable"
+          },
+          {
+            "var": "notNetCapitalGain"
+          }
+        ]
+      },
+      "review_note": "The first amount covers attributable amounts included in assessable or non-assessable non-exempt income, excluding the AMIT net capital gain.",
+      "passage_ids": [
+        "104-107E(2)"
+      ]
+    },
+    {
+      "id": "tax_amit_increase_capital",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "determinedCapitalComponent",
+        "takenIntoAccount27680"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinedCapitalComponent"
+          },
+          {
+            "var": "takenIntoAccount27680"
+          }
+        ]
+      },
+      "review_note": "The second amount includes determined member components of a capital-gains character taken into account under section 276-80.",
+      "passage_ids": [
+        "104-107E(4)"
+      ]
+    }
+  ]
+}

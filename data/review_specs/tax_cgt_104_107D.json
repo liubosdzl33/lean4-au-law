@@ -1,0 +1,109 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-107D",
+  "provision_key": "v3:08230f0532dc2be83bfe045cc4bab5836c7d9640345068a5f5fe01564ab593fd",
+  "provision_sha256": "21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-107D": {
+      "start": 0,
+      "end": 1008,
+      "sha256": "21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c"
+    },
+    "104-107D(1)": {
+      "start": 43,
+      "end": 628,
+      "sha256": "e4d6a1151e39bbb3d9c3fbec207393c296b6ac48bb896c2e17eae6e1f9b85396"
+    },
+    "104-107D(2)": {
+      "start": 628,
+      "end": 1008,
+      "sha256": "c581103e64d0adda40101f40fc2d474144f402f3afa8db30dbb394b56fa1231e"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_amit_right_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "rightStartsInYear",
+        "indefeasibleOrLikelyNotDefeated",
+        "attributable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rightStartsInYear"
+          },
+          {
+            "var": "indefeasibleOrLikelyNotDefeated"
+          },
+          {
+            "var": "attributable"
+          }
+        ]
+      },
+      "review_note": "Include money or property value for a qualifying right to the extent reasonably attributable to the asset.",
+      "passage_ids": [
+        "104-107D(1)"
+      ]
+    },
+    {
+      "id": "tax_amit_offset_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "offset27680",
+        "attributable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offset27680"
+          },
+          {
+            "var": "attributable"
+          }
+        ]
+      },
+      "review_note": "Include tax offsets under section 276-80 to the extent reasonably attributable to the asset.",
+      "passage_ids": [
+        "104-107D(1)"
+      ]
+    },
+    {
+      "id": "tax_amit_proceeds_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specifiedEvent",
+        "beforeYearEnd",
+        "setsAdjustmentTime",
+        "eventCapitalProceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedEvent"
+          },
+          {
+            "var": "beforeYearEnd"
+          },
+          {
+            "var": "setsAdjustmentTime"
+          },
+          {
+            "var": "eventCapitalProceeds"
+          }
+        ]
+      },
+      "review_note": "Exclude capital proceeds of the specified event that sets the adjustment time under subsection 107B(4).",
+      "passage_ids": [
+        "104-107D(2)"
+      ]
+    }
+  ]
+}

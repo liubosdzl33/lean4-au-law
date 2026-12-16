@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:56:24.816962+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-107A",
+  "provision_key": "v3:589597e069f5f19b4281440e85029c15a500c81a411e32f1f6546fff7b23b446",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107A AMIT—cost base reduction exceeds cost base: CGT event E10",
+  "extractor_version": 5,
+  "provision_sha256": "8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe",
+  "focus": "1",
+  "focus_span": {
+    "start": 69,
+    "end": 657,
+    "sha256": "85fc383fb929712041e94c147a75a61956523312f8fd279a65eb185ec89e5ea6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event E10 happen under subsection 104-107A(1)? Include member asset, cost reduction or nil at start, net excess and cost threshold.",
+  "usage": {
+    "elapsed_ms": 2876.37,
+    "prompt_sha256": "a5fdcb7938412af0e32b670a1bd8fdebf15dd028c0b637d71ec39e0cc458add1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 544,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 244,
+    "load_duration_ns": 126303765
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2876.37,
+        "prompt_sha256": "a5fdcb7938412af0e32b670a1bd8fdebf15dd028c0b637d71ec39e0cc458add1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 544,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 244,
+        "load_duration_ns": 126303765
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_e10_happens",
+    "meaning": "true means CGT event E10 happens under subsection 104-107A(1) as defined by the conditions in the source text.",
+    "inputs": [
+      "member_asset",
+      "cost_reduction_or_nil_at_start",
+      "net_excess",
+      "cost_threshold"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "member_asset",
+          "value": true
+        },
+        {
+          "input": "cost_reduction_or_nil_at_start",
+          "value": true
+        },
+        {
+          "input": "net_excess",
+          "value": true
+        },
+        {
+          "input": "cost_threshold",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact calculation of the excess mentioned in paragraph 104-107C(a) is not modeled",
+      "the definition of AMIT cost base net amount is not fully detailed",
+      "the conditions for cost base reduction under subsection 104-107B(2) are not fully modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "member_asset"
+      },
+      {
+        "var": "cost_reduction_or_nil_at_start"
+      },
+      {
+        "var": "net_excess"
+      },
+      {
+        "var": "cost_threshold"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 69,
+    "end": 98,
+    "sha256": "b4c19d7c90cddce1bd3bbae47e99d1eb93d5e62c00a0ea835a5d56138fd865e7"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

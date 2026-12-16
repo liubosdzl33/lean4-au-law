@@ -1,0 +1,61 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-107H",
+  "provision_key": "v3:45dc7d5489849fe054778a5bd02c686cb8254f7e27ab9cb2b0eebc3cabb171fc",
+  "provision_sha256": "e6d9d73d9a66de3fead2291dd655f3e0604cc0a3a08aa74c1c6406dc990df5fe",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-107H": {
+      "start": 0,
+      "end": 921,
+      "sha256": "e6d9d73d9a66de3fead2291dd655f3e0604cc0a3a08aa74c1c6406dc990df5fe"
+    },
+    "104-107H(1)": {
+      "start": 152,
+      "end": 438,
+      "sha256": "66dd0aa6425e5d669108b38c74e3d5c2bf0726dfd4ae97a11efb7a223eb62f75"
+    },
+    "104-107H(2)": {
+      "start": 438,
+      "end": 674,
+      "sha256": "940850261fd6ecc08d88214baacea71a12bf526018c7a0c1ec7af11e3deee817"
+    },
+    "104-107H(3)": {
+      "start": 674,
+      "end": 735,
+      "sha256": "9a2d1cf4c9168c2d44fc54cb451764862aa6e627811786a1ef983edb3d48ac45"
+    },
+    "104-107H(4)": {
+      "start": 735,
+      "end": 921,
+      "sha256": "f1b72e18c10c87f763930c96fbb26208de790933df9badc61ec7fe9232375f55"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_amit_revenue_income",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reductionToNilUnderG",
+        "excessOverCost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reductionToNilUnderG"
+          },
+          {
+            "var": "excessOverCost"
+          }
+        ]
+      },
+      "review_note": "The excess over cost where paragraph 107G(3)(a) applies is included in assessable income.",
+      "passage_ids": [
+        "104-107H(1)"
+      ]
+    }
+  ]
+}

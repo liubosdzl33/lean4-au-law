@@ -1,0 +1,175 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:58:15.538195+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-107E",
+  "provision_key": "v3:1e6cc65ab692eeff1a6460c7d65242f3a8b4cb5adbe613cd3343ca20b8499f4d",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107E AMIT cost base increase amount",
+  "extractor_version": 5,
+  "provision_sha256": "05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567",
+  "focus": "2",
+  "focus_span": {
+    "start": 242,
+    "end": 708,
+    "sha256": "53d3dbb6819acedb8ab35844661fe636f6c41a0e82f63988bbe5f35232346db2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Model the conditions for an income amount to count under subsection 104-107E(2). Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 4654.57,
+    "prompt_sha256": "e134cad3c3109e269cba2378cfbb61fe9d47ab09b731af1f8d750c87a532aec7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 457,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 379,
+    "load_duration_ns": 128253227
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4654.57,
+        "prompt_sha256": "e134cad3c3109e269cba2378cfbb61fe9d47ab09b731af1f8d750c87a532aec7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 457,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 379,
+        "load_duration_ns": 128253227
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "amit_income_count",
+    "meaning": "true means the income amount is counted under subsection 104-107E(2) as described",
+    "inputs": [
+      "income_assessable",
+      "income_non_assessable",
+      "attributable_to_cgt_asset",
+      "reasonably_attributable",
+      "section_276_80_operation",
+      "section_276_100_reduction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "income_assessable",
+          "value": true
+        },
+        {
+          "input": "income_non_assessable",
+          "value": true
+        },
+        {
+          "input": "attributable_to_cgt_asset",
+          "value": true
+        },
+        {
+          "input": "reasonably_attributable",
+          "value": true
+        },
+        {
+          "input": "section_276_80_operation",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "income_assessable",
+          "value": true
+        },
+        {
+          "input": "income_non_assessable",
+          "value": true
+        },
+        {
+          "input": "attributable_to_cgt_asset",
+          "value": true
+        },
+        {
+          "input": "reasonably_attributable",
+          "value": true
+        },
+        {
+          "input": "section_276_80_operation",
+          "value": false
+        },
+        {
+          "input": "section_276_100_reduction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exact calculation of the amount",
+      "does not model the definition of AMIT",
+      "does not model the definition of CGT asset",
+      "does not model the reduction under section 276-100"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "income_assessable"
+          },
+          {
+            "var": "income_non_assessable"
+          },
+          {
+            "var": "attributable_to_cgt_asset"
+          },
+          {
+            "var": "reasonably_attributable"
+          },
+          {
+            "var": "section_276_80_operation"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "income_assessable"
+          },
+          {
+            "var": "income_non_assessable"
+          },
+          {
+            "var": "attributable_to_cgt_asset"
+          },
+          {
+            "var": "reasonably_attributable"
+          },
+          {
+            "not": {
+              "var": "section_276_80_operation"
+            }
+          },
+          {
+            "var": "section_276_100_reduction"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 242,
+    "end": 502,
+    "sha256": "f9299b097dd8b21195df25e0e263dcd3717f15db631107649895bb748f0dc01a"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

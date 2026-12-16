@@ -1,0 +1,111 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-107G",
+  "provision_key": "v3:a6088db8afdfcaed74b02e41d4bca17b52aa53d0b5c36545a5b07fb9b2a801c2",
+  "provision_sha256": "b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-107G": {
+      "start": 0,
+      "end": 2419,
+      "sha256": "b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b"
+    },
+    "104-107G(1)": {
+      "start": 143,
+      "end": 429,
+      "sha256": "11e4353abf1e855030f63fdb9ccc63c403d338d09990f4288142340cb7681d7d"
+    },
+    "104-107G(2)": {
+      "start": 429,
+      "end": 892,
+      "sha256": "8a045c5514ad66bec106b2fe96b7a6df6e825bb67b465f09af400743cfb8c098"
+    },
+    "104-107G(3)": {
+      "start": 892,
+      "end": 1310,
+      "sha256": "80cf16d14d973422c12c385f3cbea50dc694e8d64f6f31dd7545b00c5a3b0094"
+    },
+    "104-107G(4)": {
+      "start": 1310,
+      "end": 1504,
+      "sha256": "405d50fb4989646d6a52f72d924ef0ef5ba93a4c71e4950d1112d9eda6ef86ea"
+    },
+    "104-107G(5)": {
+      "start": 1504,
+      "end": 1775,
+      "sha256": "098c0da640c21a4b828af9d9a80e600f9100f6f06ee96dbfc99825b47ca6196c"
+    },
+    "104-107G(6)": {
+      "start": 1775,
+      "end": 2233,
+      "sha256": "fe29e65222d8a45cf59f87ec275e1599c5dfb1fc2d632905f0a1ca9a7cfe30b8"
+    },
+    "104-107G(7)": {
+      "start": 2233,
+      "end": 2419,
+      "sha256": "2326fbb8e9986d3caa132fcb04cfa2c3950002da3849d43b9fae9fb3e366896b"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_amit_revenue_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "unitOrInterest",
+        "revenueAsset",
+        "notDivision230"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "unitOrInterest"
+          },
+          {
+            "var": "revenueAsset"
+          },
+          {
+            "var": "notDivision230"
+          }
+        ]
+      },
+      "review_note": "Revenue-asset cost adjustment applies to the specified AMIT membership asset outside Division 230.",
+      "passage_ids": [
+        "104-107G(1)"
+      ]
+    },
+    {
+      "id": "tax_amit_revenue_right_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "rightStartsInYear",
+        "moneyOrPropertyFromTrustee",
+        "remunerationOrConsideration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rightStartsInYear"
+          },
+          {
+            "var": "moneyOrPropertyFromTrustee"
+          },
+          {
+            "var": "remunerationOrConsideration"
+          }
+        ]
+      },
+      "review_note": "Disregard the specified remuneration or consideration right in the revenue-asset net calculation.",
+      "passage_ids": [
+        "104-107G(6)"
+      ]
+    }
+  ]
+}

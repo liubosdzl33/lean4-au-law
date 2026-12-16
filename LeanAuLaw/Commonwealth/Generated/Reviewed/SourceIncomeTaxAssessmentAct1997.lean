@@ -2977,6 +2977,354 @@ theorem tax_e4_trustee_reduction_depends_on_attributableAmount :
 theorem tax_e4_trustee_reduction_rejecting_assignment :
     tax_e4_trustee_reduction false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The member holds the CGT asset that is the AMIT unit or interest for the income year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107A AMIT—cost base reduction exceeds cost base: CGT event E10 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe. -/
+def tax_amit_e10_scope (member unitOrInterest : Bool) : Bool :=
+  (member && unitOrInterest)
+theorem tax_amit_e10_scope_satisfying_assignment :
+    tax_amit_e10_scope true true = true := rfl
+theorem tax_amit_e10_scope_depends_on_member :
+    (tax_amit_e10_scope false true = false) ∧
+      tax_amit_e10_scope true true = true := by constructor <;> rfl
+theorem tax_amit_e10_scope_depends_on_unitOrInterest :
+    (tax_amit_e10_scope true false = false) ∧
+      tax_amit_e10_scope true true = true := by constructor <;> rfl
+theorem tax_amit_e10_scope_rejecting_assignment :
+    tax_amit_e10_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. E10 requires the specified member asset, reduction or nil starting base, excess net amount and excess over cost.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107A AMIT—cost base reduction exceeds cost base: CGT event E10 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe. -/
+def tax_amit_e10_event (member unitOrInterest reducedUnderB2 nilAtStart netExcess netExceedsCost : Bool) : Bool :=
+  (member && unitOrInterest && (reducedUnderB2 || nilAtStart) && netExcess && netExceedsCost)
+theorem tax_amit_e10_event_satisfying_assignment :
+    tax_amit_e10_event true true false true true true = true := rfl
+theorem tax_amit_e10_event_depends_on_member :
+    (tax_amit_e10_event false true false true true true = false) ∧
+      tax_amit_e10_event true true false true true true = true := by constructor <;> rfl
+theorem tax_amit_e10_event_depends_on_unitOrInterest :
+    (tax_amit_e10_event true false false true true true = false) ∧
+      tax_amit_e10_event true true false true true true = true := by constructor <;> rfl
+theorem tax_amit_e10_event_depends_on_reducedUnderB2 :
+    (tax_amit_e10_event true true false false true true = false) ∧
+      tax_amit_e10_event true true true false true true = true := by constructor <;> rfl
+theorem tax_amit_e10_event_depends_on_nilAtStart :
+    (tax_amit_e10_event true true false false true true = false) ∧
+      tax_amit_e10_event true true false true true true = true := by constructor <;> rfl
+theorem tax_amit_e10_event_depends_on_netExcess :
+    (tax_amit_e10_event true true false true false true = false) ∧
+      tax_amit_e10_event true true false true true true = true := by constructor <;> rfl
+theorem tax_amit_e10_event_depends_on_netExceedsCost :
+    (tax_amit_e10_event true true false true true false = false) ∧
+      tax_amit_e10_event true true false true true true = true := by constructor <;> rfl
+theorem tax_amit_e10_event_rejecting_assignment :
+    tax_amit_e10_event false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the E10 gain for a pre-20 September 1985 acquisition.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107A AMIT—cost base reduction exceeds cost base: CGT event E10 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8e27154831936eb1fc76353c6c6ea03a852ce58decc6271cf27178ab365dadfe. -/
+def tax_amit_e10_disregard (acquiredBefore19850920 : Bool) : Bool :=
+  acquiredBefore19850920
+theorem tax_amit_e10_disregard_satisfying_assignment :
+    tax_amit_e10_disregard true = true := rfl
+theorem tax_amit_e10_disregard_depends_on_acquiredBefore19850920 :
+    (tax_amit_e10_disregard false = false) ∧
+      tax_amit_e10_disregard true = true := by constructor <;> rfl
+theorem tax_amit_e10_disregard_rejecting_assignment :
+    tax_amit_e10_disregard false = false := rfl
+
+/- Reviewed on 2026-12-17. The adjustment applies to a member because the member holds the CGT asset that is the AMIT unit or interest.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107B Annual cost base adjustment for member’s unit or interest in AMIT / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05. -/
+def tax_amit_adjustment_scope (member unitOrInterest : Bool) : Bool :=
+  (member && unitOrInterest)
+theorem tax_amit_adjustment_scope_satisfying_assignment :
+    tax_amit_adjustment_scope true true = true := rfl
+theorem tax_amit_adjustment_scope_depends_on_member :
+    (tax_amit_adjustment_scope false true = false) ∧
+      tax_amit_adjustment_scope true true = true := by constructor <;> rfl
+theorem tax_amit_adjustment_scope_depends_on_unitOrInterest :
+    (tax_amit_adjustment_scope true false = false) ∧
+      tax_amit_adjustment_scope true true = true := by constructor <;> rfl
+theorem tax_amit_adjustment_scope_rejecting_assignment :
+    tax_amit_adjustment_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. An excess net amount above cost reduces both bases to nil.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107B Annual cost base adjustment for member’s unit or interest in AMIT / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05. -/
+def tax_amit_reduction_to_nil (netExcess exceedsCost : Bool) : Bool :=
+  (netExcess && exceedsCost)
+theorem tax_amit_reduction_to_nil_satisfying_assignment :
+    tax_amit_reduction_to_nil true true = true := rfl
+theorem tax_amit_reduction_to_nil_depends_on_netExcess :
+    (tax_amit_reduction_to_nil false true = false) ∧
+      tax_amit_reduction_to_nil true true = true := by constructor <;> rfl
+theorem tax_amit_reduction_to_nil_depends_on_exceedsCost :
+    (tax_amit_reduction_to_nil true false = false) ∧
+      tax_amit_reduction_to_nil true true = true := by constructor <;> rfl
+theorem tax_amit_reduction_to_nil_rejecting_assignment :
+    tax_amit_reduction_to_nil false false = false := rfl
+
+/- Reviewed on 2026-12-17. Adjust just before a CGT event to the asset while held before year end.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107B Annual cost base adjustment for member’s unit or interest in AMIT / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05. -/
+def tax_amit_early_adjustment (eventToAsset whileHeld beforeYearEnd : Bool) : Bool :=
+  (eventToAsset && whileHeld && beforeYearEnd)
+theorem tax_amit_early_adjustment_satisfying_assignment :
+    tax_amit_early_adjustment true true true = true := rfl
+theorem tax_amit_early_adjustment_depends_on_eventToAsset :
+    (tax_amit_early_adjustment false true true = false) ∧
+      tax_amit_early_adjustment true true true = true := by constructor <;> rfl
+theorem tax_amit_early_adjustment_depends_on_whileHeld :
+    (tax_amit_early_adjustment true false true = false) ∧
+      tax_amit_early_adjustment true true true = true := by constructor <;> rfl
+theorem tax_amit_early_adjustment_depends_on_beforeYearEnd :
+    (tax_amit_early_adjustment true true false = false) ∧
+      tax_amit_early_adjustment true true true = true := by constructor <;> rfl
+theorem tax_amit_early_adjustment_rejecting_assignment :
+    tax_amit_early_adjustment false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The net amount is the excess of the reduction amount over the increase amount.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107C AMIT cost base net amount.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 91cbfe97e19043b4df2d4de6e2e15d486400e4723728d522bd9dec5ffb9b524b. -/
+def tax_amit_net_excess (reductionExceedsIncrease : Bool) : Bool :=
+  reductionExceedsIncrease
+theorem tax_amit_net_excess_satisfying_assignment :
+    tax_amit_net_excess true = true := rfl
+theorem tax_amit_net_excess_depends_on_reductionExceedsIncrease :
+    (tax_amit_net_excess false = false) ∧
+      tax_amit_net_excess true = true := by constructor <;> rfl
+theorem tax_amit_net_excess_rejecting_assignment :
+    tax_amit_net_excess false = false := rfl
+
+/- Reviewed on 2026-12-17. The net amount is the shortfall of the reduction amount against the increase amount.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107C AMIT cost base net amount.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 91cbfe97e19043b4df2d4de6e2e15d486400e4723728d522bd9dec5ffb9b524b. -/
+def tax_amit_net_shortfall (reductionBelowIncrease : Bool) : Bool :=
+  reductionBelowIncrease
+theorem tax_amit_net_shortfall_satisfying_assignment :
+    tax_amit_net_shortfall true = true := rfl
+theorem tax_amit_net_shortfall_depends_on_reductionBelowIncrease :
+    (tax_amit_net_shortfall false = false) ∧
+      tax_amit_net_shortfall true = true := by constructor <;> rfl
+theorem tax_amit_net_shortfall_rejecting_assignment :
+    tax_amit_net_shortfall false = false := rfl
+
+/- Reviewed on 2026-12-17. Include money or property value for a qualifying right to the extent reasonably attributable to the asset.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107D AMIT cost base reduction amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c. -/
+def tax_amit_right_included (rightStartsInYear indefeasibleOrLikelyNotDefeated attributable : Bool) : Bool :=
+  (rightStartsInYear && indefeasibleOrLikelyNotDefeated && attributable)
+theorem tax_amit_right_included_satisfying_assignment :
+    tax_amit_right_included true true true = true := rfl
+theorem tax_amit_right_included_depends_on_rightStartsInYear :
+    (tax_amit_right_included false true true = false) ∧
+      tax_amit_right_included true true true = true := by constructor <;> rfl
+theorem tax_amit_right_included_depends_on_indefeasibleOrLikelyNotDefeated :
+    (tax_amit_right_included true false true = false) ∧
+      tax_amit_right_included true true true = true := by constructor <;> rfl
+theorem tax_amit_right_included_depends_on_attributable :
+    (tax_amit_right_included true true false = false) ∧
+      tax_amit_right_included true true true = true := by constructor <;> rfl
+theorem tax_amit_right_included_rejecting_assignment :
+    tax_amit_right_included false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Include tax offsets under section 276-80 to the extent reasonably attributable to the asset.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107D AMIT cost base reduction amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c. -/
+def tax_amit_offset_included (offset27680 attributable : Bool) : Bool :=
+  (offset27680 && attributable)
+theorem tax_amit_offset_included_satisfying_assignment :
+    tax_amit_offset_included true true = true := rfl
+theorem tax_amit_offset_included_depends_on_offset27680 :
+    (tax_amit_offset_included false true = false) ∧
+      tax_amit_offset_included true true = true := by constructor <;> rfl
+theorem tax_amit_offset_included_depends_on_attributable :
+    (tax_amit_offset_included true false = false) ∧
+      tax_amit_offset_included true true = true := by constructor <;> rfl
+theorem tax_amit_offset_included_rejecting_assignment :
+    tax_amit_offset_included false false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude capital proceeds of the specified event that sets the adjustment time under subsection 107B(4).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107D AMIT cost base reduction amount / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 21137a88f2de6087679694b567bf187f87d3a42addd2ef2dcddabb323b23c06c. -/
+def tax_amit_proceeds_excluded (specifiedEvent beforeYearEnd setsAdjustmentTime eventCapitalProceeds : Bool) : Bool :=
+  (specifiedEvent && beforeYearEnd && setsAdjustmentTime && eventCapitalProceeds)
+theorem tax_amit_proceeds_excluded_satisfying_assignment :
+    tax_amit_proceeds_excluded true true true true = true := rfl
+theorem tax_amit_proceeds_excluded_depends_on_specifiedEvent :
+    (tax_amit_proceeds_excluded false true true true = false) ∧
+      tax_amit_proceeds_excluded true true true true = true := by constructor <;> rfl
+theorem tax_amit_proceeds_excluded_depends_on_beforeYearEnd :
+    (tax_amit_proceeds_excluded true false true true = false) ∧
+      tax_amit_proceeds_excluded true true true true = true := by constructor <;> rfl
+theorem tax_amit_proceeds_excluded_depends_on_setsAdjustmentTime :
+    (tax_amit_proceeds_excluded true true false true = false) ∧
+      tax_amit_proceeds_excluded true true true true = true := by constructor <;> rfl
+theorem tax_amit_proceeds_excluded_depends_on_eventCapitalProceeds :
+    (tax_amit_proceeds_excluded true true true false = false) ∧
+      tax_amit_proceeds_excluded true true true true = true := by constructor <;> rfl
+theorem tax_amit_proceeds_excluded_rejecting_assignment :
+    tax_amit_proceeds_excluded false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The first amount covers attributable amounts included in assessable or non-assessable non-exempt income, excluding the AMIT net capital gain.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107E AMIT cost base increase amount / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567. -/
+def tax_amit_increase_other (includedIncomeOrNane attributable notNetCapitalGain : Bool) : Bool :=
+  (includedIncomeOrNane && attributable && notNetCapitalGain)
+theorem tax_amit_increase_other_satisfying_assignment :
+    tax_amit_increase_other true true true = true := rfl
+theorem tax_amit_increase_other_depends_on_includedIncomeOrNane :
+    (tax_amit_increase_other false true true = false) ∧
+      tax_amit_increase_other true true true = true := by constructor <;> rfl
+theorem tax_amit_increase_other_depends_on_attributable :
+    (tax_amit_increase_other true false true = false) ∧
+      tax_amit_increase_other true true true = true := by constructor <;> rfl
+theorem tax_amit_increase_other_depends_on_notNetCapitalGain :
+    (tax_amit_increase_other true true false = false) ∧
+      tax_amit_increase_other true true true = true := by constructor <;> rfl
+theorem tax_amit_increase_other_rejecting_assignment :
+    tax_amit_increase_other false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The second amount includes determined member components of a capital-gains character taken into account under section 276-80.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107E AMIT cost base increase amount / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 05a93f92d1f462fbcfd3c1a825c108c410fcba86c54ff9ce955863f494530567. -/
+def tax_amit_increase_capital (determinedCapitalComponent takenIntoAccount27680 : Bool) : Bool :=
+  (determinedCapitalComponent && takenIntoAccount27680)
+theorem tax_amit_increase_capital_satisfying_assignment :
+    tax_amit_increase_capital true true = true := rfl
+theorem tax_amit_increase_capital_depends_on_determinedCapitalComponent :
+    (tax_amit_increase_capital false true = false) ∧
+      tax_amit_increase_capital true true = true := by constructor <;> rfl
+theorem tax_amit_increase_capital_depends_on_takenIntoAccount27680 :
+    (tax_amit_increase_capital true false = false) ∧
+      tax_amit_increase_capital true true = true := by constructor <;> rfl
+theorem tax_amit_increase_capital_rejecting_assignment :
+    tax_amit_increase_capital false false = false := rfl
+
+/- Reviewed on 2026-12-17. The income treatment applies to the specified right that increases the reduction amount, excluding remuneration and the listed assets.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107F Receipt of money etc. increasing AMIT cost base reduction amount not to be treated as income / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d779ce15aa6217c4cc9e69f45119c9e643d8875d3714919485ed79a63fafe46e. -/
+def tax_amit_receipt_scope (rightStartsInYear indefeasibleOrLikelyNotDefeated notRemuneration attributableMembership notTradingStock notDivision230 increasesReduction : Bool) : Bool :=
+  (rightStartsInYear && indefeasibleOrLikelyNotDefeated && notRemuneration && attributableMembership && notTradingStock && notDivision230 && increasesReduction)
+theorem tax_amit_receipt_scope_satisfying_assignment :
+    tax_amit_receipt_scope true true true true true true true = true := rfl
+theorem tax_amit_receipt_scope_depends_on_rightStartsInYear :
+    (tax_amit_receipt_scope false true true true true true true = false) ∧
+      tax_amit_receipt_scope true true true true true true true = true := by constructor <;> rfl
+theorem tax_amit_receipt_scope_depends_on_indefeasibleOrLikelyNotDefeated :
+    (tax_amit_receipt_scope true false true true true true true = false) ∧
+      tax_amit_receipt_scope true true true true true true true = true := by constructor <;> rfl
+theorem tax_amit_receipt_scope_depends_on_notRemuneration :
+    (tax_amit_receipt_scope true true false true true true true = false) ∧
+      tax_amit_receipt_scope true true true true true true true = true := by constructor <;> rfl
+theorem tax_amit_receipt_scope_depends_on_attributableMembership :
+    (tax_amit_receipt_scope true true true false true true true = false) ∧
+      tax_amit_receipt_scope true true true true true true true = true := by constructor <;> rfl
+theorem tax_amit_receipt_scope_depends_on_notTradingStock :
+    (tax_amit_receipt_scope true true true true false true true = false) ∧
+      tax_amit_receipt_scope true true true true true true true = true := by constructor <;> rfl
+theorem tax_amit_receipt_scope_depends_on_notDivision230 :
+    (tax_amit_receipt_scope true true true true true false true = false) ∧
+      tax_amit_receipt_scope true true true true true true true = true := by constructor <;> rfl
+theorem tax_amit_receipt_scope_depends_on_increasesReduction :
+    (tax_amit_receipt_scope true true true true true true false = false) ∧
+      tax_amit_receipt_scope true true true true true true true = true := by constructor <;> rfl
+theorem tax_amit_receipt_scope_rejecting_assignment :
+    tax_amit_receipt_scope false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Revenue-asset cost adjustment applies to the specified AMIT membership asset outside Division 230.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107G Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—adjustment of cost of asset / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b. -/
+def tax_amit_revenue_scope (member unitOrInterest revenueAsset notDivision230 : Bool) : Bool :=
+  (member && unitOrInterest && revenueAsset && notDivision230)
+theorem tax_amit_revenue_scope_satisfying_assignment :
+    tax_amit_revenue_scope true true true true = true := rfl
+theorem tax_amit_revenue_scope_depends_on_member :
+    (tax_amit_revenue_scope false true true true = false) ∧
+      tax_amit_revenue_scope true true true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_scope_depends_on_unitOrInterest :
+    (tax_amit_revenue_scope true false true true = false) ∧
+      tax_amit_revenue_scope true true true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_scope_depends_on_revenueAsset :
+    (tax_amit_revenue_scope true true false true = false) ∧
+      tax_amit_revenue_scope true true true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_scope_depends_on_notDivision230 :
+    (tax_amit_revenue_scope true true true false = false) ∧
+      tax_amit_revenue_scope true true true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_scope_rejecting_assignment :
+    tax_amit_revenue_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the specified remuneration or consideration right in the revenue-asset net calculation.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107G Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—adjustment of cost of asset / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: b7dbb80f5e9050107708a6c45181742a86b66598946bcbca58921cf1d7216e2b. -/
+def tax_amit_revenue_right_disregard (rightStartsInYear moneyOrPropertyFromTrustee remunerationOrConsideration : Bool) : Bool :=
+  (rightStartsInYear && moneyOrPropertyFromTrustee && remunerationOrConsideration)
+theorem tax_amit_revenue_right_disregard_satisfying_assignment :
+    tax_amit_revenue_right_disregard true true true = true := rfl
+theorem tax_amit_revenue_right_disregard_depends_on_rightStartsInYear :
+    (tax_amit_revenue_right_disregard false true true = false) ∧
+      tax_amit_revenue_right_disregard true true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_right_disregard_depends_on_moneyOrPropertyFromTrustee :
+    (tax_amit_revenue_right_disregard true false true = false) ∧
+      tax_amit_revenue_right_disregard true true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_right_disregard_depends_on_remunerationOrConsideration :
+    (tax_amit_revenue_right_disregard true true false = false) ∧
+      tax_amit_revenue_right_disregard true true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_right_disregard_rejecting_assignment :
+    tax_amit_revenue_right_disregard false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The excess over cost where paragraph 107G(3)(a) applies is included in assessable income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107H Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—amount included in assessable income / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e6d9d73d9a66de3fead2291dd655f3e0604cc0a3a08aa74c1c6406dc990df5fe. -/
+def tax_amit_revenue_income (reductionToNilUnderG excessOverCost : Bool) : Bool :=
+  (reductionToNilUnderG && excessOverCost)
+theorem tax_amit_revenue_income_satisfying_assignment :
+    tax_amit_revenue_income true true = true := rfl
+theorem tax_amit_revenue_income_depends_on_reductionToNilUnderG :
+    (tax_amit_revenue_income false true = false) ∧
+      tax_amit_revenue_income true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_income_depends_on_excessOverCost :
+    (tax_amit_revenue_income true false = false) ∧
+      tax_amit_revenue_income true true = true := by constructor <;> rfl
+theorem tax_amit_revenue_income_rejecting_assignment :
+    tax_amit_revenue_income false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -4684,5 +5032,209 @@ theorem tax_e4_trustee_reduction_input_assignments_are_distinct : (booleanAssign
 theorem tax_e4_trustee_reduction_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem tax_e4_trustee_reduction_truth_table_true_count : booleanTrueCount tax_e4_trustee_reduction_truth_table = 1 := by decide
 theorem tax_e4_trustee_reduction_truth_table_false_count : booleanFalseCount tax_e4_trustee_reduction_truth_table = 15 := by decide
+
+def tax_amit_e10_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member, unitOrInterest] =>
+        tax_amit_e10_scope member unitOrInterest
+    | _ => false)
+theorem tax_amit_e10_scope_truth_table_row_count : tax_amit_e10_scope_truth_table.length = 4 := by simp [tax_amit_e10_scope_truth_table, booleanAssignments_length]
+theorem tax_amit_e10_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_amit_e10_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_amit_e10_scope_truth_table_true_count : booleanTrueCount tax_amit_e10_scope_truth_table = 1 := by decide
+theorem tax_amit_e10_scope_truth_table_false_count : booleanFalseCount tax_amit_e10_scope_truth_table = 3 := by decide
+
+def tax_amit_e10_event_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [member, unitOrInterest, reducedUnderB2, nilAtStart, netExcess, netExceedsCost] =>
+        tax_amit_e10_event member unitOrInterest reducedUnderB2 nilAtStart netExcess netExceedsCost
+    | _ => false)
+theorem tax_amit_e10_event_truth_table_row_count : tax_amit_e10_event_truth_table.length = 64 := by simp [tax_amit_e10_event_truth_table, booleanAssignments_length]
+theorem tax_amit_e10_event_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_amit_e10_event_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_amit_e10_event_truth_table_true_count : booleanTrueCount tax_amit_e10_event_truth_table = 3 := by decide
+theorem tax_amit_e10_event_truth_table_false_count : booleanFalseCount tax_amit_e10_event_truth_table = 61 := by decide
+
+def tax_amit_e10_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquiredBefore19850920] =>
+        tax_amit_e10_disregard acquiredBefore19850920
+    | _ => false)
+theorem tax_amit_e10_disregard_truth_table_row_count : tax_amit_e10_disregard_truth_table.length = 2 := by simp [tax_amit_e10_disregard_truth_table, booleanAssignments_length]
+theorem tax_amit_e10_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_amit_e10_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_amit_e10_disregard_truth_table_true_count : booleanTrueCount tax_amit_e10_disregard_truth_table = 1 := by decide
+theorem tax_amit_e10_disregard_truth_table_false_count : booleanFalseCount tax_amit_e10_disregard_truth_table = 1 := by decide
+
+def tax_amit_adjustment_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member, unitOrInterest] =>
+        tax_amit_adjustment_scope member unitOrInterest
+    | _ => false)
+theorem tax_amit_adjustment_scope_truth_table_row_count : tax_amit_adjustment_scope_truth_table.length = 4 := by simp [tax_amit_adjustment_scope_truth_table, booleanAssignments_length]
+theorem tax_amit_adjustment_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_amit_adjustment_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_amit_adjustment_scope_truth_table_true_count : booleanTrueCount tax_amit_adjustment_scope_truth_table = 1 := by decide
+theorem tax_amit_adjustment_scope_truth_table_false_count : booleanFalseCount tax_amit_adjustment_scope_truth_table = 3 := by decide
+
+def tax_amit_reduction_to_nil_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [netExcess, exceedsCost] =>
+        tax_amit_reduction_to_nil netExcess exceedsCost
+    | _ => false)
+theorem tax_amit_reduction_to_nil_truth_table_row_count : tax_amit_reduction_to_nil_truth_table.length = 4 := by simp [tax_amit_reduction_to_nil_truth_table, booleanAssignments_length]
+theorem tax_amit_reduction_to_nil_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_amit_reduction_to_nil_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_amit_reduction_to_nil_truth_table_true_count : booleanTrueCount tax_amit_reduction_to_nil_truth_table = 1 := by decide
+theorem tax_amit_reduction_to_nil_truth_table_false_count : booleanFalseCount tax_amit_reduction_to_nil_truth_table = 3 := by decide
+
+def tax_amit_early_adjustment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [eventToAsset, whileHeld, beforeYearEnd] =>
+        tax_amit_early_adjustment eventToAsset whileHeld beforeYearEnd
+    | _ => false)
+theorem tax_amit_early_adjustment_truth_table_row_count : tax_amit_early_adjustment_truth_table.length = 8 := by simp [tax_amit_early_adjustment_truth_table, booleanAssignments_length]
+theorem tax_amit_early_adjustment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_amit_early_adjustment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_amit_early_adjustment_truth_table_true_count : booleanTrueCount tax_amit_early_adjustment_truth_table = 1 := by decide
+theorem tax_amit_early_adjustment_truth_table_false_count : booleanFalseCount tax_amit_early_adjustment_truth_table = 7 := by decide
+
+def tax_amit_net_excess_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reductionExceedsIncrease] =>
+        tax_amit_net_excess reductionExceedsIncrease
+    | _ => false)
+theorem tax_amit_net_excess_truth_table_row_count : tax_amit_net_excess_truth_table.length = 2 := by simp [tax_amit_net_excess_truth_table, booleanAssignments_length]
+theorem tax_amit_net_excess_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_amit_net_excess_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_amit_net_excess_truth_table_true_count : booleanTrueCount tax_amit_net_excess_truth_table = 1 := by decide
+theorem tax_amit_net_excess_truth_table_false_count : booleanFalseCount tax_amit_net_excess_truth_table = 1 := by decide
+
+def tax_amit_net_shortfall_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reductionBelowIncrease] =>
+        tax_amit_net_shortfall reductionBelowIncrease
+    | _ => false)
+theorem tax_amit_net_shortfall_truth_table_row_count : tax_amit_net_shortfall_truth_table.length = 2 := by simp [tax_amit_net_shortfall_truth_table, booleanAssignments_length]
+theorem tax_amit_net_shortfall_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_amit_net_shortfall_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_amit_net_shortfall_truth_table_true_count : booleanTrueCount tax_amit_net_shortfall_truth_table = 1 := by decide
+theorem tax_amit_net_shortfall_truth_table_false_count : booleanFalseCount tax_amit_net_shortfall_truth_table = 1 := by decide
+
+def tax_amit_right_included_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rightStartsInYear, indefeasibleOrLikelyNotDefeated, attributable] =>
+        tax_amit_right_included rightStartsInYear indefeasibleOrLikelyNotDefeated attributable
+    | _ => false)
+theorem tax_amit_right_included_truth_table_row_count : tax_amit_right_included_truth_table.length = 8 := by simp [tax_amit_right_included_truth_table, booleanAssignments_length]
+theorem tax_amit_right_included_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_amit_right_included_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_amit_right_included_truth_table_true_count : booleanTrueCount tax_amit_right_included_truth_table = 1 := by decide
+theorem tax_amit_right_included_truth_table_false_count : booleanFalseCount tax_amit_right_included_truth_table = 7 := by decide
+
+def tax_amit_offset_included_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offset27680, attributable] =>
+        tax_amit_offset_included offset27680 attributable
+    | _ => false)
+theorem tax_amit_offset_included_truth_table_row_count : tax_amit_offset_included_truth_table.length = 4 := by simp [tax_amit_offset_included_truth_table, booleanAssignments_length]
+theorem tax_amit_offset_included_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_amit_offset_included_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_amit_offset_included_truth_table_true_count : booleanTrueCount tax_amit_offset_included_truth_table = 1 := by decide
+theorem tax_amit_offset_included_truth_table_false_count : booleanFalseCount tax_amit_offset_included_truth_table = 3 := by decide
+
+def tax_amit_proceeds_excluded_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [specifiedEvent, beforeYearEnd, setsAdjustmentTime, eventCapitalProceeds] =>
+        tax_amit_proceeds_excluded specifiedEvent beforeYearEnd setsAdjustmentTime eventCapitalProceeds
+    | _ => false)
+theorem tax_amit_proceeds_excluded_truth_table_row_count : tax_amit_proceeds_excluded_truth_table.length = 16 := by simp [tax_amit_proceeds_excluded_truth_table, booleanAssignments_length]
+theorem tax_amit_proceeds_excluded_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_amit_proceeds_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_amit_proceeds_excluded_truth_table_true_count : booleanTrueCount tax_amit_proceeds_excluded_truth_table = 1 := by decide
+theorem tax_amit_proceeds_excluded_truth_table_false_count : booleanFalseCount tax_amit_proceeds_excluded_truth_table = 15 := by decide
+
+def tax_amit_increase_other_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [includedIncomeOrNane, attributable, notNetCapitalGain] =>
+        tax_amit_increase_other includedIncomeOrNane attributable notNetCapitalGain
+    | _ => false)
+theorem tax_amit_increase_other_truth_table_row_count : tax_amit_increase_other_truth_table.length = 8 := by simp [tax_amit_increase_other_truth_table, booleanAssignments_length]
+theorem tax_amit_increase_other_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_amit_increase_other_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_amit_increase_other_truth_table_true_count : booleanTrueCount tax_amit_increase_other_truth_table = 1 := by decide
+theorem tax_amit_increase_other_truth_table_false_count : booleanFalseCount tax_amit_increase_other_truth_table = 7 := by decide
+
+def tax_amit_increase_capital_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determinedCapitalComponent, takenIntoAccount27680] =>
+        tax_amit_increase_capital determinedCapitalComponent takenIntoAccount27680
+    | _ => false)
+theorem tax_amit_increase_capital_truth_table_row_count : tax_amit_increase_capital_truth_table.length = 4 := by simp [tax_amit_increase_capital_truth_table, booleanAssignments_length]
+theorem tax_amit_increase_capital_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_amit_increase_capital_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_amit_increase_capital_truth_table_true_count : booleanTrueCount tax_amit_increase_capital_truth_table = 1 := by decide
+theorem tax_amit_increase_capital_truth_table_false_count : booleanFalseCount tax_amit_increase_capital_truth_table = 3 := by decide
+
+def tax_amit_receipt_scope_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [rightStartsInYear, indefeasibleOrLikelyNotDefeated, notRemuneration, attributableMembership, notTradingStock, notDivision230, increasesReduction] =>
+        tax_amit_receipt_scope rightStartsInYear indefeasibleOrLikelyNotDefeated notRemuneration attributableMembership notTradingStock notDivision230 increasesReduction
+    | _ => false)
+theorem tax_amit_receipt_scope_truth_table_row_count : tax_amit_receipt_scope_truth_table.length = 128 := by simp [tax_amit_receipt_scope_truth_table, booleanAssignments_length]
+theorem tax_amit_receipt_scope_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem tax_amit_receipt_scope_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem tax_amit_receipt_scope_truth_table_true_count : booleanTrueCount tax_amit_receipt_scope_truth_table = 1 := by decide
+theorem tax_amit_receipt_scope_truth_table_false_count : booleanFalseCount tax_amit_receipt_scope_truth_table = 127 := by decide
+
+def tax_amit_revenue_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [member, unitOrInterest, revenueAsset, notDivision230] =>
+        tax_amit_revenue_scope member unitOrInterest revenueAsset notDivision230
+    | _ => false)
+theorem tax_amit_revenue_scope_truth_table_row_count : tax_amit_revenue_scope_truth_table.length = 16 := by simp [tax_amit_revenue_scope_truth_table, booleanAssignments_length]
+theorem tax_amit_revenue_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_amit_revenue_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_amit_revenue_scope_truth_table_true_count : booleanTrueCount tax_amit_revenue_scope_truth_table = 1 := by decide
+theorem tax_amit_revenue_scope_truth_table_false_count : booleanFalseCount tax_amit_revenue_scope_truth_table = 15 := by decide
+
+def tax_amit_revenue_right_disregard_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rightStartsInYear, moneyOrPropertyFromTrustee, remunerationOrConsideration] =>
+        tax_amit_revenue_right_disregard rightStartsInYear moneyOrPropertyFromTrustee remunerationOrConsideration
+    | _ => false)
+theorem tax_amit_revenue_right_disregard_truth_table_row_count : tax_amit_revenue_right_disregard_truth_table.length = 8 := by simp [tax_amit_revenue_right_disregard_truth_table, booleanAssignments_length]
+theorem tax_amit_revenue_right_disregard_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_amit_revenue_right_disregard_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_amit_revenue_right_disregard_truth_table_true_count : booleanTrueCount tax_amit_revenue_right_disregard_truth_table = 1 := by decide
+theorem tax_amit_revenue_right_disregard_truth_table_false_count : booleanFalseCount tax_amit_revenue_right_disregard_truth_table = 7 := by decide
+
+def tax_amit_revenue_income_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reductionToNilUnderG, excessOverCost] =>
+        tax_amit_revenue_income reductionToNilUnderG excessOverCost
+    | _ => false)
+theorem tax_amit_revenue_income_truth_table_row_count : tax_amit_revenue_income_truth_table.length = 4 := by simp [tax_amit_revenue_income_truth_table, booleanAssignments_length]
+theorem tax_amit_revenue_income_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_amit_revenue_income_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_amit_revenue_income_truth_table_true_count : booleanTrueCount tax_amit_revenue_income_truth_table = 1 := by decide
+theorem tax_amit_revenue_income_truth_table_false_count : booleanFalseCount tax_amit_revenue_income_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

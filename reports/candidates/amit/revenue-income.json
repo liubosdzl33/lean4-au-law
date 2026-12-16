@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:57:34.817832+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-107H",
+  "provision_key": "v3:45dc7d5489849fe054778a5bd02c686cb8254f7e27ab9cb2b0eebc3cabb171fc",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107H Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—amount included in assessable income",
+  "extractor_version": 5,
+  "provision_sha256": "e6d9d73d9a66de3fead2291dd655f3e0604cc0a3a08aa74c1c6406dc990df5fe",
+  "focus": "1",
+  "focus_span": {
+    "start": 152,
+    "end": 438,
+    "sha256": "66dd0aa6425e5d669108b38c74e3d5c2bf0726dfd4ae97a11efb7a223eb62f75"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an amount included in assessable income under 104-107H(1)?",
+  "usage": {
+    "elapsed_ms": 2168.74,
+    "prompt_sha256": "5897e4ba802d31c2f41e6230a64e82b93ca16511cfa60a00981ca0dff4c22a39",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 446,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 206,
+    "load_duration_ns": 133911154
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2168.74,
+        "prompt_sha256": "5897e4ba802d31c2f41e6230a64e82b93ca16511cfa60a00981ca0dff4c22a39",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 446,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 133911154
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "amount_included_in_assessable_income",
+    "meaning": "true means the amount is included in assessable income under 104-107H(1)",
+    "inputs": [
+      "paragraph_104_107g_3a_applies",
+      "amit_cost_base_net_amount_exceeds_cost"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "paragraph_104_107g_3a_applies",
+          "value": true
+        },
+        {
+          "input": "amit_cost_base_net_amount_exceeds_cost",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reference_to_subsection_104_107g_5_not_modelled",
+      "definition_of_cgt_asset_not_modelled",
+      "definition_of_amit_cost_base_net_amount_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "paragraph_104_107g_3a_applies"
+      },
+      {
+        "var": "amit_cost_base_net_amount_exceeds_cost"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 152,
+    "end": 182,
+    "sha256": "f2fcf2214e169073658e200c97b2b8360427ab9117c0d8da0e79b7d76cd7f320"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

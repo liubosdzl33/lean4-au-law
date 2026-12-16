@@ -1,0 +1,111 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-107B",
+  "provision_key": "v3:014ea0f9f125635bbe0268d1491d42b939392de6f9fc018f3e8bec0e11a9aa22",
+  "provision_sha256": "4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-107B": {
+      "start": 0,
+      "end": 1255,
+      "sha256": "4f84423047789a25539bfbb6870b2460d07a9dc608eff03095c9ce649f411d05"
+    },
+    "104-107B(1)": {
+      "start": 77,
+      "end": 245,
+      "sha256": "06df93598bd550bcd53111259315831acfdb4f0558f2f5d0034054fb1bd6f6f0"
+    },
+    "104-107B(2)": {
+      "start": 245,
+      "end": 760,
+      "sha256": "bf8a60da541b703aad207f1cb3d4c50a715a073b0be12fc22d936c118bd5e3bd"
+    },
+    "104-107B(3)": {
+      "start": 760,
+      "end": 985,
+      "sha256": "c0924971f2f424ab8fd0e1fb7a7840d1466b03788a8b16e04a0ac9de932dcf70"
+    },
+    "104-107B(4)": {
+      "start": 985,
+      "end": 1255,
+      "sha256": "90a95bda5aa43a021eb1f2862c84fc42954905881f76f614571762fa2ed1f248"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_amit_adjustment_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "unitOrInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "unitOrInterest"
+          }
+        ]
+      },
+      "review_note": "The adjustment applies to a member because the member holds the CGT asset that is the AMIT unit or interest.",
+      "passage_ids": [
+        "104-107B(1)"
+      ]
+    },
+    {
+      "id": "tax_amit_reduction_to_nil",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "netExcess",
+        "exceedsCost"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "netExcess"
+          },
+          {
+            "var": "exceedsCost"
+          }
+        ]
+      },
+      "review_note": "An excess net amount above cost reduces both bases to nil.",
+      "passage_ids": [
+        "104-107B(2)"
+      ]
+    },
+    {
+      "id": "tax_amit_early_adjustment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "eventToAsset",
+        "whileHeld",
+        "beforeYearEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eventToAsset"
+          },
+          {
+            "var": "whileHeld"
+          },
+          {
+            "var": "beforeYearEnd"
+          }
+        ]
+      },
+      "review_note": "Adjust just before a CGT event to the asset while held before year end.",
+      "passage_ids": [
+        "104-107B(4)"
+      ]
+    }
+  ]
+}

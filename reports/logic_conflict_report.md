@@ -1,9 +1,13 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the E4 trust payments review
+**Prepared:** 17 December 2026, after the AMIT cost-base review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## AMIT cost-base adjustments
+
+The [AMIT model](../docs/AMIT_COST_BASE.md) checks E10 against the E4 AMIT exclusion and the excess and starting-base conditions. A qualifying right can overlap the specified-event proceeds exclusion, which removes it from the effective reduction amount. Five additional scenarios pass. The [draft comparisons](amit_bindings.json) show two differences under the supplied bindings.
 
 ## Trust payments
 
@@ -29,7 +33,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate twenty-two
+The [automated interaction checks](rule_conflict_checks.json) enumerate twenty-seven
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

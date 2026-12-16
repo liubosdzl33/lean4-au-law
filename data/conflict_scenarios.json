@@ -1424,6 +1424,293 @@
       },
       "expect": "disjoint",
       "interpretation": "The foreign-source exclusion does not apply to a public trading trust."
+    },
+    {
+      "id": "amit-e10-e4-exclusion",
+      "variables": [
+        "member",
+        "amitUnit",
+        "reduced",
+        "nil",
+        "excess",
+        "overCost",
+        "payment",
+        "nonAssessable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_amit_e10_event",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "unitOrInterest": {
+              "var": "amitUnit"
+            },
+            "reducedUnderB2": {
+              "var": "reduced"
+            },
+            "nilAtStart": {
+              "var": "nil"
+            },
+            "netExcess": {
+              "var": "excess"
+            },
+            "netExceedsCost": {
+              "var": "overCost"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_e4_payment",
+              "inputs": {
+                "trusteePaymentForInterest": {
+                  "var": "payment"
+                },
+                "nonAssessablePart": {
+                  "var": "nonAssessable"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_e4_amit",
+                "inputs": {
+                  "amitInterest": {
+                    "var": "amitUnit"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An E10 AMIT unit or interest cannot also satisfy effective E4."
+    },
+    {
+      "id": "amit-e10-no-excess",
+      "variables": [
+        "member",
+        "amitUnit",
+        "reduced",
+        "nil",
+        "excess",
+        "overCost"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_amit_e10_event",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "unitOrInterest": {
+              "var": "amitUnit"
+            },
+            "reducedUnderB2": {
+              "var": "reduced"
+            },
+            "nilAtStart": {
+              "var": "nil"
+            },
+            "netExcess": {
+              "var": "excess"
+            },
+            "netExceedsCost": {
+              "var": "overCost"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "excess"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "E10 requires an excess of reduction over increase."
+    },
+    {
+      "id": "amit-e10-no-reduction-or-nil",
+      "variables": [
+        "member",
+        "amitUnit",
+        "reduced",
+        "nil",
+        "excess",
+        "overCost"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_amit_e10_event",
+          "inputs": {
+            "member": {
+              "var": "member"
+            },
+            "unitOrInterest": {
+              "var": "amitUnit"
+            },
+            "reducedUnderB2": {
+              "var": "reduced"
+            },
+            "nilAtStart": {
+              "var": "nil"
+            },
+            "netExcess": {
+              "var": "excess"
+            },
+            "netExceedsCost": {
+              "var": "overCost"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "reduced"
+            }
+          },
+          {
+            "not": {
+              "var": "nil"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "E10 requires a reduction under B(2) or a nil starting cost base."
+    },
+    {
+      "id": "amit-right-proceeds-overlap",
+      "variables": [
+        "starts",
+        "qualified",
+        "attributable",
+        "listed",
+        "beforeEnd",
+        "setsTime",
+        "proceeds"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_amit_right_included",
+          "inputs": {
+            "rightStartsInYear": {
+              "var": "starts"
+            },
+            "indefeasibleOrLikelyNotDefeated": {
+              "var": "qualified"
+            },
+            "attributable": {
+              "var": "attributable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_amit_proceeds_excluded",
+          "inputs": {
+            "specifiedEvent": {
+              "var": "listed"
+            },
+            "beforeYearEnd": {
+              "var": "beforeEnd"
+            },
+            "setsAdjustmentTime": {
+              "var": "setsTime"
+            },
+            "eventCapitalProceeds": {
+              "var": "proceeds"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A qualifying right can be capital proceeds excluded by subsection 107D(2)."
+    },
+    {
+      "id": "amit-right-after-exclusion",
+      "variables": [
+        "starts",
+        "qualified",
+        "attributable",
+        "listed",
+        "beforeEnd",
+        "setsTime",
+        "proceeds"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_amit_right_included",
+              "inputs": {
+                "rightStartsInYear": {
+                  "var": "starts"
+                },
+                "indefeasibleOrLikelyNotDefeated": {
+                  "var": "qualified"
+                },
+                "attributable": {
+                  "var": "attributable"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_amit_proceeds_excluded",
+                "inputs": {
+                  "specifiedEvent": {
+                    "var": "listed"
+                  },
+                  "beforeYearEnd": {
+                    "var": "beforeEnd"
+                  },
+                  "setsAdjustmentTime": {
+                    "var": "setsTime"
+                  },
+                  "eventCapitalProceeds": {
+                    "var": "proceeds"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_amit_proceeds_excluded",
+          "inputs": {
+            "specifiedEvent": {
+              "var": "listed"
+            },
+            "beforeYearEnd": {
+              "var": "beforeEnd"
+            },
+            "setsAdjustmentTime": {
+              "var": "setsTime"
+            },
+            "eventCapitalProceeds": {
+              "var": "proceeds"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The effective reduction excludes the proceeds of the specified triggering event."
     }
   ]
 }

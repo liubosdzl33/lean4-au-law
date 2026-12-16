@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_eligibility_for_amit_cost_base_reduction (arg_right_to_receive_money_property arg_indefeasible_or_reasonably_likely_not_defeated arg_not_remuneration_or_consideration arg_reasonably_attributable_to_cgt_asset arg_cgt_asset_not_trading_stock_or_division_230 arg_amit_cost_base_reduced : Bool) : Bool :=
+  (arg_right_to_receive_money_property && arg_indefeasible_or_reasonably_likely_not_defeated && arg_not_remuneration_or_consideration && arg_reasonably_attributable_to_cgt_asset && arg_cgt_asset_not_trading_stock_or_division_230 && arg_amit_cost_base_reduced)
+theorem candidate_eligibility_for_amit_cost_base_reduction_has_true_case : candidate_eligibility_for_amit_cost_base_reduction true true true true true true = true := by decide
+theorem candidate_eligibility_for_amit_cost_base_reduction_has_false_case : candidate_eligibility_for_amit_cost_base_reduction false false false false false false = false := by decide
+end LeanAuLawCandidate

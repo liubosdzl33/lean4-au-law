@@ -246,3 +246,16 @@ Run `python3 tools/draft_queensland.py --source tenancies --transfers` to
 generate missing local drafts. Run
 `python3 -m tools.compare_queensland_transfers --check --verify-lean`
 to reproduce the restricted comparisons.
+
+## Replacement and retaliation
+
+[ReplacementAndRetaliation.lean](../LeanAuLaw/Queensland/ReplacementAndRetaliation.lean)
+covers selected rules in sections 243–246A. It separates applications from
+tribunal orders, records the lessor's opportunity to be heard, preserves
+pre-death rights between cotenants and models the retaliation deadline.
+Domestic violence and reasonable-belief findings are supplied by the caller.
+
+Run `python3 tools/draft_queensland.py --source tenancies --replacement` to
+generate missing local drafts. Run
+`python3 -m tools.compare_queensland_replacement --check --verify-lean`
+to reproduce the restricted comparisons.

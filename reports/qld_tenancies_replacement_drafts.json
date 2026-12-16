@@ -1,0 +1,948 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "243": "When may an occupant apply to be recognised as tenant under section 243?",
+      "244": "When does a deceased cotenant's interest end under section 244?",
+      "245": "When may the tribunal recognise a domestic associate as tenant under section 245?",
+      "246": "When may an occupant apply for recognition as tenant under section 246?",
+      "246A": "When may a tenant apply to set aside retaliatory action under section 246A?"
+    }
+  },
+  "drafts": {
+    "243": {
+      "binding": {
+        "section": "243",
+        "text_sha256": "23fda3c9420936cbf809e4398b0710ffbbc8fc7fd501fd2a1521c270c4f1a153"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2443.75,
+            "prompt_sha256": "c18deff7e33067402034f14edc3b5d03995497a1afecbd6fdf3a7714e9b4368b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 858,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 133493107
+          },
+          "candidate": {
+            "name": "may_apply_to_be_recognised_as_tenant",
+            "meaning": "true means the person is eligible to apply to be recognised as tenant under section 243",
+            "inputs": [
+              "occupying_premises",
+              "tenant_ceases_to Occupy",
+              "lessor_not_state"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "occupying_premises",
+                  "value": true
+                },
+                {
+                  "input": "tenant_ceases_to_occupy",
+                  "value": true
+                },
+                {
+                  "input": "lessor_not_state",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5, L7",
+            "limitations": [
+              "does not model the nature of the agreement",
+              "does not model the tribunal's discretion",
+              "does not model the requirement for the lessor to be heard"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2021.27,
+            "prompt_sha256": "bd6fc793d9dc06e314834ca1e011834587fc5a7e476378cc9c9cf6c5df0a9530",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1069,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 138576875
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_to_be_recognised_as_tenant",
+        "meaning": "true means the person is eligible to apply to be recognised as tenant under section 243",
+        "inputs": [
+          "occupying_premises",
+          "tenant_ceases_to_occupy",
+          "lessor_not_state"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "occupying_premises",
+              "value": true
+            },
+            {
+              "input": "tenant_ceases_to_occupy",
+              "value": true
+            },
+            {
+              "input": "lessor_not_state",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5, L7",
+        "limitations": [
+          "does not model the nature of the agreement",
+          "does not model the tribunal's discretion",
+          "does not model the requirement for the lessor to be heard"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "occupying_premises"
+          },
+          {
+            "var": "tenant_ceases_to_occupy"
+          },
+          {
+            "var": "lessor_not_state"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 77,
+        "end": 365,
+        "sha256": "943677bfc4c59d7e52797169eea3505dd9334666c3f05a09bdd6018bde1c2564",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L5",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_to_be_recognised_as_tenant (arg_occupying_premises arg_tenant_ceases_to_occupy arg_lessor_not_state : Bool) : Bool :=\n  (arg_occupying_premises && arg_tenant_ceases_to_occupy && arg_lessor_not_state)\ntheorem candidate_may_apply_to_be_recognised_as_tenant_has_true_case : candidate_may_apply_to_be_recognised_as_tenant true true true = true := by decide\ntheorem candidate_may_apply_to_be_recognised_as_tenant_has_false_case : candidate_may_apply_to_be_recognised_as_tenant false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "244": {
+      "binding": {
+        "section": "244",
+        "text_sha256": "b7a56177bfbb7a848d3451e4a4d92460ab6216183e438c92736f3fb6543ae224"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2666.63,
+            "prompt_sha256": "90edb29109da6c0194d4e4ad414fefef90250373462239540f0431be1eada92d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 594,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 236,
+            "load_duration_ns": 135711420
+          },
+          "candidate": {
+            "name": "deceased_cotenant_interest_ends",
+            "meaning": "true means the deceased’s interest in the tenancy ends upon their death",
+            "inputs": [
+              "cotenants_under_agreement",
+              "not_joint_tenants",
+              "one_cotenant_dies"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "cotenants_under_agreement",
+                  "value": true
+                },
+                {
+                  "input": "not_joint_tenants",
+                  "value": true
+                },
+                {
+                  "input": "one_cotenant_dies",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L6, L12, L14, L15, L16, L17, L18, L19, L20",
+            "limitations": [
+              "does not model the legal effect of the deceased’s rights or liabilities post-death",
+              "does not model the specific nature of the tenancy or the agreement",
+              "does not model the handling of the rental bond or other financial obligations"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2001.25,
+            "prompt_sha256": "d8fe3e022a370f96c78e9ea80d2e47e6c596f14e257afd2ec724bf647215c486",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 847,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 134935178
+          }
+        }
+      ],
+      "candidate": {
+        "name": "deceased_cotenant_interest_ends",
+        "meaning": "true means the deceased’s interest in the tenancy ends upon their death",
+        "inputs": [
+          "cotenants_under_agreement",
+          "not_joint_tenants",
+          "one_cotenant_dies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "cotenants_under_agreement",
+              "value": true
+            },
+            {
+              "input": "not_joint_tenants",
+              "value": true
+            },
+            {
+              "input": "one_cotenant_dies",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L6",
+        "limitations": [
+          "does not model the legal effect of the deceased’s rights or liabilities post-death",
+          "does not model the specific nature of the tenancy or the agreement",
+          "does not model the handling of the rental bond or other financial obligations"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "cotenants_under_agreement"
+          },
+          {
+            "var": "not_joint_tenants"
+          },
+          {
+            "var": "one_cotenant_dies"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 66,
+        "end": 292,
+        "sha256": "98fa4642d5f053d36d86edc8a2224bab70f0b2ba17f36e60a99d1b06944ad2a9",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_deceased_cotenant_interest_ends (arg_cotenants_under_agreement arg_not_joint_tenants arg_one_cotenant_dies : Bool) : Bool :=\n  (arg_cotenants_under_agreement && arg_not_joint_tenants && arg_one_cotenant_dies)\ntheorem candidate_deceased_cotenant_interest_ends_has_true_case : candidate_deceased_cotenant_interest_ends true true true = true := by decide\ntheorem candidate_deceased_cotenant_interest_ends_has_false_case : candidate_deceased_cotenant_interest_ends false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "245": {
+      "binding": {
+        "section": "245",
+        "text_sha256": "f24dfa84c8360c76e4272b068aa5201c19ef831b21e421ae1f0b45ef74a89db6"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6148.23,
+            "prompt_sha256": "0e82d015689d82737ff7bb49fd151bd4797c5d18ea1c6bb629afa2138e7243ea",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1353,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 455,
+            "load_duration_ns": 136745072
+          },
+          "candidate": {
+            "name": "tribunal_recognise_domestic_associate_as_tenant",
+            "meaning": "true means the tribunal may make the order to recognise the person as the sole tenant or cotenant under the agreement",
+            "inputs": [
+              "domestic_violence_order_in_force",
+              "protection_order_applied_for",
+              "police_protection_direction_in_force",
+              "condition_prohibiting_entry_imposed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "domestic_violence_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "protection_order_applied_for",
+                  "value": true
+                },
+                {
+                  "input": "police_protection_direction_in_force",
+                  "value": true
+                },
+                {
+                  "input": "condition_prohibiting_entry_imposed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L14, L16, L18, L19, L21, L22, L23, L24, L25, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55, L56, L57, L58, L59, L60, L61, L62, L63, L64, L65, L66, L67, L68, L69",
+            "limitations": [
+              "the tribunal must be satisfied the person has established the ground of the application (L13)",
+              "the tribunal must have regard to the domestic violence issues (L14)",
+              "the tribunal may not make an order without giving the lessor an opportunity to be heard (L52)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5636.23,
+            "prompt_sha256": "fb0f58a3ac69f3ce9736728f15b9aea34c55340b2e31ec4c182e53d0560893bb",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1824,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 445,
+            "load_duration_ns": 135874150
+          },
+          "candidate": {
+            "name": "tribunal_recognise_person_as_tenant",
+            "meaning": "true means the tribunal may make an order to recognise the person as the sole tenant or cotenant under the agreement",
+            "inputs": [
+              "domestic_violence_order_in_force",
+              "protection_order_applied_for",
+              "police_protection_direction_in_force",
+              "condition_prohibiting_entry_imposed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "domestic_violence_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "protection_order_applied_for",
+                  "value": true
+                },
+                {
+                  "input": "police_protection_direction_in_force",
+                  "value": true
+                },
+                {
+                  "input": "condition_prohibiting_entry_imposed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L14, L16, L18, L19, L21, L22, L23, L24, L25, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55, L56, L57, L58, L59, L60, L61, L62, L63, L64, L65, L66, L67, L68, L69",
+            "limitations": [
+              "the tribunal must be satisfied the person has established the ground of the application (L13)",
+              "the tribunal must have regard to the domestic violence issues (L14)",
+              "the tribunal may not make an order without giving the lessor an opportunity to be heard (L52)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5663.84,
+            "prompt_sha256": "f38220ae5554d3d5b7de0a405731306492ebac0fd17867c114a734f497d5ea5f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1821,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 452,
+            "load_duration_ns": 135584507
+          },
+          "candidate": {
+            "name": "tribunal_recognise_person_as_tenant",
+            "meaning": "true means the tribunal may make an order to recognise the person as the sole tenant or cotenant under the agreement",
+            "inputs": [
+              "domestic_violence_order_in_force",
+              "protection_order_applied_for",
+              "police_protection_direction_in_force",
+              "condition_prohibiting_entry_imposed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "domestic_violence_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "protection_order_applied_for",
+                  "value": true
+                },
+                {
+                  "input": "police_protection_direction_in_force",
+                  "value": true
+                },
+                {
+                  "input": "condition_prohibiting_entry_imposed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L14, L16, L18, L19, L21, L22, L23, L24, L25, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55, L56, L57, L58, L59, L60, L61, L62, L63, L64, L65, L66, L67, L68, L69",
+            "limitations": [
+              "the tribunal must be satisfied the person has established the ground of the application (L13)",
+              "the tribunal must have regard to the domestic violence issues (L14)",
+              "the tribunal may not make an order without giving the lessor an opportunity to be heard (L52)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5271.97,
+            "prompt_sha256": "90dbcba3dfdb095c0f05497748df9c1b5727b2cce6c0ef1e4b76a76477a1b909",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1845,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 452,
+            "load_duration_ns": 131016205
+          },
+          "candidate": {
+            "name": "tribunal_recognise_person_as_tenant",
+            "meaning": "true means the tribunal may make an order to recognise the person as the sole tenant or cotenant under the agreement",
+            "inputs": [
+              "domestic_violence_order_in_force",
+              "protection_order_applied_for",
+              "police_protection_direction_in_force",
+              "condition_prohibiting_entry_imposed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "domestic_violence_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "protection_order_applied_for",
+                  "value": true
+                },
+                {
+                  "input": "police_protection_direction_in_force",
+                  "value": true
+                },
+                {
+                  "input": "condition_prohibiting_entry_imposed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L14, L16, L18, L19, L21, L22, L23, L24, L25, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55, L56, L57, L58, L59, L60, L61, L62, L63, L64, L65, L66, L67, L68, L69",
+            "limitations": [
+              "the tribunal must be satisfied the person has established the ground of the application (L13)",
+              "the tribunal must have regard to the domestic violence issues (L14)",
+              "the tribunal may not make an order without giving the lessor an opportunity to be heard (L52)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5635.17,
+            "prompt_sha256": "f38220ae5554d3d5b7de0a405731306492ebac0fd17867c114a734f497d5ea5f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1821,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 452,
+            "load_duration_ns": 134287173
+          },
+          "candidate": {
+            "name": "tribunal_recognise_person_as_tenant",
+            "meaning": "true means the tribunal may make an order to recognise the person as the sole tenant or cotenant under the agreement",
+            "inputs": [
+              "domestic_violence_order_in_force",
+              "protection_order_applied_for",
+              "police_protection_direction_in_force",
+              "condition_prohibiting_entry_imposed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "domestic_violence_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "protection_order_applied_for",
+                  "value": true
+                },
+                {
+                  "input": "police_protection_direction_in_force",
+                  "value": true
+                },
+                {
+                  "input": "condition_prohibiting_entry_imposed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L14, L16, L18, L19, L21, L22, L23, L24, L25, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55, L56, L57, L58, L59, L60, L61, L62, L63, L64, L65, L66, L67, L68, L69",
+            "limitations": [
+              "the tribunal must be satisfied the person has established the ground of the application (L13)",
+              "the tribunal must have regard to the domestic violence issues (L14)",
+              "the tribunal may not make an order without giving the lessor an opportunity to be heard (L52)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5379.78,
+            "prompt_sha256": "f38220ae5554d3d5b7de0a405731306492ebac0fd17867c114a734f497d5ea5f",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1821,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 452,
+            "load_duration_ns": 135538357
+          },
+          "candidate": {
+            "name": "tribunal_recognise_person_as_tenant",
+            "meaning": "true means the tribunal may make an order to recognise the person as the sole tenant or cotenant under the agreement",
+            "inputs": [
+              "domestic_violence_order_in_force",
+              "protection_order_applied_for",
+              "police_protection_direction_in_force",
+              "condition_prohibiting_entry_imposed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "domestic_violence_order_in_force",
+                  "value": true
+                },
+                {
+                  "input": "protection_order_applied_for",
+                  "value": true
+                },
+                {
+                  "input": "police_protection_direction_in_force",
+                  "value": true
+                },
+                {
+                  "input": "condition_prohibiting_entry_imposed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L14, L16, L18, L19, L21, L22, L23, L24, L25, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48, L49, L50, L51, L52, L53, L54, L55, L56, L57, L58, L59, L60, L61, L62, L63, L64, L65, L66, L67, L68, L69",
+            "limitations": [
+              "the tribunal must be satisfied the person has established the ground of the application (L13)",
+              "the tribunal must have regard to the domestic violence issues (L14)",
+              "the tribunal may not make an order without giving the lessor an opportunity to be heard (L52)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        }
+      ]
+    },
+    "246": {
+      "binding": {
+        "section": "246",
+        "text_sha256": "1c56acecb9fb5aaccdf4f16f504e454b9a59c77f8322bc51e708b6b917458584"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3124.76,
+            "prompt_sha256": "73181414e1789fcc73d32d5ab95c99712f57b6df00c18af6347408eef8c817be",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 728,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 289,
+            "load_duration_ns": 131573984
+          },
+          "candidate": {
+            "name": "may_apply_for_recognition_as_tenant",
+            "meaning": "true means the occupant has a valid claim under section 246 to be recognized as tenant or cotenant due to injury or damage caused by the tenant or cotenant",
+            "inputs": [
+              "occupant_not_tenant_or_cotenant",
+              "tenant_or_cotenant_caused_damage_or_injury",
+              "tribunal_satisfied_grounds_established",
+              "lessor_given_opportunity_to_be_heard"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "occupant_not_tenant_or_cotenant",
+                  "value": true
+                },
+                {
+                  "input": "tenant_or_cotenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "tribunal_satisfied_grounds_established",
+                  "value": true
+                },
+                {
+                  "input": "lessor_given_opportunity_to_be_heared",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L7, L15, L26",
+            "limitations": [
+              "the tribunal's discretion in making orders is not modeled",
+              "the specific nature of injury or damage is not modeled",
+              "the definition of 'premises' is not modeled",
+              "the process of applying to tribunal is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3096.88,
+            "prompt_sha256": "df6a4b2f8571761ebbc262b8ceb7fe63b5ea9b1b8b112cba63b9f54f450b7f65",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1034,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 257,
+            "load_duration_ns": 135765386
+          },
+          "candidate": {
+            "name": "may_apply_for_recognition_as_tenant",
+            "meaning": "true means the occupant is eligible to apply for recognition as tenant or cotenant under section 246 due to injury or damage caused by the tenant or cotenant",
+            "inputs": [
+              "occupant_not_tenant_or_cotenant",
+              "tenant_or_cotenant_caused_damage_or_injury",
+              "tribunal_satisfied_grounds_established",
+              "lessor_given_opportunity_to_be_heard"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "occupant_not_tenant_or_cotenant",
+                  "value": true
+                },
+                {
+                  "input": "tenant_or_cotenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "trib, tribunal_satisfied_grounds_established",
+                  "value": true
+                },
+                {
+                  "input": "lessor_given_opportunity_to_be_heard",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L7, L15, L26",
+            "limitations": [
+              "the tribunal's discretion in making orders is not modeled",
+              "the specific nature of injury or damage is not modeled",
+              "the definition of 'premises' is not modeled",
+              "the process of applying to tribunal is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3152.1,
+            "prompt_sha256": "7ef74f2c4f8ce1c796eeb51c8995220d4ba2f9c6aa2469e414060c28e22e7b12",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1034,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 258,
+            "load_duration_ns": 131548676
+          },
+          "candidate": {
+            "name": "may_apply_for_recognition_as_tenant",
+            "meaning": "true means the occupant is eligible to apply for recognition as tenant or cotenant under section 246 due to injury or damage caused by the tenant or cotenant",
+            "inputs": [
+              "occupant_not_tenant_or_cotenant",
+              "tenant_or_cot, cotenant_caused_damage_or_injury",
+              "tribunal_satisfied_grounds_established",
+              "lessor_given_opportunity_to_be_heard"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "occupant_not_tenant_or_cotenant",
+                  "value": true
+                },
+                {
+                  "input": "tenant_or_cotenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "tribunal_satisfied_grounds_established",
+                  "value": true
+                },
+                {
+                  "input": "lessor_given_opportunity_to_be_heard",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L7, L15, L26",
+            "limitations": [
+              "the tribunal's discretion in making orders is not modeled",
+              "the specific nature of injury or damage is not modeled",
+              "the definition of 'premises' is not modeled",
+              "the process of applying to tribunal is not modeled"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2636.64,
+            "prompt_sha256": "880d3e4b36d079aa3dc031a89d190af4c195c622d6c1554260b043c102583744",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1056,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 257,
+            "load_duration_ns": 130543145
+          },
+          "candidate": {
+            "name": "may_apply_for_recognition_as_tenant",
+            "meaning": "true means the occupant is eligible to apply for recognition as tenant or cotenant under section 246 due to injury or damage caused by the tenant or cotenant",
+            "inputs": [
+              "occupant_not_tenant_or_cotenant",
+              "tenant_or_cotenant_caused_damage_or_injury",
+              "tribunal_satisfied_grounds_established",
+              "lessor_given_opportunity_to_be_heard"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "occupant_not_tenant_or_cotenant",
+                  "value": true
+                },
+                {
+                  "input": "tenant_or_cotenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "trib, tribunal_satisfied_grounds_established",
+                  "value": true
+                },
+                {
+                  "input": "lessor_given_opportunity_to_be_heard",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L7, L15, L26",
+            "limitations": [
+              "the tribunal's discretion in making orders is not modeled",
+              "the specific nature of injury or damage is not modeled",
+              "the definition of 'premises' is not modeled",
+              "the process of applying to tribunal is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2922.42,
+            "prompt_sha256": "7ef74f2c4f8ce1c796eeb51c8995220d4ba2f9c6aa2469e414060c28e22e7b12",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1034,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 258,
+            "load_duration_ns": 138932850
+          },
+          "candidate": {
+            "name": "may_apply_for_recognition_as_tenant",
+            "meaning": "true means the occupant is eligible to apply for recognition as tenant or cotenant under section 246 due to injury or damage caused by the tenant or cotenant",
+            "inputs": [
+              "occupant_not_tenant_or_cotenant",
+              "tenant_or_cot, cotenant_caused_damage_or_injury",
+              "tribunal_satisfied_grounds_established",
+              "lessor_given_opportunity_to_be_heard"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "occupant_not_tenant_or_cotenant",
+                  "value": true
+                },
+                {
+                  "input": "tenant_or_cotenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "tribunal_satisfied_grounds_established",
+                  "value": true
+                },
+                {
+                  "input": "lessor_given_opportunity_to_be_heard",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L7, L15, L26",
+            "limitations": [
+              "the tribunal's discretion in making orders is not modeled",
+              "the specific nature of injury or damage is not modeled",
+              "the definition of 'premises' is not modeled",
+              "the process of applying to tribunal is not modeled"
+            ]
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2887.8,
+            "prompt_sha256": "3f88426980a1d2848a77456a2b2871f56268c26ec16943aabb91e00d3f27c120",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1032,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 257,
+            "load_duration_ns": 132126503
+          },
+          "candidate": {
+            "name": "may_apply_for_recognition_as_tenant",
+            "meaning": "true means the occupant is eligible to apply for recognition as tenant or cotenant under section 246 due to injury or damage caused by the tenant or cotenant",
+            "inputs": [
+              "occupant_not_tenant_or_cotenant",
+              "tenant_or_cotenant_caused_damage_or_injury",
+              "tribunal_satisfied_grounds_established",
+              "lessor_given_opportunity_to_be_heard"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "occupant_not_tenant_or_cotenant",
+                  "value": true
+                },
+                {
+                  "input": "tenant_or_cotenant_caused_damage_or_injury",
+                  "value": true
+                },
+                {
+                  "input": "trib, tribunal_satisfied_grounds_established",
+                  "value": true
+                },
+                {
+                  "input": "lessor_given_opportunity_to_be_heard",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L7, L15, L26",
+            "limitations": [
+              "the tribunal's discretion in making orders is not modeled",
+              "the specific nature of injury or damage is not modeled",
+              "the definition of 'premises' is not modeled",
+              "the process of applying to tribunal is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    "246A": {
+      "binding": {
+        "section": "246A",
+        "text_sha256": "08a89ffb4d3ec5415f286e34a52682c8bbeddcbf5e71e292b88af14f0fb6894e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2558.27,
+            "prompt_sha256": "209f761c49f3922e06185d0930d5c91a9858eb61615c018582ea6757e6dff0be",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1257,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 130808785
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_to_set_aside",
+        "meaning": "true means the tenant reasonably believes the lessor's action was taken to intimidate or punish the tenant for a matter mentioned in subsection (1)(a)",
+        "inputs": [
+          "notice_given",
+          "action_taken",
+          "within_one_month"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "action_taken",
+              "value": true
+            },
+            {
+              "input": "within_one_month",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L47, L48, L49, L50, L54",
+        "limitations": [
+          "reasonableness of belief is not modeled",
+          "definition of 'intimidate' or 'punish' is not modeled",
+          "specific types of actions that qualify as retaliatory are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "action_taken"
+          },
+          {
+            "var": "within_one_month"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 3017,
+        "end": 3540,
+        "sha256": "2fbda7d6402f7db19a7d062a2b91c33638969ec3b2438f83397e68867b38b92a",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L47",
+          "L48",
+          "L49",
+          "L50",
+          "L54"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_to_set_aside (arg_notice_given arg_action_taken arg_within_one_month : Bool) : Bool :=\n  (arg_notice_given && arg_action_taken && arg_within_one_month)\ntheorem candidate_may_apply_to_set_aside_has_true_case : candidate_may_apply_to_set_aside true true true = true := by decide\ntheorem candidate_may_apply_to_set_aside_has_false_case : candidate_may_apply_to_set_aside false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

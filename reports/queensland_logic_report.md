@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 208 pinned sections across two Acts. These are separate from the
+rules in 213 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -303,3 +303,18 @@ of four because either capricious or retaliatory conduct is sufficient for
 the express deeming rule. The other drafts agreed on restricted domains.
 Ten attempts used 6,444 prompt tokens, 2,023 generated tokens and 23.65 seconds
 of model-call time. Waiting and compilation are excluded.
+
+
+## Replacement and retaliation
+
+The [model](../LeanAuLaw/Queensland/ReplacementAndRetaliation.lean) adds
+selected rules in sections 243–246A. It distinguishes application and order
+conditions, hearing rights, cotenant death, domestic violence considerations
+and the time limit for a retaliation application.
+
+The [comparisons](qld_replacement_comparisons.json) cover five local draft
+jobs. Sections 243, 244 and 246A agreed on restricted domains. Sections 245
+and 246 failed draft validation despite retries. Seventeen attempts used
+21,028 prompt tokens, 5,272 generated tokens and 63.25 seconds of model-call
+time. Waiting and compilation are excluded. The 246A comparison assumes a
+qualifying protected matter, reasonable belief and a qualifying later action.

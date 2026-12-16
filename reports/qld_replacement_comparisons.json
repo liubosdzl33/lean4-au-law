@@ -1,0 +1,48 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "60d7e9591e8f1fa06186f2fa8d6efa9aa1b918d777a03e3c0840013d3000f8e9",
+  "lean_sha256": "db817a9d3dbfc1ace5fdfeaabc7c8bd1fb36a6982ecd767cd0d4a7b592bf5d80",
+  "usage": {
+    "attempts": 17,
+    "missing_usage": 0,
+    "prompt_tokens": 21028,
+    "generated_tokens": 5272,
+    "model_elapsed_ms": 63246.99
+  },
+  "comparisons": [
+    {
+      "section": "243",
+      "status": "unreviewed",
+      "assumptions": "The occupant is not the tenant. Compare eligibility to apply.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "244",
+      "status": "unreviewed",
+      "assumptions": "The agreement does not state the cotenants are joint tenants.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "245",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "246",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "246A",
+      "status": "unreviewed",
+      "assumptions": "The tenant gave a notice to enforce rights. Any action is a qualifying later rent increase. Reasonable belief is established.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

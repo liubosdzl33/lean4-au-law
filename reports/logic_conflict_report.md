@@ -3377,3 +3377,12 @@ in sections 237 and 238. The reference separates the scope of section 237
 from written consent and treats the section 238 deeming grounds as alternatives.
 These differences concern draft encodings and do not establish conflicts in
 the legislation.
+
+
+## Queensland replacement and retaliation
+
+The [replacement model](../LeanAuLaw/Queensland/ReplacementAndRetaliation.lean)
+checks that an order under sections 243, 245 or 246 requires an opportunity
+for the lessor to be heard. It also distinguishes a retaliation application
+from the tribunal's finding about likely purpose. The local draft comparisons
+for sections 245 and 246 remain unvalidated.

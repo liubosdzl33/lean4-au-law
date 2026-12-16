@@ -174,6 +174,9 @@ PROFILES = {
             "240": "Lessor’s expenses for transfer or subletting",
             "241": "Lessor’s fee for sale of caravan",
             "242": "Transfer by lessor", "243": "End of tenant’s occupation",
+            "244": "Death of a cotenant", "245": "Injury to domestic associate",
+            "246": "Injury or damage affecting occupants",
+            "246A": "Retaliatory action taken against tenant", "247": "Provider’s obligations generally",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -215,7 +218,8 @@ PROFILES = {
                   ("228","229"),("229","230"),("230","231"),("231","232"),("232","233"),
                   ("233","234"),("234","235"),("235","236"),("236","237"),
                   ("237","238"),("238","239"),("239","240"),("240","241"),
-                  ("241","242"),("242","243")],
+                  ("241","242"),("242","243"),("243","244"),("244","245"),
+                  ("245","246"),("246","246A"),("246A","247")],
     },
 }
 

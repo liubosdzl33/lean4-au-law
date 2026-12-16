@@ -1,0 +1,98 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-45",
+  "provision_key": "v3:e908e94028c65a0f3b91680689824c7dda09deb9a3ad3003013e57a888d8877a",
+  "provision_sha256": "f79ed0475d0ecddde2e90626f17b1a507fb49e32d1e076ec60d878dd3422c818",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-45": {
+      "start": 0,
+      "end": 735,
+      "sha256": "f79ed0475d0ecddde2e90626f17b1a507fb49e32d1e076ec60d878dd3422c818"
+    },
+    "26-45(1)": {
+      "start": 35,
+      "end": 388,
+      "sha256": "3d3810e6aaa41473ce5094357c81eb431a6406343bfd7d2a86d2ba808e21ec79"
+    },
+    "26-45(2)": {
+      "start": 389,
+      "end": 631,
+      "sha256": "7c199e0498541e8023da5e766ac4d6e76d2feff3592a413abd9e51f75104e177"
+    },
+    "26-45(3)": {
+      "start": 632,
+      "end": 735,
+      "sha256": "e329abe8426e512444d6c77347824b837aebacff9896f22364233f670768a5c5"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_45_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "membership_or_facility_right",
+        "recreational_club"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "membership_or_facility_right"
+          },
+          {
+            "var": "recreational_club"
+          }
+        ]
+      },
+      "review_note": "Membership or facility rights for a recreational club are denied to the extent incurred, for self or another.",
+      "passage_ids": [
+        "26-45(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_45_club",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "company",
+        "mainly_member_facilities",
+        "drinking_dining_recreation_entertainment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "mainly_member_facilities"
+          },
+          {
+            "var": "drinking_dining_recreation_entertainment"
+          }
+        ]
+      },
+      "review_note": "A recreational club is a company mainly providing member facilities for drinking, dining, recreation or entertainment.",
+      "passage_ids": [
+        "26-45(2)"
+      ]
+    },
+    {
+      "id": "tax_s26_45_fringe",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "providing_fringe_benefit"
+      ],
+      "formula": {
+        "var": "providing_fringe_benefit"
+      },
+      "review_note": "The restriction does not stop expenditure in providing a fringe benefit.",
+      "passage_ids": [
+        "26-45(3)"
+      ]
+    }
+  ]
+}

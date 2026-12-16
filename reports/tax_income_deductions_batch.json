@@ -1,0 +1,47 @@
+{
+  "updated_at_utc": "2026-12-16T08:49:30.247073+00:00",
+  "jobs_sha256": "66894dfd74112ab6a1c941fa07b29579d3c2767c67eb3b5f94668a21e98072ae",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-6-20-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c62189a8ea46d49539d38b245c0be7426738c970b998d4d699871f155be6f69e"
+    },
+    {
+      "name": "tax-6-23",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "be6abb9b6cd633d09320204d4ca0df558159b1deb9bf8e58674d5ca6e044b767"
+    },
+    {
+      "name": "tax-6-25-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "57415eaea227020f66728525cc4de7dedffab341e387403b61a6b4f7e7086218"
+    },
+    {
+      "name": "tax-26-25-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0a711d09a85bda1a4cbe595ac03812c969bb2481adab86533a7dd2f9f1365602"
+    },
+    {
+      "name": "tax-26-30-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n"
+    },
+    {
+      "name": "tax-26-35-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n"
+    },
+    {
+      "name": "tax-26-40",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bcb9bb24ec619daaee998813348dde46e55efc34c7f35352715e4b84886ec415"
+    },
+    {
+      "name": "tax-26-54-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "82368edcd4cd2b53a45d9d528da1dc3c5b97dac43ebe733d135dad89b5e8daa8"
+    }
+  ]
+}

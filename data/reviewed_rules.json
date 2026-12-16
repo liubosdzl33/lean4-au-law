@@ -67398,6 +67398,1221 @@
       "excerpt_sha256": "15cfa678ddc19428be853264910c5d9753e6c3bc8d3c29ef194b2fb990616be8",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2A — Registering a company / Part 2A.2 — How a company is registered / section 123 Company may have common seal / subsection (4)"
+    },
+    {
+      "id": "tax_s26_10_paid_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Leave outgoings require payment to the individual or qualifying recipient in the year, or an accrued leave transfer payment in the year.",
+      "boolean_inputs": [
+        "paid_in_year",
+        "individual",
+        "deceased_dependant_or_representative",
+        "accrued_transfer_in_year"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "paid_in_year"
+              },
+              {
+                "or": [
+                  {
+                    "var": "individual"
+                  },
+                  {
+                    "var": "deceased_dependant_or_representative"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "accrued_transfer_in_year"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-10",
+      "provision_key": "v3:e522f1e0d350f5675593ef0e4ba01a1a3274c3ac3f710d11be9078de6204295a",
+      "extractor_version": 5,
+      "excerpt_sha256": "115ef4c2aba581fb3df56b41319cfba177895267c60282b8405a65ca5e80816a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-10 Leave payments / subsection (1)"
+    },
+    {
+      "id": "tax_s26_10_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An accrued leave transfer payment requires qualifying accrual, the payer ceasing and recipient beginning liability, and an Australian law or industrial instrument basis. About-to-stop/start also qualifies.",
+      "boolean_inputs": [
+        "leave_accrued_while_required",
+        "payer_stops",
+        "recipient_starts",
+        "under_australian_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leave_accrued_while_required"
+          },
+          {
+            "var": "payer_stops"
+          },
+          {
+            "var": "recipient_starts"
+          },
+          {
+            "var": "under_australian_instrument"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-10",
+      "provision_key": "v3:e522f1e0d350f5675593ef0e4ba01a1a3274c3ac3f710d11be9078de6204295a",
+      "extractor_version": 5,
+      "excerpt_sha256": "115ef4c2aba581fb3df56b41319cfba177895267c60282b8405a65ca5e80816a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-10 Leave payments / subsection (2)"
+    },
+    {
+      "id": "tax_s26_25_withholding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Required withholding or remittance failure prevents deduction, subject to subsection 3.",
+      "boolean_inputs": [
+        "interest_or_royalty",
+        "withholding_required",
+        "failed_withhold",
+        "failed_remit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interest_or_royalty"
+          },
+          {
+            "var": "withholding_required"
+          },
+          {
+            "or": [
+              {
+                "var": "failed_withhold"
+              },
+              {
+                "var": "failed_remit"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-25",
+      "provision_key": "v3:366a03a7bb30c5a6221b44ed5e9f237730bf60c1d57dcd6cbc9b3575924ebc43",
+      "extractor_version": 5,
+      "excerpt_sha256": "325aa7a62b4a977c7e55ae05b92e68308cdc4a78f8e1596ae197cb393022fca4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-25 Interest or royalty / subsection (1)"
+    },
+    {
+      "id": "tax_s26_25_noncash",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-cash interest or royalty is denied when the required advance payment is not made.",
+      "boolean_inputs": [
+        "interest_or_royalty",
+        "noncash",
+        "payment_required",
+        "failed_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interest_or_royalty"
+          },
+          {
+            "var": "noncash"
+          },
+          {
+            "var": "payment_required"
+          },
+          {
+            "var": "failed_payment"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-25",
+      "provision_key": "v3:366a03a7bb30c5a6221b44ed5e9f237730bf60c1d57dcd6cbc9b3575924ebc43",
+      "extractor_version": 5,
+      "excerpt_sha256": "325aa7a62b4a977c7e55ae05b92e68308cdc4a78f8e1596ae197cb393022fca4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-25 Interest or royalty / subsection (2)"
+    },
+    {
+      "id": "tax_s26_25_restored",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Payment of withholding tax restores an otherwise available deduction for the income year.",
+      "boolean_inputs": [
+        "otherwise_deductible",
+        "withholding_tax_paid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_deductible"
+          },
+          {
+            "var": "withholding_tax_paid"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-25",
+      "provision_key": "v3:366a03a7bb30c5a6221b44ed5e9f237730bf60c1d57dcd6cbc9b3575924ebc43",
+      "extractor_version": 5,
+      "excerpt_sha256": "325aa7a62b4a977c7e55ae05b92e68308cdc4a78f8e1596ae197cb393022fca4",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-25 Interest or royalty / subsection (3)"
+    },
+    {
+      "id": "tax_s26_26_nonshare",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company cannot deduct a non-share distribution or accrued non-share equity return.",
+      "boolean_inputs": [
+        "company",
+        "nonshare_distribution",
+        "accrued_nonshare_return"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "or": [
+              {
+                "var": "nonshare_distribution"
+              },
+              {
+                "var": "accrued_nonshare_return"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-26",
+      "provision_key": "v3:b485b39adb5f89aa3af005e923a160265c00e1508762f19fa97a024f545ffd4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c753d03c3f570732a210b48ca4e395ac76eff6cc5b66f87bb2651162c9017d99",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-26 Non ‑ share distributions and dividends / subsection (1)"
+    },
+    {
+      "id": "tax_s26_26_dividend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company cannot deduct a dividend on its equity as a general deduction.",
+      "boolean_inputs": [
+        "company",
+        "dividend_on_equity",
+        "general_deduction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "dividend_on_equity"
+          },
+          {
+            "var": "general_deduction"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-26",
+      "provision_key": "v3:b485b39adb5f89aa3af005e923a160265c00e1508762f19fa97a024f545ffd4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c753d03c3f570732a210b48ca4e395ac76eff6cc5b66f87bb2651162c9017d99",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-26 Non ‑ share distributions and dividends / subsection (2)"
+    },
+    {
+      "id": "tax_s26_30_travel_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relative travel is denied where the taxpayer travelled on employee duties or assessable-income business and the relative accompanied them.",
+      "boolean_inputs": [
+        "relative_travel",
+        "employee_duties",
+        "business_assessable",
+        "accompanied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relative_travel"
+          },
+          {
+            "or": [
+              {
+                "var": "employee_duties"
+              },
+              {
+                "var": "business_assessable"
+              }
+            ]
+          },
+          {
+            "var": "accompanied"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-30",
+      "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-30 Relative’s travel expenses / subsection (1)"
+    },
+    {
+      "id": "tax_s26_30_substantial_duties",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The relative must perform substantial employee duties and reasonably would have accompanied absent the personal relationship.",
+      "boolean_inputs": [
+        "substantial_employee_duties",
+        "would_accompany_without_relationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "substantial_employee_duties"
+          },
+          {
+            "var": "would_accompany_without_relationship"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-30",
+      "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-30 Relative’s travel expenses / subsection (2)"
+    },
+    {
+      "id": "tax_s26_30_fringe",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The restriction does not stop expenditure in providing a fringe benefit.",
+      "boolean_inputs": [
+        "providing_fringe_benefit"
+      ],
+      "formula": {
+        "var": "providing_fringe_benefit"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-30",
+      "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-30 Relative’s travel expenses / subsection (3)"
+    },
+    {
+      "id": "tax_s26_30_deemed_employee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Covered withholding-payment recipients can be treated as employees for this section.",
+      "boolean_inputs": [
+        "individual_nonemployee",
+        "covered_withholding_payments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual_nonemployee"
+          },
+          {
+            "var": "covered_withholding_payments"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-30",
+      "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-30 Relative’s travel expenses / subsection (4)"
+    },
+    {
+      "id": "tax_s26_30_deemed_employer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An entity paying covered withholding payments can be treated as an employer.",
+      "boolean_inputs": [
+        "entity_nonemployer",
+        "pays_covered_withholding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_nonemployer"
+          },
+          {
+            "var": "pays_covered_withholding"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-30",
+      "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-30 Relative’s travel expenses / subsection (5)"
+    },
+    {
+      "id": "tax_s26_30_religious_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special 12-47 route requires payment by a religious institution to a practitioner for activity as its member.",
+      "boolean_inputs": [
+        "section_12_47",
+        "religious_practitioner",
+        "religious_institution",
+        "activity_as_member"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_47"
+          },
+          {
+            "var": "religious_practitioner"
+          },
+          {
+            "var": "religious_institution"
+          },
+          {
+            "var": "activity_as_member"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-30",
+      "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-30 Relative’s travel expenses / subsection (6)"
+    },
+    {
+      "id": "tax_s26_35_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An otherwise deductible related-entity payment or liability is limited to the amount the Commissioner considers reasonable.",
+      "boolean_inputs": [
+        "otherwise_deductible",
+        "related_entity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_deductible"
+          },
+          {
+            "var": "related_entity"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-35",
+      "provision_key": "v3:b03b18bf5877dde6f3222bee5787e032949e2ef97b7a38454c34da114fc36019",
+      "extractor_version": 5,
+      "excerpt_sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-35 Reducing deductions for amounts paid to related entities / subsection (1)"
+    },
+    {
+      "id": "tax_s26_35_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-partnership taxpayer, a relative or partnership with a relative is related.",
+      "boolean_inputs": [
+        "relative",
+        "partnership_with_relative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "relative"
+          },
+          {
+            "var": "partnership_with_relative"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-35",
+      "provision_key": "v3:b03b18bf5877dde6f3222bee5787e032949e2ef97b7a38454c34da114fc36019",
+      "extractor_version": 5,
+      "excerpt_sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-35 Reducing deductions for amounts paid to related entities / subsection (2)"
+    },
+    {
+      "id": "tax_s26_35_partnership_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For partnerships, listed relatives, private-company directors or shareholders, trust beneficiaries and related partnerships may be related, but a partner itself is excluded.",
+      "boolean_inputs": [
+        "partner_itself",
+        "listed_relationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "partner_itself"
+            }
+          },
+          {
+            "var": "listed_relationship"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-35",
+      "provision_key": "v3:b03b18bf5877dde6f3222bee5787e032949e2ef97b7a38454c34da114fc36019",
+      "extractor_version": 5,
+      "excerpt_sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-35 Reducing deductions for amounts paid to related entities / subsection (3)"
+    },
+    {
+      "id": "tax_s26_35_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The amount denied under subsection 1 is neither assessable nor exempt income of the related entity.",
+      "boolean_inputs": [
+        "denied_under_subsection_1"
+      ],
+      "formula": {
+        "var": "denied_under_subsection_1"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-35",
+      "provision_key": "v3:b03b18bf5877dde6f3222bee5787e032949e2ef97b7a38454c34da114fc36019",
+      "extractor_version": 5,
+      "excerpt_sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-35 Reducing deductions for amounts paid to related entities / subsection (4)"
+    },
+    {
+      "id": "tax_s26_40_family",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Maintenance of a spouse other than one permanently living separately, or a child under 16, is not deductible.",
+      "boolean_inputs": [
+        "maintenance",
+        "spouse",
+        "permanently_separate",
+        "child",
+        "under_sixteen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenance"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "spouse"
+                  },
+                  {
+                    "not": {
+                      "var": "permanently_separate"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "child"
+                  },
+                  {
+                    "var": "under_sixteen"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-40",
+      "provision_key": "v3:c5d5c73fabea1c8138b7e3825ceca6f816a060aaf74070d639966e6ac2eb474e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad610055cad22dfd846895a6d1982c5ec47820768035efa5848e59c2318276ef",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-40 Maintaining your family"
+    },
+    {
+      "id": "tax_s26_45_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Membership or facility rights for a recreational club are denied to the extent incurred, for self or another.",
+      "boolean_inputs": [
+        "membership_or_facility_right",
+        "recreational_club"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "membership_or_facility_right"
+          },
+          {
+            "var": "recreational_club"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-45",
+      "provision_key": "v3:e908e94028c65a0f3b91680689824c7dda09deb9a3ad3003013e57a888d8877a",
+      "extractor_version": 5,
+      "excerpt_sha256": "f79ed0475d0ecddde2e90626f17b1a507fb49e32d1e076ec60d878dd3422c818",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-45 Recreational club expenses / subsection (1)"
+    },
+    {
+      "id": "tax_s26_45_club",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A recreational club is a company mainly providing member facilities for drinking, dining, recreation or entertainment.",
+      "boolean_inputs": [
+        "company",
+        "mainly_member_facilities",
+        "drinking_dining_recreation_entertainment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "mainly_member_facilities"
+          },
+          {
+            "var": "drinking_dining_recreation_entertainment"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-45",
+      "provision_key": "v3:e908e94028c65a0f3b91680689824c7dda09deb9a3ad3003013e57a888d8877a",
+      "extractor_version": 5,
+      "excerpt_sha256": "f79ed0475d0ecddde2e90626f17b1a507fb49e32d1e076ec60d878dd3422c818",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-45 Recreational club expenses / subsection (2)"
+    },
+    {
+      "id": "tax_s26_45_fringe",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The restriction does not stop expenditure in providing a fringe benefit.",
+      "boolean_inputs": [
+        "providing_fringe_benefit"
+      ],
+      "formula": {
+        "var": "providing_fringe_benefit"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-45",
+      "provision_key": "v3:e908e94028c65a0f3b91680689824c7dda09deb9a3ad3003013e57a888d8877a",
+      "extractor_version": 5,
+      "excerpt_sha256": "f79ed0475d0ecddde2e90626f17b1a507fb49e32d1e076ec60d878dd3422c818",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-45 Recreational club expenses / subsection (3)"
+    },
+    {
+      "id": "tax_s26_5_penalty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Penalties under Australian or foreign law and conviction orders are not deductible, subject to the GST exception.",
+      "boolean_inputs": [
+        "law_penalty",
+        "conviction_order",
+        "gst_162d"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "law_penalty"
+              },
+              {
+                "var": "conviction_order"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "gst_162d"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-5",
+      "provision_key": "v3:fcb86682830983d6a7397681bdc20647d633e3f6b3a2d87e947bec82f8ebc9ef",
+      "extractor_version": 5,
+      "excerpt_sha256": "b1312c3fbf496e1c38783e6c681b4a41e302f3801a2866afb885fe7e43e28e42",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-5 Penalties / subsection (1)"
+    },
+    {
+      "id": "tax_s26_5_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "General and shortfall interest charges cannot be deducted under this Act, subject to subsection 2.",
+      "boolean_inputs": [
+        "general_interest",
+        "shortfall_interest",
+        "gst_162d"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "general_interest"
+              },
+              {
+                "var": "shortfall_interest"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "gst_162d"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-5",
+      "provision_key": "v3:fcb86682830983d6a7397681bdc20647d633e3f6b3a2d87e947bec82f8ebc9ef",
+      "extractor_version": 5,
+      "excerpt_sha256": "b1312c3fbf496e1c38783e6c681b4a41e302f3801a2866afb885fe7e43e28e42",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-5 Penalties / subsection (1A)"
+    },
+    {
+      "id": "tax_s26_54_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A loss or outgoing directly related to or furthering a physical element of an Australian-law offence is denied if convicted and the offence was or could be prosecuted on indictment.",
+      "boolean_inputs": [
+        "direct_offence_connection",
+        "convicted",
+        "indictable_possible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "direct_offence_connection"
+          },
+          {
+            "var": "convicted"
+          },
+          {
+            "var": "indictable_possible"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-54",
+      "provision_key": "v3:89776e8b9ab0dedbfe9ffacf5659f90dd37e58297e44012506a59aad311082a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "492079fd088fe37c83220d63cb6d1ee96fa697364c14d12b2474e565b680dfc2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-54 Expenditure relating to illegal activities / subsection (1)"
+    },
+    {
+      "id": "tax_s26_54_amendment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commissioner may amend within four years after conviction to give effect to subsection 1 despite section 170.",
+      "boolean_inputs": [
+        "giving_effect_1",
+        "within_four_years"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "giving_effect_1"
+          },
+          {
+            "var": "within_four_years"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-54",
+      "provision_key": "v3:89776e8b9ab0dedbfe9ffacf5659f90dd37e58297e44012506a59aad311082a0",
+      "extractor_version": 5,
+      "excerpt_sha256": "492079fd088fe37c83220d63cb6d1ee96fa697364c14d12b2474e565b680dfc2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-54 Expenditure relating to illegal activities / subsection (2)"
+    },
+    {
+      "id": "tax_s26_55_pool",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The capped pool includes listed deductions except amounts otherwise deductible under another provision apart from section 8-10.",
+      "boolean_inputs": [
+        "listed_deduction",
+        "also_deductible_elsewhere"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed_deduction"
+          },
+          {
+            "not": {
+              "var": "also_deductible_elsewhere"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-55",
+      "provision_key": "v3:ade58fe2571af4478a6df993148b6650b263a6f053fbbd9c00f064a5f1a3f06e",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8892396ec2a9a4f85dc9ae6cc7eaf9f270e31c1b70cfcc528c7b6dce8319a31",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-55 Limit on deductions / subsection (1)"
+    },
+    {
+      "id": "tax_s26_60_surcharge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A superannuation contributions surcharge under either specified surcharge Act is not deductible.",
+      "boolean_inputs": [
+        "surcharge_under_either_act"
+      ],
+      "formula": {
+        "var": "surcharge_under_either_act"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-60",
+      "provision_key": "v3:688b294e1e06b84ebde4242f48f4ecfa35e36c4dfd7dec9903eeb8bd29dbdb4f",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ca45cfd32243d5496e55c4c6d37a9243825bd632b48ec9309dc495ee2245b51",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-60 Superannuation contributions surcharge"
+    },
+    {
+      "id": "tax_s4_10_company_year",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a company without a substituted accounting period, the income year is the previous financial year.",
+      "boolean_inputs": [
+        "company",
+        "ordinary_accounting_period",
+        "previous_financial_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "ordinary_accounting_period"
+          },
+          {
+            "var": "previous_financial_year"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "4-10",
+      "provision_key": "v3:cdd64e3b2e648f5254bfc3df2956914c2f70068ecd7b612db0e2bf40758e6069",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-10 How to work out how much income tax you must pay / subsection (2)"
+    },
+    {
+      "id": "tax_s4_10_substituted_year",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a different accounting period, a company uses the previous period and other taxpayers use each such period.",
+      "boolean_inputs": [
+        "different_accounting_period",
+        "company",
+        "previous_period",
+        "current_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "different_accounting_period"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "company"
+                  },
+                  {
+                    "var": "previous_period"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "company"
+                    }
+                  },
+                  {
+                    "var": "current_period"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "4-10",
+      "provision_key": "v3:cdd64e3b2e648f5254bfc3df2956914c2f70068ecd7b612db0e2bf40758e6069",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-10 How to work out how much income tax you must pay / subsection (2)"
+    },
+    {
+      "id": "tax_s4_10_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The method determines taxable income, basic liability using applicable rates and special provisions, then offsets.",
+      "boolean_inputs": [
+        "taxable_income",
+        "basic_liability",
+        "offsets"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "taxable_income"
+          },
+          {
+            "var": "basic_liability"
+          },
+          {
+            "var": "offsets"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "4-10",
+      "provision_key": "v3:cdd64e3b2e648f5254bfc3df2956914c2f70068ecd7b612db0e2bf40758e6069",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-10 How to work out how much income tax you must pay / subsection (3)"
+    },
+    {
+      "id": "tax_s4_10_other_basis",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Some entities or portions of tax use another basis under section 9-5.",
+      "boolean_inputs": [
+        "other_basis_applies"
+      ],
+      "formula": {
+        "var": "other_basis_applies"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "4-10",
+      "provision_key": "v3:cdd64e3b2e648f5254bfc3df2956914c2f70068ecd7b612db0e2bf40758e6069",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 4 — How to work out the income tax payable on your taxable income / section 4-10 How to work out how much income tax you must pay / subsection (4)"
+    },
+    {
+      "id": "tax_s6_20_made_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Ordinary or statutory income made exempt by this Act or another Commonwealth law is exempt, subject to subsections 3 and 4.",
+      "boolean_inputs": [
+        "ordinary",
+        "statutory",
+        "act_exemption",
+        "other_commonwealth_exemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ordinary"
+              },
+              {
+                "var": "statutory"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "act_exemption"
+              },
+              {
+                "var": "other_commonwealth_exemption"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-20",
+      "provision_key": "v3:269e4a48d132414fb43409055afc265c881c188103bc107cfdacc5a3a91120ef",
+      "extractor_version": 5,
+      "excerpt_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-20 Exempt income / subsection (1)"
+    },
+    {
+      "id": "tax_s6_20_ordinary_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Ordinary income excluded expressly or by implication from assessable income is also exempt.",
+      "boolean_inputs": [
+        "ordinary",
+        "act_excludes_assessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "act_excludes_assessable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-20",
+      "provision_key": "v3:269e4a48d132414fb43409055afc265c881c188103bc107cfdacc5a3a91120ef",
+      "extractor_version": 5,
+      "excerpt_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-20 Exempt income / subsection (2)"
+    },
+    {
+      "id": "tax_s6_20_statutory_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Statutory income is exempt only if made exempt outside this Division or by another Commonwealth law.",
+      "boolean_inputs": [
+        "statutory",
+        "act_outside_division",
+        "other_commonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statutory"
+          },
+          {
+            "or": [
+              {
+                "var": "act_outside_division"
+              },
+              {
+                "var": "other_commonwealth"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-20",
+      "provision_key": "v3:269e4a48d132414fb43409055afc265c881c188103bc107cfdacc5a3a91120ef",
+      "extractor_version": 5,
+      "excerpt_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-20 Exempt income / subsection (3)"
+    },
+    {
+      "id": "tax_s6_20_nane_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Non-assessable non-exempt income is not exempt income.",
+      "boolean_inputs": [
+        "nonassessable_nonexempt"
+      ],
+      "formula": {
+        "var": "nonassessable_nonexempt"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-20",
+      "provision_key": "v3:269e4a48d132414fb43409055afc265c881c188103bc107cfdacc5a3a91120ef",
+      "extractor_version": 5,
+      "excerpt_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-20 Exempt income / subsection (4)"
+    },
+    {
+      "id": "tax_s6_23_nane",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Ordinary or statutory income is non-assessable non-exempt if Commonwealth law states both exclusions.",
+      "boolean_inputs": [
+        "ordinary",
+        "statutory",
+        "law_states_not_assessable",
+        "law_states_not_exempt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ordinary"
+              },
+              {
+                "var": "statutory"
+              }
+            ]
+          },
+          {
+            "var": "law_states_not_assessable"
+          },
+          {
+            "var": "law_states_not_exempt"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-23",
+      "provision_key": "v3:93cdaf91af75c5f794da4930c90ec75d3044793bc3a14daf5cfdc36744c4b529",
+      "extractor_version": 5,
+      "excerpt_sha256": "a741c634343ef811afdb9da4d4ae37caa2ed0579d68be7e88e97dee2b2b714d6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-23 Non ‑ assessable non ‑ exempt income"
+    },
+    {
+      "id": "tax_s6_25_single_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An amount included by multiple rules is included only once in one income year and not again in another.",
+      "boolean_inputs": [
+        "same_amount",
+        "multiple_inclusion_rules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "same_amount"
+          },
+          {
+            "var": "multiple_inclusion_rules"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-25",
+      "provision_key": "v3:348548fcad3f095b769a859835382314bffb24407a3f7bff2bf0076246f509b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-25 Relationships among various rules about ordinary income / subsection (1)"
+    },
+    {
+      "id": "tax_s6_25_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Outside-Part provisions prevail over ordinary-income rules unless a contrary intention appears.",
+      "boolean_inputs": [
+        "outside_part_rule",
+        "contrary_intention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outside_part_rule"
+          },
+          {
+            "not": {
+              "var": "contrary_intention"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "6-25",
+      "provision_key": "v3:348548fcad3f095b769a859835382314bffb24407a3f7bff2bf0076246f509b0",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 6 — Assessable income and exempt income / Operative provisions / section 6-25 Relationships among various rules about ordinary income / subsection (2)"
+    },
+    {
+      "id": "tax_s8_5_specific",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A provision outside Division 8 may allow a specific deduction.",
+      "boolean_inputs": [
+        "outside_division_allows"
+      ],
+      "formula": {
+        "var": "outside_division_allows"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "8-5",
+      "provision_key": "v3:26b0850402c12c237c7d348477eefa9b0106c4ccb89121ebc10b190ad6092913",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed62c7c3799638ba2fe56b42f67ac019c6f22d64731338efd60271b16e84e66",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-5 Specific deductions / subsection (1)"
+    },
+    {
+      "id": "tax_s8_5_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other provisions can prevent or limit an otherwise available deduction.",
+      "boolean_inputs": [
+        "otherwise_deductible",
+        "prevention_or_limit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_deductible"
+          },
+          {
+            "var": "prevention_or_limit"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "8-5",
+      "provision_key": "v3:26b0850402c12c237c7d348477eefa9b0106c4ccb89121ebc10b190ad6092913",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ed62c7c3799638ba2fe56b42f67ac019c6f22d64731338efd60271b16e84e66",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 3 — Core provisions / Division 8 — Deductions / section 8-5 Specific deductions / subsection (2)"
+    },
+    {
+      "id": "tax_s26_55_excluded_from_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Tax losses and deductions under section 393-5 for farm management deposits are excluded from the deduction subtotal used to calculate the limit.",
+      "boolean_inputs": [
+        "tax_loss",
+        "farm_management_deposit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tax_loss"
+          },
+          {
+            "var": "farm_management_deposit"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "26-55",
+      "provision_key": "v3:ade58fe2571af4478a6df993148b6650b263a6f053fbbd9c00f064a5f1a3f06e",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8892396ec2a9a4f85dc9ae6cc7eaf9f270e31c1b70cfcc528c7b6dce8319a31",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-55 Limit on deductions / subsection (2)"
     }
   ]
 }

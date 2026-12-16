@@ -1,0 +1,124 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-35",
+  "provision_key": "v3:b03b18bf5877dde6f3222bee5787e032949e2ef97b7a38454c34da114fc36019",
+  "provision_sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-35": {
+      "start": 0,
+      "end": 1821,
+      "sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58"
+    },
+    "26-35(1)": {
+      "start": 129,
+      "end": 647,
+      "sha256": "abfa9a779335aca8012f65bff721e324dfe6bee9eb7e499eb7a2fe1eab6eac37"
+    },
+    "26-35(2)": {
+      "start": 648,
+      "end": 772,
+      "sha256": "06758bf1102224d5ae75a06c8f5b0a5c7038aea4bab454fe45dc33ca96fc3c0e"
+    },
+    "26-35(3)": {
+      "start": 773,
+      "end": 1667,
+      "sha256": "ce4290033abdc8a8f23cd48cb62e626f50930824ed58699f77edaab327c439e2"
+    },
+    "26-35(4)": {
+      "start": 1668,
+      "end": 1821,
+      "sha256": "be7ca79b91ce59f612795cdb058f88807d298960a1063034cf607773b911e3dd"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_35_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "otherwise_deductible",
+        "related_entity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_deductible"
+          },
+          {
+            "var": "related_entity"
+          }
+        ]
+      },
+      "review_note": "An otherwise deductible related-entity payment or liability is limited to the amount the Commissioner considers reasonable.",
+      "passage_ids": [
+        "26-35(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_35_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relative",
+        "partnership_with_relative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "relative"
+          },
+          {
+            "var": "partnership_with_relative"
+          }
+        ]
+      },
+      "review_note": "For a non-partnership taxpayer, a relative or partnership with a relative is related.",
+      "passage_ids": [
+        "26-35(2)"
+      ]
+    },
+    {
+      "id": "tax_s26_35_partnership_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "partner_itself",
+        "listed_relationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "partner_itself"
+            }
+          },
+          {
+            "var": "listed_relationship"
+          }
+        ]
+      },
+      "review_note": "For partnerships, listed relatives, private-company directors or shareholders, trust beneficiaries and related partnerships may be related, but a partner itself is excluded.",
+      "passage_ids": [
+        "26-35(3)"
+      ]
+    },
+    {
+      "id": "tax_s26_35_recipient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "denied_under_subsection_1"
+      ],
+      "formula": {
+        "var": "denied_under_subsection_1"
+      },
+      "review_note": "The amount denied under subsection 1 is neither assessable nor exempt income of the related entity.",
+      "passage_ids": [
+        "26-35(4)"
+      ]
+    }
+  ]
+}

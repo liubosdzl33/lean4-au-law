@@ -1,0 +1,99 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-5",
+  "provision_key": "v3:fcb86682830983d6a7397681bdc20647d633e3f6b3a2d87e947bec82f8ebc9ef",
+  "provision_sha256": "b1312c3fbf496e1c38783e6c681b4a41e302f3801a2866afb885fe7e43e28e42",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-5": {
+      "start": 0,
+      "end": 681,
+      "sha256": "b1312c3fbf496e1c38783e6c681b4a41e302f3801a2866afb885fe7e43e28e42"
+    },
+    "26-5(1)": {
+      "start": 17,
+      "end": 303,
+      "sha256": "ed5be4c304f3110840351ee850f329d6ed0abecf3d821c1cfa2d1fa7f0d4ef42"
+    },
+    "26-5(1A)": {
+      "start": 304,
+      "end": 442,
+      "sha256": "2432669f6b49063840d1a078f2e1e5c96b8e656c09125df19290542f03b0dcb5"
+    },
+    "26-5(2)": {
+      "start": 443,
+      "end": 681,
+      "sha256": "ce106b89a8b7ec8da8e66b0598562ea4fb5b1a3961c02c954ad2d312987b630d"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_5_penalty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "law_penalty",
+        "conviction_order",
+        "gst_162d"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "law_penalty"
+              },
+              {
+                "var": "conviction_order"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "gst_162d"
+            }
+          }
+        ]
+      },
+      "review_note": "Penalties under Australian or foreign law and conviction orders are not deductible, subject to the GST exception.",
+      "passage_ids": [
+        "26-5(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_5_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "general_interest",
+        "shortfall_interest",
+        "gst_162d"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "general_interest"
+              },
+              {
+                "var": "shortfall_interest"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "gst_162d"
+            }
+          }
+        ]
+      },
+      "review_note": "General and shortfall interest charges cannot be deducted under this Act, subject to subsection 2.",
+      "passage_ids": [
+        "26-5(1A)"
+      ]
+    }
+  ]
+}

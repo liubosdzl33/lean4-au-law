@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "tax-26-30-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+      "focus": "2",
+      "task": "Check only the two conditions for the substantial duties travel exception. Use short input names."
+    },
+    {
+      "name": "tax-26-35-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b03b18bf5877dde6f3222bee5787e032949e2ef97b7a38454c34da114fc36019",
+      "focus": "3",
+      "task": "Check only the exclusion of a partner from related entities. Use short input names."
+    }
+  ]
+}

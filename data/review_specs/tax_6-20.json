@@ -1,0 +1,146 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "6-20",
+  "provision_key": "v3:269e4a48d132414fb43409055afc265c881c188103bc107cfdacc5a3a91120ef",
+  "provision_sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "6-20": {
+      "start": 0,
+      "end": 859,
+      "sha256": "bb0dc6d07eb1a695ba7a5874cac088927da50e8bf0a01c26469af19fc42a7c61"
+    },
+    "6-20(1)": {
+      "start": 21,
+      "end": 275,
+      "sha256": "22b7621108757bef81ec8f1b4876b30da8853699ec3533045594a70f95efb814"
+    },
+    "6-20(2)": {
+      "start": 276,
+      "end": 419,
+      "sha256": "5e9b7a6886398361220e808e3db928970ff32bc0eef0311e6ba799b04c763f1b"
+    },
+    "6-20(3)": {
+      "start": 420,
+      "end": 607,
+      "sha256": "aeef4eea98e3ae44b2bd0d5507b3ed0635ef35f6579d24a14824ddf26395b506"
+    },
+    "6-20(4)": {
+      "start": 608,
+      "end": 859,
+      "sha256": "397418cfa2bd63532390069719e90dcd5f728e374304328e1046b921baf9d540"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s6_20_made_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ordinary",
+        "statutory",
+        "act_exemption",
+        "other_commonwealth_exemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ordinary"
+              },
+              {
+                "var": "statutory"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "act_exemption"
+              },
+              {
+                "var": "other_commonwealth_exemption"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Ordinary or statutory income made exempt by this Act or another Commonwealth law is exempt, subject to subsections 3 and 4.",
+      "passage_ids": [
+        "6-20(1)"
+      ]
+    },
+    {
+      "id": "tax_s6_20_ordinary_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ordinary",
+        "act_excludes_assessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "act_excludes_assessable"
+          }
+        ]
+      },
+      "review_note": "Ordinary income excluded expressly or by implication from assessable income is also exempt.",
+      "passage_ids": [
+        "6-20(2)"
+      ]
+    },
+    {
+      "id": "tax_s6_20_statutory_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "statutory",
+        "act_outside_division",
+        "other_commonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statutory"
+          },
+          {
+            "or": [
+              {
+                "var": "act_outside_division"
+              },
+              {
+                "var": "other_commonwealth"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Statutory income is exempt only if made exempt outside this Division or by another Commonwealth law.",
+      "passage_ids": [
+        "6-20(3)"
+      ]
+    },
+    {
+      "id": "tax_s6_20_nane_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "nonassessable_nonexempt"
+      ],
+      "formula": {
+        "var": "nonassessable_nonexempt"
+      },
+      "review_note": "Non-assessable non-exempt income is not exempt income.",
+      "passage_ids": [
+        "6-20(4)"
+      ]
+    }
+  ]
+}

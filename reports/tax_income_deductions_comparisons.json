@@ -1,0 +1,456 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of candidate inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_income_deductions/tax-6-20-3.json",
+      "candidate_sha256": "c62189a8ea46d49539d38b245c0be7426738c970b998d4d699871f155be6f69e",
+      "reviewed_rules": {
+        "tax_s6_20_statutory_exempt": "0f6740cea4f7176cfca434b0872b36f6ca2e454e03663017b302dce02840628f"
+      },
+      "reference_formula": {
+        "var": "tax_s6_20_statutory_exempt"
+      },
+      "reference_variables": [
+        "tax_s6_20_statutory_exempt"
+      ],
+      "findings": "The draft matches the existence and qualifying-source gate in the tested cases.",
+      "assumptions": "The amount is statutory income. A qualifying source means an outside-Division provision of this Act or another Commonwealth law.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "provision_exists": false,
+            "provision_source": false
+          },
+          "reviewed_inputs": {
+            "statutory": true,
+            "act_outside_division": false,
+            "other_commonwealth": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "provision_exists": true,
+            "provision_source": false
+          },
+          "reviewed_inputs": {
+            "statutory": true,
+            "act_outside_division": false,
+            "other_commonwealth": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "provision_exists": false,
+            "provision_source": true
+          },
+          "reviewed_inputs": {
+            "statutory": true,
+            "act_outside_division": false,
+            "other_commonwealth": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "provision_exists": true,
+            "provision_source": true
+          },
+          "reviewed_inputs": {
+            "statutory": true,
+            "act_outside_division": true,
+            "other_commonwealth": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_income_deductions/tax-6-23.json",
+      "candidate_sha256": "be6abb9b6cd633d09320204d4ca0df558159b1deb9bf8e58674d5ca6e044b767",
+      "reviewed_rules": {
+        "tax_s6_23_nane": "cbc58f1ad2b01572327de5cf067cc51e28560c5e8511b5a3f472eebe4b23696e"
+      },
+      "reference_formula": {
+        "var": "tax_s6_23_nane"
+      },
+      "reference_variables": [
+        "tax_s6_23_nane"
+      ],
+      "findings": "The draft requires both ordinary and statutory income; the source permits either.",
+      "assumptions": "The provision is Commonwealth law when the provision flag is true.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "is_ordinary_income": true,
+            "is_statutory_income": false,
+            "is_not_assessable_income": true,
+            "is_not_exempt_income": true,
+            "is_provision_of_act_or_commonwealth_law": true
+          },
+          "reviewed_inputs": {
+            "ordinary": true,
+            "statutory": false,
+            "law_states_not_assessable": true,
+            "law_states_not_exempt": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "is_ordinary_income": false,
+            "is_statutory_income": true,
+            "is_not_assessable_income": true,
+            "is_not_exempt_income": true,
+            "is_provision_of_act_or_commonwealth_law": true
+          },
+          "reviewed_inputs": {
+            "ordinary": false,
+            "statutory": true,
+            "law_states_not_assessable": true,
+            "law_states_not_exempt": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "is_ordinary_income": true,
+            "is_statutory_income": true,
+            "is_not_assessable_income": true,
+            "is_not_exempt_income": true,
+            "is_provision_of_act_or_commonwealth_law": true
+          },
+          "reviewed_inputs": {
+            "ordinary": true,
+            "statutory": true,
+            "law_states_not_assessable": true,
+            "law_states_not_exempt": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "is_ordinary_income": false,
+            "is_statutory_income": false,
+            "is_not_assessable_income": true,
+            "is_not_exempt_income": true,
+            "is_provision_of_act_or_commonwealth_law": true
+          },
+          "reviewed_inputs": {
+            "ordinary": false,
+            "statutory": false,
+            "law_states_not_assessable": true,
+            "law_states_not_exempt": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_income_deductions/tax-6-25-2.json",
+      "candidate_sha256": "57415eaea227020f66728525cc4de7dedffab341e387403b61a6b4f7e7086218",
+      "reviewed_rules": {
+        "tax_s6_25_priority": "8fd249912f75be54ab7ada10150cb6a10dc5fb2ba8a993b3ffec08719de28a25"
+      },
+      "reference_formula": {
+        "var": "tax_s6_25_priority"
+      },
+      "reference_variables": [
+        "tax_s6_25_priority"
+      ],
+      "findings": "The draft omits the requirement that the competing provision be outside the Part.",
+      "assumptions": "The draft input records only absence of contrary intention.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "contrary_intention_does_not_appear": true
+          },
+          "reviewed_inputs": {
+            "outside_part_rule": true,
+            "contrary_intention": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "contrary_intention_does_not_appear": true
+          },
+          "reviewed_inputs": {
+            "outside_part_rule": false,
+            "contrary_intention": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "contrary_intention_does_not_appear": false
+          },
+          "reviewed_inputs": {
+            "outside_part_rule": true,
+            "contrary_intention": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_income_deductions/tax-26-25-1.json",
+      "candidate_sha256": "0a711d09a85bda1a4cbe595ac03812c969bb2481adab86533a7dd2f9f1365602",
+      "reviewed_rules": {
+        "tax_s26_25_withholding": "d121fc55ad1de31c61244b087dde602b08a3f247912b13479acab08015be3dcf"
+      },
+      "reference_formula": {
+        "var": "tax_s26_25_withholding"
+      },
+      "reference_variables": [
+        "tax_s26_25_withholding"
+      ],
+      "findings": "The draft matches the withholding-failure alternatives before the restoration rule.",
+      "assumptions": "The payment is interest or a royalty within the referenced definitions.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "withhold_required": true,
+            "withhold_failed": true,
+            "comply_section_16_70_failed": false
+          },
+          "reviewed_inputs": {
+            "interest_or_royalty": true,
+            "withholding_required": true,
+            "failed_withhold": true,
+            "failed_remit": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "withhold_required": true,
+            "withhold_failed": false,
+            "comply_section_16_70_failed": true
+          },
+          "reviewed_inputs": {
+            "interest_or_royalty": true,
+            "withholding_required": true,
+            "failed_withhold": false,
+            "failed_remit": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "withhold_required": false,
+            "withhold_failed": true,
+            "comply_section_16_70_failed": false
+          },
+          "reviewed_inputs": {
+            "interest_or_royalty": true,
+            "withholding_required": false,
+            "failed_withhold": true,
+            "failed_remit": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "withhold_required": true,
+            "withhold_failed": false,
+            "comply_section_16_70_failed": false
+          },
+          "reviewed_inputs": {
+            "interest_or_royalty": true,
+            "withholding_required": true,
+            "failed_withhold": false,
+            "failed_remit": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_income_deductions/tax-26-40.json",
+      "candidate_sha256": "bcb9bb24ec619daaee998813348dde46e55efc34c7f35352715e4b84886ec415",
+      "reviewed_rules": {
+        "tax_s26_40_family": "33091b97a054270296fd8cd38f32b88401ee9a415bae64a8453e21f2c867bca1"
+      },
+      "reference_formula": {
+        "var": "tax_s26_40_family"
+      },
+      "reference_variables": [
+        "tax_s26_40_family"
+      ],
+      "findings": "The draft combines the spouse and child routes with AND, omitting the alternative routes.",
+      "assumptions": "The expenditure is for maintenance. Spouse and child flags refer to the recipient.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "spouse_not_permanently_separate": true,
+            "child_under_16": false
+          },
+          "reviewed_inputs": {
+            "maintenance": true,
+            "spouse": true,
+            "permanently_separate": false,
+            "child": false,
+            "under_sixteen": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "spouse_not_permanently_separate": false,
+            "child_under_16": true
+          },
+          "reviewed_inputs": {
+            "maintenance": true,
+            "spouse": false,
+            "permanently_separate": false,
+            "child": true,
+            "under_sixteen": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "spouse_not_permanently_separate": false,
+            "child_under_16": false
+          },
+          "reviewed_inputs": {
+            "maintenance": true,
+            "spouse": false,
+            "permanently_separate": false,
+            "child": false,
+            "under_sixteen": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_income_deductions/tax-26-54-1.json",
+      "candidate_sha256": "82368edcd4cd2b53a45d9d528da1dc3c5b97dac43ebe733d135dad89b5e8daa8",
+      "reviewed_rules": {
+        "tax_s26_54_bar": "d0f2ce9388bd2824926510317d083ff953c292ad639818d02035578301c1bbc7"
+      },
+      "reference_formula": {
+        "var": "tax_s26_54_bar"
+      },
+      "reference_variables": [
+        "tax_s26_54_bar"
+      ],
+      "findings": "The draft omits the direct relationship to or furtherance of a physical element of the offence.",
+      "assumptions": "The conviction concerns an Australian-law offence. The connection flag supplies the physical-element test.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "convicted_of_offence": true,
+            "offence_prosecutable_on_indictment": true
+          },
+          "reviewed_inputs": {
+            "direct_offence_connection": true,
+            "convicted": true,
+            "indictable_possible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "convicted_of_offence": true,
+            "offence_prosecutable_on_indictment": true
+          },
+          "reviewed_inputs": {
+            "direct_offence_connection": false,
+            "convicted": true,
+            "indictable_possible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "convicted_of_offence": false,
+            "offence_prosecutable_on_indictment": true
+          },
+          "reviewed_inputs": {
+            "direct_offence_connection": true,
+            "convicted": false,
+            "indictable_possible": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "convicted_of_offence": true,
+            "offence_prosecutable_on_indictment": false
+          },
+          "reviewed_inputs": {
+            "direct_offence_connection": true,
+            "convicted": true,
+            "indictable_possible": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/tax_income_deductions_retry/tax-26-35-3.json",
+      "candidate_sha256": "24217943a382dc9a6df46c24720e6ec58baf9b6633ee476bee416339d30f3b6d",
+      "reviewed_rules": {
+        "tax_s26_35_partnership_related": "da44f0d53b1a0bb5bbd67152fc91506b1ffdaf9386931b7365d96faa68b82422"
+      },
+      "reference_formula": {
+        "var": "tax_s26_35_partnership_related"
+      },
+      "reference_variables": [
+        "tax_s26_35_partnership_related"
+      ],
+      "findings": "The draft matches the partner exclusion when a listed relationship is present. It does not test the list.",
+      "assumptions": "The taxpayer is a partnership and the entity satisfies a listed relationship.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "is_partner": false
+          },
+          "reviewed_inputs": {
+            "partner_itself": false,
+            "listed_relationship": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "is_partner": true
+          },
+          "reviewed_inputs": {
+            "partner_itself": true,
+            "listed_relationship": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ]
+}

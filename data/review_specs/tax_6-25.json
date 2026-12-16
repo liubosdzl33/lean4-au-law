@@ -1,0 +1,76 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "6-25",
+  "provision_key": "v3:348548fcad3f095b769a859835382314bffb24407a3f7bff2bf0076246f509b0",
+  "provision_sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "6-25": {
+      "start": 0,
+      "end": 669,
+      "sha256": "4d951bb3dd3f24e284d8b173ec1422a2f7322c8c06a24df13cf3df9fcfa87031"
+    },
+    "6-25(1)": {
+      "start": 63,
+      "end": 389,
+      "sha256": "ef39f37e43bb7da78b6fae8cd3512c16c8e15aabb2826d58e951bde5b344dfe2"
+    },
+    "6-25(2)": {
+      "start": 390,
+      "end": 669,
+      "sha256": "bf54006682bc4e0d2c5640b57e3b3989f6cff045b6ed4944e8eb9ce24b28a81b"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s6_25_single_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "same_amount",
+        "multiple_inclusion_rules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "same_amount"
+          },
+          {
+            "var": "multiple_inclusion_rules"
+          }
+        ]
+      },
+      "review_note": "An amount included by multiple rules is included only once in one income year and not again in another.",
+      "passage_ids": [
+        "6-25(1)"
+      ]
+    },
+    {
+      "id": "tax_s6_25_priority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "outside_part_rule",
+        "contrary_intention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outside_part_rule"
+          },
+          {
+            "not": {
+              "var": "contrary_intention"
+            }
+          }
+        ]
+      },
+      "review_note": "Outside-Part provisions prevail over ordinary-income rules unless a contrary intention appears.",
+      "passage_ids": [
+        "6-25(2)"
+      ]
+    }
+  ]
+}

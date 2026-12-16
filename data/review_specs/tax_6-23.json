@@ -1,0 +1,53 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "6-23",
+  "provision_key": "v3:93cdaf91af75c5f794da4930c90ec75d3044793bc3a14daf5cfdc36744c4b529",
+  "provision_sha256": "a741c634343ef811afdb9da4d4ae37caa2ed0579d68be7e88e97dee2b2b714d6",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "6-23": {
+      "start": 0,
+      "end": 513,
+      "sha256": "a741c634343ef811afdb9da4d4ae37caa2ed0579d68be7e88e97dee2b2b714d6"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s6_23_nane",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ordinary",
+        "statutory",
+        "law_states_not_assessable",
+        "law_states_not_exempt"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ordinary"
+              },
+              {
+                "var": "statutory"
+              }
+            ]
+          },
+          {
+            "var": "law_states_not_assessable"
+          },
+          {
+            "var": "law_states_not_exempt"
+          }
+        ]
+      },
+      "review_note": "Ordinary or statutory income is non-assessable non-exempt if Commonwealth law states both exclusions.",
+      "passage_ids": [
+        "6-23"
+      ]
+    }
+  ]
+}

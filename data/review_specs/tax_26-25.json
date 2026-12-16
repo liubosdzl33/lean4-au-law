@@ -1,0 +1,122 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-25",
+  "provision_key": "v3:366a03a7bb30c5a6221b44ed5e9f237730bf60c1d57dcd6cbc9b3575924ebc43",
+  "provision_sha256": "325aa7a62b4a977c7e55ae05b92e68308cdc4a78f8e1596ae197cb393022fca4",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-25": {
+      "start": 0,
+      "end": 1308,
+      "sha256": "325aa7a62b4a977c7e55ae05b92e68308cdc4a78f8e1596ae197cb393022fca4"
+    },
+    "26-25(1)": {
+      "start": 28,
+      "end": 498,
+      "sha256": "a0c901495ebf1c4dff6217fe829924b84beffacbe3db77172635d3207eb19272"
+    },
+    "26-25(2)": {
+      "start": 499,
+      "end": 975,
+      "sha256": "e90aa4260620b4948188ab66c364e8f807430abecc232c95b11c68d8c28000e0"
+    },
+    "26-25(3)": {
+      "start": 976,
+      "end": 1308,
+      "sha256": "18d24157aef5543a581599455c8540c660b1b9b0ddb674662ee607a45730c2cb"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_25_withholding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "interest_or_royalty",
+        "withholding_required",
+        "failed_withhold",
+        "failed_remit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interest_or_royalty"
+          },
+          {
+            "var": "withholding_required"
+          },
+          {
+            "or": [
+              {
+                "var": "failed_withhold"
+              },
+              {
+                "var": "failed_remit"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Required withholding or remittance failure prevents deduction, subject to subsection 3.",
+      "passage_ids": [
+        "26-25(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_25_noncash",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "interest_or_royalty",
+        "noncash",
+        "payment_required",
+        "failed_payment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interest_or_royalty"
+          },
+          {
+            "var": "noncash"
+          },
+          {
+            "var": "payment_required"
+          },
+          {
+            "var": "failed_payment"
+          }
+        ]
+      },
+      "review_note": "Non-cash interest or royalty is denied when the required advance payment is not made.",
+      "passage_ids": [
+        "26-25(2)"
+      ]
+    },
+    {
+      "id": "tax_s26_25_restored",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "otherwise_deductible",
+        "withholding_tax_paid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_deductible"
+          },
+          {
+            "var": "withholding_tax_paid"
+          }
+        ]
+      },
+      "review_note": "Payment of withholding tax restores an otherwise available deduction for the income year.",
+      "passage_ids": [
+        "26-25(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-54",
+  "provision_key": "v3:89776e8b9ab0dedbfe9ffacf5659f90dd37e58297e44012506a59aad311082a0",
+  "provision_sha256": "492079fd088fe37c83220d63cb6d1ee96fa697364c14d12b2474e565b680dfc2",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-54": {
+      "start": 0,
+      "end": 602,
+      "sha256": "492079fd088fe37c83220d63cb6d1ee96fa697364c14d12b2474e565b680dfc2"
+    },
+    "26-54(1)": {
+      "start": 51,
+      "end": 352,
+      "sha256": "e2ac3861b51ec548d6efad00786b291d9fe67a3afabd655516b06a8a62dc4e42"
+    },
+    "26-54(2)": {
+      "start": 353,
+      "end": 602,
+      "sha256": "1f0b1d84f0325fe2484a8045a3c56abf04608232c1f123bce495880465d2931f"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_54_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "direct_offence_connection",
+        "convicted",
+        "indictable_possible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "direct_offence_connection"
+          },
+          {
+            "var": "convicted"
+          },
+          {
+            "var": "indictable_possible"
+          }
+        ]
+      },
+      "review_note": "A loss or outgoing directly related to or furthering a physical element of an Australian-law offence is denied if convicted and the offence was or could be prosecuted on indictment.",
+      "passage_ids": [
+        "26-54(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_54_amendment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "giving_effect_1",
+        "within_four_years"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "giving_effect_1"
+          },
+          {
+            "var": "within_four_years"
+          }
+        ]
+      },
+      "review_note": "The Commissioner may amend within four years after conviction to give effect to subsection 1 despite section 170.",
+      "passage_ids": [
+        "26-54(2)"
+      ]
+    }
+  ]
+}

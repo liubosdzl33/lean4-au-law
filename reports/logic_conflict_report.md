@@ -1,24 +1,33 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the company execution review
+**Prepared:** 16 December 2026, after the income tax review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,623 source-reviewed
-Commonwealth rule records across 416 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,664 source-reviewed
+Commonwealth rule records across 432 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,492 Boolean truth tables. Lean's kernel checks 1,491
-exhaustive tables over 74,480 rows. The 15-input Migration Act section 46
+The generator checks 1,533 Boolean truth tables. Lean's kernel checks 1,532
+exhaustive tables over 74,802 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 16,405 public theorem declarations were audited.
-Together the tables cover 107,248 assignments. Each table has at least one
+The build passed and 16,802 public theorem declarations were audited.
+Together the tables cover 107,570 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+The income tax checks distinguish statutory exemption sources, exclude
+non-assessable non-exempt income from exempt income, and prevent repeat
+inclusion of the same amount. Deduction screens cover withholding restoration,
+leave payments, related entities and selected restrictions. The tests found
+no conflict in these modeled combinations. The
+[local draft comparisons](tax_income_deductions_comparisons.json) identify
+omitted alternatives and conditions. Legal classifications and reasonable
+amounts remain supplied inputs.
+
 Corporations Act sections 117–132 check registration, execution and
 assumptions. The proofs distinguish actual officer combinations from apparent
 execution and show that knowledge or suspicion bars an assumption. The

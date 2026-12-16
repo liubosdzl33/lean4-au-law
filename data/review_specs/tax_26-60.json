@@ -1,0 +1,33 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-60",
+  "provision_key": "v3:688b294e1e06b84ebde4242f48f4ecfa35e36c4dfd7dec9903eeb8bd29dbdb4f",
+  "provision_sha256": "1ca45cfd32243d5496e55c4c6d37a9243825bd632b48ec9309dc495ee2245b51",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-60": {
+      "start": 0,
+      "end": 428,
+      "sha256": "1ca45cfd32243d5496e55c4c6d37a9243825bd632b48ec9309dc495ee2245b51"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_60_surcharge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "surcharge_under_either_act"
+      ],
+      "formula": {
+        "var": "surcharge_under_either_act"
+      },
+      "review_note": "A superannuation contributions surcharge under either specified surcharge Act is not deductible.",
+      "passage_ids": [
+        "26-60"
+      ]
+    }
+  ]
+}

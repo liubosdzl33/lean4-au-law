@@ -1,0 +1,67 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-40",
+  "provision_key": "v3:c5d5c73fabea1c8138b7e3825ceca6f816a060aaf74070d639966e6ac2eb474e",
+  "provision_sha256": "ad610055cad22dfd846895a6d1982c5ec47820768035efa5848e59c2318276ef",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-40": {
+      "start": 0,
+      "end": 407,
+      "sha256": "ad610055cad22dfd846895a6d1982c5ec47820768035efa5848e59c2318276ef"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_40_family",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "maintenance",
+        "spouse",
+        "permanently_separate",
+        "child",
+        "under_sixteen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenance"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "spouse"
+                  },
+                  {
+                    "not": {
+                      "var": "permanently_separate"
+                    }
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "child"
+                  },
+                  {
+                    "var": "under_sixteen"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Maintenance of a spouse other than one permanently living separately, or a child under 16, is not deductible.",
+      "passage_ids": [
+        "26-40"
+      ]
+    }
+  ]
+}

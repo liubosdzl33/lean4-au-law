@@ -1,0 +1,155 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "4-10",
+  "provision_key": "v3:cdd64e3b2e648f5254bfc3df2956914c2f70068ecd7b612db0e2bf40758e6069",
+  "provision_sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "4-10": {
+      "start": 0,
+      "end": 2237,
+      "sha256": "ef3591407cf5cbc94ed8d34732738c4a184ce4382070709b61eeead6afc5c0c8"
+    },
+    "4-10(1)": {
+      "start": 56,
+      "end": 110,
+      "sha256": "af84cac5ed1d9f46835cf87c90a0eda152a48435ca57ad84c0bac83a7ec7cc28"
+    },
+    "4-10(2)": {
+      "start": 111,
+      "end": 894,
+      "sha256": "4026555d06055e479e39b5fdd1251c8f956723889b59b4dd3296ebf1b72e059a"
+    },
+    "4-10(3)": {
+      "start": 895,
+      "end": 2051,
+      "sha256": "eaf25b5f40955ceeebcc183bff0039568f79ab215431f8eed9624360fc4bf4ac"
+    },
+    "4-10(4)": {
+      "start": 2052,
+      "end": 2237,
+      "sha256": "04e087f01a569c72ca3ab0268a990aa724322fbd8cc7403c12707a742863cbcf"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s4_10_company_year",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "company",
+        "ordinary_accounting_period",
+        "previous_financial_year"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "ordinary_accounting_period"
+          },
+          {
+            "var": "previous_financial_year"
+          }
+        ]
+      },
+      "review_note": "For a company without a substituted accounting period, the income year is the previous financial year.",
+      "passage_ids": [
+        "4-10(2)"
+      ]
+    },
+    {
+      "id": "tax_s4_10_substituted_year",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "different_accounting_period",
+        "company",
+        "previous_period",
+        "current_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "different_accounting_period"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "company"
+                  },
+                  {
+                    "var": "previous_period"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "company"
+                    }
+                  },
+                  {
+                    "var": "current_period"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a different accounting period, a company uses the previous period and other taxpayers use each such period.",
+      "passage_ids": [
+        "4-10(2)"
+      ]
+    },
+    {
+      "id": "tax_s4_10_method",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "taxable_income",
+        "basic_liability",
+        "offsets"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "taxable_income"
+          },
+          {
+            "var": "basic_liability"
+          },
+          {
+            "var": "offsets"
+          }
+        ]
+      },
+      "review_note": "The method determines taxable income, basic liability using applicable rates and special provisions, then offsets.",
+      "passage_ids": [
+        "4-10(3)"
+      ]
+    },
+    {
+      "id": "tax_s4_10_other_basis",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "other_basis_applies"
+      ],
+      "formula": {
+        "var": "other_basis_applies"
+      },
+      "review_note": "Some entities or portions of tax use another basis under section 9-5.",
+      "passage_ids": [
+        "4-10(4)"
+      ]
+    }
+  ]
+}

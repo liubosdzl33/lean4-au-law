@@ -1,0 +1,126 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:48:50.409321+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "26-25",
+  "provision_key": "v3:366a03a7bb30c5a6221b44ed5e9f237730bf60c1d57dcd6cbc9b3575924ebc43",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-25 Interest or royalty",
+  "extractor_version": 5,
+  "provision_sha256": "325aa7a62b4a977c7e55ae05b92e68308cdc4a78f8e1596ae197cb393022fca4",
+  "focus": "1",
+  "focus_span": {
+    "start": 28,
+    "end": 499,
+    "sha256": "39bb267394a75e0bca6d1e97ee5942fe198ae903ddd0f5b7f37e5d632ab28a3f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a deduction for interest or royalties barred for withholding failures?",
+  "usage": {
+    "elapsed_ms": 2547.08,
+    "prompt_tokens": 441,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 257,
+    "load_duration_ns": 127597466
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2774.55,
+        "prompt_tokens": 422,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 269,
+        "load_duration_ns": 134707992
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2547.08,
+        "prompt_tokens": 441,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 257,
+        "load_duration_ns": 127597466
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "deduction_barred_interest_royalty",
+    "meaning": "true means the deduction is barred for interest or royalties due to withholding failures",
+    "inputs": [
+      "withhold_required",
+      "withhold_failed",
+      "comply_section_16_70_failed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "withhold_required",
+          "value": true
+        },
+        {
+          "input": "withhold_failed",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "withhold_required",
+          "value": true
+        },
+        {
+          "input": "comply_section_16_70_failed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'interest' or 'royalty' under the referenced Acts",
+      "does not model the exact requirements of Subdivision 12-F in Schedule 1 to the Taxation Administration Act 1953",
+      "does not model the exact content of section 16-70 in that Schedule"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "withhold_required"
+          },
+          {
+            "var": "withhold_failed"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "withhold_required"
+          },
+          {
+            "var": "comply_section_16_70_failed"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 28,
+    "end": 180,
+    "sha256": "61de15ac538be114759e6f831ab7fea3db17d998ff91cb42501bf9f842e70796"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

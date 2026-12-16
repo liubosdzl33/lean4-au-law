@@ -1,0 +1,71 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "8-5",
+  "provision_key": "v3:26b0850402c12c237c7d348477eefa9b0106c4ccb89121ebc10b190ad6092913",
+  "provision_sha256": "4ed62c7c3799638ba2fe56b42f67ac019c6f22d64731338efd60271b16e84e66",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "8-5": {
+      "start": 0,
+      "end": 670,
+      "sha256": "4ed62c7c3799638ba2fe56b42f67ac019c6f22d64731338efd60271b16e84e66"
+    },
+    "8-5(1)": {
+      "start": 26,
+      "end": 162,
+      "sha256": "a4ad6d179f22c2448e8da446cb0f0d541568ab36c16d6faf9ecc71736593976a"
+    },
+    "8-5(2)": {
+      "start": 163,
+      "end": 300,
+      "sha256": "4d36a22d725f93945a24cf941bdbf3d59150a431a82bbc512e9796b2f7166e45"
+    },
+    "8-5(3)": {
+      "start": 301,
+      "end": 670,
+      "sha256": "4d0fbd1704c598532b6adaafba410d5f2e7e83ad4605fd3be72cb62cf129da7f"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s8_5_specific",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "outside_division_allows"
+      ],
+      "formula": {
+        "var": "outside_division_allows"
+      },
+      "review_note": "A provision outside Division 8 may allow a specific deduction.",
+      "passage_ids": [
+        "8-5(1)"
+      ]
+    },
+    {
+      "id": "tax_s8_5_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "otherwise_deductible",
+        "prevention_or_limit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_deductible"
+          },
+          {
+            "var": "prevention_or_limit"
+          }
+        ]
+      },
+      "review_note": "Other provisions can prevent or limit an otherwise available deduction.",
+      "passage_ids": [
+        "8-5(2)"
+      ]
+    }
+  ]
+}

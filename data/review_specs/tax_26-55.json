@@ -1,0 +1,76 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-55",
+  "provision_key": "v3:ade58fe2571af4478a6df993148b6650b263a6f053fbbd9c00f064a5f1a3f06e",
+  "provision_sha256": "d8892396ec2a9a4f85dc9ae6cc7eaf9f270e31c1b70cfcc528c7b6dce8319a31",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-55": {
+      "start": 0,
+      "end": 1001,
+      "sha256": "d8892396ec2a9a4f85dc9ae6cc7eaf9f270e31c1b70cfcc528c7b6dce8319a31"
+    },
+    "26-55(1)": {
+      "start": 28,
+      "end": 668,
+      "sha256": "f27ce893d2276ee8a97acb2cae0614fd8d296f08787eccb153b72116118a6ae1"
+    },
+    "26-55(2)": {
+      "start": 669,
+      "end": 1001,
+      "sha256": "c0db0ae717c9108ba6f74407bbba2e447284267e84712d2ffce2dc000bbac9cf"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_55_pool",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listed_deduction",
+        "also_deductible_elsewhere"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed_deduction"
+          },
+          {
+            "not": {
+              "var": "also_deductible_elsewhere"
+            }
+          }
+        ]
+      },
+      "review_note": "The capped pool includes listed deductions except amounts otherwise deductible under another provision apart from section 8-10.",
+      "passage_ids": [
+        "26-55(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_55_excluded_from_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "tax_loss",
+        "farm_management_deposit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tax_loss"
+          },
+          {
+            "var": "farm_management_deposit"
+          }
+        ]
+      },
+      "review_note": "Tax losses and deductions under section 393-5 for farm management deposits are excluded from the deduction subtotal used to calculate the limit.",
+      "passage_ids": [
+        "26-55(2)"
+      ]
+    }
+  ]
+}

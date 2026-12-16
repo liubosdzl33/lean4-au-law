@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:49:23.476280+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "26-40",
+  "provision_key": "v3:c5d5c73fabea1c8138b7e3825ceca6f816a060aaf74070d639966e6ac2eb474e",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-40 Maintaining your family",
+  "extractor_version": 5,
+  "provision_sha256": "ad610055cad22dfd846895a6d1982c5ec47820768035efa5848e59c2318276ef",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 407,
+    "sha256": "ad610055cad22dfd846895a6d1982c5ec47820768035efa5848e59c2318276ef"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is family maintenance expenditure denied?",
+  "usage": {
+    "elapsed_ms": 2116.51,
+    "prompt_tokens": 386,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 196,
+    "load_duration_ns": 137200487
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2116.51,
+        "prompt_tokens": 386,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 196,
+        "load_duration_ns": 137200487
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "family_maintenance_denied",
+    "meaning": "true means the expenditure is explicitly excluded from deduction under section 26-40 of the Income Tax Assessment Act 1997",
+    "inputs": [
+      "spouse_not_permanently_separate",
+      "child_under_16"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "spouse_not_permanently_separate",
+          "value": true
+        },
+        {
+          "input": "child_under_16",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the exception for a spouse permanently living separately",
+      "does not model the context of the expenditure (e.g., whether it is for work performed)",
+      "does not model the full legal reasoning beyond the literal conditions"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "spouse_not_permanently_separate"
+      },
+      {
+        "var": "child_under_16"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 193,
+    "end": 232,
+    "sha256": "4c25f95a78c53fd10cae7f0a5332b44d63f2756d8379562ecacb1fe48bb94d3d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

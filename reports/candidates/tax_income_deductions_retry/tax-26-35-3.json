@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:50:09.731356+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "26-35",
+  "provision_key": "v3:b03b18bf5877dde6f3222bee5787e032949e2ef97b7a38454c34da114fc36019",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-35 Reducing deductions for amounts paid to related entities",
+  "extractor_version": 5,
+  "provision_sha256": "4494a38e16d3c0df94a1adf4b9b6d20ccf56ff5d036e3f39e712d2aafe26cb58",
+  "focus": "3",
+  "focus_span": {
+    "start": 773,
+    "end": 1668,
+    "sha256": "43379c617d1b81176541787ca9bda34a76f1a0373e035054da9fb966df2e6ef2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Check only the exclusion of a partner from related entities. Use short input names.",
+  "usage": {
+    "elapsed_ms": 1602.81,
+    "prompt_tokens": 544,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 129697678
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1489.25,
+        "prompt_tokens": 524,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 124,
+        "load_duration_ns": 127456247
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1602.81,
+        "prompt_tokens": 544,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 129697678
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exclude_partner_from_related_entities",
+    "meaning": "true means the partner is not considered a related entity under subsection 3",
+    "inputs": [
+      "is_partner"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_partner",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L9",
+    "limitations": [
+      "does not model the definition of 'relative' or 'private company' for legal accuracy",
+      "does not model the full list of related entities as defined in subsection 3",
+      "does not model the condition for 'amount as income' from L10"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "is_partner"
+    }
+  },
+  "evidence_span": {
+    "start": 1514,
+    "end": 1593,
+    "sha256": "b3d762500cdc36f344c4412dafd2b88a25840927abbd7396e3922db697d36e96"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

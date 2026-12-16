@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "tax-6-20-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:269e4a48d132414fb43409055afc265c881c188103bc107cfdacc5a3a91120ef",
+      "focus": "3",
+      "task": "When is statutory income exempt?"
+    },
+    {
+      "name": "tax-6-23",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:93cdaf91af75c5f794da4930c90ec75d3044793bc3a14daf5cfdc36744c4b529",
+      "focus": "",
+      "task": "When is ordinary or statutory income non-assessable non-exempt?"
+    },
+    {
+      "name": "tax-6-25-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:348548fcad3f095b769a859835382314bffb24407a3f7bff2bf0076246f509b0",
+      "focus": "2",
+      "task": "When do outside-Part rules prevail over ordinary income rules?"
+    },
+    {
+      "name": "tax-26-25-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:366a03a7bb30c5a6221b44ed5e9f237730bf60c1d57dcd6cbc9b3575924ebc43",
+      "focus": "1",
+      "task": "When is a deduction for interest or royalties barred for withholding failures?"
+    },
+    {
+      "name": "tax-26-30-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+      "focus": "2",
+      "task": "When does substantial employee duty remove the relative travel restriction?"
+    },
+    {
+      "name": "tax-26-35-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b03b18bf5877dde6f3222bee5787e032949e2ef97b7a38454c34da114fc36019",
+      "focus": "3",
+      "task": "When is an entity related to a partnership?"
+    },
+    {
+      "name": "tax-26-40",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:c5d5c73fabea1c8138b7e3825ceca6f816a060aaf74070d639966e6ac2eb474e",
+      "focus": "",
+      "task": "When is family maintenance expenditure denied?"
+    },
+    {
+      "name": "tax-26-54-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:89776e8b9ab0dedbfe9ffacf5659f90dd37e58297e44012506a59aad311082a0",
+      "focus": "1",
+      "task": "When is expenditure related to an offence denied?"
+    }
+  ]
+}

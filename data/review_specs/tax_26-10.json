@@ -1,0 +1,98 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-10",
+  "provision_key": "v3:e522f1e0d350f5675593ef0e4ba01a1a3274c3ac3f710d11be9078de6204295a",
+  "provision_sha256": "115ef4c2aba581fb3df56b41319cfba177895267c60282b8405a65ca5e80816a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-10": {
+      "start": 0,
+      "end": 1543,
+      "sha256": "115ef4c2aba581fb3df56b41319cfba177895267c60282b8405a65ca5e80816a"
+    },
+    "26-10(1)": {
+      "start": 23,
+      "end": 410,
+      "sha256": "2ca59084ff72aa8c9746196bcd92da42dbf6f0c9ae351be0846c19bb76b5bf9a"
+    },
+    "26-10(2)": {
+      "start": 411,
+      "end": 1543,
+      "sha256": "5595b9ea524a4fa2d77831f8d2d6b6b63907e1ec7b60d252bca888cbaeaa07cc"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_10_paid_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "paid_in_year",
+        "individual",
+        "deceased_dependant_or_representative",
+        "accrued_transfer_in_year"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "paid_in_year"
+              },
+              {
+                "or": [
+                  {
+                    "var": "individual"
+                  },
+                  {
+                    "var": "deceased_dependant_or_representative"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "accrued_transfer_in_year"
+          }
+        ]
+      },
+      "review_note": "Leave outgoings require payment to the individual or qualifying recipient in the year, or an accrued leave transfer payment in the year.",
+      "passage_ids": [
+        "26-10(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_10_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "leave_accrued_while_required",
+        "payer_stops",
+        "recipient_starts",
+        "under_australian_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leave_accrued_while_required"
+          },
+          {
+            "var": "payer_stops"
+          },
+          {
+            "var": "recipient_starts"
+          },
+          {
+            "var": "under_australian_instrument"
+          }
+        ]
+      },
+      "review_note": "An accrued leave transfer payment requires qualifying accrual, the payer ceasing and recipient beginning liability, and an Australian law or industrial instrument basis. About-to-stop/start also qualifies.",
+      "passage_ids": [
+        "26-10(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:49:30.231869+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "26-54",
+  "provision_key": "v3:89776e8b9ab0dedbfe9ffacf5659f90dd37e58297e44012506a59aad311082a0",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 26 — Some amounts you cannot deduct, or cannot deduct in full / Operative provisions / section 26-54 Expenditure relating to illegal activities",
+  "extractor_version": 5,
+  "provision_sha256": "492079fd088fe37c83220d63cb6d1ee96fa697364c14d12b2474e565b680dfc2",
+  "focus": "1",
+  "focus_span": {
+    "start": 51,
+    "end": 353,
+    "sha256": "5ec67db0951da62b341c4a208c9e184908b0e7c23129b90d4405233c1ebe1447"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is expenditure related to an offence denied?",
+  "usage": {
+    "elapsed_ms": 2112.85,
+    "prompt_tokens": 344,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 199,
+    "load_duration_ns": 131178325
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2112.85,
+        "prompt_tokens": 344,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 199,
+        "load_duration_ns": 131178325
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "expenditure_denied",
+    "meaning": "true means the expenditure is related to an offence against Australian law of which the taxpayer has been convicted, and the offence was, or could have been, prosecuted on indictment",
+    "inputs": [
+      "convicted_of_offence",
+      "offence_prosecutable_on_indictment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "convicted_of_offence",
+          "value": true
+        },
+        {
+          "input": "offence_prosecutable_on_indictment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific nature of the expenditure",
+      "does not model the legal definition of 'physical element of an offence'",
+      "does not model the legal determination of 'prosecuted on indictment'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "convicted_of_offence"
+      },
+      {
+        "var": "offence_prosecutable_on_indictment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 51,
+    "end": 352,
+    "sha256": "e2ac3861b51ec548d6efad00786b291d9fe67a3afabd655516b06a8a62dc4e42"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

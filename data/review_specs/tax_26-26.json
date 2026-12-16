@@ -1,0 +1,86 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-26",
+  "provision_key": "v3:b485b39adb5f89aa3af005e923a160265c00e1508762f19fa97a024f545ffd4a",
+  "provision_sha256": "c753d03c3f570732a210b48ca4e395ac76eff6cc5b66f87bb2651162c9017d99",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-26": {
+      "start": 0,
+      "end": 320,
+      "sha256": "c753d03c3f570732a210b48ca4e395ac76eff6cc5b66f87bb2651162c9017d99"
+    },
+    "26-26(1)": {
+      "start": 48,
+      "end": 194,
+      "sha256": "28d85242553c2061606131d3caf47d57e1ef76061c7aa7844d5a1971ce7db670"
+    },
+    "26-26(2)": {
+      "start": 195,
+      "end": 320,
+      "sha256": "c39c87ac07ef2a3f4cc83f8982202d82619ae0b6ad8610b19de4e827d1790e69"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_26_nonshare",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "company",
+        "nonshare_distribution",
+        "accrued_nonshare_return"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "or": [
+              {
+                "var": "nonshare_distribution"
+              },
+              {
+                "var": "accrued_nonshare_return"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A company cannot deduct a non-share distribution or accrued non-share equity return.",
+      "passage_ids": [
+        "26-26(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_26_dividend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "company",
+        "dividend_on_equity",
+        "general_deduction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "dividend_on_equity"
+          },
+          {
+            "var": "general_deduction"
+          }
+        ]
+      },
+      "review_note": "A company cannot deduct a dividend on its equity as a general deduction.",
+      "passage_ids": [
+        "26-26(2)"
+      ]
+    }
+  ]
+}

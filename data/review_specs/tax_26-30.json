@@ -1,0 +1,198 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "26-30",
+  "provision_key": "v3:8e2188376c43a26855e48331b10f8c220ee8ce6b28c84a6b6e07b991fcfd99f0",
+  "provision_sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "26-30": {
+      "start": 0,
+      "end": 2925,
+      "sha256": "ad25fcbe87a7fb633f9c56db514b4c991e591a50f2f0cc6e8727506057c28b3f"
+    },
+    "26-30(1)": {
+      "start": 35,
+      "end": 434,
+      "sha256": "7e2c9eee69d260ee8de03c3334fb1c4d6fed7ef88016173dd4f1b168cd8d005a"
+    },
+    "26-30(2)": {
+      "start": 435,
+      "end": 825,
+      "sha256": "0b87350889b60b8221b4ce14d0fc2cd9d715eb283aafcff3930d65c68dda2a3f"
+    },
+    "26-30(3)": {
+      "start": 826,
+      "end": 992,
+      "sha256": "e7b8087e06b09297d41105e84891e88fe0220049c93bc92972c9a0cbf93470f2"
+    },
+    "26-30(4)": {
+      "start": 993,
+      "end": 1815,
+      "sha256": "74454f8db311a120cb490634af66ce738cdb3db730cacccbbae6ba0f748f8210"
+    },
+    "26-30(5)": {
+      "start": 1816,
+      "end": 2151,
+      "sha256": "88f0c0c3441a7e1a78d8c0e911592695506b41d31002d86c856f97d10844ee04"
+    },
+    "26-30(6)": {
+      "start": 2152,
+      "end": 2925,
+      "sha256": "b2af06b60a77d675d59f024cbe4ebe0c14a312554f1ff4666c3d2d98eb5d5cb0"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_s26_30_travel_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "relative_travel",
+        "employee_duties",
+        "business_assessable",
+        "accompanied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relative_travel"
+          },
+          {
+            "or": [
+              {
+                "var": "employee_duties"
+              },
+              {
+                "var": "business_assessable"
+              }
+            ]
+          },
+          {
+            "var": "accompanied"
+          }
+        ]
+      },
+      "review_note": "Relative travel is denied where the taxpayer travelled on employee duties or assessable-income business and the relative accompanied them.",
+      "passage_ids": [
+        "26-30(1)"
+      ]
+    },
+    {
+      "id": "tax_s26_30_substantial_duties",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "substantial_employee_duties",
+        "would_accompany_without_relationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "substantial_employee_duties"
+          },
+          {
+            "var": "would_accompany_without_relationship"
+          }
+        ]
+      },
+      "review_note": "The relative must perform substantial employee duties and reasonably would have accompanied absent the personal relationship.",
+      "passage_ids": [
+        "26-30(2)"
+      ]
+    },
+    {
+      "id": "tax_s26_30_fringe",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "providing_fringe_benefit"
+      ],
+      "formula": {
+        "var": "providing_fringe_benefit"
+      },
+      "review_note": "The restriction does not stop expenditure in providing a fringe benefit.",
+      "passage_ids": [
+        "26-30(3)"
+      ]
+    },
+    {
+      "id": "tax_s26_30_deemed_employee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "individual_nonemployee",
+        "covered_withholding_payments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual_nonemployee"
+          },
+          {
+            "var": "covered_withholding_payments"
+          }
+        ]
+      },
+      "review_note": "Covered withholding-payment recipients can be treated as employees for this section.",
+      "passage_ids": [
+        "26-30(4)"
+      ]
+    },
+    {
+      "id": "tax_s26_30_deemed_employer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "entity_nonemployer",
+        "pays_covered_withholding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entity_nonemployer"
+          },
+          {
+            "var": "pays_covered_withholding"
+          }
+        ]
+      },
+      "review_note": "An entity paying covered withholding payments can be treated as an employer.",
+      "passage_ids": [
+        "26-30(5)"
+      ]
+    },
+    {
+      "id": "tax_s26_30_religious_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "section_12_47",
+        "religious_practitioner",
+        "religious_institution",
+        "activity_as_member"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_12_47"
+          },
+          {
+            "var": "religious_practitioner"
+          },
+          {
+            "var": "religious_institution"
+          },
+          {
+            "var": "activity_as_member"
+          }
+        ]
+      },
+      "review_note": "The special 12-47 route requires payment by a religious institution to a practitioner for activity as its member.",
+      "passage_ids": [
+        "26-30(6)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:30:43.348068+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "551A",
+  "provision_key": "v3:2ebee02365793de705576c9f721eabe19a673893cdabc0d12e565514c3b73217",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551A When the period of non ‑ payment starts",
+  "extractor_version": 5,
+  "provision_sha256": "07449ef1cb7324acc48f42d2e71e1e4627d43002d3c50c9ab646ea775facdba3",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 622,
+    "sha256": "07449ef1cb7324acc48f42d2e71e1e4627d43002d3c50c9ab646ea775facdba3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when the period of non-payment under section 551 starts, distinguishing the two cases in paragraphs (a) and (b).",
+  "usage": {
+    "elapsed_ms": 2522.74,
+    "prompt_sha256": "efeb27b7ba42ef576aec6afeca0bcaf97444912422a3bb133f948dc0bea51578",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 742,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 141047971
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2980.92,
+        "prompt_sha256": "75548314877001ae9560aa81485ad5206abacefc5a40f34fcf3ef1547d1f60d8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 490,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 267,
+        "load_duration_ns": 143354463
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2522.74,
+        "prompt_sha256": "efeb27b7ba42ef576aec6afeca0bcaf97444912422a3bb133f948dc0bea51578",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 742,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 141047971
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "non_payment_period_start",
+    "meaning": "true means the period of non-payment starts as defined in subsection 551A",
+    "inputs": [
+      "repeated_failure_during_instalment",
+      "earlier_instalment_start",
+      "secretary_aware",
+      "next_instalment_start"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "repeated_failure_during_instalment",
+          "value": true
+        },
+        {
+          "input": "earlier_instalment_start",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "secretary_aware",
+          "value": true
+        },
+        {
+          "input": "next_instalment_start",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4",
+    "limitations": [
+      "does not model the definition of 'repeated failure'",
+      "does not model the definition of 'participation failure instalment period'",
+      "does not model the definition of 'Secretary'",
+      "does not model the definition of 'instalment period'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "repeated_failure_during_instalment"
+          },
+          {
+            "var": "earlier_instalment_start"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "secretary_aware"
+          },
+          {
+            "var": "next_instalment_start"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 548,
+    "sha256": "eb248af43c337921407e6bc15c9900b2102ed7cca969022365ddf8004107b790"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:30:34.945256+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "551",
+  "provision_key": "v3:b3e3cb6ac6f08ca2144e9a86dd57974c076591553d897066030cd8537d700923",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551 Allowance not payable because of repeated failure",
+  "extractor_version": 5,
+  "provision_sha256": "6b37f8928426dbbb66de328c0b74f9b380957fc792cec04bf73586c8f77afb91",
+  "focus": "1",
+  "focus_span": {
+    "start": 62,
+    "end": 454,
+    "sha256": "bab3e200c2c7937026a3fa878727e191690748865e78c9716655822a44a8cf50"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for eight weeks of non-payment under subsection 551(1), accounting for subsections (2) and (3).",
+  "usage": {
+    "elapsed_ms": 3158.71,
+    "prompt_sha256": "d2c18abe0de65836f95968719e4fe3aa7e017be4aae22e80c2116cea0c5336b4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 423,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 130458277
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3158.71,
+        "prompt_sha256": "d2c18abe0de65836f95968719e4fe3aa7e017be4aae22e80c2116cea0c5336b4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 423,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 130458277
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "repeated_failure_non_payment",
+    "meaning": "true means the person has committed a youth allowance participation failure (repeated failure) and had 2 or more earlier failures in the preceding 12 months",
+    "inputs": [
+      "repeated_failure_occurred",
+      "earlier_failures_count",
+      "time_between_failures"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "repeated_failure_occurred",
+          "value": true
+        },
+        {
+          "input": "earlier_failures_count",
+          "value": true
+        },
+        {
+          "input": "time_between_failures",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'youth allowance participation failure'",
+      "does not model the definition of 'reasonable excuse' from subsection (2)",
+      "does not model the conditions under subsection (3)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "repeated_failure_occurred"
+      },
+      {
+        "var": "earlier_failures_count"
+      },
+      {
+        "var": "time_between_failures"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 62,
+    "end": 430,
+    "sha256": "9d06fef42d4a16d8ee45c0c1dcf554c1db7de81475aa25606c0a459ce7e58894"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

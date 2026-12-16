@@ -1,0 +1,113 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/youth_payment/youth-549.json",
+      "reviewed_rule": "ssa_youth_waiting_nonpayment",
+      "variables": [
+        "waiting"
+      ],
+      "candidate_bindings": {
+        "waiting_period_applies": {
+          "var": "waiting"
+        }
+      },
+      "reviewed_bindings": {
+        "qualified_for_youth_allowance": true,
+        "subject_to_waiting_period": {
+          "var": "waiting"
+        }
+      },
+      "assumptions": "Assume the person is qualified. The draft only describes the waiting-period ground."
+    },
+    {
+      "candidate": "reports/candidates/youth_payment/youth-550b.json",
+      "reviewed_rule": "ssa_youth_participation_nonpayment",
+      "variables": [
+        "failure",
+        "required",
+        "noncompliance",
+        "excuse",
+        "other",
+        "repeated"
+      ],
+      "candidate_bindings": {
+        "participation_failure": {
+          "var": "failure"
+        },
+        "secretary_requires_compliance": {
+          "var": "required"
+        },
+        "failure_to_comply": {
+          "var": "noncompliance"
+        }
+      },
+      "reviewed_bindings": {
+        "participation_failure": {
+          "var": "failure"
+        },
+        "required_original_or_substitute_in_period": {
+          "var": "required"
+        },
+        "failed_to_comply": {
+          "var": "noncompliance"
+        },
+        "secretary_satisfied_reasonable_excuse": {
+          "var": "excuse"
+        },
+        "secretary_other_nonapplication": {
+          "var": "other"
+        },
+        "section_551_applies": {
+          "var": "repeated"
+        }
+      },
+      "assumptions": "Assume the required compliance is with the original or substitute requirement in the statutory period. The draft omits subsections (2) and (4)."
+    },
+    {
+      "candidate": "reports/candidates/youth_payment/youth-551.json",
+      "reviewed_rule": "ssa_youth_repeated_nonpayment",
+      "variables": [
+        "failure",
+        "twoPrior",
+        "inWindow",
+        "excluded",
+        "disapply"
+      ],
+      "candidate_bindings": {
+        "repeated_failure_occurred": {
+          "var": "failure"
+        },
+        "earlier_failures_count": {
+          "var": "twoPrior"
+        },
+        "time_between_failures": {
+          "var": "inWindow"
+        }
+      },
+      "reviewed_bindings": {
+        "repeated_participation_failure": {
+          "var": "failure"
+        },
+        "at_least_two_countable_prior_failures": {
+          "and": [
+            {
+              "var": "twoPrior"
+            },
+            {
+              "var": "inWindow"
+            },
+            {
+              "not": {
+                "var": "excluded"
+              }
+            }
+          ]
+        },
+        "secretary_disapplies_repeated_failure": {
+          "var": "disapply"
+        }
+      },
+      "assumptions": "The chosen case has exactly two earlier failures in the window when twoPrior is true. Excluded means at least one of those is disregarded under 551(2). The draft omits subsection (3)."
+    }
+  ]
+}

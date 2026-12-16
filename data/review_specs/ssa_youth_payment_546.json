@@ -1,0 +1,67 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "546",
+  "provision_key": "v3:6ddff7b633f8d8a58f3d0e69d13878b48dd0bb30cc66a3ab42caac3422b0e536",
+  "provision_sha256": "86ead98011447a6b5db1d18a7d740618ad69de89d7bd352f2928871d19200d41",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "546(1)": {
+      "start": 109,
+      "end": 973,
+      "sha256": "8f64e1fd121abf4ee9cc150a9f70666d1c261b6053b0afd086f3b27b85d8da59"
+    },
+    "546(2)": {
+      "start": 974,
+      "end": 1267,
+      "sha256": "2b93d2edf9dcff6f18946610d4ee897192c4c68c38edb1f297e121728bc537df"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_prospective_qualification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "receiving_youth_allowance",
+        "secretary_expects_qualification",
+        "secretary_expects_payability",
+        "secretary_expects_compliance",
+        "no_debt_under_social_security_act",
+        "no_legacy_student_assistance_debt",
+        "secretary_satisfied_prospective_qualification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receiving_youth_allowance"
+          },
+          {
+            "var": "secretary_expects_qualification"
+          },
+          {
+            "var": "secretary_expects_payability"
+          },
+          {
+            "var": "secretary_expects_compliance"
+          },
+          {
+            "var": "no_debt_under_social_security_act"
+          },
+          {
+            "var": "no_legacy_student_assistance_debt"
+          },
+          {
+            "var": "secretary_satisfied_prospective_qualification"
+          }
+        ]
+      },
+      "review_note": "All findings are for the period determined by the Secretary. The expectations and absence of debt are assessed at its start. The legacy debt is under or resulting from the pre-commencement Student Assistance Act.",
+      "passage_ids": [
+        "546(1)"
+      ]
+    }
+  ]
+}

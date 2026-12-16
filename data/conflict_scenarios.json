@@ -15430,6 +15430,238 @@
       "expect": "disjoint",
       "interpretation": "The average-load fallback requires no institution-defined normal load and no higher-education branch.",
       "domain": true
+    },
+    {
+      "id": "youth-participation-versus-repeated",
+      "variables": [
+        "failure",
+        "twoPrior",
+        "disapply",
+        "required",
+        "noncompliance",
+        "excuse",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_participation_nonpayment",
+          "inputs": {
+            "participation_failure": {
+              "var": "failure"
+            },
+            "required_original_or_substitute_in_period": {
+              "var": "required"
+            },
+            "failed_to_comply": {
+              "var": "noncompliance"
+            },
+            "secretary_satisfied_reasonable_excuse": {
+              "var": "excuse"
+            },
+            "secretary_other_nonapplication": {
+              "var": "other"
+            },
+            "section_551_applies": {
+              "rule": {
+                "id": "ssa_youth_repeated_nonpayment",
+                "inputs": {
+                  "repeated_participation_failure": {
+                    "var": "failure"
+                  },
+                  "at_least_two_countable_prior_failures": {
+                    "var": "twoPrior"
+                  },
+                  "secretary_disapplies_repeated_failure": {
+                    "var": "disapply"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_youth_repeated_nonpayment",
+          "inputs": {
+            "repeated_participation_failure": {
+              "var": "failure"
+            },
+            "at_least_two_countable_prior_failures": {
+              "var": "twoPrior"
+            },
+            "secretary_disapplies_repeated_failure": {
+              "var": "disapply"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 550B(4) switches off that section when section 551 applies."
+    },
+    {
+      "id": "youth-participation-excuse",
+      "variables": [
+        "failure",
+        "twoPrior",
+        "disapply",
+        "required",
+        "noncompliance",
+        "excuse",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_participation_nonpayment",
+          "inputs": {
+            "participation_failure": {
+              "var": "failure"
+            },
+            "required_original_or_substitute_in_period": {
+              "var": "required"
+            },
+            "failed_to_comply": {
+              "var": "noncompliance"
+            },
+            "secretary_satisfied_reasonable_excuse": {
+              "var": "excuse"
+            },
+            "secretary_other_nonapplication": {
+              "var": "other"
+            },
+            "section_551_applies": {
+              "rule": {
+                "id": "ssa_youth_repeated_nonpayment",
+                "inputs": {
+                  "repeated_participation_failure": {
+                    "var": "failure"
+                  },
+                  "at_least_two_countable_prior_failures": {
+                    "var": "twoPrior"
+                  },
+                  "secretary_disapplies_repeated_failure": {
+                    "var": "disapply"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excuse"
+      },
+      "expect": "disjoint",
+      "interpretation": "A Secretary-satisfied reasonable excuse excludes the 550B ground."
+    },
+    {
+      "id": "youth-prospective-and-waiting",
+      "variables": [
+        "receiving",
+        "expectsQual",
+        "expectsPay",
+        "expectsCompliance",
+        "noDebt",
+        "noLegacyDebt",
+        "satisfied",
+        "waiting"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_prospective_qualification",
+          "inputs": {
+            "receiving_youth_allowance": {
+              "var": "receiving"
+            },
+            "secretary_expects_qualification": {
+              "var": "expectsQual"
+            },
+            "secretary_expects_payability": {
+              "var": "expectsPay"
+            },
+            "secretary_expects_compliance": {
+              "var": "expectsCompliance"
+            },
+            "no_debt_under_social_security_act": {
+              "var": "noDebt"
+            },
+            "no_legacy_student_assistance_debt": {
+              "var": "noLegacyDebt"
+            },
+            "secretary_satisfied_prospective_qualification": {
+              "var": "satisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_youth_waiting_nonpayment",
+          "inputs": {
+            "qualified_for_youth_allowance": {
+              "rule": {
+                "id": "ssa_youth_prospective_qualification",
+                "inputs": {
+                  "receiving_youth_allowance": {
+                    "var": "receiving"
+                  },
+                  "secretary_expects_qualification": {
+                    "var": "expectsQual"
+                  },
+                  "secretary_expects_payability": {
+                    "var": "expectsPay"
+                  },
+                  "secretary_expects_compliance": {
+                    "var": "expectsCompliance"
+                  },
+                  "no_debt_under_social_security_act": {
+                    "var": "noDebt"
+                  },
+                  "no_legacy_student_assistance_debt": {
+                    "var": "noLegacyDebt"
+                  },
+                  "secretary_satisfied_prospective_qualification": {
+                    "var": "satisfied"
+                  }
+                }
+              }
+            },
+            "subject_to_waiting_period": {
+              "var": "waiting"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary’s start-of-period payability expectation is a separate finding."
+    },
+    {
+      "id": "youth-repeated-start-branches",
+      "variables": [
+        "during"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_repeated_start_prior",
+          "inputs": {
+            "repeated_failure_in_earlier_participation_period": {
+              "var": "during"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_youth_repeated_start_next",
+          "inputs": {
+            "repeated_failure_in_earlier_participation_period": {
+              "var": "during"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 551A selects the earlier participation-period start or the next instalment start."
     }
   ]
 }

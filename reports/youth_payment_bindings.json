@@ -1,0 +1,292 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/youth_payment/youth-549.json",
+      "candidate_sha256": "2ae345e680919e5d3df9f12f48a6101a294dc09b4983b0c8d7fab1f38b60d571",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:f4f76a333cbd3788689110ee79b0b63b60aba8d3a7d5e275a6745f872b87b6f6",
+      "reviewed_rule": "ssa_youth_waiting_nonpayment",
+      "reviewed_formula_sha256": "551e3aa07f22bcb322f63087f4e291d14988e1e2d34327c21cfb2727879f7181",
+      "assumptions": "Assume the person is qualified. The draft only describes the waiting-period ground.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/youth_payment/youth-550b.json",
+      "candidate_sha256": "f1689a2a07d6375c736bb233ca78465af028a24165e001f41e19ac1b385fa1ce",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:28bf4c41231642a65bb66f6fd732b2e40f9bbc0b8b4365f69cbdf1686d2abf2a",
+      "reviewed_rule": "ssa_youth_participation_nonpayment",
+      "reviewed_formula_sha256": "e7d41966a7a7dce6e4053fe7004d3527cbc5c133a40bc0886ca8fd802d4e6d01",
+      "assumptions": "Assume the required compliance is with the original or substitute requirement in the statutory period. The draft omits subsections (2) and (4).",
+      "assignments": 64,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "failure": true,
+            "required": true,
+            "noncompliance": true,
+            "excuse": false,
+            "other": false,
+            "repeated": true
+          },
+          "candidate_inputs": {
+            "participation_failure": true,
+            "secretary_requires_compliance": true,
+            "failure_to_comply": true
+          },
+          "reviewed_inputs": {
+            "participation_failure": true,
+            "required_original_or_substitute_in_period": true,
+            "failed_to_comply": true,
+            "secretary_satisfied_reasonable_excuse": false,
+            "secretary_other_nonapplication": false,
+            "section_551_applies": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failure": true,
+            "required": true,
+            "noncompliance": true,
+            "excuse": false,
+            "other": true,
+            "repeated": false
+          },
+          "candidate_inputs": {
+            "participation_failure": true,
+            "secretary_requires_compliance": true,
+            "failure_to_comply": true
+          },
+          "reviewed_inputs": {
+            "participation_failure": true,
+            "required_original_or_substitute_in_period": true,
+            "failed_to_comply": true,
+            "secretary_satisfied_reasonable_excuse": false,
+            "secretary_other_nonapplication": true,
+            "section_551_applies": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failure": true,
+            "required": true,
+            "noncompliance": true,
+            "excuse": false,
+            "other": true,
+            "repeated": true
+          },
+          "candidate_inputs": {
+            "participation_failure": true,
+            "secretary_requires_compliance": true,
+            "failure_to_comply": true
+          },
+          "reviewed_inputs": {
+            "participation_failure": true,
+            "required_original_or_substitute_in_period": true,
+            "failed_to_comply": true,
+            "secretary_satisfied_reasonable_excuse": false,
+            "secretary_other_nonapplication": true,
+            "section_551_applies": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failure": true,
+            "required": true,
+            "noncompliance": true,
+            "excuse": true,
+            "other": false,
+            "repeated": false
+          },
+          "candidate_inputs": {
+            "participation_failure": true,
+            "secretary_requires_compliance": true,
+            "failure_to_comply": true
+          },
+          "reviewed_inputs": {
+            "participation_failure": true,
+            "required_original_or_substitute_in_period": true,
+            "failed_to_comply": true,
+            "secretary_satisfied_reasonable_excuse": true,
+            "secretary_other_nonapplication": false,
+            "section_551_applies": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failure": true,
+            "required": true,
+            "noncompliance": true,
+            "excuse": true,
+            "other": false,
+            "repeated": true
+          },
+          "candidate_inputs": {
+            "participation_failure": true,
+            "secretary_requires_compliance": true,
+            "failure_to_comply": true
+          },
+          "reviewed_inputs": {
+            "participation_failure": true,
+            "required_original_or_substitute_in_period": true,
+            "failed_to_comply": true,
+            "secretary_satisfied_reasonable_excuse": true,
+            "secretary_other_nonapplication": false,
+            "section_551_applies": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failure": true,
+            "required": true,
+            "noncompliance": true,
+            "excuse": true,
+            "other": true,
+            "repeated": false
+          },
+          "candidate_inputs": {
+            "participation_failure": true,
+            "secretary_requires_compliance": true,
+            "failure_to_comply": true
+          },
+          "reviewed_inputs": {
+            "participation_failure": true,
+            "required_original_or_substitute_in_period": true,
+            "failed_to_comply": true,
+            "secretary_satisfied_reasonable_excuse": true,
+            "secretary_other_nonapplication": true,
+            "section_551_applies": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failure": true,
+            "required": true,
+            "noncompliance": true,
+            "excuse": true,
+            "other": true,
+            "repeated": true
+          },
+          "candidate_inputs": {
+            "participation_failure": true,
+            "secretary_requires_compliance": true,
+            "failure_to_comply": true
+          },
+          "reviewed_inputs": {
+            "participation_failure": true,
+            "required_original_or_substitute_in_period": true,
+            "failed_to_comply": true,
+            "secretary_satisfied_reasonable_excuse": true,
+            "secretary_other_nonapplication": true,
+            "section_551_applies": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/youth_payment/youth-551.json",
+      "candidate_sha256": "03fbe5e004e3ad5f7547213c053078de190fa5c04d15e9802c53e1e3f122eeac",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:b3e3cb6ac6f08ca2144e9a86dd57974c076591553d897066030cd8537d700923",
+      "reviewed_rule": "ssa_youth_repeated_nonpayment",
+      "reviewed_formula_sha256": "8ca01b3bab904fe9fd378f5ff72686d33de557868488a1146633f7bf9fc116b0",
+      "assumptions": "The chosen case has exactly two earlier failures in the window when twoPrior is true. Excluded means at least one of those is disregarded under 551(2). The draft omits subsection (3).",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "failure": true,
+            "twoPrior": true,
+            "inWindow": true,
+            "excluded": false,
+            "disapply": true
+          },
+          "candidate_inputs": {
+            "repeated_failure_occurred": true,
+            "earlier_failures_count": true,
+            "time_between_failures": true
+          },
+          "reviewed_inputs": {
+            "repeated_participation_failure": true,
+            "at_least_two_countable_prior_failures": true,
+            "secretary_disapplies_repeated_failure": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failure": true,
+            "twoPrior": true,
+            "inWindow": true,
+            "excluded": true,
+            "disapply": false
+          },
+          "candidate_inputs": {
+            "repeated_failure_occurred": true,
+            "earlier_failures_count": true,
+            "time_between_failures": true
+          },
+          "reviewed_inputs": {
+            "repeated_participation_failure": true,
+            "at_least_two_countable_prior_failures": false,
+            "secretary_disapplies_repeated_failure": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failure": true,
+            "twoPrior": true,
+            "inWindow": true,
+            "excluded": true,
+            "disapply": true
+          },
+          "candidate_inputs": {
+            "repeated_failure_occurred": true,
+            "earlier_failures_count": true,
+            "time_between_failures": true
+          },
+          "reviewed_inputs": {
+            "repeated_participation_failure": true,
+            "at_least_two_countable_prior_failures": false,
+            "secretary_disapplies_repeated_failure": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "dfbe00f573028b4d771839bae102b877841da57cd52322cf91438126dfe41abb"
+}

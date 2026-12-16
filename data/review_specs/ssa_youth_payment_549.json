@@ -1,0 +1,74 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "549",
+  "provision_key": "v3:f4f76a333cbd3788689110ee79b0b63b60aba8d3a7d5e275a6745f872b87b6f6",
+  "provision_sha256": "dd234f1a81e057d038ff1478d749081897188ac0ffbcb4c65edee0abdb2cb6bc",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "549(1)": {
+      "start": 20,
+      "end": 154,
+      "sha256": "d27d8ce610e9271fbe4568dcc0714823ffb6d6a9ea72db382aab5f90d3fa78d7"
+    },
+    "549(2)": {
+      "start": 155,
+      "end": 465,
+      "sha256": "6f96f1986f97d84377ee01778e2b50331069edeb3509d9f8cf72c6eb377af75a"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_waiting_nonpayment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualified_for_youth_allowance",
+        "subject_to_waiting_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualified_for_youth_allowance"
+          },
+          {
+            "var": "subject_to_waiting_period"
+          }
+        ]
+      },
+      "review_note": "While qualified and subject to a waiting period, youth allowance is not payable. This is one non-payment ground.",
+      "passage_ids": [
+        "549(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_waiting_period_kind",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "liquid_assets_waiting",
+        "ordinary_waiting",
+        "new_resident_waiting"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "liquid_assets_waiting"
+          },
+          {
+            "var": "ordinary_waiting"
+          },
+          {
+            "var": "new_resident_waiting"
+          }
+        ]
+      },
+      "review_note": "The listed types are liquid assets, ordinary and newly arrived resident waiting periods. Each requires its own statutory determination.",
+      "passage_ids": [
+        "549(2)"
+      ]
+    }
+  ]
+}

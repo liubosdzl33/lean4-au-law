@@ -119992,6 +119992,226 @@
       "excerpt_sha256": "328257e621c0da0b8b0f72379eb02c0fdd449fa51b3264d55cebf4647e3b0d08",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision B — Undertaking full ‑ time study / section 541C One course of education / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_prospective_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All findings are for the period determined by the Secretary. The expectations and absence of debt are assessed at its start. The legacy debt is under or resulting from the pre-commencement Student Assistance Act.",
+      "boolean_inputs": [
+        "receiving_youth_allowance",
+        "secretary_expects_qualification",
+        "secretary_expects_payability",
+        "secretary_expects_compliance",
+        "no_debt_under_social_security_act",
+        "no_legacy_student_assistance_debt",
+        "secretary_satisfied_prospective_qualification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receiving_youth_allowance"
+          },
+          {
+            "var": "secretary_expects_qualification"
+          },
+          {
+            "var": "secretary_expects_payability"
+          },
+          {
+            "var": "secretary_expects_compliance"
+          },
+          {
+            "var": "no_debt_under_social_security_act"
+          },
+          {
+            "var": "no_legacy_student_assistance_debt"
+          },
+          {
+            "var": "secretary_satisfied_prospective_qualification"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "546",
+      "provision_key": "v3:6ddff7b633f8d8a58f3d0e69d13878b48dd0bb30cc66a3ab42caac3422b0e536",
+      "extractor_version": 5,
+      "excerpt_sha256": "86ead98011447a6b5db1d18a7d740618ad69de89d7bd352f2928871d19200d41",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision G — Miscellaneous / section 546 Prospective determinations for some allowance recipients / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_waiting_nonpayment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "While qualified and subject to a waiting period, youth allowance is not payable. This is one non-payment ground.",
+      "boolean_inputs": [
+        "qualified_for_youth_allowance",
+        "subject_to_waiting_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualified_for_youth_allowance"
+          },
+          {
+            "var": "subject_to_waiting_period"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549",
+      "provision_key": "v3:f4f76a333cbd3788689110ee79b0b63b60aba8d3a7d5e275a6745f872b87b6f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd234f1a81e057d038ff1478d749081897188ac0ffbcb4c65edee0abdb2cb6bc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549 Waiting periods / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_waiting_period_kind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed types are liquid assets, ordinary and newly arrived resident waiting periods. Each requires its own statutory determination.",
+      "boolean_inputs": [
+        "liquid_assets_waiting",
+        "ordinary_waiting",
+        "new_resident_waiting"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "liquid_assets_waiting"
+          },
+          {
+            "var": "ordinary_waiting"
+          },
+          {
+            "var": "new_resident_waiting"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549",
+      "provision_key": "v3:f4f76a333cbd3788689110ee79b0b63b60aba8d3a7d5e275a6745f872b87b6f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd234f1a81e057d038ff1478d749081897188ac0ffbcb4c65edee0abdb2cb6bc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549 Waiting periods / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_participation_nonpayment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The requirement must be to comply with or undertake the original or a substitute requirement or activity during the participation failure instalment period. Subsections (2) and (4) exclude the ground. The non-payment period is determined under 550C and 550D.",
+      "boolean_inputs": [
+        "participation_failure",
+        "required_original_or_substitute_in_period",
+        "failed_to_comply",
+        "secretary_satisfied_reasonable_excuse",
+        "secretary_other_nonapplication",
+        "section_551_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participation_failure"
+          },
+          {
+            "var": "required_original_or_substitute_in_period"
+          },
+          {
+            "var": "failed_to_comply"
+          },
+          {
+            "not": {
+              "var": "secretary_satisfied_reasonable_excuse"
+            }
+          },
+          {
+            "not": {
+              "var": "secretary_other_nonapplication"
+            }
+          },
+          {
+            "not": {
+              "var": "section_551_applies"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "550B",
+      "provision_key": "v3:28bf4c41231642a65bb66f6fd732b2e40f9bbc0b8b4365f69cbdf1686d2abf2a",
+      "extractor_version": 5,
+      "excerpt_sha256": "30d2a7c98919ca5f8051ce6267d9f67bf00cce232dc70cfd55bf088429976f33",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision D — Situations where allowance not payable because of youth allowance participation failure / section 550B Allowance not payable because of youth allowance participation failure / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_repeated_nonpayment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Count other occasions in the preceding 12 months after disregarding failures under (2). Subsection (3) permits other non-application. The period is eight weeks starting under 551A.",
+      "boolean_inputs": [
+        "repeated_participation_failure",
+        "at_least_two_countable_prior_failures",
+        "secretary_disapplies_repeated_failure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "repeated_participation_failure"
+          },
+          {
+            "var": "at_least_two_countable_prior_failures"
+          },
+          {
+            "not": {
+              "var": "secretary_disapplies_repeated_failure"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "551",
+      "provision_key": "v3:b3e3cb6ac6f08ca2144e9a86dd57974c076591553d897066030cd8537d700923",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b37f8928426dbbb66de328c0b74f9b380957fc792cec04bf73586c8f77afb91",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551 Allowance not payable because of repeated failure / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_repeated_start_prior",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a section 551(1) period, if the repeated failure occurs during an earlier failure’s participation failure instalment period, start at the start of that period.",
+      "boolean_inputs": [
+        "repeated_failure_in_earlier_participation_period"
+      ],
+      "formula": {
+        "var": "repeated_failure_in_earlier_participation_period"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "551A",
+      "provision_key": "v3:2ebee02365793de705576c9f721eabe19a673893cdabc0d12e565514c3b73217",
+      "extractor_version": 5,
+      "excerpt_sha256": "07449ef1cb7324acc48f42d2e71e1e4627d43002d3c50c9ab646ea775facdba3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551A When the period of non ‑ payment starts"
+    },
+    {
+      "id": "ssa_youth_repeated_start_next",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Otherwise start at the next instalment period beginning after the day the Secretary first became aware of the failure.",
+      "boolean_inputs": [
+        "repeated_failure_in_earlier_participation_period"
+      ],
+      "formula": {
+        "not": {
+          "var": "repeated_failure_in_earlier_participation_period"
+        }
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "551A",
+      "provision_key": "v3:2ebee02365793de705576c9f721eabe19a673893cdabc0d12e565514c3b73217",
+      "extractor_version": 5,
+      "excerpt_sha256": "07449ef1cb7324acc48f42d2e71e1e4627d43002d3c50c9ab646ea775facdba3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551A When the period of non ‑ payment starts"
     }
   ]
 }

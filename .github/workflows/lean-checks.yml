@@ -54,6 +54,10 @@ jobs:
         run: |
           python3 tools/audit_draft_usage.py --batch reports/subsection_pilot_checkpoint.json,reports/candidates/subsection_pilot --output reports/subsection_pilot_usage.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/subsection_pilot.json --output reports/subsection_pilot_bindings.json --check
+      - name: Check youth payment draft evidence
+        run: |
+          python3 tools/audit_draft_usage.py --batch reports/youth_payment_checkpoint.json,reports/candidates/youth_payment --output reports/youth_payment_usage.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/youth_payment.json --output reports/youth_payment_bindings.json --check
       - name: Run Python tests
         run: python3 -m unittest discover -s tests
       - name: Verify pinned Queensland source documents on manual runs

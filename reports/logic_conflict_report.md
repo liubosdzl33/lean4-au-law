@@ -3444,3 +3444,12 @@ condition, conditional time cap, and the alternative study-load and normal-load
 branches. All 374 configured checks meet their expectations. The
 [minimum-age and study models](../docs/YOUTH_MINIMUM_AGE.md) use supplied
 findings for discretionary and factual questions.
+
+## Youth payment periods
+
+Four [additional checks](../docs/YOUTH_PAYMENT_PERIODS.md) cover the
+550B/551 exclusion, reasonable excuse, prospective qualification alongside
+waiting-period non-payment, and the two 551A start branches. All 378 configured
+checks meet their expectations. An overlap between qualification and
+non-payment is an intended distinction in the model. These checks do not
+establish nationwide consistency.

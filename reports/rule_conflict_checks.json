@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "0ddbbbf843055411020d30585657ff75c2a8be4b42033f3d0c154f370dcdbe38",
+  "scenarios_sha256": "a4be3f96a7211232e5fb5ca087c8fb01b7670b8a9befd5226d113dbad3d42348",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -9226,6 +9226,117 @@
           "source_key": "social-security-act-1991",
           "provision": "541B",
           "sha256": "5d063e904bee2ee8bca94cc8aa26dc463d4727b0ac89564407e3ff6f5f37ae50"
+        }
+      ]
+    },
+    {
+      "id": "youth-participation-versus-repeated",
+      "interpretation": "Section 550B(4) switches off that section when section 551 applies.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_participation_nonpayment",
+          "source_key": "social-security-act-1991",
+          "provision": "550B",
+          "sha256": "671bdc41d02209535c3845471ef6cd3f2456ab08e9b635fa54f187dedfa37abb"
+        },
+        {
+          "id": "ssa_youth_repeated_nonpayment",
+          "source_key": "social-security-act-1991",
+          "provision": "551",
+          "sha256": "5faefac53fd34dc8316f50cf5ee040e4015af078ed4d154f917512425e4d6572"
+        }
+      ]
+    },
+    {
+      "id": "youth-participation-excuse",
+      "interpretation": "A Secretary-satisfied reasonable excuse excludes the 550B ground.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_participation_nonpayment",
+          "source_key": "social-security-act-1991",
+          "provision": "550B",
+          "sha256": "671bdc41d02209535c3845471ef6cd3f2456ab08e9b635fa54f187dedfa37abb"
+        },
+        {
+          "id": "ssa_youth_repeated_nonpayment",
+          "source_key": "social-security-act-1991",
+          "provision": "551",
+          "sha256": "5faefac53fd34dc8316f50cf5ee040e4015af078ed4d154f917512425e4d6572"
+        }
+      ]
+    },
+    {
+      "id": "youth-prospective-and-waiting",
+      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary’s start-of-period payability expectation is a separate finding.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "receiving": true,
+          "expectsQual": true,
+          "expectsPay": true,
+          "expectsCompliance": true,
+          "noDebt": true,
+          "noLegacyDebt": true,
+          "satisfied": true,
+          "waiting": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_prospective_qualification",
+          "source_key": "social-security-act-1991",
+          "provision": "546",
+          "sha256": "915690dbba91f07b02fe25ddaac0b1e980d02f49b576201398de2a9b65bb3156"
+        },
+        {
+          "id": "ssa_youth_waiting_nonpayment",
+          "source_key": "social-security-act-1991",
+          "provision": "549",
+          "sha256": "f0ddf596c1ffe119d3a70ebfea111718547a2579ffcdd45a22dfc1927ae8235d"
+        }
+      ]
+    },
+    {
+      "id": "youth-repeated-start-branches",
+      "interpretation": "Section 551A selects the earlier participation-period start or the next instalment start.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_repeated_start_next",
+          "source_key": "social-security-act-1991",
+          "provision": "551A",
+          "sha256": "a0002f9b45ea69e32b04b08c68f0d0c24f96cb8fb0731190ed4c355ea82f8cfd"
+        },
+        {
+          "id": "ssa_youth_repeated_start_prior",
+          "source_key": "social-security-act-1991",
+          "provision": "551A",
+          "sha256": "4d0259a7e286d9a9d1718a117d60a5b0b8876a1878573cc7ffd04e62f21fa862"
         }
       ]
     }

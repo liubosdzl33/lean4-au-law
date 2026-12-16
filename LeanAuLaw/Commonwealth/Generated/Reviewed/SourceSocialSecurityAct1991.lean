@@ -4003,6 +4003,159 @@ theorem ssa_study_one_intended_course_depends_on_same_course_progress_if_require
 theorem ssa_study_one_intended_course_rejecting_assignment :
     ssa_study_one_intended_course false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. All findings are for the period determined by the Secretary. The expectations and absence of debt are assessed at its start. The legacy debt is under or resulting from the pre-commencement Student Assistance Act.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 1 — Qualification for youth allowance / Subdivision G — Miscellaneous / section 546 Prospective determinations for some allowance recipients / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 86ead98011447a6b5db1d18a7d740618ad69de89d7bd352f2928871d19200d41. -/
+def ssa_youth_prospective_qualification (receiving_youth_allowance secretary_expects_qualification secretary_expects_payability secretary_expects_compliance no_debt_under_social_security_act no_legacy_student_assistance_debt secretary_satisfied_prospective_qualification : Bool) : Bool :=
+  (receiving_youth_allowance && secretary_expects_qualification && secretary_expects_payability && secretary_expects_compliance && no_debt_under_social_security_act && no_legacy_student_assistance_debt && secretary_satisfied_prospective_qualification)
+theorem ssa_youth_prospective_qualification_satisfying_assignment :
+    ssa_youth_prospective_qualification true true true true true true true = true := rfl
+theorem ssa_youth_prospective_qualification_depends_on_receiving_youth_allowance :
+    (ssa_youth_prospective_qualification false true true true true true true = false) ∧
+      ssa_youth_prospective_qualification true true true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_prospective_qualification_depends_on_secretary_expects_qualification :
+    (ssa_youth_prospective_qualification true false true true true true true = false) ∧
+      ssa_youth_prospective_qualification true true true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_prospective_qualification_depends_on_secretary_expects_payability :
+    (ssa_youth_prospective_qualification true true false true true true true = false) ∧
+      ssa_youth_prospective_qualification true true true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_prospective_qualification_depends_on_secretary_expects_compliance :
+    (ssa_youth_prospective_qualification true true true false true true true = false) ∧
+      ssa_youth_prospective_qualification true true true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_prospective_qualification_depends_on_no_debt_under_social_security_act :
+    (ssa_youth_prospective_qualification true true true true false true true = false) ∧
+      ssa_youth_prospective_qualification true true true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_prospective_qualification_depends_on_no_legacy_student_assistance_debt :
+    (ssa_youth_prospective_qualification true true true true true false true = false) ∧
+      ssa_youth_prospective_qualification true true true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_prospective_qualification_depends_on_secretary_satisfied_prospective_qualification :
+    (ssa_youth_prospective_qualification true true true true true true false = false) ∧
+      ssa_youth_prospective_qualification true true true true true true true = true := by constructor <;> rfl
+theorem ssa_youth_prospective_qualification_rejecting_assignment :
+    ssa_youth_prospective_qualification false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. While qualified and subject to a waiting period, youth allowance is not payable. This is one non-payment ground.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549 Waiting periods / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: dd234f1a81e057d038ff1478d749081897188ac0ffbcb4c65edee0abdb2cb6bc. -/
+def ssa_youth_waiting_nonpayment (qualified_for_youth_allowance subject_to_waiting_period : Bool) : Bool :=
+  (qualified_for_youth_allowance && subject_to_waiting_period)
+theorem ssa_youth_waiting_nonpayment_satisfying_assignment :
+    ssa_youth_waiting_nonpayment true true = true := rfl
+theorem ssa_youth_waiting_nonpayment_depends_on_qualified_for_youth_allowance :
+    (ssa_youth_waiting_nonpayment false true = false) ∧
+      ssa_youth_waiting_nonpayment true true = true := by constructor <;> rfl
+theorem ssa_youth_waiting_nonpayment_depends_on_subject_to_waiting_period :
+    (ssa_youth_waiting_nonpayment true false = false) ∧
+      ssa_youth_waiting_nonpayment true true = true := by constructor <;> rfl
+theorem ssa_youth_waiting_nonpayment_rejecting_assignment :
+    ssa_youth_waiting_nonpayment false false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed types are liquid assets, ordinary and newly arrived resident waiting periods. Each requires its own statutory determination.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549 Waiting periods / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: dd234f1a81e057d038ff1478d749081897188ac0ffbcb4c65edee0abdb2cb6bc. -/
+def ssa_youth_waiting_period_kind (liquid_assets_waiting ordinary_waiting new_resident_waiting : Bool) : Bool :=
+  (liquid_assets_waiting || ordinary_waiting || new_resident_waiting)
+theorem ssa_youth_waiting_period_kind_satisfying_assignment :
+    ssa_youth_waiting_period_kind false false true = true := rfl
+theorem ssa_youth_waiting_period_kind_depends_on_liquid_assets_waiting :
+    (ssa_youth_waiting_period_kind false false false = false) ∧
+      ssa_youth_waiting_period_kind true false false = true := by constructor <;> rfl
+theorem ssa_youth_waiting_period_kind_depends_on_ordinary_waiting :
+    (ssa_youth_waiting_period_kind false false false = false) ∧
+      ssa_youth_waiting_period_kind false true false = true := by constructor <;> rfl
+theorem ssa_youth_waiting_period_kind_depends_on_new_resident_waiting :
+    (ssa_youth_waiting_period_kind false false false = false) ∧
+      ssa_youth_waiting_period_kind false false true = true := by constructor <;> rfl
+theorem ssa_youth_waiting_period_kind_rejecting_assignment :
+    ssa_youth_waiting_period_kind false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The requirement must be to comply with or undertake the original or a substitute requirement or activity during the participation failure instalment period. Subsections (2) and (4) exclude the ground. The non-payment period is determined under 550C and 550D.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision D — Situations where allowance not payable because of youth allowance participation failure / section 550B Allowance not payable because of youth allowance participation failure / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 30d2a7c98919ca5f8051ce6267d9f67bf00cce232dc70cfd55bf088429976f33. -/
+def ssa_youth_participation_nonpayment (participation_failure required_original_or_substitute_in_period failed_to_comply secretary_satisfied_reasonable_excuse secretary_other_nonapplication section_551_applies : Bool) : Bool :=
+  (participation_failure && required_original_or_substitute_in_period && failed_to_comply && (!secretary_satisfied_reasonable_excuse) && (!secretary_other_nonapplication) && (!section_551_applies))
+theorem ssa_youth_participation_nonpayment_satisfying_assignment :
+    ssa_youth_participation_nonpayment true true true false false false = true := rfl
+theorem ssa_youth_participation_nonpayment_depends_on_participation_failure :
+    (ssa_youth_participation_nonpayment false true true false false false = false) ∧
+      ssa_youth_participation_nonpayment true true true false false false = true := by constructor <;> rfl
+theorem ssa_youth_participation_nonpayment_depends_on_required_original_or_substitute_in_period :
+    (ssa_youth_participation_nonpayment true false true false false false = false) ∧
+      ssa_youth_participation_nonpayment true true true false false false = true := by constructor <;> rfl
+theorem ssa_youth_participation_nonpayment_depends_on_failed_to_comply :
+    (ssa_youth_participation_nonpayment true true false false false false = false) ∧
+      ssa_youth_participation_nonpayment true true true false false false = true := by constructor <;> rfl
+theorem ssa_youth_participation_nonpayment_depends_on_secretary_satisfied_reasonable_excuse :
+    (ssa_youth_participation_nonpayment true true true false false false = true) ∧
+      ssa_youth_participation_nonpayment true true true true false false = false := by constructor <;> rfl
+theorem ssa_youth_participation_nonpayment_depends_on_secretary_other_nonapplication :
+    (ssa_youth_participation_nonpayment true true true false false false = true) ∧
+      ssa_youth_participation_nonpayment true true true false true false = false := by constructor <;> rfl
+theorem ssa_youth_participation_nonpayment_depends_on_section_551_applies :
+    (ssa_youth_participation_nonpayment true true true false false false = true) ∧
+      ssa_youth_participation_nonpayment true true true false false true = false := by constructor <;> rfl
+theorem ssa_youth_participation_nonpayment_rejecting_assignment :
+    ssa_youth_participation_nonpayment false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Count other occasions in the preceding 12 months after disregarding failures under (2). Subsection (3) permits other non-application. The period is eight weeks starting under 551A.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551 Allowance not payable because of repeated failure / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 6b37f8928426dbbb66de328c0b74f9b380957fc792cec04bf73586c8f77afb91. -/
+def ssa_youth_repeated_nonpayment (repeated_participation_failure at_least_two_countable_prior_failures secretary_disapplies_repeated_failure : Bool) : Bool :=
+  (repeated_participation_failure && at_least_two_countable_prior_failures && (!secretary_disapplies_repeated_failure))
+theorem ssa_youth_repeated_nonpayment_satisfying_assignment :
+    ssa_youth_repeated_nonpayment true true false = true := rfl
+theorem ssa_youth_repeated_nonpayment_depends_on_repeated_participation_failure :
+    (ssa_youth_repeated_nonpayment false true false = false) ∧
+      ssa_youth_repeated_nonpayment true true false = true := by constructor <;> rfl
+theorem ssa_youth_repeated_nonpayment_depends_on_at_least_two_countable_prior_failures :
+    (ssa_youth_repeated_nonpayment true false false = false) ∧
+      ssa_youth_repeated_nonpayment true true false = true := by constructor <;> rfl
+theorem ssa_youth_repeated_nonpayment_depends_on_secretary_disapplies_repeated_failure :
+    (ssa_youth_repeated_nonpayment true true false = true) ∧
+      ssa_youth_repeated_nonpayment true true true = false := by constructor <;> rfl
+theorem ssa_youth_repeated_nonpayment_rejecting_assignment :
+    ssa_youth_repeated_nonpayment false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a section 551(1) period, if the repeated failure occurs during an earlier failure’s participation failure instalment period, start at the start of that period.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551A When the period of non ‑ payment starts.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 07449ef1cb7324acc48f42d2e71e1e4627d43002d3c50c9ab646ea775facdba3. -/
+def ssa_youth_repeated_start_prior (repeated_failure_in_earlier_participation_period : Bool) : Bool :=
+  repeated_failure_in_earlier_participation_period
+theorem ssa_youth_repeated_start_prior_satisfying_assignment :
+    ssa_youth_repeated_start_prior true = true := rfl
+theorem ssa_youth_repeated_start_prior_depends_on_repeated_failure_in_earlier_participation_period :
+    (ssa_youth_repeated_start_prior false = false) ∧
+      ssa_youth_repeated_start_prior true = true := by constructor <;> rfl
+theorem ssa_youth_repeated_start_prior_rejecting_assignment :
+    ssa_youth_repeated_start_prior false = false := rfl
+
+/- Reviewed on 2026-12-17. Otherwise start at the next instalment period beginning after the day the Secretary first became aware of the failure.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551A When the period of non ‑ payment starts.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 07449ef1cb7324acc48f42d2e71e1e4627d43002d3c50c9ab646ea775facdba3. -/
+def ssa_youth_repeated_start_next (repeated_failure_in_earlier_participation_period : Bool) : Bool :=
+  (!repeated_failure_in_earlier_participation_period)
+theorem ssa_youth_repeated_start_next_satisfying_assignment :
+    ssa_youth_repeated_start_next false = true := rfl
+theorem ssa_youth_repeated_start_next_depends_on_repeated_failure_in_earlier_participation_period :
+    (ssa_youth_repeated_start_next false = true) ∧
+      ssa_youth_repeated_start_next true = false := by constructor <;> rfl
+theorem ssa_youth_repeated_start_next_rejecting_assignment :
+    ssa_youth_repeated_start_next true = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -6258,5 +6411,89 @@ theorem ssa_study_one_intended_course_input_assignments_are_distinct : (booleanA
 theorem ssa_study_one_intended_course_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem ssa_study_one_intended_course_truth_table_true_count : booleanTrueCount ssa_study_one_intended_course_truth_table = 1 := by decide
 theorem ssa_study_one_intended_course_truth_table_false_count : booleanFalseCount ssa_study_one_intended_course_truth_table = 15 := by decide
+
+def ssa_youth_prospective_qualification_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [receiving_youth_allowance, secretary_expects_qualification, secretary_expects_payability, secretary_expects_compliance, no_debt_under_social_security_act, no_legacy_student_assistance_debt, secretary_satisfied_prospective_qualification] =>
+        ssa_youth_prospective_qualification receiving_youth_allowance secretary_expects_qualification secretary_expects_payability secretary_expects_compliance no_debt_under_social_security_act no_legacy_student_assistance_debt secretary_satisfied_prospective_qualification
+    | _ => false)
+theorem ssa_youth_prospective_qualification_truth_table_row_count : ssa_youth_prospective_qualification_truth_table.length = 128 := by simp [ssa_youth_prospective_qualification_truth_table, booleanAssignments_length]
+theorem ssa_youth_prospective_qualification_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_youth_prospective_qualification_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_youth_prospective_qualification_truth_table_true_count : booleanTrueCount ssa_youth_prospective_qualification_truth_table = 1 := by decide
+theorem ssa_youth_prospective_qualification_truth_table_false_count : booleanFalseCount ssa_youth_prospective_qualification_truth_table = 127 := by decide
+
+def ssa_youth_waiting_nonpayment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualified_for_youth_allowance, subject_to_waiting_period] =>
+        ssa_youth_waiting_nonpayment qualified_for_youth_allowance subject_to_waiting_period
+    | _ => false)
+theorem ssa_youth_waiting_nonpayment_truth_table_row_count : ssa_youth_waiting_nonpayment_truth_table.length = 4 := by simp [ssa_youth_waiting_nonpayment_truth_table, booleanAssignments_length]
+theorem ssa_youth_waiting_nonpayment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_waiting_nonpayment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_waiting_nonpayment_truth_table_true_count : booleanTrueCount ssa_youth_waiting_nonpayment_truth_table = 1 := by decide
+theorem ssa_youth_waiting_nonpayment_truth_table_false_count : booleanFalseCount ssa_youth_waiting_nonpayment_truth_table = 3 := by decide
+
+def ssa_youth_waiting_period_kind_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [liquid_assets_waiting, ordinary_waiting, new_resident_waiting] =>
+        ssa_youth_waiting_period_kind liquid_assets_waiting ordinary_waiting new_resident_waiting
+    | _ => false)
+theorem ssa_youth_waiting_period_kind_truth_table_row_count : ssa_youth_waiting_period_kind_truth_table.length = 8 := by simp [ssa_youth_waiting_period_kind_truth_table, booleanAssignments_length]
+theorem ssa_youth_waiting_period_kind_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_waiting_period_kind_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_waiting_period_kind_truth_table_true_count : booleanTrueCount ssa_youth_waiting_period_kind_truth_table = 7 := by decide
+theorem ssa_youth_waiting_period_kind_truth_table_false_count : booleanFalseCount ssa_youth_waiting_period_kind_truth_table = 1 := by decide
+
+def ssa_youth_participation_nonpayment_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [participation_failure, required_original_or_substitute_in_period, failed_to_comply, secretary_satisfied_reasonable_excuse, secretary_other_nonapplication, section_551_applies] =>
+        ssa_youth_participation_nonpayment participation_failure required_original_or_substitute_in_period failed_to_comply secretary_satisfied_reasonable_excuse secretary_other_nonapplication section_551_applies
+    | _ => false)
+theorem ssa_youth_participation_nonpayment_truth_table_row_count : ssa_youth_participation_nonpayment_truth_table.length = 64 := by simp [ssa_youth_participation_nonpayment_truth_table, booleanAssignments_length]
+theorem ssa_youth_participation_nonpayment_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ssa_youth_participation_nonpayment_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ssa_youth_participation_nonpayment_truth_table_true_count : booleanTrueCount ssa_youth_participation_nonpayment_truth_table = 1 := by decide
+theorem ssa_youth_participation_nonpayment_truth_table_false_count : booleanFalseCount ssa_youth_participation_nonpayment_truth_table = 63 := by decide
+
+def ssa_youth_repeated_nonpayment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [repeated_participation_failure, at_least_two_countable_prior_failures, secretary_disapplies_repeated_failure] =>
+        ssa_youth_repeated_nonpayment repeated_participation_failure at_least_two_countable_prior_failures secretary_disapplies_repeated_failure
+    | _ => false)
+theorem ssa_youth_repeated_nonpayment_truth_table_row_count : ssa_youth_repeated_nonpayment_truth_table.length = 8 := by simp [ssa_youth_repeated_nonpayment_truth_table, booleanAssignments_length]
+theorem ssa_youth_repeated_nonpayment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_repeated_nonpayment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_repeated_nonpayment_truth_table_true_count : booleanTrueCount ssa_youth_repeated_nonpayment_truth_table = 1 := by decide
+theorem ssa_youth_repeated_nonpayment_truth_table_false_count : booleanFalseCount ssa_youth_repeated_nonpayment_truth_table = 7 := by decide
+
+def ssa_youth_repeated_start_prior_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [repeated_failure_in_earlier_participation_period] =>
+        ssa_youth_repeated_start_prior repeated_failure_in_earlier_participation_period
+    | _ => false)
+theorem ssa_youth_repeated_start_prior_truth_table_row_count : ssa_youth_repeated_start_prior_truth_table.length = 2 := by simp [ssa_youth_repeated_start_prior_truth_table, booleanAssignments_length]
+theorem ssa_youth_repeated_start_prior_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_repeated_start_prior_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_repeated_start_prior_truth_table_true_count : booleanTrueCount ssa_youth_repeated_start_prior_truth_table = 1 := by decide
+theorem ssa_youth_repeated_start_prior_truth_table_false_count : booleanFalseCount ssa_youth_repeated_start_prior_truth_table = 1 := by decide
+
+def ssa_youth_repeated_start_next_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [repeated_failure_in_earlier_participation_period] =>
+        ssa_youth_repeated_start_next repeated_failure_in_earlier_participation_period
+    | _ => false)
+theorem ssa_youth_repeated_start_next_truth_table_row_count : ssa_youth_repeated_start_next_truth_table.length = 2 := by simp [ssa_youth_repeated_start_next_truth_table, booleanAssignments_length]
+theorem ssa_youth_repeated_start_next_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_repeated_start_next_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_repeated_start_next_truth_table_true_count : booleanTrueCount ssa_youth_repeated_start_next_truth_table = 1 := by decide
+theorem ssa_youth_repeated_start_next_truth_table_false_count : booleanFalseCount ssa_youth_repeated_start_next_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,91 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "550B",
+  "provision_key": "v3:28bf4c41231642a65bb66f6fd732b2e40f9bbc0b8b4365f69cbdf1686d2abf2a",
+  "provision_sha256": "30d2a7c98919ca5f8051ce6267d9f67bf00cce232dc70cfd55bf088429976f33",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "550B(1)": {
+      "start": 84,
+      "end": 814,
+      "sha256": "5a54436c7c1ebf3e6443abf775aad5dbf764a8a094eb90ea4dc3496a224c8f6a"
+    },
+    "550B(2)": {
+      "start": 815,
+      "end": 1102,
+      "sha256": "2ef2b2a982574a450bedf7c7a28d430bd10ef5959c1701e0495f2dd9ba7ce03a"
+    },
+    "550B(2A)": {
+      "start": 1103,
+      "end": 1363,
+      "sha256": "c40f90e53be63147219f8dee0d546a46606f1beda0f1edb9b332aabd9c3833d2"
+    },
+    "550B(2B)": {
+      "start": 1364,
+      "end": 1682,
+      "sha256": "fcb118b074f7f3a5f20bc99125bf13220d42b46e26d199e63acd6a4462558d25"
+    },
+    "550B(3)": {
+      "start": 1683,
+      "end": 1956,
+      "sha256": "ef725a39d30116849a2cc8eb6886426611f39a39941551cb2f7e5c9bf7c75211"
+    },
+    "550B(4)": {
+      "start": 1957,
+      "end": 2070,
+      "sha256": "8dce17f15ee79c26878c3efd6fe6bab7ccebf1f94f623341fd953846ae0f5214"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_participation_nonpayment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "participation_failure",
+        "required_original_or_substitute_in_period",
+        "failed_to_comply",
+        "secretary_satisfied_reasonable_excuse",
+        "secretary_other_nonapplication",
+        "section_551_applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "participation_failure"
+          },
+          {
+            "var": "required_original_or_substitute_in_period"
+          },
+          {
+            "var": "failed_to_comply"
+          },
+          {
+            "not": {
+              "var": "secretary_satisfied_reasonable_excuse"
+            }
+          },
+          {
+            "not": {
+              "var": "secretary_other_nonapplication"
+            }
+          },
+          {
+            "not": {
+              "var": "section_551_applies"
+            }
+          }
+        ]
+      },
+      "review_note": "The requirement must be to comply with or undertake the original or a substitute requirement or activity during the participation failure instalment period. Subsections (2) and (4) exclude the ground. The non-payment period is determined under 550C and 550D.",
+      "passage_ids": [
+        "550B(1)",
+        "550B(2)",
+        "550B(4)"
+      ]
+    }
+  ]
+}

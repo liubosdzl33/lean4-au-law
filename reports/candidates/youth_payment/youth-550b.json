@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:30:23.768125+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "550B",
+  "provision_key": "v3:28bf4c41231642a65bb66f6fd732b2e40f9bbc0b8b4365f69cbdf1686d2abf2a",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision D — Situations where allowance not payable because of youth allowance participation failure / section 550B Allowance not payable because of youth allowance participation failure",
+  "extractor_version": 5,
+  "provision_sha256": "30d2a7c98919ca5f8051ce6267d9f67bf00cce232dc70cfd55bf088429976f33",
+  "focus": "1",
+  "focus_span": {
+    "start": 84,
+    "end": 815,
+    "sha256": "9422c4e6961ce7634c92683111055b850fa06fb1fc43b3bbf2485bf411dd0205"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for non-payment under subsection 550B(1), subject to the exceptions in subsections (2) and (4).",
+  "usage": {
+    "elapsed_ms": 2556.03,
+    "prompt_sha256": "cc260f0cdf23284b038eed9bb388b2a79a65620a62c2859dc037d2e5781f11a5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 524,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 210,
+    "load_duration_ns": 129327347
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2556.03,
+        "prompt_sha256": "cc260f0cdf23284b038eed9bb388b2a79a65620a62c2859dc037d2e5781f11a5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 524,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 210,
+        "load_duration_ns": 129327347
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "non_payment_due_to_participation_failure",
+    "meaning": "true means the youth allowance is not payable due to participation failure as defined in subsection 550B(1).",
+    "inputs": [
+      "participation_failure",
+      "secretary_requires_compliance",
+      "failure_to_comply"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "participation_failure",
+          "value": true
+        },
+        {
+          "input": "secretary_requires_compliance",
+          "value": true
+        },
+        {
+          "input": "failure_to_comply",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "participation_failure",
+          "value": true
+        },
+        {
+          "input": "secretary_requires_compliance",
+          "value": true
+        },
+        {
+          "input": "failure_to_comply",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "exceptions in subsections (2) and (4) are not modeled",
+      "reasonableness of excuse is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "participation_failure"
+          },
+          {
+            "var": "secretary_requires_compliance"
+          },
+          {
+            "var": "failure_to_comply"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "participation_failure"
+          },
+          {
+            "var": "secretary_requires_compliance"
+          },
+          {
+            "var": "failure_to_comply"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 84,
+    "end": 791,
+    "sha256": "696bb676b3d7989957279a758ea70c009338a0c13d97acef20dcfe7a7059b510"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

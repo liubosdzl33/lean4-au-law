@@ -1,0 +1,41 @@
+{
+  "jobs": [
+    {
+      "name": "youth-546",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:6ddff7b633f8d8a58f3d0e69d13878b48dd0bb30cc66a3ab42caac3422b0e536",
+      "focus": "1",
+      "task": "Identify the complete conditions for prospective qualification for youth allowance under subsection 546(1), including both debt sources and Secretary findings."
+    },
+    {
+      "name": "youth-549",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:f4f76a333cbd3788689110ee79b0b63b60aba8d3a7d5e275a6745f872b87b6f6",
+      "focus": "1",
+      "task": "Identify the effect of a waiting period on youth allowance payability under subsection 549(1)."
+    },
+    {
+      "name": "youth-550b",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:28bf4c41231642a65bb66f6fd732b2e40f9bbc0b8b4365f69cbdf1686d2abf2a",
+      "focus": "1",
+      "task": "Identify the conditions for non-payment under subsection 550B(1), subject to the exceptions in subsections (2) and (4)."
+    },
+    {
+      "name": "youth-551",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:b3e3cb6ac6f08ca2144e9a86dd57974c076591553d897066030cd8537d700923",
+      "focus": "1",
+      "task": "Identify the conditions for eight weeks of non-payment under subsection 551(1), accounting for subsections (2) and (3)."
+    },
+    {
+      "name": "youth-551a",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:2ebee02365793de705576c9f721eabe19a673893cdabc0d12e565514c3b73217",
+      "focus": "",
+      "task": "Identify when the period of non-payment under section 551 starts, distinguishing the two cases in paragraphs (a) and (b)."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": true,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 83\"],\n  \"conditions\": [\"event or change of circumstances happens\", \"nominee becomes aware of likely event or change\"],\n  \"consequence\": [\"nominee must inform Agency as soon as reasonably practicable\", \"civil penalty of 30 penalty units for non-compliance\"],\n  \"exceptions_or_limits\": [\"notice under subsection (1) not ineffective if it does not comply with paragraph (2)(a)\"],\n  \"unresolved_terms\": [\"'reasonably practicable' is not defined in the excerpt\"],\n  \"lean_model_sketch\": \"Nominees must report events affecting their role or the CEO's ability to communicate. Failure to report incurs a civil penalty. The model does not establish how 'reasonably practicable' is determined or how the Agency verifies compliance.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 83, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:c26461a4201fb9dd7c55896fabdcc6b0fbd76556551e3e50d40137c271b2bd55",
+        "text_sha256": "7d9c9f6efb687aa9072630a9f7e75c5eccbdb9ef9129c65309a589cd7b25ed0f",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "83 Nominee to inform Agency of matters affecting ability to act as nominee\nCEO may give nominee written notice to inform Agency\n(1) The CEO may give a nominee of a participant a written notice that requires the nominee to inform the Agency if:\n(a) either:\n(i) an event or change of circumstances happens; or\n(ii) the nominee becomes aware that an event or change of circumstances is likely to happen; and\n(b) the event or change of circumstances is likely to affect:\n(i) the ability of the nominee to act as the plan nominee or correspondence nominee of the participant (as the case may be); or\n(ii) the ability of the CEO to give notices to the nominee under this Act; or\n(iii) the ability of the nominee to comply with notices given to the nominee by the CEO under this Act.\n(2) A notice under subsection (1) must specify:\n(a) how the nominee is to inform the Agency; and\n(b) the period within which the nominee is to inform the Agency, which must be a period of at least 14 days beginning on whichever of the following days is applicable:\n(i) the day on which the event or change of circumstances happens;\n(ii) the day on which the nominee becomes aware that the event or change of circumstances is likely to happen.\n(3) A notice under subsection (1) is not ineffective only because it does not comply with paragraph (2)(a).\nNominee must inform Agency\n(3A) A nominee of a participant must inform the Agency, in accordance with subsections (3B) and (3C), if:\n(a) either:\n(i) an event or change of circumstances happens; or\n(ii) the nominee becomes aware that an event or change of circumstances is likely to happen; and\n(b) the event or change of circumstances is likely to affect:\n(i) the ability of the nominee to act as the plan nominee or correspondence nominee of the participant (as the case may be); or\n(ii) the ability of the CEO to give notices to the nominee under this Act; or\n(iii) the ability of the nominee to comply with notices given to the nominee by the CEO under this Act.\n(3B) For the purposes of subsection (3A), the nominee must inform the Agency as soon as reasonably practicable after:\n(a) the event or change of circumstances happens; or\n(b) the nominee first becomes aware that the event or change of circumstances is likely to happen.\n(3C) For the purposes of subsection (3A), the nominee must inform the Agency of:\n(a) the event or change in circumstance; and\n(b) how the event or change in circumstance is likely to affect the following:\n(i) the ability of the nominee to act as the plan nominee or correspondence nominee of the participant (as the case may be);\n(ii) the ability of the CEO to give notices to the nominee under this Act;\n(iii) the ability of the nominee to comply with notices given to the nominee by the CEO under this Act;\n(iv) any matters prescribed by the National Disability Insurance Scheme rules for the purposes of this subparagraph.\nCivil penalty\n(3D) A person contravenes this subsection if:\n(a) the person is subject to a requirement under subsection (3A); and\n(b) the person refuses or fails to comply with the requirement.\nCivil penalty: 30 penalty units.\nExtension to various matters etc.\n(4) This section extends to:\n(a) acts, omissions, matters and things outside Australia, whether or not in a foreign country; and\n(b) all persons, irrespective of their nationality or citizenship."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

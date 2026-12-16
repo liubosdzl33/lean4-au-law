@@ -1,13 +1,34 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 17:00 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act sections 81–83. The ledger covers 1,128
-Commonwealth rule records across 309 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 17:14 AEDT. The ledger covers 1,152
+Commonwealth rule records across 313 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Section 76 local run
+
+Section 76 adds four predicates over 48 assignments. Qwen3 8B used
+567 prompt and 195 generated tokens in 2.066 seconds. The build passed
+and the axiom audit checked 12,301 public theorem declarations.
+The generator checked 1,074 Boolean tables over 103,322 assignments.
+Lean checked 70,554 rows in 1,073 tables and Python enumerated 32,768 rows.
+The passage verifier checked 122 rule links across 105 passages for
+sections 73B–73F and 74–86. These checks cover selected models.
+See [section 76](NDIS_ACT_76.md).
+
+## Sections 84–86 local run
+
+These sections add 18 predicates over 236 assignments and two penalty
+constants. Qwen3 8B processed the complete sections in 1.794, 1.553 and
+1.513 seconds. Cached-token counts were unavailable. The build passed and
+the axiom audit checked 12,258 public theorem declarations. The generator
+checked 1,070 Boolean tables over 103,274 assignments, with 70,506 rows
+in 1,069 Lean tables and 32,768 rows enumerated in Python. The passage
+verifier checked 39 rule links across sections 81–86. These counts cover
+encoded rules only. See [sections 84–86](NDIS_ACT_84_86.md).
 
 ## Section 83 local run
 

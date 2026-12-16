@@ -9,7 +9,8 @@
 
 ## Commands
 
-Run from the repository root:
+Run from the repository root. The selected draft examples below omit passage text.
+For a proposal with attributed passages, see the example after the commands.
 
 ```sh
 python3 tools/parse_commonwealth.py
@@ -21,23 +22,23 @@ python3 tools/benchmark_local.py --run
 python3 tools/benchmark_local.py --propose-gga-lean
 python3 tools/propose_sections.py --source-key governor-general-act-1974 --plan
 python3 tools/propose_sections.py --source-key governor-general-act-1974 --all --model qwen3:8b
-python3 tools/propose_sections.py --source-key income-tax-assessment-act-1997 --provision 6-5
-python3 tools/propose_sections.py --source-key national-disability-insurance-scheme-act-2013 --provision 34
-python3 tools/propose_sections.py --source-key ndis-supports-for-participants-rules-2013 --provision 5.1
-python3 tools/propose_sections.py --source-key corporations-act-2001 --provision 1041H --char-limit 5000
-python3 tools/propose_sections.py --source-key fair-work-act-2009 --provision 340 --provision 345
-python3 tools/propose_sections.py --source-key migration-act-1958 --provision 36 --char-limit 8000
-python3 tools/propose_sections.py --source-key migration-act-1958 --provision 36A --char-limit 8000
-python3 tools/propose_sections.py --source-key migration-act-1958 --provision 46 --char-limit 5000
-python3 tools/propose_sections.py --source-key migration-act-1958 --provision 47 --char-limit 5000
-python3 tools/propose_sections.py --source-key migration-act-1958 --provision 48 --char-limit 5000
+python3 tools/propose_sections.py --source-key income-tax-assessment-act-1997 --provision 6-5 --draft-only
+python3 tools/propose_sections.py --source-key national-disability-insurance-scheme-act-2013 --provision 34 --draft-only
+python3 tools/propose_sections.py --source-key ndis-supports-for-participants-rules-2013 --provision 5.1 --draft-only
+python3 tools/propose_sections.py --source-key corporations-act-2001 --provision 1041H --char-limit 5000 --draft-only
+python3 tools/propose_sections.py --source-key fair-work-act-2009 --provision 340 --provision 345 --draft-only
+python3 tools/propose_sections.py --source-key migration-act-1958 --provision 36 --char-limit 8000 --draft-only
+python3 tools/propose_sections.py --source-key migration-act-1958 --provision 36A --char-limit 8000 --draft-only
+python3 tools/propose_sections.py --source-key migration-act-1958 --provision 46 --char-limit 5000 --draft-only
+python3 tools/propose_sections.py --source-key migration-act-1958 --provision 47 --char-limit 5000 --draft-only
+python3 tools/propose_sections.py --source-key migration-act-1958 --provision 48 --char-limit 5000 --draft-only
 python3 tools/run_manifest_proposals.py --source-key migration-act-1958 --batch-size 25 --max-batches 1 --keep-alive 30m
 python3 tools/run_manifest_proposals.py --model qwen3:8b --batch-size 25 --keep-alive=-1
 python3 tools/generate_reviewed_rules.py --offline
 lake build
 ```
 
-For the sections 81–83 passage bindings, place the pinned NDIS Act EPUB in
+For the sections 73B–73F and 74–86 passage bindings, place the pinned NDIS Act EPUB in
 the local source cache (or set `LEAN_AU_LAW_SOURCE_DIR` as below), then run:
 
 ```sh
@@ -48,8 +49,30 @@ python3 tools/verify_reviewed_passages.py --show
 The first command verifies the source, section and clause hashes and their
 links to reviewed rules. The second also prints the verified passages and
 source attribution. Offsets refer to Unicode characters in extractor v5 output.
-The repository stores ranges and hashes in `data/reviewed_passages.json`;
-the original EPUB remains outside Git.
+The repository stores ranges and hashes in `data/reviewed_passages.json`.
+Selected proposal reports also contain attributed, normalized passages. The
+original EPUB remains outside Git.
+
+For example, run
+
+```sh
+python3 tools/propose_sections.py --source-key national-disability-insurance-scheme-act-2013 --provision 76 --extractor-version 5
+```
+
+For explicitly selected provisions, proposals include source passages by
+default. Set a character limit large enough for the whole section.
+The command checks the passage against its source hash and includes the
+normalized text, citation and licence in each proposal. It requires a manifest
+with reviewed CC BY 4.0 terms. Use `--draft-only` for selected drafts that
+omit source text. Bulk queue drafts continue to store hashes and citations.
+For an existing complete proposal, use
+`tools/attach_source_passages.py REPORT --manifest MANIFEST` with the pinned
+source cached locally. Add `--check` to verify the attached text without writing.
+The section 84–86 report can be checked with
+
+```sh
+python3 tools/attach_source_passages.py reports/section_proposals/ndis-s84-86-full-20261216.json --manifest data/campaign_manifests/commonwealth-and-biosecurity.json --check
+```
 
 The final two commands form the fully offline Lean regeneration/build path,
 using digests already recorded in the reviewed-rule file. They do not fetch
@@ -70,7 +93,7 @@ the Git checkout. For example:
 export LEAN_AU_LAW_SOURCE_DIR="$HOME/.local/share/lean-au-law/sources"
 python3 tools/parse_commonwealth.py --verify-source
 python3 tools/generate_lean_snapshots.py
-python3 tools/propose_sections.py --source-key migration-act-1958 --provision 3A
+python3 tools/propose_sections.py --source-key migration-act-1958 --provision 3A --draft-only
 python3 tools/propose_sections.py --source-key migration-act-1958 --all --max-provisions 25 --resume --keep-alive 30m
 python3 tools/generate_reviewed_rules.py
 lake build

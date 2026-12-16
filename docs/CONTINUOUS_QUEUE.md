@@ -49,6 +49,21 @@ public theorems. The worker remained active with zero restarts and exit status
 showed 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage remains
 unavailable.
 
+At 17:14, section 76 used 567 prompt and 195 generated tokens in
+2.066 seconds. The build passed and the axiom audit checked 12,301
+public theorems. Passage checks now cover 122 rule links across
+sections 73B–73F and 74–86. Their 18 proposals contain attributed
+passages. The proposal command can include complete passages for
+explicitly selected provisions with reviewed CC BY 4.0 terms.
+
+At 17:09, the full-text section 84–86 proposals took 1.794, 1.553 and
+1.513 seconds. Their prompt/generated token counts were 853/154,
+447/142 and 504/137. Model loads took 0.140, 0.127 and 0.128 seconds.
+Cached-token counts were unavailable. The build passed and the axiom
+audit checked 12,258 public theorems. The passage verifier checked 39
+rule links across sections 81–86. The six proposal passages are now
+stored with citations and licence information.
+
 At 17:00, the section 83 full-text proposal used 1,065 prompt and 182
 generated tokens in 2.087 seconds. The reported load time was 0.138 seconds;
 cached-token counts were unavailable. The passage verifier linked 19 rules

@@ -54262,6 +54262,775 @@
       "value": 30,
       "unit": "penalty_units",
       "review_note": "Records the civil penalty of 30 penalty units for an s 83(3D) contravention; no dollar conversion or liability determination is modeled."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_1_statement_notice_power",
+      "boolean_inputs": [
+        "person_is_plan_nominee",
+        "matter_relates_to_disposal",
+        "amount_is_ndis_amount",
+        "amount_paid_to_nominee_on_behalf_of_participant",
+        "disposal_is_by_plan_nominee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_plan_nominee"
+          },
+          {
+            "var": "matter_relates_to_disposal"
+          },
+          {
+            "var": "amount_is_ndis_amount"
+          },
+          {
+            "var": "amount_paid_to_nominee_on_behalf_of_participant"
+          },
+          {
+            "var": "disposal_is_by_plan_nominee"
+          }
+        ]
+      },
+      "review_note": "Models the scope of the CEO notice power for a statement about disposal by the plan nominee of an NDIS amount paid to that nominee on the participant’s behalf. The amount and disposal classifications are inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_2_notice_content",
+      "boolean_inputs": [
+        "notice_under_s84_subsection_1",
+        "notice_specifies_method",
+        "notice_specifies_period"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "notice_under_s84_subsection_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "notice_specifies_method"
+              },
+              {
+                "var": "notice_specifies_period"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A notice under subsection (1) must specify how and within what period the statement is to be given."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_3_missing_method_safeguard",
+      "boolean_inputs": [
+        "notice_under_s84_subsection_1",
+        "notice_omits_method",
+        "notice_treated_as_ineffective_solely_for_method_omission"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "notice_under_s84_subsection_1"
+                },
+                {
+                  "var": "notice_omits_method"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "var": "notice_treated_as_ineffective_solely_for_method_omission"
+            }
+          }
+        ]
+      },
+      "review_note": "Omission of the method alone does not make the notice ineffective. Other grounds of ineffectiveness remain open."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_4_minimum_period",
+      "boolean_inputs": [
+        "notice_under_s84_subsection_1",
+        "period_ends_at_least_14_days_after_notice_given"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "notice_under_s84_subsection_1"
+            }
+          },
+          {
+            "var": "period_ends_at_least_14_days_after_notice_given"
+          }
+        ]
+      },
+      "review_note": "The specified period must end at least 14 days after the day the notice is given."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_5_approved_form",
+      "boolean_inputs": [
+        "statement_in_response_to_s84_subsection_1_notice",
+        "statement_in_ceo_approved_form"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "statement_in_response_to_s84_subsection_1_notice"
+            }
+          },
+          {
+            "var": "statement_in_ceo_approved_form"
+          }
+        ]
+      },
+      "review_note": "A responsive statement must follow a form approved by the CEO."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_6_7_offence_after_excuse",
+      "boolean_inputs": [
+        "person_is_plan_nominee",
+        "notice_under_s84_subsection_1",
+        "person_refuses_to_comply",
+        "person_fails_to_comply",
+        "person_has_reasonable_excuse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_plan_nominee"
+          },
+          {
+            "var": "notice_under_s84_subsection_1"
+          },
+          {
+            "or": [
+              {
+                "var": "person_refuses_to_comply"
+              },
+              {
+                "var": "person_fails_to_comply"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "person_has_reasonable_excuse"
+            }
+          }
+        ]
+      },
+      "review_note": "Models the subsection offence elements together with its reasonable-excuse exception. Refusal and failure are alternative routes. The legal and factual findings remain inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse",
+      "boolean_inputs": [
+        "person_is_plan_nominee",
+        "notice_under_s84_subsection_1",
+        "person_refuses_to_comply",
+        "person_fails_to_comply",
+        "person_has_reasonable_excuse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_plan_nominee"
+          },
+          {
+            "var": "notice_under_s84_subsection_1"
+          },
+          {
+            "or": [
+              {
+                "var": "person_refuses_to_comply"
+              },
+              {
+                "var": "person_fails_to_comply"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "person_has_reasonable_excuse"
+            }
+          }
+        ]
+      },
+      "review_note": "Models the subsection civil contravention elements together with its reasonable-excuse exception. Refusal and failure are alternative routes. The legal and factual findings remain inputs."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_7a_reasonable_excuse",
+      "boolean_inputs": [
+        "person_is_individual",
+        "notice_under_s84_subsection_1",
+        "refusal_or_failure_ground_might_incriminate_or_expose_to_penalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_individual"
+          },
+          {
+            "var": "notice_under_s84_subsection_1"
+          },
+          {
+            "var": "refusal_or_failure_ground_might_incriminate_or_expose_to_penalty"
+          }
+        ]
+      },
+      "review_note": "An individual’s refusal or failure on the stated incrimination or penalty ground is a reasonable excuse. Other reasonable excuses remain possible."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_8_strict_liability",
+      "boolean_inputs": [
+        "offence_is_under_s84_subsection_6",
+        "offence_classified_as_strict_liability"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "offence_is_under_s84_subsection_6"
+            }
+          },
+          {
+            "var": "offence_classified_as_strict_liability"
+          }
+        ]
+      },
+      "review_note": "Section 84(8) classifies the subsection (6) offence as strict liability. The effect of Criminal Code section 6.1 remains outside this predicate."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s84_subsection_9_extension_scope",
+      "boolean_inputs": [
+        "matter_is_act_omission_matter_or_thing",
+        "subject_is_person"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matter_is_act_omission_matter_or_thing"
+          },
+          {
+            "var": "subject_is_person"
+          }
+        ]
+      },
+      "review_note": "The section extends to matters outside Australia and all persons irrespective of nationality or citizenship."
+    },
+    {
+      "id": "ndis_act_s84_subsection_6_offence_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "value": 30,
+      "unit": "penalty_units",
+      "review_note": "Records the stated offence penalty in penalty units."
+    },
+    {
+      "id": "ndis_act_s84_subsection_8a_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "84",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money",
+      "provision_key": "v3:b6ab3d0f9358c0406c79ed547057a9cb38c6d0848211dbdabd7ebe6c5c5e7d82",
+      "extractor_version": 5,
+      "excerpt_sha256": "d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c",
+      "reviewed_on": "2026-12-16",
+      "value": 30,
+      "unit": "penalty_units",
+      "review_note": "Records the stated civil penalty in penalty units."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "85",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 85 Right of nominee to attend with participant",
+      "provision_key": "v3:16b1de4627f2ce3a162a57dbdba269db257006970f72613df8459543824f43ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "5906f3af2632cb4bbd5c7d734e5ca8fe078d1679a7bb3214976b621ce02cb47a",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s85_subsection_1_accompaniment_permission",
+      "boolean_inputs": [
+        "ceo_request_under_act",
+        "participant_has_nominee",
+        "request_is_to_undergo_assessment_or_examination",
+        "participant_wishes_nominee_to_accompany",
+        "conductor_consents_to_extent_of_accompaniment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ceo_request_under_act"
+          },
+          {
+            "var": "participant_has_nominee"
+          },
+          {
+            "var": "request_is_to_undergo_assessment_or_examination"
+          },
+          {
+            "var": "participant_wishes_nominee_to_accompany"
+          },
+          {
+            "var": "conductor_consents_to_extent_of_accompaniment"
+          }
+        ]
+      },
+      "review_note": "The nominee may accompany the participant during the requested assessment or examination to the extent the participant wishes and the conductor consents."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "85",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 85 Right of nominee to attend with participant",
+      "provision_key": "v3:16b1de4627f2ce3a162a57dbdba269db257006970f72613df8459543824f43ce",
+      "extractor_version": 5,
+      "excerpt_sha256": "5906f3af2632cb4bbd5c7d734e5ca8fe078d1679a7bb3214976b621ce02cb47a",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s85_subsection_2_corporate_representative",
+      "boolean_inputs": [
+        "nominee_is_body_corporate",
+        "actor_is_officer_or_employee_of_nominee",
+        "actor_is_nominee"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "nominee_is_body_corporate"
+              },
+              {
+                "var": "actor_is_officer_or_employee_of_nominee"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "nominee_is_body_corporate"
+                }
+              },
+              {
+                "var": "actor_is_nominee"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For the last reference to nominee in subsection (1), use an officer or employee if the nominee is a body corporate; otherwise use the nominee."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "86",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee",
+      "provision_key": "v3:9bf8bf87f08e68a87eadd6a8b24a28f357b8a057b259781c012dbf080742e304",
+      "extractor_version": 5,
+      "excerpt_sha256": "395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s86_subsection_1_appointment_authority",
+      "boolean_inputs": [
+        "actor_is_ceo",
+        "appointment_in_writing",
+        "appointee_is_person",
+        "appointment_for_participant",
+        "section_88_requirements_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actor_is_ceo"
+          },
+          {
+            "var": "appointment_in_writing"
+          },
+          {
+            "var": "appointee_is_person"
+          },
+          {
+            "var": "appointment_for_participant"
+          },
+          {
+            "var": "section_88_requirements_satisfied"
+          }
+        ]
+      },
+      "review_note": "Models the CEO’s written appointment power, including the section 88 requirements identified in the note. Section 88 compliance remains an input."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "86",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee",
+      "provision_key": "v3:9bf8bf87f08e68a87eadd6a8b24a28f357b8a057b259781c012dbf080742e304",
+      "extractor_version": 5,
+      "excerpt_sha256": "395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s86_subsection_2_appointment_route",
+      "boolean_inputs": [
+        "appointment_at_participant_request",
+        "appointment_on_ceo_initiative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "appointment_at_participant_request"
+          },
+          {
+            "var": "appointment_on_ceo_initiative"
+          }
+        ]
+      },
+      "review_note": "An appointment may be made at the participant’s request or on the CEO’s initiative."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "86",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee",
+      "provision_key": "v3:9bf8bf87f08e68a87eadd6a8b24a28f357b8a057b259781c012dbf080742e304",
+      "extractor_version": 5,
+      "excerpt_sha256": "395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s86_subsection_3_matter_scope",
+      "boolean_inputs": [
+        "appointment_limits_matters",
+        "matter_within_appointment_limit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_limits_matters"
+            }
+          },
+          {
+            "var": "matter_within_appointment_limit"
+          }
+        ]
+      },
+      "review_note": "An appointment may limit matters; an act within the appointment’s scope must respect any such limit."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "86",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee",
+      "provision_key": "v3:9bf8bf87f08e68a87eadd6a8b24a28f357b8a057b259781c012dbf080742e304",
+      "extractor_version": 5,
+      "excerpt_sha256": "395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s86_subsection_4_term_scope",
+      "boolean_inputs": [
+        "appointment_has_specified_term",
+        "time_within_specified_term"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_has_specified_term"
+            }
+          },
+          {
+            "var": "time_within_specified_term"
+          }
+        ]
+      },
+      "review_note": "An appointment may have a specified term. Period expiry and a specified event are examples under subsection (5), not exhaustive methods."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "86",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee",
+      "provision_key": "v3:9bf8bf87f08e68a87eadd6a8b24a28f357b8a057b259781c012dbf080742e304",
+      "extractor_version": 5,
+      "excerpt_sha256": "395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s86_subsection_5_term_methods",
+      "boolean_inputs": [
+        "term_specified_by_period_expiry",
+        "term_specified_by_event_occurrence",
+        "term_specified_by_other_manner"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "term_specified_by_period_expiry"
+          },
+          {
+            "var": "term_specified_by_event_occurrence"
+          },
+          {
+            "var": "term_specified_by_other_manner"
+          }
+        ]
+      },
+      "review_note": "A specified term may use expiry of a period, occurrence of an event, or another manner. This classifies a specified term and does not require one."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "86",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee",
+      "provision_key": "v3:9bf8bf87f08e68a87eadd6a8b24a28f357b8a057b259781c012dbf080742e304",
+      "extractor_version": 5,
+      "excerpt_sha256": "395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s86_subsection_6_multiple_nominees",
+      "boolean_inputs": [
+        "appointment_otherwise_permitted",
+        "another_plan_nominee_already_appointed",
+        "additional_appointment_permitted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "appointment_otherwise_permitted"
+                },
+                {
+                  "var": "another_plan_nominee_already_appointed"
+                }
+              ]
+            }
+          },
+          {
+            "var": "additional_appointment_permitted"
+          }
+        ]
+      },
+      "review_note": "An existing plan nominee does not itself bar another otherwise permitted appointment. All other appointment requirements still apply."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "76",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 76 Duty to children",
+      "provision_key": "v3:039be6328ac8c92c1086bebe0fc7ae545b97ca30dfadce3a712db81e7b061c08",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a37101b72e0311954adde2db02f7647b88003734836e691c7bfb5725da96005",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s76_subsection_1_duty_satisfaction",
+      "boolean_inputs": [
+        "person_may_act_because_of_s74",
+        "person_ascertained_child_wishes",
+        "person_acted_in_child_best_interests"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "person_may_act_because_of_s74"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "person_ascertained_child_wishes"
+              },
+              {
+                "var": "person_acted_in_child_best_interests"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The duty under s 76(1) is to ascertain the child’s wishes and act in the child’s best interests. Actual satisfaction is distinct from the reasonable-belief protections."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "76",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 76 Duty to children",
+      "provision_key": "v3:039be6328ac8c92c1086bebe0fc7ae545b97ca30dfadce3a712db81e7b061c08",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a37101b72e0311954adde2db02f7647b88003734836e691c7bfb5725da96005",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s76_subsection_2_action_protection",
+      "boolean_inputs": [
+        "person_subject_to_s76_duty",
+        "person_does_thing",
+        "reasonably_believes_child_wishes_ascertained",
+        "reasonably_believes_doing_thing_best_for_child"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_subject_to_s76_duty"
+          },
+          {
+            "var": "person_does_thing"
+          },
+          {
+            "var": "reasonably_believes_child_wishes_ascertained"
+          },
+          {
+            "var": "reasonably_believes_doing_thing_best_for_child"
+          }
+        ]
+      },
+      "review_note": "No breach by doing the thing if the person reasonably believes at that time that the child’s wishes were ascertained and doing it is in the child’s best interests."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "76",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 76 Duty to children",
+      "provision_key": "v3:039be6328ac8c92c1086bebe0fc7ae545b97ca30dfadce3a712db81e7b061c08",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a37101b72e0311954adde2db02f7647b88003734836e691c7bfb5725da96005",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s76_subsection_3_omission_protection",
+      "boolean_inputs": [
+        "person_subject_to_s76_duty",
+        "person_refrains_from_thing",
+        "reasonably_believes_child_wishes_ascertained",
+        "reasonably_believes_not_doing_thing_best_for_child"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_subject_to_s76_duty"
+          },
+          {
+            "var": "person_refrains_from_thing"
+          },
+          {
+            "var": "reasonably_believes_child_wishes_ascertained"
+          },
+          {
+            "var": "reasonably_believes_not_doing_thing_best_for_child"
+          }
+        ]
+      },
+      "review_note": "No breach by refraining if the person reasonably believes at the relevant time that the child’s wishes were ascertained and not doing it is in the child’s best interests."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "76",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 76 Duty to children",
+      "provision_key": "v3:039be6328ac8c92c1086bebe0fc7ae545b97ca30dfadce3a712db81e7b061c08",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a37101b72e0311954adde2db02f7647b88003734836e691c7bfb5725da96005",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s76_subsection_4_additional_duties",
+      "boolean_inputs": [
+        "person_may_act_for_child_because_of_s74",
+        "rules_prescribe_duty_for_person",
+        "duty_concerns_child"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_may_act_for_child_because_of_s74"
+          },
+          {
+            "var": "rules_prescribe_duty_for_person"
+          },
+          {
+            "var": "duty_concerns_child"
+          }
+        ]
+      },
+      "review_note": "The Rules may prescribe other duties for a person who may act in relation to a child because of s 74. Supporting the child’s own decisions and giving appropriate weight to views are examples."
     }
   ]
 }

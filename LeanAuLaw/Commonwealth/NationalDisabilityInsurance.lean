@@ -2250,4 +2250,69 @@ theorem section_83_reporting_and_notice_safeguards :
       ndis_act_s83_subsection_4_extension_scope true true = true := by
   decide
 
+/-- Section 84(4) measures the minimum end day from the day the notice is given. -/
+def section84NoticePeriodValid (noticeDay endDay : Nat) : Prop :=
+  noticeDay + 14 ≤ endDay
+
+theorem section_84_minimum_notice_period :
+    section84NoticePeriodValid 5 19 ∧ ¬ section84NoticePeriodValid 5 18 := by
+  unfold section84NoticePeriodValid
+  decide
+
+/-- The encoded offence and civil elements share the reasonable-excuse exception. -/
+theorem section_84_offence_and_civil_elements_agree
+    (nominee notice refuses fails excuse : Bool) :
+    ndis_act_s84_subsection_6_7_offence_after_excuse nominee notice refuses fails excuse =
+      ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse
+        nominee notice refuses fails excuse := rfl
+
+theorem section_84_notice_and_excuse_boundaries :
+    ndis_act_s84_subsection_1_statement_notice_power true true true true true = true ∧
+      ndis_act_s84_subsection_1_statement_notice_power true true false true true = false ∧
+      ndis_act_s84_subsection_2_notice_content true false true = false ∧
+      ndis_act_s84_subsection_3_missing_method_safeguard true true false = true ∧
+      ndis_act_s84_subsection_3_missing_method_safeguard true true true = false ∧
+      ndis_act_s84_subsection_4_minimum_period true false = false ∧
+      ndis_act_s84_subsection_5_approved_form true false = false ∧
+      ndis_act_s84_subsection_6_7_offence_after_excuse true true true false false = true ∧
+      ndis_act_s84_subsection_6_7_offence_after_excuse true true true false true = false ∧
+      ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false true true = false ∧
+      ndis_act_s84_subsection_7a_reasonable_excuse true true true = true ∧
+      ndis_act_s84_subsection_7a_reasonable_excuse false true true = false ∧
+      ndis_act_s84_subsection_8_strict_liability true false = false ∧
+      ndis_act_s84_subsection_6_offence_penalty_units = 30 ∧
+      ndis_act_s84_subsection_8a_civil_penalty_units = 30 := by
+  decide
+
+theorem section_85_accompaniment_and_corporate_representation :
+    ndis_act_s85_subsection_1_accompaniment_permission true true true true true = true ∧
+      ndis_act_s85_subsection_1_accompaniment_permission true true true false true = false ∧
+      ndis_act_s85_subsection_1_accompaniment_permission true true true true false = false ∧
+      ndis_act_s85_subsection_2_corporate_representative true true false = true ∧
+      ndis_act_s85_subsection_2_corporate_representative true false true = false ∧
+      ndis_act_s85_subsection_2_corporate_representative false false true = true := by
+  decide
+
+theorem section_86_appointment_scope_and_multiple_nominees :
+    ndis_act_s86_subsection_1_appointment_authority true true true true true = true ∧
+      ndis_act_s86_subsection_1_appointment_authority true true true true false = false ∧
+      ndis_act_s86_subsection_2_appointment_route true false = true ∧
+      ndis_act_s86_subsection_2_appointment_route false true = true ∧
+      ndis_act_s86_subsection_3_matter_scope true false = false ∧
+      ndis_act_s86_subsection_4_term_scope true false = false ∧
+      ndis_act_s86_subsection_5_term_methods false false true = true ∧
+      ndis_act_s86_subsection_6_multiple_nominees true true true = true ∧
+      ndis_act_s86_subsection_6_multiple_nominees true true false = false := by
+  decide
+
+/-- Section 76 distinguishes actual duty satisfaction from reasonable-belief protections. -/
+theorem section_76_reasonable_belief_protections :
+    ndis_act_s76_subsection_1_duty_satisfaction true false true = false ∧
+      ndis_act_s76_subsection_2_action_protection true true true true = true ∧
+      ndis_act_s76_subsection_2_action_protection true true false true = false ∧
+      ndis_act_s76_subsection_3_omission_protection true true true true = true ∧
+      ndis_act_s76_subsection_3_omission_protection true true true false = false ∧
+      ndis_act_s76_subsection_4_additional_duties true true true = true := by
+  decide
+
 end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

@@ -25710,6 +25710,501 @@ theorem ndis_act_s83_subsection_4_extension_scope_rejecting_assignment :
 def ndis_act_s83_subsection_3d_civil_penalty_units : Nat := 30
 theorem ndis_act_s83_subsection_3d_civil_penalty_units_equals_30 : ndis_act_s83_subsection_3d_civil_penalty_units = 30 := rfl
 
+/- Reviewed on 2026-12-16. Models the scope of the CEO notice power for a statement about disposal by the plan nominee of an NDIS amount paid to that nominee on the participant’s behalf. The amount and disposal classifications are inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_1_statement_notice_power (person_is_plan_nominee matter_relates_to_disposal amount_is_ndis_amount amount_paid_to_nominee_on_behalf_of_participant disposal_is_by_plan_nominee : Bool) : Bool :=
+  (person_is_plan_nominee && matter_relates_to_disposal && amount_is_ndis_amount && amount_paid_to_nominee_on_behalf_of_participant && disposal_is_by_plan_nominee)
+theorem ndis_act_s84_subsection_1_statement_notice_power_satisfying_assignment :
+    ndis_act_s84_subsection_1_statement_notice_power true true true true true = true := rfl
+theorem ndis_act_s84_subsection_1_statement_notice_power_depends_on_person_is_plan_nominee :
+    (ndis_act_s84_subsection_1_statement_notice_power false true true true true = false) ∧
+      ndis_act_s84_subsection_1_statement_notice_power true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_1_statement_notice_power_depends_on_matter_relates_to_disposal :
+    (ndis_act_s84_subsection_1_statement_notice_power true false true true true = false) ∧
+      ndis_act_s84_subsection_1_statement_notice_power true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_1_statement_notice_power_depends_on_amount_is_ndis_amount :
+    (ndis_act_s84_subsection_1_statement_notice_power true true false true true = false) ∧
+      ndis_act_s84_subsection_1_statement_notice_power true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_1_statement_notice_power_depends_on_amount_paid_to_nominee_on_behalf_of_participant :
+    (ndis_act_s84_subsection_1_statement_notice_power true true true false true = false) ∧
+      ndis_act_s84_subsection_1_statement_notice_power true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_1_statement_notice_power_depends_on_disposal_is_by_plan_nominee :
+    (ndis_act_s84_subsection_1_statement_notice_power true true true true false = false) ∧
+      ndis_act_s84_subsection_1_statement_notice_power true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_1_statement_notice_power_rejecting_assignment :
+    ndis_act_s84_subsection_1_statement_notice_power false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A notice under subsection (1) must specify how and within what period the statement is to be given.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_2_notice_content (notice_under_s84_subsection_1 notice_specifies_method notice_specifies_period : Bool) : Bool :=
+  ((!notice_under_s84_subsection_1) || (notice_specifies_method && notice_specifies_period))
+theorem ndis_act_s84_subsection_2_notice_content_satisfying_assignment :
+    ndis_act_s84_subsection_2_notice_content false false false = true := rfl
+theorem ndis_act_s84_subsection_2_notice_content_depends_on_notice_under_s84_subsection_1 :
+    (ndis_act_s84_subsection_2_notice_content false false false = true) ∧
+      ndis_act_s84_subsection_2_notice_content true false false = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_2_notice_content_depends_on_notice_specifies_method :
+    (ndis_act_s84_subsection_2_notice_content true false true = false) ∧
+      ndis_act_s84_subsection_2_notice_content true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_2_notice_content_depends_on_notice_specifies_period :
+    (ndis_act_s84_subsection_2_notice_content true true false = false) ∧
+      ndis_act_s84_subsection_2_notice_content true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_2_notice_content_rejecting_assignment :
+    ndis_act_s84_subsection_2_notice_content true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Omission of the method alone does not make the notice ineffective. Other grounds of ineffectiveness remain open.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_3_missing_method_safeguard (notice_under_s84_subsection_1 notice_omits_method notice_treated_as_ineffective_solely_for_method_omission : Bool) : Bool :=
+  ((!(notice_under_s84_subsection_1 && notice_omits_method)) || (!notice_treated_as_ineffective_solely_for_method_omission))
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_satisfying_assignment :
+    ndis_act_s84_subsection_3_missing_method_safeguard false false false = true := rfl
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_depends_on_notice_under_s84_subsection_1 :
+    (ndis_act_s84_subsection_3_missing_method_safeguard false true true = true) ∧
+      ndis_act_s84_subsection_3_missing_method_safeguard true true true = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_depends_on_notice_omits_method :
+    (ndis_act_s84_subsection_3_missing_method_safeguard true false true = true) ∧
+      ndis_act_s84_subsection_3_missing_method_safeguard true true true = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_depends_on_notice_treated_as_ineffective_solely_for_method_omission :
+    (ndis_act_s84_subsection_3_missing_method_safeguard true true false = true) ∧
+      ndis_act_s84_subsection_3_missing_method_safeguard true true true = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_rejecting_assignment :
+    ndis_act_s84_subsection_3_missing_method_safeguard true true true = false := rfl
+
+/- Reviewed on 2026-12-16. The specified period must end at least 14 days after the day the notice is given.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_4_minimum_period (notice_under_s84_subsection_1 period_ends_at_least_14_days_after_notice_given : Bool) : Bool :=
+  ((!notice_under_s84_subsection_1) || period_ends_at_least_14_days_after_notice_given)
+theorem ndis_act_s84_subsection_4_minimum_period_satisfying_assignment :
+    ndis_act_s84_subsection_4_minimum_period false false = true := rfl
+theorem ndis_act_s84_subsection_4_minimum_period_depends_on_notice_under_s84_subsection_1 :
+    (ndis_act_s84_subsection_4_minimum_period false false = true) ∧
+      ndis_act_s84_subsection_4_minimum_period true false = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_4_minimum_period_depends_on_period_ends_at_least_14_days_after_notice_given :
+    (ndis_act_s84_subsection_4_minimum_period true false = false) ∧
+      ndis_act_s84_subsection_4_minimum_period true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_4_minimum_period_rejecting_assignment :
+    ndis_act_s84_subsection_4_minimum_period true false = false := rfl
+
+/- Reviewed on 2026-12-16. A responsive statement must follow a form approved by the CEO.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_5_approved_form (statement_in_response_to_s84_subsection_1_notice statement_in_ceo_approved_form : Bool) : Bool :=
+  ((!statement_in_response_to_s84_subsection_1_notice) || statement_in_ceo_approved_form)
+theorem ndis_act_s84_subsection_5_approved_form_satisfying_assignment :
+    ndis_act_s84_subsection_5_approved_form false false = true := rfl
+theorem ndis_act_s84_subsection_5_approved_form_depends_on_statement_in_response_to_s84_subsection_1_notice :
+    (ndis_act_s84_subsection_5_approved_form false false = true) ∧
+      ndis_act_s84_subsection_5_approved_form true false = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_5_approved_form_depends_on_statement_in_ceo_approved_form :
+    (ndis_act_s84_subsection_5_approved_form true false = false) ∧
+      ndis_act_s84_subsection_5_approved_form true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_5_approved_form_rejecting_assignment :
+    ndis_act_s84_subsection_5_approved_form true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the subsection offence elements together with its reasonable-excuse exception. Refusal and failure are alternative routes. The legal and factual findings remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_6_7_offence_after_excuse (person_is_plan_nominee notice_under_s84_subsection_1 person_refuses_to_comply person_fails_to_comply person_has_reasonable_excuse : Bool) : Bool :=
+  (person_is_plan_nominee && notice_under_s84_subsection_1 && (person_refuses_to_comply || person_fails_to_comply) && (!person_has_reasonable_excuse))
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_satisfying_assignment :
+    ndis_act_s84_subsection_6_7_offence_after_excuse true true false true false = true := rfl
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_depends_on_person_is_plan_nominee :
+    (ndis_act_s84_subsection_6_7_offence_after_excuse false true false true false = false) ∧
+      ndis_act_s84_subsection_6_7_offence_after_excuse true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_depends_on_notice_under_s84_subsection_1 :
+    (ndis_act_s84_subsection_6_7_offence_after_excuse true false false true false = false) ∧
+      ndis_act_s84_subsection_6_7_offence_after_excuse true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_depends_on_person_refuses_to_comply :
+    (ndis_act_s84_subsection_6_7_offence_after_excuse true true false false false = false) ∧
+      ndis_act_s84_subsection_6_7_offence_after_excuse true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_depends_on_person_fails_to_comply :
+    (ndis_act_s84_subsection_6_7_offence_after_excuse true true false false false = false) ∧
+      ndis_act_s84_subsection_6_7_offence_after_excuse true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_depends_on_person_has_reasonable_excuse :
+    (ndis_act_s84_subsection_6_7_offence_after_excuse true true false true false = true) ∧
+      ndis_act_s84_subsection_6_7_offence_after_excuse true true false true true = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_rejecting_assignment :
+    ndis_act_s84_subsection_6_7_offence_after_excuse false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the subsection civil contravention elements together with its reasonable-excuse exception. Refusal and failure are alternative routes. The legal and factual findings remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse (person_is_plan_nominee notice_under_s84_subsection_1 person_refuses_to_comply person_fails_to_comply person_has_reasonable_excuse : Bool) : Bool :=
+  (person_is_plan_nominee && notice_under_s84_subsection_1 && (person_refuses_to_comply || person_fails_to_comply) && (!person_has_reasonable_excuse))
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_satisfying_assignment :
+    ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false true false = true := rfl
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_depends_on_person_is_plan_nominee :
+    (ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse false true false true false = false) ∧
+      ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_depends_on_notice_under_s84_subsection_1 :
+    (ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true false false true false = false) ∧
+      ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_depends_on_person_refuses_to_comply :
+    (ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false false false = false) ∧
+      ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_depends_on_person_fails_to_comply :
+    (ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false false false = false) ∧
+      ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_depends_on_person_has_reasonable_excuse :
+    (ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false true false = true) ∧
+      ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse true true false true true = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_rejecting_assignment :
+    ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An individual’s refusal or failure on the stated incrimination or penalty ground is a reasonable excuse. Other reasonable excuses remain possible.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_7a_reasonable_excuse (person_is_individual notice_under_s84_subsection_1 refusal_or_failure_ground_might_incriminate_or_expose_to_penalty : Bool) : Bool :=
+  (person_is_individual && notice_under_s84_subsection_1 && refusal_or_failure_ground_might_incriminate_or_expose_to_penalty)
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_satisfying_assignment :
+    ndis_act_s84_subsection_7a_reasonable_excuse true true true = true := rfl
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_depends_on_person_is_individual :
+    (ndis_act_s84_subsection_7a_reasonable_excuse false true true = false) ∧
+      ndis_act_s84_subsection_7a_reasonable_excuse true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_depends_on_notice_under_s84_subsection_1 :
+    (ndis_act_s84_subsection_7a_reasonable_excuse true false true = false) ∧
+      ndis_act_s84_subsection_7a_reasonable_excuse true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_depends_on_refusal_or_failure_ground_might_incriminate_or_expose_to_penalty :
+    (ndis_act_s84_subsection_7a_reasonable_excuse true true false = false) ∧
+      ndis_act_s84_subsection_7a_reasonable_excuse true true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_rejecting_assignment :
+    ndis_act_s84_subsection_7a_reasonable_excuse false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 84(8) classifies the subsection (6) offence as strict liability. The effect of Criminal Code section 6.1 remains outside this predicate.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_8_strict_liability (offence_is_under_s84_subsection_6 offence_classified_as_strict_liability : Bool) : Bool :=
+  ((!offence_is_under_s84_subsection_6) || offence_classified_as_strict_liability)
+theorem ndis_act_s84_subsection_8_strict_liability_satisfying_assignment :
+    ndis_act_s84_subsection_8_strict_liability false false = true := rfl
+theorem ndis_act_s84_subsection_8_strict_liability_depends_on_offence_is_under_s84_subsection_6 :
+    (ndis_act_s84_subsection_8_strict_liability false false = true) ∧
+      ndis_act_s84_subsection_8_strict_liability true false = false := by constructor <;> rfl
+theorem ndis_act_s84_subsection_8_strict_liability_depends_on_offence_classified_as_strict_liability :
+    (ndis_act_s84_subsection_8_strict_liability true false = false) ∧
+      ndis_act_s84_subsection_8_strict_liability true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_8_strict_liability_rejecting_assignment :
+    ndis_act_s84_subsection_8_strict_liability true false = false := rfl
+
+/- Reviewed on 2026-12-16. The section extends to matters outside Australia and all persons irrespective of nationality or citizenship.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+def ndis_act_s84_subsection_9_extension_scope (matter_is_act_omission_matter_or_thing subject_is_person : Bool) : Bool :=
+  (matter_is_act_omission_matter_or_thing && subject_is_person)
+theorem ndis_act_s84_subsection_9_extension_scope_satisfying_assignment :
+    ndis_act_s84_subsection_9_extension_scope true true = true := rfl
+theorem ndis_act_s84_subsection_9_extension_scope_depends_on_matter_is_act_omission_matter_or_thing :
+    (ndis_act_s84_subsection_9_extension_scope false true = false) ∧
+      ndis_act_s84_subsection_9_extension_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_9_extension_scope_depends_on_subject_is_person :
+    (ndis_act_s84_subsection_9_extension_scope true false = false) ∧
+      ndis_act_s84_subsection_9_extension_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s84_subsection_9_extension_scope_rejecting_assignment :
+    ndis_act_s84_subsection_9_extension_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records the stated offence penalty in penalty units.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s84_subsection_6_offence_penalty_units : Nat := 30
+theorem ndis_act_s84_subsection_6_offence_penalty_units_equals_30 : ndis_act_s84_subsection_6_offence_penalty_units = 30 := rfl
+
+/- Reviewed on 2026-12-16. Records the stated civil penalty in penalty units.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 84 Statement by plan nominee regarding disposal of money.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d9ba0f0daa0e72c288ef3fc11cc3043ff26b5b27b94fbb3826a48ed2583ede9c. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s84_subsection_8a_civil_penalty_units : Nat := 30
+theorem ndis_act_s84_subsection_8a_civil_penalty_units_equals_30 : ndis_act_s84_subsection_8a_civil_penalty_units = 30 := rfl
+
+/- Reviewed on 2026-12-16. The nominee may accompany the participant during the requested assessment or examination to the extent the participant wishes and the conductor consents.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 85 Right of nominee to attend with participant.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 5906f3af2632cb4bbd5c7d734e5ca8fe078d1679a7bb3214976b621ce02cb47a. -/
+def ndis_act_s85_subsection_1_accompaniment_permission (ceo_request_under_act participant_has_nominee request_is_to_undergo_assessment_or_examination participant_wishes_nominee_to_accompany conductor_consents_to_extent_of_accompaniment : Bool) : Bool :=
+  (ceo_request_under_act && participant_has_nominee && request_is_to_undergo_assessment_or_examination && participant_wishes_nominee_to_accompany && conductor_consents_to_extent_of_accompaniment)
+theorem ndis_act_s85_subsection_1_accompaniment_permission_satisfying_assignment :
+    ndis_act_s85_subsection_1_accompaniment_permission true true true true true = true := rfl
+theorem ndis_act_s85_subsection_1_accompaniment_permission_depends_on_ceo_request_under_act :
+    (ndis_act_s85_subsection_1_accompaniment_permission false true true true true = false) ∧
+      ndis_act_s85_subsection_1_accompaniment_permission true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s85_subsection_1_accompaniment_permission_depends_on_participant_has_nominee :
+    (ndis_act_s85_subsection_1_accompaniment_permission true false true true true = false) ∧
+      ndis_act_s85_subsection_1_accompaniment_permission true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s85_subsection_1_accompaniment_permission_depends_on_request_is_to_undergo_assessment_or_examination :
+    (ndis_act_s85_subsection_1_accompaniment_permission true true false true true = false) ∧
+      ndis_act_s85_subsection_1_accompaniment_permission true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s85_subsection_1_accompaniment_permission_depends_on_participant_wishes_nominee_to_accompany :
+    (ndis_act_s85_subsection_1_accompaniment_permission true true true false true = false) ∧
+      ndis_act_s85_subsection_1_accompaniment_permission true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s85_subsection_1_accompaniment_permission_depends_on_conductor_consents_to_extent_of_accompaniment :
+    (ndis_act_s85_subsection_1_accompaniment_permission true true true true false = false) ∧
+      ndis_act_s85_subsection_1_accompaniment_permission true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s85_subsection_1_accompaniment_permission_rejecting_assignment :
+    ndis_act_s85_subsection_1_accompaniment_permission false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For the last reference to nominee in subsection (1), use an officer or employee if the nominee is a body corporate; otherwise use the nominee.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 1 — Functions and responsibilities of nominees / section 85 Right of nominee to attend with participant.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 5906f3af2632cb4bbd5c7d734e5ca8fe078d1679a7bb3214976b621ce02cb47a. -/
+def ndis_act_s85_subsection_2_corporate_representative (nominee_is_body_corporate actor_is_officer_or_employee_of_nominee actor_is_nominee : Bool) : Bool :=
+  ((nominee_is_body_corporate && actor_is_officer_or_employee_of_nominee) || ((!nominee_is_body_corporate) && actor_is_nominee))
+theorem ndis_act_s85_subsection_2_corporate_representative_satisfying_assignment :
+    ndis_act_s85_subsection_2_corporate_representative false false true = true := rfl
+theorem ndis_act_s85_subsection_2_corporate_representative_depends_on_nominee_is_body_corporate :
+    (ndis_act_s85_subsection_2_corporate_representative false false true = true) ∧
+      ndis_act_s85_subsection_2_corporate_representative true false true = false := by constructor <;> rfl
+theorem ndis_act_s85_subsection_2_corporate_representative_depends_on_actor_is_officer_or_employee_of_nominee :
+    (ndis_act_s85_subsection_2_corporate_representative true false false = false) ∧
+      ndis_act_s85_subsection_2_corporate_representative true true false = true := by constructor <;> rfl
+theorem ndis_act_s85_subsection_2_corporate_representative_depends_on_actor_is_nominee :
+    (ndis_act_s85_subsection_2_corporate_representative false false false = false) ∧
+      ndis_act_s85_subsection_2_corporate_representative false false true = true := by constructor <;> rfl
+theorem ndis_act_s85_subsection_2_corporate_representative_rejecting_assignment :
+    ndis_act_s85_subsection_2_corporate_representative false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the CEO’s written appointment power, including the section 88 requirements identified in the note. Section 88 compliance remains an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897. -/
+def ndis_act_s86_subsection_1_appointment_authority (actor_is_ceo appointment_in_writing appointee_is_person appointment_for_participant section_88_requirements_satisfied : Bool) : Bool :=
+  (actor_is_ceo && appointment_in_writing && appointee_is_person && appointment_for_participant && section_88_requirements_satisfied)
+theorem ndis_act_s86_subsection_1_appointment_authority_satisfying_assignment :
+    ndis_act_s86_subsection_1_appointment_authority true true true true true = true := rfl
+theorem ndis_act_s86_subsection_1_appointment_authority_depends_on_actor_is_ceo :
+    (ndis_act_s86_subsection_1_appointment_authority false true true true true = false) ∧
+      ndis_act_s86_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_1_appointment_authority_depends_on_appointment_in_writing :
+    (ndis_act_s86_subsection_1_appointment_authority true false true true true = false) ∧
+      ndis_act_s86_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_1_appointment_authority_depends_on_appointee_is_person :
+    (ndis_act_s86_subsection_1_appointment_authority true true false true true = false) ∧
+      ndis_act_s86_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_1_appointment_authority_depends_on_appointment_for_participant :
+    (ndis_act_s86_subsection_1_appointment_authority true true true false true = false) ∧
+      ndis_act_s86_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_1_appointment_authority_depends_on_section_88_requirements_satisfied :
+    (ndis_act_s86_subsection_1_appointment_authority true true true true false = false) ∧
+      ndis_act_s86_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_1_appointment_authority_rejecting_assignment :
+    ndis_act_s86_subsection_1_appointment_authority false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An appointment may be made at the participant’s request or on the CEO’s initiative.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897. -/
+def ndis_act_s86_subsection_2_appointment_route (appointment_at_participant_request appointment_on_ceo_initiative : Bool) : Bool :=
+  (appointment_at_participant_request || appointment_on_ceo_initiative)
+theorem ndis_act_s86_subsection_2_appointment_route_satisfying_assignment :
+    ndis_act_s86_subsection_2_appointment_route false true = true := rfl
+theorem ndis_act_s86_subsection_2_appointment_route_depends_on_appointment_at_participant_request :
+    (ndis_act_s86_subsection_2_appointment_route false false = false) ∧
+      ndis_act_s86_subsection_2_appointment_route true false = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_2_appointment_route_depends_on_appointment_on_ceo_initiative :
+    (ndis_act_s86_subsection_2_appointment_route false false = false) ∧
+      ndis_act_s86_subsection_2_appointment_route false true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_2_appointment_route_rejecting_assignment :
+    ndis_act_s86_subsection_2_appointment_route false false = false := rfl
+
+/- Reviewed on 2026-12-16. An appointment may limit matters; an act within the appointment’s scope must respect any such limit.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897. -/
+def ndis_act_s86_subsection_3_matter_scope (appointment_limits_matters matter_within_appointment_limit : Bool) : Bool :=
+  ((!appointment_limits_matters) || matter_within_appointment_limit)
+theorem ndis_act_s86_subsection_3_matter_scope_satisfying_assignment :
+    ndis_act_s86_subsection_3_matter_scope false false = true := rfl
+theorem ndis_act_s86_subsection_3_matter_scope_depends_on_appointment_limits_matters :
+    (ndis_act_s86_subsection_3_matter_scope false false = true) ∧
+      ndis_act_s86_subsection_3_matter_scope true false = false := by constructor <;> rfl
+theorem ndis_act_s86_subsection_3_matter_scope_depends_on_matter_within_appointment_limit :
+    (ndis_act_s86_subsection_3_matter_scope true false = false) ∧
+      ndis_act_s86_subsection_3_matter_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_3_matter_scope_rejecting_assignment :
+    ndis_act_s86_subsection_3_matter_scope true false = false := rfl
+
+/- Reviewed on 2026-12-16. An appointment may have a specified term. Period expiry and a specified event are examples under subsection (5), not exhaustive methods.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897. -/
+def ndis_act_s86_subsection_4_term_scope (appointment_has_specified_term time_within_specified_term : Bool) : Bool :=
+  ((!appointment_has_specified_term) || time_within_specified_term)
+theorem ndis_act_s86_subsection_4_term_scope_satisfying_assignment :
+    ndis_act_s86_subsection_4_term_scope false false = true := rfl
+theorem ndis_act_s86_subsection_4_term_scope_depends_on_appointment_has_specified_term :
+    (ndis_act_s86_subsection_4_term_scope false false = true) ∧
+      ndis_act_s86_subsection_4_term_scope true false = false := by constructor <;> rfl
+theorem ndis_act_s86_subsection_4_term_scope_depends_on_time_within_specified_term :
+    (ndis_act_s86_subsection_4_term_scope true false = false) ∧
+      ndis_act_s86_subsection_4_term_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_4_term_scope_rejecting_assignment :
+    ndis_act_s86_subsection_4_term_scope true false = false := rfl
+
+/- Reviewed on 2026-12-16. A specified term may use expiry of a period, occurrence of an event, or another manner. This classifies a specified term and does not require one.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897. -/
+def ndis_act_s86_subsection_5_term_methods (term_specified_by_period_expiry term_specified_by_event_occurrence term_specified_by_other_manner : Bool) : Bool :=
+  (term_specified_by_period_expiry || term_specified_by_event_occurrence || term_specified_by_other_manner)
+theorem ndis_act_s86_subsection_5_term_methods_satisfying_assignment :
+    ndis_act_s86_subsection_5_term_methods false false true = true := rfl
+theorem ndis_act_s86_subsection_5_term_methods_depends_on_term_specified_by_period_expiry :
+    (ndis_act_s86_subsection_5_term_methods false false false = false) ∧
+      ndis_act_s86_subsection_5_term_methods true false false = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_5_term_methods_depends_on_term_specified_by_event_occurrence :
+    (ndis_act_s86_subsection_5_term_methods false false false = false) ∧
+      ndis_act_s86_subsection_5_term_methods false true false = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_5_term_methods_depends_on_term_specified_by_other_manner :
+    (ndis_act_s86_subsection_5_term_methods false false false = false) ∧
+      ndis_act_s86_subsection_5_term_methods false false true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_5_term_methods_rejecting_assignment :
+    ndis_act_s86_subsection_5_term_methods false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An existing plan nominee does not itself bar another otherwise permitted appointment. All other appointment requirements still apply.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 86 Appointment of plan nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 395d813fcbb125e8c66abc490af0bd94e1ccb545f7a5857f6533e73f16a1e897. -/
+def ndis_act_s86_subsection_6_multiple_nominees (appointment_otherwise_permitted another_plan_nominee_already_appointed additional_appointment_permitted : Bool) : Bool :=
+  ((!(appointment_otherwise_permitted && another_plan_nominee_already_appointed)) || additional_appointment_permitted)
+theorem ndis_act_s86_subsection_6_multiple_nominees_satisfying_assignment :
+    ndis_act_s86_subsection_6_multiple_nominees false false false = true := rfl
+theorem ndis_act_s86_subsection_6_multiple_nominees_depends_on_appointment_otherwise_permitted :
+    (ndis_act_s86_subsection_6_multiple_nominees false true false = true) ∧
+      ndis_act_s86_subsection_6_multiple_nominees true true false = false := by constructor <;> rfl
+theorem ndis_act_s86_subsection_6_multiple_nominees_depends_on_another_plan_nominee_already_appointed :
+    (ndis_act_s86_subsection_6_multiple_nominees true false false = true) ∧
+      ndis_act_s86_subsection_6_multiple_nominees true true false = false := by constructor <;> rfl
+theorem ndis_act_s86_subsection_6_multiple_nominees_depends_on_additional_appointment_permitted :
+    (ndis_act_s86_subsection_6_multiple_nominees true true false = false) ∧
+      ndis_act_s86_subsection_6_multiple_nominees true true true = true := by constructor <;> rfl
+theorem ndis_act_s86_subsection_6_multiple_nominees_rejecting_assignment :
+    ndis_act_s86_subsection_6_multiple_nominees true true false = false := rfl
+
+/- Reviewed on 2026-12-16. The duty under s 76(1) is to ascertain the child’s wishes and act in the child’s best interests. Actual satisfaction is distinct from the reasonable-belief protections.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 76 Duty to children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2a37101b72e0311954adde2db02f7647b88003734836e691c7bfb5725da96005. -/
+def ndis_act_s76_subsection_1_duty_satisfaction (person_may_act_because_of_s74 person_ascertained_child_wishes person_acted_in_child_best_interests : Bool) : Bool :=
+  ((!person_may_act_because_of_s74) || (person_ascertained_child_wishes && person_acted_in_child_best_interests))
+theorem ndis_act_s76_subsection_1_duty_satisfaction_satisfying_assignment :
+    ndis_act_s76_subsection_1_duty_satisfaction false false false = true := rfl
+theorem ndis_act_s76_subsection_1_duty_satisfaction_depends_on_person_may_act_because_of_s74 :
+    (ndis_act_s76_subsection_1_duty_satisfaction false false false = true) ∧
+      ndis_act_s76_subsection_1_duty_satisfaction true false false = false := by constructor <;> rfl
+theorem ndis_act_s76_subsection_1_duty_satisfaction_depends_on_person_ascertained_child_wishes :
+    (ndis_act_s76_subsection_1_duty_satisfaction true false true = false) ∧
+      ndis_act_s76_subsection_1_duty_satisfaction true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_1_duty_satisfaction_depends_on_person_acted_in_child_best_interests :
+    (ndis_act_s76_subsection_1_duty_satisfaction true true false = false) ∧
+      ndis_act_s76_subsection_1_duty_satisfaction true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_1_duty_satisfaction_rejecting_assignment :
+    ndis_act_s76_subsection_1_duty_satisfaction true false false = false := rfl
+
+/- Reviewed on 2026-12-16. No breach by doing the thing if the person reasonably believes at that time that the child’s wishes were ascertained and doing it is in the child’s best interests.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 76 Duty to children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2a37101b72e0311954adde2db02f7647b88003734836e691c7bfb5725da96005. -/
+def ndis_act_s76_subsection_2_action_protection (person_subject_to_s76_duty person_does_thing reasonably_believes_child_wishes_ascertained reasonably_believes_doing_thing_best_for_child : Bool) : Bool :=
+  (person_subject_to_s76_duty && person_does_thing && reasonably_believes_child_wishes_ascertained && reasonably_believes_doing_thing_best_for_child)
+theorem ndis_act_s76_subsection_2_action_protection_satisfying_assignment :
+    ndis_act_s76_subsection_2_action_protection true true true true = true := rfl
+theorem ndis_act_s76_subsection_2_action_protection_depends_on_person_subject_to_s76_duty :
+    (ndis_act_s76_subsection_2_action_protection false true true true = false) ∧
+      ndis_act_s76_subsection_2_action_protection true true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_2_action_protection_depends_on_person_does_thing :
+    (ndis_act_s76_subsection_2_action_protection true false true true = false) ∧
+      ndis_act_s76_subsection_2_action_protection true true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_2_action_protection_depends_on_reasonably_believes_child_wishes_ascertained :
+    (ndis_act_s76_subsection_2_action_protection true true false true = false) ∧
+      ndis_act_s76_subsection_2_action_protection true true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_2_action_protection_depends_on_reasonably_believes_doing_thing_best_for_child :
+    (ndis_act_s76_subsection_2_action_protection true true true false = false) ∧
+      ndis_act_s76_subsection_2_action_protection true true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_2_action_protection_rejecting_assignment :
+    ndis_act_s76_subsection_2_action_protection false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. No breach by refraining if the person reasonably believes at the relevant time that the child’s wishes were ascertained and not doing it is in the child’s best interests.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 76 Duty to children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2a37101b72e0311954adde2db02f7647b88003734836e691c7bfb5725da96005. -/
+def ndis_act_s76_subsection_3_omission_protection (person_subject_to_s76_duty person_refrains_from_thing reasonably_believes_child_wishes_ascertained reasonably_believes_not_doing_thing_best_for_child : Bool) : Bool :=
+  (person_subject_to_s76_duty && person_refrains_from_thing && reasonably_believes_child_wishes_ascertained && reasonably_believes_not_doing_thing_best_for_child)
+theorem ndis_act_s76_subsection_3_omission_protection_satisfying_assignment :
+    ndis_act_s76_subsection_3_omission_protection true true true true = true := rfl
+theorem ndis_act_s76_subsection_3_omission_protection_depends_on_person_subject_to_s76_duty :
+    (ndis_act_s76_subsection_3_omission_protection false true true true = false) ∧
+      ndis_act_s76_subsection_3_omission_protection true true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_3_omission_protection_depends_on_person_refrains_from_thing :
+    (ndis_act_s76_subsection_3_omission_protection true false true true = false) ∧
+      ndis_act_s76_subsection_3_omission_protection true true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_3_omission_protection_depends_on_reasonably_believes_child_wishes_ascertained :
+    (ndis_act_s76_subsection_3_omission_protection true true false true = false) ∧
+      ndis_act_s76_subsection_3_omission_protection true true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_3_omission_protection_depends_on_reasonably_believes_not_doing_thing_best_for_child :
+    (ndis_act_s76_subsection_3_omission_protection true true true false = false) ∧
+      ndis_act_s76_subsection_3_omission_protection true true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_3_omission_protection_rejecting_assignment :
+    ndis_act_s76_subsection_3_omission_protection false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Rules may prescribe other duties for a person who may act in relation to a child because of s 74. Supporting the child’s own decisions and giving appropriate weight to views are examples.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 76 Duty to children.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2a37101b72e0311954adde2db02f7647b88003734836e691c7bfb5725da96005. -/
+def ndis_act_s76_subsection_4_additional_duties (person_may_act_for_child_because_of_s74 rules_prescribe_duty_for_person duty_concerns_child : Bool) : Bool :=
+  (person_may_act_for_child_because_of_s74 && rules_prescribe_duty_for_person && duty_concerns_child)
+theorem ndis_act_s76_subsection_4_additional_duties_satisfying_assignment :
+    ndis_act_s76_subsection_4_additional_duties true true true = true := rfl
+theorem ndis_act_s76_subsection_4_additional_duties_depends_on_person_may_act_for_child_because_of_s74 :
+    (ndis_act_s76_subsection_4_additional_duties false true true = false) ∧
+      ndis_act_s76_subsection_4_additional_duties true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_4_additional_duties_depends_on_rules_prescribe_duty_for_person :
+    (ndis_act_s76_subsection_4_additional_duties true false true = false) ∧
+      ndis_act_s76_subsection_4_additional_duties true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_4_additional_duties_depends_on_duty_concerns_child :
+    (ndis_act_s76_subsection_4_additional_duties true true false = false) ∧
+      ndis_act_s76_subsection_4_additional_duties true true true = true := by constructor <;> rfl
+theorem ndis_act_s76_subsection_4_additional_duties_rejecting_assignment :
+    ndis_act_s76_subsection_4_additional_duties false false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -38329,6 +38824,270 @@ theorem ndis_act_s83_subsection_4_extension_scope_input_assignments_are_distinct
 theorem ndis_act_s83_subsection_4_extension_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s83_subsection_4_extension_scope_truth_table_true_count : booleanTrueCount ndis_act_s83_subsection_4_extension_scope_truth_table = 1 := by decide
 theorem ndis_act_s83_subsection_4_extension_scope_truth_table_false_count : booleanFalseCount ndis_act_s83_subsection_4_extension_scope_truth_table = 3 := by decide
+
+def ndis_act_s84_subsection_1_statement_notice_power_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [person_is_plan_nominee, matter_relates_to_disposal, amount_is_ndis_amount, amount_paid_to_nominee_on_behalf_of_participant, disposal_is_by_plan_nominee] =>
+        ndis_act_s84_subsection_1_statement_notice_power person_is_plan_nominee matter_relates_to_disposal amount_is_ndis_amount amount_paid_to_nominee_on_behalf_of_participant disposal_is_by_plan_nominee
+    | _ => false)
+theorem ndis_act_s84_subsection_1_statement_notice_power_truth_table_row_count : ndis_act_s84_subsection_1_statement_notice_power_truth_table.length = 32 := by simp [ndis_act_s84_subsection_1_statement_notice_power_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_1_statement_notice_power_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s84_subsection_1_statement_notice_power_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s84_subsection_1_statement_notice_power_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_1_statement_notice_power_truth_table = 1 := by decide
+theorem ndis_act_s84_subsection_1_statement_notice_power_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_1_statement_notice_power_truth_table = 31 := by decide
+
+def ndis_act_s84_subsection_2_notice_content_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_under_s84_subsection_1, notice_specifies_method, notice_specifies_period] =>
+        ndis_act_s84_subsection_2_notice_content notice_under_s84_subsection_1 notice_specifies_method notice_specifies_period
+    | _ => false)
+theorem ndis_act_s84_subsection_2_notice_content_truth_table_row_count : ndis_act_s84_subsection_2_notice_content_truth_table.length = 8 := by simp [ndis_act_s84_subsection_2_notice_content_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_2_notice_content_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s84_subsection_2_notice_content_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s84_subsection_2_notice_content_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_2_notice_content_truth_table = 5 := by decide
+theorem ndis_act_s84_subsection_2_notice_content_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_2_notice_content_truth_table = 3 := by decide
+
+def ndis_act_s84_subsection_3_missing_method_safeguard_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_under_s84_subsection_1, notice_omits_method, notice_treated_as_ineffective_solely_for_method_omission] =>
+        ndis_act_s84_subsection_3_missing_method_safeguard notice_under_s84_subsection_1 notice_omits_method notice_treated_as_ineffective_solely_for_method_omission
+    | _ => false)
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_truth_table_row_count : ndis_act_s84_subsection_3_missing_method_safeguard_truth_table.length = 8 := by simp [ndis_act_s84_subsection_3_missing_method_safeguard_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_3_missing_method_safeguard_truth_table = 7 := by decide
+theorem ndis_act_s84_subsection_3_missing_method_safeguard_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_3_missing_method_safeguard_truth_table = 1 := by decide
+
+def ndis_act_s84_subsection_4_minimum_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notice_under_s84_subsection_1, period_ends_at_least_14_days_after_notice_given] =>
+        ndis_act_s84_subsection_4_minimum_period notice_under_s84_subsection_1 period_ends_at_least_14_days_after_notice_given
+    | _ => false)
+theorem ndis_act_s84_subsection_4_minimum_period_truth_table_row_count : ndis_act_s84_subsection_4_minimum_period_truth_table.length = 4 := by simp [ndis_act_s84_subsection_4_minimum_period_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_4_minimum_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s84_subsection_4_minimum_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s84_subsection_4_minimum_period_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_4_minimum_period_truth_table = 3 := by decide
+theorem ndis_act_s84_subsection_4_minimum_period_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_4_minimum_period_truth_table = 1 := by decide
+
+def ndis_act_s84_subsection_5_approved_form_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [statement_in_response_to_s84_subsection_1_notice, statement_in_ceo_approved_form] =>
+        ndis_act_s84_subsection_5_approved_form statement_in_response_to_s84_subsection_1_notice statement_in_ceo_approved_form
+    | _ => false)
+theorem ndis_act_s84_subsection_5_approved_form_truth_table_row_count : ndis_act_s84_subsection_5_approved_form_truth_table.length = 4 := by simp [ndis_act_s84_subsection_5_approved_form_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_5_approved_form_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s84_subsection_5_approved_form_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s84_subsection_5_approved_form_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_5_approved_form_truth_table = 3 := by decide
+theorem ndis_act_s84_subsection_5_approved_form_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_5_approved_form_truth_table = 1 := by decide
+
+def ndis_act_s84_subsection_6_7_offence_after_excuse_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [person_is_plan_nominee, notice_under_s84_subsection_1, person_refuses_to_comply, person_fails_to_comply, person_has_reasonable_excuse] =>
+        ndis_act_s84_subsection_6_7_offence_after_excuse person_is_plan_nominee notice_under_s84_subsection_1 person_refuses_to_comply person_fails_to_comply person_has_reasonable_excuse
+    | _ => false)
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_truth_table_row_count : ndis_act_s84_subsection_6_7_offence_after_excuse_truth_table.length = 32 := by simp [ndis_act_s84_subsection_6_7_offence_after_excuse_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_6_7_offence_after_excuse_truth_table = 3 := by decide
+theorem ndis_act_s84_subsection_6_7_offence_after_excuse_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_6_7_offence_after_excuse_truth_table = 29 := by decide
+
+def ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [person_is_plan_nominee, notice_under_s84_subsection_1, person_refuses_to_comply, person_fails_to_comply, person_has_reasonable_excuse] =>
+        ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse person_is_plan_nominee notice_under_s84_subsection_1 person_refuses_to_comply person_fails_to_comply person_has_reasonable_excuse
+    | _ => false)
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_truth_table_row_count : ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_truth_table.length = 32 := by simp [ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_truth_table = 3 := by decide
+theorem ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_8a_8b_civil_contravention_after_excuse_truth_table = 29 := by decide
+
+def ndis_act_s84_subsection_7a_reasonable_excuse_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_is_individual, notice_under_s84_subsection_1, refusal_or_failure_ground_might_incriminate_or_expose_to_penalty] =>
+        ndis_act_s84_subsection_7a_reasonable_excuse person_is_individual notice_under_s84_subsection_1 refusal_or_failure_ground_might_incriminate_or_expose_to_penalty
+    | _ => false)
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_truth_table_row_count : ndis_act_s84_subsection_7a_reasonable_excuse_truth_table.length = 8 := by simp [ndis_act_s84_subsection_7a_reasonable_excuse_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_7a_reasonable_excuse_truth_table = 1 := by decide
+theorem ndis_act_s84_subsection_7a_reasonable_excuse_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_7a_reasonable_excuse_truth_table = 7 := by decide
+
+def ndis_act_s84_subsection_8_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence_is_under_s84_subsection_6, offence_classified_as_strict_liability] =>
+        ndis_act_s84_subsection_8_strict_liability offence_is_under_s84_subsection_6 offence_classified_as_strict_liability
+    | _ => false)
+theorem ndis_act_s84_subsection_8_strict_liability_truth_table_row_count : ndis_act_s84_subsection_8_strict_liability_truth_table.length = 4 := by simp [ndis_act_s84_subsection_8_strict_liability_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_8_strict_liability_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s84_subsection_8_strict_liability_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s84_subsection_8_strict_liability_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_8_strict_liability_truth_table = 3 := by decide
+theorem ndis_act_s84_subsection_8_strict_liability_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_8_strict_liability_truth_table = 1 := by decide
+
+def ndis_act_s84_subsection_9_extension_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [matter_is_act_omission_matter_or_thing, subject_is_person] =>
+        ndis_act_s84_subsection_9_extension_scope matter_is_act_omission_matter_or_thing subject_is_person
+    | _ => false)
+theorem ndis_act_s84_subsection_9_extension_scope_truth_table_row_count : ndis_act_s84_subsection_9_extension_scope_truth_table.length = 4 := by simp [ndis_act_s84_subsection_9_extension_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s84_subsection_9_extension_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s84_subsection_9_extension_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s84_subsection_9_extension_scope_truth_table_true_count : booleanTrueCount ndis_act_s84_subsection_9_extension_scope_truth_table = 1 := by decide
+theorem ndis_act_s84_subsection_9_extension_scope_truth_table_false_count : booleanFalseCount ndis_act_s84_subsection_9_extension_scope_truth_table = 3 := by decide
+
+def ndis_act_s85_subsection_1_accompaniment_permission_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [ceo_request_under_act, participant_has_nominee, request_is_to_undergo_assessment_or_examination, participant_wishes_nominee_to_accompany, conductor_consents_to_extent_of_accompaniment] =>
+        ndis_act_s85_subsection_1_accompaniment_permission ceo_request_under_act participant_has_nominee request_is_to_undergo_assessment_or_examination participant_wishes_nominee_to_accompany conductor_consents_to_extent_of_accompaniment
+    | _ => false)
+theorem ndis_act_s85_subsection_1_accompaniment_permission_truth_table_row_count : ndis_act_s85_subsection_1_accompaniment_permission_truth_table.length = 32 := by simp [ndis_act_s85_subsection_1_accompaniment_permission_truth_table, booleanAssignments_length]
+theorem ndis_act_s85_subsection_1_accompaniment_permission_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s85_subsection_1_accompaniment_permission_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s85_subsection_1_accompaniment_permission_truth_table_true_count : booleanTrueCount ndis_act_s85_subsection_1_accompaniment_permission_truth_table = 1 := by decide
+theorem ndis_act_s85_subsection_1_accompaniment_permission_truth_table_false_count : booleanFalseCount ndis_act_s85_subsection_1_accompaniment_permission_truth_table = 31 := by decide
+
+def ndis_act_s85_subsection_2_corporate_representative_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nominee_is_body_corporate, actor_is_officer_or_employee_of_nominee, actor_is_nominee] =>
+        ndis_act_s85_subsection_2_corporate_representative nominee_is_body_corporate actor_is_officer_or_employee_of_nominee actor_is_nominee
+    | _ => false)
+theorem ndis_act_s85_subsection_2_corporate_representative_truth_table_row_count : ndis_act_s85_subsection_2_corporate_representative_truth_table.length = 8 := by simp [ndis_act_s85_subsection_2_corporate_representative_truth_table, booleanAssignments_length]
+theorem ndis_act_s85_subsection_2_corporate_representative_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s85_subsection_2_corporate_representative_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s85_subsection_2_corporate_representative_truth_table_true_count : booleanTrueCount ndis_act_s85_subsection_2_corporate_representative_truth_table = 4 := by decide
+theorem ndis_act_s85_subsection_2_corporate_representative_truth_table_false_count : booleanFalseCount ndis_act_s85_subsection_2_corporate_representative_truth_table = 4 := by decide
+
+def ndis_act_s86_subsection_1_appointment_authority_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [actor_is_ceo, appointment_in_writing, appointee_is_person, appointment_for_participant, section_88_requirements_satisfied] =>
+        ndis_act_s86_subsection_1_appointment_authority actor_is_ceo appointment_in_writing appointee_is_person appointment_for_participant section_88_requirements_satisfied
+    | _ => false)
+theorem ndis_act_s86_subsection_1_appointment_authority_truth_table_row_count : ndis_act_s86_subsection_1_appointment_authority_truth_table.length = 32 := by simp [ndis_act_s86_subsection_1_appointment_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_s86_subsection_1_appointment_authority_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s86_subsection_1_appointment_authority_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s86_subsection_1_appointment_authority_truth_table_true_count : booleanTrueCount ndis_act_s86_subsection_1_appointment_authority_truth_table = 1 := by decide
+theorem ndis_act_s86_subsection_1_appointment_authority_truth_table_false_count : booleanFalseCount ndis_act_s86_subsection_1_appointment_authority_truth_table = 31 := by decide
+
+def ndis_act_s86_subsection_2_appointment_route_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointment_at_participant_request, appointment_on_ceo_initiative] =>
+        ndis_act_s86_subsection_2_appointment_route appointment_at_participant_request appointment_on_ceo_initiative
+    | _ => false)
+theorem ndis_act_s86_subsection_2_appointment_route_truth_table_row_count : ndis_act_s86_subsection_2_appointment_route_truth_table.length = 4 := by simp [ndis_act_s86_subsection_2_appointment_route_truth_table, booleanAssignments_length]
+theorem ndis_act_s86_subsection_2_appointment_route_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s86_subsection_2_appointment_route_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s86_subsection_2_appointment_route_truth_table_true_count : booleanTrueCount ndis_act_s86_subsection_2_appointment_route_truth_table = 3 := by decide
+theorem ndis_act_s86_subsection_2_appointment_route_truth_table_false_count : booleanFalseCount ndis_act_s86_subsection_2_appointment_route_truth_table = 1 := by decide
+
+def ndis_act_s86_subsection_3_matter_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointment_limits_matters, matter_within_appointment_limit] =>
+        ndis_act_s86_subsection_3_matter_scope appointment_limits_matters matter_within_appointment_limit
+    | _ => false)
+theorem ndis_act_s86_subsection_3_matter_scope_truth_table_row_count : ndis_act_s86_subsection_3_matter_scope_truth_table.length = 4 := by simp [ndis_act_s86_subsection_3_matter_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s86_subsection_3_matter_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s86_subsection_3_matter_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s86_subsection_3_matter_scope_truth_table_true_count : booleanTrueCount ndis_act_s86_subsection_3_matter_scope_truth_table = 3 := by decide
+theorem ndis_act_s86_subsection_3_matter_scope_truth_table_false_count : booleanFalseCount ndis_act_s86_subsection_3_matter_scope_truth_table = 1 := by decide
+
+def ndis_act_s86_subsection_4_term_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointment_has_specified_term, time_within_specified_term] =>
+        ndis_act_s86_subsection_4_term_scope appointment_has_specified_term time_within_specified_term
+    | _ => false)
+theorem ndis_act_s86_subsection_4_term_scope_truth_table_row_count : ndis_act_s86_subsection_4_term_scope_truth_table.length = 4 := by simp [ndis_act_s86_subsection_4_term_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s86_subsection_4_term_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s86_subsection_4_term_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s86_subsection_4_term_scope_truth_table_true_count : booleanTrueCount ndis_act_s86_subsection_4_term_scope_truth_table = 3 := by decide
+theorem ndis_act_s86_subsection_4_term_scope_truth_table_false_count : booleanFalseCount ndis_act_s86_subsection_4_term_scope_truth_table = 1 := by decide
+
+def ndis_act_s86_subsection_5_term_methods_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [term_specified_by_period_expiry, term_specified_by_event_occurrence, term_specified_by_other_manner] =>
+        ndis_act_s86_subsection_5_term_methods term_specified_by_period_expiry term_specified_by_event_occurrence term_specified_by_other_manner
+    | _ => false)
+theorem ndis_act_s86_subsection_5_term_methods_truth_table_row_count : ndis_act_s86_subsection_5_term_methods_truth_table.length = 8 := by simp [ndis_act_s86_subsection_5_term_methods_truth_table, booleanAssignments_length]
+theorem ndis_act_s86_subsection_5_term_methods_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s86_subsection_5_term_methods_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s86_subsection_5_term_methods_truth_table_true_count : booleanTrueCount ndis_act_s86_subsection_5_term_methods_truth_table = 7 := by decide
+theorem ndis_act_s86_subsection_5_term_methods_truth_table_false_count : booleanFalseCount ndis_act_s86_subsection_5_term_methods_truth_table = 1 := by decide
+
+def ndis_act_s86_subsection_6_multiple_nominees_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_otherwise_permitted, another_plan_nominee_already_appointed, additional_appointment_permitted] =>
+        ndis_act_s86_subsection_6_multiple_nominees appointment_otherwise_permitted another_plan_nominee_already_appointed additional_appointment_permitted
+    | _ => false)
+theorem ndis_act_s86_subsection_6_multiple_nominees_truth_table_row_count : ndis_act_s86_subsection_6_multiple_nominees_truth_table.length = 8 := by simp [ndis_act_s86_subsection_6_multiple_nominees_truth_table, booleanAssignments_length]
+theorem ndis_act_s86_subsection_6_multiple_nominees_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s86_subsection_6_multiple_nominees_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s86_subsection_6_multiple_nominees_truth_table_true_count : booleanTrueCount ndis_act_s86_subsection_6_multiple_nominees_truth_table = 7 := by decide
+theorem ndis_act_s86_subsection_6_multiple_nominees_truth_table_false_count : booleanFalseCount ndis_act_s86_subsection_6_multiple_nominees_truth_table = 1 := by decide
+
+def ndis_act_s76_subsection_1_duty_satisfaction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_may_act_because_of_s74, person_ascertained_child_wishes, person_acted_in_child_best_interests] =>
+        ndis_act_s76_subsection_1_duty_satisfaction person_may_act_because_of_s74 person_ascertained_child_wishes person_acted_in_child_best_interests
+    | _ => false)
+theorem ndis_act_s76_subsection_1_duty_satisfaction_truth_table_row_count : ndis_act_s76_subsection_1_duty_satisfaction_truth_table.length = 8 := by simp [ndis_act_s76_subsection_1_duty_satisfaction_truth_table, booleanAssignments_length]
+theorem ndis_act_s76_subsection_1_duty_satisfaction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s76_subsection_1_duty_satisfaction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s76_subsection_1_duty_satisfaction_truth_table_true_count : booleanTrueCount ndis_act_s76_subsection_1_duty_satisfaction_truth_table = 5 := by decide
+theorem ndis_act_s76_subsection_1_duty_satisfaction_truth_table_false_count : booleanFalseCount ndis_act_s76_subsection_1_duty_satisfaction_truth_table = 3 := by decide
+
+def ndis_act_s76_subsection_2_action_protection_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [person_subject_to_s76_duty, person_does_thing, reasonably_believes_child_wishes_ascertained, reasonably_believes_doing_thing_best_for_child] =>
+        ndis_act_s76_subsection_2_action_protection person_subject_to_s76_duty person_does_thing reasonably_believes_child_wishes_ascertained reasonably_believes_doing_thing_best_for_child
+    | _ => false)
+theorem ndis_act_s76_subsection_2_action_protection_truth_table_row_count : ndis_act_s76_subsection_2_action_protection_truth_table.length = 16 := by simp [ndis_act_s76_subsection_2_action_protection_truth_table, booleanAssignments_length]
+theorem ndis_act_s76_subsection_2_action_protection_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s76_subsection_2_action_protection_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s76_subsection_2_action_protection_truth_table_true_count : booleanTrueCount ndis_act_s76_subsection_2_action_protection_truth_table = 1 := by decide
+theorem ndis_act_s76_subsection_2_action_protection_truth_table_false_count : booleanFalseCount ndis_act_s76_subsection_2_action_protection_truth_table = 15 := by decide
+
+def ndis_act_s76_subsection_3_omission_protection_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [person_subject_to_s76_duty, person_refrains_from_thing, reasonably_believes_child_wishes_ascertained, reasonably_believes_not_doing_thing_best_for_child] =>
+        ndis_act_s76_subsection_3_omission_protection person_subject_to_s76_duty person_refrains_from_thing reasonably_believes_child_wishes_ascertained reasonably_believes_not_doing_thing_best_for_child
+    | _ => false)
+theorem ndis_act_s76_subsection_3_omission_protection_truth_table_row_count : ndis_act_s76_subsection_3_omission_protection_truth_table.length = 16 := by simp [ndis_act_s76_subsection_3_omission_protection_truth_table, booleanAssignments_length]
+theorem ndis_act_s76_subsection_3_omission_protection_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s76_subsection_3_omission_protection_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s76_subsection_3_omission_protection_truth_table_true_count : booleanTrueCount ndis_act_s76_subsection_3_omission_protection_truth_table = 1 := by decide
+theorem ndis_act_s76_subsection_3_omission_protection_truth_table_false_count : booleanFalseCount ndis_act_s76_subsection_3_omission_protection_truth_table = 15 := by decide
+
+def ndis_act_s76_subsection_4_additional_duties_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_may_act_for_child_because_of_s74, rules_prescribe_duty_for_person, duty_concerns_child] =>
+        ndis_act_s76_subsection_4_additional_duties person_may_act_for_child_because_of_s74 rules_prescribe_duty_for_person duty_concerns_child
+    | _ => false)
+theorem ndis_act_s76_subsection_4_additional_duties_truth_table_row_count : ndis_act_s76_subsection_4_additional_duties_truth_table.length = 8 := by simp [ndis_act_s76_subsection_4_additional_duties_truth_table, booleanAssignments_length]
+theorem ndis_act_s76_subsection_4_additional_duties_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s76_subsection_4_additional_duties_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s76_subsection_4_additional_duties_truth_table_true_count : booleanTrueCount ndis_act_s76_subsection_4_additional_duties_truth_table = 1 := by decide
+theorem ndis_act_s76_subsection_4_additional_duties_truth_table_false_count : booleanFalseCount ndis_act_s76_subsection_4_additional_duties_truth_table = 7 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

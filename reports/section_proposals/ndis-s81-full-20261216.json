@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": true,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 81\"],\n  \"conditions\": [\"Notice must be given to correspondence nominee\", \"Notice must be in same form and terms as if given to participant\"],\n  \"consequence\": [\"Section 82 ceases to have effect in relation to the nominee notice\"],\n  \"exceptions_or_limits\": [\"Notice may be given by post or other approved means\", \"Notice may be given to nominee personally\"],\n  \"unresolved_terms\": [\"'correspondence nominee' not defined in the excerpt\"],\n  \"lean_model_sketch\": \"Section 81 mandates that notices to participants must be directed to their correspondence nominee, with specific form and delivery conditions, and may affect the applicability of section 82.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 81, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:4e8a0b496c149fb7c9a765b2a07ada06f82547815d88606bcc65b39511644735",
+        "text_sha256": "9d24d6c1748870abda80119729134cdcaacadcba5077060133751ab0914b7c74",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "81 Giving of notices to correspondence nominee\n(1) Any notice that the CEO is authorised or required by this Act to give to a participant must be given by the CEO to the participant’s correspondence nominee.\n(2) The notice:\n(a) must, in every respect, be in the same form, and in the same terms, as if it were being given to the participant; and\n(b) may be given to the correspondence nominee personally, by post or by any other means approved by the CEO.\n(3) If:\n(a) under subsection (1), the CEO gives a notice (the nominee notice ) to a participant’s correspondence nominee; and\n(b) the CEO has already given, or afterwards gives, the participant a notice that:\n(i) is expressed to be given under the same provision of this Act as the nominee notice; and\n(ii) makes the same requirement of the participant as the nominee notice;\nsection 82 ceases to have effect, or does not come into effect, as the case requires, in relation to the nominee notice."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

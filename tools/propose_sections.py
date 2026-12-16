@@ -2,8 +2,8 @@
 """Generate local-model rule proposals for explicitly selected provisions.
 
 Source payloads are hash-checked, segmented, and passed to Ollama in memory.
-Saved proposal reports contain locators, hashes, and model output, never the
-source excerpt itself.
+Saved proposal reports contain locators, hashes, and model output. Explicitly
+selected provisions can also include attributed source passages.
 """
 
 from __future__ import annotations
@@ -45,6 +45,7 @@ from tools.parse_commonwealth import (  # noqa: E402
     validate_manifest,
 )
 from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
+from tools.source_passages import source_passage  # noqa: E402
 DEFAULT_CHAR_LIMIT = 3_000
 PROVISION_EXTRACTOR_VERSION = 4
 SUPPORTED_EXTRACTOR_VERSIONS = (2, 3, 4, 5)
@@ -401,12 +402,21 @@ def main() -> int:
         help="keep the local Ollama model resident after a request (default: 30m; pass -1 to keep until Ollama stops)",
     )
     parser.add_argument("--char-limit", type=int, default=DEFAULT_CHAR_LIMIT)
+    passage_mode = parser.add_mutually_exclusive_group()
+    passage_mode.add_argument("--include-source-passage", action="store_true",
+                              help="include complete attributed text for selected provisions")
+    passage_mode.add_argument("--draft-only", action="store_true",
+                              help="omit source text from selected proposals intended as drafts")
     parser.add_argument("--max-provisions", type=int, help="cap the number of proposals made by --all")
     parser.add_argument("--resume", action="store_true", help="resume --all from an existing report, skipping saved provisions")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.provision and not args.draft_only:
+        args.include_source_passage = True
     if args.resume and not args.all:
         raise ValueError("--resume is only valid with --all")
+    if args.include_source_passage and not args.provision:
+        raise ValueError("source passages require explicitly selected provisions")
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     sources = validate_manifest(manifest)
@@ -526,6 +536,10 @@ def main() -> int:
             return 0
         raise ValueError("no provisions selected")
 
+    if args.include_source_passage:
+        for provision in selected:
+            source_passage(provision, source, manifest.get("reuse", {}),
+                           report_row(provision, source, args.char_limit))
     installed = ollama_models()
     if args.model not in installed:
         raise RuntimeError(f"model not installed: {args.model}; no model weights were downloaded")
@@ -561,7 +575,7 @@ def main() -> int:
             "pdf_wrapped_toc_leaders_excluded": args.extractor_version in (3, 4, 5),
             "pdf_endnotes_stop_prior_provision_blocks": args.extractor_version in (3, 4, 5),
             "epub_endnotes_stop_prior_provision_blocks": args.extractor_version == 5,
-            "source_text_saved": False,
+            "source_text_saved": args.include_source_passage,
         },
         "model": args.model,
         "settings": {
@@ -588,7 +602,8 @@ def main() -> int:
         "limitations": [
             "A proposal is not a machine-checked legal interpretation.",
             "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-            "The saved report contains no source excerpt text.",
+            ("Source passages use normalized extractor text and carry attribution."
+             if args.include_source_passage else "The saved report contains no source excerpt text."),
         ],
     }
     if prior_report is not None:
@@ -607,6 +622,8 @@ def main() -> int:
     for number, provision in enumerate(selected, start=1):
         started = time.perf_counter()
         base = report_row(provision, source, args.char_limit)
+        if args.include_source_passage:
+            base["source_passage"] = source_passage(provision, source, manifest.get("reuse", {}), base)
         base["source_transport"] = source_transport
         sample = {
             "provision": provision["label"],

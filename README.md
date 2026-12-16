@@ -160,6 +160,9 @@ and nominee deadline outcomes are documented in
 [`docs/NDIS_ACT_82.md`](docs/NDIS_ACT_82.md).
 Section 83's notice and independent reporting duties are in
 [`docs/NDIS_ACT_83.md`](docs/NDIS_ACT_83.md).
+Section 76 covers duties to children in [the section review](docs/NDIS_ACT_76.md).
+Sections 84–86 cover disposal statements, accompaniment and appointment in
+[`docs/NDIS_ACT_84_86.md`](docs/NDIS_ACT_84_86.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)

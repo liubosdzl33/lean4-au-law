@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": true,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 77\"],\n  \"conditions\": [\"The CEO may revoke a determination under section 74(1)(b) in relation to a person\", \"The CEO must give the person a copy of the revocation instrument\"],\n  \"consequence\": [\"Revocation of a determination under section 74(1)(b)\"],\n  \"exceptions_or_limits\": [\"No exceptions or limits are established in the excerpt\"],\n  \"unresolved_terms\": [\"'determination' refers to section 74(1)(b) but is not defined here\"],\n  \"lean_model_sketch\": \"Section 77 allows the CEO to revoke a determination under section 74(1)(b) upon request or if no longer appropriate, requiring a written copy to the person.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 77, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:2d0fc115bc22a680d6c840acb1e91efdc81eb12c7bc66fe4bd96449d605b2144",
+        "text_sha256": "38908222e4285d818358e6221d22fc25ad42d04449c137c96eb6101903252545",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "77 Revocation of determinations under section 74\n(1) The CEO may, by written instrument, revoke a determination that is in effect under paragraph 74(1)(b) in relation to a person if:\n(a) the person requests the CEO in writing to do so; or\n(b) the CEO is satisfied that it is no longer appropriate for the determination to remain in effect.\n(2) The CEO must give the person a copy of the instrument."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

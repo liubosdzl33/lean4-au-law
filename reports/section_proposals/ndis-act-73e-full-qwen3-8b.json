@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": false,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 73E\"],\n  \"conditions\": [\"Application under section 73C\", \"Assessment by approved quality auditor\"],\n  \"consequence\": [\"Registration as a provider\", \"Certificate specifying registration details\"],\n  \"exceptions_or_limits\": [\"Banning order prevents registration\", \"Registration may be varied, suspended, or revoked\"],\n  \"unresolved_terms\": [\"'Applicable standards' and 'other requirements' are prescribed but not defined here\"],\n  \"lean_model_sketch\": \"Section 73E outlines the conditions for registering as an NDIS provider, including application, audit, and suitability. It specifies registration categories and the certificate details, but does not define key terms or outline sanctions.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 73E, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:1749b7728a4cc19b26fafe11e81afb29d57ef6158da3207be7bf0e2d36b526c8",
+        "text_sha256": "8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "73E Registration as a registered NDIS provider\nRegistration\n(1) The Commissioner may register a person as a registered NDIS provider if:\n(a) the person (the applicant ) makes an application under section 73C; and\n(c) the applicant has been assessed by an approved quality auditor as meeting the applicable standards and other requirements prescribed by the NDIS Practice Standards; and\n(d) the Commissioner is satisfied that the applicant is suitable to provide supports or services to people with disability, having regard to any matters prescribed by the National Disability Insurance Scheme rules for the purposes of this paragraph; and\n(e) the Commissioner is satisfied that the applicant’s key personnel (if any) are suitable to be involved in the provision of supports or services for which the applicant will be registered to provide, having regard to any matters prescribed by the National Disability Insurance Scheme rules for the purposes of this paragraph; and\n(f) the applicant satisfies any other requirements prescribed by the National Disability Insurance Scheme rules for the purposes of this paragraph.\n(2) A person may be registered in respect of one or more of the following:\n(a) managing the funding of supports under participants’ plans;\n(b) providing specified classes of supports under participants’ plans;\n(c) providing specified classes of supports or services under the arrangements set out in Chapter 2;\n(d) providing specified classes of supports or services to people with disability other than under the National Disability Insurance Scheme.\n(3) Despite subsections (1) and (2), if a banning order is in force in relation to the applicant, the Commissioner must not register the applicant in a way that would be inconsistent with the banning order.\nNote: Under subsection 73ZN(3), a banning order may be of general or limited application.\nNotice of decision to register\n(4) The Commissioner must:\n(a) give written notice of a decision to register, or not to register, a person as a registered NDIS provider, including reasons for the decision; and\n(b) if the decision is to register the person—provide a certificate of registration, specifying the matters mentioned in subsection (5), to the person.\nCertificate of registration\n(5) A certificate of registration must specify:\n(a) which of the following the person is a registered NDIS provider in relation to:\n(i) managing the funding for supports under plans;\n(ii) the provision of supports under plans;\n(iii) the provision of supports or services under the arrangements set out in Chapter 2;\n(iv) the provision of services or supports to people with disability other than under the National Disability Insurance Scheme; and\n(b) the classes of supports or services the person is registered to provide; and\n(c) if the person is registered in respect of a class of persons—the class of persons in respect of which the provider is registered; and\n(d) the conditions (if any) on the registration imposed by the Commissioner under section 73G; and\n(e) the period for which the registration is in force; and\n(f) any other matter determined in writing by the Commissioner for the purposes of this paragraph.\nNote: The registration of a person may be varied (see section 73L), suspended (see section 73N) or revoked (see section 73P) and the period for which the registration is in force may be extended (see section 73K) or varied (see section 73L).\n(6) A determination made under paragraph (5)(f) is not a legislative instrument."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

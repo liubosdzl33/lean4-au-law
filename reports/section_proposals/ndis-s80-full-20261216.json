@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": true,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 80\"],\n  \"conditions\": [\"nominee must ascertain participant's wishes\", \"nominee must act to promote personal and social wellbeing\"],\n  \"consequence\": [\"civil penalty of 60 penalty units for contravention\"],\n  \"exceptions_or_limits\": [\"reasonable belief may excuse breach of duty\", \"rules may prescribe additional duties\"],\n  \"unresolved_terms\": [\"'personal and social wellbeing' not defined\"],\n  \"lean_model_sketch\": \"Section 80 outlines nominee duties to participant, requiring actions that promote wellbeing, with exceptions for reasonable belief. It imposes a civil penalty for breaches.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 80, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:41d384fdb64e02ee845232d16ee6f00eefc61366152d12b85b24a93f26cd91cd",
+        "text_sha256": "954bec9f3ed0b56fdc0dab2054a5821789cc60af8728ac1054d7e88244417c34",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "80 Duties of nominees to participant etc.\nDuties of nominees\n(1) It is the duty of a nominee of a participant to ascertain the wishes of the participant and to act in a manner that promotes the personal and social wellbeing of the participant.\n(2) A nominee does not breach the duty imposed by subsection (1) by doing an act if, when the act is done, the nominee reasonably believes that:\n(a) he or she has ascertained the wishes of the participant in relation to the act; and\n(b) the doing of the act promotes the personal and social wellbeing of the participant.\n(3) A nominee does not breach the duty imposed by subsection (1) by refraining from doing an act if, at the relevant time, the nominee reasonably believes that:\n(a) he or she has ascertained the wishes of the participant in relation to the act; and\n(b) not doing the act promotes the personal and social wellbeing of the participant.\n(4) The National Disability Insurance Scheme rules may prescribe other duties of a nominee, including duties requiring the nominee:\n(a) to support decision ‑ making by the participant personally; or\n(b) to have regard to, and give appropriate weight to, the views of the participant; or\n(c) to inform the CEO and the participant if the nominee has, acquires, or is likely to acquire, any interest, pecuniary or otherwise, that conflicts or could conflict with the performance of the nominee’s duties.\nCivil penalty\n(5) A person contravenes this subsection if:\n(a) the person is a nominee of a participant; and\n(b) the person knowingly engages in conduct; and\n(c) the conduct breaches the duty imposed by subsection (1).\nCivil penalty for contravention of this subsection: 60 penalty units."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

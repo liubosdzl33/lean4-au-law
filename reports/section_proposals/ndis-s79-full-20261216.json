@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": true,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, section 79\"],\n  \"conditions\": [\"The correspondence nominee may act on behalf of the participant\", \"The nominee may make requests under the Act\"],\n  \"consequence\": [\"Acts by the nominee have effect as if done by the participant\", \"The nominee may not act in certain specified areas\"],\n  \"exceptions_or_limits\": [\"Acts related to plan preparation or funding management are excluded\", \"Notice from the CEO may limit the nominee's authority\"],\n  \"unresolved_terms\": [\"'Correspondence nominee' is defined elsewhere but not in this excerpt\"],\n  \"lean_model_sketch\": \"Section 79 allows a correspondence nominee to act on a participant's behalf, except for specific areas. The nominee's actions are treated as the participant's, unless restricted by CEO notice.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 79, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:75897b0bf7650c51a53746d5160a5ec46fe1e1840a2f2582b9563252e454f988",
+        "text_sha256": "16b2f6864dcc591350b59bfda7d7d85cbead10509c263c85fe2e399d19b9a648",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "79 Actions of correspondence nominee on behalf of participant\n(1) Any act that may be done by a participant under, or for the purposes of, this Act may be done by the participant’s correspondence nominee, other than an act that relates to:\n(a) the preparation, variation, reassessment or replacement of the participant’s plan; or\n(b) the management of the funding for supports under the participant’s plan; or\n(c) withdrawing as a participant under section 29A.\nNote 1: For the appointment of correspondence nominees, see section 87.\nNote 2: This subsection is subject to section 85 (which deals with the right of the nominee to attend with a participant) and subsection (4) of this section.\n(2) Without limiting subsection (1), a request (other than a request under section 29A) that may be made under this Act by a participant may be made by the participant’s correspondence nominee on behalf of the participant.\n(3) An act done by a participant’s correspondence nominee because of this section has effect, for the purposes of this Act (other than this Part), as if it had been done by the participant.\n(4) If, under this Act, the CEO gives a notice to a participant who has a correspondence nominee, subsection (1) does not extend to an act that is required by the notice to be done by the participant personally."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

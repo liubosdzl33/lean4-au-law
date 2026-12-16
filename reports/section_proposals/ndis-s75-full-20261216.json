@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": true,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75\"],\n  \"conditions\": [\"Parental responsibility is defined for the purposes of the Act\", \"Parental responsibility may be determined by a parenting order under the Family Law Act 1975\"],\n  \"consequence\": [\"Persons with guardianship under Commonwealth, State, or Territory law have parental responsibility unless the CEO determines otherwise\"],\n  \"exceptions_or_limits\": [\"CEO may determine if more than one person has parental responsibility\", \"Minister or head of Department must agree to CEO determinations if they have guardianship\"],\n  \"unresolved_terms\": [\"'Parenting order' refers to the meaning under the Family Law Act 1975\", \" 'Guardianship' is defined by Commonwealth, State, or Territory law\"],\n  \"lean_model_sketch\": \"Section 75 defines parental responsibility for NDIS, linking it to parent status, parenting orders, and guardianship. It allows CEO discretion to override, but with ministerial agreement required for certain guardianship cases.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 75, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+        "text_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "75 Definition of parental responsibility\n(1) For the purposes of this Act, a person has parental responsibility for a child if:\n(a) the person is the child’s parent and has not ceased to have parental responsibility for the child because of an order made under the Family Law Act 1975 or a law of a State or Territory; or\n(b) under a parenting order (within the meaning of the Family Law Act 1975 ):\n(i) the child is to live with the person; or\n(ii) the child is to spend time with the person; or\n(iii) the person is responsible for the child’s long ‑ term or day ‑ to ‑ day care, welfare and development.\n(2) Despite subsection (1), if, under a law of the Commonwealth, a State or a Territory, a person has guardianship of a child, that person has parental responsibility for the child, unless the CEO determines that one or more of the persons referred to in subsection (1) instead have parental responsibility for the child.\n(3) If subsection (1) would result in more than one person having parental responsibility for a child, the CEO may determine that one or more of those persons have parental responsibility for the child for the purposes of this Act.\n(3A) If:\n(a) a State or Territory Minister; or\n(b) the head (however described) of a Department of State of a State or Territory;\nhas guardianship of the child, the CEO must not make a determination under subsection (2) or (3) in relation to the child unless the Minister or the head of the Department, as the case may be, has agreed in writing to the making of the determination.\n(4) The National Disability Insurance Scheme rules may prescribe requirements with which the CEO must comply, criteria that the CEO is to apply or matters to which the CEO is to have regard in deciding whether to make a determination under subsection (2) or (3).\n(5) A determination under subsection (2) or (3) must be in writing.\n(6) A determination under subsection (2) or (3) is not a legislative instrument."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

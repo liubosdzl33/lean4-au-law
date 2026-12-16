@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": true,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, section 78\"],\n  \"conditions\": [\"Acts relating to plan preparation, funding management, or withdrawal may be done by nominee\", \"Nominee must act within the scope of the instrument of appointment\"],\n  \"consequence\": [\"Acts by nominee have effect as if done by participant\", \"Nominee may not act if notice requires personal participation\"],\n  \"exceptions_or_limits\": [\"Nominee cannot act if CEO's notice specifies personal action required\", \"Nominee may only act if participant is not capable or supported\"],\n  \"unresolved_terms\": [\"'Not capable of doing, or being supported to do' is not defined\"],\n  \"lean_model_sketch\": \"Section 78 allows nominees to act on behalf of participants in specified matters, provided they act within the scope of their appointment and the participant's capacity.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 78, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:aeded81c49fdb272be49699dc1bfa36a28dd0dadbe1fb692a4f97efbcb6de39f",
+        "text_sha256": "292b60aa154cb5785ec718a2aee51e06ed0dd1abfcf18826b9da4d5f38a60798",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "78 Actions of plan nominee on behalf of participant\n(1) Any act that may be done by a participant under, or for the purposes of, this Act that relates to:\n(a) the preparation, variation, reassessment or replacement of the participant’s plan; or\n(b) the management of the funding for supports under the participant’s plan; or\n(c) withdrawing as a participant under section 29A;\nmay be done by the participant’s plan nominee, other than to the extent specified in the instrument of appointment of the plan nominee.\nNote 1: For the appointment of plan nominees, see section 86.\nNote 2: This subsection is subject to section 85 (which deals with the right of the nominee to attend with a participant) and subsection (4) of this section.\n(2) Without limiting subsection (1), a request that may be made under this Act by a participant may be made by the participant’s plan nominee on behalf of the participant.\n(3) An act done by a participant’s plan nominee because of this section has effect, for the purposes of this Act (other than this Part), as if it had been done by the participant.\n(4) If, under this Act, the CEO gives a notice to a participant who has a plan nominee, subsection (1) does not extend to an act that is required by the notice to be done by the participant personally.\n(5) If the participant’s plan nominee was appointed on the initiative of the CEO, the plan nominee may only do an act in relation to:\n(a) the preparation, variation, reassessment or replacement of the participant’s plan; or\n(b) the management of the funding for supports under the participant’s plan; or\n(c) withdrawing as a participant under section 29A;\nif the nominee considers that the participant is not capable of doing, or being supported to do, the act."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

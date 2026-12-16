@@ -23,7 +23,7 @@
     "pdf_wrapped_toc_leaders_excluded": true,
     "pdf_endnotes_stop_prior_provision_blocks": true,
     "epub_endnotes_stop_prior_provision_blocks": true,
-    "source_text_saved": false
+    "source_text_saved": true
   },
   "model": "qwen3:8b",
   "settings": {
@@ -77,7 +77,19 @@
           "response_json_valid": true,
           "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517\"],\n  \"conditions\": [\"notice given to correspondence nominee under section 81\", \"requirement to inform CEO or provide information/document\"],\n  \"consequence\": [\"participant deemed non-compliant if nominee fails to meet requirement\", \"participant deemed compliant if nominee meets requirement within period\"],\n  \"exceptions_or_limits\": [\"no exceptions or limits mentioned\", \"no mention of sanctions or enforcement\"],\n  \"unresolved_terms\": [\"'correspondence nominee' not defined in excerpt\", \"'CEO' not defined in excerpt\"],\n  \"lean_model_sketch\": \"This section allows correspondence nominees to act on behalf of participants for compliance purposes. It defines when participants are deemed compliant or non-compliant based on the nominee's actions.\"\n}"
         }
-      ]
+      ],
+      "source_passage": {
+        "citation": "National Disability Insurance Scheme Act 2013, section 82, C2026C00517",
+        "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+        "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+        "provision_key": "v3:146a2660f41ea4e4b6418438085f0b61e5ed694d634cd2a4b6f7d2998f2b146b",
+        "text_sha256": "6192f1fad5b736d03aa810ccd17a7e3fe69564d59f2387a92c37812a7c6c71e9",
+        "text_format": "normalized extractor text",
+        "attribution": "Sourced from the Federal Register of Legislation at 14 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+        "licence": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text": "82 Compliance by correspondence nominee\n(1) If, under section 81, a notice is given to a participant’s correspondence nominee, the following paragraphs have effect:\n(a) for the purposes of this Act, other than this Part, the notice is taken:\n(i) to have been given to the participant; and\n(ii) to have been so given on the day the notice was given to the correspondence nominee;\n(b) any requirement made of the participant to:\n(i) inform the CEO of a matter; or\n(ii) give information, or produce a document, to an Agency officer;\nmay be satisfied by the correspondence nominee;\n(c) any act done by the correspondence nominee for the purposes of satisfying such a requirement has effect, for the purposes of this Act, as if it had been done by the participant;\n(d) if the correspondence nominee fails to satisfy such a requirement, the participant is taken, for the purposes of this Act, to have failed to comply with the requirement.\n(2) To avoid doubt, for the purposes of this Act, the participant is taken to have complied with a requirement if:\n(a) the requirement imposes an obligation on the participant to inform the CEO of a matter, or give information or produce a document, within a specified period; and\n(b) the correspondence nominee does so within that period.\n(3) To avoid doubt, for the purposes of this Act, the participant is taken not to have complied with a requirement if:\n(a) the requirement imposes an obligation on the participant to inform the CEO of a matter, or give information or produce a document, within a specified period; and\n(b) the correspondence nominee does not do so within that period."
+      }
     }
   ],
   "summary": {
@@ -103,6 +115,6 @@
   "limitations": [
     "A proposal is not a machine-checked legal interpretation.",
     "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
-    "The saved report contains no source excerpt text."
+    "Source passages use normalized extractor text and carry attribution."
   ]
 }

@@ -77,6 +77,37 @@ with zero restarts and exit status 0; Qwen3 8B remained resident at 100% GPU
 placement, with 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage
 remains unavailable. See [`NDIS_ACT_80.md`](NDIS_ACT_80.md).
 
+At 17:14 AEDT, section 76 added four predicates over 48 assignments for
+the duty to ascertain a child's wishes and act in their best interests,
+the separate action and omission protections, and the power to prescribe
+other duties. Qwen3 8B used 567 prompt and 195 generated tokens in
+2.066 seconds. It omitted the additional Rules power in its sketch.
+The build passed and the axiom audit checked 12,301 public theorems.
+The ledger now contains 1,152 records across 313 title-section pairs.
+The generator checked 1,074 Boolean tables over 103,322 assignments,
+including 70,554 rows in 1,073 Lean tables and 32,768 Python-enumerated
+rows. The passage verifier checked 122 rule links across 105 passages
+for sections 73B–73F and 74–86. The corresponding 18 proposals contain
+attributed passages. Earlier reviewed rules elsewhere still need this
+passage review. See [section 76](NDIS_ACT_76.md).
+
+At 17:09 AEDT, sections 84–86 added 18 Boolean predicates over 236
+assignments and two 30-unit penalty constants. Qwen3 8B processed the
+complete sections in 1.794, 1.553 and 1.513 seconds, using 853/154,
+447/142 and 504/137 prompt/generated tokens respectively. Cached-token
+counts were unavailable. The source review separates the criminal and
+civil exceptions, the notice deadline, accompaniment and appointment
+limits. Both encoded offence and civil elements can hold on the same
+facts. Procedural limits on proceedings remain unmodeled.
+The passage verifier checked 39 rule links across sections 81–86.
+The six corresponding proposal passages are included with citations and
+licence information. The ledger contains 1,148 records across 312
+title-section pairs. The generator checked 1,070 Boolean tables over
+103,274 assignments, including 70,506 rows in 1,069 Lean tables and
+32,768 Python-enumerated rows. The 38-job build passed and the axiom audit
+checked 12,258 public theorem declarations. See
+[sections 84–86](NDIS_ACT_84_86.md).
+
 At 17:00 AEDT, section 83 added eight predicates over 312 assignments and
 a 30-penalty-unit constant. The complete 3,346-character source is pinned to
 C2026C00517. Qwen3 8B used 1,065 prompt and 182 generated tokens in 2.087

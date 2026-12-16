@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 141 pinned sections across two Acts. These are separate from the
+rules in 148 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -164,3 +164,22 @@ Thirty-six attempts used 22,982 prompt tokens, 7,119 generated tokens and
 81.13 seconds of model-call time, excluding waiting and compilation. The
 section 184D candidate was recovered from a saved attempt by shortening one
 identifier. Its original identifier and mapping are retained in the record.
+
+## Property standards
+
+The [property standards model](../LeanAuLaw/Queensland/PropertyStandards.lean)
+covers selected rules in sections 185–191. It separates general premises,
+park facilities and site-only tenancies. It preserves the specific references
+to 185(2)(c) and 185(3)(a) in the non-standard-item exception. The ongoing
+good-repair duty in 185(3)(b) remains separately represented. This wording
+warrants legal review when applying the exception to a particular item.
+
+The [comparisons](qld_standards_comparisons.json) record seven unreviewed
+drafts. Sections 189 and 190 differed on two of four restricted assignments
+each. Section 187 was compared only for site-only premises. The other drafts
+agreed on their tested domains.
+
+Thirteen attempts used 9,644 prompt tokens, 2,616 generated tokens and
+30.37 seconds of model-call time, excluding waiting and compilation. Two saved
+candidates were recovered by checking multiple source-line IDs together.
+Their evidence spans include the intervening text.

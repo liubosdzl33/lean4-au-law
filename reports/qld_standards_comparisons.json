@@ -1,0 +1,104 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "ad55407714fae5bbb4102e59520d72111313760adb2182aca5ff4b3dec7c27cb",
+  "lean_sha256": "7ee633c12f8953b3775db8dea50afa44992de22e1ae632bd113eeafb36e17cb0",
+  "usage": {
+    "attempts": 13,
+    "missing_usage": 0,
+    "prompt_tokens": 9644,
+    "generated_tokens": 2616,
+    "model_elapsed_ms": 30365.54
+  },
+  "comparisons": [
+    {
+      "section": "185",
+      "status": "unreviewed",
+      "assumptions": "The items are fixtures and the replacement lessor is under a community housing provider tenancy.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "186",
+      "status": "unreviewed",
+      "assumptions": "The agreement concerns the lessor's duties for park facilities.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "187",
+      "status": "unreviewed",
+      "assumptions": "The moveable premises consist only of the site for the dwelling.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "188",
+      "status": "unreviewed",
+      "assumptions": "The damage is to the premises or inclusions and the obligation is under section 188.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "189",
+      "status": "unreviewed",
+      "assumptions": "The premises are in a moveable dwelling park. The question concerns damage, not other impairment.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "intentional_damage": false,
+            "negligent_damage": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "intentional_damage": true,
+            "negligent_damage": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "190",
+      "status": "unreviewed",
+      "assumptions": "The site-only and long-tenancy findings determine the scope of section 190.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "agreement_moveable_dwelling_premises_only_site": false,
+            "tenancy_long_tenancy_moveable_dwelling": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "agreement_moveable_dwelling_premises_only_site": true,
+            "tenancy_long_tenancy_moveable_dwelling": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "191",
+      "status": "unreviewed",
+      "assumptions": "A tenant applied. The failure concerns 185(3) or 186(4), and it causes the danger.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

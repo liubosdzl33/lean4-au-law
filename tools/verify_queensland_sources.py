@@ -121,6 +121,12 @@ PROFILES = {
             "184F": "Conditions for approval to keep pet at premises",
             "184G": "Continuation of authorisation to keep pet or working dog",
             "185": "Lessor’s obligations generally",
+            "186": "Lessor’s obligations for facilities in moveable dwelling",
+            "187": "Lessor’s obligations for moveable dwelling site",
+            "188": "Tenant’s obligations generally",
+            "189": "Tenant’s obligations for facilities in moveable dwelling",
+            "190": "Tenant’s obligation for moveable dwelling site",
+            "191": "Orders of tribunal", "192": "Grounds for entry",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -147,7 +153,9 @@ PROFILES = {
                   ("172","173"),("173","174"),("174","175"),("175","176"),("176","177"),
                   ("177","178"),("178","179"),("179","180"),("180","181"),("181","182"),
                   ("182","183"),("183","184"),("184","184A"),("184A","184B"),("184B","184C"),
-                  ("184C","184D"),("184D","184E"),("184E","184F"),("184F","184G"),("184G","185")],
+                  ("184C","184D"),("184D","184E"),("184E","184F"),("184F","184G"),("184G","185"),
+                  ("185","186"),("186","187"),("187","188"),("188","189"),("189","190"),
+                  ("190","191"),("191","192")],
     },
 }
 
@@ -201,6 +209,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
             matches = [m for m in matches if m.group().rstrip().endswith(ending)]
         if number == "184G":
             matches = [m for m in matches if m.group().rstrip().endswith("working dog")]
+        if number in {"186", "189"}:
+            matches = [m for m in matches if m.group().rstrip().endswith("moveable dwelling")]
         if len(matches) != 1:
             raise ValueError(f"expected one heading for {number}, found {len(matches)}")
         starts[number] = matches[0].start()

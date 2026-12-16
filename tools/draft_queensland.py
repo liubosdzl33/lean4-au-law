@@ -138,6 +138,15 @@ OCCUPATION_JOBS = {
     "184F": "When is a pet approval condition void because it requires security?",
     "184G": "When does a pet authorisation continue after a new agreement?",
 }
+STANDARDS_JOBS = {
+    "185": "When does the non-standard item exception apply under subsection 185(4)?",
+    "186": "When does the lessor's moveable park facility duty apply?",
+    "187": "When does the lessor's moveable dwelling site duty apply?",
+    "188": "When does the domestic violence damage exception apply to repair obligations?",
+    "189": "When is damage to a moveable park facility prohibited?",
+    "190": "When does the tenant's moveable dwelling site obligation apply?",
+    "191": "When may the tribunal order a maintenance failure remedied?",
+}
 
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
@@ -179,6 +188,7 @@ def main() -> None:
     batch.add_argument("--deposits", action="store_true", help="use the deposits and outgoings batch")
     batch.add_argument("--premiums", action="store_true", help="use the premiums and guarantees batch")
     batch.add_argument("--occupation", action="store_true", help="use the occupation and pets batch")
+    batch.add_argument("--standards", action="store_true", help="use the property standards batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -191,9 +201,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation) and args.source != "tenancies":
+    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],
@@ -234,7 +244,7 @@ def main() -> None:
         if existing and existing["attempts"] and existing["attempts"][-1].get("candidate"):
             raw = existing["attempts"][-1]["candidate"]
             repaired, normalization = normalize_candidate_name(raw, section)
-            if normalization:
+            if normalization or raw:
                 try:
                     formula, proof = validate_candidate(repaired, excerpt)
                     lean = lean_candidate(repaired["name"], repaired["inputs"], formula)
@@ -249,7 +259,7 @@ def main() -> None:
                                     recovered_from_attempt=len(existing["attempts"]) - 1)
                     existing["attempts"][-1].update(normalization)
                     atomic_write(output, report)
-                    print(section, "unreviewed (identifier repair)", flush=True)
+                    print(section, "unreviewed (saved candidate recheck)", flush=True)
                     continue
         attempts = list(existing["attempts"]) if existing else []
         draft = {"binding": binding, "status": "failed", "attempts": attempts}
@@ -258,8 +268,8 @@ def main() -> None:
             last_error = existing["attempts"][-1].get("error", "validation failed") if existing else ""
             previous = existing["attempts"][-1].get("candidate") if existing else None
             feedback = (f"Previous validation failed: {last_error}. Use short distinct lowercase "
-                        "snake_case inputs that each affect the result. Select exactly one supplied "
-                        "line ID for evidence.") if existing else ""
+                        "snake_case inputs that each affect the result. Select supplied "
+                        "line IDs for evidence.") if existing else ""
             for _ in range(3):
                 try:
                     candidate, usage = request_candidate(args.model, source,

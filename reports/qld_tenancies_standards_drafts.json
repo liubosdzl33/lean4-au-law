@@ -1,0 +1,860 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "185": "When does the non-standard item exception apply under subsection 185(4)?",
+      "186": "When does the lessor's moveable park facility duty apply?",
+      "187": "When does the lessor's moveable dwelling site duty apply?",
+      "188": "When does the domestic violence damage exception apply to repair obligations?",
+      "189": "When is damage to a moveable park facility prohibited?",
+      "190": "When does the tenant's moveable dwelling site obligation apply?",
+      "191": "When may the tribunal order a maintenance failure remedied?"
+    }
+  },
+  "drafts": {
+    "185": {
+      "binding": {
+        "section": "185",
+        "text_sha256": "b3fe4a012a8d9d1d2ba2cb7916f8e121310cbbe2016516c7de21c0e9929d607b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3752.37,
+            "prompt_sha256": "f34d7a3c475a021731e344f79a6e4d01848b7ff6cbde00dbaf64fc7d48faca32",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1228,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 320,
+            "load_duration_ns": 132500941
+          },
+          "input_renames": {
+            "agreement_states_lessor_not_responsible_for_maintenance": "agreement_states_lessor_not_responsible_905b4f37",
+            "non_standard_items_not_a_risk_to_health_or_safety": "non_standard_items_not_a_risk_to_health_3a9fd7ef"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "non_standard_item_exception_applies",
+        "meaning": "true means the non-standard item exception under subsection 185(4) applies",
+        "inputs": [
+          "lessor_is_state_or_replacement_lessor",
+          "non_standard_items_specified_in_agreement",
+          "agreement_states_lessor_not_responsible_905b4f37",
+          "non_standard_items_not_necessary_and_reasonable",
+          "non_standard_items_not_a_risk_to_health_3a9fd7ef",
+          "fixtures_not_attached_by_lessor"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_is_state_or_replacement_lessor",
+              "value": true
+            },
+            {
+              "input": "non_standard_items_specified_in_agreement",
+              "value": true
+            },
+            {
+              "input": "agreement_states_lessor_not_responsible_905b4f37",
+              "value": true
+            },
+            {
+              "input": "non_standard_items_not_necessary_and_reasonable",
+              "value": true
+            },
+            {
+              "input": "non_standard_items_not_a_risk_to_health_3a9fd7ef",
+              "value": true
+            },
+            {
+              "input": "fixtures_not_attached_by_lessor",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L40",
+        "limitations": [
+          "does not model the legal interpretation of 'necessary and reasonable' or 'risk to health or safety'",
+          "does not model the definition of 'non-standard items'",
+          "does not model the context of 'community housing provider tenancy agreement'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_is_state_or_replacement_lessor"
+          },
+          {
+            "var": "non_standard_items_specified_in_agreement"
+          },
+          {
+            "var": "agreement_states_lessor_not_responsible_905b4f37"
+          },
+          {
+            "var": "non_standard_items_not_necessary_and_reasonable"
+          },
+          {
+            "var": "non_standard_items_not_a_risk_to_health_3a9fd7ef"
+          },
+          {
+            "var": "fixtures_not_attached_by_lessor"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2607,
+        "end": 2629,
+        "sha256": "48198c08241324b9363597ced234ae75f4ceba7b9f0545c52cda817c5908f0b8",
+        "truth_table_rows": 64,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_non_standard_item_exception_applies (arg_lessor_is_state_or_replacement_lessor arg_non_standard_items_specified_in_agreement arg_agreement_states_lessor_not_responsible_905b4f37 arg_non_standard_items_not_necessary_and_reasonable arg_non_standard_items_not_a_risk_to_health_3a9fd7ef arg_fixtures_not_attached_by_lessor : Bool) : Bool :=\n  (arg_lessor_is_state_or_replacement_lessor && arg_non_standard_items_specified_in_agreement && arg_agreement_states_lessor_not_responsible_905b4f37 && arg_non_standard_items_not_necessary_and_reasonable && arg_non_standard_items_not_a_risk_to_health_3a9fd7ef && arg_fixtures_not_attached_by_lessor)\ntheorem candidate_non_standard_item_exception_applies_has_true_case : candidate_non_standard_item_exception_applies true true true true true true = true := by decide\ntheorem candidate_non_standard_item_exception_applies_has_false_case : candidate_non_standard_item_exception_applies false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "186": {
+      "binding": {
+        "section": "186",
+        "text_sha256": "576be377dac2227726f304b43e51f736acd72dd2f123d4c56e786a3226bfa15e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2255.37,
+            "prompt_sha256": "f9c342ba780686b93a6fb5de26ef7abeca03cbfa01400d652197903777f7e2da",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 738,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 127155743
+          },
+          "candidate": {
+            "name": "duty_applies",
+            "meaning": "true means the lessor's duty under section 186 applies",
+            "inputs": [
+              "agreement_for_moveable_dwelling_premises_in_park",
+              "lessor_not_home_owner"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "agreement_for_moveable_dwelling_premises_in_park",
+                  "value": true
+                },
+                {
+                  "input": "lessor_not_home_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5, L6",
+            "limitations": [
+              "does not model the specific standards or laws referenced in the section",
+              "does not model the ongoing nature of the duty during the tenancy",
+              "does not model the specific conditions of the facilities (clean, fit for use, etc.)"
+            ]
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2220.94,
+            "prompt_sha256": "db250ef5e4a6208845eaed311247881853743c00fd71f0626192a3ed15465f3a",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 950,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 131216769
+          },
+          "candidate": {
+            "name": "duty_applies",
+            "meaning": "true means the lessor's duty under section 186 applies",
+            "inputs": [
+              "agreement_for_moveable_dwelling_premises_in_park",
+              "lessor_not_home_owner"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "agreement_for_moveable_dwelling_premises_in_park",
+                  "value": true
+                },
+                {
+                  "input": "lessor_not_home_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5, L6",
+            "limitations": [
+              "does not model the specific standards or laws referenced in the section",
+              "does not model the ongoing nature of the duty during the tenancy",
+              "does not model the specific conditions of the facilities (clean, fit for use, etc.)"
+            ]
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1911.29,
+            "prompt_sha256": "db250ef5e4a6208845eaed311247881853743c00fd71f0626192a3ed15465f3a",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 950,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 129709118
+          },
+          "candidate": {
+            "name": "duty_applies",
+            "meaning": "true means the lessor's duty under section 186 applies",
+            "inputs": [
+              "agreement_for_moveable_dwelling_premises_in_park",
+              "lessor_not_home_owner"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "agreement_for_moveable_dwelling_premises_in_park",
+                  "value": true
+                },
+                {
+                  "input": "lessor_not_home_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5, L6",
+            "limitations": [
+              "does not model the specific standards or laws referenced in the section",
+              "does not model the ongoing nature of the duty during the tenancy",
+              "does not model the specific conditions of the facilities (clean, fit for use, etc.)"
+            ]
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        }
+      ],
+      "candidate": {
+        "name": "duty_applies",
+        "meaning": "true means the lessor's duty under section 186 applies",
+        "inputs": [
+          "agreement_for_moveable_dwelling_premises_in_park",
+          "lessor_not_home_owner"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_for_moveable_dwelling_premises_in_park",
+              "value": true
+            },
+            {
+              "input": "lessor_not_home_owner",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5, L6",
+        "limitations": [
+          "does not model the specific standards or laws referenced in the section",
+          "does not model the ongoing nature of the duty during the tenancy",
+          "does not model the specific conditions of the facilities (clean, fit for use, etc.)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_for_moveable_dwelling_premises_in_park"
+          },
+          {
+            "var": "lessor_not_home_owner"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 85,
+        "end": 327,
+        "sha256": "bdffec33a8f670b31a87a1754b2948cdfbf25f40abdbd4388069eb121be4d98b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_duty_applies (arg_agreement_for_moveable_dwelling_premises_in_park arg_lessor_not_home_owner : Bool) : Bool :=\n  (arg_agreement_for_moveable_dwelling_premises_in_park && arg_lessor_not_home_owner)\ntheorem candidate_duty_applies_has_true_case : candidate_duty_applies true true = true := by decide\ntheorem candidate_duty_applies_has_false_case : candidate_duty_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "recovered_from_attempt": 2
+    },
+    "187": {
+      "binding": {
+        "section": "187",
+        "text_sha256": "e3ac1522471ed61baff7c22fba68f7ffad83e3b0a6ecd19e5dc1c4ad56157f44"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2135.15,
+            "prompt_sha256": "af54636edfd93562d5a683a451d4ae89deda1c9022f9990d59df604ae910798e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 538,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 131476794
+          }
+        }
+      ],
+      "candidate": {
+        "name": "duty_applies",
+        "meaning": "true means the lessor's duty under section 187 applies to the tenancy",
+        "inputs": [
+          "premises_moveable_dwelling",
+          "tenancy_long_tenancy_moveable_dwelling"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_moveable_dwelling",
+              "value": true
+            },
+            {
+              "input": "tenancy_long_tenancy_moveable_dwelling",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the specific standards or conditions of compliance",
+          "does not model the ongoing nature of the duty beyond the initial application",
+          "does not model the duty to make improvements under subsection (18)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_moveable_dwelling"
+          },
+          {
+            "var": "tenancy_long_tenancy_moveable_dwelling"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 57,
+        "end": 114,
+        "sha256": "f936288fe7377b8b60c16dba23b7bbabc186699cf8af17b13b2fd1f33c5b8b07",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_duty_applies (arg_premises_moveable_dwelling arg_tenancy_long_tenancy_moveable_dwelling : Bool) : Bool :=\n  (arg_premises_moveable_dwelling && arg_tenancy_long_tenancy_moveable_dwelling)\ntheorem candidate_duty_applies_has_true_case : candidate_duty_applies true true = true := by decide\ntheorem candidate_duty_applies_has_false_case : candidate_duty_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "188": {
+      "binding": {
+        "section": "188",
+        "text_sha256": "ad3a3f1528d3777d198f150aab9a59642c1d9c628b0904f436bc24b727e83b22"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2499.01,
+            "prompt_sha256": "65ae6e93d9fc83d9260388762f920f163770c4c9e1f6997c4f5d367bf60c47ab",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 671,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 139542650
+          },
+          "candidate": {
+            "name": "domestic_violence_damage_exception_applies",
+            "meaning": "true means the tenant's repair obligations are exempted due to damage caused by domestic violence",
+            "inputs": [
+              "damage_caused_by_domestic_violence",
+              "tenant_experienced_act",
+              "obligations_would_require_repair_or_compensation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "damage_caused_by_domestic_violence",
+                  "value": true
+                },
+                {
+                  "input": "tenant_experienced_act",
+                  "value": true
+                },
+                {
+                  "input": "obligations_would_require_repair_or_compensation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L24-L25",
+            "limitations": [
+              "does not model the legal definition of domestic violence",
+              "does not model the determination of who experienced the act",
+              "does not model the legal interpretation of 'repair obligations'"
+            ]
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2076.91,
+            "prompt_sha256": "ef2fa8feb08256d6aa4b5b81377a9b99f8ed86565f3844db7ac94caa77c0bffb",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 900,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 136528947
+          },
+          "candidate": {
+            "name": "domestic_violence_damage_exception_applies",
+            "meaning": "true means the tenant's repair obligations are exempted due to damage caused by domestic violence",
+            "inputs": [
+              "damage_caused_by_domestic_violence",
+              "tenant_experienced_act",
+              "obligations_would_require_repair_or_compensation"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "damage_caused_by_domestic_violence",
+                  "value": true
+                },
+                {
+                  "input": "tenant_experienced_act",
+                  "value": true
+                },
+                {
+                  "input": "obuestos_would_require_repair_or_compensation",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L24",
+            "limitations": [
+              "does not model the legal definition of domestic violence",
+              "does not model the determination of who experienced the act",
+              "does not model the legal interpretation of 'repair obligations'"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2121.07,
+            "prompt_sha256": "c44e023099e4023b0ddd8ff3e1fd6cccce28c73c23cc30b5ccb0717195203787",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 897,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 134815699
+          }
+        }
+      ],
+      "candidate": {
+        "name": "domestic_violence_damage_exception_applies",
+        "meaning": "true means the tenant's repair obligations are exempted due to damage caused by domestic violence",
+        "inputs": [
+          "damage_caused_by_domestic_violence",
+          "tenant_experienced_act",
+          "obligations_would_require_repair_or_compensation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_caused_by_domestic_violence",
+              "value": true
+            },
+            {
+              "input": "tenant_experienced_act",
+              "value": true
+            },
+            {
+              "input": "obligations_would_require_repair_or_compensation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L24",
+        "limitations": [
+          "does not model the legal definition of domestic violence",
+          "does not model the determination of who experienced the act",
+          "does not model the legal interpretation of 'repair obligations'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "damage_caused_by_domestic_violence"
+          },
+          {
+            "var": "tenant_experienced_act"
+          },
+          {
+            "var": "obligations_would_require_repair_or_compensation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1525,
+        "end": 1595,
+        "sha256": "eb67c16f77df5d664b1cb1e360f8b620d06df9fc4b8c202c2570f4142282cf50",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_domestic_violence_damage_exception_applies (arg_damage_caused_by_domestic_violence arg_tenant_experienced_act arg_obligations_would_require_repair_or_compensation : Bool) : Bool :=\n  (arg_damage_caused_by_domestic_violence && arg_tenant_experienced_act && arg_obligations_would_require_repair_or_compensation)\ntheorem candidate_domestic_violence_damage_exception_applies_has_true_case : candidate_domestic_violence_damage_exception_applies true true true = true := by decide\ntheorem candidate_domestic_violence_damage_exception_applies_has_false_case : candidate_domestic_violence_damage_exception_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "189": {
+      "binding": {
+        "section": "189",
+        "text_sha256": "9fd365a7a63b09bb6861308fd1769e557fefb37bedf42c67a4ea198e2a5c0397"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1988.06,
+            "prompt_sha256": "77c670a1b5138bc9dc611d8490753165811b35c6386d4a38aedcdf966e22f703",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 369,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 129858525
+          }
+        }
+      ],
+      "candidate": {
+        "name": "damage_to_park_facility_prohibited",
+        "meaning": "true means the tenant intentionally or negligently damages a facility in the park",
+        "inputs": [
+          "intentional_damage",
+          "negligent_damage"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "intentional_damage",
+              "value": true
+            },
+            {
+              "input": "negligent_damage",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "does not model the definition of 'facility' in the park",
+          "does not model the definition of 'damage' in legal terms",
+          "does not model the context of 'moveable dwelling park'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "intentional_damage"
+          },
+          {
+            "var": "negligent_damage"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 408,
+        "end": 484,
+        "sha256": "0d328615673f1c0dd635c152f89ddb3d2cd8c1711d546823da4d048537081b09",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_damage_to_park_facility_prohibited (arg_intentional_damage arg_negligent_damage : Bool) : Bool :=\n  (arg_intentional_damage && arg_negligent_damage)\ntheorem candidate_damage_to_park_facility_prohibited_has_true_case : candidate_damage_to_park_facility_prohibited true true = true := by decide\ntheorem candidate_damage_to_park_facility_prohibited_has_false_case : candidate_damage_to_park_facility_prohibited false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "190": {
+      "binding": {
+        "section": "190",
+        "text_sha256": "21313e6e103e92d3eb02e16ab15493cc3418b547d87f0909dfec3bbe3947e61a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2306.66,
+            "prompt_sha256": "4cc2222d96ccad1d1b510b5858b24c6e586c6deec74e2d014a7a2cb5d618ada8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 511,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 131794182
+          },
+          "original_name": "tenants_moveable_dwelling_site_obligation_applies",
+          "name_normalized": true,
+          "candidate": {
+            "name": "qld_section_190",
+            "meaning": "true means the tenant's obligation for moveable dwelling site applies",
+            "inputs": [
+              "agreement_moveable_dwelling_premises_only_site",
+              "tenancy_long_tenancy_moveable_dwelling"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "agreement_moveable_dwelling_premises_only_site",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenancy_long_tenancy_moveable_dwelling",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5",
+            "limitations": [
+              "does not model the specifics of 'general standards of the moveable dwelling park'",
+              "does not model the interaction with improvements made by the lessor",
+              "does not model the temporal aspect of 'at the start of the tenancy'"
+            ]
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2370.83,
+            "prompt_sha256": "68750e09a59a02fa3319d218d3f7ee8328eda11b2969bd95793b3457489320bc",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 725,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 128371029
+          },
+          "candidate": {
+            "name": "qld_section_190",
+            "meaning": "true means the tenant's obligation for moveable dwelling site applies",
+            "inputs": [
+              "agreement_moveable_dwelling_premises_only_site",
+              "tenancy_long_tenancy_moveable_dwelling"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "agreement_moveable_dwelling_premises_only_site",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenancy_long_tenancy_moveable_dwelling",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5",
+            "limitations": [
+              "does not model the specifics of 'general standards of the moveable dwelling park'",
+              "does not model the interaction with improvements made by the lessor",
+              "does not model the temporal aspect of 'at the start of the tenancy'"
+            ]
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2547.82,
+            "prompt_sha256": "68750e09a59a02fa3319d218d3f7ee8328eda11b2969bd95793b3457489320bc",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 725,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 129437813
+          },
+          "candidate": {
+            "name": "qld_section_190",
+            "meaning": "true means the tenant's obligation for moveable dwelling site applies",
+            "inputs": [
+              "agreement_moveable_dwelling_premises_only_site",
+              "tenancy_long_tenancy_moveable_dwelling"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "agreement_moveable_dwelling_premises_only_site",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "tenancy_long_tenancy_moveable_dwelling",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L5",
+            "limitations": [
+              "does not model the specifics of 'general standards of the moveable dwelling park'",
+              "does not model the interaction with improvements made by the lessor",
+              "does not model the temporal aspect of 'at the start of the tenancy'"
+            ]
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_190",
+        "meaning": "true means the tenant's obligation for moveable dwelling site applies",
+        "inputs": [
+          "agreement_moveable_dwelling_premises_only_site",
+          "tenancy_long_tenancy_moveable_dwelling"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_moveable_dwelling_premises_only_site",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tenancy_long_tenancy_moveable_dwelling",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L5",
+        "limitations": [
+          "does not model the specifics of 'general standards of the moveable dwelling park'",
+          "does not model the interaction with improvements made by the lessor",
+          "does not model the temporal aspect of 'at the start of the tenancy'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "agreement_moveable_dwelling_premises_only_site"
+          },
+          {
+            "var": "tenancy_long_tenancy_moveable_dwelling"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 94,
+        "end": 313,
+        "sha256": "d99b823176290d0859f15b0ada96defa69b93897d0eb36d4d8da041497d6fe15",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L3",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_190 (arg_agreement_moveable_dwelling_premises_only_site arg_tenancy_long_tenancy_moveable_dwelling : Bool) : Bool :=\n  (arg_agreement_moveable_dwelling_premises_only_site || arg_tenancy_long_tenancy_moveable_dwelling)\ntheorem candidate_qld_section_190_has_true_case : candidate_qld_section_190 false true = true := by decide\ntheorem candidate_qld_section_190_has_false_case : candidate_qld_section_190 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "recovered_from_attempt": 2
+    },
+    "191": {
+      "binding": {
+        "section": "191",
+        "text_sha256": "1128852c309c737e1aa73e7bf2ea4be1729c69cf0397df37095999223209e04a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2180.06,
+            "prompt_sha256": "73af6f27cb0df085f950b8c00d2f23a44e366a9fd57f278cda67f7b62e8ab6dc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 442,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 135672486
+          }
+        }
+      ],
+      "candidate": {
+        "name": "maintenance_failure_remedied_order",
+        "meaning": "true means the tribunal may order a maintenance failure remedied",
+        "inputs": [
+          "lessor_compliance_failure",
+          "health_safety_endangered",
+          "remediable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_compliance_failure",
+              "value": true
+            },
+            {
+              "input": "health_safety_endangered",
+              "value": true
+            },
+            {
+              "input": "remediable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "the tribunal's discretion to set time limits is not modeled",
+          "the legal standard of 'reasonably capable of being remedied' is not fully captured",
+          "the application process and tribunal satisfaction are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_compliance_failure"
+          },
+          {
+            "var": "health_safety_endangered"
+          },
+          {
+            "var": "remediable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 491,
+        "end": 564,
+        "sha256": "99337266907b5a0e63d7c02085d9f4dfb7c8ad4e948df832441cc3ab3aadada1",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_maintenance_failure_remedied_order (arg_lessor_compliance_failure arg_health_safety_endangered arg_remediable : Bool) : Bool :=\n  (arg_lessor_compliance_failure && arg_health_safety_endangered && arg_remediable)\ntheorem candidate_maintenance_failure_remedied_order_has_true_case : candidate_maintenance_failure_remedied_order true true true = true := by decide\ntheorem candidate_maintenance_failure_remedied_order_has_false_case : candidate_maintenance_failure_remedied_order false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

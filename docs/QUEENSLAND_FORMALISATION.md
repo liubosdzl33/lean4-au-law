@@ -73,6 +73,11 @@ and void approval conditions. The response-period expiry, legal classifications
 and reasonableness findings are supplied by the caller. Other applicable laws
 continue to govern whether an animal may be kept.
 
+The [property standards model](../LeanAuLaw/Queensland/PropertyStandards.lean)
+adds selected rules from sections 185–191. It distinguishes general premises,
+park facilities and site-only tenancies. It models the limited non-standard
+item and domestic-violence exceptions and the tribunal remedy route.
+
 The [tenancies pins](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
 identify the exact sections.
 
@@ -94,6 +99,7 @@ python3 -m tools.compare_queensland_accounts --check --verify-lean
 python3 -m tools.compare_queensland_deposits --check --verify-lean
 python3 -m tools.compare_queensland_premiums --check --verify-lean
 python3 -m tools.compare_queensland_occupation --check --verify-lean
+python3 -m tools.compare_queensland_standards --check --verify-lean
 ```
 
 The verifier checks PDF bytes and section fingerprints. Fingerprints use
@@ -120,6 +126,9 @@ Use `--source tenancies --accounts` for the account and enforcement batch.
 Use `--source tenancies --deposits` for the deposits and outgoings batch.
 Use `--source tenancies --premiums` for the premiums and guarantees batch.
 Use `--source tenancies --occupation` for the occupation and pets batch.
+Use `--source tenancies --standards` for the property standards batch.
+Draft evidence may identify several source lines. The verifier binds the full
+span between the first and last selected lines to the pinned source.
 
 ## Local usage
 

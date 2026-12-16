@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import json
+from hashlib import sha256
 
 from tools.propose_boolean_rule import focused_span, focus_lines, lean_candidate, main, validate_candidate
 from tools.run_candidate_batch import verify_record
@@ -76,6 +77,18 @@ class BooleanCandidateTests(unittest.TestCase):
         bad["evidence"] = "L99"
         with self.assertRaises(ValueError):
             validate_candidate(bad, TEXT)
+
+    def test_multiple_evidence_lines_bind_the_full_source_span(self):
+        text = "First condition applies.\nIntervening text.\nSecond condition applies.\n"
+        proposed = candidate()
+        proposed["evidence"] = "L3, L1"
+        _, proof = validate_candidate(proposed, text)
+        self.assertEqual(proof["line_ids"], ["L1", "L3"])
+        self.assertEqual(proof["sha256"], sha256(text[proof["start"]:proof["end"]].encode()).hexdigest())
+        for invalid in ("L1, L99", "L1, L1", "L1-L3"):
+            proposed["evidence"] = invalid
+            with self.assertRaises(ValueError):
+                validate_candidate(proposed, text)
 
     def test_rejects_constant_and_ineffective_inputs(self):
         bad = candidate()

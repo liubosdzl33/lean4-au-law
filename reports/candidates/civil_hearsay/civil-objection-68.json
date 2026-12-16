@@ -1,0 +1,128 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:47:09.228448+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "68",
+  "provision_key": "v3:14f2dc0d0dd333cfd78973331a8480221e38759e3c3a8a899dace64dc1e270c9",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available",
+  "extractor_version": 5,
+  "provision_sha256": "7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2",
+  "focus": "1",
+  "focus_span": {
+    "start": 84,
+    "end": 470,
+    "sha256": "2e7ee846893c9d71c07065eaa13a1e21c4be6d0b6a19bb471245aa0bbc5971ac"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a party object to tender?",
+  "usage": {
+    "elapsed_ms": 2489.03,
+    "prompt_sha256": "8658711ba49dd126f7f9eff09ad3703413464c6e2192e34a6fd5b696f0b23784",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 383,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 230,
+    "load_duration_ns": 130568626
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2489.03,
+        "prompt_sha256": "8658711ba49dd126f7f9eff09ad3703413464c6e2192e34a6fd5b696f0b23784",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 383,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 230,
+        "load_duration_ns": 130568626
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "object_to_tender",
+    "meaning": "true means a party may object to the tender of hearsay evidence",
+    "inputs": [
+      "notice_discloses_not_intended_to_call_person",
+      "undue_expense",
+      "undue_delay",
+      "not_reasonably_practicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_discloses_not_intended_to_call_person",
+          "value": true
+        },
+        {
+          "input": "undue_expense",
+          "value": true
+        },
+        {
+          "input": "undue_delay",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_discloses_not_intended_to_call_person",
+          "value": true
+        },
+        {
+          "input": "not_reasonably_practicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the 21-day time limit",
+      "does not model the requirement that the maker is available",
+      "does not model the context of civil proceedings"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_discloses_not_intended_to_call_person"
+          },
+          {
+            "var": "undue_expense"
+          },
+          {
+            "var": "undue_delay"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_discloses_not_intended_to_call_person"
+          },
+          {
+            "var": "not_reasonably_practicable"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 84,
+    "end": 236,
+    "sha256": "e8a582a7a23a373dfe64273f838bbe3ba7f402a858e629e00c4da95fe2248921"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

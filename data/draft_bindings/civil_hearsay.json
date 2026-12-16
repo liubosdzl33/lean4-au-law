@@ -1,0 +1,202 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/civil_hearsay/civil-unavailable-63.json",
+      "reviewed_rule": "evidence_civil_unavailable_exception",
+      "variables": [
+        "available",
+        "percipient",
+        "contains",
+        "necessary"
+      ],
+      "candidate_bindings": {
+        "maker_available": {
+          "var": "available"
+        },
+        "evidence_of_representation": {
+          "var": "percipient"
+        },
+        "document_contains_representation": {
+          "var": "contains"
+        },
+        "reasonably_necessary_to_understand": {
+          "var": "necessary"
+        }
+      },
+      "reviewed_bindings": {
+        "civil": true,
+        "makerUnavailable": {
+          "not": {
+            "var": "available"
+          }
+        },
+        "percipientWitness": {
+          "var": "percipient"
+        },
+        "qualifyingDocument": {
+          "or": [
+            {
+              "var": "contains"
+            },
+            {
+              "var": "necessary"
+            }
+          ]
+        }
+      },
+      "assumptions": "Civil proceedings are assumed. The witness flag means a person who perceived the representation. The document contains the representation or a reasonably necessary related representation. Notice and first-hand knowledge are separate."
+    },
+    {
+      "candidate": "reports/candidates/civil_hearsay/civil-available-64.json",
+      "reviewed_rule": "evidence_civil_available_expense_exception",
+      "variables": [
+        "available",
+        "offered",
+        "percipient",
+        "document",
+        "expense",
+        "delay",
+        "impracticable"
+      ],
+      "candidate_bindings": {
+        "representation_given": {
+          "var": "offered"
+        },
+        "maker_available": {
+          "var": "available"
+        },
+        "undue_expense": {
+          "var": "expense"
+        },
+        "undue_delay": {
+          "var": "delay"
+        },
+        "not_reasonably_practicable": {
+          "var": "impracticable"
+        }
+      },
+      "reviewed_bindings": {
+        "civil": true,
+        "makerAvailable": {
+          "var": "available"
+        },
+        "percipientWitness": {
+          "and": [
+            {
+              "var": "offered"
+            },
+            {
+              "var": "percipient"
+            }
+          ]
+        },
+        "qualifyingDocument": {
+          "and": [
+            {
+              "var": "offered"
+            },
+            {
+              "var": "document"
+            }
+          ]
+        },
+        "undueExpense": {
+          "var": "expense"
+        },
+        "undueDelay": {
+          "var": "delay"
+        },
+        "notReasonablyPracticable": {
+          "var": "impracticable"
+        }
+      },
+      "assumptions": "Civil proceedings are assumed. Offered evidence must be given by a percipient witness or be a qualifying document. Expense, delay and impracticability concern calling the maker."
+    },
+    {
+      "candidate": "reports/candidates/civil_hearsay/hearsay-notice-67.json",
+      "reviewed_rule": "evidence_hearsay_notice_compliant",
+      "variables": [
+        "reasonableWritten",
+        "rules",
+        "provisions",
+        "grounds"
+      ],
+      "candidate_bindings": {
+        "provisions_rely": {
+          "var": "provisions"
+        },
+        "grounds_rely": {
+          "var": "grounds"
+        }
+      },
+      "reviewed_bindings": {
+        "reasonableWrittenNoticeEach": {
+          "var": "reasonableWritten"
+        },
+        "rulesComplied": {
+          "var": "rules"
+        },
+        "provisionsSpecified": {
+          "var": "provisions"
+        },
+        "relyOn64Two": true,
+        "groundsSpecified": {
+          "var": "grounds"
+        }
+      },
+      "assumptions": "The notice relies on 64(2). The candidate flags mean the notice specifies the provisions and grounds. Written reasonable notice to each party and compliance with rules remain separate."
+    },
+    {
+      "candidate": "reports/candidates/civil_hearsay/civil-objection-68.json",
+      "reviewed_rule": "evidence_civil_objection_scope",
+      "variables": [
+        "notice",
+        "expense",
+        "delay",
+        "impracticable",
+        "timely"
+      ],
+      "candidate_bindings": {
+        "notice_discloses_not_intended_to_call_person": {
+          "var": "notice"
+        },
+        "undue_expense": {
+          "var": "expense"
+        },
+        "undue_delay": {
+          "var": "delay"
+        },
+        "not_reasonably_practicable": {
+          "var": "impracticable"
+        }
+      },
+      "reviewed_bindings": {
+        "civil": true,
+        "noticeDisclosesUndueExpenseOrDelayOrImpracticability": {
+          "and": [
+            {
+              "var": "notice"
+            },
+            {
+              "or": [
+                {
+                  "var": "expense"
+                },
+                {
+                  "var": "delay"
+                },
+                {
+                  "var": "impracticable"
+                }
+              ]
+            }
+          ]
+        },
+        "withinDeadline": {
+          "var": "timely"
+        }
+      },
+      "assumptions": "Civil proceedings are assumed. The notice states the reason for not calling the maker. Timely means within the legally computed period after notice."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "63",
+  "provision_key": "v3:f5f0f54478c3991568297bcd98c425d11dad6be13ab1b38e9fb1ff3532ea0f6a",
+  "provision_sha256": "9c358328832b82663e2d097ac0edeb78352685c4f53f2f395c793b77936ff86c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "63": {
+      "start": 0,
+      "end": 709,
+      "sha256": "9c358328832b82663e2d097ac0edeb78352685c4f53f2f395c793b77936ff86c"
+    },
+    "63(1)": {
+      "start": 55,
+      "end": 206,
+      "sha256": "bfb82219927765597b6f0764e7f61b0ff8efb64dbe86156d606777d9e57eb75f"
+    },
+    "63(2)": {
+      "start": 207,
+      "end": 550,
+      "sha256": "baf1fb54e00b0b85694858bdfb3d0caba92d562da8e5e00163d3be87c826a28e"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_civil_unavailable_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "civil",
+        "makerUnavailable",
+        "percipientWitness",
+        "qualifyingDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civil"
+          },
+          {
+            "var": "makerUnavailable"
+          },
+          {
+            "or": [
+              {
+                "var": "percipientWitness"
+              },
+              {
+                "var": "qualifyingDocument"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The section 63 route requires civil proceedings, an unavailable maker, and a witness who perceived the representation or a qualifying document. Notice and first-hand conditions are separate.",
+      "passage_ids": [
+        "63(1)",
+        "63(2)"
+      ]
+    }
+  ]
+}

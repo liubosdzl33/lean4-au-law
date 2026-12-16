@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:46:51.471176+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "63",
+  "provision_key": "v3:f5f0f54478c3991568297bcd98c425d11dad6be13ab1b38e9fb1ff3532ea0f6a",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 63 Exception: civil proceedings if maker not available",
+  "extractor_version": 5,
+  "provision_sha256": "9c358328832b82663e2d097ac0edeb78352685c4f53f2f395c793b77936ff86c",
+  "focus": "2",
+  "focus_span": {
+    "start": 207,
+    "end": 709,
+    "sha256": "c63920698ce501c817defa61dd2c347432b4dc9572150c9c3119cf8c7ea17062"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the unavailable-maker civil exception apply?",
+  "usage": {
+    "elapsed_ms": 2647.31,
+    "prompt_sha256": "829f43a65485c371b4c86a335046db84f1168b7ad508ee057f39c192df2ae710",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 400,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 233,
+    "load_duration_ns": 132666327
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2647.31,
+        "prompt_sha256": "829f43a65485c371b4c86a335046db84f1168b7ad508ee057f39c192df2ae710",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 400,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 233,
+        "load_duration_ns": 132666327
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "unavailable_maker_civil_exception_applies",
+    "meaning": "true means the maker is not available and the evidence is admissible under section 63(2)(a) or (b) of the Evidence Act 1995",
+    "inputs": [
+      "maker_available",
+      "evidence_of_representation",
+      "document_contains_representation",
+      "reasonably_necessary_to_understand"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "maker_available",
+          "value": false
+        },
+        {
+          "input": "evidence_of_representation",
+          "value": true
+        },
+        {
+          "input": "document_contains_representation",
+          "value": true
+        },
+        {
+          "input": "reasonably_necessary_to_understand",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the notice requirements under section 67",
+      "does not model the definition of 'availability' from Part 2 of the Dictionary",
+      "does not model the full scope of 'reasonably necessary to understand'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "maker_available"
+        }
+      },
+      {
+        "var": "evidence_of_representation"
+      },
+      {
+        "var": "document_contains_representation"
+      },
+      {
+        "var": "reasonably_necessary_to_understand"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 627,
+    "end": 709,
+    "sha256": "6522e0cc0b61458b9df0ff61ae710183485cc593d06e7e31773351af0c696c5f"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

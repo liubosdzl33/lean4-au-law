@@ -1,0 +1,128 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:46:55.945130+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "64",
+  "provision_key": "v3:de501974df2f9973f5731137b0689ec7b24d9334569850969a6c9bc0eddb7895",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 64 Exception: civil proceedings if maker available",
+  "extractor_version": 5,
+  "provision_sha256": "49c84d4606c0eedebf45afb0aafce2f316bbb0fc9760b5a0304487b1d7b2ac31",
+  "focus": "2",
+  "focus_span": {
+    "start": 199,
+    "end": 844,
+    "sha256": "9ec4f34e8e3e9bca067d31b0e6aa563ef035b92f8260f640b1668dbd7ba31d61"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 64(2) apply?",
+  "usage": {
+    "elapsed_ms": 2057.69,
+    "prompt_sha256": "bdeeb25b73078e43caab43d8c56120d238e953a5f909d9529eefbc9f87378aca",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 423,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 131880794
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2057.69,
+        "prompt_sha256": "bdeeb25b73078e43caab43d8c56120d238e953a5f909d9529eefbc9f87378aca",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 423,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 131880794
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "apply_subsection_64_2",
+    "meaning": "true means the hearsay rule does not apply to the representation under the conditions stated in subsection 64(2).",
+    "inputs": [
+      "representation_given",
+      "maker_available",
+      "undue_expense",
+      "undue_delay",
+      "not_reasonably_practicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representation_given",
+          "value": true
+        },
+        {
+          "input": "maker_available",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "undue_expense",
+          "value": true
+        },
+        {
+          "input": "undue_delay",
+          "value": true
+        },
+        {
+          "input": "not_reasonably_practicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the availability of the maker is not explicitly defined in the subsection",
+      "the determination of undue expense or delay is subjective and context-dependent"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "representation_given"
+          },
+          {
+            "var": "maker_available"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "undue_expense"
+          },
+          {
+            "var": "undue_delay"
+          },
+          {
+            "var": "not_reasonably_practicable"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 543,
+    "end": 695,
+    "sha256": "e4071d5ffb1bb0e6e328d8a1f9226b5987619e6c288cd0d925fb156e7d6216c7"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

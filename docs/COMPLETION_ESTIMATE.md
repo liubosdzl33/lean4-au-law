@@ -1,5 +1,10 @@
 # Completion estimate and long-run operation
 
+The [civil hearsay increment](CIVIL_HEARSAY.md) adds eleven source-bound
+rules across Evidence Act sections 63, 64, 67 and 68. The ledger has 2,183
+records across 547 title-section pairs. The pinned-source audit matches 548
+headings, with 21,053 unmatched. National coverage remains incomplete.
+
 The [hearsay increment](EVIDENCE_HEARSAY.md) adds six source-bound rules
 across Evidence Act sections 59–62. The ledger has 2,172 records across
 543 title-section pairs. The pinned-source audit matches 544 headings, with

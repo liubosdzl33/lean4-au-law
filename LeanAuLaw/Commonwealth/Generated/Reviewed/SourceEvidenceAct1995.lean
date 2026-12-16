@@ -4645,6 +4645,246 @@ theorem evidence_66a_personal_knowledge_depends_on_atTimeOfRepresentation :
 theorem evidence_66a_personal_knowledge_rejecting_assignment :
     evidence_66a_personal_knowledge false false = false := rfl
 
+/- Reviewed on 2026-12-16. The section 63 route requires civil proceedings, an unavailable maker, and a witness who perceived the representation or a qualifying document. Notice and first-hand conditions are separate.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 63 Exception: civil proceedings if maker not available / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 9c358328832b82663e2d097ac0edeb78352685c4f53f2f395c793b77936ff86c. -/
+def evidence_civil_unavailable_exception (civil makerUnavailable percipientWitness qualifyingDocument : Bool) : Bool :=
+  (civil && makerUnavailable && (percipientWitness || qualifyingDocument))
+theorem evidence_civil_unavailable_exception_satisfying_assignment :
+    evidence_civil_unavailable_exception true true false true = true := rfl
+theorem evidence_civil_unavailable_exception_depends_on_civil :
+    (evidence_civil_unavailable_exception false true false true = false) ∧
+      evidence_civil_unavailable_exception true true false true = true := by constructor <;> rfl
+theorem evidence_civil_unavailable_exception_depends_on_makerUnavailable :
+    (evidence_civil_unavailable_exception true false false true = false) ∧
+      evidence_civil_unavailable_exception true true false true = true := by constructor <;> rfl
+theorem evidence_civil_unavailable_exception_depends_on_percipientWitness :
+    (evidence_civil_unavailable_exception true true false false = false) ∧
+      evidence_civil_unavailable_exception true true true false = true := by constructor <;> rfl
+theorem evidence_civil_unavailable_exception_depends_on_qualifyingDocument :
+    (evidence_civil_unavailable_exception true true false false = false) ∧
+      evidence_civil_unavailable_exception true true false true = true := by constructor <;> rfl
+theorem evidence_civil_unavailable_exception_rejecting_assignment :
+    evidence_civil_unavailable_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection 64(2) permits the specified evidence where the maker is available but calling them would cause undue expense or delay, or would not be reasonably practicable.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 64 Exception: civil proceedings if maker available / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 49c84d4606c0eedebf45afb0aafce2f316bbb0fc9760b5a0304487b1d7b2ac31. -/
+def evidence_civil_available_expense_exception (civil makerAvailable percipientWitness qualifyingDocument undueExpense undueDelay notReasonablyPracticable : Bool) : Bool :=
+  (civil && makerAvailable && (percipientWitness || qualifyingDocument) && (undueExpense || undueDelay || notReasonablyPracticable))
+theorem evidence_civil_available_expense_exception_satisfying_assignment :
+    evidence_civil_available_expense_exception true true false true false false true = true := rfl
+theorem evidence_civil_available_expense_exception_depends_on_civil :
+    (evidence_civil_available_expense_exception false true false true false false true = false) ∧
+      evidence_civil_available_expense_exception true true false true false false true = true := by constructor <;> rfl
+theorem evidence_civil_available_expense_exception_depends_on_makerAvailable :
+    (evidence_civil_available_expense_exception true false false true false false true = false) ∧
+      evidence_civil_available_expense_exception true true false true false false true = true := by constructor <;> rfl
+theorem evidence_civil_available_expense_exception_depends_on_percipientWitness :
+    (evidence_civil_available_expense_exception true true false false false false true = false) ∧
+      evidence_civil_available_expense_exception true true true false false false true = true := by constructor <;> rfl
+theorem evidence_civil_available_expense_exception_depends_on_qualifyingDocument :
+    (evidence_civil_available_expense_exception true true false false false false true = false) ∧
+      evidence_civil_available_expense_exception true true false true false false true = true := by constructor <;> rfl
+theorem evidence_civil_available_expense_exception_depends_on_undueExpense :
+    (evidence_civil_available_expense_exception true true false true false false false = false) ∧
+      evidence_civil_available_expense_exception true true false true true false false = true := by constructor <;> rfl
+theorem evidence_civil_available_expense_exception_depends_on_undueDelay :
+    (evidence_civil_available_expense_exception true true false true false false false = false) ∧
+      evidence_civil_available_expense_exception true true false true false true false = true := by constructor <;> rfl
+theorem evidence_civil_available_expense_exception_depends_on_notReasonablyPracticable :
+    (evidence_civil_available_expense_exception true true false true false false false = false) ∧
+      evidence_civil_available_expense_exception true true false true false false true = true := by constructor <;> rfl
+theorem evidence_civil_available_expense_exception_rejecting_assignment :
+    evidence_civil_available_expense_exception false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection 64(3) covers evidence by the maker who has been or is to be called, or a person who perceived the representation being made.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 64 Exception: civil proceedings if maker available / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 49c84d4606c0eedebf45afb0aafce2f316bbb0fc9760b5a0304487b1d7b2ac31. -/
+def evidence_civil_called_maker_exception (civil makerAvailable calledOrToBeCalled makerGives percipientWitness : Bool) : Bool :=
+  (civil && makerAvailable && calledOrToBeCalled && (makerGives || percipientWitness))
+theorem evidence_civil_called_maker_exception_satisfying_assignment :
+    evidence_civil_called_maker_exception true true true false true = true := rfl
+theorem evidence_civil_called_maker_exception_depends_on_civil :
+    (evidence_civil_called_maker_exception false true true false true = false) ∧
+      evidence_civil_called_maker_exception true true true false true = true := by constructor <;> rfl
+theorem evidence_civil_called_maker_exception_depends_on_makerAvailable :
+    (evidence_civil_called_maker_exception true false true false true = false) ∧
+      evidence_civil_called_maker_exception true true true false true = true := by constructor <;> rfl
+theorem evidence_civil_called_maker_exception_depends_on_calledOrToBeCalled :
+    (evidence_civil_called_maker_exception true true false false true = false) ∧
+      evidence_civil_called_maker_exception true true true false true = true := by constructor <;> rfl
+theorem evidence_civil_called_maker_exception_depends_on_makerGives :
+    (evidence_civil_called_maker_exception true true true false false = false) ∧
+      evidence_civil_called_maker_exception true true true true false = true := by constructor <;> rfl
+theorem evidence_civil_called_maker_exception_depends_on_percipientWitness :
+    (evidence_civil_called_maker_exception true true true false false = false) ∧
+      evidence_civil_called_maker_exception true true true false true = true := by constructor <;> rfl
+theorem evidence_civil_called_maker_exception_rejecting_assignment :
+    evidence_civil_called_maker_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A document containing a representation within 64(3) cannot be tendered before the end of the maker’s examination in chief without leave.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 64 Exception: civil proceedings if maker available / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 49c84d4606c0eedebf45afb0aafce2f316bbb0fc9760b5a0304487b1d7b2ac31. -/
+def evidence_civil_document_early_bar (representationUnder64Three documentTender beforeEndExaminationInChief leave : Bool) : Bool :=
+  (representationUnder64Three && documentTender && beforeEndExaminationInChief && (!leave))
+theorem evidence_civil_document_early_bar_satisfying_assignment :
+    evidence_civil_document_early_bar true true true false = true := rfl
+theorem evidence_civil_document_early_bar_depends_on_representationUnder64Three :
+    (evidence_civil_document_early_bar false true true false = false) ∧
+      evidence_civil_document_early_bar true true true false = true := by constructor <;> rfl
+theorem evidence_civil_document_early_bar_depends_on_documentTender :
+    (evidence_civil_document_early_bar true false true false = false) ∧
+      evidence_civil_document_early_bar true true true false = true := by constructor <;> rfl
+theorem evidence_civil_document_early_bar_depends_on_beforeEndExaminationInChief :
+    (evidence_civil_document_early_bar true true false false = false) ∧
+      evidence_civil_document_early_bar true true true false = true := by constructor <;> rfl
+theorem evidence_civil_document_early_bar_depends_on_leave :
+    (evidence_civil_document_early_bar true true true false = true) ∧
+      evidence_civil_document_early_bar true true true true = false := by constructor <;> rfl
+theorem evidence_civil_document_early_bar_rejecting_assignment :
+    evidence_civil_document_early_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Notice must be reasonable, written, given to each other party, comply with applicable rules and regulations, specify provisions and specify grounds when relying on 64(2).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 67 Notice to be given / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 21202a8f6354542b96a2f93fc18341d2f3177a197129cc9e756989a71a3fda83. -/
+def evidence_hearsay_notice_compliant (reasonableWrittenNoticeEach rulesComplied provisionsSpecified relyOn64Two groundsSpecified : Bool) : Bool :=
+  (reasonableWrittenNoticeEach && rulesComplied && provisionsSpecified && ((!relyOn64Two) || groundsSpecified))
+theorem evidence_hearsay_notice_compliant_satisfying_assignment :
+    evidence_hearsay_notice_compliant true true true false false = true := rfl
+theorem evidence_hearsay_notice_compliant_depends_on_reasonableWrittenNoticeEach :
+    (evidence_hearsay_notice_compliant false true true false false = false) ∧
+      evidence_hearsay_notice_compliant true true true false false = true := by constructor <;> rfl
+theorem evidence_hearsay_notice_compliant_depends_on_rulesComplied :
+    (evidence_hearsay_notice_compliant true false true false false = false) ∧
+      evidence_hearsay_notice_compliant true true true false false = true := by constructor <;> rfl
+theorem evidence_hearsay_notice_compliant_depends_on_provisionsSpecified :
+    (evidence_hearsay_notice_compliant true true false false false = false) ∧
+      evidence_hearsay_notice_compliant true true true false false = true := by constructor <;> rfl
+theorem evidence_hearsay_notice_compliant_depends_on_relyOn64Two :
+    (evidence_hearsay_notice_compliant true true true false false = true) ∧
+      evidence_hearsay_notice_compliant true true true true false = false := by constructor <;> rfl
+theorem evidence_hearsay_notice_compliant_depends_on_groundsSpecified :
+    (evidence_hearsay_notice_compliant true true true true false = false) ∧
+      evidence_hearsay_notice_compliant true true true true true = true := by constructor <;> rfl
+theorem evidence_hearsay_notice_compliant_rejecting_assignment :
+    evidence_hearsay_notice_compliant false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. On a party’s application the court may direct application despite no notice. The direction may have conditions or modifications under subsection 5.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 67 Notice to be given / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 21202a8f6354542b96a2f93fc18341d2f3177a197129cc9e756989a71a3fda83. -/
+def evidence_hearsay_notice_direction (noNotice partyApplication courtDirects : Bool) : Bool :=
+  (noNotice && partyApplication && courtDirects)
+theorem evidence_hearsay_notice_direction_satisfying_assignment :
+    evidence_hearsay_notice_direction true true true = true := rfl
+theorem evidence_hearsay_notice_direction_depends_on_noNotice :
+    (evidence_hearsay_notice_direction false true true = false) ∧
+      evidence_hearsay_notice_direction true true true = true := by constructor <;> rfl
+theorem evidence_hearsay_notice_direction_depends_on_partyApplication :
+    (evidence_hearsay_notice_direction true false true = false) ∧
+      evidence_hearsay_notice_direction true true true = true := by constructor <;> rfl
+theorem evidence_hearsay_notice_direction_depends_on_courtDirects :
+    (evidence_hearsay_notice_direction true true false = false) ∧
+      evidence_hearsay_notice_direction true true true = true := by constructor <;> rfl
+theorem evidence_hearsay_notice_direction_rejecting_assignment :
+    evidence_hearsay_notice_direction false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An objection may be made no later than 21 days after notice is given.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2. -/
+/-- The source amount is expressed in days. -/
+def evidence_civil_objection_days : Nat := 21
+theorem evidence_civil_objection_days_equals_21 : evidence_civil_objection_days = 21 := rfl
+
+/- Reviewed on 2026-12-16. A party may object within the specified time if the civil notice discloses the stated reason for not calling the maker.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2. -/
+def evidence_civil_objection_scope (civil noticeDisclosesUndueExpenseOrDelayOrImpracticability withinDeadline : Bool) : Bool :=
+  (civil && noticeDisclosesUndueExpenseOrDelayOrImpracticability && withinDeadline)
+theorem evidence_civil_objection_scope_satisfying_assignment :
+    evidence_civil_objection_scope true true true = true := rfl
+theorem evidence_civil_objection_scope_depends_on_civil :
+    (evidence_civil_objection_scope false true true = false) ∧
+      evidence_civil_objection_scope true true true = true := by constructor <;> rfl
+theorem evidence_civil_objection_scope_depends_on_noticeDisclosesUndueExpenseOrDelayOrImpracticability :
+    (evidence_civil_objection_scope true false true = false) ∧
+      evidence_civil_objection_scope true true true = true := by constructor <;> rfl
+theorem evidence_civil_objection_scope_depends_on_withinDeadline :
+    (evidence_civil_objection_scope true true false = false) ∧
+      evidence_civil_objection_scope true true true = true := by constructor <;> rfl
+theorem evidence_civil_objection_scope_rejecting_assignment :
+    evidence_civil_objection_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An objection is made by written notice to each other party setting out grounds.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2. -/
+def evidence_civil_objection_form (written eachOtherParty groundsSetOut : Bool) : Bool :=
+  (written && eachOtherParty && groundsSetOut)
+theorem evidence_civil_objection_form_satisfying_assignment :
+    evidence_civil_objection_form true true true = true := rfl
+theorem evidence_civil_objection_form_depends_on_written :
+    (evidence_civil_objection_form false true true = false) ∧
+      evidence_civil_objection_form true true true = true := by constructor <;> rfl
+theorem evidence_civil_objection_form_depends_on_eachOtherParty :
+    (evidence_civil_objection_form true false true = false) ∧
+      evidence_civil_objection_form true true true = true := by constructor <;> rfl
+theorem evidence_civil_objection_form_depends_on_groundsSetOut :
+    (evidence_civil_objection_form true true false = false) ∧
+      evidence_civil_objection_form true true true = true := by constructor <;> rfl
+theorem evidence_civil_objection_form_rejecting_assignment :
+    evidence_civil_objection_form false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An unreasonable objection permits the court to order specified costs against the objecting party. The court retains discretion.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2. -/
+def evidence_civil_objection_costs_permission (unreasonableObjection : Bool) : Bool :=
+  unreasonableObjection
+theorem evidence_civil_objection_costs_permission_satisfying_assignment :
+    evidence_civil_objection_costs_permission true = true := rfl
+theorem evidence_civil_objection_costs_permission_depends_on_unreasonableObjection :
+    (evidence_civil_objection_costs_permission false = false) ∧
+      evidence_civil_objection_costs_permission true = true := by constructor <;> rfl
+theorem evidence_civil_objection_costs_permission_rejecting_assignment :
+    evidence_civil_objection_costs_permission false = false := rfl
+
+/- Reviewed on 2026-12-16. On a party’s application the court may determine the objection at or before the hearing.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2. -/
+def evidence_civil_objection_determination_permission (partyApplication atOrBeforeHearing : Bool) : Bool :=
+  (partyApplication && atOrBeforeHearing)
+theorem evidence_civil_objection_determination_permission_satisfying_assignment :
+    evidence_civil_objection_determination_permission true true = true := rfl
+theorem evidence_civil_objection_determination_permission_depends_on_partyApplication :
+    (evidence_civil_objection_determination_permission false true = false) ∧
+      evidence_civil_objection_determination_permission true true = true := by constructor <;> rfl
+theorem evidence_civil_objection_determination_permission_depends_on_atOrBeforeHearing :
+    (evidence_civil_objection_determination_permission true false = false) ∧
+      evidence_civil_objection_determination_permission true true = true := by constructor <;> rfl
+theorem evidence_civil_objection_determination_permission_rejecting_assignment :
+    evidence_civil_objection_determination_permission false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -7044,5 +7284,125 @@ theorem evidence_66a_personal_knowledge_input_assignments_are_distinct : (boolea
 theorem evidence_66a_personal_knowledge_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem evidence_66a_personal_knowledge_truth_table_true_count : booleanTrueCount evidence_66a_personal_knowledge_truth_table = 1 := by decide
 theorem evidence_66a_personal_knowledge_truth_table_false_count : booleanFalseCount evidence_66a_personal_knowledge_truth_table = 3 := by decide
+
+def evidence_civil_unavailable_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [civil, makerUnavailable, percipientWitness, qualifyingDocument] =>
+        evidence_civil_unavailable_exception civil makerUnavailable percipientWitness qualifyingDocument
+    | _ => false)
+theorem evidence_civil_unavailable_exception_truth_table_row_count : evidence_civil_unavailable_exception_truth_table.length = 16 := by simp [evidence_civil_unavailable_exception_truth_table, booleanAssignments_length]
+theorem evidence_civil_unavailable_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_civil_unavailable_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_civil_unavailable_exception_truth_table_true_count : booleanTrueCount evidence_civil_unavailable_exception_truth_table = 3 := by decide
+theorem evidence_civil_unavailable_exception_truth_table_false_count : booleanFalseCount evidence_civil_unavailable_exception_truth_table = 13 := by decide
+
+def evidence_civil_available_expense_exception_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [civil, makerAvailable, percipientWitness, qualifyingDocument, undueExpense, undueDelay, notReasonablyPracticable] =>
+        evidence_civil_available_expense_exception civil makerAvailable percipientWitness qualifyingDocument undueExpense undueDelay notReasonablyPracticable
+    | _ => false)
+theorem evidence_civil_available_expense_exception_truth_table_row_count : evidence_civil_available_expense_exception_truth_table.length = 128 := by simp [evidence_civil_available_expense_exception_truth_table, booleanAssignments_length]
+theorem evidence_civil_available_expense_exception_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem evidence_civil_available_expense_exception_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem evidence_civil_available_expense_exception_truth_table_true_count : booleanTrueCount evidence_civil_available_expense_exception_truth_table = 21 := by decide
+theorem evidence_civil_available_expense_exception_truth_table_false_count : booleanFalseCount evidence_civil_available_expense_exception_truth_table = 107 := by decide
+
+def evidence_civil_called_maker_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [civil, makerAvailable, calledOrToBeCalled, makerGives, percipientWitness] =>
+        evidence_civil_called_maker_exception civil makerAvailable calledOrToBeCalled makerGives percipientWitness
+    | _ => false)
+theorem evidence_civil_called_maker_exception_truth_table_row_count : evidence_civil_called_maker_exception_truth_table.length = 32 := by simp [evidence_civil_called_maker_exception_truth_table, booleanAssignments_length]
+theorem evidence_civil_called_maker_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_civil_called_maker_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_civil_called_maker_exception_truth_table_true_count : booleanTrueCount evidence_civil_called_maker_exception_truth_table = 3 := by decide
+theorem evidence_civil_called_maker_exception_truth_table_false_count : booleanFalseCount evidence_civil_called_maker_exception_truth_table = 29 := by decide
+
+def evidence_civil_document_early_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [representationUnder64Three, documentTender, beforeEndExaminationInChief, leave] =>
+        evidence_civil_document_early_bar representationUnder64Three documentTender beforeEndExaminationInChief leave
+    | _ => false)
+theorem evidence_civil_document_early_bar_truth_table_row_count : evidence_civil_document_early_bar_truth_table.length = 16 := by simp [evidence_civil_document_early_bar_truth_table, booleanAssignments_length]
+theorem evidence_civil_document_early_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_civil_document_early_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_civil_document_early_bar_truth_table_true_count : booleanTrueCount evidence_civil_document_early_bar_truth_table = 1 := by decide
+theorem evidence_civil_document_early_bar_truth_table_false_count : booleanFalseCount evidence_civil_document_early_bar_truth_table = 15 := by decide
+
+def evidence_hearsay_notice_compliant_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [reasonableWrittenNoticeEach, rulesComplied, provisionsSpecified, relyOn64Two, groundsSpecified] =>
+        evidence_hearsay_notice_compliant reasonableWrittenNoticeEach rulesComplied provisionsSpecified relyOn64Two groundsSpecified
+    | _ => false)
+theorem evidence_hearsay_notice_compliant_truth_table_row_count : evidence_hearsay_notice_compliant_truth_table.length = 32 := by simp [evidence_hearsay_notice_compliant_truth_table, booleanAssignments_length]
+theorem evidence_hearsay_notice_compliant_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_hearsay_notice_compliant_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_hearsay_notice_compliant_truth_table_true_count : booleanTrueCount evidence_hearsay_notice_compliant_truth_table = 3 := by decide
+theorem evidence_hearsay_notice_compliant_truth_table_false_count : booleanFalseCount evidence_hearsay_notice_compliant_truth_table = 29 := by decide
+
+def evidence_hearsay_notice_direction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noNotice, partyApplication, courtDirects] =>
+        evidence_hearsay_notice_direction noNotice partyApplication courtDirects
+    | _ => false)
+theorem evidence_hearsay_notice_direction_truth_table_row_count : evidence_hearsay_notice_direction_truth_table.length = 8 := by simp [evidence_hearsay_notice_direction_truth_table, booleanAssignments_length]
+theorem evidence_hearsay_notice_direction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_hearsay_notice_direction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_hearsay_notice_direction_truth_table_true_count : booleanTrueCount evidence_hearsay_notice_direction_truth_table = 1 := by decide
+theorem evidence_hearsay_notice_direction_truth_table_false_count : booleanFalseCount evidence_hearsay_notice_direction_truth_table = 7 := by decide
+
+def evidence_civil_objection_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [civil, noticeDisclosesUndueExpenseOrDelayOrImpracticability, withinDeadline] =>
+        evidence_civil_objection_scope civil noticeDisclosesUndueExpenseOrDelayOrImpracticability withinDeadline
+    | _ => false)
+theorem evidence_civil_objection_scope_truth_table_row_count : evidence_civil_objection_scope_truth_table.length = 8 := by simp [evidence_civil_objection_scope_truth_table, booleanAssignments_length]
+theorem evidence_civil_objection_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_civil_objection_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_civil_objection_scope_truth_table_true_count : booleanTrueCount evidence_civil_objection_scope_truth_table = 1 := by decide
+theorem evidence_civil_objection_scope_truth_table_false_count : booleanFalseCount evidence_civil_objection_scope_truth_table = 7 := by decide
+
+def evidence_civil_objection_form_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written, eachOtherParty, groundsSetOut] =>
+        evidence_civil_objection_form written eachOtherParty groundsSetOut
+    | _ => false)
+theorem evidence_civil_objection_form_truth_table_row_count : evidence_civil_objection_form_truth_table.length = 8 := by simp [evidence_civil_objection_form_truth_table, booleanAssignments_length]
+theorem evidence_civil_objection_form_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_civil_objection_form_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_civil_objection_form_truth_table_true_count : booleanTrueCount evidence_civil_objection_form_truth_table = 1 := by decide
+theorem evidence_civil_objection_form_truth_table_false_count : booleanFalseCount evidence_civil_objection_form_truth_table = 7 := by decide
+
+def evidence_civil_objection_costs_permission_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [unreasonableObjection] =>
+        evidence_civil_objection_costs_permission unreasonableObjection
+    | _ => false)
+theorem evidence_civil_objection_costs_permission_truth_table_row_count : evidence_civil_objection_costs_permission_truth_table.length = 2 := by simp [evidence_civil_objection_costs_permission_truth_table, booleanAssignments_length]
+theorem evidence_civil_objection_costs_permission_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_civil_objection_costs_permission_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_civil_objection_costs_permission_truth_table_true_count : booleanTrueCount evidence_civil_objection_costs_permission_truth_table = 1 := by decide
+theorem evidence_civil_objection_costs_permission_truth_table_false_count : booleanFalseCount evidence_civil_objection_costs_permission_truth_table = 1 := by decide
+
+def evidence_civil_objection_determination_permission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [partyApplication, atOrBeforeHearing] =>
+        evidence_civil_objection_determination_permission partyApplication atOrBeforeHearing
+    | _ => false)
+theorem evidence_civil_objection_determination_permission_truth_table_row_count : evidence_civil_objection_determination_permission_truth_table.length = 4 := by simp [evidence_civil_objection_determination_permission_truth_table, booleanAssignments_length]
+theorem evidence_civil_objection_determination_permission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_civil_objection_determination_permission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_civil_objection_determination_permission_truth_table_true_count : booleanTrueCount evidence_civil_objection_determination_permission_truth_table = 1 := by decide
+theorem evidence_civil_objection_determination_permission_truth_table_false_count : booleanFalseCount evidence_civil_objection_determination_permission_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

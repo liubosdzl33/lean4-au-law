@@ -1,0 +1,27 @@
+{
+  "updated_at_utc": "2026-12-16T12:47:09.242068+00:00",
+  "jobs_sha256": "4d2af1d9ca86b53ffcadd12082266e6b46fc150c4cffacb481efca11c849a0b7",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "civil-unavailable-63",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1f992adeb465072f19b0f4c2eb9d5d337ff16ce90a6cc4d82fe461d728b16847"
+    },
+    {
+      "name": "civil-available-64",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dc0a7d0c191a9720143ca2e81331f87ac287db8e73b38f77e6052fb4482be3f9"
+    },
+    {
+      "name": "hearsay-notice-67",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "531c41173b9fd4885f351e5fc70e525854a48657ab73ad7556aa1c65390b8269"
+    },
+    {
+      "name": "civil-objection-68",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e332ec6b7aa6a1152d3a5c4f2f438148cd312f21f7f3feeb5628ee80c758751f"
+    }
+  ]
+}

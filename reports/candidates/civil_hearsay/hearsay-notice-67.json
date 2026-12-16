@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:47:05.044339+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "67",
+  "provision_key": "v3:2b5e00cabf9308558229047fcf2744c6c7fb2ae8a0df5a329d7bb2c4008349e9",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 67 Notice to be given",
+  "extractor_version": 5,
+  "provision_sha256": "21202a8f6354542b96a2f93fc18341d2f3177a197129cc9e756989a71a3fda83",
+  "focus": "3",
+  "focus_span": {
+    "start": 391,
+    "end": 691,
+    "sha256": "6fbca336d5cba701295d52a209da6ae44e6cdf0d16aede1e2a94ea7314874a59"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must the notice specify?",
+  "usage": {
+    "elapsed_ms": 1593.14,
+    "prompt_sha256": "8decda373002194e88299ce433476f8b3130151f4b6aefe518a7bc3e611e7fee",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 351,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 142,
+    "load_duration_ns": 141047689
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1593.14,
+        "prompt_sha256": "8decda373002194e88299ce433476f8b3130151f4b6aefe518a7bc3e611e7fee",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 142,
+        "load_duration_ns": 141047689
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_specify",
+    "meaning": "true means the notice must specify the provisions and grounds as stated",
+    "inputs": [
+      "provisions_rely",
+      "grounds_rely"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "provisions_rely",
+          "value": true
+        },
+        {
+          "input": "grounds_rely",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the notice must be given as per section 67(3) of the Evidence Act 1995",
+      "the content of the notice is limited to the provisions and grounds specified in subsections 64(2) and 67(3)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "provisions_rely"
+      },
+      {
+        "var": "grounds_rely"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 391,
+    "end": 417,
+    "sha256": "5d7a9a1e31700a1da8a273b10f2e57a26d3aa3cb76ba0a82f96e403cfeb41b94"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

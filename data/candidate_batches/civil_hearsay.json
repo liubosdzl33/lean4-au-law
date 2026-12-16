@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "civil-unavailable-63",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:f5f0f54478c3991568297bcd98c425d11dad6be13ab1b38e9fb1ff3532ea0f6a",
+      "focus": "2",
+      "task": "When does the unavailable-maker civil exception apply?"
+    },
+    {
+      "name": "civil-available-64",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:de501974df2f9973f5731137b0689ec7b24d9334569850969a6c9bc0eddb7895",
+      "focus": "2",
+      "task": "When does subsection 64(2) apply?"
+    },
+    {
+      "name": "hearsay-notice-67",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:2b5e00cabf9308558229047fcf2744c6c7fb2ae8a0df5a329d7bb2c4008349e9",
+      "focus": "3",
+      "task": "What must the notice specify?"
+    },
+    {
+      "name": "civil-objection-68",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:14f2dc0d0dd333cfd78973331a8480221e38759e3c3a8a899dace64dc1e270c9",
+      "focus": "1",
+      "task": "When may a party object to tender?"
+    }
+  ]
+}

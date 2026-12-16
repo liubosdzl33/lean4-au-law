@@ -1,0 +1,104 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/civil_hearsay_drafts.json",
+      "sha256": "a407889485222c55a53db123bedf271e778722deded7b0ccf623906f3e461718",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "civil-unavailable-63",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2647.31,
+                "prompt_sha256": "829f43a65485c371b4c86a335046db84f1168b7ad508ee057f39c192df2ae710",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 400,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 233,
+                "load_duration_ns": 132666327
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "civil-available-64",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2057.69,
+                "prompt_sha256": "bdeeb25b73078e43caab43d8c56120d238e953a5f909d9529eefbc9f87378aca",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 423,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 187,
+                "load_duration_ns": 131880794
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "hearsay-notice-67",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1593.14,
+                "prompt_sha256": "8decda373002194e88299ce433476f8b3130151f4b6aefe518a7bc3e611e7fee",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 351,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 142,
+                "load_duration_ns": 141047689
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "civil-objection-68",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2489.03,
+                "prompt_sha256": "8658711ba49dd126f7f9eff09ad3703413464c6e2192e34a6fd5b696f0b23784",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 383,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 230,
+                "load_duration_ns": 130568626
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 4,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 1557,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 792,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 8787.17,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

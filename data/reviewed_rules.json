@@ -83466,6 +83466,368 @@
       "excerpt_sha256": "6bb85740ef65297e12c4a0e052853df381a994a620d2b62840a2cd952dfd20ac",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 62 Restriction to “first ‑ hand” hearsay / subsection (3)"
+    },
+    {
+      "id": "evidence_civil_unavailable_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section 63 route requires civil proceedings, an unavailable maker, and a witness who perceived the representation or a qualifying document. Notice and first-hand conditions are separate.",
+      "boolean_inputs": [
+        "civil",
+        "makerUnavailable",
+        "percipientWitness",
+        "qualifyingDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civil"
+          },
+          {
+            "var": "makerUnavailable"
+          },
+          {
+            "or": [
+              {
+                "var": "percipientWitness"
+              },
+              {
+                "var": "qualifyingDocument"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "63",
+      "provision_key": "v3:f5f0f54478c3991568297bcd98c425d11dad6be13ab1b38e9fb1ff3532ea0f6a",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c358328832b82663e2d097ac0edeb78352685c4f53f2f395c793b77936ff86c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 63 Exception: civil proceedings if maker not available / subsection (2)"
+    },
+    {
+      "id": "evidence_civil_available_expense_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 64(2) permits the specified evidence where the maker is available but calling them would cause undue expense or delay, or would not be reasonably practicable.",
+      "boolean_inputs": [
+        "civil",
+        "makerAvailable",
+        "percipientWitness",
+        "qualifyingDocument",
+        "undueExpense",
+        "undueDelay",
+        "notReasonablyPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civil"
+          },
+          {
+            "var": "makerAvailable"
+          },
+          {
+            "or": [
+              {
+                "var": "percipientWitness"
+              },
+              {
+                "var": "qualifyingDocument"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "undueExpense"
+              },
+              {
+                "var": "undueDelay"
+              },
+              {
+                "var": "notReasonablyPracticable"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "64",
+      "provision_key": "v3:de501974df2f9973f5731137b0689ec7b24d9334569850969a6c9bc0eddb7895",
+      "extractor_version": 5,
+      "excerpt_sha256": "49c84d4606c0eedebf45afb0aafce2f316bbb0fc9760b5a0304487b1d7b2ac31",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 64 Exception: civil proceedings if maker available / subsection (2)"
+    },
+    {
+      "id": "evidence_civil_called_maker_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 64(3) covers evidence by the maker who has been or is to be called, or a person who perceived the representation being made.",
+      "boolean_inputs": [
+        "civil",
+        "makerAvailable",
+        "calledOrToBeCalled",
+        "makerGives",
+        "percipientWitness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civil"
+          },
+          {
+            "var": "makerAvailable"
+          },
+          {
+            "var": "calledOrToBeCalled"
+          },
+          {
+            "or": [
+              {
+                "var": "makerGives"
+              },
+              {
+                "var": "percipientWitness"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "64",
+      "provision_key": "v3:de501974df2f9973f5731137b0689ec7b24d9334569850969a6c9bc0eddb7895",
+      "extractor_version": 5,
+      "excerpt_sha256": "49c84d4606c0eedebf45afb0aafce2f316bbb0fc9760b5a0304487b1d7b2ac31",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 64 Exception: civil proceedings if maker available / subsection (3)"
+    },
+    {
+      "id": "evidence_civil_document_early_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A document containing a representation within 64(3) cannot be tendered before the end of the maker’s examination in chief without leave.",
+      "boolean_inputs": [
+        "representationUnder64Three",
+        "documentTender",
+        "beforeEndExaminationInChief",
+        "leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representationUnder64Three"
+          },
+          {
+            "var": "documentTender"
+          },
+          {
+            "var": "beforeEndExaminationInChief"
+          },
+          {
+            "not": {
+              "var": "leave"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "64",
+      "provision_key": "v3:de501974df2f9973f5731137b0689ec7b24d9334569850969a6c9bc0eddb7895",
+      "extractor_version": 5,
+      "excerpt_sha256": "49c84d4606c0eedebf45afb0aafce2f316bbb0fc9760b5a0304487b1d7b2ac31",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 64 Exception: civil proceedings if maker available / subsection (4)"
+    },
+    {
+      "id": "evidence_hearsay_notice_compliant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice must be reasonable, written, given to each other party, comply with applicable rules and regulations, specify provisions and specify grounds when relying on 64(2).",
+      "boolean_inputs": [
+        "reasonableWrittenNoticeEach",
+        "rulesComplied",
+        "provisionsSpecified",
+        "relyOn64Two",
+        "groundsSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableWrittenNoticeEach"
+          },
+          {
+            "var": "rulesComplied"
+          },
+          {
+            "var": "provisionsSpecified"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "relyOn64Two"
+                }
+              },
+              {
+                "var": "groundsSpecified"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "67",
+      "provision_key": "v3:2b5e00cabf9308558229047fcf2744c6c7fb2ae8a0df5a329d7bb2c4008349e9",
+      "extractor_version": 5,
+      "excerpt_sha256": "21202a8f6354542b96a2f93fc18341d2f3177a197129cc9e756989a71a3fda83",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 67 Notice to be given / subsection (3)"
+    },
+    {
+      "id": "evidence_hearsay_notice_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On a party’s application the court may direct application despite no notice. The direction may have conditions or modifications under subsection 5.",
+      "boolean_inputs": [
+        "noNotice",
+        "partyApplication",
+        "courtDirects"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noNotice"
+          },
+          {
+            "var": "partyApplication"
+          },
+          {
+            "var": "courtDirects"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "67",
+      "provision_key": "v3:2b5e00cabf9308558229047fcf2744c6c7fb2ae8a0df5a329d7bb2c4008349e9",
+      "extractor_version": 5,
+      "excerpt_sha256": "21202a8f6354542b96a2f93fc18341d2f3177a197129cc9e756989a71a3fda83",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 67 Notice to be given / subsection (4)"
+    },
+    {
+      "id": "evidence_civil_objection_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "An objection may be made no later than 21 days after notice is given.",
+      "unit": "days",
+      "value": 21,
+      "source_key": "evidence-act-1995",
+      "provision": "68",
+      "provision_key": "v3:14f2dc0d0dd333cfd78973331a8480221e38759e3c3a8a899dace64dc1e270c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (1)"
+    },
+    {
+      "id": "evidence_civil_objection_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party may object within the specified time if the civil notice discloses the stated reason for not calling the maker.",
+      "boolean_inputs": [
+        "civil",
+        "noticeDisclosesUndueExpenseOrDelayOrImpracticability",
+        "withinDeadline"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civil"
+          },
+          {
+            "var": "noticeDisclosesUndueExpenseOrDelayOrImpracticability"
+          },
+          {
+            "var": "withinDeadline"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "68",
+      "provision_key": "v3:14f2dc0d0dd333cfd78973331a8480221e38759e3c3a8a899dace64dc1e270c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (1)"
+    },
+    {
+      "id": "evidence_civil_objection_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An objection is made by written notice to each other party setting out grounds.",
+      "boolean_inputs": [
+        "written",
+        "eachOtherParty",
+        "groundsSetOut"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "eachOtherParty"
+          },
+          {
+            "var": "groundsSetOut"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "68",
+      "provision_key": "v3:14f2dc0d0dd333cfd78973331a8480221e38759e3c3a8a899dace64dc1e270c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (2)"
+    },
+    {
+      "id": "evidence_civil_objection_costs_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unreasonable objection permits the court to order specified costs against the objecting party. The court retains discretion.",
+      "boolean_inputs": [
+        "unreasonableObjection"
+      ],
+      "formula": {
+        "var": "unreasonableObjection"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "68",
+      "provision_key": "v3:14f2dc0d0dd333cfd78973331a8480221e38759e3c3a8a899dace64dc1e270c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (4)"
+    },
+    {
+      "id": "evidence_civil_objection_determination_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On a party’s application the court may determine the objection at or before the hearing.",
+      "boolean_inputs": [
+        "partyApplication",
+        "atOrBeforeHearing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyApplication"
+          },
+          {
+            "var": "atOrBeforeHearing"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "68",
+      "provision_key": "v3:14f2dc0d0dd333cfd78973331a8480221e38759e3c3a8a899dace64dc1e270c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b88b40db7ae6719afb1f782fdccfc57ba690af3958ad511c000ad302abcefe2",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 68 Objections to tender of hearsay evidence in civil proceedings if maker available / subsection (3)"
     }
   ]
 }

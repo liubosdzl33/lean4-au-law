@@ -1,9 +1,20 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the hearsay review
+**Prepared:** 16 December 2026, after the civil hearsay review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Civil hearsay
+
+The [model](../docs/CIVIL_HEARSAY.md) separates unavailable and available
+maker routes, notice, early document tender and competency. The section
+64(3) route does not require section 67 notice. An effective notice does not
+remove an independent early-document or competency restriction.
+
+The [local comparisons](civil_hearsay_bindings.json) found 6/16, 23/128, 3/16
+and 7/32 differences under recorded assumptions. No statutory contradiction
+was established by these checks.
 
 ## Hearsay
 
@@ -151,7 +162,7 @@ and 6/12 differences under their stated bindings.
 
 ## Current check
 
-The ledger contains 2,172 source-bound records across 543 title-section
+The ledger contains 2,183 source-bound records across 547 title-section
 pairs. The current build and axiom audit are recorded in the
 [ten-source evidence](ten_source_evidence.json). The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.

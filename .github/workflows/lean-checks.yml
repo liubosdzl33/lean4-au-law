@@ -72,3 +72,4 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/voting_parent_visa_drafts.json,reports/candidates/voting_parent_visa --batch reports/voting_parent_visa_retry.json,reports/candidates/voting_parent_visa --output reports/voting_parent_visa_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/trustee_kinship_effect.json --output reports/trustee_kinship_effect_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/trustee_kinship_effect_drafts.json,reports/candidates/trustee_kinship_effect --batch reports/trustee_kinship_effect_extra.json,reports/candidates/trustee_kinship_effect --output reports/trustee_kinship_effect_usage.json --include-reused --check
+          python3 tools/compare_wa_statutory_powers.py --check

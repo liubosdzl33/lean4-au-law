@@ -1,0 +1,998 @@
+{
+  "config": {
+    "source_key": "wa-interpretation-act-1984",
+    "version_id": "07-k0-00",
+    "source_sha256": "e0a4b070044cab4cc397b789055823a5e1b14f1521052c60b6d7956863d32e82",
+    "model": "qwen3:8b",
+    "jobs": [
+      [
+        "48",
+        "whole",
+        "When can a conferred power be exercised from time to time?"
+      ],
+      [
+        "48A",
+        "whole",
+        "When may judicial acts or service powers be exercised on any day?"
+      ],
+      [
+        "49",
+        "whole",
+        "Who may exercise a public office's power or perform its duty?"
+      ],
+      [
+        "50",
+        "1",
+        "When are reasonably necessary ancillary powers conferred?"
+      ],
+      [
+        "51",
+        "1",
+        "When does a power to issue an authorisation include discretion to refuse?"
+      ],
+      [
+        "52",
+        "4",
+        "When may appointment-related powers be exercised subject to nomination or approval?"
+      ],
+      [
+        "53",
+        "whole",
+        "When does designation by office follow the current lawful officeholder?"
+      ],
+      [
+        "54",
+        "1",
+        "When may a majority of a statutory body perform its function?"
+      ],
+      [
+        "55",
+        "whole",
+        "When may a previous purported exercise be corrected?"
+      ],
+      [
+        "56",
+        "1",
+        "When does the word may imply discretion?"
+      ],
+      [
+        "57",
+        "whole",
+        "When are a statutory body's powers unaffected by a specified defect?"
+      ],
+      [
+        "58",
+        "whole",
+        "When may a delegate act on the delegate's own opinion?"
+      ],
+      [
+        "59",
+        "2",
+        "When does delegation include an incidental or connected function?"
+      ]
+    ]
+  },
+  "drafts": {
+    "48(whole)": {
+      "binding": {
+        "section": "48",
+        "subsection": "whole",
+        "start": 0,
+        "end": 251,
+        "text_sha256": "8488ec66080f275723fe5f3c570a4868c31e5775f864c0fd2df27eb9fa15f806"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1934.95,
+            "prompt_sha256": "ae43420c40d50a129490241505f57217a8ddaf9a70bd54ab513092edb6571516",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 284,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 128413152
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1823.29,
+            "prompt_sha256": "8531e58891cb3eda8469ebb31e5177ccdef40ec9b81ed670076ffe5cbb5814ff",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 301,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 134704300
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1507.97,
+            "prompt_sha256": "c96ad626ee4d0977559266430881590e11549769f2f49a10c0513e9386be90ce",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 303,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 113,
+            "load_duration_ns": 125896663
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_power_be_exercised_from_time_to_time",
+        "meaning": "true means the power is exercisable at any time as occasion requires",
+        "inputs": [
+          "written_law_confers_power_or_imposes_duty"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_law_confers_power_or_imposes_duty",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the exact timing is not modeled",
+          "the phrase 'as occasion requires' is not quantified"
+        ]
+      },
+      "formula": {
+        "var": "written_law_confers_power_or_imposes_duty"
+      },
+      "evidence": {
+        "start": 62,
+        "end": 132,
+        "sha256": "694fe255cf924ba20ad2729b5a7c31d9db7545667628b47c062a01d4104ef616",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_power_be_exercised_from_time_to_time (arg_written_law_confers_power_or_imposes_duty : Bool) : Bool :=\n  arg_written_law_confers_power_or_imposes_duty\ntheorem candidate_can_power_be_exercised_from_time_to_time_has_true_case : candidate_can_power_be_exercised_from_time_to_time true = true := by decide\ntheorem candidate_can_power_be_exercised_from_time_to_time_has_false_case : candidate_can_power_be_exercised_from_time_to_time false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "48A(whole)": {
+      "binding": {
+        "section": "48A",
+        "subsection": "whole",
+        "start": 0,
+        "end": 427,
+        "text_sha256": "689644619f2df14260a40c086e31af089530cea22a970f911d3dbb2551eb29fa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2315.6,
+            "prompt_sha256": "2a9d8d0ab0e9ae9b2e1bd54bd7ee8a66b4a2660348be13f0a47073705d82ea7a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 132741839
+          }
+        }
+      ],
+      "candidate": {
+        "name": "judicial_act_or_service_power_exercised_any_day",
+        "meaning": "true means the power to act judicially or serve process is exercisable on any day of the year",
+        "inputs": [
+          "written_or_other_law_confers_power",
+          "power_to_act_judicially_or_execute_warrant",
+          "power_to_serve_document_or_court_process"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_or_other_law_confers_power",
+              "value": true
+            },
+            {
+              "input": "power_to_act_judicially_or_execute_warrant",
+              "value": true
+            },
+            {
+              "input": "power_to_serve_document_or_court_process",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "does not model the specific law conferring the power",
+          "does not model the nature of the judicial act or service",
+          "does not model the jurisdiction or authority of the person exercising the power"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_or_other_law_confers_power"
+          },
+          {
+            "var": "power_to_act_judicially_or_execute_warrant"
+          },
+          {
+            "var": "power_to_serve_document_or_court_process"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 304,
+        "end": 367,
+        "sha256": "a687b12a952732b8564372af48aa8704175bbac32449518db10630628a787f87",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_judicial_act_or_service_power_exercised_any_day (arg_written_or_other_law_confers_power arg_power_to_act_judicially_or_execute_warrant arg_power_to_serve_document_or_court_process : Bool) : Bool :=\n  (arg_written_or_other_law_confers_power && arg_power_to_act_judicially_or_execute_warrant && arg_power_to_serve_document_or_court_process)\ntheorem candidate_judicial_act_or_service_power_exercised_any_day_has_true_case : candidate_judicial_act_or_service_power_exercised_any_day true true true = true := by decide\ntheorem candidate_judicial_act_or_service_power_exercised_any_day_has_false_case : candidate_judicial_act_or_service_power_exercised_any_day false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "49(whole)": {
+      "binding": {
+        "section": "49",
+        "subsection": "whole",
+        "start": 0,
+        "end": 418,
+        "text_sha256": "5ac07368fba7011e2e2154b5eef1b8235a0132096b4fdc56ec7737ed925ad94d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2084.69,
+            "prompt_sha256": "3cb4f4c7f00b184261233b1c6c48e567de42a0f31d1f9814e113edbb1d2959c0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 327,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 127862071
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_exercise_power",
+        "meaning": "true means the person is lawfully holding, acting in, or performing the functions of the public office",
+        "inputs": [
+          "holder_of_office",
+          "acting_in_office",
+          "performing_functions"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "holder_of_office",
+              "value": true
+            },
+            {
+              "input": "acting_in_office",
+              "value": true
+            },
+            {
+              "input": "performing_functions",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7",
+        "limitations": [
+          "does not model the requirement that the law must be written",
+          "does not model the requirement that the power or duty must be conferred by a written law",
+          "does not model the specific office or function in question"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "holder_of_office"
+          },
+          {
+            "var": "acting_in_office"
+          },
+          {
+            "var": "performing_functions"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 399,
+        "end": 418,
+        "sha256": "011e1a4e762296d195dc8e06fe47121660f2ea627a3d6c81e7d32ad053246d97",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_exercise_power (arg_holder_of_office arg_acting_in_office arg_performing_functions : Bool) : Bool :=\n  (arg_holder_of_office && arg_acting_in_office && arg_performing_functions)\ntheorem candidate_can_exercise_power_has_true_case : candidate_can_exercise_power true true true = true := by decide\ntheorem candidate_can_exercise_power_has_false_case : candidate_can_exercise_power false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "50(1)": {
+      "binding": {
+        "section": "50",
+        "subsection": "1",
+        "start": 46,
+        "end": 362,
+        "text_sha256": "6fa3df8ceed50f3bfb7496a64a7deead472d2d91f2e573bcce2615cdd97b76e5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2040.41,
+            "prompt_sha256": "52aca0b7295bc8030c1a9b1a004b933312a01b0a745979c391303edd63b650ca",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 301,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 195,
+            "load_duration_ns": 130545830
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reasonably_necessary_ancillary_powers_conferred",
+        "meaning": "true means the ancillary powers are required to enable the person to do or enforce the doing of the act or thing, and the necessity is determined by reasonableness.",
+        "inputs": [
+          "written_law_confers_power",
+          "ancillary_powers_reasonably_necessary"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_law_confers_power",
+              "value": true
+            },
+            {
+              "input": "ancillary_powers_reasonably_necessary",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the standard of reasonableness is not defined in the text",
+          "the scope of 'any act or thing' is not modeled",
+          "the criteria for determining 'reasonably necessary' are not specified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_law_confers_power"
+          },
+          {
+            "var": "ancillary_powers_reasonably_necessary"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 217,
+        "end": 293,
+        "sha256": "9f953ed54ac29fd74118d4edc28dc996b0fa29a00b7f77893eee4ac0569bcd0b",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reasonably_necessary_ancillary_powers_conferred (arg_written_law_confers_power arg_ancillary_powers_reasonably_necessary : Bool) : Bool :=\n  (arg_written_law_confers_power && arg_ancillary_powers_reasonably_necessary)\ntheorem candidate_reasonably_necessary_ancillary_powers_conferred_has_true_case : candidate_reasonably_necessary_ancillary_powers_conferred true true = true := by decide\ntheorem candidate_reasonably_necessary_ancillary_powers_conferred_has_false_case : candidate_reasonably_necessary_ancillary_powers_conferred false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "51(1)": {
+      "binding": {
+        "section": "51",
+        "subsection": "1",
+        "start": 90,
+        "end": 552,
+        "text_sha256": "192173e5cbdeefaa47aacb1b740df57f8ebc6efd45b84772593a50d0cb96b9e6"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2351.92,
+            "prompt_sha256": "fdf7b23bfe210b8ffe0df8fe85ff00516f38ba3f3effc4e2c5c969188523f75c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 340,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 130535818
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1858.59,
+            "prompt_sha256": "add543bb144a4de689363baeb763c60c4424e6aa7e603d0b4ca569c3ca363316",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 357,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 127,
+            "load_duration_ns": 135427923
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1718.67,
+            "prompt_sha256": "16f378cf12c8625541e2d091d7993dd4e1a0ac1264056239ccad6c4d60ebc1c8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 360,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 131295697
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "52(4)": {
+      "binding": {
+        "section": "52",
+        "subsection": "4",
+        "start": 1829,
+        "end": 2797,
+        "text_sha256": "5281ab931398036a07d196fa3704dbafbd2cf3a35d247c43e4dcb3a5373dea89"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2705.41,
+            "prompt_sha256": "f8e6ca151e8e758dc5f6be493701f3370fe55f492d72e19baba64a3844dfbdd4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 447,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 250,
+            "load_duration_ns": 129328643
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3160.09,
+            "prompt_sha256": "2c73ffcf94f2df375f70ca4cf042daaeaabe9b39844fc2d3300df6d04ecca465",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 466,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 129152532
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2758.07,
+            "prompt_sha256": "5d32c6c8fbe7a12ca7c01a747e7b46242f2edd3e60e1c5e2491cfe1a4d447b01",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 130483371
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        }
+      ]
+    },
+    "53(whole)": {
+      "binding": {
+        "section": "53",
+        "subsection": "whole",
+        "start": 0,
+        "end": 959,
+        "text_sha256": "0e454f3c91024e7a7f5f0a64eb829497959d6ce34bf663058375f89ac97ae8c5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2332.42,
+            "prompt_sha256": "dbce2f61a45de59c7cb9cad3f9db543d92d2fa5206eed95c9ae81264cfc64b6d",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 129314858
+          }
+        }
+      ],
+      "candidate": {
+        "name": "designation_by_office_follows_current_officer",
+        "meaning": "true means the designation by office refers to the person currently holding, acting in, or lawfully performing the functions of the office",
+        "inputs": [
+          "officeholder_currently_holding",
+          "officeholder_acting_in",
+          "officeholder_lawfully_performing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "officeholder_currently_holding",
+              "value": true
+            },
+            {
+              "input": "officeholder_acting_in",
+              "value": true
+            },
+            {
+              "input": "officeholder_lawfully_performing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14",
+        "limitations": [
+          "does not model the legal context of the office or its existence",
+          "does not model the process of appointment or designation",
+          "does not model the nature of the function or duty being performed"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "officeholder_currently_holding"
+          },
+          {
+            "var": "officeholder_acting_in"
+          },
+          {
+            "var": "officeholder_lawfully_performing"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 835,
+        "end": 907,
+        "sha256": "d49f8c8582bccfc8b1b12bcf25f573dc8669d316912e2be4840347977e204220",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_designation_by_office_follows_current_officer (arg_officeholder_currently_holding arg_officeholder_acting_in arg_officeholder_lawfully_performing : Bool) : Bool :=\n  (arg_officeholder_currently_holding && arg_officeholder_acting_in && arg_officeholder_lawfully_performing)\ntheorem candidate_designation_by_office_follows_current_officer_has_true_case : candidate_designation_by_office_follows_current_officer true true true = true := by decide\ntheorem candidate_designation_by_office_follows_current_officer_has_false_case : candidate_designation_by_office_follows_current_officer false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "54(1)": {
+      "binding": {
+        "section": "54",
+        "subsection": "1",
+        "start": 61,
+        "end": 282,
+        "text_sha256": "c6c76244630a0c4ff09a47d2b144c687a1fa87107ae915c36f7c1c2372ce59eb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1743.97,
+            "prompt_sha256": "e5a6999c68d4ae53a9b385b0181c5d98c9272ce8a0d8c63a0cc593cf12355e2c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 277,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 130577917
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1915.1,
+            "prompt_sha256": "3a5a45fa73a2bfd1f888be4c9b5491289723aef2c88b09e17eef62e14c22c916",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 297,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 129175108
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2054.82,
+            "prompt_sha256": "9bd9ac6f79a58bc8e82d1792902a3b583fe3d32262ed04902a3aaa1e44aec91f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 296,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 155,
+            "load_duration_ns": 132689138
+          }
+        }
+      ],
+      "candidate": {
+        "name": "majority_perform_function",
+        "meaning": "true means a majority of the statutory body may perform its function",
+        "inputs": [
+          "written_law_confers_function",
+          "body_has_min_three_persons"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_law_confers_function",
+              "value": true
+            },
+            {
+              "input": "body_has_min_three_persons",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the exact composition of the body",
+          "does not model the nature of the function",
+          "does not model the legal context beyond the statutory body"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_law_confers_function"
+          },
+          {
+            "var": "body_has_min_three_persons"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 73,
+        "sha256": "72d196e63d322ad6376c3431c5fe44194c855259d75ffaf39a1fe3ff64af76eb",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_majority_perform_function (arg_written_law_confers_function arg_body_has_min_three_persons : Bool) : Bool :=\n  (arg_written_law_confers_function && arg_body_has_min_three_persons)\ntheorem candidate_majority_perform_function_has_true_case : candidate_majority_perform_function true true = true := by decide\ntheorem candidate_majority_perform_function_has_false_case : candidate_majority_perform_function false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "55(whole)": {
+      "binding": {
+        "section": "55",
+        "subsection": "whole",
+        "start": 0,
+        "end": 641,
+        "text_sha256": "9e9dd7ad6deef2c9fd75a19ccca5e0fdce3b1c09f2098273d9dda782dda7d109"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2164.43,
+            "prompt_sha256": "2d129f830531a40c36d34231ed5c63d36de1d2e51b90cba7fc9d6e7738d26706",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 130036039
+          }
+        }
+      ],
+      "candidate": {
+        "name": "correct_previous_purported_exercise",
+        "meaning": "true means the power or duty may be exercised or performed to correct any error or omission in a previous purported exercise or performance",
+        "inputs": [
+          "written_law_confers_power_or_duty",
+          "act_or_thing_administrative_or_executive",
+          "appointment_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_law_confers_power_or_duty",
+              "value": true
+            },
+            {
+              "input": "act_or_thing_administrative_or_executive",
+              "value": true
+            },
+            {
+              "input": "appointment_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "the power or duty is not in general capable of being exercised or performed from time to time",
+          "the correction must be for an error or omission in a previous purported exercise or performance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_law_confers_power_or_duty"
+          },
+          {
+            "var": "act_or_thing_administrative_or_executive"
+          },
+          {
+            "var": "appointment_made"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 313,
+        "end": 387,
+        "sha256": "14a17baa9758b9051a51dc13e4385d8942df66117c55fdcda4eb4803b6f6663a",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_correct_previous_purported_exercise (arg_written_law_confers_power_or_duty arg_act_or_thing_administrative_or_executive arg_appointment_made : Bool) : Bool :=\n  (arg_written_law_confers_power_or_duty && arg_act_or_thing_administrative_or_executive && arg_appointment_made)\ntheorem candidate_correct_previous_purported_exercise_has_true_case : candidate_correct_previous_purported_exercise true true true = true := by decide\ntheorem candidate_correct_previous_purported_exercise_has_false_case : candidate_correct_previous_purported_exercise false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "56(1)": {
+      "binding": {
+        "section": "56",
+        "subsection": "1",
+        "start": 62,
+        "end": 273,
+        "text_sha256": "e4098aa75e0b2918405b43b596076d0d0c4b77461dbbb6f090fb812d5402321c"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2093.45,
+            "prompt_sha256": "abe0b7fcb28c32ca4efa5d4fc27c406a155cff569b684495f89cb1733b7c3a94",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 272,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 128571993
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2347.25,
+            "prompt_sha256": "9c4850ed586eab18909de915fd0b5817e8ef9046f8024f8f7acee993e03c11c7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 292,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 129976720
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1949.43,
+            "prompt_sha256": "9c4850ed586eab18909de915fd0b5817e8ef9046f8024f8f7acee993e03c11c7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 292,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 132783279
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    "57(whole)": {
+      "binding": {
+        "section": "57",
+        "subsection": "whole",
+        "start": 0,
+        "end": 858,
+        "text_sha256": "a8f669b38fc070c406458ae0074dead554c456890ec4edb0672a886cd6d4eb80"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2109.36,
+            "prompt_sha256": "9728a36358fe74c61ca371bda756e809ba6354382cc4ed6936b5314be9d57ef9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 437,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 133708082
+          }
+        }
+      ],
+      "candidate": {
+        "name": "powers_unaffected",
+        "meaning": "true means the statutory body's powers are not affected by the specified defect",
+        "inputs": [
+          "vacancy_membership",
+          "defect_appointment",
+          "minor_irregularity",
+          "unauthorized_participation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "vacancy_membership",
+              "value": true
+            },
+            {
+              "input": "defect_appointment",
+              "value": true
+            },
+            {
+              "input": "minor_irregularity",
+              "value": true
+            },
+            {
+              "input": "unauthorized_participation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the nature or severity of the defect",
+          "does not model the specific written law under which the body is established",
+          "does not model the legal consequences of the defect beyond the effect on powers"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "vacancy_membership"
+          },
+          {
+            "var": "defect_appointment"
+          },
+          {
+            "var": "minor_irregularity"
+          },
+          {
+            "var": "unauthorized_participation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 290,
+        "end": 322,
+        "sha256": "6d4308512f69bf0b4e317941f3b0db72405d01a53671acc17aaf06e08170d448",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_powers_unaffected (arg_vacancy_membership arg_defect_appointment arg_minor_irregularity arg_unauthorized_participation : Bool) : Bool :=\n  (arg_vacancy_membership && arg_defect_appointment && arg_minor_irregularity && arg_unauthorized_participation)\ntheorem candidate_powers_unaffected_has_true_case : candidate_powers_unaffected true true true true = true := by decide\ntheorem candidate_powers_unaffected_has_false_case : candidate_powers_unaffected false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "58(whole)": {
+      "binding": {
+        "section": "58",
+        "subsection": "whole",
+        "start": 0,
+        "end": 476,
+        "text_sha256": "dd639a4c6f026495db67446b0a00900ab313cbb42f9073c0a947dee560bbe329"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2236.45,
+            "prompt_sha256": "a79c18c4e000aa3d979f270280856de8d27798e0babc76dd3a6fc656306498ab",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 336,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 209,
+            "load_duration_ns": 140020170
+          }
+        }
+      ],
+      "candidate": {
+        "name": "delegate_act_on_own_opinion",
+        "meaning": "true means the delegate is permitted to perform the function based on their own opinion, belief, or state of mind in relation to the matter",
+        "inputs": [
+          "written_law_delegation",
+          "function_dependent_on_persons_opinion",
+          "delegate_has_opinion"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_law_delegation",
+              "value": true
+            },
+            {
+              "input": "function_dependent_on_persons_opinion",
+              "value": true
+            },
+            {
+              "input": "delegate_has_opinion",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7",
+        "limitations": [
+          "the function must be delegated under a written law",
+          "the function must be dependent on the opinion, belief, or state of mind of the person",
+          "the delegate must have a relevant opinion, belief, or state of mind"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_law_delegation"
+          },
+          {
+            "var": "function_dependent_on_persons_opinion"
+          },
+          {
+            "var": "delegate_has_opinion"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 428,
+        "end": 476,
+        "sha256": "98a10098e682c4767a1810000e0ba41a089476b42d93374750182db63404af6f",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_delegate_act_on_own_opinion (arg_written_law_delegation arg_function_dependent_on_persons_opinion arg_delegate_has_opinion : Bool) : Bool :=\n  (arg_written_law_delegation && arg_function_dependent_on_persons_opinion && arg_delegate_has_opinion)\ntheorem candidate_delegate_act_on_own_opinion_has_true_case : candidate_delegate_act_on_own_opinion true true true = true := by decide\ntheorem candidate_delegate_act_on_own_opinion_has_false_case : candidate_delegate_act_on_own_opinion false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "59(2)": {
+      "binding": {
+        "section": "59",
+        "subsection": "2",
+        "start": 1983,
+        "end": 2292,
+        "text_sha256": "4578dde93f80cccb3bcd2947592c7838252ecbca31061187b2abde96279b5532"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3200.58,
+            "prompt_sha256": "6ac946ac2e25681f628762de0c12ababb35b3bb2077c848bebb8be8114b20402",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 293,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 296,
+            "load_duration_ns": 129466930
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3596.68,
+            "prompt_sha256": "43be1df58fce7e232bcc20c51d2aff77445a229ea66f3a6aa0c02cf110071c87",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 312,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 319,
+            "load_duration_ns": 128647397
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3723.41,
+            "prompt_sha256": "43be1df58fce7e232bcc20c51d2aff77445a229ea66f3a6aa0c02cf110071c87",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 312,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 301,
+            "load_duration_ns": 134767516
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        }
+      ]
+    }
+  }
+}

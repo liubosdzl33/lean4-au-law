@@ -5,6 +5,16 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Western Australian statutory powers
+
+The [Part VII model](../docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md)
+checks selected rules on appointments, quorum, correction and delegation.
+A protected vacancy does not itself establish a quorum. Discretion over an
+authorisation can coexist with a mandatory function. These are properties of
+the supplied model and assumptions. The [local draft comparisons](wa_statutory_powers_comparisons.json)
+record differences in seven of nine checked drafts. Four further jobs failed
+validation. No statutory contradiction was established.
+
 ## Trustee liability, kinship and visa effect
 
 The [new models](../docs/TRUSTEE_KINSHIP_VISA_EFFECT.md) check selected

@@ -1,0 +1,316 @@
+{
+  "draft_sha256": "59f041f70dfa2f3b3ea2a9d59786976ca222f7177d26abdd46f4f9492a7de18b",
+  "lean_sha256": "b3b07f5c76ded31c80e602ba5011bfe80a3571d2fd5533ed443689612a84a90c",
+  "comparisons": {
+    "48(whole)": {
+      "cases": 8,
+      "differences": 3,
+      "examples": [
+        {
+          "candidate_inputs": {
+            "written_law_confers_power_or_imposes_duty": true
+          },
+          "lean_expression": "(mayExerciseOnOccasion false false || dutyOnOccasion true false)",
+          "candidate_result": true,
+          "lean_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_law_confers_power_or_imposes_duty": true
+          },
+          "lean_expression": "(mayExerciseOnOccasion true false || dutyOnOccasion false false)",
+          "candidate_result": true,
+          "lean_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_law_confers_power_or_imposes_duty": true
+          },
+          "lean_expression": "(mayExerciseOnOccasion true false || dutyOnOccasion true false)",
+          "candidate_result": true,
+          "lean_result": false
+        }
+      ]
+    },
+    "48A(whole)": {
+      "cases": 8,
+      "differences": 2,
+      "examples": [
+        {
+          "candidate_inputs": {
+            "written_or_other_law_confers_power": true,
+            "power_to_act_judicially_or_execute_warrant": false,
+            "power_to_serve_document_or_court_process": true
+          },
+          "lean_expression": "anyDayExercise true false true",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "written_or_other_law_confers_power": true,
+            "power_to_act_judicially_or_execute_warrant": true,
+            "power_to_serve_document_or_court_process": false
+          },
+          "lean_expression": "anyDayExercise true true false",
+          "candidate_result": false,
+          "lean_result": true
+        }
+      ]
+    },
+    "49(whole)": {
+      "cases": 8,
+      "differences": 6,
+      "examples": [
+        {
+          "candidate_inputs": {
+            "holder_of_office": false,
+            "acting_in_office": false,
+            "performing_functions": true
+          },
+          "lean_expression": "officeFunction true false false true",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "holder_of_office": false,
+            "acting_in_office": true,
+            "performing_functions": false
+          },
+          "lean_expression": "officeFunction true false true false",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "holder_of_office": false,
+            "acting_in_office": true,
+            "performing_functions": true
+          },
+          "lean_expression": "officeFunction true false true true",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "holder_of_office": true,
+            "acting_in_office": false,
+            "performing_functions": false
+          },
+          "lean_expression": "officeFunction true true false false",
+          "candidate_result": false,
+          "lean_result": true
+        }
+      ]
+    },
+    "50(1)": {
+      "cases": 4,
+      "differences": 0,
+      "examples": []
+    },
+    "53(whole)": {
+      "cases": 8,
+      "differences": 6,
+      "examples": [
+        {
+          "candidate_inputs": {
+            "officeholder_currently_holding": false,
+            "officeholder_acting_in": false,
+            "officeholder_lawfully_performing": true
+          },
+          "lean_expression": "designationApplies true true false (false || false || true)",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "officeholder_currently_holding": false,
+            "officeholder_acting_in": true,
+            "officeholder_lawfully_performing": false
+          },
+          "lean_expression": "designationApplies true true false (false || true || false)",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "officeholder_currently_holding": false,
+            "officeholder_acting_in": true,
+            "officeholder_lawfully_performing": true
+          },
+          "lean_expression": "designationApplies true true false (false || true || true)",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "officeholder_currently_holding": true,
+            "officeholder_acting_in": false,
+            "officeholder_lawfully_performing": false
+          },
+          "lean_expression": "designationApplies true true false (true || false || false)",
+          "candidate_result": false,
+          "lean_result": true
+        }
+      ]
+    },
+    "54(1)": {
+      "cases": 24,
+      "differences": 5,
+      "examples": [
+        {
+          "candidate_inputs": {
+            "written_law_confers_function": true,
+            "body_has_min_three_persons": true
+          },
+          "lean_expression": "(true && wholeBodyMajority 3 0)",
+          "candidate_result": true,
+          "lean_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_law_confers_function": true,
+            "body_has_min_three_persons": true
+          },
+          "lean_expression": "(true && wholeBodyMajority 3 1)",
+          "candidate_result": true,
+          "lean_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_law_confers_function": true,
+            "body_has_min_three_persons": true
+          },
+          "lean_expression": "(true && wholeBodyMajority 4 0)",
+          "candidate_result": true,
+          "lean_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_law_confers_function": true,
+            "body_has_min_three_persons": true
+          },
+          "lean_expression": "(true && wholeBodyMajority 4 1)",
+          "candidate_result": true,
+          "lean_result": false
+        }
+      ]
+    },
+    "55(whole)": {
+      "cases": 64,
+      "differences": 9,
+      "examples": [
+        {
+          "candidate_inputs": {
+            "written_law_confers_power_or_duty": true,
+            "act_or_thing_administrative_or_executive": false,
+            "appointment_made": true
+          },
+          "lean_expression": "correctionPower true (false || true) true true true",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "written_law_confers_power_or_duty": true,
+            "act_or_thing_administrative_or_executive": true,
+            "appointment_made": false
+          },
+          "lean_expression": "correctionPower true (true || false) true true true",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "written_law_confers_power_or_duty": true,
+            "act_or_thing_administrative_or_executive": true,
+            "appointment_made": true
+          },
+          "lean_expression": "correctionPower true (true || true) false false false",
+          "candidate_result": true,
+          "lean_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_law_confers_power_or_duty": true,
+            "act_or_thing_administrative_or_executive": true,
+            "appointment_made": true
+          },
+          "lean_expression": "correctionPower true (true || true) false false true",
+          "candidate_result": true,
+          "lean_result": false
+        }
+      ]
+    },
+    "57(whole)": {
+      "cases": 16,
+      "differences": 14,
+      "examples": [
+        {
+          "candidate_inputs": {
+            "vacancy_membership": false,
+            "defect_appointment": false,
+            "minor_irregularity": false,
+            "unauthorized_participation": true
+          },
+          "lean_expression": "(powersUnaffected true .vacancy && false || powersUnaffected true .laterDiscoveredAppointmentOrQualificationDefect && false || powersUnaffected true .minorMeetingIrregularity && false || powersUnaffected true .unauthorizedAttendanceOrParticipation && true)",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "vacancy_membership": false,
+            "defect_appointment": false,
+            "minor_irregularity": true,
+            "unauthorized_participation": false
+          },
+          "lean_expression": "(powersUnaffected true .vacancy && false || powersUnaffected true .laterDiscoveredAppointmentOrQualificationDefect && false || powersUnaffected true .minorMeetingIrregularity && true || powersUnaffected true .unauthorizedAttendanceOrParticipation && false)",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "vacancy_membership": false,
+            "defect_appointment": false,
+            "minor_irregularity": true,
+            "unauthorized_participation": true
+          },
+          "lean_expression": "(powersUnaffected true .vacancy && false || powersUnaffected true .laterDiscoveredAppointmentOrQualificationDefect && false || powersUnaffected true .minorMeetingIrregularity && true || powersUnaffected true .unauthorizedAttendanceOrParticipation && true)",
+          "candidate_result": false,
+          "lean_result": true
+        },
+        {
+          "candidate_inputs": {
+            "vacancy_membership": false,
+            "defect_appointment": true,
+            "minor_irregularity": false,
+            "unauthorized_participation": false
+          },
+          "lean_expression": "(powersUnaffected true .vacancy && false || powersUnaffected true .laterDiscoveredAppointmentOrQualificationDefect && true || powersUnaffected true .minorMeetingIrregularity && false || powersUnaffected true .unauthorizedAttendanceOrParticipation && false)",
+          "candidate_result": false,
+          "lean_result": true
+        }
+      ]
+    },
+    "58(whole)": {
+      "cases": 8,
+      "differences": 0,
+      "examples": []
+    }
+  },
+  "failed_jobs": [
+    "51(1)",
+    "52(4)",
+    "56(1)",
+    "59(2)"
+  ],
+  "usage": {
+    "attempts": 25,
+    "prompt_tokens": 8550,
+    "generated_tokens": 5014,
+    "elapsed_ms": 57727.01,
+    "attempts_without_usage": 0
+  },
+  "limits": "Bindings and applicability assumptions are supplied in the comparison script. Differences can reflect missing inputs or different interpretations. Agreement does not establish source fidelity."
+}

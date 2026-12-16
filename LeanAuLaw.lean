@@ -115,3 +115,5 @@ import LeanAuLaw.Commonwealth.VisaDecisions
 import LeanAuLaw.Commonwealth.TrusteeAndASIC
 import LeanAuLaw.Commonwealth.FamilyConsultKinship
 import LeanAuLaw.Commonwealth.VisaEffect
+
+import LeanAuLaw.WesternAustralia.StatutoryPowers

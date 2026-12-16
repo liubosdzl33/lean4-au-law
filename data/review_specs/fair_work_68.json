@@ -1,0 +1,67 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "68",
+  "provision_key": "v3:b259f758ba9a4b34389b1fb191e425239ce412800381441f70bc810b65c000a7",
+  "provision_sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "68": {
+      "start": 0,
+      "end": 618,
+      "sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s68_age_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 16,
+      "unit": "years",
+      "review_note": "The child must be under 16 at the day or expected day of placement.",
+      "passage_ids": [
+        "68"
+      ]
+    },
+    {
+      "id": "fair_work_s68_cohabitation_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 6,
+      "unit": "months",
+      "review_note": "A continuous period of six months or more living with the employee fails paragraph b.",
+      "passage_ids": [
+        "68"
+      ]
+    },
+    {
+      "id": "fair_work_s68_adoption_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "under_16",
+        "no_six_months_continuous",
+        "not_existing_child_of_employee_or_partner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under_16"
+          },
+          {
+            "var": "no_six_months_continuous"
+          },
+          {
+            "var": "not_existing_child_of_employee_or_partner"
+          }
+        ]
+      },
+      "review_note": "All three conditions are necessary. The relationship exclusion disregards the adoption itself and includes a spouse or de facto partner.",
+      "passage_ids": [
+        "68"
+      ]
+    }
+  ]
+}

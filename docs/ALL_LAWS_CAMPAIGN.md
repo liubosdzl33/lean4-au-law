@@ -4,6 +4,15 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Parental leave increment — 16 December 2026
+
+Sections 66–70 add 21 records across six sections. The ledger contains
+1,282 records across 338 title-section pairs. The generator checks 1,189
+Boolean tables over 104,594 assignments, including 71,826 rows in 1,188
+Lean tables and 32,768 Python rows. The passage check verified 263 links
+across 280 passages. Seven saved local drafts were compared in 19 cases.
+See [parental leave](FAIR_WORK_PARENTAL.md).
+
 ## Flexible working increment — 16 December 2026
 
 Sections 65–65C add 34 records. The ledger contains 1,261 records across

@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-68-age",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b259f758ba9a4b34389b1fb191e425239ce412800381441f70bc810b65c000a7",
+      "focus": "",
+      "task": "Whether the child meets the under-16 age condition in paragraph (a), assessed at placement."
+    },
+    {
+      "name": "fair-work-70-care",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+      "focus": "",
+      "task": "Whether the employee meets the care responsibility condition in paragraph (b) of section 70."
+    }
+  ]
+}

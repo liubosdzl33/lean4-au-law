@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T07:30:06.794341+00:00",
+  "jobs_sha256": "ba9fe5ca693edbfce6d9ff4d44a20043dd971c1cbce572cb84d5a80c946f7a2a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-68-age-line",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fadb657d66b1d23d5eeebc2df7e01cf566a6b0f3fdeb3320687df7a029519388"
+    }
+  ]
+}

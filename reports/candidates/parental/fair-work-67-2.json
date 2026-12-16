@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:28:34.476725+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "67",
+  "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service",
+  "extractor_version": 5,
+  "provision_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+  "focus": "2",
+  "focus_span": {
+    "start": 759,
+    "end": 1471,
+    "sha256": "565279af9dc78b5907e6556c5595db643c02a5cba398fc9b29e5d8cfef6a7341"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a casual employee meets the service and but-for continuing employment test.",
+  "usage": {
+    "elapsed_ms": 2351.94,
+    "prompt_tokens": 472,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 233,
+    "load_duration_ns": 125538047
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2728.54,
+        "prompt_tokens": 453,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 263,
+        "load_duration_ns": 133869110
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2351.94,
+        "prompt_tokens": 472,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 233,
+        "load_duration_ns": 125538047
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "meets_service_and_but_for_test",
+    "meaning": "true means the casual employee has completed 12 months of service and but for the birth or expected birth of the child, or the placement or expected placement of the child, the employee would have a reasonable expectation of continuing employment on a regular and systematic basis.",
+    "inputs": [
+      "service_complete_12_months",
+      "but_for_childbirth_or_placement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "service_complete_12_months",
+          "value": true
+        },
+        {
+          "input": "but_for_childbirth_or_placement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact definition of 'regular casual employee' is not modeled",
+      "the determination of 'reasonable expectation of continuing employment' is not modeled",
+      "the sequence of periods of employment is not modeled",
+      "the date at which the 12 months of service must be completed is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "service_complete_12_months"
+      },
+      {
+        "var": "but_for_childbirth_or_placement"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 759,
+    "end": 903,
+    "sha256": "c4b9d1397b36054ef0bde45e1860b3d7716127cd4c8c9149453bc4f243264bcd"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

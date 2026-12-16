@@ -1,0 +1,45 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "66",
+  "provision_key": "v3:c9e5966499dff0b3b3debe1ba5e92109372a5026256c2ea2019ba8b52650bda7",
+  "provision_sha256": "cef5be952c492a3da602f442ee1616f0d95c158c5c4bf34ab55b40bc7574f0c9",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "66": {
+      "start": 0,
+      "end": 327,
+      "sha256": "cef5be952c492a3da602f442ee1616f0d95c158c5c4bf34ab55b40bc7574f0c9"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s66_state_entitlement_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "state_or_territory_law",
+        "employee_flexible_entitlement",
+        "more_beneficial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state_or_territory_law"
+          },
+          {
+            "var": "employee_flexible_entitlement"
+          },
+          {
+            "var": "more_beneficial"
+          }
+        ]
+      },
+      "review_note": "The Act does not exclude State or Territory flexible-work entitlements to the extent they are more beneficial.",
+      "passage_ids": [
+        "66"
+      ]
+    }
+  ]
+}

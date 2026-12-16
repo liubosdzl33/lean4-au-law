@@ -1,0 +1,90 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "70",
+  "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+  "provision_sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "70": {
+      "start": 0,
+      "end": 479,
+      "sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s70_leave_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 12,
+      "unit": "months",
+      "review_note": "Section 70 states 12 months of unpaid parental leave, subject to other provisions of the Division.",
+      "passage_ids": [
+        "70"
+      ]
+    },
+    {
+      "id": "fair_work_s70_birth_association",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "birth_of_employee_child",
+        "birth_of_spouse_or_de_facto_child"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "birth_of_employee_child"
+          },
+          {
+            "var": "birth_of_spouse_or_de_facto_child"
+          }
+        ]
+      },
+      "review_note": "Birth must be of a child of the employee or the employee’s spouse or de facto partner.",
+      "passage_ids": [
+        "70"
+      ]
+    },
+    {
+      "id": "fair_work_s70_adoption_association",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "placement_with_employee_for_adoption"
+      ],
+      "formula": {
+        "var": "placement_with_employee_for_adoption"
+      },
+      "review_note": "Placement with the employee for adoption is the alternative association.",
+      "passage_ids": [
+        "70"
+      ]
+    },
+    {
+      "id": "fair_work_s70_entitlement_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "associated_birth_or_placement",
+        "has_or_will_have_care_responsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "associated_birth_or_placement"
+          },
+          {
+            "var": "has_or_will_have_care_responsibility"
+          }
+        ]
+      },
+      "review_note": "Association with birth or adoption and responsibility for care are both required. Other provisions may affect entitlement.",
+      "passage_ids": [
+        "70"
+      ]
+    }
+  ]
+}

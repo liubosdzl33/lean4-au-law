@@ -1,0 +1,53 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-66",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c9e5966499dff0b3b3debe1ba5e92109372a5026256c2ea2019ba8b52650bda7",
+      "focus": "",
+      "task": "Whether the Act preserves a more beneficial State or Territory flexible working entitlement."
+    },
+    {
+      "name": "fair-work-67-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "focus": "2",
+      "task": "Whether a casual employee meets the service and but-for continuing employment test."
+    },
+    {
+      "name": "fair-work-67-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "focus": "3",
+      "task": "Whether the expected birth date applies for the service test."
+    },
+    {
+      "name": "fair-work-68",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b259f758ba9a4b34389b1fb191e425239ce412800381441f70bc810b65c000a7",
+      "focus": "",
+      "task": "Whether all adoption-related leave child conditions are met."
+    },
+    {
+      "name": "fair-work-69-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:abbb23742918b5e0297f3678f2fbaa3e142464e7f1a7bd19756255c76561051c",
+      "focus": "1",
+      "task": "Whether leave may continue on transfer of employment."
+    },
+    {
+      "name": "fair-work-69-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:abbb23742918b5e0297f3678f2fbaa3e142464e7f1a7bd19756255c76561051c",
+      "focus": "2",
+      "task": "Whether steps taken with the first employer carry over."
+    },
+    {
+      "name": "fair-work-70",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+      "focus": "",
+      "task": "Whether the section 70 entitlement conditions are met."
+    }
+  ]
+}

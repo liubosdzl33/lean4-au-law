@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_expected_birth_date_applies_for_service_test (arg_leave_is_birth_related_starting_before_birth arg_leave_is_unpaid_special_parental_leave : Bool) : Bool :=
+  (arg_leave_is_birth_related_starting_before_birth && arg_leave_is_unpaid_special_parental_leave)
+theorem candidate_expected_birth_date_applies_for_service_test_has_true_case : candidate_expected_birth_date_applies_for_service_test true true = true := by decide
+theorem candidate_expected_birth_date_applies_for_service_test_has_false_case : candidate_expected_birth_date_applies_for_service_test false false = false := by decide
+end LeanAuLawCandidate

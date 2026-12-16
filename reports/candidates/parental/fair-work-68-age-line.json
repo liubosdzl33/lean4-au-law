@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:30:06.780811+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "68",
+  "provision_key": "v3:b259f758ba9a4b34389b1fb191e425239ce412800381441f70bc810b65c000a7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 68 General rule for adoption ‑ related leave—child must be under 16 etc.",
+  "extractor_version": 5,
+  "provision_sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 618,
+    "sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For the under-16 age condition in paragraph (a), use evidence line L3. Determine whether the child is under 16 at placement.",
+  "usage": {
+    "elapsed_ms": 1670.54,
+    "prompt_tokens": 466,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 129655337
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1670.54,
+        "prompt_tokens": 466,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 129655337
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "child_under_16_at_placement",
+    "meaning": "true means the child is under 16 years of age on the day of placement or the expected day of placement",
+    "inputs": [
+      "age_under_16_at_placement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "age_under_16_at_placement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "exact age calculation method not modeled",
+      "definition of 'day of placement' not modeled",
+      "expected day of placement not modeled"
+    ]
+  },
+  "formula": {
+    "var": "age_under_16_at_placement"
+  },
+  "evidence_span": {
+    "start": 207,
+    "end": 315,
+    "sha256": "1474df19d51543af97e498ccc1aaec3fa914b7ac4778c1415d781647443905ed"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

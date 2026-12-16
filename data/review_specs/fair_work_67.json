@@ -1,0 +1,252 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "67",
+  "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+  "provision_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "67": {
+      "start": 0,
+      "end": 2680,
+      "sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078"
+    },
+    "67(1)": {
+      "start": 113,
+      "end": 444,
+      "sha256": "0fd257f847767b6d0aae918292baa89866e54bc2899299b72cc2c14930e22d18"
+    },
+    "67(1A)": {
+      "start": 445,
+      "end": 758,
+      "sha256": "44da49c35ebe398b13124a7d0b7e3267dc96321638206e2c2120c7f362d0f4b4"
+    },
+    "67(2)": {
+      "start": 759,
+      "end": 1470,
+      "sha256": "43d06e7ca9a4406df0eba3cf8303e97045238c96cc62dc664a5402b75c35b6ce"
+    },
+    "67(3)": {
+      "start": 1471,
+      "end": 1832,
+      "sha256": "a31fa9aacb7a808cb1776b6e3487e28fdd0a48c2f7917ca4a4c1af764c82a2f2"
+    },
+    "67(4)": {
+      "start": 1833,
+      "end": 2083,
+      "sha256": "c51618f95fd61003be7fe7ebe484235328f29dd2b81a92199a739623950241ce"
+    },
+    "67(5)": {
+      "start": 2084,
+      "end": 2344,
+      "sha256": "b0f032a6048580b3d09cb3f7afe4e6fa41925d72f83de4335524f96ccc44ea05"
+    },
+    "67(6)": {
+      "start": 2345,
+      "end": 2680,
+      "sha256": "57a94bf7b2ed5ec807bb1c96a53cebc5f98d5fa8fd6e2e9a65248b3cb3268354"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s67_service_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 12,
+      "unit": "months",
+      "review_note": "The ordinary service threshold is 12 months. The relevant date and exceptions are separate.",
+      "passage_ids": [
+        "67(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s67_service_rule_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unpaid_pre_adoption",
+        "unpaid_no_safe_job"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "unpaid_pre_adoption"
+            }
+          },
+          {
+            "not": {
+              "var": "unpaid_no_safe_job"
+            }
+          }
+        ]
+      },
+      "review_note": "The service rules in subsections 1 and 2 exclude unpaid pre-adoption and unpaid no safe job leave.",
+      "passage_ids": [
+        "67(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s67_converted_casual_counts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "changed_under_division_4a",
+        "regular_casual_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "changed_under_division_4a"
+          },
+          {
+            "var": "regular_casual_period"
+          }
+        ]
+      },
+      "review_note": "For subsection 1, regular casual periods count as continuous service after a Division 4A change.",
+      "passage_ids": [
+        "67(1A)"
+      ]
+    },
+    {
+      "id": "fair_work_s67_noncasual_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noncasual",
+        "completed_or_will_complete_12_months_continuous_at_date"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual"
+          },
+          {
+            "var": "completed_or_will_complete_12_months_continuous_at_date"
+          }
+        ]
+      },
+      "review_note": "For non-casual employees, 12 months of continuous service must be completed immediately before the applicable date.",
+      "passage_ids": [
+        "67(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s67_casual_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "casual",
+        "regular_casual_at_date",
+        "sequence_at_least_12_months",
+        "but_for_reasonable_expectation_regular_systematic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "regular_casual_at_date"
+          },
+          {
+            "var": "sequence_at_least_12_months"
+          },
+          {
+            "var": "but_for_reasonable_expectation_regular_systematic"
+          }
+        ]
+      },
+      "review_note": "The casual route requires regular casual employment at the applicable date, a sequence spanning 12 months and the but-for expectation.",
+      "passage_ids": [
+        "67(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s67_expected_birth_date",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "birth_related_starting_before_birth",
+        "unpaid_special_parental"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "birth_related_starting_before_birth"
+          },
+          {
+            "var": "unpaid_special_parental"
+          }
+        ]
+      },
+      "review_note": "Use the expected birth date for birth-related leave starting before birth or unpaid special parental leave. Otherwise use the leave start date.",
+      "passage_ids": [
+        "67(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s67_birth_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "unpaid_parental_associated_birth",
+        "unpaid_special_parental"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unpaid_parental_associated_birth"
+          },
+          {
+            "var": "unpaid_special_parental"
+          }
+        ]
+      },
+      "review_note": "Birth-related leave includes unpaid parental leave associated with birth and unpaid special parental leave.",
+      "passage_ids": [
+        "67(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s67_adoption_related",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "unpaid_parental_associated_placement",
+        "unpaid_pre_adoption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unpaid_parental_associated_placement"
+          },
+          {
+            "var": "unpaid_pre_adoption"
+          }
+        ]
+      },
+      "review_note": "Adoption-related leave includes unpaid parental leave associated with placement and unpaid pre-adoption leave.",
+      "passage_ids": [
+        "67(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s67_placement_travel_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "reasonably_necessary_to_take_custody"
+      ],
+      "formula": {
+        "var": "reasonably_necessary_to_take_custody"
+      },
+      "review_note": "The day travel starts counts only for travel reasonably necessary to take custody for adoption. The earlier of qualifying travel and first custody is the day of placement.",
+      "passage_ids": [
+        "67(6)"
+      ]
+    }
+  ]
+}

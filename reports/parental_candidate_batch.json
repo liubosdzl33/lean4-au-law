@@ -1,0 +1,42 @@
+{
+  "updated_at_utc": "2026-12-16T07:29:00.425866+00:00",
+  "jobs_sha256": "b2c59e0a4f989c26c32e4628f4d2a30cc21975265c6b0fc9f42f583a2b58ab27",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-66",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b0f59e97a304d20e7a00e973b09496def64a473bab2d14fff57f322401a8d1fb"
+    },
+    {
+      "name": "fair-work-67-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7a709fbf8266776a7f8ff998d69d2d1ebad79d244b086cf0d94d1b5b5ddf404d"
+    },
+    {
+      "name": "fair-work-67-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8fff886b6450f42ae2da01f3c03b21fb5ec916828c78d9e3e67dde14743a2927"
+    },
+    {
+      "name": "fair-work-68",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n"
+    },
+    {
+      "name": "fair-work-69-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9a3a23266361f054c01a93817d0373139f1f9b919c1c25fa1c6ccad84279d542"
+    },
+    {
+      "name": "fair-work-69-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9cfffcd84fba0272ea189f9244b702d64fe20d2526470dd63654ed9cec4bd782"
+    },
+    {
+      "name": "fair-work-70",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: formula must reference every declared input; unused inputs: ['responsibility_for_care']\n"
+    }
+  ]
+}

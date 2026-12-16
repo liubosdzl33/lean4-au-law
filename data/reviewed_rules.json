@@ -58313,6 +58313,508 @@
       "excerpt_sha256": "8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (6)"
+    },
+    {
+      "id": "fair_work_s66_state_entitlement_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Act does not exclude State or Territory flexible-work entitlements to the extent they are more beneficial.",
+      "boolean_inputs": [
+        "state_or_territory_law",
+        "employee_flexible_entitlement",
+        "more_beneficial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state_or_territory_law"
+          },
+          {
+            "var": "employee_flexible_entitlement"
+          },
+          {
+            "var": "more_beneficial"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66",
+      "provision_key": "v3:c9e5966499dff0b3b3debe1ba5e92109372a5026256c2ea2019ba8b52650bda7",
+      "extractor_version": 5,
+      "excerpt_sha256": "cef5be952c492a3da602f442ee1616f0d95c158c5c4bf34ab55b40bc7574f0c9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 66 State and Territory laws that are not excluded"
+    },
+    {
+      "id": "fair_work_s66a_casual_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Division 4A applies in relation to a casual employee.",
+      "boolean_inputs": [
+        "casual"
+      ],
+      "formula": {
+        "var": "casual"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66A",
+      "provision_key": "v3:e36e81c3781d79279d8e445ebb2eff5c48e9a8fe7c369006660319fe2734805b",
+      "extractor_version": 5,
+      "excerpt_sha256": "f45517faf44b45b4a6268881b1b8cdc8c63725f5e96d441ccedae19d13221730",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision A — Application of Division / section 66A Division applies to casual employees etc. / subsection (1)"
+    },
+    {
+      "id": "fair_work_s66a_excluded_from_full_or_part_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "References to full-time or part-time employment exclude employment for a specified period, task or season.",
+      "boolean_inputs": [
+        "specified_period",
+        "specified_task",
+        "specified_season"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specified_period"
+          },
+          {
+            "var": "specified_task"
+          },
+          {
+            "var": "specified_season"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66A",
+      "provision_key": "v3:e36e81c3781d79279d8e445ebb2eff5c48e9a8fe7c369006660319fe2734805b",
+      "extractor_version": 5,
+      "excerpt_sha256": "f45517faf44b45b4a6268881b1b8cdc8c63725f5e96d441ccedae19d13221730",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision A — Application of Division / section 66A Division applies to casual employees etc. / subsection (2)"
+    },
+    {
+      "id": "fair_work_s67_service_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary service threshold is 12 months. The relevant date and exceptions are separate.",
+      "unit": "months",
+      "value": 12,
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (1)"
+    },
+    {
+      "id": "fair_work_s67_service_rule_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The service rules in subsections 1 and 2 exclude unpaid pre-adoption and unpaid no safe job leave.",
+      "boolean_inputs": [
+        "unpaid_pre_adoption",
+        "unpaid_no_safe_job"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "unpaid_pre_adoption"
+            }
+          },
+          {
+            "not": {
+              "var": "unpaid_no_safe_job"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (1)"
+    },
+    {
+      "id": "fair_work_s67_converted_casual_counts",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsection 1, regular casual periods count as continuous service after a Division 4A change.",
+      "boolean_inputs": [
+        "changed_under_division_4a",
+        "regular_casual_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "changed_under_division_4a"
+          },
+          {
+            "var": "regular_casual_period"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (1A)"
+    },
+    {
+      "id": "fair_work_s67_noncasual_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For non-casual employees, 12 months of continuous service must be completed immediately before the applicable date.",
+      "boolean_inputs": [
+        "noncasual",
+        "completed_or_will_complete_12_months_continuous_at_date"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual"
+          },
+          {
+            "var": "completed_or_will_complete_12_months_continuous_at_date"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (1)"
+    },
+    {
+      "id": "fair_work_s67_casual_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The casual route requires regular casual employment at the applicable date, a sequence spanning 12 months and the but-for expectation.",
+      "boolean_inputs": [
+        "casual",
+        "regular_casual_at_date",
+        "sequence_at_least_12_months",
+        "but_for_reasonable_expectation_regular_systematic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "regular_casual_at_date"
+          },
+          {
+            "var": "sequence_at_least_12_months"
+          },
+          {
+            "var": "but_for_reasonable_expectation_regular_systematic"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (2)"
+    },
+    {
+      "id": "fair_work_s67_expected_birth_date",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use the expected birth date for birth-related leave starting before birth or unpaid special parental leave. Otherwise use the leave start date.",
+      "boolean_inputs": [
+        "birth_related_starting_before_birth",
+        "unpaid_special_parental"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "birth_related_starting_before_birth"
+          },
+          {
+            "var": "unpaid_special_parental"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (3)"
+    },
+    {
+      "id": "fair_work_s67_birth_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Birth-related leave includes unpaid parental leave associated with birth and unpaid special parental leave.",
+      "boolean_inputs": [
+        "unpaid_parental_associated_birth",
+        "unpaid_special_parental"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unpaid_parental_associated_birth"
+          },
+          {
+            "var": "unpaid_special_parental"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (4)"
+    },
+    {
+      "id": "fair_work_s67_adoption_related",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Adoption-related leave includes unpaid parental leave associated with placement and unpaid pre-adoption leave.",
+      "boolean_inputs": [
+        "unpaid_parental_associated_placement",
+        "unpaid_pre_adoption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unpaid_parental_associated_placement"
+          },
+          {
+            "var": "unpaid_pre_adoption"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (5)"
+    },
+    {
+      "id": "fair_work_s68_age_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The child must be under 16 at the day or expected day of placement.",
+      "unit": "years",
+      "value": 16,
+      "source_key": "fair-work-act-2009",
+      "provision": "68",
+      "provision_key": "v3:b259f758ba9a4b34389b1fb191e425239ce412800381441f70bc810b65c000a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 68 General rule for adoption ‑ related leave—child must be under 16 etc."
+    },
+    {
+      "id": "fair_work_s68_cohabitation_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A continuous period of six months or more living with the employee fails paragraph b.",
+      "unit": "months",
+      "value": 6,
+      "source_key": "fair-work-act-2009",
+      "provision": "68",
+      "provision_key": "v3:b259f758ba9a4b34389b1fb191e425239ce412800381441f70bc810b65c000a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 68 General rule for adoption ‑ related leave—child must be under 16 etc."
+    },
+    {
+      "id": "fair_work_s68_adoption_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All three conditions are necessary. The relationship exclusion disregards the adoption itself and includes a spouse or de facto partner.",
+      "boolean_inputs": [
+        "under_16",
+        "no_six_months_continuous",
+        "not_existing_child_of_employee_or_partner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under_16"
+          },
+          {
+            "var": "no_six_months_continuous"
+          },
+          {
+            "var": "not_existing_child_of_employee_or_partner"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "68",
+      "provision_key": "v3:b259f758ba9a4b34389b1fb191e425239ce412800381441f70bc810b65c000a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 68 General rule for adoption ‑ related leave—child must be under 16 etc."
+    },
+    {
+      "id": "fair_work_s69_continue_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On transfer, a period of Division leave already started when first employment ends may continue for the rest of that period.",
+      "boolean_inputs": [
+        "transfer",
+        "leave_started_when_first_employment_ends"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "leave_started_when_first_employment_ends"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "69",
+      "provision_key": "v3:abbb23742918b5e0297f3678f2fbaa3e142464e7f1a7bd19756255c76561051c",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 69 Transfer of employment situations in which employee is entitled to continue on leave etc. / subsection (1)"
+    },
+    {
+      "id": "fair_work_s69_steps_carried_over",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A required or permitted step already taken with the first employer is taken to have been taken with the second.",
+      "boolean_inputs": [
+        "transfer",
+        "step_required_or_permitted_for_leave",
+        "step_already_taken_in_relation_to_first"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "step_required_or_permitted_for_leave"
+          },
+          {
+            "var": "step_already_taken_in_relation_to_first"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "69",
+      "provision_key": "v3:abbb23742918b5e0297f3678f2fbaa3e142464e7f1a7bd19756255c76561051c",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 69 Transfer of employment situations in which employee is entitled to continue on leave etc. / subsection (2)"
+    },
+    {
+      "id": "fair_work_s70_leave_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Section 70 states 12 months of unpaid parental leave, subject to other provisions of the Division.",
+      "unit": "months",
+      "value": 12,
+      "source_key": "fair-work-act-2009",
+      "provision": "70",
+      "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+      "extractor_version": 5,
+      "excerpt_sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave"
+    },
+    {
+      "id": "fair_work_s70_birth_association",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Birth must be of a child of the employee or the employee’s spouse or de facto partner.",
+      "boolean_inputs": [
+        "birth_of_employee_child",
+        "birth_of_spouse_or_de_facto_child"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "birth_of_employee_child"
+          },
+          {
+            "var": "birth_of_spouse_or_de_facto_child"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "70",
+      "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+      "extractor_version": 5,
+      "excerpt_sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave"
+    },
+    {
+      "id": "fair_work_s70_adoption_association",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Placement with the employee for adoption is the alternative association.",
+      "boolean_inputs": [
+        "placement_with_employee_for_adoption"
+      ],
+      "formula": {
+        "var": "placement_with_employee_for_adoption"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "70",
+      "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+      "extractor_version": 5,
+      "excerpt_sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave"
+    },
+    {
+      "id": "fair_work_s70_entitlement_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Association with birth or adoption and responsibility for care are both required. Other provisions may affect entitlement.",
+      "boolean_inputs": [
+        "associated_birth_or_placement",
+        "has_or_will_have_care_responsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "associated_birth_or_placement"
+          },
+          {
+            "var": "has_or_will_have_care_responsibility"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "70",
+      "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+      "extractor_version": 5,
+      "excerpt_sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave"
+    },
+    {
+      "id": "fair_work_s67_placement_travel_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The day travel starts counts only for travel reasonably necessary to take custody for adoption. The earlier of qualifying travel and first custody is the day of placement.",
+      "boolean_inputs": [
+        "reasonably_necessary_to_take_custody"
+      ],
+      "formula": {
+        "var": "reasonably_necessary_to_take_custody"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "67",
+      "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+      "extractor_version": 5,
+      "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (6)"
     }
   ]
 }

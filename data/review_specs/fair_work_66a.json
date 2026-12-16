@@ -1,0 +1,70 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "66A",
+  "provision_key": "v3:e36e81c3781d79279d8e445ebb2eff5c48e9a8fe7c369006660319fe2734805b",
+  "provision_sha256": "f45517faf44b45b4a6268881b1b8cdc8c63725f5e96d441ccedae19d13221730",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "66A": {
+      "start": 0,
+      "end": 340,
+      "sha256": "f45517faf44b45b4a6268881b1b8cdc8c63725f5e96d441ccedae19d13221730"
+    },
+    "66A(1)": {
+      "start": 46,
+      "end": 124,
+      "sha256": "f882e28f76a9564240dd44f37a9ce926d4d773d32a8fb5a72ff2af6a2005824b"
+    },
+    "66A(2)": {
+      "start": 125,
+      "end": 340,
+      "sha256": "76f73d729df22e521ecd86ab6b4ed70a8f337d1850eefe40ec304b396f7897d3"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s66a_casual_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "casual"
+      ],
+      "formula": {
+        "var": "casual"
+      },
+      "review_note": "Division 4A applies in relation to a casual employee.",
+      "passage_ids": [
+        "66A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s66a_excluded_from_full_or_part_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specified_period",
+        "specified_task",
+        "specified_season"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specified_period"
+          },
+          {
+            "var": "specified_task"
+          },
+          {
+            "var": "specified_season"
+          }
+        ]
+      },
+      "review_note": "References to full-time or part-time employment exclude employment for a specified period, task or season.",
+      "passage_ids": [
+        "66A(2)"
+      ]
+    }
+  ]
+}

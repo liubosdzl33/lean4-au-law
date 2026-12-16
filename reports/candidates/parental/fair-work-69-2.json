@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:28:53.083209+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "69",
+  "provision_key": "v3:abbb23742918b5e0297f3678f2fbaa3e142464e7f1a7bd19756255c76561051c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 69 Transfer of employment situations in which employee is entitled to continue on leave etc.",
+  "extractor_version": 5,
+  "provision_sha256": "4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f",
+  "focus": "2",
+  "focus_span": {
+    "start": 387,
+    "end": 884,
+    "sha256": "544d206e38d447a99324af79ade7e22311129e0965ec564306aff00822482fcc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether steps taken with the first employer carry over.",
+  "usage": {
+    "elapsed_ms": 1880.1,
+    "prompt_tokens": 393,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 125221657
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1880.1,
+        "prompt_tokens": 393,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 125221657
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "steps_carry_over",
+    "meaning": "true means the employee is taken to have taken the step in relation to the second employer",
+    "inputs": [
+      "transfer_of_employment",
+      "step_taken_first_employer"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "transfer_of_employment",
+          "value": true
+        },
+        {
+          "input": "step_taken_first_employer",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the specific nature of the step taken",
+      "does not model the requirement or permission of a provision of this Division",
+      "does not model the exact step (e.g., complying with a notice or evidence requirement)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "transfer_of_employment"
+      },
+      {
+        "var": "step_taken_first_employer"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 465,
+    "end": 645,
+    "sha256": "32f62eb4b268434cc85b4e3a11e06dd9dd1a41dde1be6fdc354bb401b4f5fc94"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

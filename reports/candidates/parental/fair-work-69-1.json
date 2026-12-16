@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:28:50.061848+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "69",
+  "provision_key": "v3:abbb23742918b5e0297f3678f2fbaa3e142464e7f1a7bd19756255c76561051c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 69 Transfer of employment situations in which employee is entitled to continue on leave etc.",
+  "extractor_version": 5,
+  "provision_sha256": "4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f",
+  "focus": "1",
+  "focus_span": {
+    "start": 93,
+    "end": 387,
+    "sha256": "49cf966614f29b8c2c4e8a20afa02d4ee75cfe0aadd0368b90f9776563eab4cb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether leave may continue on transfer of employment.",
+  "usage": {
+    "elapsed_ms": 1735.13,
+    "prompt_tokens": 346,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 124629636
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1735.13,
+        "prompt_tokens": 346,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 124629636
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "leave_continues_on_transfer",
+    "meaning": "true means the employee is entitled to continue on leave after transfer of employment",
+    "inputs": [
+      "transfer_of_employment",
+      "leave_already_started"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "transfer_of_employment",
+          "value": true
+        },
+        {
+          "input": "leave_already_started",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the specific type of leave",
+      "does not model the nature of the transfer of employment",
+      "does not model the relationship between the first employer and the new employer"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "transfer_of_employment"
+      },
+      {
+        "var": "leave_already_started"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 307,
+    "end": 386,
+    "sha256": "b01b9a7e68ec41b130467778fc1c019c68ed38c597875e2e074a84b18945aa0b"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-16T07:29:44.443296+00:00",
+  "jobs_sha256": "3896e569de328437d20449a53130c09522696aa444dad58e77ed2db92e14acbd",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-68-age",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: unknown or repeated input, or non-Boolean literal\n"
+    },
+    {
+      "name": "fair-work-70-care",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4583deec4ac78176d39b75f3f9aac202c73a83636e7fa0a34f9f8e11391f3046"
+    }
+  ]
+}

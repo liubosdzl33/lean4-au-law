@@ -1,0 +1,78 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "69",
+  "provision_key": "v3:abbb23742918b5e0297f3678f2fbaa3e142464e7f1a7bd19756255c76561051c",
+  "provision_sha256": "4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "69": {
+      "start": 0,
+      "end": 884,
+      "sha256": "4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f"
+    },
+    "69(1)": {
+      "start": 93,
+      "end": 386,
+      "sha256": "e19739ca0050dbdf85e1e81539618e91b3b04dfdd838a8b036264842ccba4e67"
+    },
+    "69(2)": {
+      "start": 387,
+      "end": 884,
+      "sha256": "544d206e38d447a99324af79ade7e22311129e0965ec564306aff00822482fcc"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s69_continue_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "transfer",
+        "leave_started_when_first_employment_ends"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "leave_started_when_first_employment_ends"
+          }
+        ]
+      },
+      "review_note": "On transfer, a period of Division leave already started when first employment ends may continue for the rest of that period.",
+      "passage_ids": [
+        "69(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s69_steps_carried_over",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "transfer",
+        "step_required_or_permitted_for_leave",
+        "step_already_taken_in_relation_to_first"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "step_required_or_permitted_for_leave"
+          },
+          {
+            "var": "step_already_taken_in_relation_to_first"
+          }
+        ]
+      },
+      "review_note": "A required or permitted step already taken with the first employer is taken to have been taken with the second.",
+      "passage_ids": [
+        "69(2)"
+      ]
+    }
+  ]
+}

@@ -35,6 +35,24 @@ def digest(text: str) -> str:
     return sha256(text.encode()).hexdigest()
 
 
+def validate_passage(label: str, span: dict, provision: str, text: str) -> None:
+    """Validate either a complete provision or a labelled passage."""
+    whole = label == provision
+    if (not isinstance(label, str)
+            or not (whole or re.fullmatch(re.escape(provision) + r"(?:\([A-Za-z0-9]+\))+", label))
+            or not isinstance(span, dict) or set(span) != {"start", "end", "sha256"}):
+        raise ValueError(f"invalid passage label or fields: {label}")
+    start, end = span["start"], span["end"]
+    if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text)
+            or digest(text[start:end]) != span["sha256"]):
+        raise ValueError(f"passage does not match source: {label}")
+    if whole:
+        if start != 0 or end != len(text):
+            raise ValueError(f"whole provision passage must cover all text: {label}")
+    elif not text[start:end].startswith("(" + label.rsplit("(", 1)[1]):
+        raise ValueError(f"passage does not match source: {label}")
+
+
 def prepare(spec: dict, ledger: dict, evidence: dict, manifest: dict, manifest_name: str) -> tuple[dict, dict]:
     """Return updated copies after verifying every source binding."""
     if set(spec) != {"source_key", "version_id", "source_sha256", "provision", "provision_key",
@@ -57,14 +75,7 @@ def prepare(spec: dict, ledger: dict, evidence: dict, manifest: dict, manifest_n
     if not isinstance(passages, dict) or not passages:
         raise ValueError("review requires passage bindings")
     for label, span in passages.items():
-        if (not isinstance(label, str) or not re.fullmatch(re.escape(spec["provision"]) + r"(?:\([A-Za-z0-9]+\))+", label)
-                or set(span) != {"start", "end", "sha256"}):
-            raise ValueError(f"invalid passage label or fields: {label}")
-        start, end = span["start"], span["end"]
-        if (type(start) is not int or type(end) is not int or not 0 <= start < end <= len(text)
-                or digest(text[start:end]) != span["sha256"]
-                or not text[start:end].startswith("(" + label.rsplit("(", 1)[1])):
-            raise ValueError(f"passage does not match source: {label}")
+        validate_passage(label, span, spec["provision"], text)
     # Work on copies so validation failures leave the caller's state unchanged.
     ledger = json.loads(json.dumps(ledger))
     evidence = json.loads(json.dumps(evidence))

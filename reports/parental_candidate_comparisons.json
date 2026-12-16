@@ -1,0 +1,358 @@
+{
+  "method": "Source comparison with explicit interpretations and source-bound reference formulas.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/parental/fair-work-66.json",
+      "candidate_sha256": "b0f59e97a304d20e7a00e973b09496def64a473bab2d14fff57f322401a8d1fb",
+      "reviewed_rules": {
+        "fair_work_s66_state_entitlement_preserved": "4ed77fc7d0ae6a4d0935c9d95c9b282466250aa3f370f8f2232a6dc2a6f79a00"
+      },
+      "reference_formula": {
+        "var": "fair_work_s66_state_entitlement_preserved"
+      },
+      "reference_variables": [
+        "fair_work_s66_state_entitlement_preserved"
+      ],
+      "findings": "The draft tests benefit alone. The preservation rule also concerns State or Territory flexible-work entitlements.",
+      "assumptions": "The candidate benefit input is read independently of the legal source and subject matter.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "entitlements_more_beneficial": true
+          },
+          "reviewed_inputs": {
+            "state_or_territory_law": true,
+            "employee_flexible_entitlement": true,
+            "more_beneficial": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "entitlements_more_beneficial": true
+          },
+          "reviewed_inputs": {
+            "state_or_territory_law": false,
+            "employee_flexible_entitlement": true,
+            "more_beneficial": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "entitlements_more_beneficial": true
+          },
+          "reviewed_inputs": {
+            "state_or_territory_law": true,
+            "employee_flexible_entitlement": false,
+            "more_beneficial": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/parental/fair-work-67-2.json",
+      "candidate_sha256": "7a709fbf8266776a7f8ff998d69d2d1ebad79d244b086cf0d94d1b5b5ddf404d",
+      "reviewed_rules": {
+        "fair_work_s67_casual_service": "1eee84ec68bd8d3d72b0459728a47414479648386360af96a3dbc90fe8ac1a2a"
+      },
+      "reference_formula": {
+        "var": "fair_work_s67_casual_service"
+      },
+      "reference_variables": [
+        "fair_work_s67_casual_service"
+      ],
+      "findings": "The draft does not explicitly require regular casual status at the applicable date or a reasonable expectation of regular and systematic employment.",
+      "assumptions": "The candidate 12-month input means the required sequence; the but-for input is read as a reasonable expectation of continuing employment absent birth or placement.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "service_complete_12_months": true,
+            "but_for_childbirth_or_placement": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "regular_casual_at_date": true,
+            "sequence_at_least_12_months": true,
+            "but_for_reasonable_expectation_regular_systematic": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "service_complete_12_months": true,
+            "but_for_childbirth_or_placement": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "regular_casual_at_date": false,
+            "sequence_at_least_12_months": true,
+            "but_for_reasonable_expectation_regular_systematic": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "service_complete_12_months": true,
+            "but_for_childbirth_or_placement": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "regular_casual_at_date": true,
+            "sequence_at_least_12_months": true,
+            "but_for_reasonable_expectation_regular_systematic": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/parental/fair-work-67-3.json",
+      "candidate_sha256": "8fff886b6450f42ae2da01f3c03b21fb5ec916828c78d9e3e67dde14743a2927",
+      "reviewed_rules": {
+        "fair_work_s67_expected_birth_date": "2bd6d0ced4dc18fea7e2468e8ed502e970a4aa957cabaa9eafa564f9360677ae"
+      },
+      "reference_formula": {
+        "var": "fair_work_s67_expected_birth_date"
+      },
+      "reference_variables": [
+        "fair_work_s67_expected_birth_date"
+      ],
+      "findings": "The draft requires both leave categories. Either selects the expected birth date.",
+      "assumptions": "Inputs classify the leave as stated in 67(3)(a).",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related_starting_before_birth": true,
+            "leave_is_unpaid_special_parental_leave": false
+          },
+          "reviewed_inputs": {
+            "birth_related_starting_before_birth": true,
+            "unpaid_special_parental": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related_starting_before_birth": false,
+            "leave_is_unpaid_special_parental_leave": true
+          },
+          "reviewed_inputs": {
+            "birth_related_starting_before_birth": false,
+            "unpaid_special_parental": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related_starting_before_birth": false,
+            "leave_is_unpaid_special_parental_leave": false
+          },
+          "reviewed_inputs": {
+            "birth_related_starting_before_birth": false,
+            "unpaid_special_parental": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related_starting_before_birth": true,
+            "leave_is_unpaid_special_parental_leave": true
+          },
+          "reviewed_inputs": {
+            "birth_related_starting_before_birth": true,
+            "unpaid_special_parental": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/parental/fair-work-68-age-line.json",
+      "candidate_sha256": "fadb657d66b1d23d5eeebc2df7e01cf566a6b0f3fdeb3320687df7a029519388",
+      "reviewed_rules": {
+        "fair_work_s68_adoption_conditions": "5ba07c33a245fbb38b1e01bc9696b0d895b64391a49c53c47c061653216226c8"
+      },
+      "reference_formula": {
+        "var": "fair_work_s68_adoption_conditions"
+      },
+      "reference_variables": [
+        "fair_work_s68_adoption_conditions"
+      ],
+      "findings": "The draft covers only the age condition. It is not a complete section 68 test.",
+      "assumptions": "The other two child conditions are assumed satisfied for this isolated age comparison.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "age_under_16_at_placement": false
+          },
+          "reviewed_inputs": {
+            "under_16": false,
+            "no_six_months_continuous": true,
+            "not_existing_child_of_employee_or_partner": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "age_under_16_at_placement": true
+          },
+          "reviewed_inputs": {
+            "under_16": true,
+            "no_six_months_continuous": true,
+            "not_existing_child_of_employee_or_partner": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/parental/fair-work-69-1.json",
+      "candidate_sha256": "9a3a23266361f054c01a93817d0373139f1f9b919c1c25fa1c6ccad84279d542",
+      "reviewed_rules": {
+        "fair_work_s69_continue_leave": "8cf434509335d5a1bae7d256f896867ad7501355f499d73fa290fccfd4c7180d"
+      },
+      "reference_formula": {
+        "var": "fair_work_s69_continue_leave"
+      },
+      "reference_variables": [
+        "fair_work_s69_continue_leave"
+      ],
+      "findings": "The draft agrees if leave already started means it had started when the first employment ended.",
+      "assumptions": "The leave is under this Division and the timing input is read at the end of first employment.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "transfer_of_employment": true,
+            "leave_already_started": true
+          },
+          "reviewed_inputs": {
+            "transfer": true,
+            "leave_started_when_first_employment_ends": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "transfer_of_employment": true,
+            "leave_already_started": false
+          },
+          "reviewed_inputs": {
+            "transfer": true,
+            "leave_started_when_first_employment_ends": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "transfer_of_employment": false,
+            "leave_already_started": true
+          },
+          "reviewed_inputs": {
+            "transfer": false,
+            "leave_started_when_first_employment_ends": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/parental/fair-work-69-2.json",
+      "candidate_sha256": "9cfffcd84fba0272ea189f9244b702d64fe20d2526470dd63654ed9cec4bd782",
+      "reviewed_rules": {
+        "fair_work_s69_steps_carried_over": "27a26f98dbef0a6a42afc1090ca027211a3d9ab321a57ebfd82ed8dc1e172496"
+      },
+      "reference_formula": {
+        "var": "fair_work_s69_steps_carried_over"
+      },
+      "reference_variables": [
+        "fair_work_s69_steps_carried_over"
+      ],
+      "findings": "The draft omits whether the step is required or permitted in relation to taking leave.",
+      "assumptions": "The first-employer input means the step was already taken in relation to that employer.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "transfer_of_employment": true,
+            "step_taken_first_employer": true
+          },
+          "reviewed_inputs": {
+            "transfer": true,
+            "step_required_or_permitted_for_leave": false,
+            "step_already_taken_in_relation_to_first": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "transfer_of_employment": true,
+            "step_taken_first_employer": true
+          },
+          "reviewed_inputs": {
+            "transfer": true,
+            "step_required_or_permitted_for_leave": true,
+            "step_already_taken_in_relation_to_first": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/parental/fair-work-70-care.json",
+      "candidate_sha256": "4583deec4ac78176d39b75f3f9aac202c73a83636e7fa0a34f9f8e11391f3046",
+      "reviewed_rules": {
+        "fair_work_s70_entitlement_conditions": "1ef45821709d616f588bec0bae8a2f4bc687e85d8de0e38cf8e927763d6d283f"
+      },
+      "reference_formula": {
+        "var": "fair_work_s70_entitlement_conditions"
+      },
+      "reference_variables": [
+        "fair_work_s70_entitlement_conditions"
+      ],
+      "findings": "The draft covers care responsibility only. Section 70 also requires association with birth or adoption placement.",
+      "assumptions": "Care means has or will have responsibility. Association is supplied separately.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "has_care_responsibility": true
+          },
+          "reviewed_inputs": {
+            "associated_birth_or_placement": false,
+            "has_or_will_have_care_responsibility": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "has_care_responsibility": true
+          },
+          "reviewed_inputs": {
+            "associated_birth_or_placement": true,
+            "has_or_will_have_care_responsibility": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ]
+}

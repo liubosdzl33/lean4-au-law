@@ -28347,6 +28347,357 @@ theorem fair_work_s65c_contravention_prohibited_depends_on_contravenes_term_of_s
 theorem fair_work_s65c_contravention_prohibited_rejecting_assignment :
     fair_work_s65c_contravention_prohibited false false = false := rfl
 
+/- Reviewed on 2026-12-16. The Act does not exclude State or Territory flexible-work entitlements to the extent they are more beneficial.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 66 State and Territory laws that are not excluded.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cef5be952c492a3da602f442ee1616f0d95c158c5c4bf34ab55b40bc7574f0c9. -/
+def fair_work_s66_state_entitlement_preserved (state_or_territory_law employee_flexible_entitlement more_beneficial : Bool) : Bool :=
+  (state_or_territory_law && employee_flexible_entitlement && more_beneficial)
+theorem fair_work_s66_state_entitlement_preserved_satisfying_assignment :
+    fair_work_s66_state_entitlement_preserved true true true = true := rfl
+theorem fair_work_s66_state_entitlement_preserved_depends_on_state_or_territory_law :
+    (fair_work_s66_state_entitlement_preserved false true true = false) ∧
+      fair_work_s66_state_entitlement_preserved true true true = true := by constructor <;> rfl
+theorem fair_work_s66_state_entitlement_preserved_depends_on_employee_flexible_entitlement :
+    (fair_work_s66_state_entitlement_preserved true false true = false) ∧
+      fair_work_s66_state_entitlement_preserved true true true = true := by constructor <;> rfl
+theorem fair_work_s66_state_entitlement_preserved_depends_on_more_beneficial :
+    (fair_work_s66_state_entitlement_preserved true true false = false) ∧
+      fair_work_s66_state_entitlement_preserved true true true = true := by constructor <;> rfl
+theorem fair_work_s66_state_entitlement_preserved_rejecting_assignment :
+    fair_work_s66_state_entitlement_preserved false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Division 4A applies in relation to a casual employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision A — Application of Division / section 66A Division applies to casual employees etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f45517faf44b45b4a6268881b1b8cdc8c63725f5e96d441ccedae19d13221730. -/
+def fair_work_s66a_casual_scope (casual : Bool) : Bool :=
+  casual
+theorem fair_work_s66a_casual_scope_satisfying_assignment :
+    fair_work_s66a_casual_scope true = true := rfl
+theorem fair_work_s66a_casual_scope_depends_on_casual :
+    (fair_work_s66a_casual_scope false = false) ∧
+      fair_work_s66a_casual_scope true = true := by constructor <;> rfl
+theorem fair_work_s66a_casual_scope_rejecting_assignment :
+    fair_work_s66a_casual_scope false = false := rfl
+
+/- Reviewed on 2026-12-16. References to full-time or part-time employment exclude employment for a specified period, task or season.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision A — Application of Division / section 66A Division applies to casual employees etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f45517faf44b45b4a6268881b1b8cdc8c63725f5e96d441ccedae19d13221730. -/
+def fair_work_s66a_excluded_from_full_or_part_time (specified_period specified_task specified_season : Bool) : Bool :=
+  (specified_period || specified_task || specified_season)
+theorem fair_work_s66a_excluded_from_full_or_part_time_satisfying_assignment :
+    fair_work_s66a_excluded_from_full_or_part_time false false true = true := rfl
+theorem fair_work_s66a_excluded_from_full_or_part_time_depends_on_specified_period :
+    (fair_work_s66a_excluded_from_full_or_part_time false false false = false) ∧
+      fair_work_s66a_excluded_from_full_or_part_time true false false = true := by constructor <;> rfl
+theorem fair_work_s66a_excluded_from_full_or_part_time_depends_on_specified_task :
+    (fair_work_s66a_excluded_from_full_or_part_time false false false = false) ∧
+      fair_work_s66a_excluded_from_full_or_part_time false true false = true := by constructor <;> rfl
+theorem fair_work_s66a_excluded_from_full_or_part_time_depends_on_specified_season :
+    (fair_work_s66a_excluded_from_full_or_part_time false false false = false) ∧
+      fair_work_s66a_excluded_from_full_or_part_time false false true = true := by constructor <;> rfl
+theorem fair_work_s66a_excluded_from_full_or_part_time_rejecting_assignment :
+    fair_work_s66a_excluded_from_full_or_part_time false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The ordinary service threshold is 12 months. The relevant date and exceptions are separate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+/-- The source amount is expressed in months. -/
+def fair_work_s67_service_months : Nat := 12
+theorem fair_work_s67_service_months_equals_12 : fair_work_s67_service_months = 12 := rfl
+
+/- Reviewed on 2026-12-16. The service rules in subsections 1 and 2 exclude unpaid pre-adoption and unpaid no safe job leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+def fair_work_s67_service_rule_applies (unpaid_pre_adoption unpaid_no_safe_job : Bool) : Bool :=
+  ((!unpaid_pre_adoption) && (!unpaid_no_safe_job))
+theorem fair_work_s67_service_rule_applies_satisfying_assignment :
+    fair_work_s67_service_rule_applies false false = true := rfl
+theorem fair_work_s67_service_rule_applies_depends_on_unpaid_pre_adoption :
+    (fair_work_s67_service_rule_applies false false = true) ∧
+      fair_work_s67_service_rule_applies true false = false := by constructor <;> rfl
+theorem fair_work_s67_service_rule_applies_depends_on_unpaid_no_safe_job :
+    (fair_work_s67_service_rule_applies false false = true) ∧
+      fair_work_s67_service_rule_applies false true = false := by constructor <;> rfl
+theorem fair_work_s67_service_rule_applies_rejecting_assignment :
+    fair_work_s67_service_rule_applies false true = false := rfl
+
+/- Reviewed on 2026-12-16. For subsection 1, regular casual periods count as continuous service after a Division 4A change.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+def fair_work_s67_converted_casual_counts (changed_under_division_4a regular_casual_period : Bool) : Bool :=
+  (changed_under_division_4a && regular_casual_period)
+theorem fair_work_s67_converted_casual_counts_satisfying_assignment :
+    fair_work_s67_converted_casual_counts true true = true := rfl
+theorem fair_work_s67_converted_casual_counts_depends_on_changed_under_division_4a :
+    (fair_work_s67_converted_casual_counts false true = false) ∧
+      fair_work_s67_converted_casual_counts true true = true := by constructor <;> rfl
+theorem fair_work_s67_converted_casual_counts_depends_on_regular_casual_period :
+    (fair_work_s67_converted_casual_counts true false = false) ∧
+      fair_work_s67_converted_casual_counts true true = true := by constructor <;> rfl
+theorem fair_work_s67_converted_casual_counts_rejecting_assignment :
+    fair_work_s67_converted_casual_counts false false = false := rfl
+
+/- Reviewed on 2026-12-16. For non-casual employees, 12 months of continuous service must be completed immediately before the applicable date.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+def fair_work_s67_noncasual_service (noncasual completed_or_will_complete_12_months_continuous_at_date : Bool) : Bool :=
+  (noncasual && completed_or_will_complete_12_months_continuous_at_date)
+theorem fair_work_s67_noncasual_service_satisfying_assignment :
+    fair_work_s67_noncasual_service true true = true := rfl
+theorem fair_work_s67_noncasual_service_depends_on_noncasual :
+    (fair_work_s67_noncasual_service false true = false) ∧
+      fair_work_s67_noncasual_service true true = true := by constructor <;> rfl
+theorem fair_work_s67_noncasual_service_depends_on_completed_or_will_complete_12_months_continuous_at_date :
+    (fair_work_s67_noncasual_service true false = false) ∧
+      fair_work_s67_noncasual_service true true = true := by constructor <;> rfl
+theorem fair_work_s67_noncasual_service_rejecting_assignment :
+    fair_work_s67_noncasual_service false false = false := rfl
+
+/- Reviewed on 2026-12-16. The casual route requires regular casual employment at the applicable date, a sequence spanning 12 months and the but-for expectation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+def fair_work_s67_casual_service (casual regular_casual_at_date sequence_at_least_12_months but_for_reasonable_expectation_regular_systematic : Bool) : Bool :=
+  (casual && regular_casual_at_date && sequence_at_least_12_months && but_for_reasonable_expectation_regular_systematic)
+theorem fair_work_s67_casual_service_satisfying_assignment :
+    fair_work_s67_casual_service true true true true = true := rfl
+theorem fair_work_s67_casual_service_depends_on_casual :
+    (fair_work_s67_casual_service false true true true = false) ∧
+      fair_work_s67_casual_service true true true true = true := by constructor <;> rfl
+theorem fair_work_s67_casual_service_depends_on_regular_casual_at_date :
+    (fair_work_s67_casual_service true false true true = false) ∧
+      fair_work_s67_casual_service true true true true = true := by constructor <;> rfl
+theorem fair_work_s67_casual_service_depends_on_sequence_at_least_12_months :
+    (fair_work_s67_casual_service true true false true = false) ∧
+      fair_work_s67_casual_service true true true true = true := by constructor <;> rfl
+theorem fair_work_s67_casual_service_depends_on_but_for_reasonable_expectation_regular_systematic :
+    (fair_work_s67_casual_service true true true false = false) ∧
+      fair_work_s67_casual_service true true true true = true := by constructor <;> rfl
+theorem fair_work_s67_casual_service_rejecting_assignment :
+    fair_work_s67_casual_service false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Use the expected birth date for birth-related leave starting before birth or unpaid special parental leave. Otherwise use the leave start date.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+def fair_work_s67_expected_birth_date (birth_related_starting_before_birth unpaid_special_parental : Bool) : Bool :=
+  (birth_related_starting_before_birth || unpaid_special_parental)
+theorem fair_work_s67_expected_birth_date_satisfying_assignment :
+    fair_work_s67_expected_birth_date false true = true := rfl
+theorem fair_work_s67_expected_birth_date_depends_on_birth_related_starting_before_birth :
+    (fair_work_s67_expected_birth_date false false = false) ∧
+      fair_work_s67_expected_birth_date true false = true := by constructor <;> rfl
+theorem fair_work_s67_expected_birth_date_depends_on_unpaid_special_parental :
+    (fair_work_s67_expected_birth_date false false = false) ∧
+      fair_work_s67_expected_birth_date false true = true := by constructor <;> rfl
+theorem fair_work_s67_expected_birth_date_rejecting_assignment :
+    fair_work_s67_expected_birth_date false false = false := rfl
+
+/- Reviewed on 2026-12-16. Birth-related leave includes unpaid parental leave associated with birth and unpaid special parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+def fair_work_s67_birth_related (unpaid_parental_associated_birth unpaid_special_parental : Bool) : Bool :=
+  (unpaid_parental_associated_birth || unpaid_special_parental)
+theorem fair_work_s67_birth_related_satisfying_assignment :
+    fair_work_s67_birth_related false true = true := rfl
+theorem fair_work_s67_birth_related_depends_on_unpaid_parental_associated_birth :
+    (fair_work_s67_birth_related false false = false) ∧
+      fair_work_s67_birth_related true false = true := by constructor <;> rfl
+theorem fair_work_s67_birth_related_depends_on_unpaid_special_parental :
+    (fair_work_s67_birth_related false false = false) ∧
+      fair_work_s67_birth_related false true = true := by constructor <;> rfl
+theorem fair_work_s67_birth_related_rejecting_assignment :
+    fair_work_s67_birth_related false false = false := rfl
+
+/- Reviewed on 2026-12-16. Adoption-related leave includes unpaid parental leave associated with placement and unpaid pre-adoption leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+def fair_work_s67_adoption_related (unpaid_parental_associated_placement unpaid_pre_adoption : Bool) : Bool :=
+  (unpaid_parental_associated_placement || unpaid_pre_adoption)
+theorem fair_work_s67_adoption_related_satisfying_assignment :
+    fair_work_s67_adoption_related false true = true := rfl
+theorem fair_work_s67_adoption_related_depends_on_unpaid_parental_associated_placement :
+    (fair_work_s67_adoption_related false false = false) ∧
+      fair_work_s67_adoption_related true false = true := by constructor <;> rfl
+theorem fair_work_s67_adoption_related_depends_on_unpaid_pre_adoption :
+    (fair_work_s67_adoption_related false false = false) ∧
+      fair_work_s67_adoption_related false true = true := by constructor <;> rfl
+theorem fair_work_s67_adoption_related_rejecting_assignment :
+    fair_work_s67_adoption_related false false = false := rfl
+
+/- Reviewed on 2026-12-16. The child must be under 16 at the day or expected day of placement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 68 General rule for adoption ‑ related leave—child must be under 16 etc..
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d. -/
+/-- The source amount is expressed in years. -/
+def fair_work_s68_age_years : Nat := 16
+theorem fair_work_s68_age_years_equals_16 : fair_work_s68_age_years = 16 := rfl
+
+/- Reviewed on 2026-12-16. A continuous period of six months or more living with the employee fails paragraph b.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 68 General rule for adoption ‑ related leave—child must be under 16 etc..
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d. -/
+/-- The source amount is expressed in months. -/
+def fair_work_s68_cohabitation_months : Nat := 6
+theorem fair_work_s68_cohabitation_months_equals_6 : fair_work_s68_cohabitation_months = 6 := rfl
+
+/- Reviewed on 2026-12-16. All three conditions are necessary. The relationship exclusion disregards the adoption itself and includes a spouse or de facto partner.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 68 General rule for adoption ‑ related leave—child must be under 16 etc..
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d. -/
+def fair_work_s68_adoption_conditions (under_16 no_six_months_continuous not_existing_child_of_employee_or_partner : Bool) : Bool :=
+  (under_16 && no_six_months_continuous && not_existing_child_of_employee_or_partner)
+theorem fair_work_s68_adoption_conditions_satisfying_assignment :
+    fair_work_s68_adoption_conditions true true true = true := rfl
+theorem fair_work_s68_adoption_conditions_depends_on_under_16 :
+    (fair_work_s68_adoption_conditions false true true = false) ∧
+      fair_work_s68_adoption_conditions true true true = true := by constructor <;> rfl
+theorem fair_work_s68_adoption_conditions_depends_on_no_six_months_continuous :
+    (fair_work_s68_adoption_conditions true false true = false) ∧
+      fair_work_s68_adoption_conditions true true true = true := by constructor <;> rfl
+theorem fair_work_s68_adoption_conditions_depends_on_not_existing_child_of_employee_or_partner :
+    (fair_work_s68_adoption_conditions true true false = false) ∧
+      fair_work_s68_adoption_conditions true true true = true := by constructor <;> rfl
+theorem fair_work_s68_adoption_conditions_rejecting_assignment :
+    fair_work_s68_adoption_conditions false false false = false := rfl
+
+/- Reviewed on 2026-12-16. On transfer, a period of Division leave already started when first employment ends may continue for the rest of that period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 69 Transfer of employment situations in which employee is entitled to continue on leave etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f. -/
+def fair_work_s69_continue_leave (transfer leave_started_when_first_employment_ends : Bool) : Bool :=
+  (transfer && leave_started_when_first_employment_ends)
+theorem fair_work_s69_continue_leave_satisfying_assignment :
+    fair_work_s69_continue_leave true true = true := rfl
+theorem fair_work_s69_continue_leave_depends_on_transfer :
+    (fair_work_s69_continue_leave false true = false) ∧
+      fair_work_s69_continue_leave true true = true := by constructor <;> rfl
+theorem fair_work_s69_continue_leave_depends_on_leave_started_when_first_employment_ends :
+    (fair_work_s69_continue_leave true false = false) ∧
+      fair_work_s69_continue_leave true true = true := by constructor <;> rfl
+theorem fair_work_s69_continue_leave_rejecting_assignment :
+    fair_work_s69_continue_leave false false = false := rfl
+
+/- Reviewed on 2026-12-16. A required or permitted step already taken with the first employer is taken to have been taken with the second.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 69 Transfer of employment situations in which employee is entitled to continue on leave etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f. -/
+def fair_work_s69_steps_carried_over (transfer step_required_or_permitted_for_leave step_already_taken_in_relation_to_first : Bool) : Bool :=
+  (transfer && step_required_or_permitted_for_leave && step_already_taken_in_relation_to_first)
+theorem fair_work_s69_steps_carried_over_satisfying_assignment :
+    fair_work_s69_steps_carried_over true true true = true := rfl
+theorem fair_work_s69_steps_carried_over_depends_on_transfer :
+    (fair_work_s69_steps_carried_over false true true = false) ∧
+      fair_work_s69_steps_carried_over true true true = true := by constructor <;> rfl
+theorem fair_work_s69_steps_carried_over_depends_on_step_required_or_permitted_for_leave :
+    (fair_work_s69_steps_carried_over true false true = false) ∧
+      fair_work_s69_steps_carried_over true true true = true := by constructor <;> rfl
+theorem fair_work_s69_steps_carried_over_depends_on_step_already_taken_in_relation_to_first :
+    (fair_work_s69_steps_carried_over true true false = false) ∧
+      fair_work_s69_steps_carried_over true true true = true := by constructor <;> rfl
+theorem fair_work_s69_steps_carried_over_rejecting_assignment :
+    fair_work_s69_steps_carried_over false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 70 states 12 months of unpaid parental leave, subject to other provisions of the Division.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a. -/
+/-- The source amount is expressed in months. -/
+def fair_work_s70_leave_months : Nat := 12
+theorem fair_work_s70_leave_months_equals_12 : fair_work_s70_leave_months = 12 := rfl
+
+/- Reviewed on 2026-12-16. Birth must be of a child of the employee or the employee’s spouse or de facto partner.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a. -/
+def fair_work_s70_birth_association (birth_of_employee_child birth_of_spouse_or_de_facto_child : Bool) : Bool :=
+  (birth_of_employee_child || birth_of_spouse_or_de_facto_child)
+theorem fair_work_s70_birth_association_satisfying_assignment :
+    fair_work_s70_birth_association false true = true := rfl
+theorem fair_work_s70_birth_association_depends_on_birth_of_employee_child :
+    (fair_work_s70_birth_association false false = false) ∧
+      fair_work_s70_birth_association true false = true := by constructor <;> rfl
+theorem fair_work_s70_birth_association_depends_on_birth_of_spouse_or_de_facto_child :
+    (fair_work_s70_birth_association false false = false) ∧
+      fair_work_s70_birth_association false true = true := by constructor <;> rfl
+theorem fair_work_s70_birth_association_rejecting_assignment :
+    fair_work_s70_birth_association false false = false := rfl
+
+/- Reviewed on 2026-12-16. Placement with the employee for adoption is the alternative association.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a. -/
+def fair_work_s70_adoption_association (placement_with_employee_for_adoption : Bool) : Bool :=
+  placement_with_employee_for_adoption
+theorem fair_work_s70_adoption_association_satisfying_assignment :
+    fair_work_s70_adoption_association true = true := rfl
+theorem fair_work_s70_adoption_association_depends_on_placement_with_employee_for_adoption :
+    (fair_work_s70_adoption_association false = false) ∧
+      fair_work_s70_adoption_association true = true := by constructor <;> rfl
+theorem fair_work_s70_adoption_association_rejecting_assignment :
+    fair_work_s70_adoption_association false = false := rfl
+
+/- Reviewed on 2026-12-16. Association with birth or adoption and responsibility for care are both required. Other provisions may affect entitlement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a. -/
+def fair_work_s70_entitlement_conditions (associated_birth_or_placement has_or_will_have_care_responsibility : Bool) : Bool :=
+  (associated_birth_or_placement && has_or_will_have_care_responsibility)
+theorem fair_work_s70_entitlement_conditions_satisfying_assignment :
+    fair_work_s70_entitlement_conditions true true = true := rfl
+theorem fair_work_s70_entitlement_conditions_depends_on_associated_birth_or_placement :
+    (fair_work_s70_entitlement_conditions false true = false) ∧
+      fair_work_s70_entitlement_conditions true true = true := by constructor <;> rfl
+theorem fair_work_s70_entitlement_conditions_depends_on_has_or_will_have_care_responsibility :
+    (fair_work_s70_entitlement_conditions true false = false) ∧
+      fair_work_s70_entitlement_conditions true true = true := by constructor <;> rfl
+theorem fair_work_s70_entitlement_conditions_rejecting_assignment :
+    fair_work_s70_entitlement_conditions false false = false := rfl
+
+/- Reviewed on 2026-12-16. The day travel starts counts only for travel reasonably necessary to take custody for adoption. The earlier of qualifying travel and first custody is the day of placement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078. -/
+def fair_work_s67_placement_travel_eligible (reasonably_necessary_to_take_custody : Bool) : Bool :=
+  reasonably_necessary_to_take_custody
+theorem fair_work_s67_placement_travel_eligible_satisfying_assignment :
+    fair_work_s67_placement_travel_eligible true = true := rfl
+theorem fair_work_s67_placement_travel_eligible_depends_on_reasonably_necessary_to_take_custody :
+    (fair_work_s67_placement_travel_eligible false = false) ∧
+      fair_work_s67_placement_travel_eligible true = true := by constructor <;> rfl
+theorem fair_work_s67_placement_travel_eligible_rejecting_assignment :
+    fair_work_s67_placement_travel_eligible false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -42406,6 +42757,210 @@ theorem fair_work_s65c_contravention_prohibited_input_assignments_are_distinct :
 theorem fair_work_s65c_contravention_prohibited_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fair_work_s65c_contravention_prohibited_truth_table_true_count : booleanTrueCount fair_work_s65c_contravention_prohibited_truth_table = 1 := by decide
 theorem fair_work_s65c_contravention_prohibited_truth_table_false_count : booleanFalseCount fair_work_s65c_contravention_prohibited_truth_table = 3 := by decide
+
+def fair_work_s66_state_entitlement_preserved_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [state_or_territory_law, employee_flexible_entitlement, more_beneficial] =>
+        fair_work_s66_state_entitlement_preserved state_or_territory_law employee_flexible_entitlement more_beneficial
+    | _ => false)
+theorem fair_work_s66_state_entitlement_preserved_truth_table_row_count : fair_work_s66_state_entitlement_preserved_truth_table.length = 8 := by simp [fair_work_s66_state_entitlement_preserved_truth_table, booleanAssignments_length]
+theorem fair_work_s66_state_entitlement_preserved_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s66_state_entitlement_preserved_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s66_state_entitlement_preserved_truth_table_true_count : booleanTrueCount fair_work_s66_state_entitlement_preserved_truth_table = 1 := by decide
+theorem fair_work_s66_state_entitlement_preserved_truth_table_false_count : booleanFalseCount fair_work_s66_state_entitlement_preserved_truth_table = 7 := by decide
+
+def fair_work_s66a_casual_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [casual] =>
+        fair_work_s66a_casual_scope casual
+    | _ => false)
+theorem fair_work_s66a_casual_scope_truth_table_row_count : fair_work_s66a_casual_scope_truth_table.length = 2 := by simp [fair_work_s66a_casual_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s66a_casual_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s66a_casual_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s66a_casual_scope_truth_table_true_count : booleanTrueCount fair_work_s66a_casual_scope_truth_table = 1 := by decide
+theorem fair_work_s66a_casual_scope_truth_table_false_count : booleanFalseCount fair_work_s66a_casual_scope_truth_table = 1 := by decide
+
+def fair_work_s66a_excluded_from_full_or_part_time_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specified_period, specified_task, specified_season] =>
+        fair_work_s66a_excluded_from_full_or_part_time specified_period specified_task specified_season
+    | _ => false)
+theorem fair_work_s66a_excluded_from_full_or_part_time_truth_table_row_count : fair_work_s66a_excluded_from_full_or_part_time_truth_table.length = 8 := by simp [fair_work_s66a_excluded_from_full_or_part_time_truth_table, booleanAssignments_length]
+theorem fair_work_s66a_excluded_from_full_or_part_time_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s66a_excluded_from_full_or_part_time_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s66a_excluded_from_full_or_part_time_truth_table_true_count : booleanTrueCount fair_work_s66a_excluded_from_full_or_part_time_truth_table = 7 := by decide
+theorem fair_work_s66a_excluded_from_full_or_part_time_truth_table_false_count : booleanFalseCount fair_work_s66a_excluded_from_full_or_part_time_truth_table = 1 := by decide
+
+def fair_work_s67_service_rule_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unpaid_pre_adoption, unpaid_no_safe_job] =>
+        fair_work_s67_service_rule_applies unpaid_pre_adoption unpaid_no_safe_job
+    | _ => false)
+theorem fair_work_s67_service_rule_applies_truth_table_row_count : fair_work_s67_service_rule_applies_truth_table.length = 4 := by simp [fair_work_s67_service_rule_applies_truth_table, booleanAssignments_length]
+theorem fair_work_s67_service_rule_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s67_service_rule_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s67_service_rule_applies_truth_table_true_count : booleanTrueCount fair_work_s67_service_rule_applies_truth_table = 1 := by decide
+theorem fair_work_s67_service_rule_applies_truth_table_false_count : booleanFalseCount fair_work_s67_service_rule_applies_truth_table = 3 := by decide
+
+def fair_work_s67_converted_casual_counts_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [changed_under_division_4a, regular_casual_period] =>
+        fair_work_s67_converted_casual_counts changed_under_division_4a regular_casual_period
+    | _ => false)
+theorem fair_work_s67_converted_casual_counts_truth_table_row_count : fair_work_s67_converted_casual_counts_truth_table.length = 4 := by simp [fair_work_s67_converted_casual_counts_truth_table, booleanAssignments_length]
+theorem fair_work_s67_converted_casual_counts_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s67_converted_casual_counts_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s67_converted_casual_counts_truth_table_true_count : booleanTrueCount fair_work_s67_converted_casual_counts_truth_table = 1 := by decide
+theorem fair_work_s67_converted_casual_counts_truth_table_false_count : booleanFalseCount fair_work_s67_converted_casual_counts_truth_table = 3 := by decide
+
+def fair_work_s67_noncasual_service_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noncasual, completed_or_will_complete_12_months_continuous_at_date] =>
+        fair_work_s67_noncasual_service noncasual completed_or_will_complete_12_months_continuous_at_date
+    | _ => false)
+theorem fair_work_s67_noncasual_service_truth_table_row_count : fair_work_s67_noncasual_service_truth_table.length = 4 := by simp [fair_work_s67_noncasual_service_truth_table, booleanAssignments_length]
+theorem fair_work_s67_noncasual_service_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s67_noncasual_service_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s67_noncasual_service_truth_table_true_count : booleanTrueCount fair_work_s67_noncasual_service_truth_table = 1 := by decide
+theorem fair_work_s67_noncasual_service_truth_table_false_count : booleanFalseCount fair_work_s67_noncasual_service_truth_table = 3 := by decide
+
+def fair_work_s67_casual_service_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [casual, regular_casual_at_date, sequence_at_least_12_months, but_for_reasonable_expectation_regular_systematic] =>
+        fair_work_s67_casual_service casual regular_casual_at_date sequence_at_least_12_months but_for_reasonable_expectation_regular_systematic
+    | _ => false)
+theorem fair_work_s67_casual_service_truth_table_row_count : fair_work_s67_casual_service_truth_table.length = 16 := by simp [fair_work_s67_casual_service_truth_table, booleanAssignments_length]
+theorem fair_work_s67_casual_service_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s67_casual_service_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s67_casual_service_truth_table_true_count : booleanTrueCount fair_work_s67_casual_service_truth_table = 1 := by decide
+theorem fair_work_s67_casual_service_truth_table_false_count : booleanFalseCount fair_work_s67_casual_service_truth_table = 15 := by decide
+
+def fair_work_s67_expected_birth_date_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [birth_related_starting_before_birth, unpaid_special_parental] =>
+        fair_work_s67_expected_birth_date birth_related_starting_before_birth unpaid_special_parental
+    | _ => false)
+theorem fair_work_s67_expected_birth_date_truth_table_row_count : fair_work_s67_expected_birth_date_truth_table.length = 4 := by simp [fair_work_s67_expected_birth_date_truth_table, booleanAssignments_length]
+theorem fair_work_s67_expected_birth_date_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s67_expected_birth_date_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s67_expected_birth_date_truth_table_true_count : booleanTrueCount fair_work_s67_expected_birth_date_truth_table = 3 := by decide
+theorem fair_work_s67_expected_birth_date_truth_table_false_count : booleanFalseCount fair_work_s67_expected_birth_date_truth_table = 1 := by decide
+
+def fair_work_s67_birth_related_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unpaid_parental_associated_birth, unpaid_special_parental] =>
+        fair_work_s67_birth_related unpaid_parental_associated_birth unpaid_special_parental
+    | _ => false)
+theorem fair_work_s67_birth_related_truth_table_row_count : fair_work_s67_birth_related_truth_table.length = 4 := by simp [fair_work_s67_birth_related_truth_table, booleanAssignments_length]
+theorem fair_work_s67_birth_related_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s67_birth_related_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s67_birth_related_truth_table_true_count : booleanTrueCount fair_work_s67_birth_related_truth_table = 3 := by decide
+theorem fair_work_s67_birth_related_truth_table_false_count : booleanFalseCount fair_work_s67_birth_related_truth_table = 1 := by decide
+
+def fair_work_s67_adoption_related_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unpaid_parental_associated_placement, unpaid_pre_adoption] =>
+        fair_work_s67_adoption_related unpaid_parental_associated_placement unpaid_pre_adoption
+    | _ => false)
+theorem fair_work_s67_adoption_related_truth_table_row_count : fair_work_s67_adoption_related_truth_table.length = 4 := by simp [fair_work_s67_adoption_related_truth_table, booleanAssignments_length]
+theorem fair_work_s67_adoption_related_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s67_adoption_related_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s67_adoption_related_truth_table_true_count : booleanTrueCount fair_work_s67_adoption_related_truth_table = 3 := by decide
+theorem fair_work_s67_adoption_related_truth_table_false_count : booleanFalseCount fair_work_s67_adoption_related_truth_table = 1 := by decide
+
+def fair_work_s68_adoption_conditions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [under_16, no_six_months_continuous, not_existing_child_of_employee_or_partner] =>
+        fair_work_s68_adoption_conditions under_16 no_six_months_continuous not_existing_child_of_employee_or_partner
+    | _ => false)
+theorem fair_work_s68_adoption_conditions_truth_table_row_count : fair_work_s68_adoption_conditions_truth_table.length = 8 := by simp [fair_work_s68_adoption_conditions_truth_table, booleanAssignments_length]
+theorem fair_work_s68_adoption_conditions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s68_adoption_conditions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s68_adoption_conditions_truth_table_true_count : booleanTrueCount fair_work_s68_adoption_conditions_truth_table = 1 := by decide
+theorem fair_work_s68_adoption_conditions_truth_table_false_count : booleanFalseCount fair_work_s68_adoption_conditions_truth_table = 7 := by decide
+
+def fair_work_s69_continue_leave_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transfer, leave_started_when_first_employment_ends] =>
+        fair_work_s69_continue_leave transfer leave_started_when_first_employment_ends
+    | _ => false)
+theorem fair_work_s69_continue_leave_truth_table_row_count : fair_work_s69_continue_leave_truth_table.length = 4 := by simp [fair_work_s69_continue_leave_truth_table, booleanAssignments_length]
+theorem fair_work_s69_continue_leave_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s69_continue_leave_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s69_continue_leave_truth_table_true_count : booleanTrueCount fair_work_s69_continue_leave_truth_table = 1 := by decide
+theorem fair_work_s69_continue_leave_truth_table_false_count : booleanFalseCount fair_work_s69_continue_leave_truth_table = 3 := by decide
+
+def fair_work_s69_steps_carried_over_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [transfer, step_required_or_permitted_for_leave, step_already_taken_in_relation_to_first] =>
+        fair_work_s69_steps_carried_over transfer step_required_or_permitted_for_leave step_already_taken_in_relation_to_first
+    | _ => false)
+theorem fair_work_s69_steps_carried_over_truth_table_row_count : fair_work_s69_steps_carried_over_truth_table.length = 8 := by simp [fair_work_s69_steps_carried_over_truth_table, booleanAssignments_length]
+theorem fair_work_s69_steps_carried_over_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s69_steps_carried_over_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s69_steps_carried_over_truth_table_true_count : booleanTrueCount fair_work_s69_steps_carried_over_truth_table = 1 := by decide
+theorem fair_work_s69_steps_carried_over_truth_table_false_count : booleanFalseCount fair_work_s69_steps_carried_over_truth_table = 7 := by decide
+
+def fair_work_s70_birth_association_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [birth_of_employee_child, birth_of_spouse_or_de_facto_child] =>
+        fair_work_s70_birth_association birth_of_employee_child birth_of_spouse_or_de_facto_child
+    | _ => false)
+theorem fair_work_s70_birth_association_truth_table_row_count : fair_work_s70_birth_association_truth_table.length = 4 := by simp [fair_work_s70_birth_association_truth_table, booleanAssignments_length]
+theorem fair_work_s70_birth_association_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s70_birth_association_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s70_birth_association_truth_table_true_count : booleanTrueCount fair_work_s70_birth_association_truth_table = 3 := by decide
+theorem fair_work_s70_birth_association_truth_table_false_count : booleanFalseCount fair_work_s70_birth_association_truth_table = 1 := by decide
+
+def fair_work_s70_adoption_association_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [placement_with_employee_for_adoption] =>
+        fair_work_s70_adoption_association placement_with_employee_for_adoption
+    | _ => false)
+theorem fair_work_s70_adoption_association_truth_table_row_count : fair_work_s70_adoption_association_truth_table.length = 2 := by simp [fair_work_s70_adoption_association_truth_table, booleanAssignments_length]
+theorem fair_work_s70_adoption_association_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s70_adoption_association_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s70_adoption_association_truth_table_true_count : booleanTrueCount fair_work_s70_adoption_association_truth_table = 1 := by decide
+theorem fair_work_s70_adoption_association_truth_table_false_count : booleanFalseCount fair_work_s70_adoption_association_truth_table = 1 := by decide
+
+def fair_work_s70_entitlement_conditions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [associated_birth_or_placement, has_or_will_have_care_responsibility] =>
+        fair_work_s70_entitlement_conditions associated_birth_or_placement has_or_will_have_care_responsibility
+    | _ => false)
+theorem fair_work_s70_entitlement_conditions_truth_table_row_count : fair_work_s70_entitlement_conditions_truth_table.length = 4 := by simp [fair_work_s70_entitlement_conditions_truth_table, booleanAssignments_length]
+theorem fair_work_s70_entitlement_conditions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s70_entitlement_conditions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s70_entitlement_conditions_truth_table_true_count : booleanTrueCount fair_work_s70_entitlement_conditions_truth_table = 1 := by decide
+theorem fair_work_s70_entitlement_conditions_truth_table_false_count : booleanFalseCount fair_work_s70_entitlement_conditions_truth_table = 3 := by decide
+
+def fair_work_s67_placement_travel_eligible_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonably_necessary_to_take_custody] =>
+        fair_work_s67_placement_travel_eligible reasonably_necessary_to_take_custody
+    | _ => false)
+theorem fair_work_s67_placement_travel_eligible_truth_table_row_count : fair_work_s67_placement_travel_eligible_truth_table.length = 2 := by simp [fair_work_s67_placement_travel_eligible_truth_table, booleanAssignments_length]
+theorem fair_work_s67_placement_travel_eligible_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s67_placement_travel_eligible_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s67_placement_travel_eligible_truth_table_true_count : booleanTrueCount fair_work_s67_placement_travel_eligible_truth_table = 1 := by decide
+theorem fair_work_s67_placement_travel_eligible_truth_table_false_count : booleanFalseCount fair_work_s67_placement_travel_eligible_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

@@ -1,0 +1,101 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:28:39.374053+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "67",
+  "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service",
+  "extractor_version": 5,
+  "provision_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+  "focus": "3",
+  "focus_span": {
+    "start": 1471,
+    "end": 1833,
+    "sha256": "845fb56eda60a51f9f02c894e9e2bef3a88faba0789d4156c71f7d0a25e39490"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the expected birth date applies for the service test.",
+  "usage": {
+    "elapsed_ms": 1988.08,
+    "prompt_tokens": 409,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 194,
+    "load_duration_ns": 138436129
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1763.69,
+        "prompt_tokens": 390,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 126905657
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1988.08,
+        "prompt_tokens": 409,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 194,
+        "load_duration_ns": 138436129
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "expected_birth_date_applies_for_service_test",
+    "meaning": "true means the expected date of birth of the child is used for the service test",
+    "inputs": [
+      "leave_is_birth_related_starting_before_birth",
+      "leave_is_unpaid_special_parental_leave"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "leave_is_birth_related_starting_before_birth",
+          "value": true
+        },
+        {
+          "input": "leave_is_unpaid_special_parental_leave",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the exact calculation of service duration",
+      "does not model the definition of 'birth-related leave' or 'unpaid special parental leave'",
+      "does not model the interaction with other subsections of section 67"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "leave_is_birth_related_starting_before_birth"
+      },
+      {
+        "var": "leave_is_unpaid_special_parental_leave"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1672,
+    "end": 1715,
+    "sha256": "7ab663c0215fa655730329746127b47ce8918da77c4f4c7203d64d18384448e8"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

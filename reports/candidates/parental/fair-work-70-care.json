@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:29:44.429410+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "70",
+  "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 70 Entitlement to unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 479,
+    "sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employee meets the care responsibility condition in paragraph (b) of section 70.",
+  "usage": {
+    "elapsed_ms": 1678.48,
+    "prompt_tokens": 405,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 149,
+    "load_duration_ns": 133195906
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1678.48,
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 149,
+        "load_duration_ns": 133195906
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "care_responsibility_condition_met",
+    "meaning": "true means the employee has or will have a responsibility for the care of the child",
+    "inputs": [
+      "has_care_responsibility"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "has_care_responsibility",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L6",
+    "limitations": [
+      "does not model the definition of 'child' or 'care of the child'",
+      "does not model the relationship between the employee and the child",
+      "does not model the duration or nature of the care responsibility"
+    ]
+  },
+  "formula": {
+    "var": "has_care_responsibility"
+  },
+  "evidence_span": {
+    "start": 296,
+    "end": 373,
+    "sha256": "e765b8084c611022dbb6fbb1114e1c905692dbda7b91e56c98a45cce06720bbf"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

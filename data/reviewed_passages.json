@@ -2253,6 +2253,127 @@
               "sha256": "3e66bb1ad72c7f6561ccd188c90bfd15b18d5ae92b95a613f07763197d29558a"
             }
           }
+        },
+        "66": {
+          "provision_key": "v3:c9e5966499dff0b3b3debe1ba5e92109372a5026256c2ea2019ba8b52650bda7",
+          "text_sha256": "cef5be952c492a3da602f442ee1616f0d95c158c5c4bf34ab55b40bc7574f0c9",
+          "passages": {
+            "66": {
+              "start": 0,
+              "end": 327,
+              "sha256": "cef5be952c492a3da602f442ee1616f0d95c158c5c4bf34ab55b40bc7574f0c9"
+            }
+          }
+        },
+        "66A": {
+          "provision_key": "v3:e36e81c3781d79279d8e445ebb2eff5c48e9a8fe7c369006660319fe2734805b",
+          "text_sha256": "f45517faf44b45b4a6268881b1b8cdc8c63725f5e96d441ccedae19d13221730",
+          "passages": {
+            "66A": {
+              "start": 0,
+              "end": 340,
+              "sha256": "f45517faf44b45b4a6268881b1b8cdc8c63725f5e96d441ccedae19d13221730"
+            },
+            "66A(1)": {
+              "start": 46,
+              "end": 124,
+              "sha256": "f882e28f76a9564240dd44f37a9ce926d4d773d32a8fb5a72ff2af6a2005824b"
+            },
+            "66A(2)": {
+              "start": 125,
+              "end": 340,
+              "sha256": "76f73d729df22e521ecd86ab6b4ed70a8f337d1850eefe40ec304b396f7897d3"
+            }
+          }
+        },
+        "67": {
+          "provision_key": "v3:051a87d0debd8077b34c3a65c7fceabe0cb6a266e0117a577057a5a19a650e25",
+          "text_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
+          "passages": {
+            "67": {
+              "start": 0,
+              "end": 2680,
+              "sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078"
+            },
+            "67(1)": {
+              "start": 113,
+              "end": 444,
+              "sha256": "0fd257f847767b6d0aae918292baa89866e54bc2899299b72cc2c14930e22d18"
+            },
+            "67(1A)": {
+              "start": 445,
+              "end": 758,
+              "sha256": "44da49c35ebe398b13124a7d0b7e3267dc96321638206e2c2120c7f362d0f4b4"
+            },
+            "67(2)": {
+              "start": 759,
+              "end": 1470,
+              "sha256": "43d06e7ca9a4406df0eba3cf8303e97045238c96cc62dc664a5402b75c35b6ce"
+            },
+            "67(3)": {
+              "start": 1471,
+              "end": 1832,
+              "sha256": "a31fa9aacb7a808cb1776b6e3487e28fdd0a48c2f7917ca4a4c1af764c82a2f2"
+            },
+            "67(4)": {
+              "start": 1833,
+              "end": 2083,
+              "sha256": "c51618f95fd61003be7fe7ebe484235328f29dd2b81a92199a739623950241ce"
+            },
+            "67(5)": {
+              "start": 2084,
+              "end": 2344,
+              "sha256": "b0f032a6048580b3d09cb3f7afe4e6fa41925d72f83de4335524f96ccc44ea05"
+            },
+            "67(6)": {
+              "start": 2345,
+              "end": 2680,
+              "sha256": "57a94bf7b2ed5ec807bb1c96a53cebc5f98d5fa8fd6e2e9a65248b3cb3268354"
+            }
+          }
+        },
+        "68": {
+          "provision_key": "v3:b259f758ba9a4b34389b1fb191e425239ce412800381441f70bc810b65c000a7",
+          "text_sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d",
+          "passages": {
+            "68": {
+              "start": 0,
+              "end": 618,
+              "sha256": "2911e307d90765cefdc8aa405dbbd78067cafd82569d1f37adfb48e5fe6c7d0d"
+            }
+          }
+        },
+        "69": {
+          "provision_key": "v3:abbb23742918b5e0297f3678f2fbaa3e142464e7f1a7bd19756255c76561051c",
+          "text_sha256": "4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f",
+          "passages": {
+            "69": {
+              "start": 0,
+              "end": 884,
+              "sha256": "4c2b54b7506ca227452b6d1bb9c85fe2902808f3911c83eb8b407820c8c6308f"
+            },
+            "69(1)": {
+              "start": 93,
+              "end": 386,
+              "sha256": "e19739ca0050dbdf85e1e81539618e91b3b04dfdd838a8b036264842ccba4e67"
+            },
+            "69(2)": {
+              "start": 387,
+              "end": 884,
+              "sha256": "544d206e38d447a99324af79ade7e22311129e0965ec564306aff00822482fcc"
+            }
+          }
+        },
+        "70": {
+          "provision_key": "v3:53c82d15fb77bacb35ec63882cc2c4a5637c00f2f2c66c1c4fb85ef503a31424",
+          "text_sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a",
+          "passages": {
+            "70": {
+              "start": 0,
+              "end": 479,
+              "sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -2431,6 +2552,69 @@
         ],
         "fair_work_s65c_contravention_prohibited": [
           "65C(6)"
+        ],
+        "fair_work_s66_state_entitlement_preserved": [
+          "66"
+        ],
+        "fair_work_s66a_casual_scope": [
+          "66A(1)"
+        ],
+        "fair_work_s66a_excluded_from_full_or_part_time": [
+          "66A(2)"
+        ],
+        "fair_work_s67_service_months": [
+          "67(1)"
+        ],
+        "fair_work_s67_service_rule_applies": [
+          "67(1)"
+        ],
+        "fair_work_s67_converted_casual_counts": [
+          "67(1A)"
+        ],
+        "fair_work_s67_noncasual_service": [
+          "67(1)"
+        ],
+        "fair_work_s67_casual_service": [
+          "67(2)"
+        ],
+        "fair_work_s67_expected_birth_date": [
+          "67(3)"
+        ],
+        "fair_work_s67_birth_related": [
+          "67(4)"
+        ],
+        "fair_work_s67_adoption_related": [
+          "67(5)"
+        ],
+        "fair_work_s68_age_years": [
+          "68"
+        ],
+        "fair_work_s68_cohabitation_months": [
+          "68"
+        ],
+        "fair_work_s68_adoption_conditions": [
+          "68"
+        ],
+        "fair_work_s69_continue_leave": [
+          "69(1)"
+        ],
+        "fair_work_s69_steps_carried_over": [
+          "69(2)"
+        ],
+        "fair_work_s70_leave_months": [
+          "70"
+        ],
+        "fair_work_s70_birth_association": [
+          "70"
+        ],
+        "fair_work_s70_adoption_association": [
+          "70"
+        ],
+        "fair_work_s70_entitlement_conditions": [
+          "70"
+        ],
+        "fair_work_s67_placement_travel_eligible": [
+          "67(6)"
         ]
       }
     }

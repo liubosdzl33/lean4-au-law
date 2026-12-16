@@ -1,0 +1,116 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:08:17.841957+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions",
+  "extractor_version": 5,
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "focus": "def:sale by auction",
+  "focus_span": {
+    "start": 17382,
+    "end": 17574,
+    "sha256": "38d0ce9c4bd924729d17784cf835721c4315cf832f194211000e5754c1097077"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a supply of goods a sale by auction under this definition?",
+  "usage": {
+    "elapsed_ms": 2097.6,
+    "prompt_tokens": 280,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 205,
+    "load_duration_ns": 133216966
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2097.6,
+        "prompt_tokens": 280,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 133216966
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_sale_by_auction",
+    "meaning": "true means the supply of goods is conducted by an agent of the person, whether in person or by electronic means",
+    "inputs": [
+      "agent_of_person",
+      "conducted_by_agent",
+      "electronic_means_used"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "agent_of_person",
+          "value": true
+        },
+        {
+          "input": "conducted_by_agent",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "agent_of_person",
+          "value": true
+        },
+        {
+          "input": "electronic_means_used",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal definition of 'agent' or 'electronic means'",
+      "does not model the requirement that the sale must be by auction",
+      "does not model the context of 'supply of goods'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "agent_of_person"
+          },
+          {
+            "var": "conducted_by_agent"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "agent_of_person"
+          },
+          {
+            "var": "electronic_means_used"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 17382,
+    "end": 17574,
+    "sha256": "38d0ce9c4bd924729d17784cf835721c4315cf832f194211000e5754c1097077"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

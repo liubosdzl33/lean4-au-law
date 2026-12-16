@@ -1,0 +1,143 @@
+{
+  "updated_at_utc": "2026-12-16T11:20:40.953231+00:00",
+  "jobs_sha256": "aca2c01f08868725df90c7f7ff321e20ca4de368f2eee3f6bbc739f1f2ae65fe",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "competition-consumer-act-2010-def-authority-3080882c5d",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "0d36faa1a51de8072a851cb85b6601eca751898cb7299a3687bf9eb5231a4575"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-authority-of-the-commonwealth-d225add50b",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "756bfd92b448b7602030f26a7721c44ce586a4b2a033bdf9f7df4794aaf9b2f7"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-non-party-ff54790f32",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "609fca35d7f235574b3afaa4ac59a30e374fe4962ad2e565d9771d961012469c"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-regulator-101487bc71",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e96d97c5d55c69657fca67d5b9b4cbd8ac0c6bd47b6a08adfbe5664aec344553"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-publish-25345c25a5",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-responsible-minister-40f55c7a2e",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-termination-period-5d5bfe7e75",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-enforcement-proceeding-45b83c96b5",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-joint-liability-proceedings-7e9227a085",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-commonwealth-mandatory-standard-1a7015b5dd",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-inner-container-74718653a7",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-defective-goods-action-76e89892bb",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-business-or-professional-relationship-e933500c67",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-call-on-ce1106c965",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-commonwealth-minister-4a09f66806",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-unfair-cf245567ca",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-regulations-de903f361f",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-covering-c14e62812a",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-court-8538900e14",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-participant-306a52f42f",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-competition-and-consumer-act-13329dcbce",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-substantially-transformed-09b8856c00",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-asic-66e3e7479d",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-standard-form-contract-dde5aac68b",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-related-322d349e84",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-substantiation-notice-63d8caed8e",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-participate-1fd09322f8",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-safety-defect-b691248361",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-ban-period-a0c013d57a",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-article-02b70bd61d",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-free-item-383c307055",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-label-4d5ccddf31",
+      "status": "pending"
+    },
+    {
+      "name": "competition-consumer-act-2010-def-share-4450ba09bf",
+      "status": "pending"
+    }
+  ]
+}

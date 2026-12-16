@@ -1,0 +1,140 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:08:27.206838+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions",
+  "extractor_version": 5,
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "focus": "def:loan contract",
+  "focus_span": {
+    "start": 11472,
+    "end": 12276,
+    "sha256": "d5558c36f9ef1b5a6baddb090846f5453de599ef8ab4c0f206c5b713187d9268"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a contract providing credit to a consumer meet the definition of loan contract?",
+  "usage": {
+    "elapsed_ms": 3414.32,
+    "prompt_tokens": 429,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 310,
+    "load_duration_ns": 129951488
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3414.32,
+        "prompt_tokens": 429,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 310,
+        "load_duration_ns": 129951488
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_loan_contract",
+    "meaning": "true means the contract meets the definition of loan contract under section 2 of the Competition and Consumer Act 2010",
+    "inputs": [
+      "credit_provided",
+      "consumer_involved",
+      "business_course",
+      "one_or_more_occasions",
+      "payment_to_consumer",
+      "amount_satisfaction",
+      "terms_variation",
+      "obligation_deferred"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "credit_provided",
+          "value": true
+        },
+        {
+          "input": "consumer_involved",
+          "value": true
+        },
+        {
+          "input": "business_course",
+          "value": true
+        },
+        {
+          "input": "one_or_more_occasions",
+          "value": true
+        },
+        {
+          "input": "payment_to_consumer",
+          "value": true
+        },
+        {
+          "input": "amount_satisfaction",
+          "value": true
+        },
+        {
+          "input": "terms_variation",
+          "value": true
+        },
+        {
+          "input": "obligation_deferred",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal intent behind the definition",
+      "does not model the context of 'credit' or 'consumer' as defined elsewhere",
+      "does not model the implications of 'in the course of a business'",
+      "does not model the distinction between 'provides' and 'agrees to provide'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "credit_provided"
+      },
+      {
+        "var": "consumer_involved"
+      },
+      {
+        "var": "business_course"
+      },
+      {
+        "var": "one_or_more_occasions"
+      },
+      {
+        "var": "payment_to_consumer"
+      },
+      {
+        "var": "amount_satisfaction"
+      },
+      {
+        "var": "terms_variation"
+      },
+      {
+        "var": "obligation_deferred"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 11472,
+    "end": 11701,
+    "sha256": "c80d6fd1bbb294208bf850f0c99313e327221f5fea595cd485ac57ac5d2177a8"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

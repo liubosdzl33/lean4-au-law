@@ -78304,6 +78304,238 @@
       "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
       "reviewed_on": "2026-12-16",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (2)"
+    },
+    {
+      "id": "acl_def_serious_injury_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Treatment is medical or surgical by or under supervision of a medical practitioner or nurse. Excluded conditions and their recurrence or aggravation are supplied findings.",
+      "boolean_inputs": [
+        "acutePhysical",
+        "requiresQualifyingTreatment",
+        "excludedCondition",
+        "recurrenceOrAggravation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acutePhysical"
+          },
+          {
+            "var": "requiresQualifyingTreatment"
+          },
+          {
+            "not": {
+              "var": "excludedCondition"
+            }
+          },
+          {
+            "not": {
+              "var": "recurrenceOrAggravation"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_prior_negotiations_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The acquisition concerns goods by a consumer. Inducement or promotion is a supplied finding.",
+      "boolean_inputs": [
+        "withConsumer",
+        "byAnotherPerson",
+        "inBusiness",
+        "inducedOrPromoted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withConsumer"
+          },
+          {
+            "var": "byAnotherPerson"
+          },
+          {
+            "var": "inBusiness"
+          },
+          {
+            "var": "inducedOrPromoted"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_auction_sale_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agent may act in person or electronically.",
+      "boolean_inputs": [
+        "supplyOfGoods",
+        "saleByAuction",
+        "conductedByAgent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyOfGoods"
+          },
+          {
+            "var": "saleByAuction"
+          },
+          {
+            "var": "conductedByAgent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_loan_contract_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Providing or agreeing to provide credit is included in creditToConsumer. Each method represents the corresponding qualifying paragraph, including liability on the instrument.",
+      "boolean_inputs": [
+        "inBusiness",
+        "creditToConsumer",
+        "payConsumerOrDirected",
+        "applyAgainstDebt",
+        "varyPaymentTerms",
+        "deferPayment",
+        "takeNegotiableInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inBusiness"
+          },
+          {
+            "var": "creditToConsumer"
+          },
+          {
+            "or": [
+              {
+                "var": "payConsumerOrDirected"
+              },
+              {
+                "var": "applyAgainstDebt"
+              },
+              {
+                "var": "varyPaymentTerms"
+              },
+              {
+                "var": "deferPayment"
+              },
+              {
+                "var": "takeNegotiableInstrument"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_land_interest_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The context is land. The first ground includes a legal or equitable estate or interest. Share-based occupancy requires the qualifying incorporated company ownership or share purchase arrangement.",
+      "boolean_inputs": [
+        "legalOrEquitableEstateOrInterest",
+        "shareBasedOccupancy",
+        "rightPowerOrPrivilege"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "legalOrEquitableEstateOrInterest"
+          },
+          {
+            "var": "shareBasedOccupancy"
+          },
+          {
+            "var": "rightPowerOrPrivilege"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
+    },
+    {
+      "id": "acl_def_associate_regulator_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulator findings refer to the relevant application law. The other jurisdiction must be another State or Territory.",
+      "boolean_inputs": [
+        "commonwealthApplication",
+        "stateOrTerritoryApplication",
+        "stateRegulator",
+        "commission",
+        "otherJurisdictionRegulator"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "commonwealthApplication"
+              },
+              {
+                "var": "stateRegulator"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "stateOrTerritoryApplication"
+              },
+              {
+                "or": [
+                  {
+                    "var": "commission"
+                  },
+                  {
+                    "var": "otherJurisdictionRegulator"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "2",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "extractor_version": 5,
+      "excerpt_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1)"
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "updated_at_utc": "2026-12-16T11:08:46.112877+00:00",
+  "jobs_sha256": "ab56cb87beb02ebdd7cd821d2de3503d3fb0e2817f82e067b444ed1cd25c03ad",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-def-serious-injury",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 349, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 316, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: formula must reference every declared input; unused inputs: ['not_ailment', 'not_defect', 'not_disorder', 'not_morbid_condition', 'not_recurrence_or_aggravation']\n",
+      "failure_report": "reports/candidates/acl_definitions/acl-def-serious-injury.failure.json",
+      "failure_report_sha256": "d13780cd0d1836b7b4a074859ce5aa6c58d298a3c0b6e1bcc8030c8948ac9a5f"
+    },
+    {
+      "name": "acl-def-prior-negotiations",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "18da3bb2e2b4a171a8b315ec40244a1b6ac4c9bdd89e958da4f0844ffac850ca"
+    },
+    {
+      "name": "acl-def-auction-sale",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "889733ad6a291af0fa6f87acb02201bdeee845368d10967f4e55d6b68fb8be7a"
+    },
+    {
+      "name": "acl-def-loan-contract",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "31df5d908e33327b342e1125a489aab06977758302ad0d130ccf5129da850a81"
+    },
+    {
+      "name": "acl-def-land-interest",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d4b3364f345cf329f073b5b95fb1eb2ceb6c49775f6b3c87645e4aaf9848d284"
+    },
+    {
+      "name": "acl-def-associate-regulator",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 349, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 316, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/acl_definitions/acl-def-associate-regulator.failure.json",
+      "failure_report_sha256": "71877e09c4f8e9ebe2a72b2e217567e41714c113e1d5b87bfaa1d3ffc802ccbb"
+    }
+  ]
+}

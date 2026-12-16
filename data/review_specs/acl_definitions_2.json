@@ -1150,6 +1150,220 @@
       "passage_ids": [
         "2(2)"
       ]
+    },
+    {
+      "id": "acl_def_serious_injury_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "acutePhysical",
+        "requiresQualifyingTreatment",
+        "excludedCondition",
+        "recurrenceOrAggravation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acutePhysical"
+          },
+          {
+            "var": "requiresQualifyingTreatment"
+          },
+          {
+            "not": {
+              "var": "excludedCondition"
+            }
+          },
+          {
+            "not": {
+              "var": "recurrenceOrAggravation"
+            }
+          }
+        ]
+      },
+      "review_note": "Treatment is medical or surgical by or under supervision of a medical practitioner or nurse. Excluded conditions and their recurrence or aggravation are supplied findings.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_prior_negotiations_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "withConsumer",
+        "byAnotherPerson",
+        "inBusiness",
+        "inducedOrPromoted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withConsumer"
+          },
+          {
+            "var": "byAnotherPerson"
+          },
+          {
+            "var": "inBusiness"
+          },
+          {
+            "var": "inducedOrPromoted"
+          }
+        ]
+      },
+      "review_note": "The acquisition concerns goods by a consumer. Inducement or promotion is a supplied finding.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_auction_sale_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplyOfGoods",
+        "saleByAuction",
+        "conductedByAgent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyOfGoods"
+          },
+          {
+            "var": "saleByAuction"
+          },
+          {
+            "var": "conductedByAgent"
+          }
+        ]
+      },
+      "review_note": "An agent may act in person or electronically.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_loan_contract_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "inBusiness",
+        "creditToConsumer",
+        "payConsumerOrDirected",
+        "applyAgainstDebt",
+        "varyPaymentTerms",
+        "deferPayment",
+        "takeNegotiableInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inBusiness"
+          },
+          {
+            "var": "creditToConsumer"
+          },
+          {
+            "or": [
+              {
+                "var": "payConsumerOrDirected"
+              },
+              {
+                "var": "applyAgainstDebt"
+              },
+              {
+                "var": "varyPaymentTerms"
+              },
+              {
+                "var": "deferPayment"
+              },
+              {
+                "var": "takeNegotiableInstrument"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Providing or agreeing to provide credit is included in creditToConsumer. Each method represents the corresponding qualifying paragraph, including liability on the instrument.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_land_interest_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "legalOrEquitableEstateOrInterest",
+        "shareBasedOccupancy",
+        "rightPowerOrPrivilege"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "legalOrEquitableEstateOrInterest"
+          },
+          {
+            "var": "shareBasedOccupancy"
+          },
+          {
+            "var": "rightPowerOrPrivilege"
+          }
+        ]
+      },
+      "review_note": "The context is land. The first ground includes a legal or equitable estate or interest. Share-based occupancy requires the qualifying incorporated company ownership or share purchase arrangement.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_associate_regulator_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commonwealthApplication",
+        "stateOrTerritoryApplication",
+        "stateRegulator",
+        "commission",
+        "otherJurisdictionRegulator"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "commonwealthApplication"
+              },
+              {
+                "var": "stateRegulator"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "stateOrTerritoryApplication"
+              },
+              {
+                "or": [
+                  {
+                    "var": "commission"
+                  },
+                  {
+                    "var": "otherJurisdictionRegulator"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Regulator findings refer to the relevant application law. The other jurisdiction must be another State or Territory.",
+      "passage_ids": [
+        "2(1)"
+      ]
     }
   ]
 }

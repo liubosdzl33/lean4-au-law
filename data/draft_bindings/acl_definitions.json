@@ -1,0 +1,282 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acl_definitions/acl-def-prior-negotiations.json",
+      "reviewed_rule": "acl_def_prior_negotiations_scope",
+      "variables": [
+        "negotiations",
+        "arrangements",
+        "business",
+        "induced",
+        "promoted"
+      ],
+      "candidate_bindings": {
+        "negotiations_conducted_by_another_person": {
+          "var": "negotiations"
+        },
+        "arrangements_made_by_another_person": {
+          "var": "arrangements"
+        },
+        "induced_consumer_to_acquire_goods": {
+          "var": "induced"
+        },
+        "promoted_acquisition_of_goods": {
+          "var": "promoted"
+        }
+      },
+      "reviewed_bindings": {
+        "withConsumer": true,
+        "byAnotherPerson": {
+          "or": [
+            {
+              "var": "negotiations"
+            },
+            {
+              "var": "arrangements"
+            }
+          ]
+        },
+        "inBusiness": {
+          "var": "business"
+        },
+        "inducedOrPromoted": {
+          "or": [
+            {
+              "var": "induced"
+            },
+            {
+              "var": "promoted"
+            }
+          ]
+        }
+      },
+      "assumptions": "Scope is negotiations or arrangements with the consumer concerning goods. The named draft methods are by another person. Business context remains an independent finding."
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions/acl-def-auction-sale.json",
+      "reviewed_rule": "acl_def_auction_sale_scope",
+      "variables": [
+        "agent",
+        "conducted",
+        "electronic"
+      ],
+      "candidate_bindings": {
+        "agent_of_person": {
+          "var": "agent"
+        },
+        "conducted_by_agent": {
+          "var": "conducted"
+        },
+        "electronic_means_used": {
+          "var": "electronic"
+        }
+      },
+      "reviewed_bindings": {
+        "supplyOfGoods": true,
+        "saleByAuction": true,
+        "conductedByAgent": {
+          "and": [
+            {
+              "var": "agent"
+            },
+            {
+              "var": "conducted"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume a sale by auction of goods. The person must be the supplier’s agent and conduct the sale. Electronic means alone do not establish agency."
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions/acl-def-land-interest.json",
+      "reviewed_rule": "acl_def_land_interest_scope",
+      "variables": [
+        "estate",
+        "occupancy",
+        "right"
+      ],
+      "candidate_bindings": {
+        "legal_or_equitable_estate": {
+          "var": "estate"
+        },
+        "right_of_occupancy": {
+          "var": "occupancy"
+        },
+        "right_power_or_privilege": {
+          "var": "right"
+        }
+      },
+      "reviewed_bindings": {
+        "legalOrEquitableEstateOrInterest": {
+          "var": "estate"
+        },
+        "shareBasedOccupancy": {
+          "var": "occupancy"
+        },
+        "rightPowerOrPrivilege": {
+          "var": "right"
+        }
+      },
+      "assumptions": "The estate input includes legal or equitable interests. Occupancy is limited to the qualifying share-based right in relation to land."
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions/acl-def-loan-contract.json",
+      "reviewed_rule": "acl_def_loan_contract_scope",
+      "variables": [
+        "credit",
+        "consumer",
+        "business",
+        "pay",
+        "apply",
+        "vary",
+        "defer",
+        "instrument"
+      ],
+      "candidate_bindings": {
+        "credit_provided": {
+          "var": "credit"
+        },
+        "consumer_involved": {
+          "var": "consumer"
+        },
+        "business_course": {
+          "var": "business"
+        },
+        "one_or_more_occasions": true,
+        "payment_to_consumer": {
+          "var": "pay"
+        },
+        "amount_satisfaction": {
+          "var": "apply"
+        },
+        "terms_variation": {
+          "var": "vary"
+        },
+        "obligation_deferred": {
+          "var": "defer"
+        }
+      },
+      "reviewed_bindings": {
+        "inBusiness": {
+          "var": "business"
+        },
+        "creditToConsumer": {
+          "and": [
+            {
+              "var": "credit"
+            },
+            {
+              "var": "consumer"
+            }
+          ]
+        },
+        "payConsumerOrDirected": {
+          "var": "pay"
+        },
+        "applyAgainstDebt": {
+          "var": "apply"
+        },
+        "varyPaymentTerms": {
+          "var": "vary"
+        },
+        "deferPayment": {
+          "var": "defer"
+        },
+        "takeNegotiableInstrument": {
+          "var": "instrument"
+        }
+      },
+      "assumptions": "Credit and consumer refer to the qualifying contractual credit. Payment is limited to the consumer or their direction. Each method is a qualifying statutory method. At least one occasion is assumed."
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions_retry/acl-def-serious-injury.json",
+      "reviewed_rule": "acl_def_serious_injury_scope",
+      "variables": [
+        "treatment",
+        "practitioner",
+        "nurse",
+        "ailment",
+        "disorder",
+        "defect",
+        "morbid",
+        "recurrence"
+      ],
+      "candidate_bindings": {
+        "medical_or_surgical_treatment_required": {
+          "var": "treatment"
+        },
+        "treatment_by_medical_practitioner": {
+          "var": "practitioner"
+        },
+        "treatment_under_supervision_of_nurse": {
+          "var": "nurse"
+        },
+        "not_ailment": {
+          "not": {
+            "var": "ailment"
+          }
+        },
+        "not_disorder": {
+          "not": {
+            "var": "disorder"
+          }
+        },
+        "not_defect": {
+          "not": {
+            "var": "defect"
+          }
+        },
+        "not_morbid_condition": {
+          "not": {
+            "var": "morbid"
+          }
+        },
+        "not_recurrence_or_aggravation": {
+          "not": {
+            "var": "recurrence"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "acutePhysical": true,
+        "requiresQualifyingTreatment": {
+          "and": [
+            {
+              "var": "treatment"
+            },
+            {
+              "or": [
+                {
+                  "var": "practitioner"
+                },
+                {
+                  "var": "nurse"
+                }
+              ]
+            }
+          ]
+        },
+        "excludedCondition": {
+          "or": [
+            {
+              "var": "ailment"
+            },
+            {
+              "var": "disorder"
+            },
+            {
+              "var": "defect"
+            },
+            {
+              "var": "morbid"
+            }
+          ]
+        },
+        "recurrenceOrAggravation": {
+          "var": "recurrence"
+        }
+      },
+      "assumptions": "The injury is acute and physical. Practitioner and nurse findings denote the qualifying treatment or supervision routes represented in the draft. Other treatment routes are outside this comparison."
+    }
+  ]
+}

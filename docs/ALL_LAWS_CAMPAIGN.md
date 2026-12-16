@@ -1,7 +1,7 @@
 # Australia-wide legislation campaign
 
-The latest section 2 increment links 28 of 131 indexed ACL terms to 33 rules.
-The ledger now has 1,995 records across 509 title-section pairs. See
+The latest section 2 increment links 34 of 131 indexed ACL terms to 36 rules and adds one typed model.
+The ledger now has 2,001 records across 509 title-section pairs. See
 [the definition review](ACL_DEFINITIONS.md). National coverage remains incomplete.
 
 ## Consumer interpretation — 16 December 2026

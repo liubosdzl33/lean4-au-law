@@ -19,17 +19,18 @@ sys.path.insert(0, str(ROOT))
 
 from tools.parse_commonwealth import validate_manifest  # noqa: E402
 from tools.propose_boolean_rule import (  # noqa: E402
-    focused_span, hash_text, lean_candidate, validate_candidate,
+    source_focused_span, hash_text, lean_candidate, validate_candidate,
 )
 from tools.propose_sections import extract_provisions  # noqa: E402
 from tools.source_files import fetch_or_load_source  # noqa: E402
 
 
-def verify_record(record: dict, source: dict, provision: dict, job: dict, model: str) -> str:
+def verify_record(record: dict, source: dict, provision: dict, job: dict, model: str,
+                  payload: bytes | None = None) -> str:
     """Recompute the source binding, formula and Lean from a saved draft."""
     expected_source = {k: source[k] for k in ("key", "title", "version_id", "url", "sha256")}
     text = provision["text"]
-    start, end = focused_span(text, job["focus"])
+    start, end = source_focused_span(text, job["focus"], source, provision, payload)
     excerpt = text[start:end]
     expected = {
         "status": "unreviewed", "source": expected_source, "provision": provision["label"],
@@ -64,6 +65,8 @@ def main() -> int:
     parser.add_argument("--manifest", type=Path, default=ROOT / "data/manifest_reviewed_rules.json")
     parser.add_argument("--model", default="qwen3:8b")
     parser.add_argument("--max-new", type=int)
+    parser.add_argument("--skip-failed", action="store_true",
+                        help="preserve source-bound failed attempts and advance to later jobs")
     args = parser.parse_args()
     if args.max_new is not None and args.max_new < 1:
         parser.error("--max-new must be positive")
@@ -77,7 +80,7 @@ def main() -> int:
                 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", job["name"])
                 or not re.fullmatch(r"v3:[0-9a-f]{64}", job["provision_key"])
                 or job["source_key"] not in sources or not isinstance(job["focus"], str)
-                or not re.fullmatch(r"(?:[0-9]+[A-Z]?(?:\([a-z]\))?)?", job["focus"]) or not isinstance(job["task"], str)
+                or not re.fullmatch(r"(?:[0-9]+[A-Z]?(?:\([a-z]\))?|def:[^\r\n]{1,120})?", job["focus"]) or not isinstance(job["task"], str)
                 or not job["task"].strip()):
             parser.error("invalid job fields")
         if job["name"] in names:
@@ -93,8 +96,16 @@ def main() -> int:
         except BlockingIOError:
             parser.error("another batch is using this checkpoint")
         cache = {}
+        payloads = {}
+        prior_results = {}
+        jobs_sha = sha256(args.jobs.read_bytes()).hexdigest()
+        if args.skip_failed and args.checkpoint.exists():
+            prior = json.loads(args.checkpoint.read_text())
+            if prior.get("jobs_sha256") != jobs_sha or prior.get("model") != args.model:
+                parser.error("checkpoint jobs or model differ")
+            prior_results = {r["name"]: r for r in prior["results"]}
         state = {"updated_at_utc": datetime.now(timezone.utc).isoformat(),
-                 "jobs_sha256": sha256(args.jobs.read_bytes()).hexdigest(),
+                 "jobs_sha256": jobs_sha,
                  "model": args.model, "results": []}
         attempted = 0
         failures = 0
@@ -110,14 +121,29 @@ def main() -> int:
                 if key not in cache:
                     source = sources[key]
                     payload, _ = fetch_or_load_source(source, user_agent="lean-au-law-candidate/1")
+                    payloads[key] = payload
                     cache[key] = {p["provision_key"]: p for p in extract_provisions(source, payload, 5)}
                 provision = cache[key][job["provision_key"]]
                 source = sources[key]
-                if output.exists() or lean_file.exists():
+                prior_result = prior_results.get(job["name"], {})
+                if (not output.exists() and not lean_file.exists() and prior_result.get("status") == "failed"
+                        and "failure_report_sha256" in prior_result):
+                    raw = failure_report.read_bytes()
+                    failure = json.loads(raw)
+                    start, end = source_focused_span(provision["text"], job["focus"], source, provision, payloads[key])
+                    expected = {"status": "failed_validation", "model": args.model, "source_key": key,
+                                "source_sha256": source["sha256"], "provision_key": provision["provision_key"],
+                                "focus": job["focus"], "focus_sha256": hash_text(provision["text"][start:end])}
+                    if (sha256(raw).hexdigest() != prior_result["failure_report_sha256"]
+                            or any(failure.get(k) != v for k, v in expected.items())):
+                        raise ValueError("saved failure differs from current source or job")
+                    result.update(prior_result)
+                    failures += 1
+                elif output.exists() or lean_file.exists():
                     if not output.is_file() or not lean_file.is_file():
                         raise ValueError("incomplete existing output; inspect before retrying")
                     record = json.loads(output.read_text())
-                    expected_lean = verify_record(record, source, provision, job, args.model)
+                    expected_lean = verify_record(record, source, provision, job, args.model, payloads[key])
                     if lean_file.read_text() != expected_lean:
                         raise ValueError("saved Lean differs from regenerated candidate")
                     check = subprocess.run(["lean", str(lean_file.resolve())], cwd=ROOT,
@@ -142,10 +168,10 @@ def main() -> int:
                     if run.returncode:
                         raise ValueError("draft generation failed: " + (run.stderr or run.stdout)[-700:])
                     record = json.loads(output.read_text())
-                    if lean_file.read_text() != verify_record(record, source, provision, job, args.model):
+                    if lean_file.read_text() != verify_record(record, source, provision, job, args.model, payloads[key]):
                         raise ValueError("new Lean differs from regenerated candidate")
                     result["status"] = "generated_checked_draft"
-                if result["status"] != "pending":
+                if result["status"] in {"generated_checked_draft", "reused_checked_draft"}:
                     result["candidate_sha256"] = sha256(output.read_bytes()).hexdigest()
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 result["status"] = "failed"

@@ -1,0 +1,41 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "competition-consumer-act-2010",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "focus": "def:serious injury or illness",
+  "focus_sha256": "fc63c919e2cc17af62b3214776ac869b0063cbf2c4cdedfe9d03781651b08444",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3016.91,
+        "prompt_tokens": 346,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 283,
+        "load_duration_ns": 130808909
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['not_ailment', 'not_defect', 'not_disorder', 'not_morbid_condition', 'not_recurrence_or_aggravation']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3150.95,
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 283,
+        "load_duration_ns": 131834456
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['not_ailment', 'not_defect', 'not_disorder', 'not_morbid_condition', 'not_recurrence_or_aggravation']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3270.06,
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 264,
+        "load_duration_ns": 126455796
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['not_ailment', 'not_defect', 'not_disorder', 'not_morbid_condition', 'not_recurrence_or_aggravation']"
+    }
+  ]
+}

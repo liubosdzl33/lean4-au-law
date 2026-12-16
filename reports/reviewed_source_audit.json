@@ -1,13 +1,13 @@
 {
-  "created_at_utc": "2026-12-16T11:05:19.903554+00:00",
-  "ledger_sha256": "063ed74d40a704698109ea77ffd312c2a73812b867e3cb232b4b8d69a3405426",
+  "created_at_utc": "2026-12-16T11:11:32.891337+00:00",
+  "ledger_sha256": "6050baa3b8dfe87e0262cc9aea8b648be06b7fee057eec5e670112745d7d80b0",
   "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
   "checked_in_lean_sha256": "95c500b0d8dca1ad26182c4ebecc49ee5e38100a5adda94e9e807fa8a1847ba2",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceActsInterpretationAct1901.lean": "90a899d7968600e606fc0637cce6f3eb2ac61e52f8674ccb52d0ffce3fb6865c",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
-    "Reviewed/SourceCompetitionConsumerAct2010.lean": "959356752a816f1e51771fa4a19c1f467112b1f258891b0367c796afa935752d",
+    "Reviewed/SourceCompetitionConsumerAct2010.lean": "b388bb5689e3179938fb95aa72bb2bc9ac0ba0f6482431b490dc20578cf9ea13",
     "Reviewed/SourceCorporationsAct2001.lean": "234dbb29fe98431736dbaa1a0a3eab875e27868024884ac5d460b7aba93b4c58",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "4139e7b90ac8b5b9832f371767ee62c542180cd38d55df7bf40cc5cbb0e90b87",
@@ -23,7 +23,7 @@
     "Reviewed/SourceSocialSecurityAct1991.lean": "6326eb80a22dcd6646cf9582f893d22fe59a966eeb8657f12bcfd1d734ebe5f9",
     "ReviewedRules.lean": "95c500b0d8dca1ad26182c4ebecc49ee5e38100a5adda94e9e807fa8a1847ba2"
   },
-  "rule_count": 1995,
+  "rule_count": 2001,
   "title_section_pairs": 509,
   "sources": [
     {
@@ -109,6 +109,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 36.094,
+  "elapsed_seconds": 36.384,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

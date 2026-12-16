@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "acl-def-serious-injury",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:serious injury or illness",
+      "task": "When does an acute physical injury or illness meet this definition, including exclusions?"
+    },
+    {
+      "name": "acl-def-prior-negotiations",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:prior negotiations or arrangements",
+      "task": "When do negotiations or arrangements qualify for acquisition of goods by a consumer?"
+    },
+    {
+      "name": "acl-def-auction-sale",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:sale by auction",
+      "task": "When is a supply of goods a sale by auction under this definition?"
+    },
+    {
+      "name": "acl-def-loan-contract",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:loan contract",
+      "task": "When does a contract providing credit to a consumer meet the definition of loan contract?"
+    },
+    {
+      "name": "acl-def-land-interest",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:interest",
+      "task": "When does a right or estate qualify as an interest in relation to land?"
+    },
+    {
+      "name": "acl-def-associate-regulator",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:associate regulator",
+      "task": "When is a body an associate regulator under the Commonwealth or State application of the Schedule?"
+    }
+  ]
+}

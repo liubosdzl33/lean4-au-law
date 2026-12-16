@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +18,28 @@ def read(path):
 
 def digest(path):
     return sha256((ROOT / path).read_bytes()).hexdigest()
+
+
+def validate_typed_models(index, typed):
+    """Validate source and module bindings for separately checked typed models."""
+    for key in ('source_key', 'provision_key', 'provision_sha256'):
+        if typed[key] != index[key]:
+            raise ValueError(f'typed model {key} differs from index')
+    definitions = {d['term']: d for d in index['definitions']}
+    seen = set()
+    for entry in typed['models']:
+        term = entry['term']
+        path = (ROOT / entry['module']).resolve()
+        if (term in seen or term not in definitions or entry['span_sha256'] != definitions[term]['sha256']
+                or not path.is_relative_to(ROOT) or digest(path) != entry['module_sha256']):
+            raise ValueError(f'invalid typed model binding for {term}')
+        text = path.read_text()
+        if not entry['declarations'] or any(not re.search(
+                r'^(?:def|theorem|structure) ' + re.escape(name) + r'\b', text, re.MULTILINE)
+                for name in entry['declarations']):
+            raise ValueError(f'missing typed declarations for {term}')
+        seen.add(term)
+    return seen
 
 
 def audit(verify_source=False):
@@ -57,11 +80,16 @@ def audit(verify_source=False):
     if seen != set(rules):
         raise ValueError("some section 2 rules lack a definition or subsection link")
     unreviewed = [d["term"] for d in index["definitions"] if d["term"] not in links["terms"]]
+    typed = validate_typed_models(index, read('data/acl_definition_typed_models.json'))
+    if typed & set(links['terms']):
+        raise ValueError('typed and Boolean term links overlap')
     return {"source_key": index["source_key"], "version_id": index["version_id"],
             "source_sha256": index["source_sha256"], "provision_sha256": index["provision_sha256"],
             "index_sha256": digest(index_path), "links_sha256": digest(link_path),
             "indexed_terms": len(definitions), "terms_with_linked_rules": len(links["terms"]),
             "linked_rules": len(seen), "terms_without_linked_rules": unreviewed,
+            "terms_with_typed_models": sorted(typed),
+            "terms_without_any_link": [t for t in unreviewed if t not in typed],
             "limits": "A linked rule may cover only part of a definition. Reference-only terms can be modeled elsewhere. "
                       "These counts do not establish complete semantic coverage."}
 

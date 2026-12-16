@@ -9570,6 +9570,24 @@
         ],
         "acl_def_s2_offer": [
           "2(2)"
+        ],
+        "acl_def_serious_injury_scope": [
+          "2(1)"
+        ],
+        "acl_def_prior_negotiations_scope": [
+          "2(1)"
+        ],
+        "acl_def_auction_sale_scope": [
+          "2(1)"
+        ],
+        "acl_def_loan_contract_scope": [
+          "2(1)"
+        ],
+        "acl_def_land_interest_scope": [
+          "2(1)"
+        ],
+        "acl_def_associate_regulator_scope": [
+          "2(1)"
         ]
       }
     },

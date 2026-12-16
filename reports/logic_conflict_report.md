@@ -16,18 +16,24 @@ counterexamples across eleven cases; two drafts failed validation.
 
 ## Consumer definitions
 
-The section 2 index links 28 of 131 publisher-marked terms to 33 reviewed
+The section 2 index links 34 of 131 publisher-marked terms to 36 reviewed
 rules. The model composes trade or commerce with section 18 and checks
 selected exclusions and boundary cases. Its supplied findings and partial
 term coverage limit the conclusions. No statutory contradiction was
-established. See [the definition review](../docs/ACL_DEFINITIONS.md).
+established. Four local drafts differed in 13/32, 1/8, 6/8 and 29/256
+assignments under explicit bindings. Two other drafts failed validation.
+The retry added a fifth comparison with 36 differences in 256 assignments.
+The typed turnover-period model proves a 12-month minimum for returned
+intervals. The [reference audit](acl_definition_references.json) resolves
+internal headings while leaving subsection fidelity open. See
+[the definition review](../docs/ACL_DEFINITIONS.md).
 
 ## Current check
 
-The ledger contains 1,995 source-bound records across 509 title-section
-pairs. The generator checks 1,857 Boolean tables over 114,702 assignments.
-Lean checks 1,856 tables over 81,934 rows. The build and axiom audit passed
-for 20,025 public theorem declarations. The 32,768-row Migration Act
+The ledger contains 2,001 source-bound records across 509 title-section
+pairs. The generator checks 1,863 Boolean tables over 114,910 assignments.
+Lean checks 1,862 tables over 82,142 rows. The build and axiom audit passed
+for 20,095 public theorem declarations. The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.
 
 The ACL interpretation model connects future representations to section 18

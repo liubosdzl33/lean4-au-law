@@ -1,0 +1,242 @@
+{
+  "jobs": [
+    {
+      "name": "competition-consumer-act-2010-def-breach-turnover-period-e1a8d46af7",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:breach turnover period",
+      "task": "When does the definition of breach turnover period apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-authority-3080882c5d",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:authority",
+      "task": "When does the definition of authority apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-authority-of-the-commonwealth-d225add50b",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:authority of the Commonwealth",
+      "task": "When does the definition of authority of the Commonwealth apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-non-party-ff54790f32",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:non ‑ party",
+      "task": "When does the definition of non ‑ party apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-regulator-101487bc71",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:regulator",
+      "task": "When does the definition of regulator apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-publish-25345c25a5",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:publish",
+      "task": "When does the definition of publish apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-responsible-minister-40f55c7a2e",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:responsible Minister",
+      "task": "When does the definition of responsible Minister apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-termination-period-5d5bfe7e75",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:termination period",
+      "task": "When does the definition of termination period apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-enforcement-proceeding-45b83c96b5",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:enforcement proceeding",
+      "task": "When does the definition of enforcement proceeding apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-joint-liability-proceedings-7e9227a085",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:joint liability proceedings",
+      "task": "When does the definition of joint liability proceedings apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-commonwealth-mandatory-standard-1a7015b5dd",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:Commonwealth mandatory standard",
+      "task": "When does the definition of Commonwealth mandatory standard apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-inner-container-74718653a7",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:inner container",
+      "task": "When does the definition of inner container apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-defective-goods-action-76e89892bb",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:defective goods action",
+      "task": "When does the definition of defective goods action apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-business-or-professional-relationship-e933500c67",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:business or professional relationship",
+      "task": "When does the definition of business or professional relationship apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-call-on-ce1106c965",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:call on",
+      "task": "When does the definition of call on apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-commonwealth-minister-4a09f66806",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:Commonwealth Minister",
+      "task": "When does the definition of Commonwealth Minister apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-unfair-cf245567ca",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:unfair",
+      "task": "When does the definition of unfair apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-regulations-de903f361f",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:regulations",
+      "task": "When does the definition of regulations apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-covering-c14e62812a",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:covering",
+      "task": "When does the definition of covering apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-court-8538900e14",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:court",
+      "task": "When does the definition of court apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-participant-306a52f42f",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:participant",
+      "task": "When does the definition of participant apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-competition-and-consumer-act-13329dcbce",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:Competition and Consumer Act",
+      "task": "When does the definition of Competition and Consumer Act apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-substantially-transformed-09b8856c00",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:substantially transformed",
+      "task": "When does the definition of substantially transformed apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-asic-66e3e7479d",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:ASIC",
+      "task": "When does the definition of ASIC apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-standard-form-contract-dde5aac68b",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:standard form contract",
+      "task": "When does the definition of standard form contract apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-related-322d349e84",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:related",
+      "task": "When does the definition of related apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-substantiation-notice-63d8caed8e",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:substantiation notice",
+      "task": "When does the definition of substantiation notice apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-participate-1fd09322f8",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:participate",
+      "task": "When does the definition of participate apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-safety-defect-b691248361",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:safety defect",
+      "task": "When does the definition of safety defect apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-ban-period-a0c013d57a",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:ban period",
+      "task": "When does the definition of ban period apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-article-02b70bd61d",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:article",
+      "task": "When does the definition of article apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-free-item-383c307055",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:free item",
+      "task": "When does the definition of free item apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-label-4d5ccddf31",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:label",
+      "task": "When does the definition of label apply? Include its stated exclusions."
+    },
+    {
+      "name": "competition-consumer-act-2010-def-share-4450ba09bf",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "focus": "def:share",
+      "task": "When does the definition of share apply? Include its stated exclusions."
+    }
+  ]
+}

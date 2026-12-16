@@ -101,10 +101,42 @@ def tiedLoanContract (loanBetweenProviderAndConsumer knows oughtKnow purpose lin
 def refusingAct (deliberatelyRefrains makesKnownActWillNotBeDone : Bool) : Bool :=
   acl_def_s2_refusal deliberatelyRefrains makesKnownActWillNotBeDone
 
+def seriousInjuryOrIllness (acutePhysical requiresQualifyingTreatment excludedCondition
+    recurrenceOrAggravation : Bool) : Bool :=
+  acl_def_serious_injury_scope acutePhysical requiresQualifyingTreatment excludedCondition recurrenceOrAggravation
+
+def priorNegotiations (withConsumer byAnotherPerson inBusiness inducedOrPromoted : Bool) : Bool :=
+  acl_def_prior_negotiations_scope withConsumer byAnotherPerson inBusiness inducedOrPromoted
+
+def saleByAuction (supplyOfGoods saleByAuctionFinding conductedByAgent : Bool) : Bool :=
+  acl_def_auction_sale_scope supplyOfGoods saleByAuctionFinding conductedByAgent
+
+def loanContract (inBusiness creditToConsumer payConsumerOrDirected applyAgainstDebt
+    varyPaymentTerms deferPayment takeNegotiableInstrument : Bool) : Bool :=
+  acl_def_loan_contract_scope inBusiness creditToConsumer payConsumerOrDirected applyAgainstDebt
+    varyPaymentTerms deferPayment takeNegotiableInstrument
+
+def landInterest (legalOrEquitableEstateOrInterest shareBasedOccupancy rightPowerOrPrivilege : Bool) : Bool :=
+  acl_def_land_interest_scope legalOrEquitableEstateOrInterest shareBasedOccupancy rightPowerOrPrivilege
+
+def associateRegulator (commonwealthApplication stateOrTerritoryApplication stateRegulator
+    commission otherJurisdictionRegulator : Bool) : Bool :=
+  acl_def_associate_regulator_scope commonwealthApplication stateOrTerritoryApplication stateRegulator
+    commission otherJurisdictionRegulator
+
+theorem excludedInjuryCannotQualify (acute treatment : Bool) :
+    seriousInjuryOrIllness acute treatment true false = false := by
+  cases acute <;> cases treatment <;> decide
+
+theorem auctionRequiresAgent (goods auction : Bool) : saleByAuction goods auction false = false := by
+  cases goods <;> cases auction <;> decide
+
 example : businessDay true false false true = false := rfl
 example : unsolicitedGoods true true = false := rfl
 example : unsolicitedServices false true false = true := rfl
 example : tiedLoanContract true true false true false = false := rfl
 example : refusingAct false false = false := rfl
+example : loanContract true true false false false true false = true := rfl
+example : associateRegulator true false false true false = false := rfl
 
 end LeanAuLaw.Commonwealth.ConsumerDefinitions

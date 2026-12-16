@@ -1,0 +1,19 @@
+{
+  "updated_at_utc": "2026-12-16T11:11:58.541109+00:00",
+  "jobs_sha256": "f15083513cdc3f6315516af677943f6ba7ec625943f2b0f9778ac42c68522e0e",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-def-serious-injury",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5a1378081dcd821229e6f72db342b5ede4540f4959b30ad5fb9f3533adcbce5e"
+    },
+    {
+      "name": "acl-def-associate-regulator",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 358, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 325, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/acl_definitions_retry/acl-def-associate-regulator.failure.json",
+      "failure_report_sha256": "619231676ef3953c3b3872cf0f1eb038a88acf640453115a756d907454b0e648"
+    }
+  ]
+}

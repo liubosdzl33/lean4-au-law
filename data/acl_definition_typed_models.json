@@ -1,0 +1,18 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "models": [
+    {
+      "term": "breach turnover period",
+      "span_sha256": "e1a8d46af7b4d4c42435ebf5692f4d483ad60a109bfa4ac58a663f8364c1a81f",
+      "module": "LeanAuLaw/Commonwealth/ConsumerTurnoverPeriods.lean",
+      "module_sha256": "af474fe41ae41b1386b88997497385e79fbe36e9d1008c30a6248228ce3797db",
+      "declarations": [
+        "breachTurnoverPeriod",
+        "periodIncludesAtLeastTwelveMonths"
+      ],
+      "limits": "Month ordinals and event findings are supplied. Missing or inconsistent events yield no period. The model does not determine event dates or legal liability."
+    }
+  ]
+}

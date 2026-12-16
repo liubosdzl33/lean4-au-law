@@ -1,0 +1,159 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:11:47.567495+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions",
+  "extractor_version": 5,
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "focus": "def:serious injury or illness",
+  "focus_span": {
+    "start": 17647,
+    "end": 18104,
+    "sha256": "fc63c919e2cc17af62b3214776ac869b0063cbf2c4cdedfe9d03781651b08444"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does an acute physical injury or illness meet this definition, including exclusions?",
+  "usage": {
+    "elapsed_ms": 4827.27,
+    "prompt_tokens": 651,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 366,
+    "load_duration_ns": 131085651
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2745.9,
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 260,
+        "load_duration_ns": 130780899
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['not_ailment', 'not_defect', 'not_disorder', 'not_morbid_condition', 'not_recurrence_or_aggravation']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4827.27,
+        "prompt_tokens": 651,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 366,
+        "load_duration_ns": 131085651
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "serious_injury_or_illness",
+    "meaning": "true when an acute physical injury or illness requires medical or surgical treatment by, or under the supervision of, a medical practitioner or a nurse, and false otherwise. True means the condition is not an ailment, disorder, defect, morbid condition, or a recurrence or aggravation of such.",
+    "inputs": [
+      "medical_or_surgical_treatment_required",
+      "treatment_by_medical_practitioner",
+      "treatment_under_supervision_of_nurse",
+      "not_ailment",
+      "not_disorder",
+      "not_defect",
+      "not_morbid_condition",
+      "not_recurrence_or_aggravation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "medical_or_surgical_treatment_required",
+          "value": true
+        },
+        {
+          "input": "treatment_by_medical_practitioner",
+          "value": true
+        },
+        {
+          "input": "treatment_under_supervision_of_nurse",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "not_ailment",
+          "value": true
+        },
+        {
+          "input": "not_disorder",
+          "value": true
+        },
+        {
+          "input": "not_defect",
+          "value": true
+        },
+        {
+          "input": "not_morbid_condition",
+          "value": true
+        },
+        {
+          "input": "not_recurrence_or_aggravation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the distinction between sudden and gradual onset",
+      "does not model the context of hospital, clinic, or similar place",
+      "does not model the exclusions in full without additional inputs"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "medical_or_surgical_treatment_required"
+          },
+          {
+            "var": "treatment_by_medical_practitioner"
+          },
+          {
+            "var": "treatment_under_supervision_of_nurse"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "not_ailment"
+          },
+          {
+            "var": "not_disorder"
+          },
+          {
+            "var": "not_defect"
+          },
+          {
+            "var": "not_morbid_condition"
+          },
+          {
+            "var": "not_recurrence_or_aggravation"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 17647,
+    "end": 17904,
+    "sha256": "0aaa7ce52fb249c116778bf30fe4489daf99115aaf662344ca09ddd30da0d5b6"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 39,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

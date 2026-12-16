@@ -5833,6 +5833,156 @@ theorem acl_def_s2_offer_depends_on_makesKnownWillAcceptApplicationsOffersOrProp
 theorem acl_def_s2_offer_rejecting_assignment :
     acl_def_s2_offer false = false := rfl
 
+/- Reviewed on 2026-12-16. Treatment is medical or surgical by or under supervision of a medical practitioner or nurse. Excluded conditions and their recurrence or aggravation are supplied findings.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_serious_injury_scope (acutePhysical requiresQualifyingTreatment excludedCondition recurrenceOrAggravation : Bool) : Bool :=
+  (acutePhysical && requiresQualifyingTreatment && (!excludedCondition) && (!recurrenceOrAggravation))
+theorem acl_def_serious_injury_scope_satisfying_assignment :
+    acl_def_serious_injury_scope true true false false = true := rfl
+theorem acl_def_serious_injury_scope_depends_on_acutePhysical :
+    (acl_def_serious_injury_scope false true false false = false) ∧
+      acl_def_serious_injury_scope true true false false = true := by constructor <;> rfl
+theorem acl_def_serious_injury_scope_depends_on_requiresQualifyingTreatment :
+    (acl_def_serious_injury_scope true false false false = false) ∧
+      acl_def_serious_injury_scope true true false false = true := by constructor <;> rfl
+theorem acl_def_serious_injury_scope_depends_on_excludedCondition :
+    (acl_def_serious_injury_scope true true false false = true) ∧
+      acl_def_serious_injury_scope true true true false = false := by constructor <;> rfl
+theorem acl_def_serious_injury_scope_depends_on_recurrenceOrAggravation :
+    (acl_def_serious_injury_scope true true false false = true) ∧
+      acl_def_serious_injury_scope true true false true = false := by constructor <;> rfl
+theorem acl_def_serious_injury_scope_rejecting_assignment :
+    acl_def_serious_injury_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The acquisition concerns goods by a consumer. Inducement or promotion is a supplied finding.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_prior_negotiations_scope (withConsumer byAnotherPerson inBusiness inducedOrPromoted : Bool) : Bool :=
+  (withConsumer && byAnotherPerson && inBusiness && inducedOrPromoted)
+theorem acl_def_prior_negotiations_scope_satisfying_assignment :
+    acl_def_prior_negotiations_scope true true true true = true := rfl
+theorem acl_def_prior_negotiations_scope_depends_on_withConsumer :
+    (acl_def_prior_negotiations_scope false true true true = false) ∧
+      acl_def_prior_negotiations_scope true true true true = true := by constructor <;> rfl
+theorem acl_def_prior_negotiations_scope_depends_on_byAnotherPerson :
+    (acl_def_prior_negotiations_scope true false true true = false) ∧
+      acl_def_prior_negotiations_scope true true true true = true := by constructor <;> rfl
+theorem acl_def_prior_negotiations_scope_depends_on_inBusiness :
+    (acl_def_prior_negotiations_scope true true false true = false) ∧
+      acl_def_prior_negotiations_scope true true true true = true := by constructor <;> rfl
+theorem acl_def_prior_negotiations_scope_depends_on_inducedOrPromoted :
+    (acl_def_prior_negotiations_scope true true true false = false) ∧
+      acl_def_prior_negotiations_scope true true true true = true := by constructor <;> rfl
+theorem acl_def_prior_negotiations_scope_rejecting_assignment :
+    acl_def_prior_negotiations_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An agent may act in person or electronically.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_auction_sale_scope (supplyOfGoods saleByAuction conductedByAgent : Bool) : Bool :=
+  (supplyOfGoods && saleByAuction && conductedByAgent)
+theorem acl_def_auction_sale_scope_satisfying_assignment :
+    acl_def_auction_sale_scope true true true = true := rfl
+theorem acl_def_auction_sale_scope_depends_on_supplyOfGoods :
+    (acl_def_auction_sale_scope false true true = false) ∧
+      acl_def_auction_sale_scope true true true = true := by constructor <;> rfl
+theorem acl_def_auction_sale_scope_depends_on_saleByAuction :
+    (acl_def_auction_sale_scope true false true = false) ∧
+      acl_def_auction_sale_scope true true true = true := by constructor <;> rfl
+theorem acl_def_auction_sale_scope_depends_on_conductedByAgent :
+    (acl_def_auction_sale_scope true true false = false) ∧
+      acl_def_auction_sale_scope true true true = true := by constructor <;> rfl
+theorem acl_def_auction_sale_scope_rejecting_assignment :
+    acl_def_auction_sale_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Providing or agreeing to provide credit is included in creditToConsumer. Each method represents the corresponding qualifying paragraph, including liability on the instrument.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_loan_contract_scope (inBusiness creditToConsumer payConsumerOrDirected applyAgainstDebt varyPaymentTerms deferPayment takeNegotiableInstrument : Bool) : Bool :=
+  (inBusiness && creditToConsumer && (payConsumerOrDirected || applyAgainstDebt || varyPaymentTerms || deferPayment || takeNegotiableInstrument))
+theorem acl_def_loan_contract_scope_satisfying_assignment :
+    acl_def_loan_contract_scope true true false false false false true = true := rfl
+theorem acl_def_loan_contract_scope_depends_on_inBusiness :
+    (acl_def_loan_contract_scope false true false false false false true = false) ∧
+      acl_def_loan_contract_scope true true false false false false true = true := by constructor <;> rfl
+theorem acl_def_loan_contract_scope_depends_on_creditToConsumer :
+    (acl_def_loan_contract_scope true false false false false false true = false) ∧
+      acl_def_loan_contract_scope true true false false false false true = true := by constructor <;> rfl
+theorem acl_def_loan_contract_scope_depends_on_payConsumerOrDirected :
+    (acl_def_loan_contract_scope true true false false false false false = false) ∧
+      acl_def_loan_contract_scope true true true false false false false = true := by constructor <;> rfl
+theorem acl_def_loan_contract_scope_depends_on_applyAgainstDebt :
+    (acl_def_loan_contract_scope true true false false false false false = false) ∧
+      acl_def_loan_contract_scope true true false true false false false = true := by constructor <;> rfl
+theorem acl_def_loan_contract_scope_depends_on_varyPaymentTerms :
+    (acl_def_loan_contract_scope true true false false false false false = false) ∧
+      acl_def_loan_contract_scope true true false false true false false = true := by constructor <;> rfl
+theorem acl_def_loan_contract_scope_depends_on_deferPayment :
+    (acl_def_loan_contract_scope true true false false false false false = false) ∧
+      acl_def_loan_contract_scope true true false false false true false = true := by constructor <;> rfl
+theorem acl_def_loan_contract_scope_depends_on_takeNegotiableInstrument :
+    (acl_def_loan_contract_scope true true false false false false false = false) ∧
+      acl_def_loan_contract_scope true true false false false false true = true := by constructor <;> rfl
+theorem acl_def_loan_contract_scope_rejecting_assignment :
+    acl_def_loan_contract_scope false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The context is land. The first ground includes a legal or equitable estate or interest. Share-based occupancy requires the qualifying incorporated company ownership or share purchase arrangement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_land_interest_scope (legalOrEquitableEstateOrInterest shareBasedOccupancy rightPowerOrPrivilege : Bool) : Bool :=
+  (legalOrEquitableEstateOrInterest || shareBasedOccupancy || rightPowerOrPrivilege)
+theorem acl_def_land_interest_scope_satisfying_assignment :
+    acl_def_land_interest_scope false false true = true := rfl
+theorem acl_def_land_interest_scope_depends_on_legalOrEquitableEstateOrInterest :
+    (acl_def_land_interest_scope false false false = false) ∧
+      acl_def_land_interest_scope true false false = true := by constructor <;> rfl
+theorem acl_def_land_interest_scope_depends_on_shareBasedOccupancy :
+    (acl_def_land_interest_scope false false false = false) ∧
+      acl_def_land_interest_scope false true false = true := by constructor <;> rfl
+theorem acl_def_land_interest_scope_depends_on_rightPowerOrPrivilege :
+    (acl_def_land_interest_scope false false false = false) ∧
+      acl_def_land_interest_scope false false true = true := by constructor <;> rfl
+theorem acl_def_land_interest_scope_rejecting_assignment :
+    acl_def_land_interest_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Regulator findings refer to the relevant application law. The other jurisdiction must be another State or Territory.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512. -/
+def acl_def_associate_regulator_scope (commonwealthApplication stateOrTerritoryApplication stateRegulator commission otherJurisdictionRegulator : Bool) : Bool :=
+  ((commonwealthApplication && stateRegulator) || (stateOrTerritoryApplication && (commission || otherJurisdictionRegulator)))
+theorem acl_def_associate_regulator_scope_satisfying_assignment :
+    acl_def_associate_regulator_scope false true false false true = true := rfl
+theorem acl_def_associate_regulator_scope_depends_on_commonwealthApplication :
+    (acl_def_associate_regulator_scope false false true false false = false) ∧
+      acl_def_associate_regulator_scope true false true false false = true := by constructor <;> rfl
+theorem acl_def_associate_regulator_scope_depends_on_stateOrTerritoryApplication :
+    (acl_def_associate_regulator_scope false false false false true = false) ∧
+      acl_def_associate_regulator_scope false true false false true = true := by constructor <;> rfl
+theorem acl_def_associate_regulator_scope_depends_on_stateRegulator :
+    (acl_def_associate_regulator_scope true false false false false = false) ∧
+      acl_def_associate_regulator_scope true false true false false = true := by constructor <;> rfl
+theorem acl_def_associate_regulator_scope_depends_on_commission :
+    (acl_def_associate_regulator_scope false true false false false = false) ∧
+      acl_def_associate_regulator_scope false true false true false = true := by constructor <;> rfl
+theorem acl_def_associate_regulator_scope_depends_on_otherJurisdictionRegulator :
+    (acl_def_associate_regulator_scope false true false false false = false) ∧
+      acl_def_associate_regulator_scope false true false false true = true := by constructor <;> rfl
+theorem acl_def_associate_regulator_scope_rejecting_assignment :
+    acl_def_associate_regulator_scope false false false false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -9264,5 +9414,77 @@ theorem acl_def_s2_offer_input_assignments_are_distinct : (booleanAssignments 1)
 theorem acl_def_s2_offer_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_def_s2_offer_truth_table_true_count : booleanTrueCount acl_def_s2_offer_truth_table = 1 := by decide
 theorem acl_def_s2_offer_truth_table_false_count : booleanFalseCount acl_def_s2_offer_truth_table = 1 := by decide
+
+def acl_def_serious_injury_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [acutePhysical, requiresQualifyingTreatment, excludedCondition, recurrenceOrAggravation] =>
+        acl_def_serious_injury_scope acutePhysical requiresQualifyingTreatment excludedCondition recurrenceOrAggravation
+    | _ => false)
+theorem acl_def_serious_injury_scope_truth_table_row_count : acl_def_serious_injury_scope_truth_table.length = 16 := by simp [acl_def_serious_injury_scope_truth_table, booleanAssignments_length]
+theorem acl_def_serious_injury_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_def_serious_injury_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_def_serious_injury_scope_truth_table_true_count : booleanTrueCount acl_def_serious_injury_scope_truth_table = 1 := by decide
+theorem acl_def_serious_injury_scope_truth_table_false_count : booleanFalseCount acl_def_serious_injury_scope_truth_table = 15 := by decide
+
+def acl_def_prior_negotiations_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [withConsumer, byAnotherPerson, inBusiness, inducedOrPromoted] =>
+        acl_def_prior_negotiations_scope withConsumer byAnotherPerson inBusiness inducedOrPromoted
+    | _ => false)
+theorem acl_def_prior_negotiations_scope_truth_table_row_count : acl_def_prior_negotiations_scope_truth_table.length = 16 := by simp [acl_def_prior_negotiations_scope_truth_table, booleanAssignments_length]
+theorem acl_def_prior_negotiations_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_def_prior_negotiations_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_def_prior_negotiations_scope_truth_table_true_count : booleanTrueCount acl_def_prior_negotiations_scope_truth_table = 1 := by decide
+theorem acl_def_prior_negotiations_scope_truth_table_false_count : booleanFalseCount acl_def_prior_negotiations_scope_truth_table = 15 := by decide
+
+def acl_def_auction_sale_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [supplyOfGoods, saleByAuction, conductedByAgent] =>
+        acl_def_auction_sale_scope supplyOfGoods saleByAuction conductedByAgent
+    | _ => false)
+theorem acl_def_auction_sale_scope_truth_table_row_count : acl_def_auction_sale_scope_truth_table.length = 8 := by simp [acl_def_auction_sale_scope_truth_table, booleanAssignments_length]
+theorem acl_def_auction_sale_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_def_auction_sale_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_def_auction_sale_scope_truth_table_true_count : booleanTrueCount acl_def_auction_sale_scope_truth_table = 1 := by decide
+theorem acl_def_auction_sale_scope_truth_table_false_count : booleanFalseCount acl_def_auction_sale_scope_truth_table = 7 := by decide
+
+def acl_def_loan_contract_scope_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [inBusiness, creditToConsumer, payConsumerOrDirected, applyAgainstDebt, varyPaymentTerms, deferPayment, takeNegotiableInstrument] =>
+        acl_def_loan_contract_scope inBusiness creditToConsumer payConsumerOrDirected applyAgainstDebt varyPaymentTerms deferPayment takeNegotiableInstrument
+    | _ => false)
+theorem acl_def_loan_contract_scope_truth_table_row_count : acl_def_loan_contract_scope_truth_table.length = 128 := by simp [acl_def_loan_contract_scope_truth_table, booleanAssignments_length]
+theorem acl_def_loan_contract_scope_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem acl_def_loan_contract_scope_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem acl_def_loan_contract_scope_truth_table_true_count : booleanTrueCount acl_def_loan_contract_scope_truth_table = 31 := by decide
+theorem acl_def_loan_contract_scope_truth_table_false_count : booleanFalseCount acl_def_loan_contract_scope_truth_table = 97 := by decide
+
+def acl_def_land_interest_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [legalOrEquitableEstateOrInterest, shareBasedOccupancy, rightPowerOrPrivilege] =>
+        acl_def_land_interest_scope legalOrEquitableEstateOrInterest shareBasedOccupancy rightPowerOrPrivilege
+    | _ => false)
+theorem acl_def_land_interest_scope_truth_table_row_count : acl_def_land_interest_scope_truth_table.length = 8 := by simp [acl_def_land_interest_scope_truth_table, booleanAssignments_length]
+theorem acl_def_land_interest_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_def_land_interest_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_def_land_interest_scope_truth_table_true_count : booleanTrueCount acl_def_land_interest_scope_truth_table = 7 := by decide
+theorem acl_def_land_interest_scope_truth_table_false_count : booleanFalseCount acl_def_land_interest_scope_truth_table = 1 := by decide
+
+def acl_def_associate_regulator_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commonwealthApplication, stateOrTerritoryApplication, stateRegulator, commission, otherJurisdictionRegulator] =>
+        acl_def_associate_regulator_scope commonwealthApplication stateOrTerritoryApplication stateRegulator commission otherJurisdictionRegulator
+    | _ => false)
+theorem acl_def_associate_regulator_scope_truth_table_row_count : acl_def_associate_regulator_scope_truth_table.length = 32 := by simp [acl_def_associate_regulator_scope_truth_table, booleanAssignments_length]
+theorem acl_def_associate_regulator_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_def_associate_regulator_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_def_associate_regulator_scope_truth_table_true_count : booleanTrueCount acl_def_associate_regulator_scope_truth_table = 17 := by decide
+theorem acl_def_associate_regulator_scope_truth_table_false_count : booleanFalseCount acl_def_associate_regulator_scope_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

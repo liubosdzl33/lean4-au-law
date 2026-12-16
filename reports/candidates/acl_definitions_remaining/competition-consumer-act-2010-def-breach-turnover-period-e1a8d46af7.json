@@ -1,0 +1,161 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:14:44.886272+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions",
+  "extractor_version": 5,
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "focus": "def:breach turnover period",
+  "focus_span": {
+    "start": 3497,
+    "end": 4351,
+    "sha256": "e1a8d46af7b4d4c42435ebf5692f4d483ad60a109bfa4ac58a663f8364c1a81f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the definition of breach turnover period apply? Include its stated exclusions.",
+  "usage": {
+    "elapsed_ms": 4004.12,
+    "prompt_tokens": 474,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 355,
+    "load_duration_ns": 128421868
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4004.12,
+        "prompt_tokens": 474,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 355,
+        "load_duration_ns": 128421868
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "breach_turnover_period_applies",
+    "meaning": "true means the breach turnover period is defined as per the Act for the specified offence or act/omission",
+    "inputs": [
+      "offence_or_act_omission",
+      "body_corporate_ceased_offence",
+      "charged_with_offence",
+      "act_or_omission_ceased",
+      "proceedings_instituted",
+      "period_start_offence_month",
+      "period_start_act_omission_month"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offence_or_act_omission",
+          "value": true
+        },
+        {
+          "input": "body_corporate_ceased_offence",
+          "value": true
+        },
+        {
+          "input": "charged_with_offence",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "offence_or_act_omission",
+          "value": true
+        },
+        {
+          "input": "act_or_omission_ceased",
+          "value": true
+        },
+        {
+          "input": "proceedings_instituted",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "offence_or_act_omission",
+          "value": true
+        },
+        {
+          "input": "period_start_offence_month",
+          "value": true
+        },
+        {
+          "input": "period_start_act_omission_month",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes cases where the body corporate is not a corporate entity",
+      "excludes cases where the offence or act/omission is not clearly defined",
+      "excludes cases where the period is not measurable in months"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "offence_or_act_omission"
+          },
+          {
+            "var": "body_corporate_ceased_offence"
+          },
+          {
+            "var": "charged_with_offence"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "offence_or_act_omission"
+          },
+          {
+            "var": "act_or_omission_ceased"
+          },
+          {
+            "var": "proceedings_instituted"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "offence_or_act_omission"
+          },
+          {
+            "var": "period_start_offence_month"
+          },
+          {
+            "var": "period_start_act_omission_month"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3497,
+    "end": 3623,
+    "sha256": "4d7a431f893a6922ddb8caff11567959c1d349458453c3a335c51f3a6ea45efc"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 37,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

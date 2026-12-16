@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:08:11.484970+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions",
+  "extractor_version": 5,
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "focus": "def:prior negotiations or arrangements",
+  "focus_span": {
+    "start": 14944,
+    "end": 15323,
+    "sha256": "5ebeeecda85649621dfb971ebaaaebf9f10d333e7260af2a3b7b6b61e667f922"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When do negotiations or arrangements qualify for acquisition of goods by a consumer?",
+  "usage": {
+    "elapsed_ms": 2600.4,
+    "prompt_tokens": 320,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 256,
+    "load_duration_ns": 132788612
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2600.4,
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 256,
+        "load_duration_ns": 132788612
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "qualifies_for_acquisition",
+    "meaning": "true means the negotiations or arrangements meet both conditions defined in the source text",
+    "inputs": [
+      "negotiations_conducted_by_another_person",
+      "arrangements_made_by_another_person",
+      "induced_consumer_to_acquire_goods",
+      "promoted_acquisition_of_goods"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "negotiations_conducted_by_another_person",
+          "value": true
+        },
+        {
+          "input": "arrangements_made_by_another_person",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "induced_consumer_to_acquire_goods",
+          "value": true
+        },
+        {
+          "input": "promoted_acquisition_of_goods",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal intent behind the definitions",
+      "does not model the context of 'business carried on by the other person'",
+      "does not model the causal relationship between negotiations/arrangements and acquisition"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "negotiations_conducted_by_another_person"
+          },
+          {
+            "var": "arrangements_made_by_another_person"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "induced_consumer_to_acquire_goods"
+          },
+          {
+            "var": "promoted_acquisition_of_goods"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 14944,
+    "end": 15071,
+    "sha256": "4bdded5d1fae9a206d0a1dd8b81cd1167f759fef4a7aecbb1b5a83ec59d94a1b"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

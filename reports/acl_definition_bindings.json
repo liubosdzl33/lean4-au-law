@@ -1,0 +1,1779 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/acl_definitions/acl-def-prior-negotiations.json",
+      "candidate_sha256": "18da3bb2e2b4a171a8b315ec40244a1b6ac4c9bdd89e958da4f0844ffac850ca",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "reviewed_rule": "acl_def_prior_negotiations_scope",
+      "reviewed_formula_sha256": "cdf1a206bfdea6b649aadcc69639fd811222e193d942657e4f0fdb4fbf6c9211",
+      "assumptions": "Scope is negotiations or arrangements with the consumer concerning goods. The named draft methods are by another person. Business context remains an independent finding.",
+      "assignments": 32,
+      "differences": 13,
+      "counterexamples": [
+        {
+          "assignment": {
+            "negotiations": false,
+            "arrangements": false,
+            "business": false,
+            "induced": true,
+            "promoted": true
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": false,
+            "arrangements_made_by_another_person": false,
+            "induced_consumer_to_acquire_goods": true,
+            "promoted_acquisition_of_goods": true
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": false,
+            "inBusiness": false,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "negotiations": false,
+            "arrangements": false,
+            "business": true,
+            "induced": true,
+            "promoted": true
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": false,
+            "arrangements_made_by_another_person": false,
+            "induced_consumer_to_acquire_goods": true,
+            "promoted_acquisition_of_goods": true
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": false,
+            "inBusiness": true,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "negotiations": false,
+            "arrangements": true,
+            "business": false,
+            "induced": true,
+            "promoted": true
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": false,
+            "arrangements_made_by_another_person": true,
+            "induced_consumer_to_acquire_goods": true,
+            "promoted_acquisition_of_goods": true
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": false,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "negotiations": false,
+            "arrangements": true,
+            "business": true,
+            "induced": false,
+            "promoted": true
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": false,
+            "arrangements_made_by_another_person": true,
+            "induced_consumer_to_acquire_goods": false,
+            "promoted_acquisition_of_goods": true
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": true,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "negotiations": false,
+            "arrangements": true,
+            "business": true,
+            "induced": true,
+            "promoted": false
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": false,
+            "arrangements_made_by_another_person": true,
+            "induced_consumer_to_acquire_goods": true,
+            "promoted_acquisition_of_goods": false
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": true,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "negotiations": true,
+            "arrangements": false,
+            "business": false,
+            "induced": true,
+            "promoted": true
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": true,
+            "arrangements_made_by_another_person": false,
+            "induced_consumer_to_acquire_goods": true,
+            "promoted_acquisition_of_goods": true
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": false,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "negotiations": true,
+            "arrangements": false,
+            "business": true,
+            "induced": false,
+            "promoted": true
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": true,
+            "arrangements_made_by_another_person": false,
+            "induced_consumer_to_acquire_goods": false,
+            "promoted_acquisition_of_goods": true
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": true,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "negotiations": true,
+            "arrangements": false,
+            "business": true,
+            "induced": true,
+            "promoted": false
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": true,
+            "arrangements_made_by_another_person": false,
+            "induced_consumer_to_acquire_goods": true,
+            "promoted_acquisition_of_goods": false
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": true,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "negotiations": true,
+            "arrangements": true,
+            "business": false,
+            "induced": false,
+            "promoted": false
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": true,
+            "arrangements_made_by_another_person": true,
+            "induced_consumer_to_acquire_goods": false,
+            "promoted_acquisition_of_goods": false
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": false,
+            "inducedOrPromoted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "negotiations": true,
+            "arrangements": true,
+            "business": false,
+            "induced": false,
+            "promoted": true
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": true,
+            "arrangements_made_by_another_person": true,
+            "induced_consumer_to_acquire_goods": false,
+            "promoted_acquisition_of_goods": true
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": false,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "negotiations": true,
+            "arrangements": true,
+            "business": false,
+            "induced": true,
+            "promoted": false
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": true,
+            "arrangements_made_by_another_person": true,
+            "induced_consumer_to_acquire_goods": true,
+            "promoted_acquisition_of_goods": false
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": false,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "negotiations": true,
+            "arrangements": true,
+            "business": false,
+            "induced": true,
+            "promoted": true
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": true,
+            "arrangements_made_by_another_person": true,
+            "induced_consumer_to_acquire_goods": true,
+            "promoted_acquisition_of_goods": true
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": false,
+            "inducedOrPromoted": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "negotiations": true,
+            "arrangements": true,
+            "business": true,
+            "induced": false,
+            "promoted": false
+          },
+          "candidate_inputs": {
+            "negotiations_conducted_by_another_person": true,
+            "arrangements_made_by_another_person": true,
+            "induced_consumer_to_acquire_goods": false,
+            "promoted_acquisition_of_goods": false
+          },
+          "reviewed_inputs": {
+            "withConsumer": true,
+            "byAnotherPerson": true,
+            "inBusiness": true,
+            "inducedOrPromoted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions/acl-def-auction-sale.json",
+      "candidate_sha256": "889733ad6a291af0fa6f87acb02201bdeee845368d10967f4e55d6b68fb8be7a",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "reviewed_rule": "acl_def_auction_sale_scope",
+      "reviewed_formula_sha256": "706dc06a4adcf09b23ebefd670f88b2cc051a6c496856b3cb7ddd5aa9ba2978e",
+      "assumptions": "Assume a sale by auction of goods. The person must be the supplier’s agent and conduct the sale. Electronic means alone do not establish agency.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "agent": true,
+            "conducted": false,
+            "electronic": true
+          },
+          "candidate_inputs": {
+            "agent_of_person": true,
+            "conducted_by_agent": false,
+            "electronic_means_used": true
+          },
+          "reviewed_inputs": {
+            "supplyOfGoods": true,
+            "saleByAuction": true,
+            "conductedByAgent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions/acl-def-land-interest.json",
+      "candidate_sha256": "d4b3364f345cf329f073b5b95fb1eb2ceb6c49775f6b3c87645e4aaf9848d284",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "reviewed_rule": "acl_def_land_interest_scope",
+      "reviewed_formula_sha256": "5384f36b61c5d298c7f401f948281391b3669413ac707367fb05006a865baddf",
+      "assumptions": "The estate input includes legal or equitable interests. Occupancy is limited to the qualifying share-based right in relation to land.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "estate": false,
+            "occupancy": false,
+            "right": true
+          },
+          "candidate_inputs": {
+            "legal_or_equitable_estate": false,
+            "right_of_occupancy": false,
+            "right_power_or_privilege": true
+          },
+          "reviewed_inputs": {
+            "legalOrEquitableEstateOrInterest": false,
+            "shareBasedOccupancy": false,
+            "rightPowerOrPrivilege": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "estate": false,
+            "occupancy": true,
+            "right": false
+          },
+          "candidate_inputs": {
+            "legal_or_equitable_estate": false,
+            "right_of_occupancy": true,
+            "right_power_or_privilege": false
+          },
+          "reviewed_inputs": {
+            "legalOrEquitableEstateOrInterest": false,
+            "shareBasedOccupancy": true,
+            "rightPowerOrPrivilege": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "estate": false,
+            "occupancy": true,
+            "right": true
+          },
+          "candidate_inputs": {
+            "legal_or_equitable_estate": false,
+            "right_of_occupancy": true,
+            "right_power_or_privilege": true
+          },
+          "reviewed_inputs": {
+            "legalOrEquitableEstateOrInterest": false,
+            "shareBasedOccupancy": true,
+            "rightPowerOrPrivilege": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "estate": true,
+            "occupancy": false,
+            "right": false
+          },
+          "candidate_inputs": {
+            "legal_or_equitable_estate": true,
+            "right_of_occupancy": false,
+            "right_power_or_privilege": false
+          },
+          "reviewed_inputs": {
+            "legalOrEquitableEstateOrInterest": true,
+            "shareBasedOccupancy": false,
+            "rightPowerOrPrivilege": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "estate": true,
+            "occupancy": false,
+            "right": true
+          },
+          "candidate_inputs": {
+            "legal_or_equitable_estate": true,
+            "right_of_occupancy": false,
+            "right_power_or_privilege": true
+          },
+          "reviewed_inputs": {
+            "legalOrEquitableEstateOrInterest": true,
+            "shareBasedOccupancy": false,
+            "rightPowerOrPrivilege": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "estate": true,
+            "occupancy": true,
+            "right": false
+          },
+          "candidate_inputs": {
+            "legal_or_equitable_estate": true,
+            "right_of_occupancy": true,
+            "right_power_or_privilege": false
+          },
+          "reviewed_inputs": {
+            "legalOrEquitableEstateOrInterest": true,
+            "shareBasedOccupancy": true,
+            "rightPowerOrPrivilege": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions/acl-def-loan-contract.json",
+      "candidate_sha256": "31df5d908e33327b342e1125a489aab06977758302ad0d130ccf5129da850a81",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "reviewed_rule": "acl_def_loan_contract_scope",
+      "reviewed_formula_sha256": "de9f77938a2e8cc5a05a259a0bacad09057bd70f1c72893903bc46e41f214b07",
+      "assumptions": "Credit and consumer refer to the qualifying contractual credit. Payment is limited to the consumer or their direction. Each method is a qualifying statutory method. At least one occasion is assumed.",
+      "assignments": 256,
+      "differences": 29,
+      "counterexamples": [
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": false,
+            "vary": false,
+            "defer": false,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": false,
+            "terms_variation": false,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": false,
+            "deferPayment": false,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": false,
+            "vary": false,
+            "defer": true,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": false,
+            "terms_variation": false,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": false,
+            "deferPayment": true,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": false,
+            "vary": false,
+            "defer": true,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": false,
+            "terms_variation": false,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": false,
+            "deferPayment": true,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": false,
+            "vary": true,
+            "defer": false,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": false,
+            "terms_variation": true,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": true,
+            "deferPayment": false,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": false,
+            "vary": true,
+            "defer": false,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": false,
+            "terms_variation": true,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": true,
+            "deferPayment": false,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": false,
+            "vary": true,
+            "defer": true,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": false,
+            "terms_variation": true,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": true,
+            "deferPayment": true,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": false,
+            "vary": true,
+            "defer": true,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": false,
+            "terms_variation": true,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": true,
+            "deferPayment": true,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": true,
+            "vary": false,
+            "defer": false,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": true,
+            "terms_variation": false,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": true,
+            "varyPaymentTerms": false,
+            "deferPayment": false,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": true,
+            "vary": false,
+            "defer": false,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": true,
+            "terms_variation": false,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": true,
+            "varyPaymentTerms": false,
+            "deferPayment": false,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": true,
+            "vary": false,
+            "defer": true,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": true,
+            "terms_variation": false,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": true,
+            "varyPaymentTerms": false,
+            "deferPayment": true,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": true,
+            "vary": false,
+            "defer": true,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": true,
+            "terms_variation": false,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": true,
+            "varyPaymentTerms": false,
+            "deferPayment": true,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": true,
+            "vary": true,
+            "defer": false,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": true,
+            "terms_variation": true,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": true,
+            "varyPaymentTerms": true,
+            "deferPayment": false,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": true,
+            "vary": true,
+            "defer": false,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": true,
+            "terms_variation": true,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": true,
+            "varyPaymentTerms": true,
+            "deferPayment": false,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": true,
+            "vary": true,
+            "defer": true,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": true,
+            "terms_variation": true,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": true,
+            "varyPaymentTerms": true,
+            "deferPayment": true,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": false,
+            "apply": true,
+            "vary": true,
+            "defer": true,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": false,
+            "amount_satisfaction": true,
+            "terms_variation": true,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": false,
+            "applyAgainstDebt": true,
+            "varyPaymentTerms": true,
+            "deferPayment": true,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": true,
+            "apply": false,
+            "vary": false,
+            "defer": false,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": true,
+            "amount_satisfaction": false,
+            "terms_variation": false,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": true,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": false,
+            "deferPayment": false,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": true,
+            "apply": false,
+            "vary": false,
+            "defer": false,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": true,
+            "amount_satisfaction": false,
+            "terms_variation": false,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": true,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": false,
+            "deferPayment": false,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": true,
+            "apply": false,
+            "vary": false,
+            "defer": true,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": true,
+            "amount_satisfaction": false,
+            "terms_variation": false,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": true,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": false,
+            "deferPayment": true,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": true,
+            "apply": false,
+            "vary": false,
+            "defer": true,
+            "instrument": true
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": true,
+            "amount_satisfaction": false,
+            "terms_variation": false,
+            "obligation_deferred": true
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": true,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": false,
+            "deferPayment": true,
+            "takeNegotiableInstrument": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "credit": true,
+            "consumer": true,
+            "business": true,
+            "pay": true,
+            "apply": false,
+            "vary": true,
+            "defer": false,
+            "instrument": false
+          },
+          "candidate_inputs": {
+            "credit_provided": true,
+            "consumer_involved": true,
+            "business_course": true,
+            "one_or_more_occasions": true,
+            "payment_to_consumer": true,
+            "amount_satisfaction": false,
+            "terms_variation": true,
+            "obligation_deferred": false
+          },
+          "reviewed_inputs": {
+            "inBusiness": true,
+            "creditToConsumer": true,
+            "payConsumerOrDirected": true,
+            "applyAgainstDebt": false,
+            "varyPaymentTerms": true,
+            "deferPayment": false,
+            "takeNegotiableInstrument": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/acl_definitions_retry/acl-def-serious-injury.json",
+      "candidate_sha256": "5a1378081dcd821229e6f72db342b5ede4540f4959b30ad5fb9f3533adcbce5e",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+      "reviewed_rule": "acl_def_serious_injury_scope",
+      "reviewed_formula_sha256": "73446d2cdeef479826eb3532f72eb59606c313b244ffb9238aa4975d5833df8f",
+      "assumptions": "The injury is acute and physical. Practitioner and nurse findings denote the qualifying treatment or supervision routes represented in the draft. Other treatment routes are outside this comparison.",
+      "assignments": 256,
+      "differences": 36,
+      "counterexamples": [
+        {
+          "assignment": {
+            "treatment": false,
+            "practitioner": false,
+            "nurse": false,
+            "ailment": false,
+            "disorder": false,
+            "defect": false,
+            "morbid": false,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": false,
+            "treatment_by_medical_practitioner": false,
+            "treatment_under_supervision_of_nurse": false,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": true,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": false,
+            "excludedCondition": false,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": false,
+            "practitioner": false,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": false,
+            "morbid": false,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": false,
+            "treatment_by_medical_practitioner": false,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": true,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": false,
+            "excludedCondition": false,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": false,
+            "practitioner": true,
+            "nurse": false,
+            "ailment": false,
+            "disorder": false,
+            "defect": false,
+            "morbid": false,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": false,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": false,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": true,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": false,
+            "excludedCondition": false,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": false,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": false,
+            "morbid": false,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": false,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": true,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": false,
+            "excludedCondition": false,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": false,
+            "nurse": false,
+            "ailment": false,
+            "disorder": false,
+            "defect": false,
+            "morbid": false,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": false,
+            "treatment_under_supervision_of_nurse": false,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": true,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": false,
+            "excludedCondition": false,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": false,
+            "morbid": false,
+            "recurrence": true
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": true,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": false
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": false,
+            "recurrenceOrAggravation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": false,
+            "morbid": true,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": true,
+            "not_morbid_condition": false,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": false,
+            "morbid": true,
+            "recurrence": true
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": true,
+            "not_morbid_condition": false,
+            "not_recurrence_or_aggravation": false
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": true,
+            "morbid": false,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": false,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": true,
+            "morbid": false,
+            "recurrence": true
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": false,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": false
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": true,
+            "morbid": true,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": false,
+            "not_morbid_condition": false,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": false,
+            "defect": true,
+            "morbid": true,
+            "recurrence": true
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": true,
+            "not_defect": false,
+            "not_morbid_condition": false,
+            "not_recurrence_or_aggravation": false
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": true,
+            "defect": false,
+            "morbid": false,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": false,
+            "not_defect": true,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": true,
+            "defect": false,
+            "morbid": false,
+            "recurrence": true
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": false,
+            "not_defect": true,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": false
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": true,
+            "defect": false,
+            "morbid": true,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": false,
+            "not_defect": true,
+            "not_morbid_condition": false,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": true,
+            "defect": false,
+            "morbid": true,
+            "recurrence": true
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": false,
+            "not_defect": true,
+            "not_morbid_condition": false,
+            "not_recurrence_or_aggravation": false
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": true,
+            "defect": true,
+            "morbid": false,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": false,
+            "not_defect": false,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": true,
+            "defect": true,
+            "morbid": false,
+            "recurrence": true
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": false,
+            "not_defect": false,
+            "not_morbid_condition": true,
+            "not_recurrence_or_aggravation": false
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": true,
+            "defect": true,
+            "morbid": true,
+            "recurrence": false
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": false,
+            "not_defect": false,
+            "not_morbid_condition": false,
+            "not_recurrence_or_aggravation": true
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "treatment": true,
+            "practitioner": true,
+            "nurse": true,
+            "ailment": false,
+            "disorder": true,
+            "defect": true,
+            "morbid": true,
+            "recurrence": true
+          },
+          "candidate_inputs": {
+            "medical_or_surgical_treatment_required": true,
+            "treatment_by_medical_practitioner": true,
+            "treatment_under_supervision_of_nurse": true,
+            "not_ailment": true,
+            "not_disorder": false,
+            "not_defect": false,
+            "not_morbid_condition": false,
+            "not_recurrence_or_aggravation": false
+          },
+          "reviewed_inputs": {
+            "acutePhysical": true,
+            "requiresQualifyingTreatment": true,
+            "excludedCondition": true,
+            "recurrenceOrAggravation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    }
+  ],
+  "bindings_sha256": "7121baa5537e5f70f0773f488ad831de549d82e535f3b234ec10fdbc26f7a3c2"
+}

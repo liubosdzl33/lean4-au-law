@@ -1,0 +1,304 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "indexed_terms": 131,
+  "linked_terms": [
+    "acquire",
+    "adjusted turnover",
+    "affected person",
+    "associate regulator",
+    "business",
+    "business day",
+    "consumer goods",
+    "credit provider",
+    "document",
+    "evidential burden",
+    "express warranty",
+    "goods",
+    "interest",
+    "involved",
+    "linked credit provider",
+    "loan contract",
+    "mandatory standard",
+    "materials",
+    "premises",
+    "price",
+    "prior negotiations or arrangements",
+    "product related service",
+    "rely on",
+    "sale by auction",
+    "send",
+    "serious injury or illness",
+    "services",
+    "supply",
+    "tied continuing credit contract",
+    "tied loan contract",
+    "trade or commerce",
+    "transparent",
+    "unsolicited goods",
+    "unsolicited services"
+  ],
+  "reference_resolution_required": [
+    {
+      "term": "ABN",
+      "sha256": "db2ee815ee27ed8a6826405a58bbb66e6f57230dd5ff7c606e81183c764da600"
+    },
+    {
+      "term": "acceptable quality",
+      "sha256": "d5095f8860cc79d5d37aa07df57bc978d18635f4e413f61a6dff6aaab0ef6581"
+    },
+    {
+      "term": "ACN",
+      "sha256": "f03f446c946ceda2ef848f372aad59552e137926205052da15244b14c5504921"
+    },
+    {
+      "term": "adverse publicity order",
+      "sha256": "923ea6925670390c0d6b77d8adb477ec666d50cdffae9c1539b2e8b056879edf"
+    },
+    {
+      "term": "agreement document",
+      "sha256": "805a23b38246ae6cd471159df9485896bff60dfa5b11ebd09e7eee59f2f0c6a6"
+    },
+    {
+      "term": "applicable industry code",
+      "sha256": "b8c4ca04aae0432ac530e492059483ec29dbf4ceebec74134a4d96a246790863"
+    },
+    {
+      "term": "application law",
+      "sha256": "d609c0c5136c3ecbf613fd45990864ea0ec5f2247507d134ed0b76134696399d"
+    },
+    {
+      "term": "assert a right to payment",
+      "sha256": "6848b6e9c357cb2dc2841db508de260ba5444f8858cd3f4c8eb2c9520b938d04"
+    },
+    {
+      "term": "banker",
+      "sha256": "9e3633f73d55f68661f144ccbf5cbfafca7a56d55b0ee92cbbbe683df0b8e304"
+    },
+    {
+      "term": "Commission",
+      "sha256": "c2c55b93088e8f7be9267175c6be0a69437899bc9c5b6b712ec8b79a8b3951d7"
+    },
+    {
+      "term": "consumer",
+      "sha256": "dd2cc99cde3b5afd9eb496e8d94ff0558dbfda3c917b9b8c12365d82f2a46b6d"
+    },
+    {
+      "term": "consumer contract",
+      "sha256": "78d56dbcbb4c4db8bcce0015356425895c0c151649cc58b88b3e2ee69a826c54"
+    },
+    {
+      "term": "continuing credit contract",
+      "sha256": "f72485f2d51c2ecee5db1fe5a4f8eb6472fce35c17522ba758cae98e49201486"
+    },
+    {
+      "term": "contravening conduct",
+      "sha256": "4ae1bd7f804094935e1ef5411bec032deed03c80def09cb131a58c2403765a13"
+    },
+    {
+      "term": "credit card",
+      "sha256": "359942152a27dda4bb030b26255220a51683b189cc2c16c059404f591493b715"
+    },
+    {
+      "term": "dealer",
+      "sha256": "bc89fd41eb93e7d7ed3677d20845cde5ce5309c3b2b134e569eb72bcd3e286ac"
+    },
+    {
+      "term": "debit card",
+      "sha256": "c1d8339010b0ca156fc94647e27405db4454f9af458872d5eba71abde01d2014"
+    },
+    {
+      "term": "declared term",
+      "sha256": "b3ccd56568761c53ef028e26edccd473a2efc3963aaad2434bafdc3029b2524e"
+    },
+    {
+      "term": "disclosed purpose",
+      "sha256": "1e4e20a8c5be18bb67148e663e59dacf88c66cd28fa3c5fb4d7781ddd38a8913"
+    },
+    {
+      "term": "displayed price",
+      "sha256": "e668d4b9acb0cfe290d23b01ae01ed1f158da811e95308c756215f48bedae510"
+    },
+    {
+      "term": "egg",
+      "sha256": "d9c493d61d9f25cefd54a3f0b085532a8c701982157800f621d4a28ba22799ad"
+    },
+    {
+      "term": "financial product",
+      "sha256": "cc7118bf0888a75f41b9153ada1367e1a4a2b2a4e81f129b2635ce9f28f39a4d"
+    },
+    {
+      "term": "financial service",
+      "sha256": "23295446cd38a6bc3a37dce7fa9f9f593147c90ec02891314ea9c2db75ed7299"
+    },
+    {
+      "term": "free range egg",
+      "sha256": "ab3983e619e184e4378cbf2dd9f0ba13fa13cd81af4637d022d7ee7ed33300a4"
+    },
+    {
+      "term": "gift card",
+      "sha256": "de35349d68470707584b433648259de352f22abea0878beca5bee0dece0ba7df"
+    },
+    {
+      "term": "grown",
+      "sha256": "740dac06d34971e3a4ee0b71f97d072d89c618df9aa2b68d84158fbcc9827dce"
+    },
+    {
+      "term": "GST",
+      "sha256": "bf50cfabbdaaea8ead47928ab7786d318f55ce2d732a32cefc47b71684d24ec0"
+    },
+    {
+      "term": "industry code",
+      "sha256": "00d442f0983b6a838514f01ce73e0de9a61c129b63784c2e4637e964f5d3d9dc"
+    },
+    {
+      "term": "information provider",
+      "sha256": "a9c816684ed60c138831b5f60ea8d607b433472a197d419d9ec36f732eddc574"
+    },
+    {
+      "term": "information standard",
+      "sha256": "17035bc9ea30bbb0d965804ac9b5e633489492494ce1ad49a837255f383ea330"
+    },
+    {
+      "term": "interim ban",
+      "sha256": "186c8190404722e4cddf5c141ca048ea00337b398e2a0e9f731d3a581831f7c3"
+    },
+    {
+      "term": "lay ‑ by agreement",
+      "sha256": "fc6d508109cf7976ebd1662dab0a3578c55b2ef70a16cc46e4c7fdfce041bfb2"
+    },
+    {
+      "term": "linked credit contract",
+      "sha256": "0f86d312f2e5e63fa355f52d388e6fe5d8c8b7a31071abe6a34fbc88edba1eb0"
+    },
+    {
+      "term": "major failure",
+      "sha256": "dfe7814af65ba62e4c1aa1eeb46543b98c57a29c3944500a2249c5055a4a8027"
+    },
+    {
+      "term": "manufacturer",
+      "sha256": "29c3737b4a0ec1e85a8121e52c0a11a57fe470455faf351afbc9876926ac81d0"
+    },
+    {
+      "term": "market",
+      "sha256": "3554c9d2c97a9ca0b7e6f1eb8caf2ade14ef57ef1316c47813386553ed3ae5c7"
+    },
+    {
+      "term": "mixed supply",
+      "sha256": "2033d003e6d2a60219f672fc16e8afff567d259171e94105bc07011621970ae5"
+    },
+    {
+      "term": "National Credit Code",
+      "sha256": "ce5a5978e31ca5b44b26506b24b33c5b186591c13dab240e67ec3b81831f1cf3"
+    },
+    {
+      "term": "negotiated by telephone",
+      "sha256": "06eb0bdff2ded1c533b0362940fd0f5ee71ff59d50eb49b279f5c8d07141fd65"
+    },
+    {
+      "term": "negotiation",
+      "sha256": "5b0341c226c19632f921c03584157e4365e5bf991c657b8bbbc8d29b42b7bc78"
+    },
+    {
+      "term": "new participant",
+      "sha256": "f25ef4d7e32e17436544446585dbe30c6529278b5485dc6273c153efbd53ddfe"
+    },
+    {
+      "term": "non ‑ linked credit contract",
+      "sha256": "c1ea8a94973057440b137898ece3e93ba4d6bd960d02a4dc0312ae45a0ce2005"
+    },
+    {
+      "term": "participation payment",
+      "sha256": "a3e2a12eb76f87a3605b2fc94d68a2381fa4cb507b8f83caae6dd5247f3f90eb"
+    },
+    {
+      "term": "permanent ban",
+      "sha256": "74d56e488a3418c435b9ec34f957be7089e0b0faf16d8c7209bab5518ac412da"
+    },
+    {
+      "term": "post ‑ supply fee",
+      "sha256": "2fcd7523075489994012d82f3f2379db5764ee83677ab2a95136ef41bf533fcd"
+    },
+    {
+      "term": "proof of transaction",
+      "sha256": "0e70fa4a1e4339eba1ce1eca49ee195f94855644f727ffbe16e3d090f9cff73e"
+    },
+    {
+      "term": "pyramid scheme",
+      "sha256": "5f61cc2c6c25d495cd78236a06e91735fee360953aba57fa0258aa09e0353f79"
+    },
+    {
+      "term": "recall notice",
+      "sha256": "426a4813f5e1d26ed50b66719504fd1395097afd0f1f8f4e02a0631d5eece827"
+    },
+    {
+      "term": "recovery period",
+      "sha256": "245926d938ea94222c7303ef8bda16af43dcfb9b44ea63aca29b6c62d73cd385"
+    },
+    {
+      "term": "recruitment payment",
+      "sha256": "ff1af21f68daf0332ec96dba86198dca8c4e9c17baea6f29ca88667e622d24cc"
+    },
+    {
+      "term": "rejection period",
+      "sha256": "f04f190a6f899c0fab6401efd16f8e59895740da072a1a6247ffeda25d9b7d3d"
+    },
+    {
+      "term": "related contract or instrument",
+      "sha256": "3afce17b64dcb1395841a70f249dd648f4c541c99cc886af055bf4c0cacaeee8"
+    },
+    {
+      "term": "safety standard",
+      "sha256": "cf7d53b0c793db342d35df315f674ff558dc1a588380a5023d1631ffe0964f0a"
+    },
+    {
+      "term": "ship",
+      "sha256": "3d1284ae0fde12c457ce7e871748b56307c91338a2b8de48061e9b53e68510b8"
+    },
+    {
+      "term": "single price",
+      "sha256": "c1f4f9ec0bf0c589ad4d7a421d5f6e85ca386a0dc8ab35162637c2588a1d415d"
+    },
+    {
+      "term": "small business contract",
+      "sha256": "d44916f6311316a9f1a2109fe7db77b00411800ed75d87f7efbc01dab78a7610"
+    },
+    {
+      "term": "substantiation notice compliance period",
+      "sha256": "e731cae5507baea77dc18aaad0a466d6062fc074a14c0714f4c911e61b11b3b2"
+    },
+    {
+      "term": "supply of limited title",
+      "sha256": "8aaf7b3ca0ef7081fc744aa2c20e086a9d610e8e8d1dd27ff4503560fcf083ba"
+    },
+    {
+      "term": "telecommunications service",
+      "sha256": "e5c053bb60ad9300f2aaf850dc79935c5446d5a0871f8222bdd2275ff2ed36d3"
+    },
+    {
+      "term": "termination charge",
+      "sha256": "005c8081b9aedff63a483a2e27cf2860e13cef1abf9cd2ba9712baba6ee3fb2c"
+    },
+    {
+      "term": "unsolicited consumer agreement",
+      "sha256": "6458e343fa031707ba72b958a8ef2054eaa0e2a5afd13ff1df0c3dbb06da4c4b"
+    },
+    {
+      "term": "upfront price",
+      "sha256": "adc7264f27aed6cdea11bb196a3c9ca99a41cb75353319faa373c16298715bdf"
+    },
+    {
+      "term": "warranty against defects",
+      "sha256": "3073121fec4b5001df573128dcd25be0c3788aaa632395f21cc451405cfe8f7d"
+    }
+  ],
+  "draft_job_count": 33,
+  "limits": "Linked terms may remain partially modeled. Each draft targets one Boolean gate and requires source review. References require separate resolution.",
+  "typed_terms": [
+    "breach turnover period"
+  ],
+  "jobs_sha256": "aca2c01f08868725df90c7f7ff321e20ca4de368f2eee3f6bbc739f1f2ae65fe"
+}

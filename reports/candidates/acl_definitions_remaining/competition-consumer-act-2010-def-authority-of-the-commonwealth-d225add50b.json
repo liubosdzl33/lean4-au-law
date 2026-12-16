@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:17:42.372600+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions",
+  "extractor_version": 5,
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "focus": "def:authority of the Commonwealth",
+  "focus_span": {
+    "start": 3059,
+    "end": 3361,
+    "sha256": "d225add50b8349626b46e6300fe3625df11cc0d48881d3b8d31abdd90a73148a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the definition of authority of the Commonwealth apply? Include its stated exclusions.",
+  "usage": {
+    "elapsed_ms": 2174.69,
+    "prompt_tokens": 337,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 211,
+    "load_duration_ns": 128320033
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2174.69,
+        "prompt_tokens": 337,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 211,
+        "load_duration_ns": 128320033
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "commonwealth_authority_applies",
+    "meaning": "true means the entity is classified as an authority of the Commonwealth under section 2 of the Competition and Consumer Act 2010",
+    "inputs": [
+      "body_corporate_established_by_commonwealth",
+      "incorporated_company_with_commonwealth_interest"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "body_corporate_established_by_commonwealth",
+          "value": true
+        },
+        {
+          "input": "incorporated_company_with_commonwealth_interest",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "exclusions not explicitly modeled (e.g., entities not established by or under Commonwealth law, or not having a controlling interest)",
+      "does not model the legal interpretation of 'controlling interest' or 'law of a Territory'",
+      "does not model the application of this definition to specific entities or cases"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "body_corporate_established_by_commonwealth"
+      },
+      {
+        "var": "incorporated_company_with_commonwealth_interest"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3059,
+    "end": 3095,
+    "sha256": "ba7dd3dc4e85ddd07bea44a637cda8367fab036b4dbef58cbca7c2358033a48d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

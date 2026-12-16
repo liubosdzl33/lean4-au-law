@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:20:34.027223+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions",
+  "extractor_version": 5,
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "focus": "def:non ‑ party",
+  "focus_span": {
+    "start": 13532,
+    "end": 13823,
+    "sha256": "ff54790f32190cc60e143ef819f3aa8a93d09473195d4d41b00b8828b1c78711"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the definition of non ‑ party apply? Include its stated exclusions.",
+  "usage": {
+    "elapsed_ms": 1704.42,
+    "prompt_tokens": 529,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 158,
+    "load_duration_ns": 131606199
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2029.22,
+        "prompt_tokens": 346,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 132622837
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1704.42,
+        "prompt_tokens": 529,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 131606199
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "non_party_applies",
+    "meaning": "true means the person is not, or has not been, a party to an enforcement proceeding in relation to the conduct or the term of a contract.",
+    "inputs": [
+      "enforcement_proceeding_conduct",
+      "enforcement_proceeding_term"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "enforcement_proceeding_conduct",
+          "value": false
+        },
+        {
+          "input": "enforcement_proceeding_term",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "excludes cases where the person is a party to an enforcement proceeding in relation to the conduct",
+      "excludes cases where the person is a party to an enforcement, proceeding in relation to the term of a contract"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "enforcement_proceeding_conduct"
+        }
+      },
+      {
+        "not": {
+          "var": "enforcement_proceeding_term"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 13551,
+    "end": 13683,
+    "sha256": "f0eb856d69a287103a5788864f202b69c5389af072924a280c9b43a9c3a9cafe"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

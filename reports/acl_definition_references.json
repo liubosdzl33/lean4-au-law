@@ -1,0 +1,938 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "references": [
+    {
+      "term": "acceptable quality",
+      "span_sha256": "d5095f8860cc79d5d37aa07df57bc978d18635f4e413f61a6dff6aaab0ef6581",
+      "reference": "54(2) to (7)",
+      "targets": [
+        {
+          "section": "54",
+          "status": "heading_resolved",
+          "provision_key": "v3:f066288079a9b358d9012da665709b88247faf65e0a283125e1482aae9e695ac",
+          "text_sha256": "c789f689500b8443d0f56a74bdf92acd191ecb67d00f63d5782d1a1f00d73f0a",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 54 Guarantee as to acceptable quality",
+          "section_rule_ids": [
+            "acl_s54_abnormal_use",
+            "acl_s54_disclosure",
+            "acl_s54_examination",
+            "acl_s54_notice",
+            "acl_s54_reasonable_quality",
+            "acl_s54_scope"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "adverse publicity order",
+      "span_sha256": "923ea6925670390c0d6b77d8adb477ec666d50cdffae9c1539b2e8b056879edf",
+      "reference": "247(2)",
+      "targets": [
+        {
+          "section": "247",
+          "status": "heading_resolved",
+          "provision_key": "v3:dae881449cea3c05228d2c3a148264e99b649f7b0785a7e014a19a8101913e5b",
+          "text_sha256": "1c7869ed94f3d4881f0b453ed7b7ae27d812089f5231bc084c0eb17eb7b2601e",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 247 Adverse publicity orders",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "agreement document",
+      "span_sha256": "805a23b38246ae6cd471159df9485896bff60dfa5b11ebd09e7eee59f2f0c6a6",
+      "reference": "78(2)",
+      "targets": [
+        {
+          "section": "78",
+          "status": "heading_resolved",
+          "provision_key": "v3:56fdd958cd8cef4eae5c3ce1770d35824bfa96dd6245acefde4471c4b066514a",
+          "text_sha256": "ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "assert a right to payment",
+      "span_sha256": "6848b6e9c357cb2dc2841db508de260ba5444f8858cd3f4c8eb2c9520b938d04",
+      "reference": "10(1)",
+      "targets": [
+        {
+          "section": "10",
+          "status": "heading_resolved",
+          "provision_key": "v3:811457be1984d3a9553f476cf41370bb01b9ec6202f450650e0f8e99cf853f85",
+          "text_sha256": "40b798923cce7f417c6d66673c97e3cbba33cac0e63993f7f4ab31e0b9228915",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 10 Asserting a right to payment",
+          "section_rule_ids": [
+            "acl_intro_s10_collection",
+            "acl_intro_s10_demand",
+            "acl_intro_s10_document",
+            "acl_intro_s10_listing",
+            "acl_intro_s10_proceedings",
+            "acl_intro_s10_sender_presumption"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "consumer",
+      "span_sha256": "dd2cc99cde3b5afd9eb496e8d94ff0558dbfda3c917b9b8c12365d82f2a46b6d",
+      "reference": "3",
+      "targets": [
+        {
+          "section": "3",
+          "status": "heading_resolved",
+          "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+          "text_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer",
+          "section_rule_ids": [
+            "acl_s3_credit",
+            "acl_s3_goods_routes",
+            "acl_s3_mixed",
+            "acl_s3_mixed_other",
+            "acl_s3_mixed_supplier",
+            "acl_s3_mixed_value",
+            "acl_s3_nonpurchase_other",
+            "acl_s3_nonpurchase_supplier",
+            "acl_s3_nonpurchase_value",
+            "acl_s3_presumption",
+            "acl_s3_price_limit_1",
+            "acl_s3_price_limit_3",
+            "acl_s3_purchase_default",
+            "acl_s3_resupply",
+            "acl_s3_services_routes",
+            "acl_s3_supply",
+            "acl_s3_transformation"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "consumer contract",
+      "span_sha256": "78d56dbcbb4c4db8bcce0015356425895c0c151649cc58b88b3e2ee69a826c54",
+      "reference": "23(3)",
+      "targets": [
+        {
+          "section": "23",
+          "status": "heading_resolved",
+          "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+          "text_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts",
+          "section_rule_ids": [
+            "acl_s23_casual",
+            "acl_s23_consumer",
+            "acl_s23_continues",
+            "acl_s23_employee_route",
+            "acl_s23_fraction",
+            "acl_s23_make",
+            "acl_s23_not_consideration_exclusion",
+            "acl_s23_rely",
+            "acl_s23_separate",
+            "acl_s23_small",
+            "acl_s23_turnover_supply",
+            "acl_s23_void"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "continuing credit contract",
+      "span_sha256": "f72485f2d51c2ecee5db1fe5a4f8eb6472fce35c17522ba758cae98e49201486",
+      "reference": "14(1)",
+      "targets": [
+        {
+          "section": "14",
+          "status": "heading_resolved",
+          "provision_key": "v3:369677918002fb136e1d7ed5c393e33d08c9a6fa1381a2a08b377993df04bf28",
+          "text_sha256": "92bc0311f84cb438f165e4aab4c18ea31df313a90a25d529ccfd57ca5448cf28",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 14 Meaning of continuing credit contract",
+          "section_rule_ids": [
+            "acl_intro_s14_continuing",
+            "acl_intro_s14_third_party"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "contravening conduct",
+      "span_sha256": "4ae1bd7f804094935e1ef5411bec032deed03c80def09cb131a58c2403765a13",
+      "reference": "239(1)(a)(i)",
+      "targets": [
+        {
+          "section": "239",
+          "status": "heading_resolved",
+          "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+          "text_sha256": "ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "credit card",
+      "span_sha256": "359942152a27dda4bb030b26255220a51683b189cc2c16c059404f591493b715",
+      "reference": "39(5)",
+      "targets": [
+        {
+          "section": "39",
+          "status": "heading_resolved",
+          "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+          "text_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc.",
+          "section_rule_ids": [
+            "acl_s39_credit",
+            "acl_s39_credit_to_debit",
+            "acl_s39_debit",
+            "acl_s39_debit_to_credit",
+            "acl_s39_issuer",
+            "acl_s39_send"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "dealer",
+      "span_sha256": "bc89fd41eb93e7d7ed3677d20845cde5ce5309c3b2b134e569eb72bcd3e286ac",
+      "reference": "71",
+      "targets": [
+        {
+          "section": "71",
+          "status": "heading_resolved",
+          "provision_key": "v3:72582e635c3a1dc27114f0bb00e200ba2a812004474bb7ba72e6af03d826e652",
+          "text_sha256": "984d1a1fdda74ef9225bca6febfe30aee2f6407442435a349bcee051fd422aab",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 71 Meaning of dealer",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "debit card",
+      "span_sha256": "c1d8339010b0ca156fc94647e27405db4454f9af458872d5eba71abde01d2014",
+      "reference": "39(6)",
+      "targets": [
+        {
+          "section": "39",
+          "status": "heading_resolved",
+          "provision_key": "v3:7b548e877997aba1fb4df5aa18ef2762fa277b9ee548d508add7fd01b52f472d",
+          "text_sha256": "d4222baf5a545a4125bc072dd2bcc28a900743aeeea73671193261f967d3027c",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 39 Unsolicited cards etc.",
+          "section_rule_ids": [
+            "acl_s39_credit",
+            "acl_s39_credit_to_debit",
+            "acl_s39_debit",
+            "acl_s39_debit_to_credit",
+            "acl_s39_issuer",
+            "acl_s39_send"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "declared term",
+      "span_sha256": "b3ccd56568761c53ef028e26edccd473a2efc3963aaad2434bafdc3029b2524e",
+      "reference": "239(1)(a)(ii), 243A(1) and 243B(1)",
+      "targets": [
+        {
+          "section": "239",
+          "status": "heading_resolved",
+          "provision_key": "v3:76975f3ebd5ccbcd46abee73ebe1880286f51c3ebac54d97120b08ead9b975e8",
+          "text_sha256": "ee9703bfac82fdc09e76f539b73464ce057b6f06cf118fe069d9a3631e10c31a",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 239 Orders to redress etc. loss or damage suffered by non ‑ parties",
+          "section_rule_ids": []
+        },
+        {
+          "section": "243A",
+          "status": "heading_resolved",
+          "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+          "text_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term",
+          "section_rule_ids": []
+        },
+        {
+          "section": "243B",
+          "status": "heading_resolved",
+          "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+          "text_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "disclosed purpose",
+      "span_sha256": "1e4e20a8c5be18bb67148e663e59dacf88c66cd28fa3c5fb4d7781ddd38a8913",
+      "reference": "55(2)",
+      "targets": [
+        {
+          "section": "55",
+          "status": "heading_resolved",
+          "provision_key": "v3:685274675c9f3c3702c7f3e46fd6ad5d774a88236c05270cf3a2e909c250306f",
+          "text_sha256": "82708a712b099813a9aa0a0c9ea32e2f98df72d2209574b4587f4e4e51582605",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 55 Guarantee as to fitness for any disclosed purpose etc.",
+          "section_rule_ids": [
+            "acl_s55_disclosed",
+            "acl_s55_reliance_exception",
+            "acl_s55_scope"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "displayed price",
+      "span_sha256": "e668d4b9acb0cfe290d23b01ae01ed1f158da811e95308c756215f48bedae510",
+      "reference": "47(2) to (5)",
+      "targets": [
+        {
+          "section": "47",
+          "status": "heading_resolved",
+          "provision_key": "v3:468eb2d3636f23c18a357070e3685388f81a278b2cd33a6a1a75dfd7426809d3",
+          "text_sha256": "dd98d954df4738efd07b0b8df1a42fd5c58c87adc10f51a4a016ddaf525bf155",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 47 Multiple pricing",
+          "section_rule_ids": [
+            "acl_s47_catalogue_location",
+            "acl_s47_display_source",
+            "acl_s47_excluded_display",
+            "acl_s47_retraction",
+            "acl_s47_supply"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "egg",
+      "span_sha256": "d9c493d61d9f25cefd54a3f0b085532a8c701982157800f621d4a28ba22799ad",
+      "reference": "137A(3)",
+      "targets": [
+        {
+          "section": "137A",
+          "status": "heading_resolved",
+          "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+          "text_sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "free range egg",
+      "span_sha256": "ab3983e619e184e4378cbf2dd9f0ba13fa13cd81af4637d022d7ee7ed33300a4",
+      "reference": "137A(4)",
+      "targets": [
+        {
+          "section": "137A",
+          "status": "heading_resolved",
+          "provision_key": "v3:087721e3d3c9c889d44e7d3ccd6b127a8101728d00e6d924c630d7e798f2b667",
+          "text_sha256": "ccc5e8d7d870447bc0c65ee849636d6d2aeb7c6052465417d5cea85bf2974625",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 137A Safe harbour for complying with information standards about free range eggs",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "gift card",
+      "span_sha256": "de35349d68470707584b433648259de352f22abea0878beca5bee0dece0ba7df",
+      "reference": "99A",
+      "targets": [
+        {
+          "section": "99A",
+          "status": "heading_resolved",
+          "provision_key": "v3:8b99fe4fcafd36837353357a43e6ac68cd3f34dd5e5cbd921e31fc8aa132c84e",
+          "text_sha256": "d557edd94391549ce06d7fd9574877d46cd01bd1b4505a669f6dd9827bc32c93",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 99A Meaning of gift card",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "grown",
+      "span_sha256": "740dac06d34971e3a4ee0b71f97d072d89c618df9aa2b68d84158fbcc9827dce",
+      "reference": "255(7)",
+      "targets": [
+        {
+          "section": "255",
+          "status": "heading_resolved",
+          "provision_key": "v3:c9979852eb084ec8ca3bfdd854a03c87713830fc219e1eae6356e63ba5b72b4b",
+          "text_sha256": "bb20477874b0b3c75f7b2b9f668d313988ab3e40eab111395b842cedba3713cb",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 3 — Country of origin representations / section 255 Country of origin representations do not contravene certain provisions",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "information provider",
+      "span_sha256": "a9c816684ed60c138831b5f60ea8d607b433472a197d419d9ec36f732eddc574",
+      "reference": "19(5) and (6)",
+      "targets": [
+        {
+          "section": "19",
+          "status": "heading_resolved",
+          "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+          "text_sha256": "39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers",
+          "section_rule_ids": [
+            "acl_s19_advertisement",
+            "acl_s19_goods_exclusion",
+            "acl_s19_land_exclusion",
+            "acl_s19_provider_definition",
+            "acl_s19_provider_publication"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "information standard",
+      "span_sha256": "17035bc9ea30bbb0d965804ac9b5e633489492494ce1ad49a837255f383ea330",
+      "reference": "134(1)",
+      "targets": [
+        {
+          "section": "134",
+          "status": "heading_resolved",
+          "provision_key": "v3:21860f7149f0ddb446290d9df24bd2c6e9b0b25d1f93885a5a4f9d9157c0d343",
+          "text_sha256": "2a640e7fd6ec11b5bba94a33d824950d0de717838b103e29de82163dd1392948",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 4 — Information standards / section 134 Making information standards for goods and services",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "interim ban",
+      "span_sha256": "186c8190404722e4cddf5c141ca048ea00337b398e2a0e9f731d3a581831f7c3",
+      "reference": "109(1) and (2)",
+      "targets": [
+        {
+          "section": "109",
+          "status": "heading_resolved",
+          "provision_key": "v3:b8d96f4d07a0b5a223d1521f0b018690c82c1456792f8711b9f6d4fc173d9b2b",
+          "text_sha256": "1b6ac35561be7df6f2333b910964acdf271b2cbfa688e665a7bf462d7df38802",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Interim bans / section 109 Interim bans on consumer goods or product related services that will or may cause injury to any person etc.",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "lay ‑ by agreement",
+      "span_sha256": "fc6d508109cf7976ebd1662dab0a3578c55b2ef70a16cc46e4c7fdfce041bfb2",
+      "reference": "96(3)",
+      "targets": [
+        {
+          "section": "96",
+          "status": "heading_resolved",
+          "provision_key": "v3:6861a51a71f6d95744eb00826ed23942a727f43b75c929ee69ef721b9daeb5cf",
+          "text_sha256": "6890a0acf84b1322253b84373eaa849ca75f2a16f9b811209536de5770c3c93f",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 96 Lay ‑ by agreements must be in writing etc.",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "linked credit contract",
+      "span_sha256": "0f86d312f2e5e63fa355f52d388e6fe5d8c8b7a31071abe6a34fbc88edba1eb0",
+      "reference": "278(2)",
+      "targets": [
+        {
+          "section": "278",
+          "status": "heading_resolved",
+          "provision_key": "v3:1008ce53148e5665d12779e1ad63f8c19bc900ee3da4dcc1964064fbd2932542",
+          "text_sha256": "316711b89cc8732d63e31a2eebfc261a12c5ff12244fecb84125ec94856b8e6e",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 5 — Liability of suppliers and credit providers / Division 1 — Linked credit contracts / section 278 Liability of suppliers and linked credit providers relating to linked credit contracts",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "major failure",
+      "span_sha256": "dfe7814af65ba62e4c1aa1eeb46543b98c57a29c3944500a2249c5055a4a8027",
+      "reference": "260 and 268",
+      "targets": [
+        {
+          "section": "260",
+          "status": "heading_resolved",
+          "provision_key": "v3:f217d86d5adc000d479ac85683f6f2fd3ef00cc4b630688d532409c5d3e11268",
+          "text_sha256": "a4af51bdc02cb837ee9bca172c8147f1708f43368d1fd650da33045eb587893b",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 260 When a failure to comply with a guarantee is a major failure",
+          "section_rule_ids": []
+        },
+        {
+          "section": "268",
+          "status": "heading_resolved",
+          "provision_key": "v3:ac6d94aa1febdfbc4400e20872d2835f6c8f5e8bce1e2e4b83a91b82e168b0ae",
+          "text_sha256": "77b2bde83bc618c482e46063563e7e2242a6a520e14781acc252fe95ff86c742",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision B—Action against suppliers of services / section 268 When a failure to comply with a guarantee is a major failure",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "manufacturer",
+      "span_sha256": "29c3737b4a0ec1e85a8121e52c0a11a57fe470455faf351afbc9876926ac81d0",
+      "reference": "7",
+      "targets": [
+        {
+          "section": "7",
+          "status": "heading_resolved",
+          "provision_key": "v3:8c71a2107f518e32da06fed0479bb6876ebca26a9bc8ca3e1dab4cbe5d2369a0",
+          "text_sha256": "6bacf7aa9e998b71b4d0ad0f9c9e4a581285f2b6ebe03354f03dd48e39ade52e",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 7 Meaning of manufacturer",
+          "section_rule_ids": [
+            "acl_intro_s7_holding_out",
+            "acl_intro_s7_import_on_behalf",
+            "acl_intro_s7_importer",
+            "acl_intro_s7_mark",
+            "acl_intro_s7_mark_applied",
+            "acl_intro_s7_mark_presumption",
+            "acl_intro_s7_other_holding_out",
+            "acl_intro_s7_production"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "mixed supply",
+      "span_sha256": "2033d003e6d2a60219f672fc16e8afff567d259171e94105bc07011621970ae5",
+      "reference": "3(11)",
+      "targets": [
+        {
+          "section": "3",
+          "status": "heading_resolved",
+          "provision_key": "v3:d966419c176fb52cb01685fbd4c370ff1e81a7d91150f614d0dd46e10cbd6969",
+          "text_sha256": "abd360e645b2066c7c594e492813d3f496ac84685b6b58770aaf4a13d47a9679",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer",
+          "section_rule_ids": [
+            "acl_s3_credit",
+            "acl_s3_goods_routes",
+            "acl_s3_mixed",
+            "acl_s3_mixed_other",
+            "acl_s3_mixed_supplier",
+            "acl_s3_mixed_value",
+            "acl_s3_nonpurchase_other",
+            "acl_s3_nonpurchase_supplier",
+            "acl_s3_nonpurchase_value",
+            "acl_s3_presumption",
+            "acl_s3_price_limit_1",
+            "acl_s3_price_limit_3",
+            "acl_s3_purchase_default",
+            "acl_s3_resupply",
+            "acl_s3_services_routes",
+            "acl_s3_supply",
+            "acl_s3_transformation"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "negotiated by telephone",
+      "span_sha256": "06eb0bdff2ded1c533b0362940fd0f5ee71ff59d50eb49b279f5c8d07141fd65",
+      "reference": "78(3)",
+      "targets": [
+        {
+          "section": "78",
+          "status": "heading_resolved",
+          "provision_key": "v3:56fdd958cd8cef4eae5c3ce1770d35824bfa96dd6245acefde4471c4b066514a",
+          "text_sha256": "ea57502e659475c3e2fff8fde35912de17ef9c6c9e1904271ea3b8a381fbf0b1",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision C—Requirements for unsolicited consumer agreements etc. / section 78 Requirement to give document to the consumer",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "negotiation",
+      "span_sha256": "5b0341c226c19632f921c03584157e4365e5bf991c657b8bbbc8d29b42b7bc78",
+      "reference": "72",
+      "targets": [
+        {
+          "section": "72",
+          "status": "heading_resolved",
+          "provision_key": "v3:bdee669860337c9aab1d446aedf4f767ab0680416b9fef8d797376b043cfa08a",
+          "text_sha256": "45824f4c542c957fe341ea36a9037804c7b86742e90f6f824d17ff5b037bd705",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 72 Meaning of negotiation",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "new participant",
+      "span_sha256": "f25ef4d7e32e17436544446585dbe30c6529278b5485dc6273c153efbd53ddfe",
+      "reference": "45(2)",
+      "targets": [
+        {
+          "section": "45",
+          "status": "heading_resolved",
+          "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+          "text_sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme",
+          "section_rule_ids": [
+            "acl_s45_new_participant",
+            "acl_s45_scheme"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "non ‑ linked credit contract",
+      "span_sha256": "c1ea8a94973057440b137898ece3e93ba4d6bd960d02a4dc0312ae45a0ce2005",
+      "reference": "287(5)",
+      "targets": [
+        {
+          "section": "287",
+          "status": "heading_resolved",
+          "provision_key": "v3:2c68e52159f276bc385614d0bb07868678791878364ac6a604d55e5b7474677c",
+          "text_sha256": "f18793090eed45d30729a92b0d554b55fc3c410218af5a4fada774eccbd13640",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 5 — Liability of suppliers and credit providers / Division 2 — Non ‑ linked credit contracts / section 287 Liability of suppliers and credit providers relating to non ‑ linked credit contracts",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "participation payment",
+      "span_sha256": "a3e2a12eb76f87a3605b2fc94d68a2381fa4cb507b8f83caae6dd5247f3f90eb",
+      "reference": "45(1)(a)",
+      "targets": [
+        {
+          "section": "45",
+          "status": "heading_resolved",
+          "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+          "text_sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme",
+          "section_rule_ids": [
+            "acl_s45_new_participant",
+            "acl_s45_scheme"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "permanent ban",
+      "span_sha256": "74d56e488a3418c435b9ec34f957be7089e0b0faf16d8c7209bab5518ac412da",
+      "reference": "114(1) and (2)",
+      "targets": [
+        {
+          "section": "114",
+          "status": "heading_resolved",
+          "provision_key": "v3:543f8f20a7aaa7798561d02f84d62d2750ca57e401b94759f182618223de9e66",
+          "text_sha256": "06d66588a986c33b0b9f82b51de4cff2f5f97dced655770728d057714f80e78c",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision B—Permanent bans / section 114 Permanent bans on consumer goods or product related services",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "post ‑ supply fee",
+      "span_sha256": "2fcd7523075489994012d82f3f2379db5764ee83677ab2a95136ef41bf533fcd",
+      "reference": "99D(2)",
+      "targets": [
+        {
+          "section": "99D",
+          "status": "heading_resolved",
+          "provision_key": "v3:f32b06dcd373e39d8d8686619b5d31673ae136ac2a2279d1c0729f8c0d3fa350",
+          "text_sha256": "1d4244b95827fa88b9aab7268c3680e8ee6d8231986ea031a0fe7e24a126bdc2",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision B—Requirements relating to gift cards / section 99D Terms and conditions not to allow post ‑ supply fees",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "proof of transaction",
+      "span_sha256": "0e70fa4a1e4339eba1ce1eca49ee195f94855644f727ffbe16e3d090f9cff73e",
+      "reference": "100(4)",
+      "targets": [
+        {
+          "section": "100",
+          "status": "heading_resolved",
+          "provision_key": "v3:e39600b06063b97f9eca2fffe30fbd3942eb49fa67f59453066bc1f998fe6200",
+          "text_sha256": "434e893a1492e34f83555ad85f303ae25eea222be8bf64485693060f5d572b87",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 100 Supplier must provide proof of transaction etc.",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "pyramid scheme",
+      "span_sha256": "5f61cc2c6c25d495cd78236a06e91735fee360953aba57fa0258aa09e0353f79",
+      "reference": "45(1)",
+      "targets": [
+        {
+          "section": "45",
+          "status": "heading_resolved",
+          "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+          "text_sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme",
+          "section_rule_ids": [
+            "acl_s45_new_participant",
+            "acl_s45_scheme"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "recall notice",
+      "span_sha256": "426a4813f5e1d26ed50b66719504fd1395097afd0f1f8f4e02a0631d5eece827",
+      "reference": "122(1)",
+      "targets": [
+        {
+          "section": "122",
+          "status": "heading_resolved",
+          "provision_key": "v3:9870728c9a34a3ddae9e78206cf0df61e05e22555989b07201d5f75dd76aea5e",
+          "text_sha256": "918fca9addf0e1456b7730fbd9d7e7bb78aaa8ae678dda1817870824e11e6e40",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Subdivision A—Compulsory recall of consumer goods / section 122 Compulsory recall of consumer goods",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "recovery period",
+      "span_sha256": "245926d938ea94222c7303ef8bda16af43dcfb9b44ea63aca29b6c62d73cd385",
+      "reference": "41(4)",
+      "targets": [
+        {
+          "section": "41",
+          "status": "heading_resolved",
+          "provision_key": "v3:b8c26248a921b090e68b8104e9e1403d27c17cddb6842df2eca30ed67396275a",
+          "text_sha256": "108adec3eefcc581498ecdfa5a694f49e14f9bd9ea46d20608304bb3acee520a",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 2 — Unsolicited supplies / section 41 Liability etc. of recipient for unsolicited goods",
+          "section_rule_ids": [
+            "acl_s41_damage_exception",
+            "acl_s41_exception",
+            "acl_s41_notice",
+            "acl_s41_payment",
+            "acl_s41_vesting_scope"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "recruitment payment",
+      "span_sha256": "ff1af21f68daf0332ec96dba86198dca8c4e9c17baea6f29ca88667e622d24cc",
+      "reference": "45(1)(b)",
+      "targets": [
+        {
+          "section": "45",
+          "status": "heading_resolved",
+          "provision_key": "v3:b8f1ddf7db5199a49d2b2902f51c5c61d664b43084a74a92c1b561f1c19f2260",
+          "text_sha256": "3048fb35250adf3f7f75f76f4732b26e237a2ba14638d0a21a59ca3488cabad7",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 3 — Pyramid schemes / section 45 Meaning of pyramid scheme",
+          "section_rule_ids": [
+            "acl_s45_new_participant",
+            "acl_s45_scheme"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "rejection period",
+      "span_sha256": "f04f190a6f899c0fab6401efd16f8e59895740da072a1a6247ffeda25d9b7d3d",
+      "reference": "262(2)",
+      "targets": [
+        {
+          "section": "262",
+          "status": "heading_resolved",
+          "provision_key": "v3:c7aba179dc3be64f6dec1bba0a91a1bd65a998ba6bbea32132c826861d17a0ec",
+          "text_sha256": "3947c624b6e0206c9f4de792782478535d32eeb488bf4b7fd3e120e218f1041f",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Subdivision A—Action against suppliers of goods / section 262 When consumers are not entitled to reject goods",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "related contract or instrument",
+      "span_sha256": "3afce17b64dcb1395841a70f249dd648f4c541c99cc886af055bf4c0cacaeee8",
+      "reference": "83(2)",
+      "targets": [
+        {
+          "section": "83",
+          "status": "heading_resolved",
+          "provision_key": "v3:b6a723a2613a96f1ac28f0e3cecbf707fb8a5634e55333c64e75641ae23bfe29",
+          "text_sha256": "d848b8a529c369c8e0fbbf967496f68b92429995c1a972adc1c02c37042e839d",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Terminating unsolicited consumer agreements / section 83 Effect of termination",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "safety standard",
+      "span_sha256": "cf7d53b0c793db342d35df315f674ff558dc1a588380a5023d1631ffe0964f0a",
+      "reference": "104(1)",
+      "targets": [
+        {
+          "section": "104",
+          "status": "heading_resolved",
+          "provision_key": "v3:7fac92098bb3e5f736e96f37adcf6c20ceb1e1b5f8a06cbf3fd58023ff1635b7",
+          "text_sha256": "1514341afe4cbe0bb8ec2f1ec5b59c1d05f0283becfa6e1a8744918358cdf70c",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 3 — Safety of consumer goods and product related services / Division 1 — Safety standards / section 104 Making safety standards for consumer goods and product related services",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "single price",
+      "span_sha256": "c1f4f9ec0bf0c589ad4d7a421d5f6e85ca386a0dc8ab35162637c2588a1d415d",
+      "reference": "48(7)",
+      "targets": [
+        {
+          "section": "48",
+          "status": "heading_resolved",
+          "provision_key": "v3:3f76818ce746ce97f0fb1762c99be2a8efabe7e8a8c46ababd0c63e24d2c6937",
+          "text_sha256": "a8847af8fbd870a06952742608c8188f3b54cd1ca75672ffb37b4b1717ffe324",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 4 — Pricing / section 48 Single price to be specified in certain circumstances",
+          "section_rule_ids": [
+            "acl_s48_charge_included",
+            "acl_s48_corporate_exception",
+            "acl_s48_delivery_minimum",
+            "acl_s48_delivery_permission",
+            "acl_s48_optional_charge_excluded",
+            "acl_s48_prescribed_exception",
+            "acl_s48_prominence",
+            "acl_s48_prominence_exception",
+            "acl_s48_single_required",
+            "acl_s48_tax_included"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "small business contract",
+      "span_sha256": "d44916f6311316a9f1a2109fe7db77b00411800ed75d87f7efbc01dab78a7610",
+      "reference": "23(4)",
+      "targets": [
+        {
+          "section": "23",
+          "status": "heading_resolved",
+          "provision_key": "v3:29530a55db7c976d3f77ccfc8583a60136db8071293f6070e4d6705b4c2878cf",
+          "text_sha256": "c3b73baa403e619ae77011d646984cc51502b20813f7fb953f30bcb5c3c815aa",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 23 Unfair terms of consumer contracts and small business contracts",
+          "section_rule_ids": [
+            "acl_s23_casual",
+            "acl_s23_consumer",
+            "acl_s23_continues",
+            "acl_s23_employee_route",
+            "acl_s23_fraction",
+            "acl_s23_make",
+            "acl_s23_not_consideration_exclusion",
+            "acl_s23_rely",
+            "acl_s23_separate",
+            "acl_s23_small",
+            "acl_s23_turnover_supply",
+            "acl_s23_void"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "substantiation notice compliance period",
+      "span_sha256": "e731cae5507baea77dc18aaad0a466d6062fc074a14c0714f4c911e61b11b3b2",
+      "reference": "221(2)",
+      "targets": [
+        {
+          "section": "221",
+          "status": "heading_resolved",
+          "provision_key": "v3:a7854e6e0864be33eb706d01e90111ead7671862371fcec58d0c1308d5aafddb",
+          "text_sha256": "13a0e08575f924b7391fefe3e196136c8b0fba15642de7a44239e772da86642d",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 1 — Enforcement / Division 2 — Substantiation notices / section 221 Compliance with substantiation notices",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "supply of limited title",
+      "span_sha256": "8aaf7b3ca0ef7081fc744aa2c20e086a9d610e8e8d1dd27ff4503560fcf083ba",
+      "reference": "51(2)",
+      "targets": [
+        {
+          "section": "51",
+          "status": "heading_resolved",
+          "provision_key": "v3:bccd0fe3f80a58acd943bd5d8df5a7d71b7980926f1adfde8634ebc8637a61ba",
+          "text_sha256": "36701c44fe94f27fb0b80426cfb082915cbf0c89ab125608af81bc765e98445b",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Guarantees relating to the supply of goods / section 51 Guarantee as to title",
+          "section_rule_ids": [
+            "acl_s51_limited",
+            "acl_s51_title"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "telecommunications service",
+      "span_sha256": "e5c053bb60ad9300f2aaf850dc79935c5446d5a0871f8222bdd2275ff2ed36d3",
+      "reference": "65(2)",
+      "targets": [
+        {
+          "section": "65",
+          "status": "heading_resolved",
+          "provision_key": "v3:27a4911268c31b611413a069521fd67c1b314f0832554defa5f5f5d6fbce186a",
+          "text_sha256": "30f98fc15fbc2d309393bbb4d3d24e12d4d216007cee6bd19ea54cfc8c2936a5",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision D—Miscellaneous / section 65 Application of this Division to supplies of gas, electricity and telecommunications",
+          "section_rule_ids": [
+            "acl_s65_exclusion"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "termination charge",
+      "span_sha256": "005c8081b9aedff63a483a2e27cf2860e13cef1abf9cd2ba9712baba6ee3fb2c",
+      "reference": "97(2)",
+      "targets": [
+        {
+          "section": "97",
+          "status": "heading_resolved",
+          "provision_key": "v3:5c0fa2806cabf9fe774060b7fca766a777c52a7f7c168a1effafb609ecf18b47",
+          "text_sha256": "8e14d5bc7147d2c338077235b8d4fb0f747df049c823f80b3fbcb24688876cce",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 3 — Lay ‑ by agreements / section 97 Termination of lay ‑ by agreements by consumers",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "unsolicited consumer agreement",
+      "span_sha256": "6458e343fa031707ba72b958a8ef2054eaa0e2a5afd13ff1df0c3dbb06da4c4b",
+      "reference": "69",
+      "targets": [
+        {
+          "section": "69",
+          "status": "heading_resolved",
+          "provision_key": "v3:147975aeb2d811a3a94a3f1c1f20f81c445924f16829916fc6a2b1092f77f6c4",
+          "text_sha256": "f59ce80d581ee2251cbe3f21b04e1b7fcdf2c97b55c18b1654b1586191b95b36",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Subdivision A—Introduction / section 69 Meaning of unsolicited consumer agreement",
+          "section_rule_ids": []
+        }
+      ]
+    },
+    {
+      "term": "upfront price",
+      "span_sha256": "adc7264f27aed6cdea11bb196a3c9ca99a41cb75353319faa373c16298715bdf",
+      "reference": "26(2)",
+      "targets": [
+        {
+          "section": "26",
+          "status": "heading_resolved",
+          "provision_key": "v3:e11590867128247c9a97419fa0f05bbf91aca67ed607e8debebcd9dbd4676458",
+          "text_sha256": "c017bf919048973c2f9f95c6132e0e481973b8b8f2fd75acc7bfb6155bd451d3",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 3 — Unfair contract terms / section 26 Terms that define main subject matter of consumer contracts or small business contracts etc. are unaffected",
+          "section_rule_ids": [
+            "acl_s26_exempt",
+            "acl_s26_upfront"
+          ]
+        }
+      ]
+    },
+    {
+      "term": "warranty against defects",
+      "span_sha256": "3073121fec4b5001df573128dcd25be0c3788aaa632395f21cc451405cfe8f7d",
+      "reference": "102(3)",
+      "targets": [
+        {
+          "section": "102",
+          "status": "heading_resolved",
+          "provision_key": "v3:a137fec3bf57ebfbaff3bfc3b780fed9d9e0e22ac313fad53ffbf05c475ac940",
+          "text_sha256": "e7a95f802227c6b1fc2696271d2e4f9b143ce6d1d6f4980cf834000b7eeb6de4",
+          "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 2 — Consumer transactions / Division 4 — Miscellaneous / section 102 Prescribed requirements for warranties against defects",
+          "section_rule_ids": []
+        }
+      ]
+    }
+  ],
+  "limits": "Only simple internal Schedule 2 references are resolved. Section-level rule IDs do not establish coverage of the cited subsection. External references require separate resolution."
+}

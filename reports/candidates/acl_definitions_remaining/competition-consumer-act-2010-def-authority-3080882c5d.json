@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:14:51.809708+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 2 Definitions",
+  "extractor_version": 5,
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "focus": "def:authority",
+  "focus_span": {
+    "start": 2699,
+    "end": 3058,
+    "sha256": "3080882c5d8420c41aa1918fbbcf7b82992fb4b2f6427aca5f011c429bb5178a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the definition of authority apply? Include its stated exclusions.",
+  "usage": {
+    "elapsed_ms": 2590.81,
+    "prompt_tokens": 345,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 248,
+    "load_duration_ns": 132059144
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2590.81,
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 248,
+        "load_duration_ns": 132059144
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "authority_applies",
+    "meaning": "true means the definition of 'authority' in section 2 applies to a body corporate or incorporated company under the control of a State, Territory, or a body corporate established by law of the State or Territory",
+    "inputs": [
+      "state_established_body_corporate",
+      "territory_established_body_corporate",
+      "state_or_territory_controlling_interest",
+      "incorporated_company"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_established_body_corporate",
+          "value": true
+        },
+        {
+          "input": "territory_established_body_corporate",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "state_or_territory_controlling_interest",
+          "value": true
+        },
+        {
+          "input": "incorporated_company",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes private companies not controlled by State or Territory",
+      "excludes entities not established by law of the State or Territory",
+      "excludes non-incorporated bodies"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "state_established_body_corporate"
+          },
+          {
+            "var": "territory_established_body_corporate"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "state_or_territory_controlling_interest"
+          },
+          {
+            "var": "incorporated_company"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2699,
+    "end": 2790,
+    "sha256": "af0b37caeebb0dfb3f12ad5f7ff399cad79215acb013814cc0ab72460181b530"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

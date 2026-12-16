@@ -172,6 +172,42 @@
       "rules": [
         "acl_def_unsolicited_services_scope"
       ]
+    },
+    "serious injury or illness": {
+      "sha256": "fc63c919e2cc17af62b3214776ac869b0063cbf2c4cdedfe9d03781651b08444",
+      "rules": [
+        "acl_def_serious_injury_scope"
+      ]
+    },
+    "prior negotiations or arrangements": {
+      "sha256": "5ebeeecda85649621dfb971ebaaaebf9f10d333e7260af2a3b7b6b61e667f922",
+      "rules": [
+        "acl_def_prior_negotiations_scope"
+      ]
+    },
+    "sale by auction": {
+      "sha256": "38d0ce9c4bd924729d17784cf835721c4315cf832f194211000e5754c1097077",
+      "rules": [
+        "acl_def_auction_sale_scope"
+      ]
+    },
+    "loan contract": {
+      "sha256": "d5558c36f9ef1b5a6baddb090846f5453de599ef8ab4c0f206c5b713187d9268",
+      "rules": [
+        "acl_def_loan_contract_scope"
+      ]
+    },
+    "interest": {
+      "sha256": "f180882a5aac28450107379975d98c779a3864be7444232b5170c9c417a58254",
+      "rules": [
+        "acl_def_land_interest_scope"
+      ]
+    },
+    "associate regulator": {
+      "sha256": "22530a7680e0d98fbeb820d669c8f469d2a22d2e96c1382e7275ce63b2406914",
+      "rules": [
+        "acl_def_associate_regulator_scope"
+      ]
     }
   },
   "subsection_2_rules": [

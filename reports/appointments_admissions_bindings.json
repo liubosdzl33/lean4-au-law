@@ -1,0 +1,642 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-59a1e6814b289a27f71d.json",
+      "candidate_sha256": "fdcd64328da2cd5eda43a05551f74936a9995e6b04dda5a97a6d30f46b9abc3b",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:471b3044552f115d1ed38a3d6ad28892aa8ea7bf9c6b502e3a9b850a506b02e1",
+      "reviewed_rule": "evidence_first_hand_admission",
+      "reviewed_formula_sha256": "69bf0d2fa5559d9e59fc3a6d57154fea437b9d386761616bfce28755f570137e",
+      "assumptions": "Compare the first-hand exception to section 82 only. Other admissibility requirements are supplied separately.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "saw": false,
+            "heard": false,
+            "perceived": true,
+            "document": false
+          },
+          "candidate_inputs": {
+            "person_saw": false,
+            "person_heard": false,
+            "person_otherwise_perceived": true,
+            "document_admission": false
+          },
+          "reviewed_inputs": {
+            "perceivedAdmission": true,
+            "documentMakingAdmission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": false,
+            "heard": true,
+            "perceived": false,
+            "document": false
+          },
+          "candidate_inputs": {
+            "person_saw": false,
+            "person_heard": true,
+            "person_otherwise_perceived": false,
+            "document_admission": false
+          },
+          "reviewed_inputs": {
+            "perceivedAdmission": true,
+            "documentMakingAdmission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": false,
+            "heard": true,
+            "perceived": true,
+            "document": false
+          },
+          "candidate_inputs": {
+            "person_saw": false,
+            "person_heard": true,
+            "person_otherwise_perceived": true,
+            "document_admission": false
+          },
+          "reviewed_inputs": {
+            "perceivedAdmission": true,
+            "documentMakingAdmission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": true,
+            "heard": false,
+            "perceived": false,
+            "document": false
+          },
+          "candidate_inputs": {
+            "person_saw": true,
+            "person_heard": false,
+            "person_otherwise_perceived": false,
+            "document_admission": false
+          },
+          "reviewed_inputs": {
+            "perceivedAdmission": true,
+            "documentMakingAdmission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": true,
+            "heard": false,
+            "perceived": true,
+            "document": false
+          },
+          "candidate_inputs": {
+            "person_saw": true,
+            "person_heard": false,
+            "person_otherwise_perceived": true,
+            "document_admission": false
+          },
+          "reviewed_inputs": {
+            "perceivedAdmission": true,
+            "documentMakingAdmission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": true,
+            "heard": true,
+            "perceived": false,
+            "document": false
+          },
+          "candidate_inputs": {
+            "person_saw": true,
+            "person_heard": true,
+            "person_otherwise_perceived": false,
+            "document_admission": false
+          },
+          "reviewed_inputs": {
+            "perceivedAdmission": true,
+            "documentMakingAdmission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-717654812a756e3520d0.json",
+      "candidate_sha256": "2f0d16055b17ed72fc72051ad045edc25ae4b7d88bcaf322ae8b83be27e8bf76",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:4b20635eaa64daf91373ccf02c9b663b3915c6b06fde8a140384bdebe1ac410a",
+      "reviewed_rule": "family_step_duty",
+      "reviewed_formula_sha256": "1a216a2a8f526cf1cf64c1aa94052c6a5f26885970c56267d5a0f0a7732eed81",
+      "assumptions": "The subject is a step-parent of the child and the order is under section 66M.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-09b36ef9f1a98fc335af.json",
+      "candidate_sha256": "9edd9d0de08f1b3e7225edebbdd1d7db27f01e264bbe7e71c27b3bf324cd0b16",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+      "reviewed_rule": "evidence_related_representation",
+      "reviewed_formula_sha256": "cf819cde42cebe43fb77d5943dc91e954e220cb60c33e88e7923e37c47426507",
+      "assumptions": "A previous representation is in issue. The draft does not separately require proximity in time.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "related": true,
+            "near": false,
+            "necessary": true
+          },
+          "candidate_inputs": {
+            "representation_made_in_relation_to_admission": true,
+            "reasonably_necessary_to_understand_admission": true
+          },
+          "reviewed_inputs": {
+            "relatedAndNearInTimeToAdmission": false,
+            "reasonablyNecessaryToUnderstand": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-f9a445bc9f3201ef617f.json",
+      "candidate_sha256": "334af06334f10a707bf63ffcbd1112e8dcdcdd0c01a3a421ed1f98f45b592ce5",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+      "reviewed_rule": "evidence_admission_exception",
+      "reviewed_formula_sha256": "8dcaf3b23046eb35725f4558c761919cd4e4bdf77b5a004e5712221a64dbddf0",
+      "assumptions": "This compares the section 81(1) exception, subject to other exclusionary provisions.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-5a5b7a42b48f171ca42b.json",
+      "candidate_sha256": "d1913c236ee577451d08a1636f6d0c2c5f6f67eb482951aaf27a96524e78208c",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:670b038487cc2ae008996d274118633480e56fa54b7c5df2cbe6a4909bc33313",
+      "reviewed_rule": "tax_employment_benefit_scope",
+      "reviewed_formula_sha256": "370a957efa9577c4858eb1e9a25d93f31da2ac24826d198edb52a095ec7c5efc",
+      "assumptions": "The supplied findings identify listed benefits and either employment or service connection. Compare scope before subsection (3) exclusions.",
+      "assignments": 256,
+      "differences": 15,
+      "counterexamples": [
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": false,
+            "benefit": false,
+            "bonus": false,
+            "premium": true,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": false,
+            "benefit_provided": false,
+            "bonus_provided": false,
+            "premium_provided": true,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": false,
+            "benefit": false,
+            "bonus": true,
+            "premium": false,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": false,
+            "benefit_provided": false,
+            "bonus_provided": true,
+            "premium_provided": false,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": false,
+            "benefit": false,
+            "bonus": true,
+            "premium": true,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": false,
+            "benefit_provided": false,
+            "bonus_provided": true,
+            "premium_provided": true,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": false,
+            "benefit": true,
+            "bonus": false,
+            "premium": false,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": false,
+            "benefit_provided": true,
+            "bonus_provided": false,
+            "premium_provided": false,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": false,
+            "benefit": true,
+            "bonus": false,
+            "premium": true,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": false,
+            "benefit_provided": true,
+            "bonus_provided": false,
+            "premium_provided": true,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": false,
+            "benefit": true,
+            "bonus": true,
+            "premium": false,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": false,
+            "benefit_provided": true,
+            "bonus_provided": true,
+            "premium_provided": false,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": false,
+            "benefit": true,
+            "bonus": true,
+            "premium": true,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": false,
+            "benefit_provided": true,
+            "bonus_provided": true,
+            "premium_provided": true,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": true,
+            "benefit": false,
+            "bonus": false,
+            "premium": false,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": true,
+            "benefit_provided": false,
+            "bonus_provided": false,
+            "premium_provided": false,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": true,
+            "benefit": false,
+            "bonus": false,
+            "premium": true,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": true,
+            "benefit_provided": false,
+            "bonus_provided": false,
+            "premium_provided": true,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": true,
+            "benefit": false,
+            "bonus": true,
+            "premium": false,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": true,
+            "benefit_provided": false,
+            "bonus_provided": true,
+            "premium_provided": false,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": true,
+            "benefit": false,
+            "bonus": true,
+            "premium": true,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": true,
+            "benefit_provided": false,
+            "bonus_provided": true,
+            "premium_provided": true,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": true,
+            "benefit": true,
+            "bonus": false,
+            "premium": false,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": true,
+            "benefit_provided": true,
+            "bonus_provided": false,
+            "premium_provided": false,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": true,
+            "benefit": true,
+            "bonus": false,
+            "premium": true,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": true,
+            "benefit_provided": true,
+            "bonus_provided": false,
+            "premium_provided": true,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": true,
+            "benefit": true,
+            "bonus": true,
+            "premium": false,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": true,
+            "benefit_provided": true,
+            "bonus_provided": true,
+            "premium_provided": false,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "gratuity": false,
+            "compensation": true,
+            "benefit": true,
+            "bonus": true,
+            "premium": true,
+            "employment": false,
+            "service": true
+          },
+          "candidate_inputs": {
+            "allowance_provided": false,
+            "gratuity_provided": false,
+            "compensation_provided": true,
+            "benefit_provided": true,
+            "bonus_provided": true,
+            "premium_provided": true,
+            "employment_related": false,
+            "service_related": true
+          },
+          "reviewed_inputs": {
+            "listedBenefit": true,
+            "employmentOrServiceConnection": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "dbcd82c9e16af13a50031578e0273e4f56b8f6b9b4d69077ae062c8673ec9dc9"
+}

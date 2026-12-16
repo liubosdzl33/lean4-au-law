@@ -1,0 +1,58 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "83",
+  "provision_key": "v3:0ef722bf867a6a59f78a7fc2cad1dce9d62f7065dc4ebded20fd069e85b92393",
+  "provision_sha256": "e8797f0e18f69fb4b3accbb3e4c70d545531ad32f802a2f146269e0a30249f34",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "83": {
+      "start": 0,
+      "end": 537,
+      "sha256": "e8797f0e18f69fb4b3accbb3e4c70d545531ad32f802a2f146269e0a30249f34"
+    },
+    "83(2)": {
+      "start": 221,
+      "end": 314,
+      "sha256": "c22114fd966d2d3da748499365eb4d1ec5d4c83b789dd92c5e64356c00fea1b6"
+    },
+    "83(3)": {
+      "start": 314,
+      "end": 383,
+      "sha256": "7fb31bf71f02e9fd4589b11eb375d71ef9e24ea2b6ebb5e02e1c6830bee11a18"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_third_party_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "thirdPartyConsentsToWholeEvidence"
+      ],
+      "formula": {
+        "var": "thirdPartyConsentsToWholeEvidence"
+      },
+      "review_note": "The admission may be used in respect of the third party’s case with that party’s consent.",
+      "passage_ids": [
+        "83(2)"
+      ]
+    },
+    {
+      "id": "evidence_partial_consent_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "consentOnlyToPart"
+      ],
+      "formula": {
+        "var": "consentOnlyToPart"
+      },
+      "review_note": "Consent cannot be given for only part of the evidence.",
+      "passage_ids": [
+        "83(3)"
+      ]
+    }
+  ]
+}

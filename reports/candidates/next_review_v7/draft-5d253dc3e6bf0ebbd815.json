@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:35:45.558222+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "2",
+  "provision_key": "v3:2b559f99ebd9df52266dc4242ebd1737af898bdb0b72113395ea459877bc5941",
+  "locator": "Chapter 1 — Preliminary / Part 1.1 — Formal matters / section 2 Commencement",
+  "extractor_version": 5,
+  "provision_sha256": "a220c841b91d5c495eeea2ac690cf01ca114a51617ff01bd20a90784ed52f6ff",
+  "focus": "1",
+  "focus_span": {
+    "start": 15,
+    "end": 136,
+    "sha256": "bb5011eb414be71b30cdc861a3bc990181292bf26b4ee5f401bf0a7a590b7a4f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_5d253dc3e6bf0ebbd815.",
+  "usage": {
+    "elapsed_ms": 1677.64,
+    "prompt_sha256": "113ae26a5eb101cd2df4760b49423a0128a719868eb7e470fb0589e7ba20d63b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 317,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 130888848
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1677.64,
+        "prompt_sha256": "113ae26a5eb101cd2df4760b49423a0128a719868eb7e470fb0589e7ba20d63b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 317,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 130888848
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_5d253dc3e6bf0ebbd815",
+    "meaning": "true means the Act has received the Royal Assent",
+    "inputs": [
+      "royal_assent_received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "royal_assent_received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the date of commencement",
+      "does not model the process of receiving Royal Assent",
+      "does not model the Dictionary at the end of the Act"
+    ]
+  },
+  "formula": {
+    "var": "royal_assent_received"
+  },
+  "evidence_span": {
+    "start": 15,
+    "end": 135,
+    "sha256": "f797126ed3b741228613f55c99c938d60c269b846d831605646ff8310cece747"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

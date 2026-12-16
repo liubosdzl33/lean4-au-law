@@ -1,0 +1,85 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:33:13.564861+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "66K",
+  "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+  "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66K Matters to be taken into account in determining contribution that should be made by party etc.",
+  "extractor_version": 5,
+  "provision_sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e",
+  "focus": "1",
+  "focus_span": {
+    "start": 99,
+    "end": 1139,
+    "sha256": "2b464c7f971a9b6f2ba84119298eee9c5e6e771a2f7e88ee4eb4ba8a39f3bb21"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_89e7587bbe4c437f2a47.",
+  "usage": {
+    "elapsed_ms": 2905.43,
+    "prompt_sha256": "54be4db95598a6fd8b10cf025015235f4243b6cc66c35d334b18fe74b5b2433f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 573,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 279,
+    "load_duration_ns": 129600147
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2905.43,
+        "prompt_sha256": "54be4db95598a6fd8b10cf025015235f4243b6cc66c35d334b18fe74b5b2433f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 573,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 279,
+        "load_duration_ns": 129600147
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_89e7587bbe4c437f2a47",
+    "meaning": "true means the court must take into account the direct and indirect costs incurred by the parent or other person with whom the child lives in providing care for the child",
+    "inputs": [
+      "costs_incurred_by_parent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "costs_incurred_by_parent",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "the rule does not model the requirement that these matters are the only ones to be taken into account",
+      "the rule does not model the requirement that the court must take into account the matters mentioned in sections 66B, 66C and 66D",
+      "the rule does not model the requirement that the court must take into account the income, earning capacity, property and financial resources of the party",
+      "the rule does not model the requirement that the court must take into account the commitments of the party",
+      "the rule does not model the requirement that the court must take into account any special circumstances which, if not taken into account, would result in injustice or undue hardship"
+    ]
+  },
+  "formula": {
+    "var": "costs_incurred_by_parent"
+  },
+  "evidence_span": {
+    "start": 817,
+    "end": 992,
+    "sha256": "4f2d6b3c71ba0aadd5152410d20a1bf364740f25ed2324378c1692db7d01dd26"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:33:53.900124+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "11-50",
+  "provision_key": "v3:afa512ed6643c2dbcf9bf8831ac77f0858378b403dcaf2fb42a863c6e8ec0610",
+  "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 11 — Particular kinds of non ‑ assessable income / Subdivision 11 ‑ B — Particular kinds of non ‑ assessable non ‑ exempt income / section 11-50 Effect of this Subdivision",
+  "extractor_version": 5,
+  "provision_sha256": "ceb7d1db9163eac13facb1bab797c70743d8131ddde398b17690071684d59f13",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 65,
+    "sha256": "ceb7d1db9163eac13facb1bab797c70743d8131ddde398b17690071684d59f13"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0c6051309ee975bbddfd.",
+  "usage": {
+    "elapsed_ms": 1525.83,
+    "prompt_sha256": "b38afec33d77b46eb2e2b0912c4f3647b99c85011b3174d63269e32313bb0bdc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 137,
+    "load_duration_ns": 133094985
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1525.83,
+        "prompt_sha256": "b38afec33d77b46eb2e2b0912c4f3647b99c85011b3174d63269e32313bb0bdc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 137,
+        "load_duration_ns": 133094985
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_0c6051309ee975bbddfd",
+    "meaning": "true means the subdivision is a guide",
+    "inputs": [
+      "subdivision_is_guide"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "subdivision_is_guide",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the purpose or application of the guide",
+      "does not model the scope of the subdivision",
+      "does not model the exceptions to the guide's applicability"
+    ]
+  },
+  "formula": {
+    "var": "subdivision_is_guide"
+  },
+  "evidence_span": {
+    "start": 35,
+    "end": 65,
+    "sha256": "177a51a160f4b3b4aa3e30433a6041c23e4bfdad2b238d5cf1fe3750db1bef72"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

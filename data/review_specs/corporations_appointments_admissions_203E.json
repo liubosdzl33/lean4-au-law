@@ -1,0 +1,45 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "203E",
+  "provision_key": "v3:68bd092c34e2532d55ed56225425c0b2d199da70a4865d53b5634c67bc70a463",
+  "provision_sha256": "42cf58789bcfd877f3e987a5c472b08f5f822538c56b3e5ecb1bb82376868d97",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "203E": {
+      "start": 0,
+      "end": 284,
+      "sha256": "42cf58789bcfd877f3e987a5c472b08f5f822538c56b3e5ecb1bb82376868d97"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_board_removal_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "publicCompany",
+        "directorResolutionRequestOrNotice",
+        "purportsToRemoveOrRequireVacating"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "directorResolutionRequestOrNotice"
+          },
+          {
+            "var": "purportsToRemoveOrRequireVacating"
+          }
+        ]
+      },
+      "review_note": "A directors’ resolution, request or notice is void to the extent it purports to remove a director or require vacation.",
+      "passage_ids": [
+        "203E"
+      ]
+    }
+  ]
+}

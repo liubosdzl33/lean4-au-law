@@ -1,0 +1,124 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66L",
+  "provision_key": "v3:48ccefd473ea6f7766bc48d622c0d6c9c6fd55161c35e10fa7cb5ccb60d5b4e5",
+  "provision_sha256": "9bb149deaa02b22cbf3732188f882a250c5d609bba370b089a8c4373e1ae8abb",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66L": {
+      "start": 0,
+      "end": 940,
+      "sha256": "9bb149deaa02b22cbf3732188f882a250c5d609bba370b089a8c4373e1ae8abb"
+    },
+    "66L(1)": {
+      "start": 32,
+      "end": 444,
+      "sha256": "e35dbcaa65dffeae78ee133289bf50813fbc7232f801bfee98dad6cb209ccf37"
+    },
+    "66L(2)": {
+      "start": 444,
+      "end": 780,
+      "sha256": "cb6a775f3f7098afb2205226a4a14a6e00c6a595b42ac89b63e94ecb6a1d27e7"
+    },
+    "66L(3)": {
+      "start": 780,
+      "end": 940,
+      "sha256": "2397e2177ff7a1eb95a45c9a43e67741ec77099b834be2a2d933b8024502a9bc"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_adult_maintenance_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "childAtLeastEighteen",
+        "necessaryForEducation",
+        "necessaryBecauseDisability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "childAtLeastEighteen"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "necessaryForEducation"
+                },
+                {
+                  "var": "necessaryBecauseDisability"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "An order for an adult child requires necessity for education or because of disability.",
+      "passage_ids": [
+        "66L(1)"
+      ]
+    },
+    {
+      "id": "family_extended_maintenance_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "extendsBeyondEighteen",
+        "necessaryForEducation",
+        "necessaryBecauseDisability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extendsBeyondEighteen"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "necessaryForEducation"
+                },
+                {
+                  "var": "necessaryBecauseDisability"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "An order extending beyond 18 requires the same necessity finding.",
+      "passage_ids": [
+        "66L(2)"
+      ]
+    },
+    {
+      "id": "family_maintenance_ends_eighteen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "turnsEighteen",
+        "expressedToContinue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "turnsEighteen"
+          },
+          {
+            "not": {
+              "var": "expressedToContinue"
+            }
+          }
+        ]
+      },
+      "review_note": "The order ceases at 18 unless expressed to continue.",
+      "passage_ids": [
+        "66L(3)"
+      ]
+    }
+  ]
+}

@@ -105090,6 +105090,896 @@
       "excerpt_sha256": "90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-5 Entities that work out their income tax by reference to something other than taxable income / subsection (2)"
+    },
+    {
+      "id": "corp_board_removal_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A directors’ resolution, request or notice is void to the extent it purports to remove a director or require vacation.",
+      "boolean_inputs": [
+        "publicCompany",
+        "directorResolutionRequestOrNotice",
+        "purportsToRemoveOrRequireVacating"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "directorResolutionRequestOrNotice"
+          },
+          {
+            "var": "purportsToRemoveOrRequireVacating"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203E",
+      "provision_key": "v3:68bd092c34e2532d55ed56225425c0b2d199da70a4865d53b5634c67bc70a463",
+      "extractor_version": 5,
+      "excerpt_sha256": "42cf58789bcfd877f3e987a5c472b08f5f822538c56b3e5ecb1bb82376868d97",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203E Director cannot be removed by other directors—public companies"
+    },
+    {
+      "id": "corp_managing_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person ceases to be managing director on ceasing to be a director.",
+      "boolean_inputs": [
+        "ceasedAsDirector"
+      ],
+      "formula": {
+        "var": "ceasedAsDirector"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203F",
+      "provision_key": "v3:211f89a9f7a2aa77cc4ff010240b3df3ac79d0fd4c1758c2c9f1e261e38f2443",
+      "extractor_version": 5,
+      "excerpt_sha256": "6ed17d739e60cd7ffe368c5dec93f542152eee5d5d1308815a767f758a54d7f0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203F Termination of appointment of managing director (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_managing_revoke",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The directors may revoke or vary a managing director appointment under the replaceable rule.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "directorsAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "directorsAct"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203F",
+      "provision_key": "v3:211f89a9f7a2aa77cc4ff010240b3df3ac79d0fd4c1758c2c9f1e261e38f2443",
+      "extractor_version": 5,
+      "excerpt_sha256": "6ed17d739e60cd7ffe368c5dec93f542152eee5d5d1308815a767f758a54d7f0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203F Termination of appointment of managing director (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_private_secretary_residence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proprietary company need not have a secretary, but if it has any, at least one must ordinarily reside in Australia.",
+      "boolean_inputs": [
+        "proprietaryCompany",
+        "hasSecretary",
+        "anySecretaryOrdinarilyResident"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietaryCompany"
+          },
+          {
+            "var": "hasSecretary"
+          },
+          {
+            "not": {
+              "var": "anySecretaryOrdinarilyResident"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204A",
+      "provision_key": "v3:2a6fd5fa740020e26321f22d64cd8d169ed200150025422a4cceb82cf756df02",
+      "extractor_version": 5,
+      "excerpt_sha256": "afb06115a8395095ad8aa967c01e2c763b88e7e4270e6481c8eecc568b3ee33c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204A Minimum number of secretaries / subsection (1)"
+    },
+    {
+      "id": "corp_public_secretary_minimum",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public company needs at least one secretary ordinarily resident in Australia.",
+      "boolean_inputs": [
+        "publicCompany",
+        "anySecretaryOrdinarilyResident"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "not": {
+              "var": "anySecretaryOrdinarilyResident"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204A",
+      "provision_key": "v3:2a6fd5fa740020e26321f22d64cd8d169ed200150025422a4cceb82cf756df02",
+      "extractor_version": 5,
+      "excerpt_sha256": "afb06115a8395095ad8aa967c01e2c763b88e7e4270e6481c8eecc568b3ee33c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204A Minimum number of secretaries / subsection (2)"
+    },
+    {
+      "id": "corp_secretary_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) or (2) is one of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionOneOrTwo"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionOneOrTwo"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204A",
+      "provision_key": "v3:2a6fd5fa740020e26321f22d64cd8d169ed200150025422a4cceb82cf756df02",
+      "extractor_version": 5,
+      "excerpt_sha256": "afb06115a8395095ad8aa967c01e2c763b88e7e4270e6481c8eecc568b3ee33c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204A Minimum number of secretaries / subsection (3)"
+    },
+    {
+      "id": "corp_secretary_age",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only an individual aged at least 18 may be appointed secretary.",
+      "boolean_inputs": [
+        "individual",
+        "atLeastEighteen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "atLeastEighteen"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204B",
+      "provision_key": "v3:8ea6af153ee41fc3dd2704e659464f106c27933bc401c20d396b69d68588b97f",
+      "extractor_version": 5,
+      "excerpt_sha256": "67d53fee0de03212812d51cce621e880d9b26ea763f9fc6c99833827b53738b6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204B Who can be a secretary / subsection (1)"
+    },
+    {
+      "id": "corp_secretary_disqualified_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A disqualified person may only be appointed with the specified ASIC permission or Court leave.",
+      "boolean_inputs": [
+        "disqualified",
+        "asicPermission",
+        "courtLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disqualified"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "asicPermission"
+                },
+                {
+                  "var": "courtLeave"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204B",
+      "provision_key": "v3:8ea6af153ee41fc3dd2704e659464f106c27933bc401c20d396b69d68588b97f",
+      "extractor_version": 5,
+      "excerpt_sha256": "67d53fee0de03212812d51cce621e880d9b26ea763f9fc6c99833827b53738b6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204B Who can be a secretary / subsection (2)"
+    },
+    {
+      "id": "corp_secretary_consent_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company contravenes subsection (1) if signed consent is not given before appointment.",
+      "boolean_inputs": [
+        "appointed",
+        "signedConsentBeforeAppointment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed"
+          },
+          {
+            "not": {
+              "var": "signedConsentBeforeAppointment"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204C",
+      "provision_key": "v3:07d8b41062886f075803de98f924b9aa1fab0c8d2b41011c07957ba914b3f02a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85ac8fb2cd0093f4c25c6f39bfc2b1919cc329d559435533d8738162380f7dd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204C Consent to act as secretary / subsection (1)"
+    },
+    {
+      "id": "corp_secretary_keep_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must keep the signed consent.",
+      "boolean_inputs": [
+        "consentGiven",
+        "consentKept"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consentGiven"
+          },
+          {
+            "not": {
+              "var": "consentKept"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204C",
+      "provision_key": "v3:07d8b41062886f075803de98f924b9aa1fab0c8d2b41011c07957ba914b3f02a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85ac8fb2cd0093f4c25c6f39bfc2b1919cc329d559435533d8738162380f7dd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204C Consent to act as secretary / subsection (2)"
+    },
+    {
+      "id": "corp_secretary_consent_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) or (2) is one of strict liability.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionOneOrTwo"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionOneOrTwo"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204C",
+      "provision_key": "v3:07d8b41062886f075803de98f924b9aa1fab0c8d2b41011c07957ba914b3f02a",
+      "extractor_version": 5,
+      "excerpt_sha256": "a85ac8fb2cd0093f4c25c6f39bfc2b1919cc329d559435533d8738162380f7dd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204C Consent to act as secretary / subsection (3)"
+    },
+    {
+      "id": "corp_secretary_appointment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A secretary is to be appointed by the directors.",
+      "boolean_inputs": [
+        "appointedByDirectors"
+      ],
+      "formula": {
+        "var": "appointedByDirectors"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "204D",
+      "provision_key": "v3:8b9bc23eaf608ffc51018d1bfe2d8dab7e2c48110ead7fede5c8a970cc92f856",
+      "extractor_version": 5,
+      "excerpt_sha256": "af063a2e972e985d735fe4f220174f192a6855dae8d989d85d66b42475373f41",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204D How a secretary is appointed"
+    },
+    {
+      "id": "evidence_admission_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The hearsay and opinion rules do not apply to evidence of an admission, subject to other provisions.",
+      "boolean_inputs": [
+        "evidenceOfAdmission"
+      ],
+      "formula": {
+        "var": "evidenceOfAdmission"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "81",
+      "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+      "extractor_version": 5,
+      "excerpt_sha256": "448f54d894e62a6ff59e59b60af7e4a1116041d63d9c0a35139920e4dfc803a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 81 Hearsay and opinion rules: exception for admissions and related representations / subsection (1)"
+    },
+    {
+      "id": "evidence_related_representation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The rules do not apply to a related previous representation made at or near the admission and reasonably necessary to understand it.",
+      "boolean_inputs": [
+        "relatedAndNearInTimeToAdmission",
+        "reasonablyNecessaryToUnderstand"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatedAndNearInTimeToAdmission"
+          },
+          {
+            "var": "reasonablyNecessaryToUnderstand"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "81",
+      "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+      "extractor_version": 5,
+      "excerpt_sha256": "448f54d894e62a6ff59e59b60af7e4a1116041d63d9c0a35139920e4dfc803a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 81 Hearsay and opinion rules: exception for admissions and related representations / subsection (2)"
+    },
+    {
+      "id": "evidence_first_hand_admission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 81 does not prevent application of the hearsay rule unless the admission is perceived first-hand or made in the document.",
+      "boolean_inputs": [
+        "perceivedAdmission",
+        "documentMakingAdmission"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "perceivedAdmission"
+          },
+          {
+            "var": "documentMakingAdmission"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "82",
+      "provision_key": "v3:471b3044552f115d1ed38a3d6ad28892aa8ea7bf9c6b502e3a9b850a506b02e1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f57859478855e19dfa86522015db0ebfd1511411c89a461f2e323b98fee7881",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 82 Exclusion of evidence of admissions that is not first ‑ hand"
+    },
+    {
+      "id": "evidence_third_party_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The admission may be used in respect of the third party’s case with that party’s consent.",
+      "boolean_inputs": [
+        "thirdPartyConsentsToWholeEvidence"
+      ],
+      "formula": {
+        "var": "thirdPartyConsentsToWholeEvidence"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "83",
+      "provision_key": "v3:0ef722bf867a6a59f78a7fc2cad1dce9d62f7065dc4ebded20fd069e85b92393",
+      "extractor_version": 5,
+      "excerpt_sha256": "e8797f0e18f69fb4b3accbb3e4c70d545531ad32f802a2f146269e0a30249f34",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 83 Exclusion of evidence of admissions as against third parties / subsection (2)"
+    },
+    {
+      "id": "evidence_partial_consent_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Consent cannot be given for only part of the evidence.",
+      "boolean_inputs": [
+        "consentOnlyToPart"
+      ],
+      "formula": {
+        "var": "consentOnlyToPart"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "83",
+      "provision_key": "v3:0ef722bf867a6a59f78a7fc2cad1dce9d62f7065dc4ebded20fd069e85b92393",
+      "extractor_version": 5,
+      "excerpt_sha256": "e8797f0e18f69fb4b3accbb3e4c70d545531ad32f802a2f146269e0a30249f34",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 83 Exclusion of evidence of admissions as against third parties / subsection (3)"
+    },
+    {
+      "id": "family_contribution_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court is confined to the listed matters when determining contributions.",
+      "boolean_inputs": [
+        "matterIsPrinciples",
+        "matterIsPartyResources",
+        "matterIsNecessaryCommitments",
+        "matterIsCareCosts",
+        "matterIsSpecialCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "matterIsPrinciples"
+          },
+          {
+            "var": "matterIsPartyResources"
+          },
+          {
+            "var": "matterIsNecessaryCommitments"
+          },
+          {
+            "var": "matterIsCareCosts"
+          },
+          {
+            "var": "matterIsSpecialCircumstances"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66K",
+      "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66K Matters to be taken into account in determining contribution that should be made by party etc. / subsection (1)"
+    },
+    {
+      "id": "family_contribution_capacity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider capacity to earn or derive income, including capable non-income-producing assets.",
+      "boolean_inputs": [
+        "partyCapacityToEarnOrDeriveIncome"
+      ],
+      "formula": {
+        "var": "partyCapacityToEarnOrDeriveIncome"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66K",
+      "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66K Matters to be taken into account in determining contribution that should be made by party etc. / subsection (2)"
+    },
+    {
+      "id": "family_contribution_forgone",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Care costs include income and earning capacity forgone in providing care.",
+      "boolean_inputs": [
+        "careIncomeOrCapacityForgone"
+      ],
+      "formula": {
+        "var": "careIncomeOrCapacityForgone"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66K",
+      "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66K Matters to be taken into account in determining contribution that should be made by party etc. / subsection (3)"
+    },
+    {
+      "id": "family_contribution_benefit_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified income-tested benefit entitlements must be disregarded.",
+      "boolean_inputs": [
+        "childOrCarerIncomeTestedBenefit"
+      ],
+      "formula": {
+        "var": "childOrCarerIncomeTestedBenefit"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66K",
+      "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66K Matters to be taken into account in determining contribution that should be made by party etc. / subsection (4)"
+    },
+    {
+      "id": "family_contribution_other_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Resources of a person without a duty, or a non-party with a duty, are disregarded unless special circumstances justify consideration.",
+      "boolean_inputs": [
+        "resourcesOfNonPartyOrNoDutyHolder",
+        "specialCircumstancesAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resourcesOfNonPartyOrNoDutyHolder"
+          },
+          {
+            "not": {
+              "var": "specialCircumstancesAppropriate"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66K",
+      "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66K Matters to be taken into account in determining contribution that should be made by party etc. / subsection (4)"
+    },
+    {
+      "id": "family_contribution_periodic_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider periodic payment capacity before other methods.",
+      "boolean_inputs": [
+        "consideringOtherPaymentMethod",
+        "consideredPeriodicCapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideringOtherPaymentMethod"
+          },
+          {
+            "not": {
+              "var": "consideredPeriodicCapacity"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66K",
+      "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+      "extractor_version": 5,
+      "excerpt_sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66K Matters to be taken into account in determining contribution that should be made by party etc. / subsection (5)"
+    },
+    {
+      "id": "family_adult_maintenance_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order for an adult child requires necessity for education or because of disability.",
+      "boolean_inputs": [
+        "childAtLeastEighteen",
+        "necessaryForEducation",
+        "necessaryBecauseDisability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "childAtLeastEighteen"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "necessaryForEducation"
+                },
+                {
+                  "var": "necessaryBecauseDisability"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66L",
+      "provision_key": "v3:48ccefd473ea6f7766bc48d622c0d6c9c6fd55161c35e10fa7cb5ccb60d5b4e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bb149deaa02b22cbf3732188f882a250c5d609bba370b089a8c4373e1ae8abb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66L Children who are 18 or over / subsection (1)"
+    },
+    {
+      "id": "family_extended_maintenance_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order extending beyond 18 requires the same necessity finding.",
+      "boolean_inputs": [
+        "extendsBeyondEighteen",
+        "necessaryForEducation",
+        "necessaryBecauseDisability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extendsBeyondEighteen"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "necessaryForEducation"
+                },
+                {
+                  "var": "necessaryBecauseDisability"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66L",
+      "provision_key": "v3:48ccefd473ea6f7766bc48d622c0d6c9c6fd55161c35e10fa7cb5ccb60d5b4e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bb149deaa02b22cbf3732188f882a250c5d609bba370b089a8c4373e1ae8abb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66L Children who are 18 or over / subsection (2)"
+    },
+    {
+      "id": "family_maintenance_ends_eighteen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The order ceases at 18 unless expressed to continue.",
+      "boolean_inputs": [
+        "turnsEighteen",
+        "expressedToContinue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "turnsEighteen"
+          },
+          {
+            "not": {
+              "var": "expressedToContinue"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66L",
+      "provision_key": "v3:48ccefd473ea6f7766bc48d622c0d6c9c6fd55161c35e10fa7cb5ccb60d5b4e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "9bb149deaa02b22cbf3732188f882a250c5d609bba370b089a8c4373e1ae8abb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66L Children who are 18 or over / subsection (3)"
+    },
+    {
+      "id": "family_step_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A step-parent has a duty under this provision if and only if an order is in force.",
+      "boolean_inputs": [
+        "stepParent",
+        "orderUnder66MInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stepParent"
+          },
+          {
+            "var": "orderUnder66MInForce"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66M",
+      "provision_key": "v3:4b20635eaa64daf91373ccf02c9b663b3915c6b06fde8a140384bdebe1ac410a",
+      "extractor_version": 5,
+      "excerpt_sha256": "06538a40c49dd2a93dc75ebd2319f7d8c159ca751b11f45b6a0b4582e9fe5699",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66M When step ‑ parents have a duty to maintain / subsection (1)"
+    },
+    {
+      "id": "family_step_order_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A court with jurisdiction may determine that a step-parent should have a duty.",
+      "boolean_inputs": [
+        "courtHasJurisdiction",
+        "considersProper"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtHasJurisdiction"
+          },
+          {
+            "var": "considersProper"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66M",
+      "provision_key": "v3:4b20635eaa64daf91373ccf02c9b663b3915c6b06fde8a140384bdebe1ac410a",
+      "extractor_version": 5,
+      "excerpt_sha256": "06538a40c49dd2a93dc75ebd2319f7d8c159ca751b11f45b6a0b4582e9fe5699",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66M When step ‑ parents have a duty to maintain / subsection (2)"
+    },
+    {
+      "id": "family_step_order_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider only the listed matters in making the order.",
+      "boolean_inputs": [
+        "matterIs60FOrPrinciples",
+        "matterIsRelationshipCircumstances",
+        "matterIsChildRelationship",
+        "matterIsMaintenanceArrangements",
+        "matterIsSpecialCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "matterIs60FOrPrinciples"
+          },
+          {
+            "var": "matterIsRelationshipCircumstances"
+          },
+          {
+            "var": "matterIsChildRelationship"
+          },
+          {
+            "var": "matterIsMaintenanceArrangements"
+          },
+          {
+            "var": "matterIsSpecialCircumstances"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66M",
+      "provision_key": "v3:4b20635eaa64daf91373ccf02c9b663b3915c6b06fde8a140384bdebe1ac410a",
+      "extractor_version": 5,
+      "excerpt_sha256": "06538a40c49dd2a93dc75ebd2319f7d8c159ca751b11f45b6a0b4582e9fe5699",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66M When step ‑ parents have a duty to maintain / subsection (3)"
+    },
+    {
+      "id": "family_step_contribution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider the specified matters and the extent to which the parents’ primary duty is or can be fulfilled.",
+      "boolean_inputs": [
+        "consideringStepParentContribution"
+      ],
+      "formula": {
+        "var": "consideringStepParentContribution"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66N",
+      "provision_key": "v3:793f5aaa1f9d905bbd25dc2c2717886fdf7b5fa8705e7277f353f3a7970fbfc0",
+      "extractor_version": 5,
+      "excerpt_sha256": "febe986d9aad89e4038c6259a763967cdf2c462b14ab7bb155d17492473939c6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66N Determining financial contribution of step ‑ parent"
+    },
+    {
+      "id": "tax_employment_benefit_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The value of listed benefits connected directly or indirectly with employment or services is included subject to subsection (3).",
+      "boolean_inputs": [
+        "listedBenefit",
+        "employmentOrServiceConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedBenefit"
+          },
+          {
+            "var": "employmentOrServiceConnection"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-2",
+      "provision_key": "v3:670b038487cc2ae008996d274118633480e56fa54b7c5df2cbe6a4909bc33313",
+      "extractor_version": 5,
+      "excerpt_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (1)"
+    },
+    {
+      "id": "tax_employment_non_cash",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The form of provision does not itself prevent inclusion.",
+      "boolean_inputs": [
+        "providedInMoney",
+        "providedInOtherForm"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "providedInMoney"
+          },
+          {
+            "var": "providedInOtherForm"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-2",
+      "provision_key": "v3:670b038487cc2ae008996d274118633480e56fa54b7c5df2cbe6a4909bc33313",
+      "extractor_version": 5,
+      "excerpt_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (2)"
+    },
+    {
+      "id": "tax_employment_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed amounts are excluded from this section, including amounts assessable as ordinary income.",
+      "boolean_inputs": [
+        "superOrTermination",
+        "unusedLeave",
+        "dividend",
+        "ordinaryIncome",
+        "applicableEssInterest"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "superOrTermination"
+          },
+          {
+            "var": "unusedLeave"
+          },
+          {
+            "var": "dividend"
+          },
+          {
+            "var": "ordinaryIncome"
+          },
+          {
+            "var": "applicableEssInterest"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-2",
+      "provision_key": "v3:670b038487cc2ae008996d274118633480e56fa54b7c5df2cbe6a4909bc33313",
+      "extractor_version": 5,
+      "excerpt_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (3)"
+    },
+    {
+      "id": "tax_employment_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section includes the value of a connected listed benefit unless subsection (3) excludes it.",
+      "boolean_inputs": [
+        "listedBenefit",
+        "employmentOrServiceConnection",
+        "excludedUnder3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedBenefit"
+          },
+          {
+            "var": "employmentOrServiceConnection"
+          },
+          {
+            "not": {
+              "var": "excludedUnder3"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-2",
+      "provision_key": "v3:670b038487cc2ae008996d274118633480e56fa54b7c5df2cbe6a4909bc33313",
+      "extractor_version": 5,
+      "excerpt_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (1)"
     }
   ]
 }

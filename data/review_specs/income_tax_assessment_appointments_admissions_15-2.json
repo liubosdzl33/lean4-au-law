@@ -1,0 +1,143 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-2",
+  "provision_key": "v3:670b038487cc2ae008996d274118633480e56fa54b7c5df2cbe6a4909bc33313",
+  "provision_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15-2": {
+      "start": 0,
+      "end": 1078,
+      "sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef"
+    },
+    "15-2(1)": {
+      "start": 81,
+      "end": 396,
+      "sha256": "433dbaf65a94b303d0c82dd79179f8e0821c2a109ee6eeee14f179e93c5419ed"
+    },
+    "15-2(2)": {
+      "start": 396,
+      "end": 477,
+      "sha256": "80fb198b15e87e33dcb80efb403acc1d4a6d80f2f899d4bca67472d5657df9b2"
+    },
+    "15-2(3)": {
+      "start": 477,
+      "end": 1078,
+      "sha256": "f24f0d397b8ad2f5bcef378123d4404b946de02c5475d4e9fff7dd53a50ba451"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_employment_benefit_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listedBenefit",
+        "employmentOrServiceConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedBenefit"
+          },
+          {
+            "var": "employmentOrServiceConnection"
+          }
+        ]
+      },
+      "review_note": "The value of listed benefits connected directly or indirectly with employment or services is included subject to subsection (3).",
+      "passage_ids": [
+        "15-2(1)"
+      ]
+    },
+    {
+      "id": "tax_employment_non_cash",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "providedInMoney",
+        "providedInOtherForm"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "providedInMoney"
+          },
+          {
+            "var": "providedInOtherForm"
+          }
+        ]
+      },
+      "review_note": "The form of provision does not itself prevent inclusion.",
+      "passage_ids": [
+        "15-2(2)"
+      ]
+    },
+    {
+      "id": "tax_employment_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "superOrTermination",
+        "unusedLeave",
+        "dividend",
+        "ordinaryIncome",
+        "applicableEssInterest"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "superOrTermination"
+          },
+          {
+            "var": "unusedLeave"
+          },
+          {
+            "var": "dividend"
+          },
+          {
+            "var": "ordinaryIncome"
+          },
+          {
+            "var": "applicableEssInterest"
+          }
+        ]
+      },
+      "review_note": "The listed amounts are excluded from this section, including amounts assessable as ordinary income.",
+      "passage_ids": [
+        "15-2(3)"
+      ]
+    },
+    {
+      "id": "tax_employment_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listedBenefit",
+        "employmentOrServiceConnection",
+        "excludedUnder3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedBenefit"
+          },
+          {
+            "var": "employmentOrServiceConnection"
+          },
+          {
+            "not": {
+              "var": "excludedUnder3"
+            }
+          }
+        ]
+      },
+      "review_note": "The section includes the value of a connected listed benefit unless subsection (3) excludes it.",
+      "passage_ids": [
+        "15-2(1)"
+      ]
+    }
+  ]
+}

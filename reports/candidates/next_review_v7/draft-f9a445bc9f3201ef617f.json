@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:33:04.532063+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "81",
+  "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 81 Hearsay and opinion rules: exception for admissions and related representations",
+  "extractor_version": 5,
+  "provision_sha256": "448f54d894e62a6ff59e59b60af7e4a1116041d63d9c0a35139920e4dfc803a5",
+  "focus": "1",
+  "focus_span": {
+    "start": 83,
+    "end": 167,
+    "sha256": "15c3c74f7d566fd866c5f1d48d1b201867c12f5dc5edd235951928bcf5c92b49"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f9a445bc9f3201ef617f.",
+  "usage": {
+    "elapsed_ms": 1816.4,
+    "prompt_sha256": "e07aae5503c0ed30a1fe25e8258a478e9036b8416ee89e4f7d1b1aa04cbe8a09",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 325,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 129526633
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1816.4,
+        "prompt_sha256": "e07aae5503c0ed30a1fe25e8258a478e9036b8416ee89e4f7d1b1aa04cbe8a09",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 325,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 129526633
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_f9a445bc9f3201ef617f",
+    "meaning": "true means the evidence is an admission",
+    "inputs": [
+      "evidence_is_admission"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "evidence_is_admission",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the rule does not address other exceptions to hearsay and opinion rules",
+      "the rule does not define what constitutes an admission",
+      "the rule does not address the admissibility of related representations"
+    ]
+  },
+  "formula": {
+    "var": "evidence_is_admission"
+  },
+  "evidence_span": {
+    "start": 83,
+    "end": 166,
+    "sha256": "8f8efeedfd4fded560528f65d228666b611e4d0039f6dca5452a2f82a668dd42"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

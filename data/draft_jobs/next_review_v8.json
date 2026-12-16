@@ -1,0 +1,150 @@
+{
+  "jobs": [
+    {
+      "name": "draft-61e773476aa7c270e73c",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_61e773476aa7c270e73c."
+    },
+    {
+      "name": "draft-1454808361d6180481af",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_1454808361d6180481af."
+    },
+    {
+      "name": "draft-0529a1b2c24e06757986",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0529a1b2c24e06757986."
+    },
+    {
+      "name": "draft-29f5b60fc98dd90b703a",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:7117eecfd1baf53ac1cffb8c8a9623bc3f46b7b26cb725b91336096bc0a7ba92",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_29f5b60fc98dd90b703a."
+    },
+    {
+      "name": "draft-307ebb362f5138a5d367",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_307ebb362f5138a5d367."
+    },
+    {
+      "name": "draft-b397861408482cecc254",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision_key": "v3:70f5480dc7a57a909eb028af7fa408dc6ce7a0d77068f5d81c3a1821a1230216",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b397861408482cecc254."
+    },
+    {
+      "name": "draft-80c1cf068634fc4591f3",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:4a7299c30b66c78e8d577d543edba92ab82d1b023a5048a29735bd8affd5f60f",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_80c1cf068634fc4591f3."
+    },
+    {
+      "name": "draft-aeba2a6af21934edc626",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b78f1707e40d86e419f6ee4deee10cfc0e3b605c2c50d4b19aa651dc932235e6",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_aeba2a6af21934edc626."
+    },
+    {
+      "name": "draft-0b51a226faa9d46184a2",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision_key": "v3:3cb5a727ff86219e820de7f25989951a06380185a6863fd939772e5bd9c6a906",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0b51a226faa9d46184a2."
+    },
+    {
+      "name": "draft-f0d0c2913ec561250bf3",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:b88ea39987ecd77803fed08c5a567ce0ddb3ae6520df18aef86d3133e54142f3",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f0d0c2913ec561250bf3."
+    },
+    {
+      "name": "draft-b7d430282da76292c96f",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b7d430282da76292c96f."
+    },
+    {
+      "name": "draft-8576bd4f93c9fdeac452",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision_key": "v3:ca5ef260064653c3f7aaf14f575bfb595b534237c0d9fadd0d9109f3acac8dab",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8576bd4f93c9fdeac452."
+    },
+    {
+      "name": "draft-c687b17d2f5c34effa11",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:a5b6daeae122c25f178807b98020e16eb27ff1ef011f9853bcc4ce906c44bcdc",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c687b17d2f5c34effa11."
+    },
+    {
+      "name": "draft-abc01a8c55ed108806f6",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:bd3d44aacf1bdacc12f075b0095887f24cc146a92cc0e8cee93caa48c3cc9285",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_abc01a8c55ed108806f6."
+    },
+    {
+      "name": "draft-c3d0c34c27173c09a7e0",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision_key": "v3:5dfb6463aafb7bae24abff39818f0713b1e1ddc2db0c0c7faa017eb7d19bd840",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c3d0c34c27173c09a7e0."
+    },
+    {
+      "name": "draft-b90f0f3507b142b3be67",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:47de82f3edff5b5835785ee83fb41ca4045a479038051dc50e7cd6fdc4a43eb2",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b90f0f3507b142b3be67."
+    },
+    {
+      "name": "draft-8d92dbbc88727cd39112",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:e988c7c761971d7b97f7fc9c4ac290cd4cc34732d50c25fad21b2bbec173ee86",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8d92dbbc88727cd39112."
+    },
+    {
+      "name": "draft-9bb0188e2165e21bd6c6",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision_key": "v3:8ea545688dbb769a3b6e6094b116544ed6f7367a2659ea96f0dc3c3fb9babc7c",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_9bb0188e2165e21bd6c6."
+    },
+    {
+      "name": "draft-39aa3e7378bba8b1dc20",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:188234c21497fb931997666ec4b25061ada120f31407a9536ef06e6e9c51ddf2",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_39aa3e7378bba8b1dc20."
+    },
+    {
+      "name": "draft-a5d35fa752bae323ca26",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:8219fda7eddbcb378318014803c9bfafcaf14f299ad0e56c58dbff67bb0719a2",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_a5d35fa752bae323ca26."
+    }
+  ],
+  "skipped": [],
+  "offset": 0,
+  "total_jobs": 69,
+  "remaining_jobs": 49,
+  "limits": "Drafts are unreviewed. Review source context and cross-references before promotion.",
+  "worklist_sha256": "7068689a81114e4761020a3a152e2addef7effad335a2d08f59555f796c8246b"
+}

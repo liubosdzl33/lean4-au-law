@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:35:25.289748+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "1-1",
+  "provision_key": "v3:a3b9d7a9de54b7996fb7e6e19ef1e4fccaaddcfa36bf678a9cf82997f42ddee4",
+  "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "79db5aa8335bb9fd4bae5e91fe8b9e5dd3ed40dc8ca647d0d13a41fd09c70b28",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 79,
+    "sha256": "79db5aa8335bb9fd4bae5e91fe8b9e5dd3ed40dc8ca647d0d13a41fd09c70b28"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_ba1943e301b27161275e.",
+  "usage": {
+    "elapsed_ms": 1719.65,
+    "prompt_sha256": "ee3c98597b569b1f4adfaf24a477f397dd276c751fc0e450654f1ddd30c9c891",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 337,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 131157587
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1719.65,
+        "prompt_sha256": "ee3c98597b569b1f4adfaf24a477f397dd276c751fc0e450654f1ddd30c9c891",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 337,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 131157587
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_ba1943e301b27161275e",
+    "meaning": "the act is cited by the full title",
+    "inputs": [
+      "title_cited_as_income_tax_assessment_act_1997"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "title_cited_as_income_tax_assessment_act_1997",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model citation in other contexts",
+      "does not model enforcement or application of the act",
+      "does not model other sections or subsections"
+    ]
+  },
+  "formula": {
+    "var": "title_cited_as_income_tax_assessment_act_1997"
+  },
+  "evidence_span": {
+    "start": 18,
+    "end": 79,
+    "sha256": "3a024318338d574d47db9d54657dfdbd8d36e85da812108423a19b41098c8f0b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

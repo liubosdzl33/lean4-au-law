@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:36:16.477252+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "81",
+  "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 81 Hearsay and opinion rules: exception for admissions and related representations",
+  "extractor_version": 5,
+  "provision_sha256": "448f54d894e62a6ff59e59b60af7e4a1116041d63d9c0a35139920e4dfc803a5",
+  "focus": "2",
+  "focus_span": {
+    "start": 167,
+    "end": 852,
+    "sha256": "f6fe429d394217d9f028a02a5ed1e2cdb846857cc70e75da78cbb5d3574cb2a2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_09b36ef9f1a98fc335af.",
+  "usage": {
+    "elapsed_ms": 2021.71,
+    "prompt_sha256": "eb171fb25b51984d95f4c2369e55c2449116694fc6d4f37bd4c75efd54df6a50",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 477,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 186,
+    "load_duration_ns": 133004442
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2021.71,
+        "prompt_sha256": "eb171fb25b51984d95f4c2369e55c2449116694fc6d4f37bd4c75efd54df6a50",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 477,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 133004442
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_09b36ef9f1a98fc335af",
+    "meaning": "true means the evidence is admissible under the exception for admissions and related representations",
+    "inputs": [
+      "representation_made_in_relation_to_admission",
+      "reasonably_necessary_to_understand_admission"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representation_made_in_relation_to_admission",
+          "value": true
+        },
+        {
+          "input": "reasonably_necessary_to_understand_admission",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "exclusionary_rules_not_covered",
+      "contextual_factors_not_modelled",
+      "legal_judgment_not_verified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "representation_made_in_relation_to_admission"
+      },
+      {
+        "var": "reasonably_necessary_to_understand_admission"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 167,
+    "end": 263,
+    "sha256": "a2bad47b96ea4c13277e1348785d2046741130a1fe5d93cfd37d4c401d555b1f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

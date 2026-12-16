@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:35:17.408318+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "1",
+  "provision_key": "v3:07a1f5e4cf64564894f6164b3540db70b79f454c4b2d1d6493512f1a336adf48",
+  "locator": "Part I — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "a4238ebf2e1d33e9914c954cbb80ffe685ecc55286336673219a1a7adaf8de5d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 64,
+    "sha256": "a4238ebf2e1d33e9914c954cbb80ffe685ecc55286336673219a1a7adaf8de5d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_db57a2eac28cf78c722d.",
+  "usage": {
+    "elapsed_ms": 1796.92,
+    "prompt_sha256": "d7e1bd67971116548b06e1d56149d47e2ab224793e69a3700e37cc161c65beeb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 303,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 143,
+    "load_duration_ns": 133827941
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1796.92,
+        "prompt_sha256": "d7e1bd67971116548b06e1d56149d47e2ab224793e69a3700e37cc161c65beeb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 303,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 143,
+        "load_duration_ns": 133827941
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_db57a2eac28cf78c722d",
+    "meaning": "true means the Act is referred to by the full title 'Family Law Act 1975'",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the rule does not account for informal references or abbreviations",
+      "does not address future amendments to the title",
+      "does not consider variations in citation format"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 64,
+    "sha256": "a28419a44dd5536d0afa2d448d1637270308647f6df926371abe273f14d69986"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

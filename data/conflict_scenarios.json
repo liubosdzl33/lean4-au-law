@@ -10767,6 +10767,535 @@
       },
       "expect": "disjoint",
       "interpretation": "The previous-financial-year screen excludes a different accounting period."
+    },
+    {
+      "id": "appointments-admissions-board-public-only",
+      "variables": [
+        "directorResolutionRequestOrNotice",
+        "publicCompany",
+        "purportsToRemoveOrRequireVacating"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_board_removal_void",
+          "inputs": {
+            "publicCompany": {
+              "var": "publicCompany"
+            },
+            "directorResolutionRequestOrNotice": {
+              "var": "directorResolutionRequestOrNotice"
+            },
+            "purportsToRemoveOrRequireVacating": {
+              "var": "purportsToRemoveOrRequireVacating"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "publicCompany"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 203E applies to public companies."
+    },
+    {
+      "id": "appointments-admissions-secretary-resident",
+      "variables": [
+        "anySecretaryOrdinarilyResident",
+        "publicCompany"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_public_secretary_minimum",
+          "inputs": {
+            "publicCompany": {
+              "var": "publicCompany"
+            },
+            "anySecretaryOrdinarilyResident": {
+              "var": "anySecretaryOrdinarilyResident"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "anySecretaryOrdinarilyResident"
+      },
+      "expect": "disjoint",
+      "interpretation": "A resident secretary defeats the minimum-residence breach screen."
+    },
+    {
+      "id": "appointments-admissions-private-no-secretary",
+      "variables": [
+        "anySecretaryOrdinarilyResident",
+        "hasSecretary",
+        "proprietaryCompany"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_private_secretary_residence",
+          "inputs": {
+            "proprietaryCompany": {
+              "var": "proprietaryCompany"
+            },
+            "hasSecretary": {
+              "var": "hasSecretary"
+            },
+            "anySecretaryOrdinarilyResident": {
+              "var": "anySecretaryOrdinarilyResident"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "hasSecretary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A proprietary company without a secretary does not breach the residence rule."
+    },
+    {
+      "id": "appointments-admissions-secretary-age",
+      "variables": [
+        "atLeastEighteen",
+        "individual"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_secretary_age",
+          "inputs": {
+            "individual": {
+              "var": "individual"
+            },
+            "atLeastEighteen": {
+              "var": "atLeastEighteen"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "atLeastEighteen"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The appointment eligibility condition requires age 18 or over."
+    },
+    {
+      "id": "appointments-admissions-secretary-permission",
+      "variables": [
+        "asicPermission",
+        "courtLeave",
+        "disqualified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_secretary_disqualified_permission",
+          "inputs": {
+            "disqualified": {
+              "var": "disqualified"
+            },
+            "asicPermission": {
+              "var": "asicPermission"
+            },
+            "courtLeave": {
+              "var": "courtLeave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "asicPermission"
+      },
+      "expect": "disjoint",
+      "interpretation": "ASIC permission defeats this disqualification bar."
+    },
+    {
+      "id": "appointments-admissions-secretary-court-leave",
+      "variables": [
+        "asicPermission",
+        "courtLeave",
+        "disqualified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_secretary_disqualified_permission",
+          "inputs": {
+            "disqualified": {
+              "var": "disqualified"
+            },
+            "asicPermission": {
+              "var": "asicPermission"
+            },
+            "courtLeave": {
+              "var": "courtLeave"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "courtLeave"
+      },
+      "expect": "disjoint",
+      "interpretation": "Court leave defeats this disqualification bar."
+    },
+    {
+      "id": "appointments-admissions-secretary-consent",
+      "variables": [
+        "appointed",
+        "signedConsentBeforeAppointment"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_secretary_consent_breach",
+          "inputs": {
+            "appointed": {
+              "var": "appointed"
+            },
+            "signedConsentBeforeAppointment": {
+              "var": "signedConsentBeforeAppointment"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "signedConsentBeforeAppointment"
+      },
+      "expect": "disjoint",
+      "interpretation": "Prior signed consent prevents the specified breach."
+    },
+    {
+      "id": "appointments-admissions-admission-related-time",
+      "variables": [
+        "relatedAndNearInTimeToAdmission",
+        "reasonablyNecessaryToUnderstand"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_related_representation",
+          "inputs": {
+            "relatedAndNearInTimeToAdmission": {
+              "var": "relatedAndNearInTimeToAdmission"
+            },
+            "reasonablyNecessaryToUnderstand": {
+              "var": "reasonablyNecessaryToUnderstand"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "relatedAndNearInTimeToAdmission"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The related representation must be made near the admission."
+    },
+    {
+      "id": "appointments-admissions-admission-related-necessity",
+      "variables": [
+        "relatedAndNearInTimeToAdmission",
+        "reasonablyNecessaryToUnderstand"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_related_representation",
+          "inputs": {
+            "relatedAndNearInTimeToAdmission": {
+              "var": "relatedAndNearInTimeToAdmission"
+            },
+            "reasonablyNecessaryToUnderstand": {
+              "var": "reasonablyNecessaryToUnderstand"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reasonablyNecessaryToUnderstand"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The related representation must be reasonably necessary to understand the admission."
+    },
+    {
+      "id": "appointments-admissions-admission-first-hand",
+      "variables": [
+        "documentMakingAdmission",
+        "perceivedAdmission"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_first_hand_admission",
+          "inputs": {
+            "perceivedAdmission": {
+              "var": "perceivedAdmission"
+            },
+            "documentMakingAdmission": {
+              "var": "documentMakingAdmission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "perceivedAdmission"
+            }
+          },
+          {
+            "not": {
+              "var": "documentMakingAdmission"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The first-hand exception requires perception or the document itself."
+    },
+    {
+      "id": "appointments-admissions-third-party-consent",
+      "variables": [
+        "thirdPartyConsentsToWholeEvidence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_third_party_consent",
+          "inputs": {
+            "thirdPartyConsentsToWholeEvidence": {
+              "var": "thirdPartyConsentsToWholeEvidence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_partial_consent_bar",
+          "inputs": {
+            "consentOnlyToPart": {
+              "not": {
+                "var": "thirdPartyConsentsToWholeEvidence"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Consent to only part does not satisfy whole-evidence consent."
+    },
+    {
+      "id": "appointments-admissions-adult-education",
+      "variables": [
+        "childAtLeastEighteen",
+        "necessaryBecauseDisability",
+        "necessaryForEducation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_adult_maintenance_bar",
+          "inputs": {
+            "childAtLeastEighteen": {
+              "var": "childAtLeastEighteen"
+            },
+            "necessaryForEducation": {
+              "var": "necessaryForEducation"
+            },
+            "necessaryBecauseDisability": {
+              "var": "necessaryBecauseDisability"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "necessaryForEducation"
+      },
+      "expect": "disjoint",
+      "interpretation": "Education necessity defeats the adult-order bar."
+    },
+    {
+      "id": "appointments-admissions-adult-disability",
+      "variables": [
+        "extendsBeyondEighteen",
+        "necessaryBecauseDisability",
+        "necessaryForEducation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_extended_maintenance_bar",
+          "inputs": {
+            "extendsBeyondEighteen": {
+              "var": "extendsBeyondEighteen"
+            },
+            "necessaryForEducation": {
+              "var": "necessaryForEducation"
+            },
+            "necessaryBecauseDisability": {
+              "var": "necessaryBecauseDisability"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "necessaryBecauseDisability"
+      },
+      "expect": "disjoint",
+      "interpretation": "Disability necessity defeats the extension bar."
+    },
+    {
+      "id": "appointments-admissions-step-duty-order",
+      "variables": [
+        "orderUnder66MInForce",
+        "stepParent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_step_duty",
+          "inputs": {
+            "stepParent": {
+              "var": "stepParent"
+            },
+            "orderUnder66MInForce": {
+              "var": "orderUnder66MInForce"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "orderUnder66MInForce"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The step-parent duty requires an order in force."
+    },
+    {
+      "id": "appointments-admissions-periodic-first",
+      "variables": [
+        "consideredPeriodicCapacity",
+        "consideringOtherPaymentMethod"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_contribution_periodic_first",
+          "inputs": {
+            "consideringOtherPaymentMethod": {
+              "var": "consideringOtherPaymentMethod"
+            },
+            "consideredPeriodicCapacity": {
+              "var": "consideredPeriodicCapacity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consideredPeriodicCapacity"
+      },
+      "expect": "disjoint",
+      "interpretation": "The sequencing defect arises only before periodic capacity has been considered."
+    },
+    {
+      "id": "appointments-admissions-employment-exclusion",
+      "variables": [
+        "applicableEssInterest",
+        "dividend",
+        "employmentOrServiceConnection",
+        "listedBenefit",
+        "ordinaryIncome",
+        "superOrTermination",
+        "unusedLeave"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_employment_included",
+          "inputs": {
+            "listedBenefit": {
+              "var": "listedBenefit"
+            },
+            "employmentOrServiceConnection": {
+              "var": "employmentOrServiceConnection"
+            },
+            "excludedUnder3": {
+              "rule": {
+                "id": "tax_employment_exclusion",
+                "inputs": {
+                  "superOrTermination": {
+                    "var": "superOrTermination"
+                  },
+                  "unusedLeave": {
+                    "var": "unusedLeave"
+                  },
+                  "dividend": {
+                    "var": "dividend"
+                  },
+                  "ordinaryIncome": {
+                    "var": "ordinaryIncome"
+                  },
+                  "applicableEssInterest": {
+                    "var": "applicableEssInterest"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_employment_exclusion",
+          "inputs": {
+            "superOrTermination": {
+              "var": "superOrTermination"
+            },
+            "unusedLeave": {
+              "var": "unusedLeave"
+            },
+            "dividend": {
+              "var": "dividend"
+            },
+            "ordinaryIncome": {
+              "var": "ordinaryIncome"
+            },
+            "applicableEssInterest": {
+              "var": "applicableEssInterest"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An amount excluded by subsection (3) is not included under this section."
+    },
+    {
+      "id": "appointments-admissions-employment-connection",
+      "variables": [
+        "employmentOrServiceConnection",
+        "excludedUnder3",
+        "listedBenefit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_employment_included",
+          "inputs": {
+            "listedBenefit": {
+              "var": "listedBenefit"
+            },
+            "employmentOrServiceConnection": {
+              "var": "employmentOrServiceConnection"
+            },
+            "excludedUnder3": {
+              "var": "excludedUnder3"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "employmentOrServiceConnection"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Inclusion requires the employment or service connection."
     }
   ]
 }

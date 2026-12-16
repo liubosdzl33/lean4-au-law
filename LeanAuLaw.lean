@@ -156,3 +156,6 @@ import LeanAuLaw.Commonwealth.MarketLinkedStreams
 
 import LeanAuLaw.Commonwealth.DirectorResignation
 import LeanAuLaw.Commonwealth.OpinionEvidence
+
+import LeanAuLaw.Commonwealth.CompanySecretaries
+import LeanAuLaw.Commonwealth.EmploymentIncome

@@ -1,0 +1,98 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "204C",
+  "provision_key": "v3:07d8b41062886f075803de98f924b9aa1fab0c8d2b41011c07957ba914b3f02a",
+  "provision_sha256": "a85ac8fb2cd0093f4c25c6f39bfc2b1919cc329d559435533d8738162380f7dd",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "204C": {
+      "start": 0,
+      "end": 376,
+      "sha256": "a85ac8fb2cd0093f4c25c6f39bfc2b1919cc329d559435533d8738162380f7dd"
+    },
+    "204C(1)": {
+      "start": 33,
+      "end": 189,
+      "sha256": "db478bc3b1e1a72e48ab62e521e147c3286b01d102a09a92e107eb36bbc27d2e"
+    },
+    "204C(2)": {
+      "start": 189,
+      "end": 228,
+      "sha256": "489025677cc30dfb0987a792b1b80aaba78d9b0e06211bed8636679517221af3"
+    },
+    "204C(3)": {
+      "start": 228,
+      "end": 376,
+      "sha256": "21d8029e90396a25bda523984a1ab701ba0ca70dc0be600d55768fe7f6b71ded"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_secretary_consent_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "appointed",
+        "signedConsentBeforeAppointment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed"
+          },
+          {
+            "not": {
+              "var": "signedConsentBeforeAppointment"
+            }
+          }
+        ]
+      },
+      "review_note": "The company contravenes subsection (1) if signed consent is not given before appointment.",
+      "passage_ids": [
+        "204C(1)"
+      ]
+    },
+    {
+      "id": "corp_secretary_keep_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "consentGiven",
+        "consentKept"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consentGiven"
+          },
+          {
+            "not": {
+              "var": "consentKept"
+            }
+          }
+        ]
+      },
+      "review_note": "The company must keep the signed consent.",
+      "passage_ids": [
+        "204C(2)"
+      ]
+    },
+    {
+      "id": "corp_secretary_consent_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offenceBasedOnSubsectionOneOrTwo"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsectionOneOrTwo"
+      },
+      "review_note": "An offence based on subsection (1) or (2) is one of strict liability.",
+      "passage_ids": [
+        "204C(3)"
+      ]
+    }
+  ]
+}

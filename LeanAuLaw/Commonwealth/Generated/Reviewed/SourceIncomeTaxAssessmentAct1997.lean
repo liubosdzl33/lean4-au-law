@@ -5068,6 +5068,90 @@ theorem tax_table_previous_year_depends_on_differentAccountingPeriod :
 theorem tax_table_previous_year_rejecting_assignment :
     tax_table_previous_year false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The value of listed benefits connected directly or indirectly with employment or services is included subject to subsection (3).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef. -/
+def tax_employment_benefit_scope (listedBenefit employmentOrServiceConnection : Bool) : Bool :=
+  (listedBenefit && employmentOrServiceConnection)
+theorem tax_employment_benefit_scope_satisfying_assignment :
+    tax_employment_benefit_scope true true = true := rfl
+theorem tax_employment_benefit_scope_depends_on_listedBenefit :
+    (tax_employment_benefit_scope false true = false) ∧
+      tax_employment_benefit_scope true true = true := by constructor <;> rfl
+theorem tax_employment_benefit_scope_depends_on_employmentOrServiceConnection :
+    (tax_employment_benefit_scope true false = false) ∧
+      tax_employment_benefit_scope true true = true := by constructor <;> rfl
+theorem tax_employment_benefit_scope_rejecting_assignment :
+    tax_employment_benefit_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. The form of provision does not itself prevent inclusion.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef. -/
+def tax_employment_non_cash (providedInMoney providedInOtherForm : Bool) : Bool :=
+  (providedInMoney || providedInOtherForm)
+theorem tax_employment_non_cash_satisfying_assignment :
+    tax_employment_non_cash false true = true := rfl
+theorem tax_employment_non_cash_depends_on_providedInMoney :
+    (tax_employment_non_cash false false = false) ∧
+      tax_employment_non_cash true false = true := by constructor <;> rfl
+theorem tax_employment_non_cash_depends_on_providedInOtherForm :
+    (tax_employment_non_cash false false = false) ∧
+      tax_employment_non_cash false true = true := by constructor <;> rfl
+theorem tax_employment_non_cash_rejecting_assignment :
+    tax_employment_non_cash false false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed amounts are excluded from this section, including amounts assessable as ordinary income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef. -/
+def tax_employment_exclusion (superOrTermination unusedLeave dividend ordinaryIncome applicableEssInterest : Bool) : Bool :=
+  (superOrTermination || unusedLeave || dividend || ordinaryIncome || applicableEssInterest)
+theorem tax_employment_exclusion_satisfying_assignment :
+    tax_employment_exclusion false false false false true = true := rfl
+theorem tax_employment_exclusion_depends_on_superOrTermination :
+    (tax_employment_exclusion false false false false false = false) ∧
+      tax_employment_exclusion true false false false false = true := by constructor <;> rfl
+theorem tax_employment_exclusion_depends_on_unusedLeave :
+    (tax_employment_exclusion false false false false false = false) ∧
+      tax_employment_exclusion false true false false false = true := by constructor <;> rfl
+theorem tax_employment_exclusion_depends_on_dividend :
+    (tax_employment_exclusion false false false false false = false) ∧
+      tax_employment_exclusion false false true false false = true := by constructor <;> rfl
+theorem tax_employment_exclusion_depends_on_ordinaryIncome :
+    (tax_employment_exclusion false false false false false = false) ∧
+      tax_employment_exclusion false false false true false = true := by constructor <;> rfl
+theorem tax_employment_exclusion_depends_on_applicableEssInterest :
+    (tax_employment_exclusion false false false false false = false) ∧
+      tax_employment_exclusion false false false false true = true := by constructor <;> rfl
+theorem tax_employment_exclusion_rejecting_assignment :
+    tax_employment_exclusion false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The section includes the value of a connected listed benefit unless subsection (3) excludes it.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef. -/
+def tax_employment_included (listedBenefit employmentOrServiceConnection excludedUnder3 : Bool) : Bool :=
+  (listedBenefit && employmentOrServiceConnection && (!excludedUnder3))
+theorem tax_employment_included_satisfying_assignment :
+    tax_employment_included true true false = true := rfl
+theorem tax_employment_included_depends_on_listedBenefit :
+    (tax_employment_included false true false = false) ∧
+      tax_employment_included true true false = true := by constructor <;> rfl
+theorem tax_employment_included_depends_on_employmentOrServiceConnection :
+    (tax_employment_included true false false = false) ∧
+      tax_employment_included true true false = true := by constructor <;> rfl
+theorem tax_employment_included_depends_on_excludedUnder3 :
+    (tax_employment_included true true false = true) ∧
+      tax_employment_included true true true = false := by constructor <;> rfl
+theorem tax_employment_included_rejecting_assignment :
+    tax_employment_included false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -7999,5 +8083,53 @@ theorem tax_table_previous_year_input_assignments_are_distinct : (booleanAssignm
 theorem tax_table_previous_year_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem tax_table_previous_year_truth_table_true_count : booleanTrueCount tax_table_previous_year_truth_table = 3 := by decide
 theorem tax_table_previous_year_truth_table_false_count : booleanFalseCount tax_table_previous_year_truth_table = 5 := by decide
+
+def tax_employment_benefit_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedBenefit, employmentOrServiceConnection] =>
+        tax_employment_benefit_scope listedBenefit employmentOrServiceConnection
+    | _ => false)
+theorem tax_employment_benefit_scope_truth_table_row_count : tax_employment_benefit_scope_truth_table.length = 4 := by simp [tax_employment_benefit_scope_truth_table, booleanAssignments_length]
+theorem tax_employment_benefit_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_employment_benefit_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_employment_benefit_scope_truth_table_true_count : booleanTrueCount tax_employment_benefit_scope_truth_table = 1 := by decide
+theorem tax_employment_benefit_scope_truth_table_false_count : booleanFalseCount tax_employment_benefit_scope_truth_table = 3 := by decide
+
+def tax_employment_non_cash_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [providedInMoney, providedInOtherForm] =>
+        tax_employment_non_cash providedInMoney providedInOtherForm
+    | _ => false)
+theorem tax_employment_non_cash_truth_table_row_count : tax_employment_non_cash_truth_table.length = 4 := by simp [tax_employment_non_cash_truth_table, booleanAssignments_length]
+theorem tax_employment_non_cash_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_employment_non_cash_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_employment_non_cash_truth_table_true_count : booleanTrueCount tax_employment_non_cash_truth_table = 3 := by decide
+theorem tax_employment_non_cash_truth_table_false_count : booleanFalseCount tax_employment_non_cash_truth_table = 1 := by decide
+
+def tax_employment_exclusion_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [superOrTermination, unusedLeave, dividend, ordinaryIncome, applicableEssInterest] =>
+        tax_employment_exclusion superOrTermination unusedLeave dividend ordinaryIncome applicableEssInterest
+    | _ => false)
+theorem tax_employment_exclusion_truth_table_row_count : tax_employment_exclusion_truth_table.length = 32 := by simp [tax_employment_exclusion_truth_table, booleanAssignments_length]
+theorem tax_employment_exclusion_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_employment_exclusion_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_employment_exclusion_truth_table_true_count : booleanTrueCount tax_employment_exclusion_truth_table = 31 := by decide
+theorem tax_employment_exclusion_truth_table_false_count : booleanFalseCount tax_employment_exclusion_truth_table = 1 := by decide
+
+def tax_employment_included_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [listedBenefit, employmentOrServiceConnection, excludedUnder3] =>
+        tax_employment_included listedBenefit employmentOrServiceConnection excludedUnder3
+    | _ => false)
+theorem tax_employment_included_truth_table_row_count : tax_employment_included_truth_table.length = 8 := by simp [tax_employment_included_truth_table, booleanAssignments_length]
+theorem tax_employment_included_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_employment_included_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_employment_included_truth_table_true_count : booleanTrueCount tax_employment_included_truth_table = 1 := by decide
+theorem tax_employment_included_truth_table_false_count : booleanFalseCount tax_employment_included_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

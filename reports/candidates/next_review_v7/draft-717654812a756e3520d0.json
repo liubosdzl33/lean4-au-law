@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:34:35.799626+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "66M",
+  "provision_key": "v3:4b20635eaa64daf91373ccf02c9b663b3915c6b06fde8a140384bdebe1ac410a",
+  "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66M When step ‑ parents have a duty to maintain",
+  "extractor_version": 5,
+  "provision_sha256": "06538a40c49dd2a93dc75ebd2319f7d8c159ca751b11f45b6a0b4582e9fe5699",
+  "focus": "1",
+  "focus_span": {
+    "start": 48,
+    "end": 203,
+    "sha256": "70cdfd5b9e2f0379ff33781a22aa34af7895c5d3c2e13ab7ed0618c7d4836546"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_717654812a756e3520d0.",
+  "usage": {
+    "elapsed_ms": 1659.34,
+    "prompt_sha256": "5dd1b39571e76aa3b928eda7a8d248d627b69502aafc616a43ffc2999457ce57",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 357,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 136162399
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1659.34,
+        "prompt_sha256": "5dd1b39571e76aa3b928eda7a8d248d627b69502aafc616a43ffc2999457ce57",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 357,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 136162399
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_717654812a756e3520d0",
+    "meaning": "true means a step-parent has a duty to maintain a child",
+    "inputs": [
+      "order_in_force"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_in_force",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the conditions under section 66D",
+      "does not model the exceptions to the duty of maintenance",
+      "does not model the definition of 'step-parent'"
+    ]
+  },
+  "formula": {
+    "var": "order_in_force"
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 202,
+    "sha256": "1f004969916359d8d7959a071725b6500d0465ec79113d1b63df22ef81604479"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

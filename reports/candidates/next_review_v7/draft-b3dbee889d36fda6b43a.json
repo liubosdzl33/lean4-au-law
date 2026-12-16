@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:33:35.264872+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "66L",
+  "provision_key": "v3:48ccefd473ea6f7766bc48d622c0d6c9c6fd55161c35e10fa7cb5ccb60d5b4e5",
+  "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66L Children who are 18 or over",
+  "extractor_version": 5,
+  "provision_sha256": "9bb149deaa02b22cbf3732188f882a250c5d609bba370b089a8c4373e1ae8abb",
+  "focus": "1",
+  "focus_span": {
+    "start": 32,
+    "end": 444,
+    "sha256": "e35dbcaa65dffeae78ee133289bf50813fbc7232f801bfee98dad6cb209ccf37"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b3dbee889d36fda6b43a.",
+  "usage": {
+    "elapsed_ms": 2306.87,
+    "prompt_sha256": "326dc10670874b502a04f2f40d760e12acba97d86392dbfc35a75661f134ffc1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 416,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 130381265
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2306.87,
+        "prompt_sha256": "326dc10670874b502a04f2f40d760e12acba97d86392dbfc35a75661f134ffc1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 416,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 130381265
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_b3dbee889d36fda6b43a",
+    "meaning": "true means the court is satisfied that the provision of maintenance is necessary for a child 18 or over.",
+    "inputs": [
+      "child_age_18_or_over",
+      "education_necessary",
+      "disability_necessary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "child_age_18_or_over",
+          "value": true
+        },
+        {
+          "input": "education_necessary",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "child_age_18_or_over",
+          "value": true
+        },
+        {
+          "input": "disability_necessary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "child_age_17",
+      "court_satisfaction_not_modelled",
+      "maintenance_order_effective_after_18_not_modelled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "child_age_18_or_over"
+          },
+          {
+            "var": "education_necessary"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "child_age_18_or_over"
+          },
+          {
+            "var": "disability_necessary"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 32,
+    "end": 206,
+    "sha256": "3673d784a134e2972f43bc4d0d77eecb00809519f360420e9d149c6c42bf8f17"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

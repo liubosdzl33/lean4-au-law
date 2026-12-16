@@ -5185,6 +5185,87 @@ theorem evidence_ultimate_issue_limit_depends_on_onlyReasonCommonKnowledge :
 theorem evidence_ultimate_issue_limit_rejecting_assignment :
     evidence_ultimate_issue_limit false false = false := rfl
 
+/- Reviewed on 2026-12-17. The hearsay and opinion rules do not apply to evidence of an admission, subject to other provisions.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 81 Hearsay and opinion rules: exception for admissions and related representations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 448f54d894e62a6ff59e59b60af7e4a1116041d63d9c0a35139920e4dfc803a5. -/
+def evidence_admission_exception (evidenceOfAdmission : Bool) : Bool :=
+  evidenceOfAdmission
+theorem evidence_admission_exception_satisfying_assignment :
+    evidence_admission_exception true = true := rfl
+theorem evidence_admission_exception_depends_on_evidenceOfAdmission :
+    (evidence_admission_exception false = false) ∧
+      evidence_admission_exception true = true := by constructor <;> rfl
+theorem evidence_admission_exception_rejecting_assignment :
+    evidence_admission_exception false = false := rfl
+
+/- Reviewed on 2026-12-17. The rules do not apply to a related previous representation made at or near the admission and reasonably necessary to understand it.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 81 Hearsay and opinion rules: exception for admissions and related representations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 448f54d894e62a6ff59e59b60af7e4a1116041d63d9c0a35139920e4dfc803a5. -/
+def evidence_related_representation (relatedAndNearInTimeToAdmission reasonablyNecessaryToUnderstand : Bool) : Bool :=
+  (relatedAndNearInTimeToAdmission && reasonablyNecessaryToUnderstand)
+theorem evidence_related_representation_satisfying_assignment :
+    evidence_related_representation true true = true := rfl
+theorem evidence_related_representation_depends_on_relatedAndNearInTimeToAdmission :
+    (evidence_related_representation false true = false) ∧
+      evidence_related_representation true true = true := by constructor <;> rfl
+theorem evidence_related_representation_depends_on_reasonablyNecessaryToUnderstand :
+    (evidence_related_representation true false = false) ∧
+      evidence_related_representation true true = true := by constructor <;> rfl
+theorem evidence_related_representation_rejecting_assignment :
+    evidence_related_representation false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 81 does not prevent application of the hearsay rule unless the admission is perceived first-hand or made in the document.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 82 Exclusion of evidence of admissions that is not first ‑ hand.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 9f57859478855e19dfa86522015db0ebfd1511411c89a461f2e323b98fee7881. -/
+def evidence_first_hand_admission (perceivedAdmission documentMakingAdmission : Bool) : Bool :=
+  (perceivedAdmission || documentMakingAdmission)
+theorem evidence_first_hand_admission_satisfying_assignment :
+    evidence_first_hand_admission false true = true := rfl
+theorem evidence_first_hand_admission_depends_on_perceivedAdmission :
+    (evidence_first_hand_admission false false = false) ∧
+      evidence_first_hand_admission true false = true := by constructor <;> rfl
+theorem evidence_first_hand_admission_depends_on_documentMakingAdmission :
+    (evidence_first_hand_admission false false = false) ∧
+      evidence_first_hand_admission false true = true := by constructor <;> rfl
+theorem evidence_first_hand_admission_rejecting_assignment :
+    evidence_first_hand_admission false false = false := rfl
+
+/- Reviewed on 2026-12-17. The admission may be used in respect of the third party’s case with that party’s consent.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 83 Exclusion of evidence of admissions as against third parties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: e8797f0e18f69fb4b3accbb3e4c70d545531ad32f802a2f146269e0a30249f34. -/
+def evidence_third_party_consent (thirdPartyConsentsToWholeEvidence : Bool) : Bool :=
+  thirdPartyConsentsToWholeEvidence
+theorem evidence_third_party_consent_satisfying_assignment :
+    evidence_third_party_consent true = true := rfl
+theorem evidence_third_party_consent_depends_on_thirdPartyConsentsToWholeEvidence :
+    (evidence_third_party_consent false = false) ∧
+      evidence_third_party_consent true = true := by constructor <;> rfl
+theorem evidence_third_party_consent_rejecting_assignment :
+    evidence_third_party_consent false = false := rfl
+
+/- Reviewed on 2026-12-17. Consent cannot be given for only part of the evidence.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 83 Exclusion of evidence of admissions as against third parties / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: e8797f0e18f69fb4b3accbb3e4c70d545531ad32f802a2f146269e0a30249f34. -/
+def evidence_partial_consent_bar (consentOnlyToPart : Bool) : Bool :=
+  consentOnlyToPart
+theorem evidence_partial_consent_bar_satisfying_assignment :
+    evidence_partial_consent_bar true = true := rfl
+theorem evidence_partial_consent_bar_depends_on_consentOnlyToPart :
+    (evidence_partial_consent_bar false = false) ∧
+      evidence_partial_consent_bar true = true := by constructor <;> rfl
+theorem evidence_partial_consent_bar_rejecting_assignment :
+    evidence_partial_consent_bar false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -7896,5 +7977,65 @@ theorem evidence_ultimate_issue_limit_input_assignments_are_distinct : (booleanA
 theorem evidence_ultimate_issue_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem evidence_ultimate_issue_limit_truth_table_true_count : booleanTrueCount evidence_ultimate_issue_limit_truth_table = 3 := by decide
 theorem evidence_ultimate_issue_limit_truth_table_false_count : booleanFalseCount evidence_ultimate_issue_limit_truth_table = 1 := by decide
+
+def evidence_admission_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [evidenceOfAdmission] =>
+        evidence_admission_exception evidenceOfAdmission
+    | _ => false)
+theorem evidence_admission_exception_truth_table_row_count : evidence_admission_exception_truth_table.length = 2 := by simp [evidence_admission_exception_truth_table, booleanAssignments_length]
+theorem evidence_admission_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_admission_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_admission_exception_truth_table_true_count : booleanTrueCount evidence_admission_exception_truth_table = 1 := by decide
+theorem evidence_admission_exception_truth_table_false_count : booleanFalseCount evidence_admission_exception_truth_table = 1 := by decide
+
+def evidence_related_representation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relatedAndNearInTimeToAdmission, reasonablyNecessaryToUnderstand] =>
+        evidence_related_representation relatedAndNearInTimeToAdmission reasonablyNecessaryToUnderstand
+    | _ => false)
+theorem evidence_related_representation_truth_table_row_count : evidence_related_representation_truth_table.length = 4 := by simp [evidence_related_representation_truth_table, booleanAssignments_length]
+theorem evidence_related_representation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_related_representation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_related_representation_truth_table_true_count : booleanTrueCount evidence_related_representation_truth_table = 1 := by decide
+theorem evidence_related_representation_truth_table_false_count : booleanFalseCount evidence_related_representation_truth_table = 3 := by decide
+
+def evidence_first_hand_admission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [perceivedAdmission, documentMakingAdmission] =>
+        evidence_first_hand_admission perceivedAdmission documentMakingAdmission
+    | _ => false)
+theorem evidence_first_hand_admission_truth_table_row_count : evidence_first_hand_admission_truth_table.length = 4 := by simp [evidence_first_hand_admission_truth_table, booleanAssignments_length]
+theorem evidence_first_hand_admission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_first_hand_admission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_first_hand_admission_truth_table_true_count : booleanTrueCount evidence_first_hand_admission_truth_table = 3 := by decide
+theorem evidence_first_hand_admission_truth_table_false_count : booleanFalseCount evidence_first_hand_admission_truth_table = 1 := by decide
+
+def evidence_third_party_consent_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [thirdPartyConsentsToWholeEvidence] =>
+        evidence_third_party_consent thirdPartyConsentsToWholeEvidence
+    | _ => false)
+theorem evidence_third_party_consent_truth_table_row_count : evidence_third_party_consent_truth_table.length = 2 := by simp [evidence_third_party_consent_truth_table, booleanAssignments_length]
+theorem evidence_third_party_consent_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_third_party_consent_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_third_party_consent_truth_table_true_count : booleanTrueCount evidence_third_party_consent_truth_table = 1 := by decide
+theorem evidence_third_party_consent_truth_table_false_count : booleanFalseCount evidence_third_party_consent_truth_table = 1 := by decide
+
+def evidence_partial_consent_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [consentOnlyToPart] =>
+        evidence_partial_consent_bar consentOnlyToPart
+    | _ => false)
+theorem evidence_partial_consent_bar_truth_table_row_count : evidence_partial_consent_bar_truth_table.length = 2 := by simp [evidence_partial_consent_bar_truth_table, booleanAssignments_length]
+theorem evidence_partial_consent_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_partial_consent_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_partial_consent_bar_truth_table_true_count : booleanTrueCount evidence_partial_consent_bar_truth_table = 1 := by decide
+theorem evidence_partial_consent_bar_truth_table_false_count : booleanFalseCount evidence_partial_consent_bar_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

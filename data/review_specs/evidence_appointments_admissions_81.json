@@ -1,0 +1,66 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "81",
+  "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+  "provision_sha256": "448f54d894e62a6ff59e59b60af7e4a1116041d63d9c0a35139920e4dfc803a5",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "81": {
+      "start": 0,
+      "end": 852,
+      "sha256": "448f54d894e62a6ff59e59b60af7e4a1116041d63d9c0a35139920e4dfc803a5"
+    },
+    "81(1)": {
+      "start": 83,
+      "end": 167,
+      "sha256": "15c3c74f7d566fd866c5f1d48d1b201867c12f5dc5edd235951928bcf5c92b49"
+    },
+    "81(2)": {
+      "start": 167,
+      "end": 852,
+      "sha256": "f6fe429d394217d9f028a02a5ed1e2cdb846857cc70e75da78cbb5d3574cb2a2"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_admission_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "evidenceOfAdmission"
+      ],
+      "formula": {
+        "var": "evidenceOfAdmission"
+      },
+      "review_note": "The hearsay and opinion rules do not apply to evidence of an admission, subject to other provisions.",
+      "passage_ids": [
+        "81(1)"
+      ]
+    },
+    {
+      "id": "evidence_related_representation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relatedAndNearInTimeToAdmission",
+        "reasonablyNecessaryToUnderstand"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatedAndNearInTimeToAdmission"
+          },
+          {
+            "var": "reasonablyNecessaryToUnderstand"
+          }
+        ]
+      },
+      "review_note": "The rules do not apply to a related previous representation made at or near the admission and reasonably necessary to understand it.",
+      "passage_ids": [
+        "81(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66K",
+  "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+  "provision_sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66K": {
+      "start": 0,
+      "end": 3025,
+      "sha256": "b7bb4af38e63e4aec2242f7e42682c5bedfc90935ed0d3f80bc1bbf88fdee44e"
+    },
+    "66K(1)": {
+      "start": 99,
+      "end": 1139,
+      "sha256": "2b464c7f971a9b6f2ba84119298eee9c5e6e771a2f7e88ee4eb4ba8a39f3bb21"
+    },
+    "66K(2)": {
+      "start": 1139,
+      "end": 1485,
+      "sha256": "250b7e993f6587678a91426b991b40f9e68ebd4ae3ce4384053fb9a9c0440e89"
+    },
+    "66K(3)": {
+      "start": 1485,
+      "end": 1764,
+      "sha256": "3e9a844eb43f8b907e073b63f9c280173cb37e3b3625aa1829b2fea140394c5a"
+    },
+    "66K(4)": {
+      "start": 1764,
+      "end": 2369,
+      "sha256": "f950c5159355835ff49f7ce18545fb9194c8151fc79d88ec4b648958fb0a82db"
+    },
+    "66K(5)": {
+      "start": 2369,
+      "end": 2856,
+      "sha256": "f4483205b536136292eb2a9e337631e543c04fc04280b28119e5e4577ef6d1d7"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_contribution_matter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "matterIsPrinciples",
+        "matterIsPartyResources",
+        "matterIsNecessaryCommitments",
+        "matterIsCareCosts",
+        "matterIsSpecialCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "matterIsPrinciples"
+          },
+          {
+            "var": "matterIsPartyResources"
+          },
+          {
+            "var": "matterIsNecessaryCommitments"
+          },
+          {
+            "var": "matterIsCareCosts"
+          },
+          {
+            "var": "matterIsSpecialCircumstances"
+          }
+        ]
+      },
+      "review_note": "The court is confined to the listed matters when determining contributions.",
+      "passage_ids": [
+        "66K(1)"
+      ]
+    },
+    {
+      "id": "family_contribution_capacity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "partyCapacityToEarnOrDeriveIncome"
+      ],
+      "formula": {
+        "var": "partyCapacityToEarnOrDeriveIncome"
+      },
+      "review_note": "The court must consider capacity to earn or derive income, including capable non-income-producing assets.",
+      "passage_ids": [
+        "66K(2)"
+      ]
+    },
+    {
+      "id": "family_contribution_forgone",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "careIncomeOrCapacityForgone"
+      ],
+      "formula": {
+        "var": "careIncomeOrCapacityForgone"
+      },
+      "review_note": "Care costs include income and earning capacity forgone in providing care.",
+      "passage_ids": [
+        "66K(3)"
+      ]
+    },
+    {
+      "id": "family_contribution_benefit_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "childOrCarerIncomeTestedBenefit"
+      ],
+      "formula": {
+        "var": "childOrCarerIncomeTestedBenefit"
+      },
+      "review_note": "The specified income-tested benefit entitlements must be disregarded.",
+      "passage_ids": [
+        "66K(4)"
+      ]
+    },
+    {
+      "id": "family_contribution_other_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "resourcesOfNonPartyOrNoDutyHolder",
+        "specialCircumstancesAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resourcesOfNonPartyOrNoDutyHolder"
+          },
+          {
+            "not": {
+              "var": "specialCircumstancesAppropriate"
+            }
+          }
+        ]
+      },
+      "review_note": "Resources of a person without a duty, or a non-party with a duty, are disregarded unless special circumstances justify consideration.",
+      "passage_ids": [
+        "66K(4)"
+      ]
+    },
+    {
+      "id": "family_contribution_periodic_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "consideringOtherPaymentMethod",
+        "consideredPeriodicCapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideringOtherPaymentMethod"
+          },
+          {
+            "not": {
+              "var": "consideredPeriodicCapacity"
+            }
+          }
+        ]
+      },
+      "review_note": "The court must consider periodic payment capacity before other methods.",
+      "passage_ids": [
+        "66K(5)"
+      ]
+    }
+  ]
+}

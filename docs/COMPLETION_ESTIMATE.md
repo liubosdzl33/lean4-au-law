@@ -2,14 +2,14 @@
 
 ## Current measured pace — 17 December 2026
 
-The [opinion and resignation increment](OPINION_AND_RESIGNATION.md) brings
-the ledger to 2,951 rules and 800 matched headings out of 21,601 in 16 pinned
-Commonwealth sources. That leaves 20,801 unmatched. A matched heading may
+The [appointments and admissions increment](APPOINTMENTS_AND_ADMISSIONS.md) brings
+the ledger to 2,985 rules and 814 matched headings out of 21,601 in 16 pinned
+Commonwealth sources. That leaves 20,787 unmatched. A matched heading may
 still be partly modeled.
 
 Committed snapshots increased from 535 to 760 headings between 23:07 and
 03:52 AEDT, about 47 per hour. From 01:43 to 03:52 the count rose from 600
-to 760, about 74 per hour. At those rates, 20,801 remaining headings imply
+to 760, about 74 per hour. At those rates, 20,787 remaining headings imply
 about 12–19 days of uninterrupted first-pass matching. These rates are
 based on short periods of reviewed work and may change with complexity.
 

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:34:11.173360+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "204A",
+  "provision_key": "v3:2a6fd5fa740020e26321f22d64cd8d169ed200150025422a4cceb82cf756df02",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204A Minimum number of secretaries",
+  "extractor_version": 5,
+  "provision_sha256": "afb06115a8395095ad8aa967c01e2c763b88e7e4270e6481c8eecc568b3ee33c",
+  "focus": "1",
+  "focus_span": {
+    "start": 57,
+    "end": 236,
+    "sha256": "8108827c4baa370400b57c683a0168f9b91c07dd238837c19fe5cc385d0ccaf7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_e6968dad2ee6d7467211.",
+  "usage": {
+    "elapsed_ms": 2075.54,
+    "prompt_sha256": "ec0f2365aa88ebc4dc3ba7d3298ff167727a0bd6e12cba7f6a561f14406a36ac",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 347,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 138854596
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2075.54,
+        "prompt_sha256": "ec0f2365aa88ebc4dc3ba7d3298ff167727a0bd6e12cba7f6a561f14406a36ac",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 347,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 138854596
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_e6968dad2ee6d7467211",
+    "meaning": "A proprietary company is required to have at least 1 secretary who ordinarily resides in Australia.",
+    "inputs": [
+      "has_secretary",
+      "secretary_resides_in_australia"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "has_secretary",
+          "value": true
+        },
+        {
+          "input": "secretary_resides_in_australia",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the exception for public companies.",
+      "Does not model the requirement for a proprietary company to have 1 or more secretaries.",
+      "Does not model the condition that the secretary must 'ordinarily reside' in Australia."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "has_secretary"
+      },
+      {
+        "var": "secretary_resides_in_australia"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 57,
+    "end": 218,
+    "sha256": "742c46c440d31ffc5f4e1229b04dd863d7968b4912dd7cfe2d35f041208524e1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

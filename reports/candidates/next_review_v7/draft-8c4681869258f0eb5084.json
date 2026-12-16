@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:34:28.916351+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "83",
+  "provision_key": "v3:0ef722bf867a6a59f78a7fc2cad1dce9d62f7065dc4ebded20fd069e85b92393",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 83 Exclusion of evidence of admissions as against third parties",
+  "extractor_version": 5,
+  "provision_sha256": "e8797f0e18f69fb4b3accbb3e4c70d545531ad32f802a2f146269e0a30249f34",
+  "focus": "1",
+  "focus_span": {
+    "start": 64,
+    "end": 221,
+    "sha256": "07bbe91addc7f45d9a44914b3276290a9ae4cdb7d7cd8ee26e8dd4f4a0304a1a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8c4681869258f0eb5084.",
+  "usage": {
+    "elapsed_ms": 2278.51,
+    "prompt_sha256": "7a325fa1bac2f6a01ea649a452df8544c322278b718c9ad3a6e36aa00c50ae9d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 340,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 262383133
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2278.51,
+        "prompt_sha256": "7a325fa1bac2f6a01ea649a452df8544c322278b718c9ad3a6e36aa00c50ae9d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 340,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 262383133
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_8c4681869258f0eb5084",
+    "meaning": "the admission is not against the third party",
+    "inputs": [
+      "admission_made",
+      "third_party_involved",
+      "case_relevant"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "admission_made",
+          "value": true
+        },
+        {
+          "input": "third_party_involved",
+          "value": false
+        },
+        {
+          "input": "case_relevant",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not address whether the admission is voluntary",
+      "does not address whether the third party is a party to the proceedings",
+      "does not address the nature of the case relevance"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "admission_made"
+      },
+      {
+        "not": {
+          "var": "third_party_involved"
+        }
+      },
+      {
+        "var": "case_relevant"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 64,
+    "end": 220,
+    "sha256": "0a9df6aff8f170bca72bea93e4086694c08f820bd93db7d94c8c1d7d1cfc9b41"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

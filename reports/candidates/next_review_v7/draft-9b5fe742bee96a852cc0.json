@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:36:00.211625+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "1-2",
+  "provision_key": "v3:c72de1f5e782be31dc311b67431f36b8de6994183853b85e5286c4258e6b2e62",
+  "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-2 Commencement",
+  "extractor_version": 5,
+  "provision_sha256": "dad1d4ef6f6bf6321c1e6c09d8066748a30f63a92e2df1caf4df3144928eb879",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 53,
+    "sha256": "dad1d4ef6f6bf6321c1e6c09d8066748a30f63a92e2df1caf4df3144928eb879"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_9b5fe742bee96a852cc0.",
+  "usage": {
+    "elapsed_ms": 1692.91,
+    "prompt_sha256": "05010932a20c1e4d85523cfca3416e563208c42734a925444aeaf8ef4a3ca8f6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 333,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 143,
+    "load_duration_ns": 220287284
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1692.91,
+        "prompt_sha256": "05010932a20c1e4d85523cfca3416e563208c42734a925444aeaf8ef4a3ca8f6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 333,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 143,
+        "load_duration_ns": 220287284
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_9b5fe742bee96a852cc0",
+    "meaning": "the act begins on 1 july 1997",
+    "inputs": [
+      "act_commences"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "act_commences",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the commencement date",
+      "does not model the application of the act to specific entities or transactions",
+      "does not model the interaction with other legislation"
+    ]
+  },
+  "formula": {
+    "var": "act_commences"
+  },
+  "evidence_span": {
+    "start": 19,
+    "end": 53,
+    "sha256": "a9503bc4035a50a0c2753548727a68017d20ad65ee5d18fcfc2f658810776ea1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

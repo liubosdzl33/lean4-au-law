@@ -1,0 +1,198 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-59a1e6814b289a27f71d.json",
+      "reviewed_rule": "evidence_first_hand_admission",
+      "variables": [
+        "saw",
+        "heard",
+        "perceived",
+        "document"
+      ],
+      "candidate_bindings": {
+        "person_saw": {
+          "var": "saw"
+        },
+        "person_heard": {
+          "var": "heard"
+        },
+        "person_otherwise_perceived": {
+          "var": "perceived"
+        },
+        "document_admission": {
+          "var": "document"
+        }
+      },
+      "reviewed_bindings": {
+        "perceivedAdmission": {
+          "or": [
+            {
+              "var": "saw"
+            },
+            {
+              "var": "heard"
+            },
+            {
+              "var": "perceived"
+            }
+          ]
+        },
+        "documentMakingAdmission": {
+          "var": "document"
+        }
+      },
+      "assumptions": "Compare the first-hand exception to section 82 only. Other admissibility requirements are supplied separately."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-717654812a756e3520d0.json",
+      "reviewed_rule": "family_step_duty",
+      "variables": [
+        "stepParent",
+        "order"
+      ],
+      "candidate_bindings": {
+        "order_in_force": {
+          "var": "order"
+        }
+      },
+      "reviewed_bindings": {
+        "stepParent": {
+          "var": "stepParent"
+        },
+        "orderUnder66MInForce": {
+          "var": "order"
+        }
+      },
+      "domain": {
+        "var": "stepParent"
+      },
+      "assumptions": "The subject is a step-parent of the child and the order is under section 66M."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-09b36ef9f1a98fc335af.json",
+      "reviewed_rule": "evidence_related_representation",
+      "variables": [
+        "related",
+        "near",
+        "necessary"
+      ],
+      "candidate_bindings": {
+        "representation_made_in_relation_to_admission": {
+          "var": "related"
+        },
+        "reasonably_necessary_to_understand_admission": {
+          "var": "necessary"
+        }
+      },
+      "reviewed_bindings": {
+        "relatedAndNearInTimeToAdmission": {
+          "and": [
+            {
+              "var": "related"
+            },
+            {
+              "var": "near"
+            }
+          ]
+        },
+        "reasonablyNecessaryToUnderstand": {
+          "var": "necessary"
+        }
+      },
+      "assumptions": "A previous representation is in issue. The draft does not separately require proximity in time."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-f9a445bc9f3201ef617f.json",
+      "reviewed_rule": "evidence_admission_exception",
+      "variables": [
+        "admission"
+      ],
+      "candidate_bindings": {
+        "evidence_is_admission": {
+          "var": "admission"
+        }
+      },
+      "reviewed_bindings": {
+        "evidenceOfAdmission": {
+          "var": "admission"
+        }
+      },
+      "assumptions": "This compares the section 81(1) exception, subject to other exclusionary provisions."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v7/draft-5a5b7a42b48f171ca42b.json",
+      "reviewed_rule": "tax_employment_benefit_scope",
+      "variables": [
+        "allowance",
+        "gratuity",
+        "compensation",
+        "benefit",
+        "bonus",
+        "premium",
+        "employment",
+        "service"
+      ],
+      "candidate_bindings": {
+        "allowance_provided": {
+          "var": "allowance"
+        },
+        "gratuity_provided": {
+          "var": "gratuity"
+        },
+        "compensation_provided": {
+          "var": "compensation"
+        },
+        "benefit_provided": {
+          "var": "benefit"
+        },
+        "bonus_provided": {
+          "var": "bonus"
+        },
+        "premium_provided": {
+          "var": "premium"
+        },
+        "employment_related": {
+          "var": "employment"
+        },
+        "service_related": {
+          "var": "service"
+        }
+      },
+      "reviewed_bindings": {
+        "listedBenefit": {
+          "or": [
+            {
+              "var": "allowance"
+            },
+            {
+              "var": "gratuity"
+            },
+            {
+              "var": "compensation"
+            },
+            {
+              "var": "benefit"
+            },
+            {
+              "var": "bonus"
+            },
+            {
+              "var": "premium"
+            }
+          ]
+        },
+        "employmentOrServiceConnection": {
+          "or": [
+            {
+              "var": "employment"
+            },
+            {
+              "var": "service"
+            }
+          ]
+        }
+      },
+      "assumptions": "The supplied findings identify listed benefits and either employment or service connection. Compare scope before subsection (3) exclusions."
+    }
+  ]
+}

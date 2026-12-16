@@ -1,0 +1,245 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:34:49.219741+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-2",
+  "provision_key": "v3:670b038487cc2ae008996d274118633480e56fa54b7c5df2cbe6a4909bc33313",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services",
+  "extractor_version": 5,
+  "provision_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
+  "focus": "1",
+  "focus_span": {
+    "start": 81,
+    "end": 396,
+    "sha256": "433dbaf65a94b303d0c82dd79179f8e0821c2a109ee6eeee14f179e93c5419ed"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_5a5b7a42b48f171ca42b.",
+  "usage": {
+    "elapsed_ms": 4904.94,
+    "prompt_sha256": "0ee0af49b98f2ded1e30512cc90c0077e422fe64686830a0d942ccbb5f9e9df9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 396,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 449,
+    "load_duration_ns": 130812837
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4904.94,
+        "prompt_sha256": "0ee0af49b98f2ded1e30512cc90c0077e422fe64686830a0d942ccbb5f9e9df9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 396,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 449,
+        "load_duration_ns": 130812837
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_5a5b7a42b48f171ca42b",
+    "meaning": "true means the value to the taxpayer of an allowance, gratuity, compensation, benefit, bonus, or premium is included in assessable income",
+    "inputs": [
+      "allowance_provided",
+      "gratuity_provided",
+      "compensation_provided",
+      "benefit_provided",
+      "bonus_provided",
+      "premium_provided",
+      "employment_related",
+      "service_related"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "allowance_provided",
+          "value": true
+        },
+        {
+          "input": "employment_related",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "gratuity_provided",
+          "value": true
+        },
+        {
+          "input": "employment_related",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "compensation_provided",
+          "value": true
+        },
+        {
+          "input": "employment_related",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "benefit_provided",
+          "value": true
+        },
+        {
+          "input": "employment_related",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "bonus_provided",
+          "value": true
+        },
+        {
+          "input": "employment_related",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "premium_provided",
+          "value": true
+        },
+        {
+          "input": "employment_related",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "allowance_provided",
+          "value": true
+        },
+        {
+          "input": "service_related",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "gratuity_provided",
+          "value": true
+        },
+        {
+          "input": "service_related",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model exceptions such as statutory exemptions or deductions",
+      "does not model the definition of 'value to you'",
+      "does not model the definition of 'employment' or 'services rendered'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "allowance_provided"
+          },
+          {
+            "var": "employment_related"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "gratuity_provided"
+          },
+          {
+            "var": "employment_related"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "compensation_provided"
+          },
+          {
+            "var": "employment_related"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "benefit_provided"
+          },
+          {
+            "var": "employment_related"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "bonus_provided"
+          },
+          {
+            "var": "employment_related"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "premium_provided"
+          },
+          {
+            "var": "employment_related"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "allowance_provided"
+          },
+          {
+            "var": "service_related"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "gratuity_provided"
+          },
+          {
+            "var": "service_related"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 81,
+    "end": 395,
+    "sha256": "634fba3577533a14b4a5b20b228f5f6ed583aaf2bab6fb122ce19fcea0dfc9f2"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 174,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

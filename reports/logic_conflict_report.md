@@ -1,9 +1,14 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the opinion and resignation increment
+**Prepared:** 17 December 2026, after the appointments and admissions increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Appointments and admissions
+
+The [new increment](../docs/APPOINTMENTS_AND_ADMISSIONS.md) adds 17 checks
+for secretary requirements, admissions, maintenance and income exclusions.
 
 ## Opinion and resignation
 

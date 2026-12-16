@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:33:26.324014+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "82",
+  "provision_key": "v3:471b3044552f115d1ed38a3d6ad28892aa8ea7bf9c6b502e3a9b850a506b02e1",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.4 — Admissions / section 82 Exclusion of evidence of admissions that is not first ‑ hand",
+  "extractor_version": 5,
+  "provision_sha256": "9f57859478855e19dfa86522015db0ebfd1511411c89a461f2e323b98fee7881",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 397,
+    "sha256": "9f57859478855e19dfa86522015db0ebfd1511411c89a461f2e323b98fee7881"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_59a1e6814b289a27f71d.",
+  "usage": {
+    "elapsed_ms": 2362.36,
+    "prompt_sha256": "4ba3fdb1a61f8add1c63a0aba6d13e30adc1a30893a58ceaf22aa4a63c57a936",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 224,
+    "load_duration_ns": 136175706
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2362.36,
+        "prompt_sha256": "4ba3fdb1a61f8add1c63a0aba6d13e30adc1a30893a58ceaf22aa4a63c57a936",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 224,
+        "load_duration_ns": 136175706
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_59a1e6814b289a27f71d",
+    "meaning": "true means the evidence of an admission is admissible if it is first-hand",
+    "inputs": [
+      "person_saw",
+      "person_heard",
+      "person_otherwise_perceived",
+      "document_admission"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "person_saw",
+          "value": true
+        },
+        {
+          "input": "person_heard",
+          "value": true
+        },
+        {
+          "input": "person_otherwise_perceived",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "document_admission",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes evidence of admissions not first-hand unless covered by section 60",
+      "does not model the application of section 60 in criminal proceedings",
+      "does not model the interaction with section 81"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "person_saw"
+          },
+          {
+            "var": "person_heard"
+          },
+          {
+            "var": "person_otherwise_perceived"
+          }
+        ]
+      },
+      {
+        "var": "document_admission"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 63,
+    "sha256": "d5da7b967f8a958318d27c641b8cc42841f1388c5b739e2c1881b4b2a57a83e0"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

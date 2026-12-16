@@ -5355,6 +5355,219 @@ theorem corp_removal_statement_exception_depends_on_defamatory :
 theorem corp_removal_statement_exception_rejecting_assignment :
     corp_removal_statement_exception false false = false := rfl
 
+/- Reviewed on 2026-12-17. A directors’ resolution, request or notice is void to the extent it purports to remove a director or require vacation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203E Director cannot be removed by other directors—public companies.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 42cf58789bcfd877f3e987a5c472b08f5f822538c56b3e5ecb1bb82376868d97. -/
+def corp_board_removal_void (publicCompany directorResolutionRequestOrNotice purportsToRemoveOrRequireVacating : Bool) : Bool :=
+  (publicCompany && directorResolutionRequestOrNotice && purportsToRemoveOrRequireVacating)
+theorem corp_board_removal_void_satisfying_assignment :
+    corp_board_removal_void true true true = true := rfl
+theorem corp_board_removal_void_depends_on_publicCompany :
+    (corp_board_removal_void false true true = false) ∧
+      corp_board_removal_void true true true = true := by constructor <;> rfl
+theorem corp_board_removal_void_depends_on_directorResolutionRequestOrNotice :
+    (corp_board_removal_void true false true = false) ∧
+      corp_board_removal_void true true true = true := by constructor <;> rfl
+theorem corp_board_removal_void_depends_on_purportsToRemoveOrRequireVacating :
+    (corp_board_removal_void true true false = false) ∧
+      corp_board_removal_void true true true = true := by constructor <;> rfl
+theorem corp_board_removal_void_rejecting_assignment :
+    corp_board_removal_void false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person ceases to be managing director on ceasing to be a director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203F Termination of appointment of managing director (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6ed17d739e60cd7ffe368c5dec93f542152eee5d5d1308815a767f758a54d7f0. -/
+def corp_managing_ceases (ceasedAsDirector : Bool) : Bool :=
+  ceasedAsDirector
+theorem corp_managing_ceases_satisfying_assignment :
+    corp_managing_ceases true = true := rfl
+theorem corp_managing_ceases_depends_on_ceasedAsDirector :
+    (corp_managing_ceases false = false) ∧
+      corp_managing_ceases true = true := by constructor <;> rfl
+theorem corp_managing_ceases_rejecting_assignment :
+    corp_managing_ceases false = false := rfl
+
+/- Reviewed on 2026-12-17. The directors may revoke or vary a managing director appointment under the replaceable rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203F Termination of appointment of managing director (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6ed17d739e60cd7ffe368c5dec93f542152eee5d5d1308815a767f758a54d7f0. -/
+def corp_managing_revoke (replaceableRuleApplies directorsAct : Bool) : Bool :=
+  (replaceableRuleApplies && directorsAct)
+theorem corp_managing_revoke_satisfying_assignment :
+    corp_managing_revoke true true = true := rfl
+theorem corp_managing_revoke_depends_on_replaceableRuleApplies :
+    (corp_managing_revoke false true = false) ∧
+      corp_managing_revoke true true = true := by constructor <;> rfl
+theorem corp_managing_revoke_depends_on_directorsAct :
+    (corp_managing_revoke true false = false) ∧
+      corp_managing_revoke true true = true := by constructor <;> rfl
+theorem corp_managing_revoke_rejecting_assignment :
+    corp_managing_revoke false false = false := rfl
+
+/- Reviewed on 2026-12-17. A proprietary company need not have a secretary, but if it has any, at least one must ordinarily reside in Australia.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204A Minimum number of secretaries / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afb06115a8395095ad8aa967c01e2c763b88e7e4270e6481c8eecc568b3ee33c. -/
+def corp_private_secretary_residence (proprietaryCompany hasSecretary anySecretaryOrdinarilyResident : Bool) : Bool :=
+  (proprietaryCompany && hasSecretary && (!anySecretaryOrdinarilyResident))
+theorem corp_private_secretary_residence_satisfying_assignment :
+    corp_private_secretary_residence true true false = true := rfl
+theorem corp_private_secretary_residence_depends_on_proprietaryCompany :
+    (corp_private_secretary_residence false true false = false) ∧
+      corp_private_secretary_residence true true false = true := by constructor <;> rfl
+theorem corp_private_secretary_residence_depends_on_hasSecretary :
+    (corp_private_secretary_residence true false false = false) ∧
+      corp_private_secretary_residence true true false = true := by constructor <;> rfl
+theorem corp_private_secretary_residence_depends_on_anySecretaryOrdinarilyResident :
+    (corp_private_secretary_residence true true false = true) ∧
+      corp_private_secretary_residence true true true = false := by constructor <;> rfl
+theorem corp_private_secretary_residence_rejecting_assignment :
+    corp_private_secretary_residence false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A public company needs at least one secretary ordinarily resident in Australia.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204A Minimum number of secretaries / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afb06115a8395095ad8aa967c01e2c763b88e7e4270e6481c8eecc568b3ee33c. -/
+def corp_public_secretary_minimum (publicCompany anySecretaryOrdinarilyResident : Bool) : Bool :=
+  (publicCompany && (!anySecretaryOrdinarilyResident))
+theorem corp_public_secretary_minimum_satisfying_assignment :
+    corp_public_secretary_minimum true false = true := rfl
+theorem corp_public_secretary_minimum_depends_on_publicCompany :
+    (corp_public_secretary_minimum false false = false) ∧
+      corp_public_secretary_minimum true false = true := by constructor <;> rfl
+theorem corp_public_secretary_minimum_depends_on_anySecretaryOrdinarilyResident :
+    (corp_public_secretary_minimum true false = true) ∧
+      corp_public_secretary_minimum true true = false := by constructor <;> rfl
+theorem corp_public_secretary_minimum_rejecting_assignment :
+    corp_public_secretary_minimum false false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (1) or (2) is one of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204A Minimum number of secretaries / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: afb06115a8395095ad8aa967c01e2c763b88e7e4270e6481c8eecc568b3ee33c. -/
+def corp_secretary_strict_liability (offenceBasedOnSubsectionOneOrTwo : Bool) : Bool :=
+  offenceBasedOnSubsectionOneOrTwo
+theorem corp_secretary_strict_liability_satisfying_assignment :
+    corp_secretary_strict_liability true = true := rfl
+theorem corp_secretary_strict_liability_depends_on_offenceBasedOnSubsectionOneOrTwo :
+    (corp_secretary_strict_liability false = false) ∧
+      corp_secretary_strict_liability true = true := by constructor <;> rfl
+theorem corp_secretary_strict_liability_rejecting_assignment :
+    corp_secretary_strict_liability false = false := rfl
+
+/- Reviewed on 2026-12-17. Only an individual aged at least 18 may be appointed secretary.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204B Who can be a secretary / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 67d53fee0de03212812d51cce621e880d9b26ea763f9fc6c99833827b53738b6. -/
+def corp_secretary_age (individual atLeastEighteen : Bool) : Bool :=
+  (individual && atLeastEighteen)
+theorem corp_secretary_age_satisfying_assignment :
+    corp_secretary_age true true = true := rfl
+theorem corp_secretary_age_depends_on_individual :
+    (corp_secretary_age false true = false) ∧
+      corp_secretary_age true true = true := by constructor <;> rfl
+theorem corp_secretary_age_depends_on_atLeastEighteen :
+    (corp_secretary_age true false = false) ∧
+      corp_secretary_age true true = true := by constructor <;> rfl
+theorem corp_secretary_age_rejecting_assignment :
+    corp_secretary_age false false = false := rfl
+
+/- Reviewed on 2026-12-17. A disqualified person may only be appointed with the specified ASIC permission or Court leave.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204B Who can be a secretary / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 67d53fee0de03212812d51cce621e880d9b26ea763f9fc6c99833827b53738b6. -/
+def corp_secretary_disqualified_permission (disqualified asicPermission courtLeave : Bool) : Bool :=
+  (disqualified && (!(asicPermission || courtLeave)))
+theorem corp_secretary_disqualified_permission_satisfying_assignment :
+    corp_secretary_disqualified_permission true false false = true := rfl
+theorem corp_secretary_disqualified_permission_depends_on_disqualified :
+    (corp_secretary_disqualified_permission false false false = false) ∧
+      corp_secretary_disqualified_permission true false false = true := by constructor <;> rfl
+theorem corp_secretary_disqualified_permission_depends_on_asicPermission :
+    (corp_secretary_disqualified_permission true false false = true) ∧
+      corp_secretary_disqualified_permission true true false = false := by constructor <;> rfl
+theorem corp_secretary_disqualified_permission_depends_on_courtLeave :
+    (corp_secretary_disqualified_permission true false false = true) ∧
+      corp_secretary_disqualified_permission true false true = false := by constructor <;> rfl
+theorem corp_secretary_disqualified_permission_rejecting_assignment :
+    corp_secretary_disqualified_permission false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company contravenes subsection (1) if signed consent is not given before appointment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204C Consent to act as secretary / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a85ac8fb2cd0093f4c25c6f39bfc2b1919cc329d559435533d8738162380f7dd. -/
+def corp_secretary_consent_breach (appointed signedConsentBeforeAppointment : Bool) : Bool :=
+  (appointed && (!signedConsentBeforeAppointment))
+theorem corp_secretary_consent_breach_satisfying_assignment :
+    corp_secretary_consent_breach true false = true := rfl
+theorem corp_secretary_consent_breach_depends_on_appointed :
+    (corp_secretary_consent_breach false false = false) ∧
+      corp_secretary_consent_breach true false = true := by constructor <;> rfl
+theorem corp_secretary_consent_breach_depends_on_signedConsentBeforeAppointment :
+    (corp_secretary_consent_breach true false = true) ∧
+      corp_secretary_consent_breach true true = false := by constructor <;> rfl
+theorem corp_secretary_consent_breach_rejecting_assignment :
+    corp_secretary_consent_breach false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must keep the signed consent.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204C Consent to act as secretary / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a85ac8fb2cd0093f4c25c6f39bfc2b1919cc329d559435533d8738162380f7dd. -/
+def corp_secretary_keep_consent (consentGiven consentKept : Bool) : Bool :=
+  (consentGiven && (!consentKept))
+theorem corp_secretary_keep_consent_satisfying_assignment :
+    corp_secretary_keep_consent true false = true := rfl
+theorem corp_secretary_keep_consent_depends_on_consentGiven :
+    (corp_secretary_keep_consent false false = false) ∧
+      corp_secretary_keep_consent true false = true := by constructor <;> rfl
+theorem corp_secretary_keep_consent_depends_on_consentKept :
+    (corp_secretary_keep_consent true false = true) ∧
+      corp_secretary_keep_consent true true = false := by constructor <;> rfl
+theorem corp_secretary_keep_consent_rejecting_assignment :
+    corp_secretary_keep_consent false false = false := rfl
+
+/- Reviewed on 2026-12-17. An offence based on subsection (1) or (2) is one of strict liability.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204C Consent to act as secretary / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a85ac8fb2cd0093f4c25c6f39bfc2b1919cc329d559435533d8738162380f7dd. -/
+def corp_secretary_consent_strict (offenceBasedOnSubsectionOneOrTwo : Bool) : Bool :=
+  offenceBasedOnSubsectionOneOrTwo
+theorem corp_secretary_consent_strict_satisfying_assignment :
+    corp_secretary_consent_strict true = true := rfl
+theorem corp_secretary_consent_strict_depends_on_offenceBasedOnSubsectionOneOrTwo :
+    (corp_secretary_consent_strict false = false) ∧
+      corp_secretary_consent_strict true = true := by constructor <;> rfl
+theorem corp_secretary_consent_strict_rejecting_assignment :
+    corp_secretary_consent_strict false = false := rfl
+
+/- Reviewed on 2026-12-17. A secretary is to be appointed by the directors.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.4 — Appointment of secretaries / section 204D How a secretary is appointed.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: af063a2e972e985d735fe4f220174f192a6855dae8d989d85d66b42475373f41. -/
+def corp_secretary_appointment (appointedByDirectors : Bool) : Bool :=
+  appointedByDirectors
+theorem corp_secretary_appointment_satisfying_assignment :
+    corp_secretary_appointment true = true := rfl
+theorem corp_secretary_appointment_depends_on_appointedByDirectors :
+    (corp_secretary_appointment false = false) ∧
+      corp_secretary_appointment true = true := by constructor <;> rfl
+theorem corp_secretary_appointment_rejecting_assignment :
+    corp_secretary_appointment false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -8690,5 +8903,149 @@ theorem corp_removal_statement_exception_input_assignments_are_distinct : (boole
 theorem corp_removal_statement_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_removal_statement_exception_truth_table_true_count : booleanTrueCount corp_removal_statement_exception_truth_table = 3 := by decide
 theorem corp_removal_statement_exception_truth_table_false_count : booleanFalseCount corp_removal_statement_exception_truth_table = 1 := by decide
+
+def corp_board_removal_void_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [publicCompany, directorResolutionRequestOrNotice, purportsToRemoveOrRequireVacating] =>
+        corp_board_removal_void publicCompany directorResolutionRequestOrNotice purportsToRemoveOrRequireVacating
+    | _ => false)
+theorem corp_board_removal_void_truth_table_row_count : corp_board_removal_void_truth_table.length = 8 := by simp [corp_board_removal_void_truth_table, booleanAssignments_length]
+theorem corp_board_removal_void_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_board_removal_void_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_board_removal_void_truth_table_true_count : booleanTrueCount corp_board_removal_void_truth_table = 1 := by decide
+theorem corp_board_removal_void_truth_table_false_count : booleanFalseCount corp_board_removal_void_truth_table = 7 := by decide
+
+def corp_managing_ceases_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ceasedAsDirector] =>
+        corp_managing_ceases ceasedAsDirector
+    | _ => false)
+theorem corp_managing_ceases_truth_table_row_count : corp_managing_ceases_truth_table.length = 2 := by simp [corp_managing_ceases_truth_table, booleanAssignments_length]
+theorem corp_managing_ceases_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_managing_ceases_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_managing_ceases_truth_table_true_count : booleanTrueCount corp_managing_ceases_truth_table = 1 := by decide
+theorem corp_managing_ceases_truth_table_false_count : booleanFalseCount corp_managing_ceases_truth_table = 1 := by decide
+
+def corp_managing_revoke_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, directorsAct] =>
+        corp_managing_revoke replaceableRuleApplies directorsAct
+    | _ => false)
+theorem corp_managing_revoke_truth_table_row_count : corp_managing_revoke_truth_table.length = 4 := by simp [corp_managing_revoke_truth_table, booleanAssignments_length]
+theorem corp_managing_revoke_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_managing_revoke_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_managing_revoke_truth_table_true_count : booleanTrueCount corp_managing_revoke_truth_table = 1 := by decide
+theorem corp_managing_revoke_truth_table_false_count : booleanFalseCount corp_managing_revoke_truth_table = 3 := by decide
+
+def corp_private_secretary_residence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proprietaryCompany, hasSecretary, anySecretaryOrdinarilyResident] =>
+        corp_private_secretary_residence proprietaryCompany hasSecretary anySecretaryOrdinarilyResident
+    | _ => false)
+theorem corp_private_secretary_residence_truth_table_row_count : corp_private_secretary_residence_truth_table.length = 8 := by simp [corp_private_secretary_residence_truth_table, booleanAssignments_length]
+theorem corp_private_secretary_residence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_private_secretary_residence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_private_secretary_residence_truth_table_true_count : booleanTrueCount corp_private_secretary_residence_truth_table = 1 := by decide
+theorem corp_private_secretary_residence_truth_table_false_count : booleanFalseCount corp_private_secretary_residence_truth_table = 7 := by decide
+
+def corp_public_secretary_minimum_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [publicCompany, anySecretaryOrdinarilyResident] =>
+        corp_public_secretary_minimum publicCompany anySecretaryOrdinarilyResident
+    | _ => false)
+theorem corp_public_secretary_minimum_truth_table_row_count : corp_public_secretary_minimum_truth_table.length = 4 := by simp [corp_public_secretary_minimum_truth_table, booleanAssignments_length]
+theorem corp_public_secretary_minimum_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_public_secretary_minimum_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_public_secretary_minimum_truth_table_true_count : booleanTrueCount corp_public_secretary_minimum_truth_table = 1 := by decide
+theorem corp_public_secretary_minimum_truth_table_false_count : booleanFalseCount corp_public_secretary_minimum_truth_table = 3 := by decide
+
+def corp_secretary_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsectionOneOrTwo] =>
+        corp_secretary_strict_liability offenceBasedOnSubsectionOneOrTwo
+    | _ => false)
+theorem corp_secretary_strict_liability_truth_table_row_count : corp_secretary_strict_liability_truth_table.length = 2 := by simp [corp_secretary_strict_liability_truth_table, booleanAssignments_length]
+theorem corp_secretary_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_secretary_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_secretary_strict_liability_truth_table_true_count : booleanTrueCount corp_secretary_strict_liability_truth_table = 1 := by decide
+theorem corp_secretary_strict_liability_truth_table_false_count : booleanFalseCount corp_secretary_strict_liability_truth_table = 1 := by decide
+
+def corp_secretary_age_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [individual, atLeastEighteen] =>
+        corp_secretary_age individual atLeastEighteen
+    | _ => false)
+theorem corp_secretary_age_truth_table_row_count : corp_secretary_age_truth_table.length = 4 := by simp [corp_secretary_age_truth_table, booleanAssignments_length]
+theorem corp_secretary_age_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_secretary_age_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_secretary_age_truth_table_true_count : booleanTrueCount corp_secretary_age_truth_table = 1 := by decide
+theorem corp_secretary_age_truth_table_false_count : booleanFalseCount corp_secretary_age_truth_table = 3 := by decide
+
+def corp_secretary_disqualified_permission_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disqualified, asicPermission, courtLeave] =>
+        corp_secretary_disqualified_permission disqualified asicPermission courtLeave
+    | _ => false)
+theorem corp_secretary_disqualified_permission_truth_table_row_count : corp_secretary_disqualified_permission_truth_table.length = 8 := by simp [corp_secretary_disqualified_permission_truth_table, booleanAssignments_length]
+theorem corp_secretary_disqualified_permission_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_secretary_disqualified_permission_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_secretary_disqualified_permission_truth_table_true_count : booleanTrueCount corp_secretary_disqualified_permission_truth_table = 1 := by decide
+theorem corp_secretary_disqualified_permission_truth_table_false_count : booleanFalseCount corp_secretary_disqualified_permission_truth_table = 7 := by decide
+
+def corp_secretary_consent_breach_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointed, signedConsentBeforeAppointment] =>
+        corp_secretary_consent_breach appointed signedConsentBeforeAppointment
+    | _ => false)
+theorem corp_secretary_consent_breach_truth_table_row_count : corp_secretary_consent_breach_truth_table.length = 4 := by simp [corp_secretary_consent_breach_truth_table, booleanAssignments_length]
+theorem corp_secretary_consent_breach_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_secretary_consent_breach_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_secretary_consent_breach_truth_table_true_count : booleanTrueCount corp_secretary_consent_breach_truth_table = 1 := by decide
+theorem corp_secretary_consent_breach_truth_table_false_count : booleanFalseCount corp_secretary_consent_breach_truth_table = 3 := by decide
+
+def corp_secretary_keep_consent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consentGiven, consentKept] =>
+        corp_secretary_keep_consent consentGiven consentKept
+    | _ => false)
+theorem corp_secretary_keep_consent_truth_table_row_count : corp_secretary_keep_consent_truth_table.length = 4 := by simp [corp_secretary_keep_consent_truth_table, booleanAssignments_length]
+theorem corp_secretary_keep_consent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_secretary_keep_consent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_secretary_keep_consent_truth_table_true_count : booleanTrueCount corp_secretary_keep_consent_truth_table = 1 := by decide
+theorem corp_secretary_keep_consent_truth_table_false_count : booleanFalseCount corp_secretary_keep_consent_truth_table = 3 := by decide
+
+def corp_secretary_consent_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsectionOneOrTwo] =>
+        corp_secretary_consent_strict offenceBasedOnSubsectionOneOrTwo
+    | _ => false)
+theorem corp_secretary_consent_strict_truth_table_row_count : corp_secretary_consent_strict_truth_table.length = 2 := by simp [corp_secretary_consent_strict_truth_table, booleanAssignments_length]
+theorem corp_secretary_consent_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_secretary_consent_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_secretary_consent_strict_truth_table_true_count : booleanTrueCount corp_secretary_consent_strict_truth_table = 1 := by decide
+theorem corp_secretary_consent_strict_truth_table_false_count : booleanFalseCount corp_secretary_consent_strict_truth_table = 1 := by decide
+
+def corp_secretary_appointment_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointedByDirectors] =>
+        corp_secretary_appointment appointedByDirectors
+    | _ => false)
+theorem corp_secretary_appointment_truth_table_row_count : corp_secretary_appointment_truth_table.length = 2 := by simp [corp_secretary_appointment_truth_table, booleanAssignments_length]
+theorem corp_secretary_appointment_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_secretary_appointment_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_secretary_appointment_truth_table_true_count : booleanTrueCount corp_secretary_appointment_truth_table = 1 := by decide
+theorem corp_secretary_appointment_truth_table_false_count : booleanFalseCount corp_secretary_appointment_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

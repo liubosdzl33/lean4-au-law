@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a290af968f26f0645253a6c29a820ab417c3ba7798476c4021cb2a8c12e0624d",
+  "scenarios_sha256": "63948c7c269705df3c0ec579bb3b8cb4f00e112d5c03d18764922b763226b9ca",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -6666,6 +6666,341 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "9-5",
           "sha256": "5806dabb2525fa6065ed1c343b023a3597388c2087f3ab6ff989118a635e2aa7"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-board-public-only",
+      "interpretation": "Section 203E applies to public companies.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_board_removal_void",
+          "source_key": "corporations-act-2001",
+          "provision": "203E",
+          "sha256": "4ea495acbf2ee897498d69ee55241a313eba949f4ba46b40fea670621bded2d0"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-secretary-resident",
+      "interpretation": "A resident secretary defeats the minimum-residence breach screen.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_public_secretary_minimum",
+          "source_key": "corporations-act-2001",
+          "provision": "204A",
+          "sha256": "ffd0230df5a50364c699df2c2d8bd487676e6bf1e235ad0fd2b3b6e6e2ec9d87"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-private-no-secretary",
+      "interpretation": "A proprietary company without a secretary does not breach the residence rule.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_private_secretary_residence",
+          "source_key": "corporations-act-2001",
+          "provision": "204A",
+          "sha256": "c3e8d7a05a398dc8822fcd8908b41f628a201c742e240a73f3e87c709a0377fd"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-secretary-age",
+      "interpretation": "The appointment eligibility condition requires age 18 or over.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_secretary_age",
+          "source_key": "corporations-act-2001",
+          "provision": "204B",
+          "sha256": "d9cd0e715351a0ba43009d740d5be047532866622d78f09c848320d7893b468e"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-secretary-permission",
+      "interpretation": "ASIC permission defeats this disqualification bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_secretary_disqualified_permission",
+          "source_key": "corporations-act-2001",
+          "provision": "204B",
+          "sha256": "88475159ed8f4a534b4bb96cee3b7bbaba774d7e160d1f3848e4d5c02faf77f9"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-secretary-court-leave",
+      "interpretation": "Court leave defeats this disqualification bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_secretary_disqualified_permission",
+          "source_key": "corporations-act-2001",
+          "provision": "204B",
+          "sha256": "88475159ed8f4a534b4bb96cee3b7bbaba774d7e160d1f3848e4d5c02faf77f9"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-secretary-consent",
+      "interpretation": "Prior signed consent prevents the specified breach.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_secretary_consent_breach",
+          "source_key": "corporations-act-2001",
+          "provision": "204C",
+          "sha256": "4eb8cc06582eb42b52b5d1ed60b90d0791dc6270e3bbdf8fde251106fcab4198"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-admission-related-time",
+      "interpretation": "The related representation must be made near the admission.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_related_representation",
+          "source_key": "evidence-act-1995",
+          "provision": "81",
+          "sha256": "f5b30308461cc8e0b72ec7deb2e1188bd34b11e18e3e5f2af5ac19b3609e549c"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-admission-related-necessity",
+      "interpretation": "The related representation must be reasonably necessary to understand the admission.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_related_representation",
+          "source_key": "evidence-act-1995",
+          "provision": "81",
+          "sha256": "f5b30308461cc8e0b72ec7deb2e1188bd34b11e18e3e5f2af5ac19b3609e549c"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-admission-first-hand",
+      "interpretation": "The first-hand exception requires perception or the document itself.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_first_hand_admission",
+          "source_key": "evidence-act-1995",
+          "provision": "82",
+          "sha256": "301dc7d67e0e0cf1f6c9a15eace55e1f54d3bd41c70d41c7a4659d8158060ed2"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-third-party-consent",
+      "interpretation": "Consent to only part does not satisfy whole-evidence consent.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_partial_consent_bar",
+          "source_key": "evidence-act-1995",
+          "provision": "83",
+          "sha256": "61a1f8e331c9e4dbec40cfd659e1bda6304852da9c7f53efe5ef8d13493ccda0"
+        },
+        {
+          "id": "evidence_third_party_consent",
+          "source_key": "evidence-act-1995",
+          "provision": "83",
+          "sha256": "aa6563be39021ed291a9028a585451e69c466cba8ac798c579405b04875f6e02"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-adult-education",
+      "interpretation": "Education necessity defeats the adult-order bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_adult_maintenance_bar",
+          "source_key": "family-law-act-1975",
+          "provision": "66L",
+          "sha256": "6c8194d78403e0f685bb05ad0b8883db2105465adf615ee9586d4328afa06d37"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-adult-disability",
+      "interpretation": "Disability necessity defeats the extension bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_extended_maintenance_bar",
+          "source_key": "family-law-act-1975",
+          "provision": "66L",
+          "sha256": "ba53180b0ed1d54b77ca6731577ef3616dfde9b4a4246ebc379cc1ce9c563751"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-step-duty-order",
+      "interpretation": "The step-parent duty requires an order in force.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_step_duty",
+          "source_key": "family-law-act-1975",
+          "provision": "66M",
+          "sha256": "5f71d4dad0513238eb87208dfd2d595f511c2c448c421ebf313cd5b8609efb62"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-periodic-first",
+      "interpretation": "The sequencing defect arises only before periodic capacity has been considered.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_contribution_periodic_first",
+          "source_key": "family-law-act-1975",
+          "provision": "66K",
+          "sha256": "bcd0c3c5037d3c7fffee67d2d6b2c8adc9df4b308df0d39c6a08fa7f5abcd4a3"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-employment-exclusion",
+      "interpretation": "An amount excluded by subsection (3) is not included under this section.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 124,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_employment_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-2",
+          "sha256": "5053ef5a5610c7ef5de8f7834d177891cde029cc4f4a56e9a53de68e44187b7a"
+        },
+        {
+          "id": "tax_employment_included",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-2",
+          "sha256": "c09e401f8f4cbd1871d7b053be7f8e1fb987d081cb744f44eddfdaa97d837d33"
+        }
+      ]
+    },
+    {
+      "id": "appointments-admissions-employment-connection",
+      "interpretation": "Inclusion requires the employment or service connection.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_employment_included",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-2",
+          "sha256": "c09e401f8f4cbd1871d7b053be7f8e1fb987d081cb744f44eddfdaa97d837d33"
         }
       ]
     }

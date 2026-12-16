@@ -1,0 +1,114 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66M",
+  "provision_key": "v3:4b20635eaa64daf91373ccf02c9b663b3915c6b06fde8a140384bdebe1ac410a",
+  "provision_sha256": "06538a40c49dd2a93dc75ebd2319f7d8c159ca751b11f45b6a0b4582e9fe5699",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66M": {
+      "start": 0,
+      "end": 945,
+      "sha256": "06538a40c49dd2a93dc75ebd2319f7d8c159ca751b11f45b6a0b4582e9fe5699"
+    },
+    "66M(1)": {
+      "start": 48,
+      "end": 203,
+      "sha256": "70cdfd5b9e2f0379ff33781a22aa34af7895c5d3c2e13ab7ed0618c7d4836546"
+    },
+    "66M(2)": {
+      "start": 203,
+      "end": 360,
+      "sha256": "6afe3f48f1bb45ef7db6546637bd6bdd3ad7c79916e711758aaa4d75b9fe5a5a"
+    },
+    "66M(3)": {
+      "start": 360,
+      "end": 945,
+      "sha256": "cfcc8d9720c51e8c5aee4eb1b1d6aebb8c153cd0ea593db6faea524214ee9902"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_step_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "stepParent",
+        "orderUnder66MInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stepParent"
+          },
+          {
+            "var": "orderUnder66MInForce"
+          }
+        ]
+      },
+      "review_note": "A step-parent has a duty under this provision if and only if an order is in force.",
+      "passage_ids": [
+        "66M(1)"
+      ]
+    },
+    {
+      "id": "family_step_order_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "courtHasJurisdiction",
+        "considersProper"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtHasJurisdiction"
+          },
+          {
+            "var": "considersProper"
+          }
+        ]
+      },
+      "review_note": "A court with jurisdiction may determine that a step-parent should have a duty.",
+      "passage_ids": [
+        "66M(2)"
+      ]
+    },
+    {
+      "id": "family_step_order_matter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "matterIs60FOrPrinciples",
+        "matterIsRelationshipCircumstances",
+        "matterIsChildRelationship",
+        "matterIsMaintenanceArrangements",
+        "matterIsSpecialCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "matterIs60FOrPrinciples"
+          },
+          {
+            "var": "matterIsRelationshipCircumstances"
+          },
+          {
+            "var": "matterIsChildRelationship"
+          },
+          {
+            "var": "matterIsMaintenanceArrangements"
+          },
+          {
+            "var": "matterIsSpecialCircumstances"
+          }
+        ]
+      },
+      "review_note": "The court must consider only the listed matters in making the order.",
+      "passage_ids": [
+        "66M(3)"
+      ]
+    }
+  ]
+}

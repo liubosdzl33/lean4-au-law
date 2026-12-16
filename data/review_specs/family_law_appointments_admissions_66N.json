@@ -1,0 +1,33 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66N",
+  "provision_key": "v3:793f5aaa1f9d905bbd25dc2c2717886fdf7b5fa8705e7277f353f3a7970fbfc0",
+  "provision_sha256": "febe986d9aad89e4038c6259a763967cdf2c462b14ab7bb155d17492473939c6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66N": {
+      "start": 0,
+      "end": 473,
+      "sha256": "febe986d9aad89e4038c6259a763967cdf2c462b14ab7bb155d17492473939c6"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_step_contribution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "consideringStepParentContribution"
+      ],
+      "formula": {
+        "var": "consideringStepParentContribution"
+      },
+      "review_note": "The court must consider the specified matters and the extent to which the parents’ primary duty is or can be fulfilled.",
+      "passage_ids": [
+        "66N"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,22 @@
 # Completion estimate — 17 December 2026
 
+## Latest measured matching pace
+
+The formalization audit at 05:02 Melbourne time matched 856 headings.
+The audit at 08:14 matched 875. That is 19 additional headings over
+approximately 3.21 hours, or 5.9 headings per hour. At that rate the
+20,726 unmatched headings would take about 3,500 hours, or 146 days of
+continuous work, to receive a first matching rule.
+
+This short observation is sensitive to the work mix and time spent on
+other tasks. Matching a heading can cover only part of it. The estimate
+excludes full semantic verification and laws outside the 16-source audit.
+There is no measured nationwide completion time.
+
+The separate [segment queue report](segment_campaign_estimate.json)
+projects about 25 more hours for the first drafting pass across 26 pinned
+sources. Those drafts remain unreviewed.
+
 ## Observed pace
 
 Between the 05:30 and 06:42 Melbourne-time commits, Queensland tenancy

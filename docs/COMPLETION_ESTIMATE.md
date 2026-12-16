@@ -15,6 +15,11 @@ matched rules to 875 of 21,601 extracted headings in 16 pinned sources. A match
 can cover only part of a heading. No national completion date is established.
 See [the estimator instructions](SEGMENT_CAMPAIGN.md) to refresh the measurement.
 
+The latest audit interval added 19 matched headings in 3.21 hours, about
+5.9 per hour. At that pace the remaining 20,726 headings imply about
+146 days of uninterrupted first-rule matching. See the
+[dated report](../reports/completion_estimate_20261217.md) for limitations.
+
 ## Current measured pace — 17 December 2026
 
 The [administration and homes increment](ADMINISTRATION_AND_HOMES.md) brings the ledger

@@ -1565,6 +1565,47 @@ theorem section_73e_registration_gate_banning_order_and_certificate :
         false true = true := by
   decide
 
+/-- Section 73F applies its standing registration conditions, preserves any
+additional conditions imposed under sections 73G and 73H, and permits a
+shorter information-request period only through its serious-harm gateway. -/
+theorem section_73f_registration_conditions_and_request_rules :
+    ndis_act_s73f_subsection_1_registration_condition_categories
+      true true true true true true = true ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories
+        true true true false false false = false ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories
+        true false false false false false = false ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance
+        false false false false false false false false false = true ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance
+        true true true true true true true true true = true ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance
+        true true true true true true true true false = false ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline
+        true true true true false false = true ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline
+        true true true false false false = false ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline
+        true true true true true true = false ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline
+        true true true false true true = true ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline
+        true true true false true false = false ∧
+      ndis_act_s73f_subsection_3_shorter_request_period_gate
+        true true true = true ∧
+      ndis_act_s73f_subsection_3_shorter_request_period_gate
+        true false true = false ∧
+      ndis_act_s73f_subsection_3_shorter_request_period_gate
+        true true false = false ∧
+      ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers
+        true true false false = true ∧
+      ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers
+        true true true true = true ∧
+      ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers
+        true true true false = false ∧
+      ndis_act_s73f_minimum_request_period_days = 14 := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

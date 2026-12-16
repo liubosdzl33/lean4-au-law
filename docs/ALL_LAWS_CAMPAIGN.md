@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and Lean validation sample at 13:39 AEDT
+## Live status: 16 December 2026; runtime sampled at 13:49 and Lean validation at 13:54 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,27 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+In the 13:54 AEDT validation increment, section 73F added five predicates
+over 664 Boolean assignments and the 14-day minimum-period constant. The
+complete source is 2,488
+characters and matches current compilation C2026C00517. We reused its complete
+Qwen3 8B queue proposal, which had used 804 prompt and 160 generated tokens in
+2.279 seconds, including 0.128 seconds of reported model-load time; this
+increment made no new model call. Source review added all standing conditions,
+sections 73G and 73H, the 14-day floor, and both elements of the shorter-period
+exception that the draft omitted. It also rejected an unsupported sanction
+claim. The generator rebuilt 1,024 records across 292 title-section pairs.
+The 38-job Lean build passed; the axiom audit checked 11,028 public theorem
+declarations with no `sorry`, `native_decide`, or unapproved project axioms.
+The inventory contains 958 predicates over 100,022 assignments: 957 Lean
+tables cover 67,254 rows, and the 32,768-row Migration Act section 46 table
+remains Python-enumerated. A selected witness found no contradiction in the
+modeled registration-condition and request-period cases and rejects a period
+classified both as at least 14 days and shorter than 14 days. Luna usage was
+not measured. Qwen3 8B remained resident at 100% GPU placement; the RTX 3080 sample
+showed 0% utilization and 7,504 MiB of 10,240 MiB in use. See
+[`NDIS_ACT_73F.md`](NDIS_ACT_73F.md).
 
 At 13:39 AEDT, section 73E added seven predicates over 196 Boolean
 assignments for the NDIS provider-registration decision gate, four registration

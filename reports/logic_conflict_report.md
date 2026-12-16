@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 13:41 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73E
+**Prepared:** 16 December 2026 at 13:54 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73F
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,018 source-reviewed
-Commonwealth rule records across 291 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,024 source-reviewed
+Commonwealth rule records across 292 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 953 predicates, Lean's kernel checks 952 exhaustive truth tables over
-66,590 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 958 predicates, Lean's kernel checks 957 exhaustive truth tables over
+67,254 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 99,358 assignments. Each predicate has at least one
+Together the tables cover 100,022 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -221,6 +221,23 @@ with the 73E gate and checks the independent banning-order block. It found no
 contradiction in those assignments. The review does not verify external
 suitability findings, the NDIS Rules criteria, or national consistency. See
 [`NDIS_ACT_73E.md`](../docs/NDIS_ACT_73E.md).
+
+Section 73F adds five predicates over 664 assignments and a 14-day constant
+for the registered-provider condition categories, eight standing conditions,
+information requests, and the serious-harm exception for shorter periods. Its
+complete current-source proposal was reused from the queue (804 prompt and 160
+generated tokens in 2.279 seconds). Source review restored sections 73G/73H,
+the omitted subsection (2) conditions, the 14-day minimum, and both criteria
+for shortening; the draft's unsupported deregistration and sanction statement
+was excluded. The source-hash generator rebuilt 1,024 records across 292
+title-section pairs. The 38-job build passed, and the axiom audit checked
+11,028 public declarations. A selected witness exercised ordinary and shorter
+request periods, both serious-harm criteria, and the preservation of other Act
+powers, including rejection of an impossible input that labels one period both
+at least 14 days and shorter than 14 days. It found no contradiction in those
+assignments; it does not evaluate
+the content of external Rules or establish consistency across Australian law.
+See [`NDIS_ACT_73F.md`](../docs/NDIS_ACT_73F.md).
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel

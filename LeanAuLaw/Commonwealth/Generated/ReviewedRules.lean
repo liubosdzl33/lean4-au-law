@@ -23295,6 +23295,159 @@ theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_in
 theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_rejecting_assignment :
     ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument true true = false := rfl
 
+/- Reviewed on 2026-12-16. Models s 73F(1): every registered-provider registration is subject to the subsection (2) conditions, plus any conditions actually imposed under s 73G and any conditions determined by Rules under s 73H. The contents of those external conditions are not expanded here.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5. -/
+def ndis_act_s73f_subsection_1_registration_condition_categories (provider_is_registered_as_an_ndis_provider registration_is_subject_to_s73f_subsection_2_conditions commissioner_imposed_s73g_registration_conditions registration_is_subject_to_any_imposed_s73g_conditions rules_determine_s73h_registration_conditions registration_is_subject_to_any_determined_s73h_conditions : Bool) : Bool :=
+  ((!provider_is_registered_as_an_ndis_provider) || (registration_is_subject_to_s73f_subsection_2_conditions && ((!commissioner_imposed_s73g_registration_conditions) || registration_is_subject_to_any_imposed_s73g_conditions) && ((!rules_determine_s73h_registration_conditions) || registration_is_subject_to_any_determined_s73h_conditions)))
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_satisfying_assignment :
+    ndis_act_s73f_subsection_1_registration_condition_categories false false false false false false = true := rfl
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_depends_on_provider_is_registered_as_an_ndis_provider :
+    (ndis_act_s73f_subsection_1_registration_condition_categories false false false false false false = true) ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_depends_on_registration_is_subject_to_s73f_subsection_2_conditions :
+    (ndis_act_s73f_subsection_1_registration_condition_categories true false false false false false = false) ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories true true false false false false = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_depends_on_commissioner_imposed_s73g_registration_conditions :
+    (ndis_act_s73f_subsection_1_registration_condition_categories true true false false false false = true) ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories true true true false false false = false := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_depends_on_registration_is_subject_to_any_imposed_s73g_conditions :
+    (ndis_act_s73f_subsection_1_registration_condition_categories true true true false false false = false) ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_depends_on_rules_determine_s73h_registration_conditions :
+    (ndis_act_s73f_subsection_1_registration_condition_categories true true false false false false = true) ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories true true false false true false = false := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_depends_on_registration_is_subject_to_any_determined_s73h_conditions :
+    (ndis_act_s73f_subsection_1_registration_condition_categories true true false false true false = false) ∧
+      ndis_act_s73f_subsection_1_registration_condition_categories true true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_rejecting_assignment :
+    ndis_act_s73f_subsection_1_registration_condition_categories true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models compliance with the eight standing condition categories in s 73F(2)(a)-(h): applicable Commonwealth and operating State or Territory law, the NDIS Code of Conduct, Practice Standards, s 73Q record-keeping Rules, the s 73W complaints system, s 73X complaints Rules, the s 73Y incident system, and s 73Z reportable-incident Rules. Applicable requirements and system details remain external inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5. -/
+def ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance (provider_is_registered_as_an_ndis_provider complies_with_applicable_commonwealth_and_operating_state_or_territory_law_requirements complies_with_applicable_ndis_code_of_conduct_requirements complies_with_applicable_ndis_practice_standards complies_with_s73q_rules_record_keeping_requirements implements_and_maintains_s73w_complaints_management_and_resolution_system complies_with_s73x_rules_complaints_requirements implements_and_maintains_s73y_incident_management_system complies_with_s73z_rules_reportable_incident_requirements : Bool) : Bool :=
+  ((!provider_is_registered_as_an_ndis_provider) || (complies_with_applicable_commonwealth_and_operating_state_or_territory_law_requirements && complies_with_applicable_ndis_code_of_conduct_requirements && complies_with_applicable_ndis_practice_standards && complies_with_s73q_rules_record_keeping_requirements && implements_and_maintains_s73w_complaints_management_and_resolution_system && complies_with_s73x_rules_complaints_requirements && implements_and_maintains_s73y_incident_management_system && complies_with_s73z_rules_reportable_incident_requirements))
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_satisfying_assignment :
+    ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance false false false false false false false false false = true := rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_provider_is_registered_as_an_ndis_provider :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance false false false false false false false false false = true) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true false false false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_complies_with_applicable_commonwealth_and_operating_state_or_territory_law_requirements :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true false true true true true true true true = false) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_complies_with_applicable_ndis_code_of_conduct_requirements :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true false true true true true true true = false) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_complies_with_applicable_ndis_practice_standards :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true false true true true true true = false) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_complies_with_s73q_rules_record_keeping_requirements :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true false true true true true = false) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_implements_and_maintains_s73w_complaints_management_and_resolution_system :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true false true true true = false) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_complies_with_s73x_rules_complaints_requirements :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true false true true = false) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_implements_and_maintains_s73y_incident_management_system :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true false true = false) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_depends_on_complies_with_s73z_rules_reportable_incident_requirements :
+    (ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true false = false) ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_rejecting_assignment :
+    ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73F(2)(i): when the Commissioner requests specified information or documents, the registered provider must supply them within the specified period. The period must be at least 14 days unless the shorter-period gateway in s 73F(3) is satisfied. The period categories are mutually exclusive; the numeric minimum is also recorded as a natural constant.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5. -/
+def ndis_act_s73f_subsection_2i_information_request_and_deadline (commissioner_requests_information_or_documents_under_s73f_2i request_specifies_the_information_or_documents_required provider_gives_requested_information_or_documents_within_the_specified_period specified_period_is_at_least_14_days a_shorter_period_is_specified shorter_period_satisfies_s73f_subsection_3 : Bool) : Bool :=
+  ((!commissioner_requests_information_or_documents_under_s73f_2i) || (request_specifies_the_information_or_documents_required && provider_gives_requested_information_or_documents_within_the_specified_period && (!(specified_period_is_at_least_14_days && a_shorter_period_is_specified)) && (specified_period_is_at_least_14_days || (a_shorter_period_is_specified && shorter_period_satisfies_s73f_subsection_3))))
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_satisfying_assignment :
+    ndis_act_s73f_subsection_2i_information_request_and_deadline false false false false false false = true := rfl
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_depends_on_commissioner_requests_information_or_documents_under_s73f_2i :
+    (ndis_act_s73f_subsection_2i_information_request_and_deadline false false false false false false = true) ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_depends_on_request_specifies_the_information_or_documents_required :
+    (ndis_act_s73f_subsection_2i_information_request_and_deadline true false true false true true = false) ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline true true true false true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_depends_on_provider_gives_requested_information_or_documents_within_the_specified_period :
+    (ndis_act_s73f_subsection_2i_information_request_and_deadline true true false false true true = false) ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline true true true false true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_depends_on_specified_period_is_at_least_14_days :
+    (ndis_act_s73f_subsection_2i_information_request_and_deadline true true true false false false = false) ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline true true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_depends_on_a_shorter_period_is_specified :
+    (ndis_act_s73f_subsection_2i_information_request_and_deadline true true true false false true = false) ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline true true true false true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_depends_on_shorter_period_satisfies_s73f_subsection_3 :
+    (ndis_act_s73f_subsection_2i_information_request_and_deadline true true true false true false = false) ∧
+      ndis_act_s73f_subsection_2i_information_request_and_deadline true true true false true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_rejecting_assignment :
+    ndis_act_s73f_subsection_2i_information_request_and_deadline true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the limited authority in s 73F(3) to specify a shorter period: the Commissioner must reasonably believe that not shortening the period would significantly increase the risk of serious harm to a participant, and the shorter period must be reasonable in the circumstances. The subsection grants discretion; satisfying the gate does not require the Commissioner to shorten the period.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5. -/
+def ndis_act_s73f_subsection_3_shorter_request_period_gate (commissioner_specifies_a_period_shorter_than_14_days commissioner_reasonably_believes_not_shortening_would_significantly_increase_serious_harm_risk_to_participant shorter_period_is_reasonable_in_the_circumstances : Bool) : Bool :=
+  ((!commissioner_specifies_a_period_shorter_than_14_days) || (commissioner_reasonably_believes_not_shortening_would_significantly_increase_serious_harm_risk_to_participant && shorter_period_is_reasonable_in_the_circumstances))
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_satisfying_assignment :
+    ndis_act_s73f_subsection_3_shorter_request_period_gate false false false = true := rfl
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_depends_on_commissioner_specifies_a_period_shorter_than_14_days :
+    (ndis_act_s73f_subsection_3_shorter_request_period_gate false false false = true) ∧
+      ndis_act_s73f_subsection_3_shorter_request_period_gate true false false = false := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_depends_on_commissioner_reasonably_believes_not_shortening_would_significantly_increase_serious_harm_risk_to_participant :
+    (ndis_act_s73f_subsection_3_shorter_request_period_gate true false true = false) ∧
+      ndis_act_s73f_subsection_3_shorter_request_period_gate true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_depends_on_shorter_period_is_reasonable_in_the_circumstances :
+    (ndis_act_s73f_subsection_3_shorter_request_period_gate true true false = false) ∧
+      ndis_act_s73f_subsection_3_shorter_request_period_gate true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_rejecting_assignment :
+    ndis_act_s73f_subsection_3_shorter_request_period_gate true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73F(4): the s 73F(2)(i) request power operates independently of other Act provisions and does not limit another applicable provision. This does not imply that any external request power applies in a particular case.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5. -/
+def ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers (commissioner_uses_s73f_2i_request_power s73f_2i_power_is_conferred_independently_of_other_act_provisions another_act_provision_applies_to_the_information_request the_other_act_provision_remains_unlimited_by_s73f_2i : Bool) : Bool :=
+  ((!commissioner_uses_s73f_2i_request_power) || (s73f_2i_power_is_conferred_independently_of_other_act_provisions && ((!another_act_provision_applies_to_the_information_request) || the_other_act_provision_remains_unlimited_by_s73f_2i)))
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_satisfying_assignment :
+    ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers false false false false = true := rfl
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_depends_on_commissioner_uses_s73f_2i_request_power :
+    (ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers false false false false = true) ∧
+      ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers true false false false = false := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_depends_on_s73f_2i_power_is_conferred_independently_of_other_act_provisions :
+    (ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers true false false false = false) ∧
+      ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers true true false false = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_depends_on_another_act_provision_applies_to_the_information_request :
+    (ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers true true false false = true) ∧
+      ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers true true true false = false := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_depends_on_the_other_act_provision_remains_unlimited_by_s73f_2i :
+    (ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers true true true false = false) ∧
+      ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_rejecting_assignment :
+    ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records s 73F(2)(i)'s minimum request period of 14 days, subject to the shorter-period authority and conditions in subsection (3).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5. -/
+/-- The source amount is expressed in days. -/
+def ndis_act_s73f_minimum_request_period_days : Nat := 14
+theorem ndis_act_s73f_minimum_request_period_days_equals_14 : ndis_act_s73f_minimum_request_period_days = 14 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -34726,6 +34879,66 @@ theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_in
 theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table_true_count : booleanTrueCount ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table = 3 := by decide
 theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table_false_count : booleanFalseCount ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table = 1 := by decide
+
+def ndis_act_s73f_subsection_1_registration_condition_categories_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [provider_is_registered_as_an_ndis_provider, registration_is_subject_to_s73f_subsection_2_conditions, commissioner_imposed_s73g_registration_conditions, registration_is_subject_to_any_imposed_s73g_conditions, rules_determine_s73h_registration_conditions, registration_is_subject_to_any_determined_s73h_conditions] =>
+        ndis_act_s73f_subsection_1_registration_condition_categories provider_is_registered_as_an_ndis_provider registration_is_subject_to_s73f_subsection_2_conditions commissioner_imposed_s73g_registration_conditions registration_is_subject_to_any_imposed_s73g_conditions rules_determine_s73h_registration_conditions registration_is_subject_to_any_determined_s73h_conditions
+    | _ => false)
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_truth_table_row_count : ndis_act_s73f_subsection_1_registration_condition_categories_truth_table.length = 64 := by simp [ndis_act_s73f_subsection_1_registration_condition_categories_truth_table, booleanAssignments_length]
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_truth_table_true_count : booleanTrueCount ndis_act_s73f_subsection_1_registration_condition_categories_truth_table = 41 := by decide
+theorem ndis_act_s73f_subsection_1_registration_condition_categories_truth_table_false_count : booleanFalseCount ndis_act_s73f_subsection_1_registration_condition_categories_truth_table = 23 := by decide
+
+def ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [provider_is_registered_as_an_ndis_provider, complies_with_applicable_commonwealth_and_operating_state_or_territory_law_requirements, complies_with_applicable_ndis_code_of_conduct_requirements, complies_with_applicable_ndis_practice_standards, complies_with_s73q_rules_record_keeping_requirements, implements_and_maintains_s73w_complaints_management_and_resolution_system, complies_with_s73x_rules_complaints_requirements, implements_and_maintains_s73y_incident_management_system, complies_with_s73z_rules_reportable_incident_requirements] =>
+        ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance provider_is_registered_as_an_ndis_provider complies_with_applicable_commonwealth_and_operating_state_or_territory_law_requirements complies_with_applicable_ndis_code_of_conduct_requirements complies_with_applicable_ndis_practice_standards complies_with_s73q_rules_record_keeping_requirements implements_and_maintains_s73w_complaints_management_and_resolution_system complies_with_s73x_rules_complaints_requirements implements_and_maintains_s73y_incident_management_system complies_with_s73z_rules_reportable_incident_requirements
+    | _ => false)
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_truth_table_row_count : ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_truth_table.length = 512 := by simp [ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_truth_table, booleanAssignments_length]
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_truth_table_true_count : booleanTrueCount ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_truth_table = 257 := by decide
+theorem ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_truth_table_false_count : booleanFalseCount ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance_truth_table = 255 := by decide
+
+def ndis_act_s73f_subsection_2i_information_request_and_deadline_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [commissioner_requests_information_or_documents_under_s73f_2i, request_specifies_the_information_or_documents_required, provider_gives_requested_information_or_documents_within_the_specified_period, specified_period_is_at_least_14_days, a_shorter_period_is_specified, shorter_period_satisfies_s73f_subsection_3] =>
+        ndis_act_s73f_subsection_2i_information_request_and_deadline commissioner_requests_information_or_documents_under_s73f_2i request_specifies_the_information_or_documents_required provider_gives_requested_information_or_documents_within_the_specified_period specified_period_is_at_least_14_days a_shorter_period_is_specified shorter_period_satisfies_s73f_subsection_3
+    | _ => false)
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_truth_table_row_count : ndis_act_s73f_subsection_2i_information_request_and_deadline_truth_table.length = 64 := by simp [ndis_act_s73f_subsection_2i_information_request_and_deadline_truth_table, booleanAssignments_length]
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_truth_table_true_count : booleanTrueCount ndis_act_s73f_subsection_2i_information_request_and_deadline_truth_table = 35 := by decide
+theorem ndis_act_s73f_subsection_2i_information_request_and_deadline_truth_table_false_count : booleanFalseCount ndis_act_s73f_subsection_2i_information_request_and_deadline_truth_table = 29 := by decide
+
+def ndis_act_s73f_subsection_3_shorter_request_period_gate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commissioner_specifies_a_period_shorter_than_14_days, commissioner_reasonably_believes_not_shortening_would_significantly_increase_serious_harm_risk_to_participant, shorter_period_is_reasonable_in_the_circumstances] =>
+        ndis_act_s73f_subsection_3_shorter_request_period_gate commissioner_specifies_a_period_shorter_than_14_days commissioner_reasonably_believes_not_shortening_would_significantly_increase_serious_harm_risk_to_participant shorter_period_is_reasonable_in_the_circumstances
+    | _ => false)
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_truth_table_row_count : ndis_act_s73f_subsection_3_shorter_request_period_gate_truth_table.length = 8 := by simp [ndis_act_s73f_subsection_3_shorter_request_period_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_truth_table_true_count : booleanTrueCount ndis_act_s73f_subsection_3_shorter_request_period_gate_truth_table = 5 := by decide
+theorem ndis_act_s73f_subsection_3_shorter_request_period_gate_truth_table_false_count : booleanFalseCount ndis_act_s73f_subsection_3_shorter_request_period_gate_truth_table = 3 := by decide
+
+def ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commissioner_uses_s73f_2i_request_power, s73f_2i_power_is_conferred_independently_of_other_act_provisions, another_act_provision_applies_to_the_information_request, the_other_act_provision_remains_unlimited_by_s73f_2i] =>
+        ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers commissioner_uses_s73f_2i_request_power s73f_2i_power_is_conferred_independently_of_other_act_provisions another_act_provision_applies_to_the_information_request the_other_act_provision_remains_unlimited_by_s73f_2i
+    | _ => false)
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table_row_count : ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table.length = 16 := by simp [ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table, booleanAssignments_length]
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table_true_count : booleanTrueCount ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table = 11 := by decide
+theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table_false_count : booleanFalseCount ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table = 5 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73E. The ledger covers 1,018
-Commonwealth rule records across 291 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 13:54 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 73F. The ledger covers 1,024
+Commonwealth rule records across 292 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,24 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 73F added five predicates over 664 assignments and a 14-day constant
+for the registration condition set, eight ongoing compliance categories, the
+information-request duty, its ordinary response-period minimum, the
+serious-harm exception for shorter periods, and preservation of other Act
+powers. The complete 2,488-character source is pinned to current compilation
+C2026C00517. We reused the complete saved Qwen3 8B draft: 804 prompt and 160
+generated tokens in 2.279 seconds, with 0.128 seconds of reported model-load
+time and no new inference call in this increment. Source review filled the
+omitted sections 73G/73H conditions, subsections 2(d)-(i), the 14-day floor,
+and both shorter-period criteria, and rejected an unsupported sanctions
+consequence. The 38-job Lean build passed; the axiom audit checked 11,028
+public theorem declarations with no `sorry`, `native_decide`, or unapproved
+project axiom dependency. The inventory contains 958 predicates over 100,022
+assignments: 957 Lean tables check 67,254 rows, with the 32,768-row Migration
+Act section 46 table still enumerated in Python. The selected witness found no
+contradiction among the encoded section 73F cases. Luna usage was not measured.
+See [`NDIS_ACT_73F.md`](NDIS_ACT_73F.md).
 
 Section 73E added seven predicates over 196 assignments for registration
 eligibility, activity categories, banning-order scope, decision notices,

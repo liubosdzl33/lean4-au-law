@@ -50264,6 +50264,290 @@
         }
       },
       "review_note": "Models s 73E(6) as an incompatibility check: a determination under paragraph (5)(f) cannot be classified as a legislative instrument."
+    },
+    {
+      "id": "ndis_act_s73f_subsection_1_registration_condition_categories",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73F",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions",
+      "provision_key": "v3:79b58ac881626ac6c48d7bcefe842b0555083112bc50604a7d5f06492bc3e181",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "provider_is_registered_as_an_ndis_provider",
+        "registration_is_subject_to_s73f_subsection_2_conditions",
+        "commissioner_imposed_s73g_registration_conditions",
+        "registration_is_subject_to_any_imposed_s73g_conditions",
+        "rules_determine_s73h_registration_conditions",
+        "registration_is_subject_to_any_determined_s73h_conditions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "provider_is_registered_as_an_ndis_provider"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "registration_is_subject_to_s73f_subsection_2_conditions"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "commissioner_imposed_s73g_registration_conditions"
+                    }
+                  },
+                  {
+                    "var": "registration_is_subject_to_any_imposed_s73g_conditions"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "rules_determine_s73h_registration_conditions"
+                    }
+                  },
+                  {
+                    "var": "registration_is_subject_to_any_determined_s73h_conditions"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73F(1): every registered-provider registration is subject to the subsection (2) conditions, plus any conditions actually imposed under s 73G and any conditions determined by Rules under s 73H. The contents of those external conditions are not expanded here."
+    },
+    {
+      "id": "ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73F",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions",
+      "provision_key": "v3:79b58ac881626ac6c48d7bcefe842b0555083112bc50604a7d5f06492bc3e181",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "provider_is_registered_as_an_ndis_provider",
+        "complies_with_applicable_commonwealth_and_operating_state_or_territory_law_requirements",
+        "complies_with_applicable_ndis_code_of_conduct_requirements",
+        "complies_with_applicable_ndis_practice_standards",
+        "complies_with_s73q_rules_record_keeping_requirements",
+        "implements_and_maintains_s73w_complaints_management_and_resolution_system",
+        "complies_with_s73x_rules_complaints_requirements",
+        "implements_and_maintains_s73y_incident_management_system",
+        "complies_with_s73z_rules_reportable_incident_requirements"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "provider_is_registered_as_an_ndis_provider"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "complies_with_applicable_commonwealth_and_operating_state_or_territory_law_requirements"
+              },
+              {
+                "var": "complies_with_applicable_ndis_code_of_conduct_requirements"
+              },
+              {
+                "var": "complies_with_applicable_ndis_practice_standards"
+              },
+              {
+                "var": "complies_with_s73q_rules_record_keeping_requirements"
+              },
+              {
+                "var": "implements_and_maintains_s73w_complaints_management_and_resolution_system"
+              },
+              {
+                "var": "complies_with_s73x_rules_complaints_requirements"
+              },
+              {
+                "var": "implements_and_maintains_s73y_incident_management_system"
+              },
+              {
+                "var": "complies_with_s73z_rules_reportable_incident_requirements"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models compliance with the eight standing condition categories in s 73F(2)(a)-(h): applicable Commonwealth and operating State or Territory law, the NDIS Code of Conduct, Practice Standards, s 73Q record-keeping Rules, the s 73W complaints system, s 73X complaints Rules, the s 73Y incident system, and s 73Z reportable-incident Rules. Applicable requirements and system details remain external inputs."
+    },
+    {
+      "id": "ndis_act_s73f_subsection_2i_information_request_and_deadline",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73F",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions",
+      "provision_key": "v3:79b58ac881626ac6c48d7bcefe842b0555083112bc50604a7d5f06492bc3e181",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_requests_information_or_documents_under_s73f_2i",
+        "request_specifies_the_information_or_documents_required",
+        "provider_gives_requested_information_or_documents_within_the_specified_period",
+        "specified_period_is_at_least_14_days",
+        "a_shorter_period_is_specified",
+        "shorter_period_satisfies_s73f_subsection_3"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_requests_information_or_documents_under_s73f_2i"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "request_specifies_the_information_or_documents_required"
+              },
+              {
+                "var": "provider_gives_requested_information_or_documents_within_the_specified_period"
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "specified_period_is_at_least_14_days"
+                    },
+                    {
+                      "var": "a_shorter_period_is_specified"
+                    }
+                  ]
+                }
+              },
+              {
+                "or": [
+                  {
+                    "var": "specified_period_is_at_least_14_days"
+                  },
+                  {
+                    "and": [
+                      {
+                        "var": "a_shorter_period_is_specified"
+                      },
+                      {
+                        "var": "shorter_period_satisfies_s73f_subsection_3"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73F(2)(i): when the Commissioner requests specified information or documents, the registered provider must supply them within the specified period. The period must be at least 14 days unless the shorter-period gateway in s 73F(3) is satisfied. The period categories are mutually exclusive; the numeric minimum is also recorded as a natural constant."
+    },
+    {
+      "id": "ndis_act_s73f_subsection_3_shorter_request_period_gate",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73F",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions",
+      "provision_key": "v3:79b58ac881626ac6c48d7bcefe842b0555083112bc50604a7d5f06492bc3e181",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_specifies_a_period_shorter_than_14_days",
+        "commissioner_reasonably_believes_not_shortening_would_significantly_increase_serious_harm_risk_to_participant",
+        "shorter_period_is_reasonable_in_the_circumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_specifies_a_period_shorter_than_14_days"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "commissioner_reasonably_believes_not_shortening_would_significantly_increase_serious_harm_risk_to_participant"
+              },
+              {
+                "var": "shorter_period_is_reasonable_in_the_circumstances"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models the limited authority in s 73F(3) to specify a shorter period: the Commissioner must reasonably believe that not shortening the period would significantly increase the risk of serious harm to a participant, and the shorter period must be reasonable in the circumstances. The subsection grants discretion; satisfying the gate does not require the Commissioner to shorten the period."
+    },
+    {
+      "id": "ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73F",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions",
+      "provision_key": "v3:79b58ac881626ac6c48d7bcefe842b0555083112bc50604a7d5f06492bc3e181",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_uses_s73f_2i_request_power",
+        "s73f_2i_power_is_conferred_independently_of_other_act_provisions",
+        "another_act_provision_applies_to_the_information_request",
+        "the_other_act_provision_remains_unlimited_by_s73f_2i"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_uses_s73f_2i_request_power"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "s73f_2i_power_is_conferred_independently_of_other_act_provisions"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "another_act_provision_applies_to_the_information_request"
+                    }
+                  },
+                  {
+                    "var": "the_other_act_provision_remains_unlimited_by_s73f_2i"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73F(4): the s 73F(2)(i) request power operates independently of other Act provisions and does not limit another applicable provision. This does not imply that any external request power applies in a particular case."
+    },
+    {
+      "id": "ndis_act_s73f_minimum_request_period_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73F",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73F Registration is subject to conditions",
+      "provision_key": "v3:79b58ac881626ac6c48d7bcefe842b0555083112bc50604a7d5f06492bc3e181",
+      "extractor_version": 5,
+      "excerpt_sha256": "a5dd0e66638719b9d8b871ce33beb16764751091a116a41e77c72c8d6037a1b5",
+      "reviewed_on": "2026-12-16",
+      "value": 14,
+      "unit": "days",
+      "review_note": "Records s 73F(2)(i)'s minimum request period of 14 days, subject to the shorter-period authority and conditions in subsection (3)."
     }
   ]
 }

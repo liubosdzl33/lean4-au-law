@@ -119,6 +119,8 @@ Sections 73B–73D's registered-provider duties, applications, and penalties
 are documented in [`docs/NDIS_ACT_73B_73D.md`](docs/NDIS_ACT_73B_73D.md).
 Section 73E's registration gate, banning-order limit, decision notices, and
 certificate requirements are documented in [`docs/NDIS_ACT_73E.md`](docs/NDIS_ACT_73E.md).
+Section 73F's provider conditions, information requests, 14-day period, and
+shorter-period exception are documented in [`docs/NDIS_ACT_73F.md`](docs/NDIS_ACT_73F.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)

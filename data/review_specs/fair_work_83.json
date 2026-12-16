@@ -1,0 +1,41 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "83",
+  "provision_key": "v3:ab829ccc8c193a616bf2a83554ca347e5416274c9528381fc240c615b2b3eb48",
+  "provision_sha256": "c1e6146636ee733afb445aaedb2a9e28520a9c8e70dd5bd0f5801cbaf6f64edd",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "83": {
+      "start": 0,
+      "end": 487,
+      "sha256": "c1e6146636ee733afb445aaedb2a9e28520a9c8e70dd5bd0f5801cbaf6f64edd"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s83_consultation_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "on_nonflexible_unpaid_leave",
+        "decision_significantly_affects_status_pay_location"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "on_nonflexible_unpaid_leave"
+          },
+          {
+            "var": "decision_significantly_affects_status_pay_location"
+          }
+        ]
+      },
+      "review_note": "The employer must take all reasonable steps to inform and offer discussion of a decision significantly affecting the pre-leave position while the employee takes non-flexible unpaid parental leave.",
+      "passage_ids": [
+        "83"
+      ]
+    }
+  ]
+}

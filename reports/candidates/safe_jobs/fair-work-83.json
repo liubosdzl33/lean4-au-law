@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:55:56.904866+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "83",
+  "provision_key": "v3:ab829ccc8c193a616bf2a83554ca347e5416274c9528381fc240c615b2b3eb48",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 83 Consultation with employee on unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "c1e6146636ee733afb445aaedb2a9e28520a9c8e70dd5bd0f5801cbaf6f64edd",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 487,
+    "sha256": "c1e6146636ee733afb445aaedb2a9e28520a9c8e70dd5bd0f5801cbaf6f64edd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employer has a consultation duty.",
+  "usage": {
+    "elapsed_ms": 1922.41,
+    "prompt_tokens": 380,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 175,
+    "load_duration_ns": 134440422
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1922.41,
+        "prompt_tokens": 380,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 175,
+        "load_duration_ns": 134440422
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consultation_duty_exists",
+    "meaning": "true means the employer has a legal obligation to consult the employee as described in the condition",
+    "inputs": [
+      "employee_taking_unpaid_parental_leave",
+      "employer_decision_significant_effect"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employee_taking_unpaid_parental_leave",
+          "value": true
+        },
+        {
+          "input": "employer_decision_significant_effect",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the definition of 'significant effect'",
+      "does not model the definition of 'pre-parental leave position'",
+      "does not model the standard of 'reasonable steps'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employee_taking_unpaid_parental_leave"
+      },
+      {
+        "var": "employer_decision_significant_effect"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 328,
+    "end": 487,
+    "sha256": "4c0c3b2a9376fc758ce37a321a50a578a8df09087f5d25d316b2193af5f5a8dc"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

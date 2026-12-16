@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-80-3-period",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "focus": "3",
+      "task": "Assess whether notice states the period or expected period. Use line L3."
+    },
+    {
+      "name": "fair-work-82a-1-evidence",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:23b02f8de0adc66f8c56bbdd62253d6a8c94a4c295dec5c75e7568890380af12",
+      "focus": "1",
+      "task": "Assess the pregnancy evidence condition if the employer requires evidence. Use line L4."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "82",
+  "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+  "provision_sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "82": {
+      "start": 0,
+      "end": 1183,
+      "sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f"
+    },
+    "82(1)": {
+      "start": 151,
+      "end": 570,
+      "sha256": "9ebd2b3bae6b473e283a78e11a274318cdfee95ed72ee8d1c73048e4845f34e9"
+    },
+    "82(2)": {
+      "start": 571,
+      "end": 983,
+      "sha256": "54093998ddd2b15545dfa6b5e9d40d13f81f9c2a14a7a39c9c8da448ce819898"
+    },
+    "82(3)": {
+      "start": 984,
+      "end": 1118,
+      "sha256": "ba6ea8315a27b8d4bcf5997cbb1a7d9a5ed7932f01b60a607d084d768b7ac452"
+    },
+    "82(4)": {
+      "start": 1119,
+      "end": 1183,
+      "sha256": "efccea157538f41fa390ac4a6660a7384b711df53092b48999a00bf8f00efe0c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s82_certificate_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "on_paid_no_safe_job_leave",
+        "within_six_weeks_before_expected_birth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "on_paid_no_safe_job_leave"
+          },
+          {
+            "var": "within_six_weeks_before_expected_birth"
+          }
+        ]
+      },
+      "review_note": "During the six weeks before expected birth, the employer may request a fitness certificate from an employee on paid no safe job leave.",
+      "passage_ids": [
+        "82(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s82_prebirth_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 6,
+      "unit": "weeks",
+      "review_note": "The certificate request period is six weeks before expected birth.",
+      "passage_ids": [
+        "82(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s82_certificate_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 7,
+      "unit": "days",
+      "review_note": "The certificate is due within seven days after the request.",
+      "passage_ids": [
+        "82(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s82_require_unpaid",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "request_within_scope",
+        "no_timely_certificate",
+        "timely_unfit_certificate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request_within_scope"
+          },
+          {
+            "or": [
+              {
+                "var": "no_timely_certificate"
+              },
+              {
+                "var": "timely_unfit_certificate"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The employer may require unpaid parental leave as soon as practicable if no certificate is given within seven days or a timely certificate states unfitness.",
+      "passage_ids": [
+        "82(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s82_paid_ends",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "required_unpaid_leave_started"
+      ],
+      "formula": {
+        "var": "required_unpaid_leave_started"
+      },
+      "review_note": "Paid no safe job leave entitlement ends when the required unpaid leave starts.",
+      "passage_ids": [
+        "82(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s82_imported_rules",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "required_unpaid_leave"
+      ],
+      "formula": {
+        "var": "required_unpaid_leave"
+      },
+      "review_note": "Sections 73(3), (4) and (5) govern the end, continuity/start exception and notice exemption of this leave.",
+      "passage_ids": [
+        "82(4)"
+      ]
+    }
+  ]
+}

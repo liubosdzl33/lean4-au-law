@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:55:45.221768+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "82",
+  "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate",
+  "extractor_version": 5,
+  "provision_sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f",
+  "focus": "2",
+  "focus_span": {
+    "start": 571,
+    "end": 984,
+    "sha256": "ecfcbd0f3d1d4dc1b2c23ffd669fea68b216a638db25fed46cca36f00b532250"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employer may require unpaid parental leave after requesting a certificate.",
+  "usage": {
+    "elapsed_ms": 2037.8,
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 193,
+    "load_duration_ns": 133013117
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2037.8,
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 193,
+        "load_duration_ns": 133013117
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "unpaid_parental_leave_required",
+    "meaning": "true means the employer may require the employee to take unpaid parental leave as soon as practicable",
+    "inputs": [
+      "certificate_not_given_within_7_days",
+      "certificate_states_not_fit_for_work"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "certificate_not_given_within_7_days",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "certificate_states_not_fit_for_work",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the timing of the request for the certificate",
+      "does not model the nature of the certificate's content beyond 'not fit for work'",
+      "does not model the employer's discretion in determining 'as soon as practicable'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "certificate_not_given_within_7_days"
+      },
+      {
+        "var": "certificate_states_not_fit_for_work"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 571,
+    "end": 704,
+    "sha256": "be0cd3dc49d4afef1a221bc251c7f884453fc83c296f44478cb38b53652eef41"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

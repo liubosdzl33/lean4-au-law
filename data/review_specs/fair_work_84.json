@@ -1,0 +1,68 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "84",
+  "provision_key": "v3:fbc812753816013a9dce6e17ca8e893c9426f5275527f349677642effac24730",
+  "provision_sha256": "724d216403acb3363b94a87482888b50d87f060d84de1efc4063b0230cb19383",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "84": {
+      "start": 0,
+      "end": 334,
+      "sha256": "724d216403acb3363b94a87482888b50d87f060d84de1efc4063b0230cb19383"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s84_return_original",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "pre_parental_position_exists"
+      ],
+      "formula": {
+        "var": "pre_parental_position_exists"
+      },
+      "review_note": "At the end of unpaid parental leave, return is to the pre-parental leave position if it exists.",
+      "passage_ids": [
+        "84"
+      ]
+    },
+    {
+      "id": "fair_work_s84_return_alternative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "original_no_longer_exists",
+        "available",
+        "qualified",
+        "suited",
+        "nearest_status_pay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "original_no_longer_exists"
+          },
+          {
+            "var": "available"
+          },
+          {
+            "var": "qualified"
+          },
+          {
+            "var": "suited"
+          },
+          {
+            "var": "nearest_status_pay"
+          }
+        ]
+      },
+      "review_note": "If the original no longer exists, return is to an available position for which the employee is qualified and suited nearest in status and pay.",
+      "passage_ids": [
+        "84"
+      ]
+    }
+  ]
+}

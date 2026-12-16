@@ -4,6 +4,15 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Safe jobs and return increment — 16 December 2026
+
+Sections 80–85 add 33 records across eight sections. The ledger contains
+1,444 records across 361 title-section pairs. The generator checks 1,323
+Boolean tables over 105,482 assignments, including 72,714 rows in 1,322
+Lean tables and 32,768 Python rows. The passage check verified 425 links
+across 421 passages. Ten saved drafts were compared in 24 cases.
+See [safe jobs](FAIR_WORK_SAFE_JOBS.md).
+
 ## Hospital and keeping-in-touch increment — 16 December 2026
 
 Sections 78–79A add 29 records across four sections. The ledger contains

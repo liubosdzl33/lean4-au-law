@@ -1,0 +1,82 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "82A",
+  "provision_key": "v3:23b02f8de0adc66f8c56bbdd62253d6a8c94a4c295dec5c75e7568890380af12",
+  "provision_sha256": "32faae4ae99084a288c4659e9e8a2c16829dcbe363240f3b875de4a6071eaf4e",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "82A": {
+      "start": 0,
+      "end": 545,
+      "sha256": "32faae4ae99084a288c4659e9e8a2c16829dcbe363240f3b875de4a6071eaf4e"
+    },
+    "82A(1)": {
+      "start": 29,
+      "end": 410,
+      "sha256": "59de9c84d52b450645ff5db44528f355567e2b523ff086bd3f8deef40eef2571"
+    },
+    "82A(2)": {
+      "start": 411,
+      "end": 545,
+      "sha256": "6340f2dfc7daf886f9a3f30d443e6e17c95655459ab2835e010ded327c005b07"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s82a_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "section_81_applies",
+        "no_appropriate_safe_job",
+        "not_entitled_unpaid_parental",
+        "employer_does_not_require_evidence",
+        "pregnancy_evidence_satisfactory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_81_applies"
+          },
+          {
+            "var": "no_appropriate_safe_job"
+          },
+          {
+            "var": "not_entitled_unpaid_parental"
+          },
+          {
+            "or": [
+              {
+                "var": "employer_does_not_require_evidence"
+              },
+              {
+                "var": "pregnancy_evidence_satisfactory"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Unpaid no safe job leave applies where section 81 applies, no appropriate job exists, unpaid parental leave is unavailable and any required pregnancy evidence is satisfactory.",
+      "passage_ids": [
+        "82A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s82a_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employer_requires_pregnancy_evidence"
+      ],
+      "formula": {
+        "var": "employer_requires_pregnancy_evidence"
+      },
+      "review_note": "The employer may require the pregnancy evidence to be a medical certificate.",
+      "passage_ids": [
+        "82A(2)"
+      ]
+    }
+  ]
+}

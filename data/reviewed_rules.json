@@ -61806,6 +61806,856 @@
       "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (5)"
+    },
+    {
+      "id": "fair_work_s80_reason",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employee must be unfit for work due to pregnancy-related illness or the specified pregnancy ending, excluding stillbirth.",
+      "boolean_inputs": [
+        "not_fit",
+        "pregnant_with_related_illness_causing_unfitness",
+        "qualifying_pregnancy_end_causing_unfitness",
+        "not_stillborn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_fit"
+          },
+          {
+            "or": [
+              {
+                "var": "pregnant_with_related_illness_causing_unfitness"
+              },
+              {
+                "and": [
+                  {
+                    "var": "qualifying_pregnancy_end_causing_unfitness"
+                  },
+                  {
+                    "var": "not_stillborn"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "80",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s80_gestation_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The pregnancy-ending route requires at least 12 weeks of gestation.",
+      "unit": "weeks",
+      "value": 12,
+      "source_key": "fair-work-act-2009",
+      "provision": "80",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s80_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice may be after leave starts if given as soon as practicable and must state the period or expected period.",
+      "boolean_inputs": [
+        "notice_as_soon_as_practicable",
+        "period_or_expected_period_given"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_as_soon_as_practicable"
+          },
+          {
+            "var": "period_or_expected_period_given"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "80",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s80_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After notice the employee must provide evidence satisfying a reasonable person if the employer requires it.",
+      "boolean_inputs": [
+        "notice_given",
+        "employer_requires",
+        "evidence_satisfies_reasonable_person"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "employer_requires"
+                }
+              },
+              {
+                "var": "evidence_satisfies_reasonable_person"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "80",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s80_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer may require the evidence under subsection 4 to be a medical certificate.",
+      "boolean_inputs": [
+        "employer_requires_evidence"
+      ],
+      "formula": {
+        "var": "employer_requires_evidence"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "80",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s80_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Entitlement requires the reason and notice/evidence compliance. Section 67 separately affects service eligibility.",
+      "boolean_inputs": [
+        "reason_qualifies",
+        "notice_complied",
+        "evidence_complied",
+        "service_eligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reason_qualifies"
+          },
+          {
+            "var": "notice_complied"
+          },
+          {
+            "var": "evidence_complied"
+          },
+          {
+            "var": "service_eligible"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "80",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (6)"
+    },
+    {
+      "id": "fair_work_s80_subdivision_b_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subdivision B does not apply to unpaid special parental leave.",
+      "boolean_inputs": [
+        "special_parental_leave"
+      ],
+      "formula": {
+        "var": "special_parental_leave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "80",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (7)"
+    },
+    {
+      "id": "fair_work_s81_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence must satisfy a reasonable person that the pregnant employee is fit but continuing in the position for a stated period is inadvisable for a pregnancy risk or position hazard.",
+      "boolean_inputs": [
+        "pregnant",
+        "evidence_reasonable",
+        "fit_for_work",
+        "inadvisable_present_position",
+        "pregnancy_risk_or_position_hazard"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pregnant"
+          },
+          {
+            "var": "evidence_reasonable"
+          },
+          {
+            "var": "fit_for_work"
+          },
+          {
+            "var": "inadvisable_present_position"
+          },
+          {
+            "var": "pregnancy_risk_or_position_hazard"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "81",
+      "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (1)"
+    },
+    {
+      "id": "fair_work_s81_transfer_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer must transfer for the risk period if an appropriate safe job is available, without other changes to terms.",
+      "boolean_inputs": [
+        "section_81_applies",
+        "appropriate_safe_job_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_81_applies"
+          },
+          {
+            "var": "appropriate_safe_job_available"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "81",
+      "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (2)"
+    },
+    {
+      "id": "fair_work_s81_appropriate_job",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The job must be safe and have the same ordinary hours or different ordinary hours agreed to by the employee.",
+      "boolean_inputs": [
+        "safe_job",
+        "same_ordinary_hours",
+        "different_hours_agreed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "safe_job"
+          },
+          {
+            "or": [
+              {
+                "var": "same_ordinary_hours"
+              },
+              {
+                "var": "different_hours_agreed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "81",
+      "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (3)"
+    },
+    {
+      "id": "fair_work_s81_pay_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pay is at the full rate for the pre-transfer position for hours worked in the risk period.",
+      "boolean_inputs": [
+        "transferred_to_appropriate_safe_job",
+        "hours_worked_in_risk_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferred_to_appropriate_safe_job"
+          },
+          {
+            "var": "hours_worked_in_risk_period"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "81",
+      "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (4)"
+    },
+    {
+      "id": "fair_work_s81_pregnancy_ends_risk",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If pregnancy ends earlier, the risk period ends when pregnancy ends.",
+      "boolean_inputs": [
+        "pregnancy_ends_before_risk_end"
+      ],
+      "formula": {
+        "var": "pregnancy_ends_before_risk_end"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "81",
+      "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (5)"
+    },
+    {
+      "id": "fair_work_s81_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer may require the evidence under subsection 1 to be a medical certificate.",
+      "boolean_inputs": [
+        "employer_requires_evidence"
+      ],
+      "formula": {
+        "var": "employer_requires_evidence"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "81",
+      "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+      "extractor_version": 5,
+      "excerpt_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (6)"
+    },
+    {
+      "id": "fair_work_s81a_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paid no safe job leave requires section 81 scope, no appropriate job, unpaid parental leave entitlement and section 74 compliance.",
+      "boolean_inputs": [
+        "section_81_applies",
+        "no_appropriate_safe_job",
+        "entitled_unpaid_parental",
+        "section_74_complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_81_applies"
+          },
+          {
+            "var": "no_appropriate_safe_job"
+          },
+          {
+            "var": "entitled_unpaid_parental"
+          },
+          {
+            "var": "section_74_complied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "81A",
+      "provision_key": "v3:8e4f502360ccb93163921d02ca4614c3f9d2c84b78f2a4862cb15ad67d6b46d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff933b1ba756d4b3e73bfd37cc6eec7eb5b1b603ffe351f3cd902fdaf6746350",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81A Paid no safe job leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s81a_pay_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pay at the base rate for ordinary hours in the risk period.",
+      "boolean_inputs": [
+        "takes_paid_no_safe_job_leave"
+      ],
+      "formula": {
+        "var": "takes_paid_no_safe_job_leave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "81A",
+      "provision_key": "v3:8e4f502360ccb93163921d02ca4614c3f9d2c84b78f2a4862cb15ad67d6b46d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff933b1ba756d4b3e73bfd37cc6eec7eb5b1b603ffe351f3cd902fdaf6746350",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81A Paid no safe job leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s82_certificate_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "During the six weeks before expected birth, the employer may request a fitness certificate from an employee on paid no safe job leave.",
+      "boolean_inputs": [
+        "on_paid_no_safe_job_leave",
+        "within_six_weeks_before_expected_birth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "on_paid_no_safe_job_leave"
+          },
+          {
+            "var": "within_six_weeks_before_expected_birth"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "82",
+      "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+      "extractor_version": 5,
+      "excerpt_sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (1)"
+    },
+    {
+      "id": "fair_work_s82_prebirth_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The certificate request period is six weeks before expected birth.",
+      "unit": "weeks",
+      "value": 6,
+      "source_key": "fair-work-act-2009",
+      "provision": "82",
+      "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+      "extractor_version": 5,
+      "excerpt_sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (1)"
+    },
+    {
+      "id": "fair_work_s82_certificate_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The certificate is due within seven days after the request.",
+      "unit": "days",
+      "value": 7,
+      "source_key": "fair-work-act-2009",
+      "provision": "82",
+      "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+      "extractor_version": 5,
+      "excerpt_sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (2)"
+    },
+    {
+      "id": "fair_work_s82_require_unpaid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer may require unpaid parental leave as soon as practicable if no certificate is given within seven days or a timely certificate states unfitness.",
+      "boolean_inputs": [
+        "request_within_scope",
+        "no_timely_certificate",
+        "timely_unfit_certificate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request_within_scope"
+          },
+          {
+            "or": [
+              {
+                "var": "no_timely_certificate"
+              },
+              {
+                "var": "timely_unfit_certificate"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "82",
+      "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+      "extractor_version": 5,
+      "excerpt_sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (2)"
+    },
+    {
+      "id": "fair_work_s82_paid_ends",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paid no safe job leave entitlement ends when the required unpaid leave starts.",
+      "boolean_inputs": [
+        "required_unpaid_leave_started"
+      ],
+      "formula": {
+        "var": "required_unpaid_leave_started"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "82",
+      "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+      "extractor_version": 5,
+      "excerpt_sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (3)"
+    },
+    {
+      "id": "fair_work_s82_imported_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sections 73(3), (4) and (5) govern the end, continuity/start exception and notice exemption of this leave.",
+      "boolean_inputs": [
+        "required_unpaid_leave"
+      ],
+      "formula": {
+        "var": "required_unpaid_leave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "82",
+      "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+      "extractor_version": 5,
+      "excerpt_sha256": "42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (4)"
+    },
+    {
+      "id": "fair_work_s82a_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unpaid no safe job leave applies where section 81 applies, no appropriate job exists, unpaid parental leave is unavailable and any required pregnancy evidence is satisfactory.",
+      "boolean_inputs": [
+        "section_81_applies",
+        "no_appropriate_safe_job",
+        "not_entitled_unpaid_parental",
+        "employer_does_not_require_evidence",
+        "pregnancy_evidence_satisfactory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_81_applies"
+          },
+          {
+            "var": "no_appropriate_safe_job"
+          },
+          {
+            "var": "not_entitled_unpaid_parental"
+          },
+          {
+            "or": [
+              {
+                "var": "employer_does_not_require_evidence"
+              },
+              {
+                "var": "pregnancy_evidence_satisfactory"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "82A",
+      "provision_key": "v3:23b02f8de0adc66f8c56bbdd62253d6a8c94a4c295dec5c75e7568890380af12",
+      "extractor_version": 5,
+      "excerpt_sha256": "32faae4ae99084a288c4659e9e8a2c16829dcbe363240f3b875de4a6071eaf4e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82A Unpaid no safe job leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s82a_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer may require the pregnancy evidence to be a medical certificate.",
+      "boolean_inputs": [
+        "employer_requires_pregnancy_evidence"
+      ],
+      "formula": {
+        "var": "employer_requires_pregnancy_evidence"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "82A",
+      "provision_key": "v3:23b02f8de0adc66f8c56bbdd62253d6a8c94a4c295dec5c75e7568890380af12",
+      "extractor_version": 5,
+      "excerpt_sha256": "32faae4ae99084a288c4659e9e8a2c16829dcbe363240f3b875de4a6071eaf4e",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82A Unpaid no safe job leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s83_consultation_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer must take all reasonable steps to inform and offer discussion of a decision significantly affecting the pre-leave position while the employee takes non-flexible unpaid parental leave.",
+      "boolean_inputs": [
+        "on_nonflexible_unpaid_leave",
+        "decision_significantly_affects_status_pay_location"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "on_nonflexible_unpaid_leave"
+          },
+          {
+            "var": "decision_significantly_affects_status_pay_location"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "83",
+      "provision_key": "v3:ab829ccc8c193a616bf2a83554ca347e5416274c9528381fc240c615b2b3eb48",
+      "extractor_version": 5,
+      "excerpt_sha256": "c1e6146636ee733afb445aaedb2a9e28520a9c8e70dd5bd0f5801cbaf6f64edd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 83 Consultation with employee on unpaid parental leave"
+    },
+    {
+      "id": "fair_work_s84_return_original",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At the end of unpaid parental leave, return is to the pre-parental leave position if it exists.",
+      "boolean_inputs": [
+        "pre_parental_position_exists"
+      ],
+      "formula": {
+        "var": "pre_parental_position_exists"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "84",
+      "provision_key": "v3:fbc812753816013a9dce6e17ca8e893c9426f5275527f349677642effac24730",
+      "extractor_version": 5,
+      "excerpt_sha256": "724d216403acb3363b94a87482888b50d87f060d84de1efc4063b0230cb19383",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84 Return to work guarantee"
+    },
+    {
+      "id": "fair_work_s84_return_alternative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the original no longer exists, return is to an available position for which the employee is qualified and suited nearest in status and pay.",
+      "boolean_inputs": [
+        "original_no_longer_exists",
+        "available",
+        "qualified",
+        "suited",
+        "nearest_status_pay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "original_no_longer_exists"
+          },
+          {
+            "var": "available"
+          },
+          {
+            "var": "qualified"
+          },
+          {
+            "var": "suited"
+          },
+          {
+            "var": "nearest_status_pay"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "84",
+      "provision_key": "v3:fbc812753816013a9dce6e17ca8e893c9426f5275527f349677642effac24730",
+      "extractor_version": 5,
+      "excerpt_sha256": "724d216403acb3363b94a87482888b50d87f060d84de1efc4063b0230cb19383",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84 Return to work guarantee"
+    },
+    {
+      "id": "fair_work_s85_maximum_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Up to two days of unpaid pre-adoption leave are available for required approval interviews or examinations.",
+      "unit": "days",
+      "value": 2,
+      "source_key": "fair-work-act-2009",
+      "provision": "85",
+      "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+      "extractor_version": 5,
+      "excerpt_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s85_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The interview or examination must be required for approval of the employee’s adoption of a child.",
+      "boolean_inputs": [
+        "required_interview_or_examination",
+        "for_approval_of_employee_adoption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "required_interview_or_examination"
+          },
+          {
+            "var": "for_approval_of_employee_adoption"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "85",
+      "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+      "extractor_version": 5,
+      "excerpt_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s85_other_leave_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employee cannot take this leave if other leave could be taken and the employer directs its use.",
+      "boolean_inputs": [
+        "other_leave_available",
+        "employer_directs_other_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "other_leave_available"
+          },
+          {
+            "var": "employer_directs_other_leave"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "85",
+      "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+      "extractor_version": 5,
+      "excerpt_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s85_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Leave may be one continuous period of up to two days or separate periods agreed with the employer. The total cap remains two days.",
+      "boolean_inputs": [
+        "single_period_up_to_two_days",
+        "separate_periods_agreed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "single_period_up_to_two_days"
+          },
+          {
+            "var": "separate_periods_agreed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "85",
+      "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+      "extractor_version": 5,
+      "excerpt_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s85_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice must be as soon as practicable, possibly after leave begins, and state the period or expected period.",
+      "boolean_inputs": [
+        "as_soon_as_practicable",
+        "period_or_expected_period_given"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "as_soon_as_practicable"
+          },
+          {
+            "var": "period_or_expected_period_given"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "85",
+      "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+      "extractor_version": 5,
+      "excerpt_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s85_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After notice, evidence satisfying a reasonable person of the required interview or examination must be given if requested.",
+      "boolean_inputs": [
+        "notice_given",
+        "employer_requires",
+        "evidence_satisfactory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "employer_requires"
+                }
+              },
+              {
+                "var": "evidence_satisfactory"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "85",
+      "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+      "extractor_version": 5,
+      "excerpt_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (6)"
+    },
+    {
+      "id": "fair_work_s85_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Entitlement requires notice and evidence compliance and is also affected by section 68.",
+      "boolean_inputs": [
+        "notice_complied",
+        "evidence_complied",
+        "child_meets_68"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_complied"
+          },
+          {
+            "var": "evidence_complied"
+          },
+          {
+            "var": "child_meets_68"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "85",
+      "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+      "extractor_version": 5,
+      "excerpt_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (7)"
     }
   ]
 }

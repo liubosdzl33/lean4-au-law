@@ -1,0 +1,190 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "81",
+  "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+  "provision_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "81": {
+      "start": 0,
+      "end": 1649,
+      "sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366"
+    },
+    "81(1)": {
+      "start": 26,
+      "end": 572,
+      "sha256": "fadadbcccb669419a65d3895902720ebf2356cd6e1b8360ddb3baa9bbf4bbc39"
+    },
+    "81(2)": {
+      "start": 573,
+      "end": 946,
+      "sha256": "5f0ff2367897b2706028e85715771046ffe947b44a0fc02c44a948d201d73566"
+    },
+    "81(3)": {
+      "start": 947,
+      "end": 1141,
+      "sha256": "072efca127fb5f8e840007430ba146462839e74cae799f26a303eab5d768a605"
+    },
+    "81(4)": {
+      "start": 1142,
+      "end": 1428,
+      "sha256": "15e32e5312043293caf2bb663d05edd32da5a37143aec1bdb47aa622dafd7d44"
+    },
+    "81(5)": {
+      "start": 1429,
+      "end": 1546,
+      "sha256": "690d173bef79e4b136e7eed154ee6e3ce217609c91f22f5b7c5bb53cf6797e3e"
+    },
+    "81(6)": {
+      "start": 1547,
+      "end": 1649,
+      "sha256": "8147dfb7d46b493accaf3013bb089b648ec3e99e2ad17a1459c2253e92d0617a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s81_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "pregnant",
+        "evidence_reasonable",
+        "fit_for_work",
+        "inadvisable_present_position",
+        "pregnancy_risk_or_position_hazard"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pregnant"
+          },
+          {
+            "var": "evidence_reasonable"
+          },
+          {
+            "var": "fit_for_work"
+          },
+          {
+            "var": "inadvisable_present_position"
+          },
+          {
+            "var": "pregnancy_risk_or_position_hazard"
+          }
+        ]
+      },
+      "review_note": "Evidence must satisfy a reasonable person that the pregnant employee is fit but continuing in the position for a stated period is inadvisable for a pregnancy risk or position hazard.",
+      "passage_ids": [
+        "81(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s81_transfer_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_81_applies",
+        "appropriate_safe_job_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_81_applies"
+          },
+          {
+            "var": "appropriate_safe_job_available"
+          }
+        ]
+      },
+      "review_note": "The employer must transfer for the risk period if an appropriate safe job is available, without other changes to terms.",
+      "passage_ids": [
+        "81(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s81_appropriate_job",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "safe_job",
+        "same_ordinary_hours",
+        "different_hours_agreed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "safe_job"
+          },
+          {
+            "or": [
+              {
+                "var": "same_ordinary_hours"
+              },
+              {
+                "var": "different_hours_agreed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The job must be safe and have the same ordinary hours or different ordinary hours agreed to by the employee.",
+      "passage_ids": [
+        "81(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s81_pay_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "transferred_to_appropriate_safe_job",
+        "hours_worked_in_risk_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferred_to_appropriate_safe_job"
+          },
+          {
+            "var": "hours_worked_in_risk_period"
+          }
+        ]
+      },
+      "review_note": "Pay is at the full rate for the pre-transfer position for hours worked in the risk period.",
+      "passage_ids": [
+        "81(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s81_pregnancy_ends_risk",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "pregnancy_ends_before_risk_end"
+      ],
+      "formula": {
+        "var": "pregnancy_ends_before_risk_end"
+      },
+      "review_note": "If pregnancy ends earlier, the risk period ends when pregnancy ends.",
+      "passage_ids": [
+        "81(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s81_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "employer_requires_evidence"
+      ],
+      "formula": {
+        "var": "employer_requires_evidence"
+      },
+      "review_note": "The employer may require the evidence under subsection 1 to be a medical certificate.",
+      "passage_ids": [
+        "81(6)"
+      ]
+    }
+  ]
+}

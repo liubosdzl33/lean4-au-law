@@ -1,0 +1,74 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "81A",
+  "provision_key": "v3:8e4f502360ccb93163921d02ca4614c3f9d2c84b78f2a4862cb15ad67d6b46d6",
+  "provision_sha256": "ff933b1ba756d4b3e73bfd37cc6eec7eb5b1b603ffe351f3cd902fdaf6746350",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "81A": {
+      "start": 0,
+      "end": 590,
+      "sha256": "ff933b1ba756d4b3e73bfd37cc6eec7eb5b1b603ffe351f3cd902fdaf6746350"
+    },
+    "81A(1)": {
+      "start": 27,
+      "end": 388,
+      "sha256": "6219364e2682395ba543caadf74f7817ec2adf1d6e136d1be9a80a54a9c67b7a"
+    },
+    "81A(2)": {
+      "start": 389,
+      "end": 590,
+      "sha256": "9292425cf19eb79beac649f31fa7b12cec46dcf2f5d035ddf27ccdbca197f284"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s81a_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "section_81_applies",
+        "no_appropriate_safe_job",
+        "entitled_unpaid_parental",
+        "section_74_complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_81_applies"
+          },
+          {
+            "var": "no_appropriate_safe_job"
+          },
+          {
+            "var": "entitled_unpaid_parental"
+          },
+          {
+            "var": "section_74_complied"
+          }
+        ]
+      },
+      "review_note": "Paid no safe job leave requires section 81 scope, no appropriate job, unpaid parental leave entitlement and section 74 compliance.",
+      "passage_ids": [
+        "81A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s81a_pay_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "takes_paid_no_safe_job_leave"
+      ],
+      "formula": {
+        "var": "takes_paid_no_safe_job_leave"
+      },
+      "review_note": "Pay at the base rate for ordinary hours in the risk period.",
+      "passage_ids": [
+        "81A(2)"
+      ]
+    }
+  ]
+}

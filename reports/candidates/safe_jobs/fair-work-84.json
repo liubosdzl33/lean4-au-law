@@ -1,0 +1,116 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:56:00.659499+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "84",
+  "provision_key": "v3:fbc812753816013a9dce6e17ca8e893c9426f5275527f349677642effac24730",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84 Return to work guarantee",
+  "extractor_version": 5,
+  "provision_sha256": "724d216403acb3363b94a87482888b50d87f060d84de1efc4063b0230cb19383",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 334,
+    "sha256": "724d216403acb3363b94a87482888b50d87f060d84de1efc4063b0230cb19383"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the alternative position meets the return guarantee.",
+  "usage": {
+    "elapsed_ms": 2520.55,
+    "prompt_tokens": 348,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 245,
+    "load_duration_ns": 130380085
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2520.55,
+        "prompt_tokens": 348,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 245,
+        "load_duration_ns": 130380085
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "return_to_work_guarantee_meets",
+    "meaning": "true means the alternative position is available, the employee is qualified and suited, and the position is nearest in status and pay to the pre-parental leave position",
+    "inputs": [
+      "position_available",
+      "employee_qualified",
+      "employee_suited",
+      "nearest_in_status",
+      "nearest_in_pay"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "position_available",
+          "value": true
+        },
+        {
+          "input": "employee_qualified",
+          "value": true
+        },
+        {
+          "input": "employee_suited",
+          "value": true
+        },
+        {
+          "input": "nearest_in_status",
+          "value": true
+        },
+        {
+          "input": "nearest_in_pay",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the existence of the pre-parental leave position",
+      "does not model the condition that the original position no longer exists",
+      "does not model the entitlement to return to work guarantee as a right",
+      "does not model the context of unpaid parental leave"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "position_available"
+      },
+      {
+        "var": "employee_qualified"
+      },
+      {
+        "var": "employee_suited"
+      },
+      {
+        "var": "nearest_in_status"
+      },
+      {
+        "var": "nearest_in_pay"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 164,
+    "end": 334,
+    "sha256": "df13bc221ec03ed90f2683de5a92ae1f05d89e556f4c9e81ed1416dbbad63cc9"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

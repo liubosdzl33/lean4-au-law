@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:56:38.785053+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "82A",
+  "provision_key": "v3:23b02f8de0adc66f8c56bbdd62253d6a8c94a4c295dec5c75e7568890380af12",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82A Unpaid no safe job leave",
+  "extractor_version": 5,
+  "provision_sha256": "32faae4ae99084a288c4659e9e8a2c16829dcbe363240f3b875de4a6071eaf4e",
+  "focus": "1",
+  "focus_span": {
+    "start": 29,
+    "end": 411,
+    "sha256": "e2bf2ff82672200a5064af5a068fdfb0719169c458d882d0b32268a7bd7ecb4a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assess the pregnancy evidence condition if the employer requires evidence. Use line L4.",
+  "usage": {
+    "elapsed_ms": 1425.97,
+    "prompt_tokens": 372,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 129,
+    "load_duration_ns": 130201036
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1425.97,
+        "prompt_tokens": 372,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 129,
+        "load_duration_ns": 130201036
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "pregnancy_evidence_required",
+    "meaning": "true means the employer requires evidence of pregnancy",
+    "inputs": [
+      "evidence_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "evidence_given",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the condition is conditional on the employer requiring evidence",
+      "the requirement for evidence is not explicitly defined in the text",
+      "the definition of 'reasonable person' is not modeled"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "evidence_given"
+    }
+  },
+  "evidence_span": {
+    "start": 198,
+    "end": 331,
+    "sha256": "d4cf6ac129eb273e96092d2e13c7b6001c932e3be76f5008aefdae28c563b63c"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,57 @@
+{
+  "updated_at_utc": "2026-12-16T07:56:06.035486+00:00",
+  "jobs_sha256": "8dd3ac89efa8e1accfd77246616b38d49e0fdcf5ff2eb447b55feb9d597d8b5f",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-80-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0ca308440b7037664462172cbd4b528d51b409dd2afbb016c4ae4674ed914f67"
+    },
+    {
+      "name": "fair-work-80-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n"
+    },
+    {
+      "name": "fair-work-81-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "acfe893b25b32ea459da165bba23c879143293444c3c44c875417bca9ac614fe"
+    },
+    {
+      "name": "fair-work-81-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bef4cddfbbbf6c19f9250c12649e9c50102a8b0e202d084a6dbee3be1a72fde4"
+    },
+    {
+      "name": "fair-work-81a-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d73445c0ef44753330afabb9abd2503be2c09f05d5bef3b61f58acd54c8e7b3b"
+    },
+    {
+      "name": "fair-work-82-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a50846bf7eabae4d495ff0abc13da07d9d365468c0dd721e1b3d5d1b50ebf126"
+    },
+    {
+      "name": "fair-work-82a-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence line must contain 8–2000 characters\n"
+    },
+    {
+      "name": "fair-work-83",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fc4aa0efcffb50d248df14dca8f4cef461fc2338bb43e47203a5789557c81f5a"
+    },
+    {
+      "name": "fair-work-84",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8014c77213c380201809cfcee63e9c3808339f4cb677365353f4d05867b48003"
+    },
+    {
+      "name": "fair-work-85-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b52c750b08bbb451edb53f76e197db86c32d120f65f308f34ec012e2cefde032"
+    }
+  ]
+}

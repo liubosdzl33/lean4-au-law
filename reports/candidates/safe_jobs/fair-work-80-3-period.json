@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:56:36.221627+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "80",
+  "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+  "focus": "3",
+  "focus_span": {
+    "start": 1058,
+    "end": 1264,
+    "sha256": "381dfbe571b5eb1097d1e12a8d37358fe3026f547f4fcec16dae3d990db6e301"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assess whether notice states the period or expected period. Use line L3.",
+  "usage": {
+    "elapsed_ms": 1590.37,
+    "prompt_tokens": 331,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 139,
+    "load_duration_ns": 132789213
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1590.37,
+        "prompt_tokens": 331,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 132789213
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_states_period",
+    "meaning": "true means the notice explicitly states the period or expected period of the leave",
+    "inputs": [
+      "notice_advises_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_advises_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the content or clarity of the stated period",
+      "does not model the timing of the notice relative to the leave",
+      "does not model the form or medium of the notice"
+    ]
+  },
+  "formula": {
+    "var": "notice_advises_period"
+  },
+  "evidence_span": {
+    "start": 1186,
+    "end": 1263,
+    "sha256": "938cc3e5c3f5fc198b41b59be5a126c073bad386f966897a96a0322832133b49"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

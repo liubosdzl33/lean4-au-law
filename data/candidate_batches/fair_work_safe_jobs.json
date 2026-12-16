@@ -1,0 +1,74 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-80-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "focus": "1",
+      "task": "Whether the employee meets the special parental leave reason condition."
+    },
+    {
+      "name": "fair-work-80-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+      "focus": "3",
+      "task": "Whether notice of special parental leave meets the timing and content requirements."
+    },
+    {
+      "name": "fair-work-81-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+      "focus": "1",
+      "task": "Whether section 81 applies to the pregnant employee."
+    },
+    {
+      "name": "fair-work-81-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+      "focus": "3",
+      "task": "Whether the proposed job is an appropriate safe job."
+    },
+    {
+      "name": "fair-work-81a-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8e4f502360ccb93163921d02ca4614c3f9d2c84b78f2a4862cb15ad67d6b46d6",
+      "focus": "1",
+      "task": "Whether the employee is entitled to paid no safe job leave."
+    },
+    {
+      "name": "fair-work-82-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:d0e3eeb1be91e585c7afc8688144102449d09acf8155bae1d139f000439df012",
+      "focus": "2",
+      "task": "Whether the employer may require unpaid parental leave after requesting a certificate."
+    },
+    {
+      "name": "fair-work-82a-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:23b02f8de0adc66f8c56bbdd62253d6a8c94a4c295dec5c75e7568890380af12",
+      "focus": "1",
+      "task": "Whether the employee is entitled to unpaid no safe job leave."
+    },
+    {
+      "name": "fair-work-83",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ab829ccc8c193a616bf2a83554ca347e5416274c9528381fc240c615b2b3eb48",
+      "focus": "",
+      "task": "Whether the employer has a consultation duty."
+    },
+    {
+      "name": "fair-work-84",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:fbc812753816013a9dce6e17ca8e893c9426f5275527f349677642effac24730",
+      "focus": "",
+      "task": "Whether the alternative position meets the return guarantee."
+    },
+    {
+      "name": "fair-work-85-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+      "focus": "2",
+      "task": "Whether other leave prevents entitlement to unpaid pre-adoption leave."
+    }
+  ]
+}

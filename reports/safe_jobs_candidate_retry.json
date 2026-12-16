@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-16T07:56:38.798976+00:00",
+  "jobs_sha256": "e5404cd8f065a9cb1a12f0aab4d713f3d9604ec6f51b1cac8ac8fcb66228c3fd",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-80-3-period",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "93b2dd821c0078c6e4ead8ebae23d31418c7ea6eca249b6440785ddc251b6df1"
+    },
+    {
+      "name": "fair-work-82a-1-evidence",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4dbfc9b6a528fd8ef57cd656b3a1cd0dc836368475ca41ff36ca68755990eeb5"
+    }
+  ]
+}

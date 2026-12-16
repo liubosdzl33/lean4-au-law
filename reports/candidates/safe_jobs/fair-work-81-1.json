@@ -1,0 +1,226 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:55:29.338624+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "81",
+  "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job",
+  "extractor_version": 5,
+  "provision_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+  "focus": "1",
+  "focus_span": {
+    "start": 26,
+    "end": 573,
+    "sha256": "ccab78e94c3ea62ec54f1cb998d30c2b481f2cb35b8ba3e09f68eddad789f64f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether section 81 applies to the pregnant employee.",
+  "usage": {
+    "elapsed_ms": 5225.75,
+    "prompt_tokens": 392,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 531,
+    "load_duration_ns": 135741004
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5225.75,
+        "prompt_tokens": 392,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 531,
+        "load_duration_ns": 135741004
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_81_applies_to_pregnant_employee",
+    "meaning": "true means the section applies when the pregnant employee provides evidence to the employer that would satisfy a reasonable person that the employee is fit for work, but it is inadvisable for the employee to continue in the present position during the risk period due to illness, risks arising from pregnancy, or hazards connected with the position.",
+    "inputs": [
+      "evidence_provided",
+      "reasonable_person_satisfied",
+      "employee_fit_for_work",
+      "inadvisable_to_continue",
+      "risk_period_defined",
+      "cause_is_illness",
+      "cause_is_pregnancy_risk",
+      "cause_is_hazards"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "evidence_provided",
+          "value": true
+        },
+        {
+          "input": "reasonable_person_satisfied",
+          "value": true
+        },
+        {
+          "input": "employee_fit_for_work",
+          "value": true
+        },
+        {
+          "input": "inadvisable_to_continue",
+          "value": true
+        },
+        {
+          "input": "risk_period_defined",
+          "value": true
+        },
+        {
+          "input": "cause_is_illness",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "evidence_provided",
+          "value": true
+        },
+        {
+          "input": "reasonable_person_satisfied",
+          "value": true
+        },
+        {
+          "input": "employee_fit_for_work",
+          "value": true
+        },
+        {
+          "input": "inadvisable_to_continue",
+          "value": true
+        },
+        {
+          "input": "risk_period_defined",
+          "value": true
+        },
+        {
+          "input": "cause_is_pregnancy_risk",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "evidence_provided",
+          "value": true
+        },
+        {
+          "input": "reasonable_person_satisfied",
+          "value": true
+        },
+        {
+          "input": "employee_fit_for_work",
+          "value": true
+        },
+        {
+          "input": "inadvisable_to_continue",
+          "value": true
+        },
+        {
+          "input": "risk_period_defined",
+          "value": true
+        },
+        {
+          "input": "cause_is_hazards",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the definition of 'reasonable person' is not modeled",
+      "the standard of 'evidence' is not quantified",
+      "the interpretation of 'hazards' is not specified",
+      "the legal effect of the Privacy Act 1988 is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "evidence_provided"
+          },
+          {
+            "var": "reasonable_person_satisfied"
+          },
+          {
+            "var": "employee_fit_for_work"
+          },
+          {
+            "var": "inadvisable_to_continue"
+          },
+          {
+            "var": "risk_period_defined"
+          },
+          {
+            "var": "cause_is_illness"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "evidence_provided"
+          },
+          {
+            "var": "reasonable_person_satisfied"
+          },
+          {
+            "var": "employee_fit_for_work"
+          },
+          {
+            "var": "inadvisable_to_continue"
+          },
+          {
+            "var": "risk_period_defined"
+          },
+          {
+            "var": "cause_is_pregnancy_risk"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "evidence_provided"
+          },
+          {
+            "var": "reasonable_person_satisfied"
+          },
+          {
+            "var": "employee_fit_for_work"
+          },
+          {
+            "var": "inadvisable_to_continue"
+          },
+          {
+            "var": "risk_period_defined"
+          },
+          {
+            "var": "cause_is_hazards"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 26,
+    "end": 347,
+    "sha256": "fcd90f482b7b1acabf653c168e6609d64dee78885f66dc66c0a4b1feea6b22c2"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

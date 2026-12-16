@@ -1,0 +1,220 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "80",
+  "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+  "provision_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "80": {
+      "start": 0,
+      "end": 1980,
+      "sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc"
+    },
+    "80(1)": {
+      "start": 78,
+      "end": 936,
+      "sha256": "a1705e94bbb75cc360b2a02f6440f5cff5a9fe61d146ccb6dfca9c4f72df14d7"
+    },
+    "80(2)": {
+      "start": 937,
+      "end": 1057,
+      "sha256": "b92f506a7e5654392fd3961299d6c4fb27896497f5fd08152ddac4f31ae0bfc5"
+    },
+    "80(3)": {
+      "start": 1058,
+      "end": 1263,
+      "sha256": "f3e3a6bb7b641d2f9c70d7807abb1a0bde268cfdabfc1ce7b25a56799912ed73"
+    },
+    "80(4)": {
+      "start": 1264,
+      "end": 1538,
+      "sha256": "fec20aba875a2e606fcaf7ec1c0128379882260e3092410955a3f35b280d9824"
+    },
+    "80(5)": {
+      "start": 1539,
+      "end": 1672,
+      "sha256": "a40a4a5b620fd09b0a010f981eb8300fa4d60750cca27188be9f83e824fd2160"
+    },
+    "80(6)": {
+      "start": 1673,
+      "end": 1800,
+      "sha256": "a96df16f55d45cfc34a1ea1c24f67c6c3d0927340608a60e7efe7916e8b7160d"
+    },
+    "80(7)": {
+      "start": 1801,
+      "end": 1980,
+      "sha256": "d0c91b70ddaa13230c0482b71167403233effdc34234a4ef93756dae3f6384a6"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s80_reason",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "not_fit",
+        "pregnant_with_related_illness_causing_unfitness",
+        "qualifying_pregnancy_end_causing_unfitness",
+        "not_stillborn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_fit"
+          },
+          {
+            "or": [
+              {
+                "var": "pregnant_with_related_illness_causing_unfitness"
+              },
+              {
+                "and": [
+                  {
+                    "var": "qualifying_pregnancy_end_causing_unfitness"
+                  },
+                  {
+                    "var": "not_stillborn"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The employee must be unfit for work due to pregnancy-related illness or the specified pregnancy ending, excluding stillbirth.",
+      "passage_ids": [
+        "80(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s80_gestation_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 12,
+      "unit": "weeks",
+      "review_note": "The pregnancy-ending route requires at least 12 weeks of gestation.",
+      "passage_ids": [
+        "80(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s80_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notice_as_soon_as_practicable",
+        "period_or_expected_period_given"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_as_soon_as_practicable"
+          },
+          {
+            "var": "period_or_expected_period_given"
+          }
+        ]
+      },
+      "review_note": "Notice may be after leave starts if given as soon as practicable and must state the period or expected period.",
+      "passage_ids": [
+        "80(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s80_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "notice_given",
+        "employer_requires",
+        "evidence_satisfies_reasonable_person"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "employer_requires"
+                }
+              },
+              {
+                "var": "evidence_satisfies_reasonable_person"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After notice the employee must provide evidence satisfying a reasonable person if the employer requires it.",
+      "passage_ids": [
+        "80(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s80_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "employer_requires_evidence"
+      ],
+      "formula": {
+        "var": "employer_requires_evidence"
+      },
+      "review_note": "The employer may require the evidence under subsection 4 to be a medical certificate.",
+      "passage_ids": [
+        "80(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s80_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "reason_qualifies",
+        "notice_complied",
+        "evidence_complied",
+        "service_eligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reason_qualifies"
+          },
+          {
+            "var": "notice_complied"
+          },
+          {
+            "var": "evidence_complied"
+          },
+          {
+            "var": "service_eligible"
+          }
+        ]
+      },
+      "review_note": "Entitlement requires the reason and notice/evidence compliance. Section 67 separately affects service eligibility.",
+      "passage_ids": [
+        "80(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s80_subdivision_b_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "special_parental_leave"
+      ],
+      "formula": {
+        "var": "special_parental_leave"
+      },
+      "review_note": "Subdivision B does not apply to unpaid special parental leave.",
+      "passage_ids": [
+        "80(7)"
+      ]
+    }
+  ]
+}

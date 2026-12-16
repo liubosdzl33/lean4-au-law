@@ -1,0 +1,101 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:56:06.022070+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "85",
+  "provision_key": "v3:4808efbff4773fe0f67cf3ae887b0358721b169a2c3c0ed929e22f9f2d91e160",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave",
+  "extractor_version": 5,
+  "provision_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
+  "focus": "2",
+  "focus_span": {
+    "start": 370,
+    "end": 601,
+    "sha256": "0a9302422ed3061bda91b0dd177a1be5ba1d1224146a9f51dbb2f75ae4732f74"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether other leave prevents entitlement to unpaid pre-adoption leave.",
+  "usage": {
+    "elapsed_ms": 2063.58,
+    "prompt_tokens": 351,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 204,
+    "load_duration_ns": 140976607
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2132.09,
+        "prompt_tokens": 332,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 134261287
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2063.58,
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 204,
+        "load_duration_ns": 140976607
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "other_leave_prevents_unpaid_pre_adoption_leave",
+    "meaning": "true means that the employee is not entitled to unpaid pre-adoption leave because they could take some other form of leave and the employer directed them to take that other form.",
+    "inputs": [
+      "could_take_other_form_of_leave",
+      "employer_directed_to_take_other_form_of_leave"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "could_take_other_form_of_leave",
+          "value": true
+        },
+        {
+          "input": "employer_directed_to_take_other_form_of_leave",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific types of leave that may be available",
+      "does not model the legal consequences of the employer's direction",
+      "does not model the timing or duration of the leave"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "could_take_other_form_of_leave"
+      },
+      {
+        "var": "employer_directed_to_take_other_form_of_leave"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 370,
+    "end": 462,
+    "sha256": "707efe57d566e8c8ea6ed875ce13e329b49b95068d140c7a15bd55a9c147394e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

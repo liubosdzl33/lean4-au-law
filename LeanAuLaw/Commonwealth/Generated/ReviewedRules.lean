@@ -30825,6 +30825,597 @@ theorem fair_work_s79a_flexible_excluded_depends_on_flexible_unpaid_parental_lea
 theorem fair_work_s79a_flexible_excluded_rejecting_assignment :
     fair_work_s79a_flexible_excluded false = false := rfl
 
+/- Reviewed on 2026-12-16. The employee must be unfit for work due to pregnancy-related illness or the specified pregnancy ending, excluding stillbirth.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc. -/
+def fair_work_s80_reason (not_fit pregnant_with_related_illness_causing_unfitness qualifying_pregnancy_end_causing_unfitness not_stillborn : Bool) : Bool :=
+  (not_fit && (pregnant_with_related_illness_causing_unfitness || (qualifying_pregnancy_end_causing_unfitness && not_stillborn)))
+theorem fair_work_s80_reason_satisfying_assignment :
+    fair_work_s80_reason true false true true = true := rfl
+theorem fair_work_s80_reason_depends_on_not_fit :
+    (fair_work_s80_reason false false true true = false) ∧
+      fair_work_s80_reason true false true true = true := by constructor <;> rfl
+theorem fair_work_s80_reason_depends_on_pregnant_with_related_illness_causing_unfitness :
+    (fair_work_s80_reason true false false false = false) ∧
+      fair_work_s80_reason true true false false = true := by constructor <;> rfl
+theorem fair_work_s80_reason_depends_on_qualifying_pregnancy_end_causing_unfitness :
+    (fair_work_s80_reason true false false true = false) ∧
+      fair_work_s80_reason true false true true = true := by constructor <;> rfl
+theorem fair_work_s80_reason_depends_on_not_stillborn :
+    (fair_work_s80_reason true false true false = false) ∧
+      fair_work_s80_reason true false true true = true := by constructor <;> rfl
+theorem fair_work_s80_reason_rejecting_assignment :
+    fair_work_s80_reason false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The pregnancy-ending route requires at least 12 weeks of gestation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s80_gestation_weeks : Nat := 12
+theorem fair_work_s80_gestation_weeks_equals_12 : fair_work_s80_gestation_weeks = 12 := rfl
+
+/- Reviewed on 2026-12-16. Notice may be after leave starts if given as soon as practicable and must state the period or expected period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc. -/
+def fair_work_s80_notice (notice_as_soon_as_practicable period_or_expected_period_given : Bool) : Bool :=
+  (notice_as_soon_as_practicable && period_or_expected_period_given)
+theorem fair_work_s80_notice_satisfying_assignment :
+    fair_work_s80_notice true true = true := rfl
+theorem fair_work_s80_notice_depends_on_notice_as_soon_as_practicable :
+    (fair_work_s80_notice false true = false) ∧
+      fair_work_s80_notice true true = true := by constructor <;> rfl
+theorem fair_work_s80_notice_depends_on_period_or_expected_period_given :
+    (fair_work_s80_notice true false = false) ∧
+      fair_work_s80_notice true true = true := by constructor <;> rfl
+theorem fair_work_s80_notice_rejecting_assignment :
+    fair_work_s80_notice false false = false := rfl
+
+/- Reviewed on 2026-12-16. After notice the employee must provide evidence satisfying a reasonable person if the employer requires it.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc. -/
+def fair_work_s80_evidence (notice_given employer_requires evidence_satisfies_reasonable_person : Bool) : Bool :=
+  (notice_given && ((!employer_requires) || evidence_satisfies_reasonable_person))
+theorem fair_work_s80_evidence_satisfying_assignment :
+    fair_work_s80_evidence true false false = true := rfl
+theorem fair_work_s80_evidence_depends_on_notice_given :
+    (fair_work_s80_evidence false false false = false) ∧
+      fair_work_s80_evidence true false false = true := by constructor <;> rfl
+theorem fair_work_s80_evidence_depends_on_employer_requires :
+    (fair_work_s80_evidence true false false = true) ∧
+      fair_work_s80_evidence true true false = false := by constructor <;> rfl
+theorem fair_work_s80_evidence_depends_on_evidence_satisfies_reasonable_person :
+    (fair_work_s80_evidence true true false = false) ∧
+      fair_work_s80_evidence true true true = true := by constructor <;> rfl
+theorem fair_work_s80_evidence_rejecting_assignment :
+    fair_work_s80_evidence false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer may require the evidence under subsection 4 to be a medical certificate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc. -/
+def fair_work_s80_medical_certificate (employer_requires_evidence : Bool) : Bool :=
+  employer_requires_evidence
+theorem fair_work_s80_medical_certificate_satisfying_assignment :
+    fair_work_s80_medical_certificate true = true := rfl
+theorem fair_work_s80_medical_certificate_depends_on_employer_requires_evidence :
+    (fair_work_s80_medical_certificate false = false) ∧
+      fair_work_s80_medical_certificate true = true := by constructor <;> rfl
+theorem fair_work_s80_medical_certificate_rejecting_assignment :
+    fair_work_s80_medical_certificate false = false := rfl
+
+/- Reviewed on 2026-12-16. Entitlement requires the reason and notice/evidence compliance. Section 67 separately affects service eligibility.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc. -/
+def fair_work_s80_compliance (reason_qualifies notice_complied evidence_complied service_eligible : Bool) : Bool :=
+  (reason_qualifies && notice_complied && evidence_complied && service_eligible)
+theorem fair_work_s80_compliance_satisfying_assignment :
+    fair_work_s80_compliance true true true true = true := rfl
+theorem fair_work_s80_compliance_depends_on_reason_qualifies :
+    (fair_work_s80_compliance false true true true = false) ∧
+      fair_work_s80_compliance true true true true = true := by constructor <;> rfl
+theorem fair_work_s80_compliance_depends_on_notice_complied :
+    (fair_work_s80_compliance true false true true = false) ∧
+      fair_work_s80_compliance true true true true = true := by constructor <;> rfl
+theorem fair_work_s80_compliance_depends_on_evidence_complied :
+    (fair_work_s80_compliance true true false true = false) ∧
+      fair_work_s80_compliance true true true true = true := by constructor <;> rfl
+theorem fair_work_s80_compliance_depends_on_service_eligible :
+    (fair_work_s80_compliance true true true false = false) ∧
+      fair_work_s80_compliance true true true true = true := by constructor <;> rfl
+theorem fair_work_s80_compliance_rejecting_assignment :
+    fair_work_s80_compliance false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subdivision B does not apply to unpaid special parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc. -/
+def fair_work_s80_subdivision_b_excluded (special_parental_leave : Bool) : Bool :=
+  special_parental_leave
+theorem fair_work_s80_subdivision_b_excluded_satisfying_assignment :
+    fair_work_s80_subdivision_b_excluded true = true := rfl
+theorem fair_work_s80_subdivision_b_excluded_depends_on_special_parental_leave :
+    (fair_work_s80_subdivision_b_excluded false = false) ∧
+      fair_work_s80_subdivision_b_excluded true = true := by constructor <;> rfl
+theorem fair_work_s80_subdivision_b_excluded_rejecting_assignment :
+    fair_work_s80_subdivision_b_excluded false = false := rfl
+
+/- Reviewed on 2026-12-16. Evidence must satisfy a reasonable person that the pregnant employee is fit but continuing in the position for a stated period is inadvisable for a pregnancy risk or position hazard.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366. -/
+def fair_work_s81_scope (pregnant evidence_reasonable fit_for_work inadvisable_present_position pregnancy_risk_or_position_hazard : Bool) : Bool :=
+  (pregnant && evidence_reasonable && fit_for_work && inadvisable_present_position && pregnancy_risk_or_position_hazard)
+theorem fair_work_s81_scope_satisfying_assignment :
+    fair_work_s81_scope true true true true true = true := rfl
+theorem fair_work_s81_scope_depends_on_pregnant :
+    (fair_work_s81_scope false true true true true = false) ∧
+      fair_work_s81_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s81_scope_depends_on_evidence_reasonable :
+    (fair_work_s81_scope true false true true true = false) ∧
+      fair_work_s81_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s81_scope_depends_on_fit_for_work :
+    (fair_work_s81_scope true true false true true = false) ∧
+      fair_work_s81_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s81_scope_depends_on_inadvisable_present_position :
+    (fair_work_s81_scope true true true false true = false) ∧
+      fair_work_s81_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s81_scope_depends_on_pregnancy_risk_or_position_hazard :
+    (fair_work_s81_scope true true true true false = false) ∧
+      fair_work_s81_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s81_scope_rejecting_assignment :
+    fair_work_s81_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer must transfer for the risk period if an appropriate safe job is available, without other changes to terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366. -/
+def fair_work_s81_transfer_duty (section_81_applies appropriate_safe_job_available : Bool) : Bool :=
+  (section_81_applies && appropriate_safe_job_available)
+theorem fair_work_s81_transfer_duty_satisfying_assignment :
+    fair_work_s81_transfer_duty true true = true := rfl
+theorem fair_work_s81_transfer_duty_depends_on_section_81_applies :
+    (fair_work_s81_transfer_duty false true = false) ∧
+      fair_work_s81_transfer_duty true true = true := by constructor <;> rfl
+theorem fair_work_s81_transfer_duty_depends_on_appropriate_safe_job_available :
+    (fair_work_s81_transfer_duty true false = false) ∧
+      fair_work_s81_transfer_duty true true = true := by constructor <;> rfl
+theorem fair_work_s81_transfer_duty_rejecting_assignment :
+    fair_work_s81_transfer_duty false false = false := rfl
+
+/- Reviewed on 2026-12-16. The job must be safe and have the same ordinary hours or different ordinary hours agreed to by the employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366. -/
+def fair_work_s81_appropriate_job (safe_job same_ordinary_hours different_hours_agreed : Bool) : Bool :=
+  (safe_job && (same_ordinary_hours || different_hours_agreed))
+theorem fair_work_s81_appropriate_job_satisfying_assignment :
+    fair_work_s81_appropriate_job true false true = true := rfl
+theorem fair_work_s81_appropriate_job_depends_on_safe_job :
+    (fair_work_s81_appropriate_job false false true = false) ∧
+      fair_work_s81_appropriate_job true false true = true := by constructor <;> rfl
+theorem fair_work_s81_appropriate_job_depends_on_same_ordinary_hours :
+    (fair_work_s81_appropriate_job true false false = false) ∧
+      fair_work_s81_appropriate_job true true false = true := by constructor <;> rfl
+theorem fair_work_s81_appropriate_job_depends_on_different_hours_agreed :
+    (fair_work_s81_appropriate_job true false false = false) ∧
+      fair_work_s81_appropriate_job true false true = true := by constructor <;> rfl
+theorem fair_work_s81_appropriate_job_rejecting_assignment :
+    fair_work_s81_appropriate_job false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Pay is at the full rate for the pre-transfer position for hours worked in the risk period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366. -/
+def fair_work_s81_pay_duty (transferred_to_appropriate_safe_job hours_worked_in_risk_period : Bool) : Bool :=
+  (transferred_to_appropriate_safe_job && hours_worked_in_risk_period)
+theorem fair_work_s81_pay_duty_satisfying_assignment :
+    fair_work_s81_pay_duty true true = true := rfl
+theorem fair_work_s81_pay_duty_depends_on_transferred_to_appropriate_safe_job :
+    (fair_work_s81_pay_duty false true = false) ∧
+      fair_work_s81_pay_duty true true = true := by constructor <;> rfl
+theorem fair_work_s81_pay_duty_depends_on_hours_worked_in_risk_period :
+    (fair_work_s81_pay_duty true false = false) ∧
+      fair_work_s81_pay_duty true true = true := by constructor <;> rfl
+theorem fair_work_s81_pay_duty_rejecting_assignment :
+    fair_work_s81_pay_duty false false = false := rfl
+
+/- Reviewed on 2026-12-16. If pregnancy ends earlier, the risk period ends when pregnancy ends.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366. -/
+def fair_work_s81_pregnancy_ends_risk (pregnancy_ends_before_risk_end : Bool) : Bool :=
+  pregnancy_ends_before_risk_end
+theorem fair_work_s81_pregnancy_ends_risk_satisfying_assignment :
+    fair_work_s81_pregnancy_ends_risk true = true := rfl
+theorem fair_work_s81_pregnancy_ends_risk_depends_on_pregnancy_ends_before_risk_end :
+    (fair_work_s81_pregnancy_ends_risk false = false) ∧
+      fair_work_s81_pregnancy_ends_risk true = true := by constructor <;> rfl
+theorem fair_work_s81_pregnancy_ends_risk_rejecting_assignment :
+    fair_work_s81_pregnancy_ends_risk false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer may require the evidence under subsection 1 to be a medical certificate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366. -/
+def fair_work_s81_medical_certificate (employer_requires_evidence : Bool) : Bool :=
+  employer_requires_evidence
+theorem fair_work_s81_medical_certificate_satisfying_assignment :
+    fair_work_s81_medical_certificate true = true := rfl
+theorem fair_work_s81_medical_certificate_depends_on_employer_requires_evidence :
+    (fair_work_s81_medical_certificate false = false) ∧
+      fair_work_s81_medical_certificate true = true := by constructor <;> rfl
+theorem fair_work_s81_medical_certificate_rejecting_assignment :
+    fair_work_s81_medical_certificate false = false := rfl
+
+/- Reviewed on 2026-12-16. Paid no safe job leave requires section 81 scope, no appropriate job, unpaid parental leave entitlement and section 74 compliance.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81A Paid no safe job leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ff933b1ba756d4b3e73bfd37cc6eec7eb5b1b603ffe351f3cd902fdaf6746350. -/
+def fair_work_s81a_entitlement (section_81_applies no_appropriate_safe_job entitled_unpaid_parental section_74_complied : Bool) : Bool :=
+  (section_81_applies && no_appropriate_safe_job && entitled_unpaid_parental && section_74_complied)
+theorem fair_work_s81a_entitlement_satisfying_assignment :
+    fair_work_s81a_entitlement true true true true = true := rfl
+theorem fair_work_s81a_entitlement_depends_on_section_81_applies :
+    (fair_work_s81a_entitlement false true true true = false) ∧
+      fair_work_s81a_entitlement true true true true = true := by constructor <;> rfl
+theorem fair_work_s81a_entitlement_depends_on_no_appropriate_safe_job :
+    (fair_work_s81a_entitlement true false true true = false) ∧
+      fair_work_s81a_entitlement true true true true = true := by constructor <;> rfl
+theorem fair_work_s81a_entitlement_depends_on_entitled_unpaid_parental :
+    (fair_work_s81a_entitlement true true false true = false) ∧
+      fair_work_s81a_entitlement true true true true = true := by constructor <;> rfl
+theorem fair_work_s81a_entitlement_depends_on_section_74_complied :
+    (fair_work_s81a_entitlement true true true false = false) ∧
+      fair_work_s81a_entitlement true true true true = true := by constructor <;> rfl
+theorem fair_work_s81a_entitlement_rejecting_assignment :
+    fair_work_s81a_entitlement false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Pay at the base rate for ordinary hours in the risk period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81A Paid no safe job leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ff933b1ba756d4b3e73bfd37cc6eec7eb5b1b603ffe351f3cd902fdaf6746350. -/
+def fair_work_s81a_pay_duty (takes_paid_no_safe_job_leave : Bool) : Bool :=
+  takes_paid_no_safe_job_leave
+theorem fair_work_s81a_pay_duty_satisfying_assignment :
+    fair_work_s81a_pay_duty true = true := rfl
+theorem fair_work_s81a_pay_duty_depends_on_takes_paid_no_safe_job_leave :
+    (fair_work_s81a_pay_duty false = false) ∧
+      fair_work_s81a_pay_duty true = true := by constructor <;> rfl
+theorem fair_work_s81a_pay_duty_rejecting_assignment :
+    fair_work_s81a_pay_duty false = false := rfl
+
+/- Reviewed on 2026-12-16. During the six weeks before expected birth, the employer may request a fitness certificate from an employee on paid no safe job leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f. -/
+def fair_work_s82_certificate_request (on_paid_no_safe_job_leave within_six_weeks_before_expected_birth : Bool) : Bool :=
+  (on_paid_no_safe_job_leave && within_six_weeks_before_expected_birth)
+theorem fair_work_s82_certificate_request_satisfying_assignment :
+    fair_work_s82_certificate_request true true = true := rfl
+theorem fair_work_s82_certificate_request_depends_on_on_paid_no_safe_job_leave :
+    (fair_work_s82_certificate_request false true = false) ∧
+      fair_work_s82_certificate_request true true = true := by constructor <;> rfl
+theorem fair_work_s82_certificate_request_depends_on_within_six_weeks_before_expected_birth :
+    (fair_work_s82_certificate_request true false = false) ∧
+      fair_work_s82_certificate_request true true = true := by constructor <;> rfl
+theorem fair_work_s82_certificate_request_rejecting_assignment :
+    fair_work_s82_certificate_request false false = false := rfl
+
+/- Reviewed on 2026-12-16. The certificate request period is six weeks before expected birth.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s82_prebirth_weeks : Nat := 6
+theorem fair_work_s82_prebirth_weeks_equals_6 : fair_work_s82_prebirth_weeks = 6 := rfl
+
+/- Reviewed on 2026-12-16. The certificate is due within seven days after the request.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f. -/
+/-- The source amount is expressed in days. -/
+def fair_work_s82_certificate_days : Nat := 7
+theorem fair_work_s82_certificate_days_equals_7 : fair_work_s82_certificate_days = 7 := rfl
+
+/- Reviewed on 2026-12-16. The employer may require unpaid parental leave as soon as practicable if no certificate is given within seven days or a timely certificate states unfitness.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f. -/
+def fair_work_s82_require_unpaid (request_within_scope no_timely_certificate timely_unfit_certificate : Bool) : Bool :=
+  (request_within_scope && (no_timely_certificate || timely_unfit_certificate))
+theorem fair_work_s82_require_unpaid_satisfying_assignment :
+    fair_work_s82_require_unpaid true false true = true := rfl
+theorem fair_work_s82_require_unpaid_depends_on_request_within_scope :
+    (fair_work_s82_require_unpaid false false true = false) ∧
+      fair_work_s82_require_unpaid true false true = true := by constructor <;> rfl
+theorem fair_work_s82_require_unpaid_depends_on_no_timely_certificate :
+    (fair_work_s82_require_unpaid true false false = false) ∧
+      fair_work_s82_require_unpaid true true false = true := by constructor <;> rfl
+theorem fair_work_s82_require_unpaid_depends_on_timely_unfit_certificate :
+    (fair_work_s82_require_unpaid true false false = false) ∧
+      fair_work_s82_require_unpaid true false true = true := by constructor <;> rfl
+theorem fair_work_s82_require_unpaid_rejecting_assignment :
+    fair_work_s82_require_unpaid false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paid no safe job leave entitlement ends when the required unpaid leave starts.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f. -/
+def fair_work_s82_paid_ends (required_unpaid_leave_started : Bool) : Bool :=
+  required_unpaid_leave_started
+theorem fair_work_s82_paid_ends_satisfying_assignment :
+    fair_work_s82_paid_ends true = true := rfl
+theorem fair_work_s82_paid_ends_depends_on_required_unpaid_leave_started :
+    (fair_work_s82_paid_ends false = false) ∧
+      fair_work_s82_paid_ends true = true := by constructor <;> rfl
+theorem fair_work_s82_paid_ends_rejecting_assignment :
+    fair_work_s82_paid_ends false = false := rfl
+
+/- Reviewed on 2026-12-16. Sections 73(3), (4) and (5) govern the end, continuity/start exception and notice exemption of this leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82 Employee on paid no safe job leave may be asked to provide a further medical certificate / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42abe4f5bd06cbdadc16267d8833ed69b514d565024b2cba8d342f7c48ca501f. -/
+def fair_work_s82_imported_rules (required_unpaid_leave : Bool) : Bool :=
+  required_unpaid_leave
+theorem fair_work_s82_imported_rules_satisfying_assignment :
+    fair_work_s82_imported_rules true = true := rfl
+theorem fair_work_s82_imported_rules_depends_on_required_unpaid_leave :
+    (fair_work_s82_imported_rules false = false) ∧
+      fair_work_s82_imported_rules true = true := by constructor <;> rfl
+theorem fair_work_s82_imported_rules_rejecting_assignment :
+    fair_work_s82_imported_rules false = false := rfl
+
+/- Reviewed on 2026-12-16. Unpaid no safe job leave applies where section 81 applies, no appropriate job exists, unpaid parental leave is unavailable and any required pregnancy evidence is satisfactory.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82A Unpaid no safe job leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 32faae4ae99084a288c4659e9e8a2c16829dcbe363240f3b875de4a6071eaf4e. -/
+def fair_work_s82a_entitlement (section_81_applies no_appropriate_safe_job not_entitled_unpaid_parental employer_does_not_require_evidence pregnancy_evidence_satisfactory : Bool) : Bool :=
+  (section_81_applies && no_appropriate_safe_job && not_entitled_unpaid_parental && (employer_does_not_require_evidence || pregnancy_evidence_satisfactory))
+theorem fair_work_s82a_entitlement_satisfying_assignment :
+    fair_work_s82a_entitlement true true true false true = true := rfl
+theorem fair_work_s82a_entitlement_depends_on_section_81_applies :
+    (fair_work_s82a_entitlement false true true false true = false) ∧
+      fair_work_s82a_entitlement true true true false true = true := by constructor <;> rfl
+theorem fair_work_s82a_entitlement_depends_on_no_appropriate_safe_job :
+    (fair_work_s82a_entitlement true false true false true = false) ∧
+      fair_work_s82a_entitlement true true true false true = true := by constructor <;> rfl
+theorem fair_work_s82a_entitlement_depends_on_not_entitled_unpaid_parental :
+    (fair_work_s82a_entitlement true true false false true = false) ∧
+      fair_work_s82a_entitlement true true true false true = true := by constructor <;> rfl
+theorem fair_work_s82a_entitlement_depends_on_employer_does_not_require_evidence :
+    (fair_work_s82a_entitlement true true true false false = false) ∧
+      fair_work_s82a_entitlement true true true true false = true := by constructor <;> rfl
+theorem fair_work_s82a_entitlement_depends_on_pregnancy_evidence_satisfactory :
+    (fair_work_s82a_entitlement true true true false false = false) ∧
+      fair_work_s82a_entitlement true true true false true = true := by constructor <;> rfl
+theorem fair_work_s82a_entitlement_rejecting_assignment :
+    fair_work_s82a_entitlement false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer may require the pregnancy evidence to be a medical certificate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 82A Unpaid no safe job leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 32faae4ae99084a288c4659e9e8a2c16829dcbe363240f3b875de4a6071eaf4e. -/
+def fair_work_s82a_medical_certificate (employer_requires_pregnancy_evidence : Bool) : Bool :=
+  employer_requires_pregnancy_evidence
+theorem fair_work_s82a_medical_certificate_satisfying_assignment :
+    fair_work_s82a_medical_certificate true = true := rfl
+theorem fair_work_s82a_medical_certificate_depends_on_employer_requires_pregnancy_evidence :
+    (fair_work_s82a_medical_certificate false = false) ∧
+      fair_work_s82a_medical_certificate true = true := by constructor <;> rfl
+theorem fair_work_s82a_medical_certificate_rejecting_assignment :
+    fair_work_s82a_medical_certificate false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer must take all reasonable steps to inform and offer discussion of a decision significantly affecting the pre-leave position while the employee takes non-flexible unpaid parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 83 Consultation with employee on unpaid parental leave.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c1e6146636ee733afb445aaedb2a9e28520a9c8e70dd5bd0f5801cbaf6f64edd. -/
+def fair_work_s83_consultation_duty (on_nonflexible_unpaid_leave decision_significantly_affects_status_pay_location : Bool) : Bool :=
+  (on_nonflexible_unpaid_leave && decision_significantly_affects_status_pay_location)
+theorem fair_work_s83_consultation_duty_satisfying_assignment :
+    fair_work_s83_consultation_duty true true = true := rfl
+theorem fair_work_s83_consultation_duty_depends_on_on_nonflexible_unpaid_leave :
+    (fair_work_s83_consultation_duty false true = false) ∧
+      fair_work_s83_consultation_duty true true = true := by constructor <;> rfl
+theorem fair_work_s83_consultation_duty_depends_on_decision_significantly_affects_status_pay_location :
+    (fair_work_s83_consultation_duty true false = false) ∧
+      fair_work_s83_consultation_duty true true = true := by constructor <;> rfl
+theorem fair_work_s83_consultation_duty_rejecting_assignment :
+    fair_work_s83_consultation_duty false false = false := rfl
+
+/- Reviewed on 2026-12-16. At the end of unpaid parental leave, return is to the pre-parental leave position if it exists.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84 Return to work guarantee.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 724d216403acb3363b94a87482888b50d87f060d84de1efc4063b0230cb19383. -/
+def fair_work_s84_return_original (pre_parental_position_exists : Bool) : Bool :=
+  pre_parental_position_exists
+theorem fair_work_s84_return_original_satisfying_assignment :
+    fair_work_s84_return_original true = true := rfl
+theorem fair_work_s84_return_original_depends_on_pre_parental_position_exists :
+    (fair_work_s84_return_original false = false) ∧
+      fair_work_s84_return_original true = true := by constructor <;> rfl
+theorem fair_work_s84_return_original_rejecting_assignment :
+    fair_work_s84_return_original false = false := rfl
+
+/- Reviewed on 2026-12-16. If the original no longer exists, return is to an available position for which the employee is qualified and suited nearest in status and pay.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 84 Return to work guarantee.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 724d216403acb3363b94a87482888b50d87f060d84de1efc4063b0230cb19383. -/
+def fair_work_s84_return_alternative (original_no_longer_exists available qualified suited nearest_status_pay : Bool) : Bool :=
+  (original_no_longer_exists && available && qualified && suited && nearest_status_pay)
+theorem fair_work_s84_return_alternative_satisfying_assignment :
+    fair_work_s84_return_alternative true true true true true = true := rfl
+theorem fair_work_s84_return_alternative_depends_on_original_no_longer_exists :
+    (fair_work_s84_return_alternative false true true true true = false) ∧
+      fair_work_s84_return_alternative true true true true true = true := by constructor <;> rfl
+theorem fair_work_s84_return_alternative_depends_on_available :
+    (fair_work_s84_return_alternative true false true true true = false) ∧
+      fair_work_s84_return_alternative true true true true true = true := by constructor <;> rfl
+theorem fair_work_s84_return_alternative_depends_on_qualified :
+    (fair_work_s84_return_alternative true true false true true = false) ∧
+      fair_work_s84_return_alternative true true true true true = true := by constructor <;> rfl
+theorem fair_work_s84_return_alternative_depends_on_suited :
+    (fair_work_s84_return_alternative true true true false true = false) ∧
+      fair_work_s84_return_alternative true true true true true = true := by constructor <;> rfl
+theorem fair_work_s84_return_alternative_depends_on_nearest_status_pay :
+    (fair_work_s84_return_alternative true true true true false = false) ∧
+      fair_work_s84_return_alternative true true true true true = true := by constructor <;> rfl
+theorem fair_work_s84_return_alternative_rejecting_assignment :
+    fair_work_s84_return_alternative false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Up to two days of unpaid pre-adoption leave are available for required approval interviews or examinations.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07. -/
+/-- The source amount is expressed in days. -/
+def fair_work_s85_maximum_days : Nat := 2
+theorem fair_work_s85_maximum_days_equals_2 : fair_work_s85_maximum_days = 2 := rfl
+
+/- Reviewed on 2026-12-16. The interview or examination must be required for approval of the employee’s adoption of a child.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07. -/
+def fair_work_s85_purpose (required_interview_or_examination for_approval_of_employee_adoption : Bool) : Bool :=
+  (required_interview_or_examination && for_approval_of_employee_adoption)
+theorem fair_work_s85_purpose_satisfying_assignment :
+    fair_work_s85_purpose true true = true := rfl
+theorem fair_work_s85_purpose_depends_on_required_interview_or_examination :
+    (fair_work_s85_purpose false true = false) ∧
+      fair_work_s85_purpose true true = true := by constructor <;> rfl
+theorem fair_work_s85_purpose_depends_on_for_approval_of_employee_adoption :
+    (fair_work_s85_purpose true false = false) ∧
+      fair_work_s85_purpose true true = true := by constructor <;> rfl
+theorem fair_work_s85_purpose_rejecting_assignment :
+    fair_work_s85_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employee cannot take this leave if other leave could be taken and the employer directs its use.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07. -/
+def fair_work_s85_other_leave_bar (other_leave_available employer_directs_other_leave : Bool) : Bool :=
+  (other_leave_available && employer_directs_other_leave)
+theorem fair_work_s85_other_leave_bar_satisfying_assignment :
+    fair_work_s85_other_leave_bar true true = true := rfl
+theorem fair_work_s85_other_leave_bar_depends_on_other_leave_available :
+    (fair_work_s85_other_leave_bar false true = false) ∧
+      fair_work_s85_other_leave_bar true true = true := by constructor <;> rfl
+theorem fair_work_s85_other_leave_bar_depends_on_employer_directs_other_leave :
+    (fair_work_s85_other_leave_bar true false = false) ∧
+      fair_work_s85_other_leave_bar true true = true := by constructor <;> rfl
+theorem fair_work_s85_other_leave_bar_rejecting_assignment :
+    fair_work_s85_other_leave_bar false false = false := rfl
+
+/- Reviewed on 2026-12-16. Leave may be one continuous period of up to two days or separate periods agreed with the employer. The total cap remains two days.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07. -/
+def fair_work_s85_form (single_period_up_to_two_days separate_periods_agreed : Bool) : Bool :=
+  (single_period_up_to_two_days || separate_periods_agreed)
+theorem fair_work_s85_form_satisfying_assignment :
+    fair_work_s85_form false true = true := rfl
+theorem fair_work_s85_form_depends_on_single_period_up_to_two_days :
+    (fair_work_s85_form false false = false) ∧
+      fair_work_s85_form true false = true := by constructor <;> rfl
+theorem fair_work_s85_form_depends_on_separate_periods_agreed :
+    (fair_work_s85_form false false = false) ∧
+      fair_work_s85_form false true = true := by constructor <;> rfl
+theorem fair_work_s85_form_rejecting_assignment :
+    fair_work_s85_form false false = false := rfl
+
+/- Reviewed on 2026-12-16. Notice must be as soon as practicable, possibly after leave begins, and state the period or expected period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07. -/
+def fair_work_s85_notice (as_soon_as_practicable period_or_expected_period_given : Bool) : Bool :=
+  (as_soon_as_practicable && period_or_expected_period_given)
+theorem fair_work_s85_notice_satisfying_assignment :
+    fair_work_s85_notice true true = true := rfl
+theorem fair_work_s85_notice_depends_on_as_soon_as_practicable :
+    (fair_work_s85_notice false true = false) ∧
+      fair_work_s85_notice true true = true := by constructor <;> rfl
+theorem fair_work_s85_notice_depends_on_period_or_expected_period_given :
+    (fair_work_s85_notice true false = false) ∧
+      fair_work_s85_notice true true = true := by constructor <;> rfl
+theorem fair_work_s85_notice_rejecting_assignment :
+    fair_work_s85_notice false false = false := rfl
+
+/- Reviewed on 2026-12-16. After notice, evidence satisfying a reasonable person of the required interview or examination must be given if requested.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07. -/
+def fair_work_s85_evidence (notice_given employer_requires evidence_satisfactory : Bool) : Bool :=
+  (notice_given && ((!employer_requires) || evidence_satisfactory))
+theorem fair_work_s85_evidence_satisfying_assignment :
+    fair_work_s85_evidence true false false = true := rfl
+theorem fair_work_s85_evidence_depends_on_notice_given :
+    (fair_work_s85_evidence false false false = false) ∧
+      fair_work_s85_evidence true false false = true := by constructor <;> rfl
+theorem fair_work_s85_evidence_depends_on_employer_requires :
+    (fair_work_s85_evidence true false false = true) ∧
+      fair_work_s85_evidence true true false = false := by constructor <;> rfl
+theorem fair_work_s85_evidence_depends_on_evidence_satisfactory :
+    (fair_work_s85_evidence true true false = false) ∧
+      fair_work_s85_evidence true true true = true := by constructor <;> rfl
+theorem fair_work_s85_evidence_rejecting_assignment :
+    fair_work_s85_evidence false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Entitlement requires notice and evidence compliance and is also affected by section 68.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07. -/
+def fair_work_s85_compliance (notice_complied evidence_complied child_meets_68 : Bool) : Bool :=
+  (notice_complied && evidence_complied && child_meets_68)
+theorem fair_work_s85_compliance_satisfying_assignment :
+    fair_work_s85_compliance true true true = true := rfl
+theorem fair_work_s85_compliance_depends_on_notice_complied :
+    (fair_work_s85_compliance false true true = false) ∧
+      fair_work_s85_compliance true true true = true := by constructor <;> rfl
+theorem fair_work_s85_compliance_depends_on_evidence_complied :
+    (fair_work_s85_compliance true false true = false) ∧
+      fair_work_s85_compliance true true true = true := by constructor <;> rfl
+theorem fair_work_s85_compliance_depends_on_child_meets_68 :
+    (fair_work_s85_compliance true true false = false) ∧
+      fair_work_s85_compliance true true true = true := by constructor <;> rfl
+theorem fair_work_s85_compliance_rejecting_assignment :
+    fair_work_s85_compliance false false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -46348,6 +46939,354 @@ theorem fair_work_s79a_flexible_excluded_input_assignments_are_distinct : (boole
 theorem fair_work_s79a_flexible_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fair_work_s79a_flexible_excluded_truth_table_true_count : booleanTrueCount fair_work_s79a_flexible_excluded_truth_table = 1 := by decide
 theorem fair_work_s79a_flexible_excluded_truth_table_false_count : booleanFalseCount fair_work_s79a_flexible_excluded_truth_table = 1 := by decide
+
+def fair_work_s80_reason_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [not_fit, pregnant_with_related_illness_causing_unfitness, qualifying_pregnancy_end_causing_unfitness, not_stillborn] =>
+        fair_work_s80_reason not_fit pregnant_with_related_illness_causing_unfitness qualifying_pregnancy_end_causing_unfitness not_stillborn
+    | _ => false)
+theorem fair_work_s80_reason_truth_table_row_count : fair_work_s80_reason_truth_table.length = 16 := by simp [fair_work_s80_reason_truth_table, booleanAssignments_length]
+theorem fair_work_s80_reason_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s80_reason_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s80_reason_truth_table_true_count : booleanTrueCount fair_work_s80_reason_truth_table = 5 := by decide
+theorem fair_work_s80_reason_truth_table_false_count : booleanFalseCount fair_work_s80_reason_truth_table = 11 := by decide
+
+def fair_work_s80_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notice_as_soon_as_practicable, period_or_expected_period_given] =>
+        fair_work_s80_notice notice_as_soon_as_practicable period_or_expected_period_given
+    | _ => false)
+theorem fair_work_s80_notice_truth_table_row_count : fair_work_s80_notice_truth_table.length = 4 := by simp [fair_work_s80_notice_truth_table, booleanAssignments_length]
+theorem fair_work_s80_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s80_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s80_notice_truth_table_true_count : booleanTrueCount fair_work_s80_notice_truth_table = 1 := by decide
+theorem fair_work_s80_notice_truth_table_false_count : booleanFalseCount fair_work_s80_notice_truth_table = 3 := by decide
+
+def fair_work_s80_evidence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_given, employer_requires, evidence_satisfies_reasonable_person] =>
+        fair_work_s80_evidence notice_given employer_requires evidence_satisfies_reasonable_person
+    | _ => false)
+theorem fair_work_s80_evidence_truth_table_row_count : fair_work_s80_evidence_truth_table.length = 8 := by simp [fair_work_s80_evidence_truth_table, booleanAssignments_length]
+theorem fair_work_s80_evidence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s80_evidence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s80_evidence_truth_table_true_count : booleanTrueCount fair_work_s80_evidence_truth_table = 3 := by decide
+theorem fair_work_s80_evidence_truth_table_false_count : booleanFalseCount fair_work_s80_evidence_truth_table = 5 := by decide
+
+def fair_work_s80_medical_certificate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employer_requires_evidence] =>
+        fair_work_s80_medical_certificate employer_requires_evidence
+    | _ => false)
+theorem fair_work_s80_medical_certificate_truth_table_row_count : fair_work_s80_medical_certificate_truth_table.length = 2 := by simp [fair_work_s80_medical_certificate_truth_table, booleanAssignments_length]
+theorem fair_work_s80_medical_certificate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s80_medical_certificate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s80_medical_certificate_truth_table_true_count : booleanTrueCount fair_work_s80_medical_certificate_truth_table = 1 := by decide
+theorem fair_work_s80_medical_certificate_truth_table_false_count : booleanFalseCount fair_work_s80_medical_certificate_truth_table = 1 := by decide
+
+def fair_work_s80_compliance_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reason_qualifies, notice_complied, evidence_complied, service_eligible] =>
+        fair_work_s80_compliance reason_qualifies notice_complied evidence_complied service_eligible
+    | _ => false)
+theorem fair_work_s80_compliance_truth_table_row_count : fair_work_s80_compliance_truth_table.length = 16 := by simp [fair_work_s80_compliance_truth_table, booleanAssignments_length]
+theorem fair_work_s80_compliance_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s80_compliance_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s80_compliance_truth_table_true_count : booleanTrueCount fair_work_s80_compliance_truth_table = 1 := by decide
+theorem fair_work_s80_compliance_truth_table_false_count : booleanFalseCount fair_work_s80_compliance_truth_table = 15 := by decide
+
+def fair_work_s80_subdivision_b_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [special_parental_leave] =>
+        fair_work_s80_subdivision_b_excluded special_parental_leave
+    | _ => false)
+theorem fair_work_s80_subdivision_b_excluded_truth_table_row_count : fair_work_s80_subdivision_b_excluded_truth_table.length = 2 := by simp [fair_work_s80_subdivision_b_excluded_truth_table, booleanAssignments_length]
+theorem fair_work_s80_subdivision_b_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s80_subdivision_b_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s80_subdivision_b_excluded_truth_table_true_count : booleanTrueCount fair_work_s80_subdivision_b_excluded_truth_table = 1 := by decide
+theorem fair_work_s80_subdivision_b_excluded_truth_table_false_count : booleanFalseCount fair_work_s80_subdivision_b_excluded_truth_table = 1 := by decide
+
+def fair_work_s81_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [pregnant, evidence_reasonable, fit_for_work, inadvisable_present_position, pregnancy_risk_or_position_hazard] =>
+        fair_work_s81_scope pregnant evidence_reasonable fit_for_work inadvisable_present_position pregnancy_risk_or_position_hazard
+    | _ => false)
+theorem fair_work_s81_scope_truth_table_row_count : fair_work_s81_scope_truth_table.length = 32 := by simp [fair_work_s81_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s81_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s81_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s81_scope_truth_table_true_count : booleanTrueCount fair_work_s81_scope_truth_table = 1 := by decide
+theorem fair_work_s81_scope_truth_table_false_count : booleanFalseCount fair_work_s81_scope_truth_table = 31 := by decide
+
+def fair_work_s81_transfer_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section_81_applies, appropriate_safe_job_available] =>
+        fair_work_s81_transfer_duty section_81_applies appropriate_safe_job_available
+    | _ => false)
+theorem fair_work_s81_transfer_duty_truth_table_row_count : fair_work_s81_transfer_duty_truth_table.length = 4 := by simp [fair_work_s81_transfer_duty_truth_table, booleanAssignments_length]
+theorem fair_work_s81_transfer_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s81_transfer_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s81_transfer_duty_truth_table_true_count : booleanTrueCount fair_work_s81_transfer_duty_truth_table = 1 := by decide
+theorem fair_work_s81_transfer_duty_truth_table_false_count : booleanFalseCount fair_work_s81_transfer_duty_truth_table = 3 := by decide
+
+def fair_work_s81_appropriate_job_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [safe_job, same_ordinary_hours, different_hours_agreed] =>
+        fair_work_s81_appropriate_job safe_job same_ordinary_hours different_hours_agreed
+    | _ => false)
+theorem fair_work_s81_appropriate_job_truth_table_row_count : fair_work_s81_appropriate_job_truth_table.length = 8 := by simp [fair_work_s81_appropriate_job_truth_table, booleanAssignments_length]
+theorem fair_work_s81_appropriate_job_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s81_appropriate_job_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s81_appropriate_job_truth_table_true_count : booleanTrueCount fair_work_s81_appropriate_job_truth_table = 3 := by decide
+theorem fair_work_s81_appropriate_job_truth_table_false_count : booleanFalseCount fair_work_s81_appropriate_job_truth_table = 5 := by decide
+
+def fair_work_s81_pay_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transferred_to_appropriate_safe_job, hours_worked_in_risk_period] =>
+        fair_work_s81_pay_duty transferred_to_appropriate_safe_job hours_worked_in_risk_period
+    | _ => false)
+theorem fair_work_s81_pay_duty_truth_table_row_count : fair_work_s81_pay_duty_truth_table.length = 4 := by simp [fair_work_s81_pay_duty_truth_table, booleanAssignments_length]
+theorem fair_work_s81_pay_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s81_pay_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s81_pay_duty_truth_table_true_count : booleanTrueCount fair_work_s81_pay_duty_truth_table = 1 := by decide
+theorem fair_work_s81_pay_duty_truth_table_false_count : booleanFalseCount fair_work_s81_pay_duty_truth_table = 3 := by decide
+
+def fair_work_s81_pregnancy_ends_risk_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [pregnancy_ends_before_risk_end] =>
+        fair_work_s81_pregnancy_ends_risk pregnancy_ends_before_risk_end
+    | _ => false)
+theorem fair_work_s81_pregnancy_ends_risk_truth_table_row_count : fair_work_s81_pregnancy_ends_risk_truth_table.length = 2 := by simp [fair_work_s81_pregnancy_ends_risk_truth_table, booleanAssignments_length]
+theorem fair_work_s81_pregnancy_ends_risk_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s81_pregnancy_ends_risk_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s81_pregnancy_ends_risk_truth_table_true_count : booleanTrueCount fair_work_s81_pregnancy_ends_risk_truth_table = 1 := by decide
+theorem fair_work_s81_pregnancy_ends_risk_truth_table_false_count : booleanFalseCount fair_work_s81_pregnancy_ends_risk_truth_table = 1 := by decide
+
+def fair_work_s81_medical_certificate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employer_requires_evidence] =>
+        fair_work_s81_medical_certificate employer_requires_evidence
+    | _ => false)
+theorem fair_work_s81_medical_certificate_truth_table_row_count : fair_work_s81_medical_certificate_truth_table.length = 2 := by simp [fair_work_s81_medical_certificate_truth_table, booleanAssignments_length]
+theorem fair_work_s81_medical_certificate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s81_medical_certificate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s81_medical_certificate_truth_table_true_count : booleanTrueCount fair_work_s81_medical_certificate_truth_table = 1 := by decide
+theorem fair_work_s81_medical_certificate_truth_table_false_count : booleanFalseCount fair_work_s81_medical_certificate_truth_table = 1 := by decide
+
+def fair_work_s81a_entitlement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [section_81_applies, no_appropriate_safe_job, entitled_unpaid_parental, section_74_complied] =>
+        fair_work_s81a_entitlement section_81_applies no_appropriate_safe_job entitled_unpaid_parental section_74_complied
+    | _ => false)
+theorem fair_work_s81a_entitlement_truth_table_row_count : fair_work_s81a_entitlement_truth_table.length = 16 := by simp [fair_work_s81a_entitlement_truth_table, booleanAssignments_length]
+theorem fair_work_s81a_entitlement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s81a_entitlement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s81a_entitlement_truth_table_true_count : booleanTrueCount fair_work_s81a_entitlement_truth_table = 1 := by decide
+theorem fair_work_s81a_entitlement_truth_table_false_count : booleanFalseCount fair_work_s81a_entitlement_truth_table = 15 := by decide
+
+def fair_work_s81a_pay_duty_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [takes_paid_no_safe_job_leave] =>
+        fair_work_s81a_pay_duty takes_paid_no_safe_job_leave
+    | _ => false)
+theorem fair_work_s81a_pay_duty_truth_table_row_count : fair_work_s81a_pay_duty_truth_table.length = 2 := by simp [fair_work_s81a_pay_duty_truth_table, booleanAssignments_length]
+theorem fair_work_s81a_pay_duty_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s81a_pay_duty_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s81a_pay_duty_truth_table_true_count : booleanTrueCount fair_work_s81a_pay_duty_truth_table = 1 := by decide
+theorem fair_work_s81a_pay_duty_truth_table_false_count : booleanFalseCount fair_work_s81a_pay_duty_truth_table = 1 := by decide
+
+def fair_work_s82_certificate_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [on_paid_no_safe_job_leave, within_six_weeks_before_expected_birth] =>
+        fair_work_s82_certificate_request on_paid_no_safe_job_leave within_six_weeks_before_expected_birth
+    | _ => false)
+theorem fair_work_s82_certificate_request_truth_table_row_count : fair_work_s82_certificate_request_truth_table.length = 4 := by simp [fair_work_s82_certificate_request_truth_table, booleanAssignments_length]
+theorem fair_work_s82_certificate_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s82_certificate_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s82_certificate_request_truth_table_true_count : booleanTrueCount fair_work_s82_certificate_request_truth_table = 1 := by decide
+theorem fair_work_s82_certificate_request_truth_table_false_count : booleanFalseCount fair_work_s82_certificate_request_truth_table = 3 := by decide
+
+def fair_work_s82_require_unpaid_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [request_within_scope, no_timely_certificate, timely_unfit_certificate] =>
+        fair_work_s82_require_unpaid request_within_scope no_timely_certificate timely_unfit_certificate
+    | _ => false)
+theorem fair_work_s82_require_unpaid_truth_table_row_count : fair_work_s82_require_unpaid_truth_table.length = 8 := by simp [fair_work_s82_require_unpaid_truth_table, booleanAssignments_length]
+theorem fair_work_s82_require_unpaid_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s82_require_unpaid_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s82_require_unpaid_truth_table_true_count : booleanTrueCount fair_work_s82_require_unpaid_truth_table = 3 := by decide
+theorem fair_work_s82_require_unpaid_truth_table_false_count : booleanFalseCount fair_work_s82_require_unpaid_truth_table = 5 := by decide
+
+def fair_work_s82_paid_ends_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [required_unpaid_leave_started] =>
+        fair_work_s82_paid_ends required_unpaid_leave_started
+    | _ => false)
+theorem fair_work_s82_paid_ends_truth_table_row_count : fair_work_s82_paid_ends_truth_table.length = 2 := by simp [fair_work_s82_paid_ends_truth_table, booleanAssignments_length]
+theorem fair_work_s82_paid_ends_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s82_paid_ends_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s82_paid_ends_truth_table_true_count : booleanTrueCount fair_work_s82_paid_ends_truth_table = 1 := by decide
+theorem fair_work_s82_paid_ends_truth_table_false_count : booleanFalseCount fair_work_s82_paid_ends_truth_table = 1 := by decide
+
+def fair_work_s82_imported_rules_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [required_unpaid_leave] =>
+        fair_work_s82_imported_rules required_unpaid_leave
+    | _ => false)
+theorem fair_work_s82_imported_rules_truth_table_row_count : fair_work_s82_imported_rules_truth_table.length = 2 := by simp [fair_work_s82_imported_rules_truth_table, booleanAssignments_length]
+theorem fair_work_s82_imported_rules_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s82_imported_rules_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s82_imported_rules_truth_table_true_count : booleanTrueCount fair_work_s82_imported_rules_truth_table = 1 := by decide
+theorem fair_work_s82_imported_rules_truth_table_false_count : booleanFalseCount fair_work_s82_imported_rules_truth_table = 1 := by decide
+
+def fair_work_s82a_entitlement_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [section_81_applies, no_appropriate_safe_job, not_entitled_unpaid_parental, employer_does_not_require_evidence, pregnancy_evidence_satisfactory] =>
+        fair_work_s82a_entitlement section_81_applies no_appropriate_safe_job not_entitled_unpaid_parental employer_does_not_require_evidence pregnancy_evidence_satisfactory
+    | _ => false)
+theorem fair_work_s82a_entitlement_truth_table_row_count : fair_work_s82a_entitlement_truth_table.length = 32 := by simp [fair_work_s82a_entitlement_truth_table, booleanAssignments_length]
+theorem fair_work_s82a_entitlement_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s82a_entitlement_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s82a_entitlement_truth_table_true_count : booleanTrueCount fair_work_s82a_entitlement_truth_table = 3 := by decide
+theorem fair_work_s82a_entitlement_truth_table_false_count : booleanFalseCount fair_work_s82a_entitlement_truth_table = 29 := by decide
+
+def fair_work_s82a_medical_certificate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employer_requires_pregnancy_evidence] =>
+        fair_work_s82a_medical_certificate employer_requires_pregnancy_evidence
+    | _ => false)
+theorem fair_work_s82a_medical_certificate_truth_table_row_count : fair_work_s82a_medical_certificate_truth_table.length = 2 := by simp [fair_work_s82a_medical_certificate_truth_table, booleanAssignments_length]
+theorem fair_work_s82a_medical_certificate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s82a_medical_certificate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s82a_medical_certificate_truth_table_true_count : booleanTrueCount fair_work_s82a_medical_certificate_truth_table = 1 := by decide
+theorem fair_work_s82a_medical_certificate_truth_table_false_count : booleanFalseCount fair_work_s82a_medical_certificate_truth_table = 1 := by decide
+
+def fair_work_s83_consultation_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [on_nonflexible_unpaid_leave, decision_significantly_affects_status_pay_location] =>
+        fair_work_s83_consultation_duty on_nonflexible_unpaid_leave decision_significantly_affects_status_pay_location
+    | _ => false)
+theorem fair_work_s83_consultation_duty_truth_table_row_count : fair_work_s83_consultation_duty_truth_table.length = 4 := by simp [fair_work_s83_consultation_duty_truth_table, booleanAssignments_length]
+theorem fair_work_s83_consultation_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s83_consultation_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s83_consultation_duty_truth_table_true_count : booleanTrueCount fair_work_s83_consultation_duty_truth_table = 1 := by decide
+theorem fair_work_s83_consultation_duty_truth_table_false_count : booleanFalseCount fair_work_s83_consultation_duty_truth_table = 3 := by decide
+
+def fair_work_s84_return_original_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [pre_parental_position_exists] =>
+        fair_work_s84_return_original pre_parental_position_exists
+    | _ => false)
+theorem fair_work_s84_return_original_truth_table_row_count : fair_work_s84_return_original_truth_table.length = 2 := by simp [fair_work_s84_return_original_truth_table, booleanAssignments_length]
+theorem fair_work_s84_return_original_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s84_return_original_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s84_return_original_truth_table_true_count : booleanTrueCount fair_work_s84_return_original_truth_table = 1 := by decide
+theorem fair_work_s84_return_original_truth_table_false_count : booleanFalseCount fair_work_s84_return_original_truth_table = 1 := by decide
+
+def fair_work_s84_return_alternative_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [original_no_longer_exists, available, qualified, suited, nearest_status_pay] =>
+        fair_work_s84_return_alternative original_no_longer_exists available qualified suited nearest_status_pay
+    | _ => false)
+theorem fair_work_s84_return_alternative_truth_table_row_count : fair_work_s84_return_alternative_truth_table.length = 32 := by simp [fair_work_s84_return_alternative_truth_table, booleanAssignments_length]
+theorem fair_work_s84_return_alternative_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s84_return_alternative_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s84_return_alternative_truth_table_true_count : booleanTrueCount fair_work_s84_return_alternative_truth_table = 1 := by decide
+theorem fair_work_s84_return_alternative_truth_table_false_count : booleanFalseCount fair_work_s84_return_alternative_truth_table = 31 := by decide
+
+def fair_work_s85_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [required_interview_or_examination, for_approval_of_employee_adoption] =>
+        fair_work_s85_purpose required_interview_or_examination for_approval_of_employee_adoption
+    | _ => false)
+theorem fair_work_s85_purpose_truth_table_row_count : fair_work_s85_purpose_truth_table.length = 4 := by simp [fair_work_s85_purpose_truth_table, booleanAssignments_length]
+theorem fair_work_s85_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s85_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s85_purpose_truth_table_true_count : booleanTrueCount fair_work_s85_purpose_truth_table = 1 := by decide
+theorem fair_work_s85_purpose_truth_table_false_count : booleanFalseCount fair_work_s85_purpose_truth_table = 3 := by decide
+
+def fair_work_s85_other_leave_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [other_leave_available, employer_directs_other_leave] =>
+        fair_work_s85_other_leave_bar other_leave_available employer_directs_other_leave
+    | _ => false)
+theorem fair_work_s85_other_leave_bar_truth_table_row_count : fair_work_s85_other_leave_bar_truth_table.length = 4 := by simp [fair_work_s85_other_leave_bar_truth_table, booleanAssignments_length]
+theorem fair_work_s85_other_leave_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s85_other_leave_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s85_other_leave_bar_truth_table_true_count : booleanTrueCount fair_work_s85_other_leave_bar_truth_table = 1 := by decide
+theorem fair_work_s85_other_leave_bar_truth_table_false_count : booleanFalseCount fair_work_s85_other_leave_bar_truth_table = 3 := by decide
+
+def fair_work_s85_form_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [single_period_up_to_two_days, separate_periods_agreed] =>
+        fair_work_s85_form single_period_up_to_two_days separate_periods_agreed
+    | _ => false)
+theorem fair_work_s85_form_truth_table_row_count : fair_work_s85_form_truth_table.length = 4 := by simp [fair_work_s85_form_truth_table, booleanAssignments_length]
+theorem fair_work_s85_form_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s85_form_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s85_form_truth_table_true_count : booleanTrueCount fair_work_s85_form_truth_table = 3 := by decide
+theorem fair_work_s85_form_truth_table_false_count : booleanFalseCount fair_work_s85_form_truth_table = 1 := by decide
+
+def fair_work_s85_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [as_soon_as_practicable, period_or_expected_period_given] =>
+        fair_work_s85_notice as_soon_as_practicable period_or_expected_period_given
+    | _ => false)
+theorem fair_work_s85_notice_truth_table_row_count : fair_work_s85_notice_truth_table.length = 4 := by simp [fair_work_s85_notice_truth_table, booleanAssignments_length]
+theorem fair_work_s85_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s85_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s85_notice_truth_table_true_count : booleanTrueCount fair_work_s85_notice_truth_table = 1 := by decide
+theorem fair_work_s85_notice_truth_table_false_count : booleanFalseCount fair_work_s85_notice_truth_table = 3 := by decide
+
+def fair_work_s85_evidence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_given, employer_requires, evidence_satisfactory] =>
+        fair_work_s85_evidence notice_given employer_requires evidence_satisfactory
+    | _ => false)
+theorem fair_work_s85_evidence_truth_table_row_count : fair_work_s85_evidence_truth_table.length = 8 := by simp [fair_work_s85_evidence_truth_table, booleanAssignments_length]
+theorem fair_work_s85_evidence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s85_evidence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s85_evidence_truth_table_true_count : booleanTrueCount fair_work_s85_evidence_truth_table = 3 := by decide
+theorem fair_work_s85_evidence_truth_table_false_count : booleanFalseCount fair_work_s85_evidence_truth_table = 5 := by decide
+
+def fair_work_s85_compliance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_complied, evidence_complied, child_meets_68] =>
+        fair_work_s85_compliance notice_complied evidence_complied child_meets_68
+    | _ => false)
+theorem fair_work_s85_compliance_truth_table_row_count : fair_work_s85_compliance_truth_table.length = 8 := by simp [fair_work_s85_compliance_truth_table, booleanAssignments_length]
+theorem fair_work_s85_compliance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s85_compliance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s85_compliance_truth_table_true_count : booleanTrueCount fair_work_s85_compliance_truth_table = 1 := by decide
+theorem fair_work_s85_compliance_truth_table_false_count : booleanFalseCount fair_work_s85_compliance_truth_table = 7 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

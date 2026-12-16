@@ -1,0 +1,513 @@
+{
+  "method": "Source-bound comparisons with explicit input interpretations.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-80-1.json",
+      "candidate_sha256": "0ca308440b7037664462172cbd4b528d51b409dd2afbb016c4ae4674ed914f67",
+      "reviewed_rules": {
+        "fair_work_s80_reason": "76901121510e5088755b895e3a9605a31eabd3bc3c99c137cbe32a18de1c470b"
+      },
+      "reference_formula": {
+        "var": "fair_work_s80_reason"
+      },
+      "reference_variables": [
+        "fair_work_s80_reason"
+      ],
+      "findings": "The draft covers only the pregnancy-illness route and does not require unfitness for work.",
+      "assumptions": "The candidate input describes pregnancy with a related illness, independently of fitness.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "pregnant_with_illness": true
+          },
+          "reviewed_inputs": {
+            "not_fit": false,
+            "pregnant_with_related_illness_causing_unfitness": true,
+            "qualifying_pregnancy_end_causing_unfitness": false,
+            "not_stillborn": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "pregnant_with_illness": true
+          },
+          "reviewed_inputs": {
+            "not_fit": true,
+            "pregnant_with_related_illness_causing_unfitness": true,
+            "qualifying_pregnancy_end_causing_unfitness": false,
+            "not_stillborn": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "pregnant_with_illness": false
+          },
+          "reviewed_inputs": {
+            "not_fit": true,
+            "pregnant_with_related_illness_causing_unfitness": false,
+            "qualifying_pregnancy_end_causing_unfitness": true,
+            "not_stillborn": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-80-3-period.json",
+      "candidate_sha256": "93b2dd821c0078c6e4ead8ebae23d31418c7ea6eca249b6440785ddc251b6df1",
+      "reviewed_rules": {
+        "fair_work_s80_notice": "84d9b83636b2ea04d80ec7f5b244799e03434d1d8a70e9c45ca193096b059001"
+      },
+      "reference_formula": {
+        "var": "fair_work_s80_notice"
+      },
+      "reference_variables": [
+        "fair_work_s80_notice"
+      ],
+      "findings": "The draft omits the as-soon-as-practicable requirement.",
+      "assumptions": "Notice may be given after leave starts when that is as soon as practicable.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_advises_period": true
+          },
+          "reviewed_inputs": {
+            "notice_as_soon_as_practicable": false,
+            "period_or_expected_period_given": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "notice_advises_period": true
+          },
+          "reviewed_inputs": {
+            "notice_as_soon_as_practicable": true,
+            "period_or_expected_period_given": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-81-1.json",
+      "candidate_sha256": "acfe893b25b32ea459da165bba23c879143293444c3c44c875417bca9ac614fe",
+      "reviewed_rules": {
+        "fair_work_s81_scope": "d204d3c1ea3804f8b662835260d7e175890accf1790b26003947daaf78e2592c"
+      },
+      "reference_formula": {
+        "var": "fair_work_s81_scope"
+      },
+      "reference_variables": [
+        "fair_work_s81_scope"
+      ],
+      "findings": "The draft does not explicitly require the employee to be pregnant. Illness must arise from pregnancy.",
+      "assumptions": "The illness input is read as pregnancy-related. Evidence includes the stated risk period.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "evidence_provided": true,
+            "reasonable_person_satisfied": true,
+            "employee_fit_for_work": true,
+            "inadvisable_to_continue": true,
+            "risk_period_defined": true,
+            "cause_is_illness": true,
+            "cause_is_pregnancy_risk": false,
+            "cause_is_hazards": false
+          },
+          "reviewed_inputs": {
+            "pregnant": false,
+            "evidence_reasonable": true,
+            "fit_for_work": true,
+            "inadvisable_present_position": true,
+            "pregnancy_risk_or_position_hazard": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "evidence_provided": true,
+            "reasonable_person_satisfied": true,
+            "employee_fit_for_work": true,
+            "inadvisable_to_continue": true,
+            "risk_period_defined": true,
+            "cause_is_illness": true,
+            "cause_is_pregnancy_risk": false,
+            "cause_is_hazards": false
+          },
+          "reviewed_inputs": {
+            "pregnant": true,
+            "evidence_reasonable": true,
+            "fit_for_work": true,
+            "inadvisable_present_position": true,
+            "pregnancy_risk_or_position_hazard": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-81-3.json",
+      "candidate_sha256": "bef4cddfbbbf6c19f9250c12649e9c50102a8b0e202d084a6dbee3be1a72fde4",
+      "reviewed_rules": {
+        "fair_work_s81_appropriate_job": "3519ab4c25b854d7fec8b00e93321577a5bd2de907dfe4ed9d93b0a7c03f63e4"
+      },
+      "reference_formula": {
+        "var": "fair_work_s81_appropriate_job"
+      },
+      "reference_variables": [
+        "fair_work_s81_appropriate_job"
+      ],
+      "findings": "The draft checks hours but omits that the job must be safe.",
+      "assumptions": "The same-hours and agreed-hours inputs describe the proposed job.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "same_ordinary_hours_as_present_position": true,
+            "different_ordinary_hours_agreed_by_employee": false
+          },
+          "reviewed_inputs": {
+            "safe_job": false,
+            "same_ordinary_hours": true,
+            "different_hours_agreed": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "same_ordinary_hours_as_present_position": true,
+            "different_ordinary_hours_agreed_by_employee": false
+          },
+          "reviewed_inputs": {
+            "safe_job": true,
+            "same_ordinary_hours": true,
+            "different_hours_agreed": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-81a-1.json",
+      "candidate_sha256": "d73445c0ef44753330afabb9abd2503be2c09f05d5bef3b61f58acd54c8e7b3b",
+      "reviewed_rules": {
+        "fair_work_s81a_entitlement": "762d0464f0c27421de8c3b4877fad4e59b8923cbf01b3f3b3f0b460c2311271b"
+      },
+      "reference_formula": {
+        "var": "fair_work_s81a_entitlement"
+      },
+      "reference_variables": [
+        "fair_work_s81a_entitlement"
+      ],
+      "findings": "The conjunction matches the conditions.",
+      "assumptions": "The notice and evidence input refers to section 74 for taking unpaid parental leave.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "section_81_applies_to_pregnant_employee": true,
+            "no_appropriate_safe_job_available": true,
+            "entitled_to_unpaid_parental_leave": true,
+            "complied_with_notice_and_evidence_requirements": true
+          },
+          "reviewed_inputs": {
+            "section_81_applies": true,
+            "no_appropriate_safe_job": true,
+            "entitled_unpaid_parental": true,
+            "section_74_complied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "section_81_applies_to_pregnant_employee": true,
+            "no_appropriate_safe_job_available": true,
+            "entitled_to_unpaid_parental_leave": true,
+            "complied_with_notice_and_evidence_requirements": false
+          },
+          "reviewed_inputs": {
+            "section_81_applies": true,
+            "no_appropriate_safe_job": true,
+            "entitled_unpaid_parental": true,
+            "section_74_complied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-82-2.json",
+      "candidate_sha256": "a50846bf7eabae4d495ff0abc13da07d9d365468c0dd721e1b3d5d1b50ebf126",
+      "reviewed_rules": {
+        "fair_work_s82_require_unpaid": "647157bee516107deb08ce8198044fbea23c16556a42533d5d4bad16764f240b"
+      },
+      "reference_formula": {
+        "var": "fair_work_s82_require_unpaid"
+      },
+      "reference_variables": [
+        "fair_work_s82_require_unpaid"
+      ],
+      "findings": "The draft matches the two alternative routes when the request is within scope and the unfit certificate is timely.",
+      "assumptions": "The employer requested a certificate under subsection 1. The unfit input refers to a certificate given within seven days.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "certificate_not_given_within_7_days": true,
+            "certificate_states_not_fit_for_work": false
+          },
+          "reviewed_inputs": {
+            "request_within_scope": true,
+            "no_timely_certificate": true,
+            "timely_unfit_certificate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "certificate_not_given_within_7_days": false,
+            "certificate_states_not_fit_for_work": true
+          },
+          "reviewed_inputs": {
+            "request_within_scope": true,
+            "no_timely_certificate": false,
+            "timely_unfit_certificate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "certificate_not_given_within_7_days": false,
+            "certificate_states_not_fit_for_work": false
+          },
+          "reviewed_inputs": {
+            "request_within_scope": true,
+            "no_timely_certificate": false,
+            "timely_unfit_certificate": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-82a-1-evidence.json",
+      "candidate_sha256": "4dbfc9b6a528fd8ef57cd656b3a1cd0dc836368475ca41ff36ca68755990eeb5",
+      "reviewed_rules": {
+        "fair_work_s82a_entitlement": "5dc81df919897c391f37b100269fecde44097f46ecf941e8992764aee30fdeac"
+      },
+      "reference_formula": {
+        "var": "fair_work_s82a_entitlement"
+      },
+      "reference_variables": [
+        "fair_work_s82a_entitlement"
+      ],
+      "findings": "The draft identifies evidence given and required but does not test the other entitlement conditions or evidence sufficiency.",
+      "assumptions": "Section 81 applies, no appropriate job exists and the employee is not entitled to unpaid parental leave. Evidence is required.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "evidence_given": false
+          },
+          "reviewed_inputs": {
+            "section_81_applies": true,
+            "no_appropriate_safe_job": true,
+            "not_entitled_unpaid_parental": true,
+            "employer_does_not_require_evidence": false,
+            "pregnancy_evidence_satisfactory": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "evidence_given": true
+          },
+          "reviewed_inputs": {
+            "section_81_applies": true,
+            "no_appropriate_safe_job": true,
+            "not_entitled_unpaid_parental": true,
+            "employer_does_not_require_evidence": false,
+            "pregnancy_evidence_satisfactory": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "evidence_given": true
+          },
+          "reviewed_inputs": {
+            "section_81_applies": true,
+            "no_appropriate_safe_job": true,
+            "not_entitled_unpaid_parental": true,
+            "employer_does_not_require_evidence": false,
+            "pregnancy_evidence_satisfactory": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-83.json",
+      "candidate_sha256": "fc4aa0efcffb50d248df14dca8f4cef461fc2338bb43e47203a5789557c81f5a",
+      "reviewed_rules": {
+        "fair_work_s83_consultation_duty": "7ba70f3f52cf939645b7af44ecd0ddae7d8f20e60b49cca7049f933fb38fbf6e"
+      },
+      "reference_formula": {
+        "var": "fair_work_s83_consultation_duty"
+      },
+      "reference_variables": [
+        "fair_work_s83_consultation_duty"
+      ],
+      "findings": "The draft does not exclude flexible unpaid parental leave.",
+      "assumptions": "The decision significantly affects the status, pay or location of the pre-leave position.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "employee_taking_unpaid_parental_leave": true,
+            "employer_decision_significant_effect": true
+          },
+          "reviewed_inputs": {
+            "on_nonflexible_unpaid_leave": true,
+            "decision_significantly_affects_status_pay_location": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "employee_taking_unpaid_parental_leave": true,
+            "employer_decision_significant_effect": true
+          },
+          "reviewed_inputs": {
+            "on_nonflexible_unpaid_leave": false,
+            "decision_significantly_affects_status_pay_location": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-84.json",
+      "candidate_sha256": "8014c77213c380201809cfcee63e9c3808339f4cb677365353f4d05867b48003",
+      "reviewed_rules": {
+        "fair_work_s84_return_alternative": "543161d421caa068949a23872fb6dc352177c21996d2f30a5c3f458ba82eac74"
+      },
+      "reference_formula": {
+        "var": "fair_work_s84_return_alternative"
+      },
+      "reference_variables": [
+        "fair_work_s84_return_alternative"
+      ],
+      "findings": "The draft omits the requirement that the original position no longer exists. Nearest status and pay is a combined finding.",
+      "assumptions": "The leave has ended. The candidate\u2019s two nearest inputs are read as the combined nearest-status-and-pay finding.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "position_available": true,
+            "employee_qualified": true,
+            "employee_suited": true,
+            "nearest_in_status": true,
+            "nearest_in_pay": true
+          },
+          "reviewed_inputs": {
+            "original_no_longer_exists": false,
+            "available": true,
+            "qualified": true,
+            "suited": true,
+            "nearest_status_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "position_available": true,
+            "employee_qualified": true,
+            "employee_suited": true,
+            "nearest_in_status": true,
+            "nearest_in_pay": true
+          },
+          "reviewed_inputs": {
+            "original_no_longer_exists": true,
+            "available": true,
+            "qualified": true,
+            "suited": true,
+            "nearest_status_pay": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/safe_jobs/fair-work-85-2.json",
+      "candidate_sha256": "b52c750b08bbb451edb53f76e197db86c32d120f65f308f34ec012e2cefde032",
+      "reviewed_rules": {
+        "fair_work_s85_other_leave_bar": "c9eba0aa4730abcdfebe155a2955992265dc74cc5188d89fea38fb93088eeff9"
+      },
+      "reference_formula": {
+        "var": "fair_work_s85_other_leave_bar"
+      },
+      "reference_variables": [
+        "fair_work_s85_other_leave_bar"
+      ],
+      "findings": "The draft matches the two conditions for the other-leave bar.",
+      "assumptions": "The employee otherwise seeks qualifying pre-adoption leave.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "could_take_other_form_of_leave": true,
+            "employer_directed_to_take_other_form_of_leave": true
+          },
+          "reviewed_inputs": {
+            "other_leave_available": true,
+            "employer_directs_other_leave": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "could_take_other_form_of_leave": true,
+            "employer_directed_to_take_other_form_of_leave": false
+          },
+          "reviewed_inputs": {
+            "other_leave_available": true,
+            "employer_directs_other_leave": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "could_take_other_form_of_leave": false,
+            "employer_directed_to_take_other_form_of_leave": true
+          },
+          "reviewed_inputs": {
+            "other_leave_available": false,
+            "employer_directs_other_leave": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ]
+}

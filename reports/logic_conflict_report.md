@@ -1,24 +1,31 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the Fair Work sections 62–79A review
+**Prepared:** 16 December 2026, after the Fair Work sections 62–85 review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,411 source-reviewed
-Commonwealth rule records across 353 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,444 source-reviewed
+Commonwealth rule records across 361 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,294 Boolean truth tables. Lean's kernel checks 1,293
-exhaustive tables over 72,476 rows. The 15-input Migration Act section 46
+The generator checks 1,323 Boolean truth tables. Lean's kernel checks 1,322
+exhaustive tables over 72,714 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 14,515 public theorem declarations were audited.
-Together the tables cover 105,244 assignments. Each table has at least one
+The build passed and 14,799 public theorem declarations were audited.
+Together the tables cover 105,482 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+Sections 80–85 check special leave, safe-job transfer, pay routes,
+consultation, return and pre-adoption conditions. Composed tests distinguish
+paid and unpaid no-safe-job leave and test service, notice and duration
+boundaries. No conflict was found in the tested combinations. Medical and
+employment findings remain inputs. The [draft comparisons](safe_jobs_candidate_comparisons.json)
+identify omitted conditions in local proposals.
+
 Sections 78–79A check return notices, hospital work periods and
 keeping-in-touch days. Boundary tests cover the return dates, earliest
 hospital end, consent, waiting periods and separate day counts. No conflict

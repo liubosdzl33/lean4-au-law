@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:55:16.307243+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "80",
+  "provision_key": "v3:b5ea52a1718eb57824445f8c754148e70351fe0c4f4cecb04e128b57306950f3",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 80 Unpaid special parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "b2f35737f2cce4260d4c759033e54eba0bf0667dcea0e3398ad2ac18afcdfdbc",
+  "focus": "1",
+  "focus_span": {
+    "start": 78,
+    "end": 937,
+    "sha256": "4ce79d8922ceba9d98853a39ac74d3338c6bcb863bed08b1769d9a68bd6a17ea"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employee meets the special parental leave reason condition.",
+  "usage": {
+    "elapsed_ms": 1372.4,
+    "prompt_tokens": 516,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 125,
+    "load_duration_ns": 125208164
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2001.31,
+        "prompt_tokens": 499,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 171,
+        "load_duration_ns": 134973540
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1372.4,
+        "prompt_tokens": 516,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 125,
+        "load_duration_ns": 125208164
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "special_parental_leave_condition",
+    "meaning": "true means the employee is not fit for work during the period because the employee is pregnant and has a pregnancy-related illness",
+    "inputs": [
+      "pregnant_with_illness"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "pregnant_with_illness",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition does not account for other possible reasons for being unfit for work",
+      "does not model the alternative of taking paid personal/carer’s leave",
+      "does not model the stillbirth exception"
+    ]
+  },
+  "formula": {
+    "var": "pregnant_with_illness"
+  },
+  "evidence_span": {
+    "start": 78,
+    "end": 214,
+    "sha256": "0a2b3c37fd2cdb2f79b489ff02cb7f6f05d5319684f9f868f2fa5c5559976d85"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

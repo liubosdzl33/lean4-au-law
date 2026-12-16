@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:55:33.804629+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "81",
+  "provision_key": "v3:c08ad47cdcc1a59c2e715b2559a05d0cb1f216607c536acfc54e383b4ae0c30b",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81 Transfer to a safe job",
+  "extractor_version": 5,
+  "provision_sha256": "8dbb67536dda3c4b330e4a084bc2d2b10761d41d805de3b028ec60b70d526366",
+  "focus": "3",
+  "focus_span": {
+    "start": 947,
+    "end": 1142,
+    "sha256": "df9b6afd7225bf4225502ce6b212bbe3cccf10c3bc1ec50a0cba5a6c77df1742"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the proposed job is an appropriate safe job.",
+  "usage": {
+    "elapsed_ms": 2511.77,
+    "prompt_tokens": 320,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 208,
+    "load_duration_ns": 289923925
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2511.77,
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 208,
+        "load_duration_ns": 289923925
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_appropriate_safe_job",
+    "meaning": "true means the job meets the criteria of being a safe job as defined in subsection 3 of section 81.",
+    "inputs": [
+      "same_ordinary_hours_as_present_position",
+      "different_ordinary_hours_agreed_by_employee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "same_ordinary_hours_as_present_position",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "different_ordinary_hours_agreed_by_employee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'safe job' beyond the hours criteria",
+      "does not model the requirement that the job must be 'safe' as per the Act",
+      "does not model the context of 'transfer to a safe job' under section 81"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "same_ordinary_hours_as_present_position"
+      },
+      {
+        "var": "different_ordinary_hours_agreed_by_employee"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 947,
+    "end": 998,
+    "sha256": "a0db929f3e14f46f4df7e1ba29d7222e5047975c995454847a9a7301495a99d5"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

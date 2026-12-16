@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:55:41.997337+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "81A",
+  "provision_key": "v3:8e4f502360ccb93163921d02ca4614c3f9d2c84b78f2a4862cb15ad67d6b46d6",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 81A Paid no safe job leave",
+  "extractor_version": 5,
+  "provision_sha256": "ff933b1ba756d4b3e73bfd37cc6eec7eb5b1b603ffe351f3cd902fdaf6746350",
+  "focus": "1",
+  "focus_span": {
+    "start": 27,
+    "end": 389,
+    "sha256": "8aca7c65c92664eae2ec31f2047d0de1812c8561b8ab4d6360b326c1f61a8793"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employee is entitled to paid no safe job leave.",
+  "usage": {
+    "elapsed_ms": 2736.54,
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 252,
+    "load_duration_ns": 247276193
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3198.96,
+        "prompt_tokens": 365,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 289,
+        "load_duration_ns": 275262079
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2736.54,
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 252,
+        "load_duration_ns": 247276193
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "entitled_to_paid_no_safe_job_leave",
+    "meaning": "true means the employee is entitled to paid no safe job leave for the risk period",
+    "inputs": [
+      "section_81_applies_to_pregnant_employee",
+      "no_appropriate_safe_job_available",
+      "entitled_to_unpaid_parental_leave",
+      "complied_with_notice_and_evidence_requirements"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "section_81_applies_to_pregnant_employee",
+          "value": true
+        },
+        {
+          "input": "no_appropriate_safe_job_available",
+          "value": true
+        },
+        {
+          "input": "entitled_to_unpaid_parental_leave",
+          "value": true
+        },
+        {
+          "input": "complied_with_notice_and_evidence_requirements",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the definition of 'appropriate safe job'",
+      "does not model the definition of 'risk period'",
+      "does not model the conditions under which section 81 applies",
+      "does not model the notice and evidence requirements of section 74"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "section_81_applies_to_pregnant_employee"
+      },
+      {
+        "var": "no_appropriate_safe_job_available"
+      },
+      {
+        "var": "entitled_to_unpaid_parental_leave"
+      },
+      {
+        "var": "complied_with_notice_and_evidence_requirements"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 312,
+    "end": 388,
+    "sha256": "4a108bb13b236d43d37238eb7744d50fbf64777626c4b06e306f4773a9f7344e"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,182 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501A",
+  "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+  "provision_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501A": {
+      "start": 0,
+      "end": 2677,
+      "sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba"
+    },
+    "501A(1)": {
+      "start": 125,
+      "end": 721,
+      "sha256": "39c4a09382a62e443f51611bdd77bffccba8e51c430af5173f4e93cf0d0c939e"
+    },
+    "501A(2)": {
+      "start": 721,
+      "end": 1236,
+      "sha256": "e59bf9ccaa318fb3c9350c188174d68f04c70d2de2a18a60d7d1cd1b8eff5218"
+    },
+    "501A(3)": {
+      "start": 1236,
+      "end": 1609,
+      "sha256": "f2564c9ee8b680caf66d4f295e3aec655697e369579ff9b64df5f9b32d5eef31"
+    },
+    "501A(4)": {
+      "start": 1609,
+      "end": 1769,
+      "sha256": "7831c06f898570620e12460d096aa2719a561ff286cc4d1c9065b7ff859159bb"
+    },
+    "501A(6)": {
+      "start": 2153,
+      "end": 2432,
+      "sha256": "4e56247a9ddfc8526f8708b21708801841401b1aa0b051308474eb3aa19430ac"
+    },
+    "501A(7)": {
+      "start": 2432,
+      "end": 2677,
+      "sha256": "ee02e58e6377373d59a7c54fef8560341d946fbb68bf08e938154fe394cbf550"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_501a_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "delegateOrArt",
+        "decisionNotToRefuseOrCancelUnder501"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "delegateOrArt"
+          },
+          {
+            "var": "decisionNotToRefuseOrCancelUnder501"
+          }
+        ]
+      },
+      "review_note": "The section applies to the specified non-adverse decision of a delegate or the ART.",
+      "passage_ids": [
+        "501A(1)"
+      ]
+    },
+    {
+      "id": "migration_501a_substitute",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "originalWithin501A",
+        "reasonableSuspicion",
+        "personNotSatisfyMinister",
+        "nationalInterestSatisfied",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalWithin501A"
+          },
+          {
+            "var": "reasonableSuspicion"
+          },
+          {
+            "var": "personNotSatisfyMinister"
+          },
+          {
+            "var": "nationalInterestSatisfied"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "review_note": "The Minister personally may substitute the specified refusal or cancellation on these findings.",
+      "passage_ids": [
+        "501A(2)"
+      ]
+    },
+    {
+      "id": "migration_501a_alternative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "originalWithin501A",
+        "reasonableSuspicion",
+        "nationalInterestSatisfied",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalWithin501A"
+          },
+          {
+            "var": "reasonableSuspicion"
+          },
+          {
+            "var": "nationalInterestSatisfied"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "review_note": "The alternative personal power requires reasonable suspicion and national-interest satisfaction.",
+      "passage_ids": [
+        "501A(3)"
+      ]
+    },
+    {
+      "id": "migration_501a_procedure_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "decisionUnder501A3"
+      ],
+      "formula": {
+        "var": "decisionUnder501A3"
+      },
+      "review_note": "The specified natural-justice rules and procedural code do not apply to a subsection (3) decision.",
+      "passage_ids": [
+        "501A(4)"
+      ]
+    },
+    {
+      "id": "migration_501a_no_consider_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "originalWithin501A"
+      ],
+      "formula": {
+        "var": "originalWithin501A"
+      },
+      "review_note": "The Minister has no duty to consider exercising the subsection (2) or (3) power.",
+      "passage_ids": [
+        "501A(6)"
+      ]
+    },
+    {
+      "id": "migration_501a_part5_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "decisionUnder501A2Or3"
+      ],
+      "formula": {
+        "var": "decisionUnder501A2Or3"
+      },
+      "review_note": "The decision is not reviewable by application under Part 5.",
+      "passage_ids": [
+        "501A(7)"
+      ]
+    }
+  ]
+}

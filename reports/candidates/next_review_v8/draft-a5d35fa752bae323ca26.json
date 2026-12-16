@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:44:15.357308+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "3",
+  "provision_key": "v3:8219fda7eddbcb378318014803c9bfafcaf14f299ad0e56c58dbff67bb0719a2",
+  "locator": "Part 1 — Preliminary / section 3 Repeal and savings",
+  "extractor_version": 5,
+  "provision_sha256": "231376c3ed2b8ad1b92dc2a7ff2a3f7d5cfbe7ea3f3bd3cfc3fa0ef5acf5e258",
+  "focus": "1",
+  "focus_span": {
+    "start": 21,
+    "end": 86,
+    "sha256": "ec9c841f02ed1d356057ceac7398fcc3116714ba65afca79dd3b3327794907f9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_a5d35fa752bae323ca26.",
+  "usage": {
+    "elapsed_ms": 1648.65,
+    "prompt_sha256": "570934a47d6c8d7a14d63fa857ca4687280fefce99e24e31ea6c4ad11a669026",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 297,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 144,
+    "load_duration_ns": 176093588
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1648.65,
+        "prompt_sha256": "570934a47d6c8d7a14d63fa857ca4687280fefce99e24e31ea6c4ad11a669026",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 297,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 176093588
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_a5d35fa752bae323ca26",
+    "meaning": "true means the Acts specified in the Schedule to this Act are repealed",
+    "inputs": [
+      "schedule_act_repealed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "schedule_act_repealed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model which Acts are specified in the Schedule",
+      "does not model the content of the Schedule",
+      "does not model the effect of repeal on other laws"
+    ]
+  },
+  "formula": {
+    "var": "schedule_act_repealed"
+  },
+  "evidence_span": {
+    "start": 21,
+    "end": 85,
+    "sha256": "c2b92318c5ef1a39b6bafdb7e5dcc2c8a6e273fff8d87f7cfe2fcf071b886c93"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

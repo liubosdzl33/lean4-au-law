@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:42:50.567888+00:00",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "provision": "35",
+  "provision_key": "v3:3cb5a727ff86219e820de7f25989951a06380185a6863fd939772e5bd9c6a906",
+  "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports",
+  "extractor_version": 5,
+  "provision_sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0",
+  "focus": "1",
+  "focus_span": {
+    "start": 84,
+    "end": 863,
+    "sha256": "0265004f18aff7872d4c25e5116a51962de4e05fa44a966fc96beeebc19ecf7d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0b51a226faa9d46184a2.",
+  "usage": {
+    "elapsed_ms": 2732.17,
+    "prompt_sha256": "eb081e0a7c6b12cd4b09da3c8345d4262e5d0c9bd8c6ba03a04d4df2d212a7a7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 471,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 251,
+    "load_duration_ns": 134014669
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2732.17,
+        "prompt_sha256": "eb081e0a7c6b12cd4b09da3c8345d4262e5d0c9bd8c6ba03a04d4df2d212a7a7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 471,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 251,
+        "load_duration_ns": 134014669
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_0b51a226faa9d46184a2",
+    "meaning": "true means the National Disability Insurance Scheme rules may make provision in connection with the funding or provision of reasonable and necessary supports or general supports",
+    "inputs": [
+      "rules_may_make_provision",
+      "funding_or_provision",
+      "reasonable_and_necessary_supports",
+      "general_supports"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "rules_may_make_provision",
+          "value": true
+        },
+        {
+          "input": "funding_or_provision",
+          "value": true
+        },
+        {
+          "input": "reasonable_and_necessary_supports",
+          "value": true
+        },
+        {
+          "input": "general_supports",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific methods or criteria in (a) are not modeled",
+      "the exclusion of supports in (b) are not modeled",
+      "the prescription for participants in (c) are not modeled",
+      "the application of the CEO's regard is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "rules_may_make_provision"
+      },
+      {
+        "var": "funding_or_provision"
+      },
+      {
+        "var": "reasonable_and_necessary_supports"
+      },
+      {
+        "var": "general_supports"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 84,
+    "end": 297,
+    "sha256": "51ac08879f0771f06ccf9eec9368ce4abee47d398f99b1b8bc359df4e393b516"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

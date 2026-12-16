@@ -11296,6 +11296,524 @@
       },
       "expect": "disjoint",
       "interpretation": "Inclusion requires the employment or service connection."
+    },
+    {
+      "id": "interpretation-plans-extrinsic-assistance",
+      "variables": [
+        "ambiguous",
+        "materialCanAssist",
+        "obscure"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "interpret_extrinsic_ambiguous",
+          "inputs": {
+            "materialCanAssist": {
+              "var": "materialCanAssist"
+            },
+            "ambiguous": {
+              "var": "ambiguous"
+            },
+            "obscure": {
+              "var": "obscure"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "materialCanAssist"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Extrinsic material must be capable of assisting ascertainment of meaning."
+    },
+    {
+      "id": "interpretation-plans-extrinsic-ambiguity",
+      "variables": [
+        "ambiguous",
+        "materialCanAssist",
+        "obscure"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "interpret_extrinsic_ambiguous",
+          "inputs": {
+            "materialCanAssist": {
+              "var": "materialCanAssist"
+            },
+            "ambiguous": {
+              "var": "ambiguous"
+            },
+            "obscure": {
+              "var": "obscure"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "ambiguous"
+            }
+          },
+          {
+            "not": {
+              "var": "obscure"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The ambiguity pathway requires ambiguity or obscurity."
+    },
+    {
+      "id": "interpretation-plans-extrinsic-absurd",
+      "variables": [
+        "materialCanAssist",
+        "ordinaryMeaningManifestlyAbsurdOrUnreasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "interpret_extrinsic_absurd",
+          "inputs": {
+            "materialCanAssist": {
+              "var": "materialCanAssist"
+            },
+            "ordinaryMeaningManifestlyAbsurdOrUnreasonable": {
+              "var": "ordinaryMeaningManifestlyAbsurdOrUnreasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ordinaryMeaningManifestlyAbsurdOrUnreasonable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The absurdity pathway requires the specified ordinary-meaning result."
+    },
+    {
+      "id": "interpretation-plans-substitution-personal",
+      "variables": [
+        "ministerPersonally",
+        "nationalInterestSatisfied",
+        "originalWithin501A",
+        "personNotSatisfyMinister",
+        "reasonableSuspicion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_501a_substitute",
+          "inputs": {
+            "originalWithin501A": {
+              "var": "originalWithin501A"
+            },
+            "reasonableSuspicion": {
+              "var": "reasonableSuspicion"
+            },
+            "personNotSatisfyMinister": {
+              "var": "personNotSatisfyMinister"
+            },
+            "nationalInterestSatisfied": {
+              "var": "nationalInterestSatisfied"
+            },
+            "ministerPersonally": {
+              "var": "ministerPersonally"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ministerPersonally"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The substitution power is personal to the Minister."
+    },
+    {
+      "id": "interpretation-plans-substitution-national",
+      "variables": [
+        "ministerPersonally",
+        "nationalInterestSatisfied",
+        "originalWithin501A",
+        "reasonableSuspicion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_501a_alternative",
+          "inputs": {
+            "originalWithin501A": {
+              "var": "originalWithin501A"
+            },
+            "reasonableSuspicion": {
+              "var": "reasonableSuspicion"
+            },
+            "nationalInterestSatisfied": {
+              "var": "nationalInterestSatisfied"
+            },
+            "ministerPersonally": {
+              "var": "ministerPersonally"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "nationalInterestSatisfied"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The alternative substitution requires national-interest satisfaction."
+    },
+    {
+      "id": "interpretation-plans-substitution-overlap",
+      "variables": [
+        "ministerPersonally",
+        "nationalInterestSatisfied",
+        "originalWithin501A",
+        "personNotSatisfyMinister",
+        "reasonableSuspicion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_501a_substitute",
+          "inputs": {
+            "originalWithin501A": {
+              "var": "originalWithin501A"
+            },
+            "reasonableSuspicion": {
+              "var": "reasonableSuspicion"
+            },
+            "personNotSatisfyMinister": {
+              "var": "personNotSatisfyMinister"
+            },
+            "nationalInterestSatisfied": {
+              "var": "nationalInterestSatisfied"
+            },
+            "ministerPersonally": {
+              "var": "ministerPersonally"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_501a_alternative",
+          "inputs": {
+            "originalWithin501A": {
+              "var": "originalWithin501A"
+            },
+            "reasonableSuspicion": {
+              "var": "reasonableSuspicion"
+            },
+            "nationalInterestSatisfied": {
+              "var": "nationalInterestSatisfied"
+            },
+            "ministerPersonally": {
+              "var": "ministerPersonally"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The factual predicates for the two powers can overlap; their procedural provisions differ."
+    },
+    {
+      "id": "interpretation-plans-adverse-substitution",
+      "variables": [
+        "adverseDelegateDecisionUnder501",
+        "ministerPersonally",
+        "nationalInterestSatisfied",
+        "personNotSatisfyMinister",
+        "reasonableSuspicion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_501b_substitute",
+          "inputs": {
+            "adverseDelegateDecisionUnder501": {
+              "var": "adverseDelegateDecisionUnder501"
+            },
+            "reasonableSuspicion": {
+              "var": "reasonableSuspicion"
+            },
+            "personNotSatisfyMinister": {
+              "var": "personNotSatisfyMinister"
+            },
+            "nationalInterestSatisfied": {
+              "var": "nationalInterestSatisfied"
+            },
+            "ministerPersonally": {
+              "var": "ministerPersonally"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "adverseDelegateDecisionUnder501"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 501B requires the specified adverse delegate decision."
+    },
+    {
+      "id": "interpretation-plans-revocation-representations",
+      "variables": [
+        "ministerSatisfied",
+        "otherReasonToRevoke",
+        "passesCharacterTest",
+        "representationsInAccordance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_501ca_revocation",
+          "inputs": {
+            "representationsInAccordance": {
+              "var": "representationsInAccordance"
+            },
+            "passesCharacterTest": {
+              "var": "passesCharacterTest"
+            },
+            "otherReasonToRevoke": {
+              "var": "otherReasonToRevoke"
+            },
+            "ministerSatisfied": {
+              "var": "ministerSatisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "representationsInAccordance"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Revocation requires representations in accordance with the invitation."
+    },
+    {
+      "id": "interpretation-plans-revocation-alternative",
+      "variables": [
+        "ministerSatisfied",
+        "otherReasonToRevoke",
+        "passesCharacterTest",
+        "representationsInAccordance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_501ca_revocation",
+          "inputs": {
+            "representationsInAccordance": {
+              "var": "representationsInAccordance"
+            },
+            "passesCharacterTest": {
+              "var": "passesCharacterTest"
+            },
+            "otherReasonToRevoke": {
+              "var": "otherReasonToRevoke"
+            },
+            "ministerSatisfied": {
+              "var": "ministerSatisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "passesCharacterTest"
+            }
+          },
+          {
+            "not": {
+              "var": "otherReasonToRevoke"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The Minister must be satisfied of at least one specified revocation basis."
+    },
+    {
+      "id": "interpretation-plans-ndis-plan-class",
+      "variables": [
+        "determinationInForce",
+        "groupSpecified",
+        "oldFrameworkPlan",
+        "planInClass"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ndis_reduction_scope",
+          "inputs": {
+            "determinationInForce": {
+              "var": "determinationInForce"
+            },
+            "oldFrameworkPlan": {
+              "var": "oldFrameworkPlan"
+            },
+            "planInClass": {
+              "var": "planInClass"
+            },
+            "groupSpecified": {
+              "var": "groupSpecified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "planInClass"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The plan must fall within the specified class."
+    },
+    {
+      "id": "interpretation-plans-ndis-excluded-subclass",
+      "variables": [
+        "excludedSubgroupSpecified",
+        "planInSubclass",
+        "subclassSpecified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ndis_excluded_subgroup",
+          "inputs": {
+            "excludedSubgroupSpecified": {
+              "var": "excludedSubgroupSpecified"
+            },
+            "subclassSpecified": {
+              "var": "subclassSpecified"
+            },
+            "planInSubclass": {
+              "var": "planInSubclass"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "subclassSpecified"
+          },
+          {
+            "not": {
+              "var": "planInSubclass"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The excluded subgroup applies only to plans in any specified subclass."
+    },
+    {
+      "id": "interpretation-plans-ndis-index-authority",
+      "variables": [
+        "madeOrVaried45C",
+        "makingIndexDetermination"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ndis_index_no_other",
+          "inputs": {
+            "makingIndexDetermination": {
+              "var": "makingIndexDetermination"
+            },
+            "madeOrVaried45C": {
+              "var": "madeOrVaried45C"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ndis_index_consider",
+          "inputs": {
+            "madeOrVaried45C": {
+              "var": "madeOrVaried45C"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prohibition on other determinations is absent when a section 45C determination is made or varied."
+    },
+    {
+      "id": "interpretation-plans-ndis-index-plan",
+      "variables": [
+        "determinationApplies",
+        "indexationDay",
+        "oldFrameworkPlan",
+        "unclaimedAmount"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ndis_index_unclaimed",
+          "inputs": {
+            "oldFrameworkPlan": {
+              "var": "oldFrameworkPlan"
+            },
+            "determinationApplies": {
+              "var": "determinationApplies"
+            },
+            "indexationDay": {
+              "var": "indexationDay"
+            },
+            "unclaimedAmount": {
+              "var": "unclaimedAmount"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "oldFrameworkPlan"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The indexation rule concerns old framework plans."
+    },
+    {
+      "id": "interpretation-plans-ndis-index-day",
+      "variables": [
+        "determinationApplies",
+        "indexationDay",
+        "oldFrameworkPlan",
+        "unclaimedAmount"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ndis_index_unclaimed",
+          "inputs": {
+            "oldFrameworkPlan": {
+              "var": "oldFrameworkPlan"
+            },
+            "determinationApplies": {
+              "var": "determinationApplies"
+            },
+            "indexationDay": {
+              "var": "indexationDay"
+            },
+            "unclaimedAmount": {
+              "var": "unclaimedAmount"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "indexationDay"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The indexation effect occurs on the indexation day."
     }
   ]
 }

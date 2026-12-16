@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:42:26.853351+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "15AD",
+  "provision_key": "v3:4a7299c30b66c78e8d577d543edba92ab82d1b023a5048a29735bd8affd5f60f",
+  "locator": "Part 5 — General interpretation rules / section 15AD Examples",
+  "extractor_version": 5,
+  "provision_sha256": "1235fec86e23ef04cb4af443b9763becfbd3c042b9883c35a5925fec8a2aed25",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 174,
+    "sha256": "1235fec86e23ef04cb4af443b9763becfbd3c042b9883c35a5925fec8a2aed25"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_80c1cf068634fc4591f3.",
+  "usage": {
+    "elapsed_ms": 1369.86,
+    "prompt_sha256": "2a1efe7fee72f20b3617f9efd3c09f4b989a60eba88b62b9f1f053e8ba8b3f06",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 339,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 125,
+    "load_duration_ns": 128711358
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1369.86,
+        "prompt_sha256": "2a1efe7fee72f20b3617f9efd3c09f4b989a60eba88b62b9f1f053e8ba8b3f06",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 339,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 125,
+        "load_duration_ns": 128711358
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_80c1cf068634fc4591f3",
+    "meaning": "the example extends the operation of the provision",
+    "inputs": [
+      "example_included"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "example_included",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the example is not exhaustive",
+      "the provision's operation may extend beyond the example"
+    ]
+  },
+  "formula": {
+    "var": "example_included"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 76,
+    "sha256": "a8c5a4f9de70e383d1ca182127108c03d1eea709cfdb5d523e0b5fb01979158c"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

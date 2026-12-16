@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:43:19.535444+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "1",
+  "provision_key": "v3:a5b6daeae122c25f178807b98020e16eb27ff1ef011f9853bcc4ce906c44bcdc",
+  "locator": "Part 1 — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "19aa6d8d890e93d3e02e6e6638e77ecb0bd1fb4f2c4557937df66b678455093d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 73,
+    "sha256": "19aa6d8d890e93d3e02e6e6638e77ecb0bd1fb4f2c4557937df66b678455093d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c687b17d2f5c34effa11.",
+  "usage": {
+    "elapsed_ms": 1825.93,
+    "prompt_sha256": "fd2391486aecb4cca6738d1eb44e041b44a58c40795446c542cbc30ab9f36639",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 307,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 142,
+    "load_duration_ns": 129638282
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1825.93,
+        "prompt_sha256": "fd2391486aecb4cca6738d1eb44e041b44a58c40795446c542cbc30ab9f36639",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 307,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 142,
+        "load_duration_ns": 129638282
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_c687b17d2f5c34effa11",
+    "meaning": "true means the Act is referred to by its full title as stated",
+    "inputs": [
+      "title_used"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "title_used",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal consequences of using the title",
+      "does not model the requirement to use the full title in official contexts",
+      "does not model the exceptions to title usage"
+    ]
+  },
+  "formula": {
+    "var": "title_used"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 73,
+    "sha256": "15470d35116565598c98b677b28d756983b2999dde05280c257bfd822a04fbd6"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

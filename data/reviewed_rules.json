@@ -105980,6 +105980,1060 @@
       "excerpt_sha256": "a287b08a4a8aa745864f0aca5daed6736ad7c1d770afc51ed0a864f25a84a1ef",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-2 Allowances and other things provided in respect of employment or services / subsection (1)"
+    },
+    {
+      "id": "interpret_extrinsic_confirm",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Extrinsic material capable of assisting may be considered to confirm the contextual and purposive ordinary meaning, subject to subsection (3).",
+      "boolean_inputs": [
+        "materialCanAssist",
+        "purposeConfirmOrdinaryMeaning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "materialCanAssist"
+          },
+          {
+            "var": "purposeConfirmOrdinaryMeaning"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (1)"
+    },
+    {
+      "id": "interpret_extrinsic_ambiguous",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Material capable of assisting may be considered to determine an ambiguous or obscure provision’s meaning.",
+      "boolean_inputs": [
+        "materialCanAssist",
+        "ambiguous",
+        "obscure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "materialCanAssist"
+          },
+          {
+            "or": [
+              {
+                "var": "ambiguous"
+              },
+              {
+                "var": "obscure"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (1)"
+    },
+    {
+      "id": "interpret_extrinsic_absurd",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Material may assist where contextual and purposive ordinary meaning leads to a manifestly absurd or unreasonable result.",
+      "boolean_inputs": [
+        "materialCanAssist",
+        "ordinaryMeaningManifestlyAbsurdOrUnreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "materialCanAssist"
+          },
+          {
+            "var": "ordinaryMeaningManifestlyAbsurdOrUnreasonable"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (1)"
+    },
+    {
+      "id": "interpret_extrinsic_explanatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relevant explanatory documents furnished in the specified manner may be considered under subsection (1).",
+      "boolean_inputs": [
+        "explanatoryDocument",
+        "furnishedByMinisterBeforeEnactment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "explanatoryDocument"
+          },
+          {
+            "var": "furnishedByMinisterBeforeEnactment"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (2)"
+    },
+    {
+      "id": "interpret_extrinsic_weight",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Consider ordinary-meaning reliance and avoiding proceedings prolonged without compensating advantage, among other relevant matters.",
+      "boolean_inputs": [
+        "consideringUseOrWeight"
+      ],
+      "formula": {
+        "var": "consideringUseOrWeight"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "extractor_version": 5,
+      "excerpt_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act / subsection (3)"
+    },
+    {
+      "id": "interpret_style_no_difference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Different words used in a later Act for clearer style do not alone establish different ideas.",
+      "boolean_inputs": [
+        "earlierIdea",
+        "laterClearerStyleSameIdea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierIdea"
+          },
+          {
+            "var": "laterClearerStyleSameIdea"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AC",
+      "provision_key": "v3:7117eecfd1baf53ac1cffb8c8a9623bc3f46b7b26cb725b91336096bc0a7ba92",
+      "extractor_version": 5,
+      "excerpt_sha256": "b99618dd74c63ecde44bf860da969c31c1c84b4bd3e880c47ea760061b4030ed",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 15AC Changes to style not to affect meaning"
+    },
+    {
+      "id": "interpret_example_nonexhaustive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An example of a provision’s operation is not exhaustive.",
+      "boolean_inputs": [
+        "statutoryExample"
+      ],
+      "formula": {
+        "var": "statutoryExample"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AD",
+      "provision_key": "v3:4a7299c30b66c78e8d577d543edba92ab82d1b023a5048a29735bd8affd5f60f",
+      "extractor_version": 5,
+      "excerpt_sha256": "1235fec86e23ef04cb4af443b9763becfbd3c042b9883c35a5925fec8a2aed25",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 15AD Examples"
+    },
+    {
+      "id": "interpret_example_may_extend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An example may extend the operation of the provision.",
+      "boolean_inputs": [
+        "statutoryExample"
+      ],
+      "formula": {
+        "var": "statutoryExample"
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "15AD",
+      "provision_key": "v3:4a7299c30b66c78e8d577d543edba92ab82d1b023a5048a29735bd8affd5f60f",
+      "extractor_version": 5,
+      "excerpt_sha256": "1235fec86e23ef04cb4af443b9763becfbd3c042b9883c35a5925fec8a2aed25",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 15AD Examples"
+    },
+    {
+      "id": "interpret_grammatical_forms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other parts of speech and grammatical forms have corresponding meanings.",
+      "boolean_inputs": [
+        "definedWordOrPhrase",
+        "grammaticalVariant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "definedWordOrPhrase"
+          },
+          {
+            "var": "grammaticalVariant"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "18A",
+      "provision_key": "v3:b88ea39987ecd77803fed08c5a567ce0ddb3ae6520df18aef86d3133e54142f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "793f8978ec4bbf8c7cfadfdb5e3e634e09b37ed6ffbbcecc56ab39a8c370eea6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 5 — General interpretation rules / section 18A Parts of speech and grammatical forms"
+    },
+    {
+      "id": "migration_501a_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to the specified non-adverse decision of a delegate or the ART.",
+      "boolean_inputs": [
+        "delegateOrArt",
+        "decisionNotToRefuseOrCancelUnder501"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "delegateOrArt"
+          },
+          {
+            "var": "decisionNotToRefuseOrCancelUnder501"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501A",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501A Refusal or cancellation of visa—setting aside and substitution of non ‑ adverse decision under subsection 501(1) or (2) / subsection (1)"
+    },
+    {
+      "id": "migration_501a_substitute",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister personally may substitute the specified refusal or cancellation on these findings.",
+      "boolean_inputs": [
+        "originalWithin501A",
+        "reasonableSuspicion",
+        "personNotSatisfyMinister",
+        "nationalInterestSatisfied",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalWithin501A"
+          },
+          {
+            "var": "reasonableSuspicion"
+          },
+          {
+            "var": "personNotSatisfyMinister"
+          },
+          {
+            "var": "nationalInterestSatisfied"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501A",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501A Refusal or cancellation of visa—setting aside and substitution of non ‑ adverse decision under subsection 501(1) or (2) / subsection (2)"
+    },
+    {
+      "id": "migration_501a_alternative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The alternative personal power requires reasonable suspicion and national-interest satisfaction.",
+      "boolean_inputs": [
+        "originalWithin501A",
+        "reasonableSuspicion",
+        "nationalInterestSatisfied",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalWithin501A"
+          },
+          {
+            "var": "reasonableSuspicion"
+          },
+          {
+            "var": "nationalInterestSatisfied"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501A",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501A Refusal or cancellation of visa—setting aside and substitution of non ‑ adverse decision under subsection 501(1) or (2) / subsection (3)"
+    },
+    {
+      "id": "migration_501a_procedure_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified natural-justice rules and procedural code do not apply to a subsection (3) decision.",
+      "boolean_inputs": [
+        "decisionUnder501A3"
+      ],
+      "formula": {
+        "var": "decisionUnder501A3"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501A",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501A Refusal or cancellation of visa—setting aside and substitution of non ‑ adverse decision under subsection 501(1) or (2) / subsection (4)"
+    },
+    {
+      "id": "migration_501a_no_consider_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister has no duty to consider exercising the subsection (2) or (3) power.",
+      "boolean_inputs": [
+        "originalWithin501A"
+      ],
+      "formula": {
+        "var": "originalWithin501A"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501A",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501A Refusal or cancellation of visa—setting aside and substitution of non ‑ adverse decision under subsection 501(1) or (2) / subsection (6)"
+    },
+    {
+      "id": "migration_501a_part5_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The decision is not reviewable by application under Part 5.",
+      "boolean_inputs": [
+        "decisionUnder501A2Or3"
+      ],
+      "formula": {
+        "var": "decisionUnder501A2Or3"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501A",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501A Refusal or cancellation of visa—setting aside and substitution of non ‑ adverse decision under subsection 501(1) or (2) / subsection (7)"
+    },
+    {
+      "id": "migration_501b_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to a delegate’s specified refusal or cancellation.",
+      "boolean_inputs": [
+        "adverseDelegateDecisionUnder501"
+      ],
+      "formula": {
+        "var": "adverseDelegateDecisionUnder501"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501B",
+      "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ceb61b156591e0ba11f7c26345a62c2e9475315783e16c7eb20671ca937a4cdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501B Refusal or cancellation of visa—setting aside and substitution of adverse decision under subsection 501(1) or (2) / subsection (1)"
+    },
+    {
+      "id": "migration_501b_substitute",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister personally may substitute a refusal or cancellation on the stated findings.",
+      "boolean_inputs": [
+        "adverseDelegateDecisionUnder501",
+        "reasonableSuspicion",
+        "personNotSatisfyMinister",
+        "nationalInterestSatisfied",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adverseDelegateDecisionUnder501"
+          },
+          {
+            "var": "reasonableSuspicion"
+          },
+          {
+            "var": "personNotSatisfyMinister"
+          },
+          {
+            "var": "nationalInterestSatisfied"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501B",
+      "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ceb61b156591e0ba11f7c26345a62c2e9475315783e16c7eb20671ca937a4cdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501B Refusal or cancellation of visa—setting aside and substitution of adverse decision under subsection 501(1) or (2) / subsection (2)"
+    },
+    {
+      "id": "migration_501b_review_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A subsection (2) decision is not reviewable by application under Part 5.",
+      "boolean_inputs": [
+        "decisionUnder501B2"
+      ],
+      "formula": {
+        "var": "decisionUnder501B2"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501B",
+      "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ceb61b156591e0ba11f7c26345a62c2e9475315783e16c7eb20671ca937a4cdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501B Refusal or cancellation of visa—setting aside and substitution of adverse decision under subsection 501(1) or (2) / subsection (4)"
+    },
+    {
+      "id": "migration_501b_pending_review",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An ART review application does not itself prevent the specified substitution.",
+      "boolean_inputs": [
+        "originalWithin501B",
+        "artReviewPending"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalWithin501B"
+          },
+          {
+            "var": "artReviewPending"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501B",
+      "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "ceb61b156591e0ba11f7c26345a62c2e9475315783e16c7eb20671ca937a4cdd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501B Refusal or cancellation of visa—setting aside and substitution of adverse decision under subsection 501(1) or (2) / subsection (5)"
+    },
+    {
+      "id": "migration_501ba_cancel",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister personally may cancel after a qualifying revocation on the specified character grounds and national-interest finding.",
+      "boolean_inputs": [
+        "qualifyingRevocationUnder501CA",
+        "specifiedCharacterGround",
+        "nationalInterestSatisfied",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingRevocationUnder501CA"
+          },
+          {
+            "var": "specifiedCharacterGround"
+          },
+          {
+            "var": "nationalInterestSatisfied"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501BA",
+      "provision_key": "v3:b78f1707e40d86e419f6ee4deee10cfc0e3b605c2c50d4b19aa651dc932235e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf5935a0aac35250203dd576b7a6318554b9d99a99cb9b44bca7d276fc5f57b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501BA Cancellation of visa—setting aside and substitution of non ‑ adverse decision under section 501CA / subsection (2)"
+    },
+    {
+      "id": "migration_501ba_procedure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The rules of natural justice do not apply to this decision.",
+      "boolean_inputs": [
+        "decisionUnder501BA2"
+      ],
+      "formula": {
+        "var": "decisionUnder501BA2"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501BA",
+      "provision_key": "v3:b78f1707e40d86e419f6ee4deee10cfc0e3b605c2c50d4b19aa651dc932235e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf5935a0aac35250203dd576b7a6318554b9d99a99cb9b44bca7d276fc5f57b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501BA Cancellation of visa—setting aside and substitution of non ‑ adverse decision under section 501CA / subsection (3)"
+    },
+    {
+      "id": "migration_501ba_review_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The decision is not reviewable by application under Part 5.",
+      "boolean_inputs": [
+        "decisionUnder501BA2"
+      ],
+      "formula": {
+        "var": "decisionUnder501BA2"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501BA",
+      "provision_key": "v3:b78f1707e40d86e419f6ee4deee10cfc0e3b605c2c50d4b19aa651dc932235e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf5935a0aac35250203dd576b7a6318554b9d99a99cb9b44bca7d276fc5f57b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501BA Cancellation of visa—setting aside and substitution of non ‑ adverse decision under section 501CA / subsection (5)"
+    },
+    {
+      "id": "migration_501ca_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to the specified original cancellation decision.",
+      "boolean_inputs": [
+        "ministerDecisionUnder5013A"
+      ],
+      "formula": {
+        "var": "ministerDecisionUnder5013A"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501CA",
+      "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+      "extractor_version": 5,
+      "excerpt_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501CA Cancellation of visa—revocation of decision under subsection 501(3A) (person serving sentence of imprisonment) / subsection (1)"
+    },
+    {
+      "id": "migration_501ca_relevant_info",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relevant information excludes non-disclosable information and must satisfy both statutory conditions.",
+      "boolean_inputs": [
+        "nonDisclosable",
+        "reasonForDecision",
+        "specificallyAboutPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "nonDisclosable"
+            }
+          },
+          {
+            "var": "reasonForDecision"
+          },
+          {
+            "var": "specificallyAboutPerson"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501CA",
+      "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+      "extractor_version": 5,
+      "excerpt_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501CA Cancellation of visa—revocation of decision under subsection 501(3A) (person serving sentence of imprisonment) / subsection (2)"
+    },
+    {
+      "id": "migration_501ca_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "As soon as practicable the Minister must give the decision and relevant particulars and invite representations.",
+      "boolean_inputs": [
+        "originalDecisionUnder501CA"
+      ],
+      "formula": {
+        "var": "originalDecisionUnder501CA"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501CA",
+      "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+      "extractor_version": 5,
+      "excerpt_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501CA Cancellation of visa—revocation of decision under subsection 501(3A) (person serving sentence of imprisonment) / subsection (3)"
+    },
+    {
+      "id": "migration_501ca_revocation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may revoke on compliant representations and the specified satisfaction.",
+      "boolean_inputs": [
+        "representationsInAccordance",
+        "passesCharacterTest",
+        "otherReasonToRevoke",
+        "ministerSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representationsInAccordance"
+          },
+          {
+            "or": [
+              {
+                "var": "passesCharacterTest"
+              },
+              {
+                "var": "otherReasonToRevoke"
+              }
+            ]
+          },
+          {
+            "var": "ministerSatisfied"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501CA",
+      "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+      "extractor_version": 5,
+      "excerpt_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501CA Cancellation of visa—revocation of decision under subsection 501(3A) (person serving sentence of imprisonment) / subsection (4)"
+    },
+    {
+      "id": "migration_501ca_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On revocation the original decision is taken not to have been made.",
+      "boolean_inputs": [
+        "originalDecisionRevoked"
+      ],
+      "formula": {
+        "var": "originalDecisionRevoked"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501CA",
+      "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+      "extractor_version": 5,
+      "excerpt_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501CA Cancellation of visa—revocation of decision under subsection 501(3A) (person serving sentence of imprisonment) / subsection (5)"
+    },
+    {
+      "id": "migration_501ca_review_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A decision not to revoke is not reviewable by application under Part 5.",
+      "boolean_inputs": [
+        "decisionNotToRevokeUnder4"
+      ],
+      "formula": {
+        "var": "decisionNotToRevokeUnder4"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "501CA",
+      "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+      "extractor_version": 5,
+      "excerpt_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501CA Cancellation of visa—revocation of decision under subsection 501(3A) (person serving sentence of imprisonment) / subsection (7)"
+    },
+    {
+      "id": "ndis_reduction_group",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only the two specified groups may be selected under paragraph (1)(a).",
+      "boolean_inputs": [
+        "socialEconomicCommunityParticipation",
+        "improvedDailyLivingSkills"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "socialEconomicCommunityParticipation"
+          },
+          {
+            "var": "improvedDailyLivingSkills"
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34A",
+      "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (1A)"
+    },
+    {
+      "id": "ndis_reduction_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An in-force determination applies to the specified group in an old framework plan within its class.",
+      "boolean_inputs": [
+        "determinationInForce",
+        "oldFrameworkPlan",
+        "planInClass",
+        "groupSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationInForce"
+          },
+          {
+            "var": "oldFrameworkPlan"
+          },
+          {
+            "var": "planInClass"
+          },
+          {
+            "var": "groupSpecified"
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34A",
+      "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (2)"
+    },
+    {
+      "id": "ndis_excluded_subgroup",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The net FCA excludes the attributable subgroup amount when the plan meets the specified subclass condition.",
+      "boolean_inputs": [
+        "excludedSubgroupSpecified",
+        "subclassSpecified",
+        "planInSubclass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "excludedSubgroupSpecified"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "subclassSpecified"
+                }
+              },
+              {
+                "var": "planInSubclass"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34A",
+      "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (2A)"
+    },
+    {
+      "id": "ndis_excluded_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The determination must specify how the excluded portion is determined.",
+      "boolean_inputs": [
+        "excludedSubgroupSpecified",
+        "attributionMethodSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "excludedSubgroupSpecified"
+          },
+          {
+            "not": {
+              "var": "attributionMethodSpecified"
+            }
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34A",
+      "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (2B)"
+    },
+    {
+      "id": "ndis_reduction_safety",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must have regard to participant safety when making the determination.",
+      "boolean_inputs": [
+        "makingDetermination",
+        "participantSafetyConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingDetermination"
+          },
+          {
+            "not": {
+              "var": "participantSafetyConsidered"
+            }
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34A",
+      "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (3)"
+    },
+    {
+      "id": "ndis_reduction_text",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The determination does not alter or require alteration of the plan text.",
+      "boolean_inputs": [
+        "determinationApplies"
+      ],
+      "formula": {
+        "var": "determinationApplies"
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34A",
+      "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (4)"
+    },
+    {
+      "id": "ndis_index_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must consider a determination when making or varying a section 45C determination.",
+      "boolean_inputs": [
+        "madeOrVaried45C"
+      ],
+      "formula": {
+        "var": "madeOrVaried45C"
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34B",
+      "provision_key": "v3:70f5480dc7a57a909eb028af7fa408dc6ce7a0d77068f5d81c3a1821a1230216",
+      "extractor_version": 5,
+      "excerpt_sha256": "79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C / subsection (1)"
+    },
+    {
+      "id": "ndis_index_no_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must not make an indexation determination in other circumstances.",
+      "boolean_inputs": [
+        "makingIndexDetermination",
+        "madeOrVaried45C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingIndexDetermination"
+          },
+          {
+            "not": {
+              "var": "madeOrVaried45C"
+            }
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34B",
+      "provision_key": "v3:70f5480dc7a57a909eb028af7fa408dc6ce7a0d77068f5d81c3a1821a1230216",
+      "extractor_version": 5,
+      "excerpt_sha256": "79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C / subsection (1)"
+    },
+    {
+      "id": "ndis_index_unclaimed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On the indexation day the specified unclaimed component is increased by the factor.",
+      "boolean_inputs": [
+        "oldFrameworkPlan",
+        "determinationApplies",
+        "indexationDay",
+        "unclaimedAmount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "oldFrameworkPlan"
+          },
+          {
+            "var": "determinationApplies"
+          },
+          {
+            "var": "indexationDay"
+          },
+          {
+            "var": "unclaimedAmount"
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34B",
+      "provision_key": "v3:70f5480dc7a57a909eb028af7fa408dc6ce7a0d77068f5d81c3a1821a1230216",
+      "extractor_version": 5,
+      "excerpt_sha256": "79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C / subsection (4)"
+    },
+    {
+      "id": "ndis_index_text",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The determination does not alter or require alteration of plan text.",
+      "boolean_inputs": [
+        "determinationApplies"
+      ],
+      "formula": {
+        "var": "determinationApplies"
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "34B",
+      "provision_key": "v3:70f5480dc7a57a909eb028af7fa408dc6ce7a0d77068f5d81c3a1821a1230216",
+      "extractor_version": 5,
+      "excerpt_sha256": "79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C / subsection (5)"
+    },
+    {
+      "id": "ndis_rules_support_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The rules may provide for funding or provision of the specified kinds of support.",
+      "boolean_inputs": [
+        "ruleAboutFundingOrProvision",
+        "reasonableNecessaryOrGeneralSupport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleAboutFundingOrProvision"
+          },
+          {
+            "var": "reasonableNecessaryOrGeneralSupport"
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "35",
+      "provision_key": "v3:3cb5a727ff86219e820de7f25989951a06380185a6863fd939772e5bd9c6a906",
+      "extractor_version": 5,
+      "excerpt_sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (1)"
+    },
+    {
+      "id": "ndis_rules_delivery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Rules may relate to the manner of funding or provision and the provider.",
+      "boolean_inputs": [
+        "ruleWithinSubsectionOne",
+        "concernsMannerOrProvider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleWithinSubsectionOne"
+          },
+          {
+            "var": "concernsMannerOrProvider"
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "35",
+      "provision_key": "v3:3cb5a727ff86219e820de7f25989951a06380185a6863fd939772e5bd9c6a906",
+      "extractor_version": 5,
+      "excerpt_sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (2)"
+    },
+    {
+      "id": "ndis_rules_compensation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Rules may address the specified compensation and insurance matters.",
+      "boolean_inputs": [
+        "ruleWithinSubsectionOne",
+        "specifiedCompensationOrInsurance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleWithinSubsectionOne"
+          },
+          {
+            "var": "specifiedCompensationOrInsurance"
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "35",
+      "provision_key": "v3:3cb5a727ff86219e820de7f25989951a06380185a6863fd939772e5bd9c6a906",
+      "extractor_version": 5,
+      "excerpt_sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (4)"
+    },
+    {
+      "id": "ndis_rules_surrender",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Rules may address amounts forgone under an agreement to give up compensation rights.",
+      "boolean_inputs": [
+        "ruleWithinSubsectionOne",
+        "compensationForgoneByAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleWithinSubsectionOne"
+          },
+          {
+            "var": "compensationForgoneByAgreement"
+          }
+        ]
+      },
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "35",
+      "provision_key": "v3:3cb5a727ff86219e820de7f25989951a06380185a6863fd939772e5bd9c6a906",
+      "extractor_version": 5,
+      "excerpt_sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (5)"
     }
   ]
 }

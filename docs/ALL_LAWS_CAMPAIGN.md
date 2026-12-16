@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [interpretation and plans increment](INTERPRETATION_AND_PLANS.md) adds 42 rules across 11 headings. The ledger now has 3,027 rules and the pinned-source audit matches 825 headings, with 20,776 unmatched.
+
 The [appointments and admissions increment](APPOINTMENTS_AND_ADMISSIONS.md) adds 34 rules across 14 headings. The ledger now has 2,985 rules and the pinned-source audit matches 814 headings, with 20,787 unmatched.
 
 The [opinion and resignation increment](OPINION_AND_RESIGNATION.md) adds 39 rules across 15 headings. The ledger now has 2,951 rules and the pinned-source audit matches 800 headings, with 20,801 unmatched.

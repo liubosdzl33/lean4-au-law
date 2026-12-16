@@ -1,0 +1,111 @@
+{
+  "updated_at_utc": "2026-12-16T17:44:15.373895+00:00",
+  "jobs_sha256": "35ba68a6d4c6e8ae9595c6ce18dde95078ca3084258c776b340822f12852eb67",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "draft-61e773476aa7c270e73c",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d5df320faa0b59f07b2baa552da339f774ab5a0a81e6261a93dd5053ec8dc4f0"
+    },
+    {
+      "name": "draft-1454808361d6180481af",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b64b8aba859c80930b9c836e60fe5990ccc9bd914a871788b4c6d8a6c0338f98"
+    },
+    {
+      "name": "draft-0529a1b2c24e06757986",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "871d4a9d11401c710c965fe48a307c254f9a20a4cdf4d5b6521dc807c642ddb1"
+    },
+    {
+      "name": "draft-29f5b60fc98dd90b703a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "464163f3b2fa533007fb34c20b1c14205a03bc84607fd2eaa384ebbb5e34993f"
+    },
+    {
+      "name": "draft-307ebb362f5138a5d367",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e5a63cb5356a629994c483f11740c0c2ab24b3663f3b7fc3cf360a073393356a"
+    },
+    {
+      "name": "draft-b397861408482cecc254",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cc2d0cf0ff2483d56aa9f340c19d368b8d1b1ab26f427a83838d6c7bd867e9b6"
+    },
+    {
+      "name": "draft-80c1cf068634fc4591f3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d65e6dcdcc7107a430c6aca74188adbc64fc5466059b226686231a55b1759457"
+    },
+    {
+      "name": "draft-aeba2a6af21934edc626",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 373, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 340, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must describe specific source conditions, not generic placeholders\n",
+      "failure_report": "reports/candidates/next_review_v8/draft-aeba2a6af21934edc626.next_review_v8_drafts.35ba68a6d4c6.failure.json",
+      "failure_report_sha256": "27d70e73e63ac5af55a78d45a9476df6f66bc3e3c7a1de25742873900466b0c9"
+    },
+    {
+      "name": "draft-0b51a226faa9d46184a2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cb9858daccec51f7cc6429bf3d68096cbe69b64a196305a908d454a9acbff0be"
+    },
+    {
+      "name": "draft-f0d0c2913ec561250bf3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "341446846044028cf17396a4555b13f17cca108418b3a3c967df4bd62abf78f8"
+    },
+    {
+      "name": "draft-b7d430282da76292c96f",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d2ba9166fcf6441963088c4fe393aae9c02cbfa43fd98cf17833d1efa1afde9d"
+    },
+    {
+      "name": "draft-8576bd4f93c9fdeac452",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b736478daa769cb7a9b5ddf88f23be152cd7f852e2fa474645fc7cd7c635b497"
+    },
+    {
+      "name": "draft-c687b17d2f5c34effa11",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6094b0d54d8b86d5aec712b13ffa5c379005336873ebefd72aa06e1c8aa59726"
+    },
+    {
+      "name": "draft-abc01a8c55ed108806f6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9b6b6c7dbd08ade62221240f33e8b823a9b742258e52eab4c16f80c197516578"
+    },
+    {
+      "name": "draft-c3d0c34c27173c09a7e0",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 373, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 340, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n",
+      "failure_report": "reports/candidates/next_review_v8/draft-c3d0c34c27173c09a7e0.next_review_v8_drafts.35ba68a6d4c6.failure.json",
+      "failure_report_sha256": "d5ca298bc0e8a3e32b685f16936d2578c285d3ee0c85ea40ba0b48bad16979c0"
+    },
+    {
+      "name": "draft-b90f0f3507b142b3be67",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "104a8eab2005f9a0555b0f8b23156dbc8db05006f39c16e716eaa546af3862aa"
+    },
+    {
+      "name": "draft-8d92dbbc88727cd39112",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "94343021a0cd45da244938a4ca31ae4dad6f7b47bee7679573c9ff333b17dc87"
+    },
+    {
+      "name": "draft-9bb0188e2165e21bd6c6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1f9ff111bc01f45dc366df1da522ad517dd080ee7d5728b42c7400f7aad60807"
+    },
+    {
+      "name": "draft-39aa3e7378bba8b1dc20",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c03d90efd566f7ebf2826c07005e260fd930fe7e9d0a9081690b38f8d5f0e2d3"
+    },
+    {
+      "name": "draft-a5d35fa752bae323ca26",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e5ac7baf4d0605f06a891f6ce4a1e8e2d26d4f8a07390ca1da59ace6e4a58793"
+    }
+  ]
+}

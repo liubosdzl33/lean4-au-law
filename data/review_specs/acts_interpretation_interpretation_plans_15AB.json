@@ -1,0 +1,148 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "15AB",
+  "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+  "provision_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15AB": {
+      "start": 0,
+      "end": 3029,
+      "sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d"
+    },
+    "15AB(1)": {
+      "start": 63,
+      "end": 826,
+      "sha256": "a89efdb0942437f1623be9cfdd977ace09c65472f66716b10602ad77d5dda216"
+    },
+    "15AB(2)": {
+      "start": 826,
+      "end": 2493,
+      "sha256": "9ee71a0a809207718a7257c1c0393407740948419316c22a6bff4448da001afb"
+    },
+    "15AB(3)": {
+      "start": 2493,
+      "end": 3029,
+      "sha256": "0174c247ca5c4291827a2517a9c7e6c8790694f1616e0c5cc4c146731f3ba730"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_extrinsic_confirm",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "materialCanAssist",
+        "purposeConfirmOrdinaryMeaning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "materialCanAssist"
+          },
+          {
+            "var": "purposeConfirmOrdinaryMeaning"
+          }
+        ]
+      },
+      "review_note": "Extrinsic material capable of assisting may be considered to confirm the contextual and purposive ordinary meaning, subject to subsection (3).",
+      "passage_ids": [
+        "15AB(1)"
+      ]
+    },
+    {
+      "id": "interpret_extrinsic_ambiguous",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "materialCanAssist",
+        "ambiguous",
+        "obscure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "materialCanAssist"
+          },
+          {
+            "or": [
+              {
+                "var": "ambiguous"
+              },
+              {
+                "var": "obscure"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Material capable of assisting may be considered to determine an ambiguous or obscure provision’s meaning.",
+      "passage_ids": [
+        "15AB(1)"
+      ]
+    },
+    {
+      "id": "interpret_extrinsic_absurd",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "materialCanAssist",
+        "ordinaryMeaningManifestlyAbsurdOrUnreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "materialCanAssist"
+          },
+          {
+            "var": "ordinaryMeaningManifestlyAbsurdOrUnreasonable"
+          }
+        ]
+      },
+      "review_note": "Material may assist where contextual and purposive ordinary meaning leads to a manifestly absurd or unreasonable result.",
+      "passage_ids": [
+        "15AB(1)"
+      ]
+    },
+    {
+      "id": "interpret_extrinsic_explanatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "explanatoryDocument",
+        "furnishedByMinisterBeforeEnactment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "explanatoryDocument"
+          },
+          {
+            "var": "furnishedByMinisterBeforeEnactment"
+          }
+        ]
+      },
+      "review_note": "Relevant explanatory documents furnished in the specified manner may be considered under subsection (1).",
+      "passage_ids": [
+        "15AB(2)"
+      ]
+    },
+    {
+      "id": "interpret_extrinsic_weight",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "consideringUseOrWeight"
+      ],
+      "formula": {
+        "var": "consideringUseOrWeight"
+      },
+      "review_note": "Consider ordinary-meaning reliance and avoiding proceedings prolonged without compensating advantage, among other relevant matters.",
+      "passage_ids": [
+        "15AB(3)"
+      ]
+    }
+  ]
+}

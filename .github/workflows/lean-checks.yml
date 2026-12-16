@@ -91,3 +91,5 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/next_review_v6_drafts.json,reports/candidates/next_review_v6 --output reports/next_review_v6_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/appointments_admissions.json --output reports/appointments_admissions_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/next_review_v7_drafts.json,reports/candidates/next_review_v7 --output reports/next_review_v7_usage.json --include-reused --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/interpretation_plans.json --output reports/interpretation_plans_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/next_review_v8_drafts.json,reports/candidates/next_review_v8 --output reports/next_review_v8_usage.json --include-reused --check

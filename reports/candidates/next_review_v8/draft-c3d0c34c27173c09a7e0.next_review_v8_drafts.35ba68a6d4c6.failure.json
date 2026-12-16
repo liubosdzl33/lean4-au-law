@@ -1,0 +1,47 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "national-disability-insurance-scheme-act-2013",
+  "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+  "provision_key": "v3:5dfb6463aafb7bae24abff39818f0713b1e1ddc2db0c0c7faa017eb7d19bd840",
+  "focus": "1",
+  "focus_sha256": "d688cf7c34acb0738fbd845effa2b671995003746bd7ee64f6a5f9e27c793f78",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4510.0,
+        "prompt_sha256": "dea3deec5ccd97747e6471a914029aab501db3a575c86a049e9fb4111f9421f2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1101,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 369,
+        "load_duration_ns": 135850457
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4479.18,
+        "prompt_sha256": "868d026b4c03f0cc34546e2eed9d09d69975546272889aaa13320d4d1b54e498",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1448,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 367,
+        "load_duration_ns": 146273392
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4928.77,
+        "prompt_sha256": "868d026b4c03f0cc34546e2eed9d09d69975546272889aaa13320d4d1b54e498",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1448,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 367,
+        "load_duration_ns": 142787223
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    }
+  ]
+}

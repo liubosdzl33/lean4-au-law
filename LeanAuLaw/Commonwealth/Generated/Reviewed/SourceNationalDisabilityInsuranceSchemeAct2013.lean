@@ -11203,6 +11203,264 @@ theorem ndis_4_17_intended_manner_depends_on_regard_to_financial_sustainability 
 theorem ndis_4_17_intended_manner_rejecting_assignment :
     ndis_4_17_intended_manner false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Only the two specified groups may be selected under paragraph (1)(a).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70. -/
+def ndis_reduction_group (socialEconomicCommunityParticipation improvedDailyLivingSkills : Bool) : Bool :=
+  (socialEconomicCommunityParticipation || improvedDailyLivingSkills)
+theorem ndis_reduction_group_satisfying_assignment :
+    ndis_reduction_group false true = true := rfl
+theorem ndis_reduction_group_depends_on_socialEconomicCommunityParticipation :
+    (ndis_reduction_group false false = false) ∧
+      ndis_reduction_group true false = true := by constructor <;> rfl
+theorem ndis_reduction_group_depends_on_improvedDailyLivingSkills :
+    (ndis_reduction_group false false = false) ∧
+      ndis_reduction_group false true = true := by constructor <;> rfl
+theorem ndis_reduction_group_rejecting_assignment :
+    ndis_reduction_group false false = false := rfl
+
+/- Reviewed on 2026-12-17. An in-force determination applies to the specified group in an old framework plan within its class.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70. -/
+def ndis_reduction_scope (determinationInForce oldFrameworkPlan planInClass groupSpecified : Bool) : Bool :=
+  (determinationInForce && oldFrameworkPlan && planInClass && groupSpecified)
+theorem ndis_reduction_scope_satisfying_assignment :
+    ndis_reduction_scope true true true true = true := rfl
+theorem ndis_reduction_scope_depends_on_determinationInForce :
+    (ndis_reduction_scope false true true true = false) ∧
+      ndis_reduction_scope true true true true = true := by constructor <;> rfl
+theorem ndis_reduction_scope_depends_on_oldFrameworkPlan :
+    (ndis_reduction_scope true false true true = false) ∧
+      ndis_reduction_scope true true true true = true := by constructor <;> rfl
+theorem ndis_reduction_scope_depends_on_planInClass :
+    (ndis_reduction_scope true true false true = false) ∧
+      ndis_reduction_scope true true true true = true := by constructor <;> rfl
+theorem ndis_reduction_scope_depends_on_groupSpecified :
+    (ndis_reduction_scope true true true false = false) ∧
+      ndis_reduction_scope true true true true = true := by constructor <;> rfl
+theorem ndis_reduction_scope_rejecting_assignment :
+    ndis_reduction_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The net FCA excludes the attributable subgroup amount when the plan meets the specified subclass condition.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70. -/
+def ndis_excluded_subgroup (excludedSubgroupSpecified subclassSpecified planInSubclass : Bool) : Bool :=
+  (excludedSubgroupSpecified && ((!subclassSpecified) || planInSubclass))
+theorem ndis_excluded_subgroup_satisfying_assignment :
+    ndis_excluded_subgroup true false false = true := rfl
+theorem ndis_excluded_subgroup_depends_on_excludedSubgroupSpecified :
+    (ndis_excluded_subgroup false false false = false) ∧
+      ndis_excluded_subgroup true false false = true := by constructor <;> rfl
+theorem ndis_excluded_subgroup_depends_on_subclassSpecified :
+    (ndis_excluded_subgroup true false false = true) ∧
+      ndis_excluded_subgroup true true false = false := by constructor <;> rfl
+theorem ndis_excluded_subgroup_depends_on_planInSubclass :
+    (ndis_excluded_subgroup true true false = false) ∧
+      ndis_excluded_subgroup true true true = true := by constructor <;> rfl
+theorem ndis_excluded_subgroup_rejecting_assignment :
+    ndis_excluded_subgroup false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The determination must specify how the excluded portion is determined.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70. -/
+def ndis_excluded_method (excludedSubgroupSpecified attributionMethodSpecified : Bool) : Bool :=
+  (excludedSubgroupSpecified && (!attributionMethodSpecified))
+theorem ndis_excluded_method_satisfying_assignment :
+    ndis_excluded_method true false = true := rfl
+theorem ndis_excluded_method_depends_on_excludedSubgroupSpecified :
+    (ndis_excluded_method false false = false) ∧
+      ndis_excluded_method true false = true := by constructor <;> rfl
+theorem ndis_excluded_method_depends_on_attributionMethodSpecified :
+    (ndis_excluded_method true false = true) ∧
+      ndis_excluded_method true true = false := by constructor <;> rfl
+theorem ndis_excluded_method_rejecting_assignment :
+    ndis_excluded_method false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must have regard to participant safety when making the determination.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70. -/
+def ndis_reduction_safety (makingDetermination participantSafetyConsidered : Bool) : Bool :=
+  (makingDetermination && (!participantSafetyConsidered))
+theorem ndis_reduction_safety_satisfying_assignment :
+    ndis_reduction_safety true false = true := rfl
+theorem ndis_reduction_safety_depends_on_makingDetermination :
+    (ndis_reduction_safety false false = false) ∧
+      ndis_reduction_safety true false = true := by constructor <;> rfl
+theorem ndis_reduction_safety_depends_on_participantSafetyConsidered :
+    (ndis_reduction_safety true false = true) ∧
+      ndis_reduction_safety true true = false := by constructor <;> rfl
+theorem ndis_reduction_safety_rejecting_assignment :
+    ndis_reduction_safety false false = false := rfl
+
+/- Reviewed on 2026-12-17. The determination does not alter or require alteration of the plan text.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70. -/
+def ndis_reduction_text (determinationApplies : Bool) : Bool :=
+  determinationApplies
+theorem ndis_reduction_text_satisfying_assignment :
+    ndis_reduction_text true = true := rfl
+theorem ndis_reduction_text_depends_on_determinationApplies :
+    (ndis_reduction_text false = false) ∧
+      ndis_reduction_text true = true := by constructor <;> rfl
+theorem ndis_reduction_text_rejecting_assignment :
+    ndis_reduction_text false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must consider a determination when making or varying a section 45C determination.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119. -/
+def ndis_index_consider (madeOrVaried45C : Bool) : Bool :=
+  madeOrVaried45C
+theorem ndis_index_consider_satisfying_assignment :
+    ndis_index_consider true = true := rfl
+theorem ndis_index_consider_depends_on_madeOrVaried45C :
+    (ndis_index_consider false = false) ∧
+      ndis_index_consider true = true := by constructor <;> rfl
+theorem ndis_index_consider_rejecting_assignment :
+    ndis_index_consider false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must not make an indexation determination in other circumstances.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119. -/
+def ndis_index_no_other (makingIndexDetermination madeOrVaried45C : Bool) : Bool :=
+  (makingIndexDetermination && (!madeOrVaried45C))
+theorem ndis_index_no_other_satisfying_assignment :
+    ndis_index_no_other true false = true := rfl
+theorem ndis_index_no_other_depends_on_makingIndexDetermination :
+    (ndis_index_no_other false false = false) ∧
+      ndis_index_no_other true false = true := by constructor <;> rfl
+theorem ndis_index_no_other_depends_on_madeOrVaried45C :
+    (ndis_index_no_other true false = true) ∧
+      ndis_index_no_other true true = false := by constructor <;> rfl
+theorem ndis_index_no_other_rejecting_assignment :
+    ndis_index_no_other false false = false := rfl
+
+/- Reviewed on 2026-12-17. On the indexation day the specified unclaimed component is increased by the factor.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119. -/
+def ndis_index_unclaimed (oldFrameworkPlan determinationApplies indexationDay unclaimedAmount : Bool) : Bool :=
+  (oldFrameworkPlan && determinationApplies && indexationDay && unclaimedAmount)
+theorem ndis_index_unclaimed_satisfying_assignment :
+    ndis_index_unclaimed true true true true = true := rfl
+theorem ndis_index_unclaimed_depends_on_oldFrameworkPlan :
+    (ndis_index_unclaimed false true true true = false) ∧
+      ndis_index_unclaimed true true true true = true := by constructor <;> rfl
+theorem ndis_index_unclaimed_depends_on_determinationApplies :
+    (ndis_index_unclaimed true false true true = false) ∧
+      ndis_index_unclaimed true true true true = true := by constructor <;> rfl
+theorem ndis_index_unclaimed_depends_on_indexationDay :
+    (ndis_index_unclaimed true true false true = false) ∧
+      ndis_index_unclaimed true true true true = true := by constructor <;> rfl
+theorem ndis_index_unclaimed_depends_on_unclaimedAmount :
+    (ndis_index_unclaimed true true true false = false) ∧
+      ndis_index_unclaimed true true true true = true := by constructor <;> rfl
+theorem ndis_index_unclaimed_rejecting_assignment :
+    ndis_index_unclaimed false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The determination does not alter or require alteration of plan text.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119. -/
+def ndis_index_text (determinationApplies : Bool) : Bool :=
+  determinationApplies
+theorem ndis_index_text_satisfying_assignment :
+    ndis_index_text true = true := rfl
+theorem ndis_index_text_depends_on_determinationApplies :
+    (ndis_index_text false = false) ∧
+      ndis_index_text true = true := by constructor <;> rfl
+theorem ndis_index_text_rejecting_assignment :
+    ndis_index_text false = false := rfl
+
+/- Reviewed on 2026-12-17. The rules may provide for funding or provision of the specified kinds of support.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0. -/
+def ndis_rules_support_scope (ruleAboutFundingOrProvision reasonableNecessaryOrGeneralSupport : Bool) : Bool :=
+  (ruleAboutFundingOrProvision && reasonableNecessaryOrGeneralSupport)
+theorem ndis_rules_support_scope_satisfying_assignment :
+    ndis_rules_support_scope true true = true := rfl
+theorem ndis_rules_support_scope_depends_on_ruleAboutFundingOrProvision :
+    (ndis_rules_support_scope false true = false) ∧
+      ndis_rules_support_scope true true = true := by constructor <;> rfl
+theorem ndis_rules_support_scope_depends_on_reasonableNecessaryOrGeneralSupport :
+    (ndis_rules_support_scope true false = false) ∧
+      ndis_rules_support_scope true true = true := by constructor <;> rfl
+theorem ndis_rules_support_scope_rejecting_assignment :
+    ndis_rules_support_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. Rules may relate to the manner of funding or provision and the provider.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0. -/
+def ndis_rules_delivery (ruleWithinSubsectionOne concernsMannerOrProvider : Bool) : Bool :=
+  (ruleWithinSubsectionOne && concernsMannerOrProvider)
+theorem ndis_rules_delivery_satisfying_assignment :
+    ndis_rules_delivery true true = true := rfl
+theorem ndis_rules_delivery_depends_on_ruleWithinSubsectionOne :
+    (ndis_rules_delivery false true = false) ∧
+      ndis_rules_delivery true true = true := by constructor <;> rfl
+theorem ndis_rules_delivery_depends_on_concernsMannerOrProvider :
+    (ndis_rules_delivery true false = false) ∧
+      ndis_rules_delivery true true = true := by constructor <;> rfl
+theorem ndis_rules_delivery_rejecting_assignment :
+    ndis_rules_delivery false false = false := rfl
+
+/- Reviewed on 2026-12-17. Rules may address the specified compensation and insurance matters.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0. -/
+def ndis_rules_compensation (ruleWithinSubsectionOne specifiedCompensationOrInsurance : Bool) : Bool :=
+  (ruleWithinSubsectionOne && specifiedCompensationOrInsurance)
+theorem ndis_rules_compensation_satisfying_assignment :
+    ndis_rules_compensation true true = true := rfl
+theorem ndis_rules_compensation_depends_on_ruleWithinSubsectionOne :
+    (ndis_rules_compensation false true = false) ∧
+      ndis_rules_compensation true true = true := by constructor <;> rfl
+theorem ndis_rules_compensation_depends_on_specifiedCompensationOrInsurance :
+    (ndis_rules_compensation true false = false) ∧
+      ndis_rules_compensation true true = true := by constructor <;> rfl
+theorem ndis_rules_compensation_rejecting_assignment :
+    ndis_rules_compensation false false = false := rfl
+
+/- Reviewed on 2026-12-17. Rules may address amounts forgone under an agreement to give up compensation rights.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0. -/
+def ndis_rules_surrender (ruleWithinSubsectionOne compensationForgoneByAgreement : Bool) : Bool :=
+  (ruleWithinSubsectionOne && compensationForgoneByAgreement)
+theorem ndis_rules_surrender_satisfying_assignment :
+    ndis_rules_surrender true true = true := rfl
+theorem ndis_rules_surrender_depends_on_ruleWithinSubsectionOne :
+    (ndis_rules_surrender false true = false) ∧
+      ndis_rules_surrender true true = true := by constructor <;> rfl
+theorem ndis_rules_surrender_depends_on_compensationForgoneByAgreement :
+    (ndis_rules_surrender true false = false) ∧
+      ndis_rules_surrender true true = true := by constructor <;> rfl
+theorem ndis_rules_surrender_rejecting_assignment :
+    ndis_rules_surrender false false = false := rfl
+
 def ndis_act_section_34_criteria_truth_table : List Bool :=
   (booleanAssignments 7).map (fun inputs =>
     match inputs with
@@ -16734,5 +16992,173 @@ theorem ndis_4_17_intended_manner_input_assignments_are_distinct : (booleanAssig
 theorem ndis_4_17_intended_manner_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_4_17_intended_manner_truth_table_true_count : booleanTrueCount ndis_4_17_intended_manner_truth_table = 1 := by decide
 theorem ndis_4_17_intended_manner_truth_table_false_count : booleanFalseCount ndis_4_17_intended_manner_truth_table = 7 := by decide
+
+def ndis_reduction_group_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [socialEconomicCommunityParticipation, improvedDailyLivingSkills] =>
+        ndis_reduction_group socialEconomicCommunityParticipation improvedDailyLivingSkills
+    | _ => false)
+theorem ndis_reduction_group_truth_table_row_count : ndis_reduction_group_truth_table.length = 4 := by simp [ndis_reduction_group_truth_table, booleanAssignments_length]
+theorem ndis_reduction_group_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_reduction_group_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_reduction_group_truth_table_true_count : booleanTrueCount ndis_reduction_group_truth_table = 3 := by decide
+theorem ndis_reduction_group_truth_table_false_count : booleanFalseCount ndis_reduction_group_truth_table = 1 := by decide
+
+def ndis_reduction_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [determinationInForce, oldFrameworkPlan, planInClass, groupSpecified] =>
+        ndis_reduction_scope determinationInForce oldFrameworkPlan planInClass groupSpecified
+    | _ => false)
+theorem ndis_reduction_scope_truth_table_row_count : ndis_reduction_scope_truth_table.length = 16 := by simp [ndis_reduction_scope_truth_table, booleanAssignments_length]
+theorem ndis_reduction_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_reduction_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_reduction_scope_truth_table_true_count : booleanTrueCount ndis_reduction_scope_truth_table = 1 := by decide
+theorem ndis_reduction_scope_truth_table_false_count : booleanFalseCount ndis_reduction_scope_truth_table = 15 := by decide
+
+def ndis_excluded_subgroup_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [excludedSubgroupSpecified, subclassSpecified, planInSubclass] =>
+        ndis_excluded_subgroup excludedSubgroupSpecified subclassSpecified planInSubclass
+    | _ => false)
+theorem ndis_excluded_subgroup_truth_table_row_count : ndis_excluded_subgroup_truth_table.length = 8 := by simp [ndis_excluded_subgroup_truth_table, booleanAssignments_length]
+theorem ndis_excluded_subgroup_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_excluded_subgroup_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_excluded_subgroup_truth_table_true_count : booleanTrueCount ndis_excluded_subgroup_truth_table = 3 := by decide
+theorem ndis_excluded_subgroup_truth_table_false_count : booleanFalseCount ndis_excluded_subgroup_truth_table = 5 := by decide
+
+def ndis_excluded_method_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [excludedSubgroupSpecified, attributionMethodSpecified] =>
+        ndis_excluded_method excludedSubgroupSpecified attributionMethodSpecified
+    | _ => false)
+theorem ndis_excluded_method_truth_table_row_count : ndis_excluded_method_truth_table.length = 4 := by simp [ndis_excluded_method_truth_table, booleanAssignments_length]
+theorem ndis_excluded_method_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_excluded_method_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_excluded_method_truth_table_true_count : booleanTrueCount ndis_excluded_method_truth_table = 1 := by decide
+theorem ndis_excluded_method_truth_table_false_count : booleanFalseCount ndis_excluded_method_truth_table = 3 := by decide
+
+def ndis_reduction_safety_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [makingDetermination, participantSafetyConsidered] =>
+        ndis_reduction_safety makingDetermination participantSafetyConsidered
+    | _ => false)
+theorem ndis_reduction_safety_truth_table_row_count : ndis_reduction_safety_truth_table.length = 4 := by simp [ndis_reduction_safety_truth_table, booleanAssignments_length]
+theorem ndis_reduction_safety_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_reduction_safety_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_reduction_safety_truth_table_true_count : booleanTrueCount ndis_reduction_safety_truth_table = 1 := by decide
+theorem ndis_reduction_safety_truth_table_false_count : booleanFalseCount ndis_reduction_safety_truth_table = 3 := by decide
+
+def ndis_reduction_text_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationApplies] =>
+        ndis_reduction_text determinationApplies
+    | _ => false)
+theorem ndis_reduction_text_truth_table_row_count : ndis_reduction_text_truth_table.length = 2 := by simp [ndis_reduction_text_truth_table, booleanAssignments_length]
+theorem ndis_reduction_text_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ndis_reduction_text_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ndis_reduction_text_truth_table_true_count : booleanTrueCount ndis_reduction_text_truth_table = 1 := by decide
+theorem ndis_reduction_text_truth_table_false_count : booleanFalseCount ndis_reduction_text_truth_table = 1 := by decide
+
+def ndis_index_consider_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [madeOrVaried45C] =>
+        ndis_index_consider madeOrVaried45C
+    | _ => false)
+theorem ndis_index_consider_truth_table_row_count : ndis_index_consider_truth_table.length = 2 := by simp [ndis_index_consider_truth_table, booleanAssignments_length]
+theorem ndis_index_consider_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ndis_index_consider_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ndis_index_consider_truth_table_true_count : booleanTrueCount ndis_index_consider_truth_table = 1 := by decide
+theorem ndis_index_consider_truth_table_false_count : booleanFalseCount ndis_index_consider_truth_table = 1 := by decide
+
+def ndis_index_no_other_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [makingIndexDetermination, madeOrVaried45C] =>
+        ndis_index_no_other makingIndexDetermination madeOrVaried45C
+    | _ => false)
+theorem ndis_index_no_other_truth_table_row_count : ndis_index_no_other_truth_table.length = 4 := by simp [ndis_index_no_other_truth_table, booleanAssignments_length]
+theorem ndis_index_no_other_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_index_no_other_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_index_no_other_truth_table_true_count : booleanTrueCount ndis_index_no_other_truth_table = 1 := by decide
+theorem ndis_index_no_other_truth_table_false_count : booleanFalseCount ndis_index_no_other_truth_table = 3 := by decide
+
+def ndis_index_unclaimed_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [oldFrameworkPlan, determinationApplies, indexationDay, unclaimedAmount] =>
+        ndis_index_unclaimed oldFrameworkPlan determinationApplies indexationDay unclaimedAmount
+    | _ => false)
+theorem ndis_index_unclaimed_truth_table_row_count : ndis_index_unclaimed_truth_table.length = 16 := by simp [ndis_index_unclaimed_truth_table, booleanAssignments_length]
+theorem ndis_index_unclaimed_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_index_unclaimed_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_index_unclaimed_truth_table_true_count : booleanTrueCount ndis_index_unclaimed_truth_table = 1 := by decide
+theorem ndis_index_unclaimed_truth_table_false_count : booleanFalseCount ndis_index_unclaimed_truth_table = 15 := by decide
+
+def ndis_index_text_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationApplies] =>
+        ndis_index_text determinationApplies
+    | _ => false)
+theorem ndis_index_text_truth_table_row_count : ndis_index_text_truth_table.length = 2 := by simp [ndis_index_text_truth_table, booleanAssignments_length]
+theorem ndis_index_text_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ndis_index_text_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ndis_index_text_truth_table_true_count : booleanTrueCount ndis_index_text_truth_table = 1 := by decide
+theorem ndis_index_text_truth_table_false_count : booleanFalseCount ndis_index_text_truth_table = 1 := by decide
+
+def ndis_rules_support_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleAboutFundingOrProvision, reasonableNecessaryOrGeneralSupport] =>
+        ndis_rules_support_scope ruleAboutFundingOrProvision reasonableNecessaryOrGeneralSupport
+    | _ => false)
+theorem ndis_rules_support_scope_truth_table_row_count : ndis_rules_support_scope_truth_table.length = 4 := by simp [ndis_rules_support_scope_truth_table, booleanAssignments_length]
+theorem ndis_rules_support_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_rules_support_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_rules_support_scope_truth_table_true_count : booleanTrueCount ndis_rules_support_scope_truth_table = 1 := by decide
+theorem ndis_rules_support_scope_truth_table_false_count : booleanFalseCount ndis_rules_support_scope_truth_table = 3 := by decide
+
+def ndis_rules_delivery_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleWithinSubsectionOne, concernsMannerOrProvider] =>
+        ndis_rules_delivery ruleWithinSubsectionOne concernsMannerOrProvider
+    | _ => false)
+theorem ndis_rules_delivery_truth_table_row_count : ndis_rules_delivery_truth_table.length = 4 := by simp [ndis_rules_delivery_truth_table, booleanAssignments_length]
+theorem ndis_rules_delivery_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_rules_delivery_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_rules_delivery_truth_table_true_count : booleanTrueCount ndis_rules_delivery_truth_table = 1 := by decide
+theorem ndis_rules_delivery_truth_table_false_count : booleanFalseCount ndis_rules_delivery_truth_table = 3 := by decide
+
+def ndis_rules_compensation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleWithinSubsectionOne, specifiedCompensationOrInsurance] =>
+        ndis_rules_compensation ruleWithinSubsectionOne specifiedCompensationOrInsurance
+    | _ => false)
+theorem ndis_rules_compensation_truth_table_row_count : ndis_rules_compensation_truth_table.length = 4 := by simp [ndis_rules_compensation_truth_table, booleanAssignments_length]
+theorem ndis_rules_compensation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_rules_compensation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_rules_compensation_truth_table_true_count : booleanTrueCount ndis_rules_compensation_truth_table = 1 := by decide
+theorem ndis_rules_compensation_truth_table_false_count : booleanFalseCount ndis_rules_compensation_truth_table = 3 := by decide
+
+def ndis_rules_surrender_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ruleWithinSubsectionOne, compensationForgoneByAgreement] =>
+        ndis_rules_surrender ruleWithinSubsectionOne compensationForgoneByAgreement
+    | _ => false)
+theorem ndis_rules_surrender_truth_table_row_count : ndis_rules_surrender_truth_table.length = 4 := by simp [ndis_rules_surrender_truth_table, booleanAssignments_length]
+theorem ndis_rules_surrender_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_rules_surrender_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_rules_surrender_truth_table_true_count : booleanTrueCount ndis_rules_surrender_truth_table = 1 := by decide
+theorem ndis_rules_surrender_truth_table_false_count : booleanFalseCount ndis_rules_surrender_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

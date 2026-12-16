@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "63948c7c269705df3c0ec579bb3b8cb4f00e112d5c03d18764922b763226b9ca",
+  "scenarios_sha256": "537303a20df74cacf4fbafabb5ce1061b84711e2358957efb48a0e4f6e3308e7",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -7001,6 +7001,292 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "15-2",
           "sha256": "c09e401f8f4cbd1871d7b053be7f8e1fb987d081cb744f44eddfdaa97d837d33"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-extrinsic-assistance",
+      "interpretation": "Extrinsic material must be capable of assisting ascertainment of meaning.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "interpret_extrinsic_ambiguous",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "15AB",
+          "sha256": "8effc50caad7460b24c9e59c2aaee57cf4f784307c49020fca9649882e2fa377"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-extrinsic-ambiguity",
+      "interpretation": "The ambiguity pathway requires ambiguity or obscurity.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "interpret_extrinsic_ambiguous",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "15AB",
+          "sha256": "8effc50caad7460b24c9e59c2aaee57cf4f784307c49020fca9649882e2fa377"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-extrinsic-absurd",
+      "interpretation": "The absurdity pathway requires the specified ordinary-meaning result.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "interpret_extrinsic_absurd",
+          "source_key": "acts-interpretation-act-1901",
+          "provision": "15AB",
+          "sha256": "6569059155e37d95a7cb0f4b8e7d63c3a068eef0b1ac843b711bf56984aa986b"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-substitution-personal",
+      "interpretation": "The substitution power is personal to the Minister.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_501a_substitute",
+          "source_key": "migration-act-1958",
+          "provision": "501A",
+          "sha256": "c32268b9321c6b4a1f3ea84951f5f2a620c60b3201a5d1be9afce23c26bb0760"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-substitution-national",
+      "interpretation": "The alternative substitution requires national-interest satisfaction.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_501a_alternative",
+          "source_key": "migration-act-1958",
+          "provision": "501A",
+          "sha256": "fa8db38bb23417aa6ce690cb968a25ee38462467a62580f79266cb2b1290c558"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-substitution-overlap",
+      "interpretation": "The factual predicates for the two powers can overlap; their procedural provisions differ.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "ministerPersonally": true,
+          "nationalInterestSatisfied": true,
+          "originalWithin501A": true,
+          "personNotSatisfyMinister": true,
+          "reasonableSuspicion": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_501a_alternative",
+          "source_key": "migration-act-1958",
+          "provision": "501A",
+          "sha256": "fa8db38bb23417aa6ce690cb968a25ee38462467a62580f79266cb2b1290c558"
+        },
+        {
+          "id": "migration_501a_substitute",
+          "source_key": "migration-act-1958",
+          "provision": "501A",
+          "sha256": "c32268b9321c6b4a1f3ea84951f5f2a620c60b3201a5d1be9afce23c26bb0760"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-adverse-substitution",
+      "interpretation": "Section 501B requires the specified adverse delegate decision.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_501b_substitute",
+          "source_key": "migration-act-1958",
+          "provision": "501B",
+          "sha256": "c5b47ef68704aa1eda3e141b5a3c02279235ce402ad6adb7040f45e9fe15e8f1"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-revocation-representations",
+      "interpretation": "Revocation requires representations in accordance with the invitation.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_501ca_revocation",
+          "source_key": "migration-act-1958",
+          "provision": "501CA",
+          "sha256": "75b155bb5512371161804ed0a2464d6ff6a48378229d7dc8176d75c31bb9c0e1"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-revocation-alternative",
+      "interpretation": "The Minister must be satisfied of at least one specified revocation basis.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_501ca_revocation",
+          "source_key": "migration-act-1958",
+          "provision": "501CA",
+          "sha256": "75b155bb5512371161804ed0a2464d6ff6a48378229d7dc8176d75c31bb9c0e1"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-ndis-plan-class",
+      "interpretation": "The plan must fall within the specified class.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ndis_reduction_scope",
+          "source_key": "national-disability-insurance-scheme-act-2013",
+          "provision": "34A",
+          "sha256": "ec0f3957d1b6687641485dbcd32fbf7c3e4a81e7567ed98d8bcadad30fabbb65"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-ndis-excluded-subclass",
+      "interpretation": "The excluded subgroup applies only to plans in any specified subclass.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ndis_excluded_subgroup",
+          "source_key": "national-disability-insurance-scheme-act-2013",
+          "provision": "34A",
+          "sha256": "6a8f72105c788dfebeffd1b9ef413ef7c87d7473388fcd06ea7555e37348839c"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-ndis-index-authority",
+      "interpretation": "The prohibition on other determinations is absent when a section 45C determination is made or varied.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ndis_index_consider",
+          "source_key": "national-disability-insurance-scheme-act-2013",
+          "provision": "34B",
+          "sha256": "433fd8000d6abc5c43dbd768c837aa01591c861a773effed108651d1c6e15ddb"
+        },
+        {
+          "id": "ndis_index_no_other",
+          "source_key": "national-disability-insurance-scheme-act-2013",
+          "provision": "34B",
+          "sha256": "81a65724094815986edc1f0eca1d65b7c16b195703b380e63ded279fa1624848"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-ndis-index-plan",
+      "interpretation": "The indexation rule concerns old framework plans.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ndis_index_unclaimed",
+          "source_key": "national-disability-insurance-scheme-act-2013",
+          "provision": "34B",
+          "sha256": "2e6ed42fe0faa3b556948a969d0b8c52419d7a35cefe34bedbc93c9103c2a024"
+        }
+      ]
+    },
+    {
+      "id": "interpretation-plans-ndis-index-day",
+      "interpretation": "The indexation effect occurs on the indexation day.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ndis_index_unclaimed",
+          "source_key": "national-disability-insurance-scheme-act-2013",
+          "provision": "34B",
+          "sha256": "2e6ed42fe0faa3b556948a969d0b8c52419d7a35cefe34bedbc93c9103c2a024"
         }
       ]
     }

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:41:57.674492+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "15AB",
+  "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+  "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act",
+  "extractor_version": 5,
+  "provision_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+  "focus": "1",
+  "focus_span": {
+    "start": 63,
+    "end": 826,
+    "sha256": "a89efdb0942437f1623be9cfdd977ace09c65472f66716b10602ad77d5dda216"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_61e773476aa7c270e73c.",
+  "usage": {
+    "elapsed_ms": 2632.58,
+    "prompt_sha256": "1136eba8e8a6982e2b8fc12e603ac0f8b32937bcaefe5a669ef0df723abcb174",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 468,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 251,
+    "load_duration_ns": 135782782
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2632.58,
+        "prompt_sha256": "1136eba8e8a6982e2b8fc12e603ac0f8b32937bcaefe5a669ef0df723abcb174",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 251,
+        "load_duration_ns": 135782782
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_61e773476aa7c270e73c",
+    "meaning": "true means that extrinsic material may be used to determine the meaning of a provision when the ordinary meaning leads to an unreasonable result",
+    "inputs": [
+      "material_not_forming_part_of_act",
+      "provision_ambiguous_or_obscure",
+      "ordinary_meaning_leads_to_unreasonable_result"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "material_not_forming_part_of_act",
+          "value": true
+        },
+        {
+          "input": "provision_ambiguous_or_obscure",
+          "value": true
+        },
+        {
+          "input": "ordinary_meaning_leads_to_unreasonable_result",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the exclusion in subsection (3) of the Acts Interpretation Act",
+      "does not model the requirement that the material must be capable of assisting in the ascertainment of the meaning",
+      "does not model the requirement that the use of extrinsic material is subject to subsection (3)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "material_not_forming_part_of_act"
+      },
+      {
+        "var": "provision_ambiguous_or_obscure"
+      },
+      {
+        "var": "ordinary_meaning_leads_to_unreasonable_result"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 610,
+    "end": 825,
+    "sha256": "4ebb433228b5a571c39d57661fcb638dd8b45d44b58813eae2fd526418177a02"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

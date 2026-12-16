@@ -1,0 +1,145 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v8/draft-61e773476aa7c270e73c.json",
+      "candidate_sha256": "d5df320faa0b59f07b2baa552da339f774ab5a0a81e6261a93dd5053ec8dc4f0",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "reviewed_rule": "interpret_extrinsic_absurd",
+      "reviewed_formula_sha256": "0304c161b67a2d26200173af8f1cdeb266932e4ba9826d18771bfd0e65676bea",
+      "assumptions": "Compare the unreasonable-result pathway for extrinsic material capable of assisting. The draft additionally requires ambiguity.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "external": true,
+            "canAssist": true,
+            "ambiguous": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "material_not_forming_part_of_act": true,
+            "provision_ambiguous_or_obscure": false,
+            "ordinary_meaning_leads_to_unreasonable_result": true
+          },
+          "reviewed_inputs": {
+            "materialCanAssist": true,
+            "ordinaryMeaningManifestlyAbsurdOrUnreasonable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v8/draft-1454808361d6180481af.json",
+      "candidate_sha256": "b64b8aba859c80930b9c836e60fe5990ccc9bd914a871788b4c6d8a6c0338f98",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "reviewed_rule": "migration_501a_scope",
+      "reviewed_formula_sha256": "8bfc0937c360393ddcf93ba73d4c66985e08d0af9df34d2e73785f02415cb5a9",
+      "assumptions": "The original decision is not to refuse or cancel under section 501. Section 501A(1) applies regardless of the original character findings.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "delegateOrArt": true,
+            "nonAdverse": true,
+            "passes": false,
+            "suspects": false
+          },
+          "candidate_inputs": {
+            "delegate_or_art_makes_decision": true,
+            "person_satisfies_character_test": false,
+            "delegate_or_art_reasonably_suspects_failure": false
+          },
+          "reviewed_inputs": {
+            "delegateOrArt": true,
+            "decisionNotToRefuseOrCancelUnder501": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "delegateOrArt": true,
+            "nonAdverse": true,
+            "passes": true,
+            "suspects": false
+          },
+          "candidate_inputs": {
+            "delegate_or_art_makes_decision": true,
+            "person_satisfies_character_test": true,
+            "delegate_or_art_reasonably_suspects_failure": false
+          },
+          "reviewed_inputs": {
+            "delegateOrArt": true,
+            "decisionNotToRefuseOrCancelUnder501": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "delegateOrArt": true,
+            "nonAdverse": true,
+            "passes": true,
+            "suspects": true
+          },
+          "candidate_inputs": {
+            "delegate_or_art_makes_decision": true,
+            "person_satisfies_character_test": true,
+            "delegate_or_art_reasonably_suspects_failure": true
+          },
+          "reviewed_inputs": {
+            "delegateOrArt": true,
+            "decisionNotToRefuseOrCancelUnder501": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v8/draft-307ebb362f5138a5d367.json",
+      "candidate_sha256": "e5a63cb5356a629994c483f11740c0c2ab24b3663f3b7fc3cf360a073393356a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+      "reviewed_rule": "migration_501b_scope",
+      "reviewed_formula_sha256": "55f389bb34167900ead962aaff909a970281e7e95e087eb9caa2b816f8e6e113",
+      "assumptions": "The supplied findings describe the original decision under subsection 501(1) or (2).",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v8/draft-f0d0c2913ec561250bf3.json",
+      "candidate_sha256": "341446846044028cf17396a4555b13f17cca108418b3a3c967df4bd62abf78f8",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:b88ea39987ecd77803fed08c5a567ce0ddb3ae6520df18aef86d3133e54142f3",
+      "reviewed_rule": "interpret_grammatical_forms",
+      "reviewed_formula_sha256": "32e57df6daa5f9c15914ea18fb745c2edd94e12bccc7d91cc1ea3cfaecdcc7bc",
+      "assumptions": "The grammatical form is of the same word or phrase.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "9003dbb6cfd4113d72c6ef67bec5992b08dc1bdfbb0643eb01fe03cfc496c976"
+}

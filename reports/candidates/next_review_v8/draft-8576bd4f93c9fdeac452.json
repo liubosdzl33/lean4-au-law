@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:43:10.583564+00:00",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "provision": "1",
+  "provision_key": "v3:ca5ef260064653c3f7aaf14f575bfb595b534237c0d9fadd0d9109f3acac8dab",
+  "locator": "Chapter 1 — Introduction / Part 1 — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "4e5541dd887775bc866764f4426361d700ece4e84a4217f25c14acd9d0e8d043",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 90,
+    "sha256": "4e5541dd887775bc866764f4426361d700ece4e84a4217f25c14acd9d0e8d043"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8576bd4f93c9fdeac452.",
+  "usage": {
+    "elapsed_ms": 1693.28,
+    "prompt_sha256": "e6be79701c093b32b85eac3c141f1255b4299665eaedf1bf6cbdc1dc0982e4e3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 315,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 147,
+    "load_duration_ns": 129614988
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1693.28,
+        "prompt_sha256": "e6be79701c093b32b85eac3c141f1255b4299665eaedf1bf6cbdc1dc0982e4e3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 315,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 129614988
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_8576bd4f93c9fdeac452",
+    "meaning": "the act is cited with the short title",
+    "inputs": [
+      "short_title_cited"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_cited",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the act's citation is not explicitly linked to any procedural condition in this subsection",
+      "the short title does not include any exceptions or conditions for citation",
+      "the subsection does not address other potential titles or references"
+    ]
+  },
+  "formula": {
+    "var": "short_title_cited"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 90,
+    "sha256": "e819a269634cea42388b9c988ce941eb79a06d1b8c1297bd62fd73165b78169b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

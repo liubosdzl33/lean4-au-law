@@ -1,0 +1,150 @@
+{
+  "jobs": [
+    {
+      "name": "draft-83ed551f6ef7ca0b9638",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:98a43474e3cb698ed8c26b82d93c10ee2339611abbd37d03d287945aeac7a3e9",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_83ed551f6ef7ca0b9638."
+    },
+    {
+      "name": "draft-dcf00258066b88f76c80",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:4bedae5ff7ff484546b527583f4ddfb6054dbf5b41a9858d6f0bae37cfc385a9",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_dcf00258066b88f76c80."
+    },
+    {
+      "name": "draft-d07494792eaa1b7f6f48",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a7e7746e6925588f6471a3347ace4b9aaa9bfe2ed18118f7980e9b4cf599959b",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_d07494792eaa1b7f6f48."
+    },
+    {
+      "name": "draft-bb4334465b6dfe90749e",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:63443d7c29fb5b3b7c9b3d7b96817ca329b6def128038417721ac24ebe32c0fa",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_bb4334465b6dfe90749e."
+    },
+    {
+      "name": "draft-3017f48fd1506d955f04",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:7cd506d5b6493feb2e2e8181f04fa217dbcc1f4ea1b964d608c2873788189e28",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_3017f48fd1506d955f04."
+    },
+    {
+      "name": "draft-94d79de4ea9bb83958f8",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2983a47e42dc7c86a8f4f509bebf0ef11429e9bc8fbf611283b16a90d922c166",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_94d79de4ea9bb83958f8."
+    },
+    {
+      "name": "draft-2952cb71baa1113652ce",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a9d2ebf18e90de9270b29b383beca9edf07b1657adc6acf458b970e742e4102b",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_2952cb71baa1113652ce."
+    },
+    {
+      "name": "draft-d3a0aac1adbb79069c2d",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:2a191376af17e40d1e170878baa3513300c3e6443598b932e87c3bf5a4c39e17",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_d3a0aac1adbb79069c2d."
+    },
+    {
+      "name": "draft-c687b17d2f5c34effa11",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:a5b6daeae122c25f178807b98020e16eb27ff1ef011f9853bcc4ce906c44bcdc",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c687b17d2f5c34effa11."
+    },
+    {
+      "name": "draft-16933e0be004b46ea899",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5a36511f33aca4998008cea06847482d3132a57c0f05e10253e36c54d419ff46",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_16933e0be004b46ea899."
+    },
+    {
+      "name": "draft-313a4493e1e3b862f4cb",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:f9df203ff86bdf86102e9d6f8a3c0a75d79e021e90fa69322fb431fcffd5211c",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_313a4493e1e3b862f4cb."
+    },
+    {
+      "name": "draft-c21e2ed42282730ea1f6",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:38011235dfcb6d979293d4648288048a1650b988bf66f9a233cf1e8c5d2e59ef",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c21e2ed42282730ea1f6."
+    },
+    {
+      "name": "draft-b90f0f3507b142b3be67",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:47de82f3edff5b5835785ee83fb41ca4045a479038051dc50e7cd6fdc4a43eb2",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b90f0f3507b142b3be67."
+    },
+    {
+      "name": "draft-20f20d6652c2109c617c",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:21c3bf4f830441237380960af2855ae34446e96ccfc7842a983bdfc35e6eed14",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_20f20d6652c2109c617c."
+    },
+    {
+      "name": "draft-abc01a8c55ed108806f6",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:bd3d44aacf1bdacc12f075b0095887f24cc146a92cc0e8cee93caa48c3cc9285",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_abc01a8c55ed108806f6."
+    },
+    {
+      "name": "draft-677e9f1fa4987da31ece",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:8c6d11fdd9d260207f446dbc954b937a6a8c5891fe13de7d31e0a010c47a7dd6",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_677e9f1fa4987da31ece."
+    },
+    {
+      "name": "draft-39aa3e7378bba8b1dc20",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:188234c21497fb931997666ec4b25061ada120f31407a9536ef06e6e9c51ddf2",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_39aa3e7378bba8b1dc20."
+    },
+    {
+      "name": "draft-f141f2cb1bc446512c94",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:7fd1c6817b5a9bde316f58fa0ec79f52aaec98483f69f1d7c362d9e3874613cd",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f141f2cb1bc446512c94."
+    },
+    {
+      "name": "draft-8d92dbbc88727cd39112",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:e988c7c761971d7b97f7fc9c4ac290cd4cc34732d50c25fad21b2bbec173ee86",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8d92dbbc88727cd39112."
+    },
+    {
+      "name": "draft-aacf523a57ffc52607b0",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:b47cc0eeb2b558db55295215d852ca12064258d62069e2e43c408a4e0061e261",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_aacf523a57ffc52607b0."
+    }
+  ],
+  "skipped": [],
+  "offset": 0,
+  "total_jobs": 50,
+  "remaining_jobs": 30,
+  "limits": "Drafts are unreviewed. Review source context and cross-references before promotion.",
+  "worklist_sha256": "511c65a9df9bc46f7c72c35cfa50ea828b1135c4aa8f2149312637f9874e2434"
+}

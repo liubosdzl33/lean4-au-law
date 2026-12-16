@@ -1,0 +1,307 @@
+{
+  "source_summaries": [
+    {
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "unmatched_headings": 80,
+      "matched_headings": 3
+    },
+    {
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "unmatched_headings": 897,
+      "matched_headings": 62
+    },
+    {
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "unmatched_headings": 282,
+      "matched_headings": 92
+    }
+  ],
+  "items": [
+    {
+      "id": "44c10acec9169673b52032fc09213c94baaee114ab309a39be7d676682f75371",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "15AB",
+      "provision_key": "v3:41043df787b43a06259d8bdee44ab4eb789cf8a62ea5baa9ff0967e30333ba98",
+      "provision_sha256": "96785495735464c33a27d7a727444cf53a3f0c2291e6a424582d67b074981c6d",
+      "locator": "Part 5 — General interpretation rules / section 15AB Use of extrinsic material in the interpretation of an Act",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "bf90b2e4220c1ab08f40c1ad11ac98c16ea7dc4305247dbe509a989c9178edf0",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "501A",
+      "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+      "provision_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501A Refusal or cancellation of visa—setting aside and substitution of non ‑ adverse decision under subsection 501(1) or (2)",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "46f074529d40f6843c8b88eaeaf1290fc27ff9778dca18f4b2bee85b6936ff2a",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "34A",
+      "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+      "provision_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "dde843ed2651b716318fac7738bc15e390f3e4e8c2d351379e50fe6ae4065065",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "15AC",
+      "provision_key": "v3:7117eecfd1baf53ac1cffb8c8a9623bc3f46b7b26cb725b91336096bc0a7ba92",
+      "provision_sha256": "b99618dd74c63ecde44bf860da969c31c1c84b4bd3e880c47ea760061b4030ed",
+      "locator": "Part 5 — General interpretation rules / section 15AC Changes to style not to affect meaning",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "80402c310a5263edbd8413f34cd6a453eb7e07844943e124d44254dfa6a5cb4a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "501B",
+      "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+      "provision_sha256": "ceb61b156591e0ba11f7c26345a62c2e9475315783e16c7eb20671ca937a4cdd",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501B Refusal or cancellation of visa—setting aside and substitution of adverse decision under subsection 501(1) or (2)",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "6072677a3dbdc7c9e1f679f03af61348359622d89f17ef480b7b59f6b9c0d8bf",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "34B",
+      "provision_key": "v3:70f5480dc7a57a909eb028af7fa408dc6ce7a0d77068f5d81c3a1821a1230216",
+      "provision_sha256": "79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "384d385fcb090000d873358ecc166c25962315c59be963659dd071e4391c5dcd",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "15AD",
+      "provision_key": "v3:4a7299c30b66c78e8d577d543edba92ab82d1b023a5048a29735bd8affd5f60f",
+      "provision_sha256": "1235fec86e23ef04cb4af443b9763becfbd3c042b9883c35a5925fec8a2aed25",
+      "locator": "Part 5 — General interpretation rules / section 15AD Examples",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "a691a3ccfbdb153831fc80fa265f9d4deb3480815e1f43173e3a3f71e9ad5fcb",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "501BA",
+      "provision_key": "v3:b78f1707e40d86e419f6ee4deee10cfc0e3b605c2c50d4b19aa651dc932235e6",
+      "provision_sha256": "cf5935a0aac35250203dd576b7a6318554b9d99a99cb9b44bca7d276fc5f57b2",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501BA Cancellation of visa—setting aside and substitution of non ‑ adverse decision under section 501CA",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "56aa2517d0d082f3a2724e3f6e9c6ba4dc0618b4b0d1136e8094483fa659b91f",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "35",
+      "provision_key": "v3:3cb5a727ff86219e820de7f25989951a06380185a6863fd939772e5bd9c6a906",
+      "provision_sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0",
+      "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 35 National Disability Insurance Scheme rules for statement of participant supports",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "224c301ea00d299eb1e019168cdc05b222983e8fc663a0451b3bb5613fae9a4f",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "18A",
+      "provision_key": "v3:b88ea39987ecd77803fed08c5a567ce0ddb3ae6520df18aef86d3133e54142f3",
+      "provision_sha256": "793f8978ec4bbf8c7cfadfdb5e3e634e09b37ed6ffbbcecc56ab39a8c370eea6",
+      "locator": "Part 5 — General interpretation rules / section 18A Parts of speech and grammatical forms",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "abc7a8a96e71609d99847a4ef94914d532492bb11ef9bb2b413623e57a4b3607",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "501CA",
+      "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+      "provision_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+      "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501CA Cancellation of visa—revocation of decision under subsection 501(3A) (person serving sentence of imprisonment)",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "0dffcc6136e1be7d9e4b0b710f7b3806c993ccdd9dac36e514ee67f92f35c33d",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:ca5ef260064653c3f7aaf14f575bfb595b534237c0d9fadd0d9109f3acac8dab",
+      "provision_sha256": "4e5541dd887775bc866764f4426361d700ece4e84a4217f25c14acd9d0e8d043",
+      "locator": "Chapter 1 — Introduction / Part 1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2aca2887d60eb068bf202b1fa39b2a4def6914b402ae202a68c47d2216a369f6",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:a5b6daeae122c25f178807b98020e16eb27ff1ef011f9853bcc4ce906c44bcdc",
+      "provision_sha256": "19aa6d8d890e93d3e02e6e6638e77ecb0bd1fb4f2c4557937df66b678455093d",
+      "locator": "Part 1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "fcc29afbb827fa1cc820edf4fbe60de89287692f479c0f2c138153e23436e254",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:bd3d44aacf1bdacc12f075b0095887f24cc146a92cc0e8cee93caa48c3cc9285",
+      "provision_sha256": "489c3af94e8afa6d0b14842e2c49611140bd6794affccfbc0d04347a7415cbfb",
+      "locator": "Part 1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "c54e253aa0d0976e0fd2271f78cba49d518cc921ed72b4856d603ec212e29716",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:5dfb6463aafb7bae24abff39818f0713b1e1ddc2db0c0c7faa017eb7d19bd840",
+      "provision_sha256": "7ce5af2b4adda4cf05f2b36deb90cf34a685b4ab09f9ca2f121f7035416447ba",
+      "locator": "Chapter 1 — Introduction / Part 1 — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "5b3fbf3f4d19273dbb1a62f7424195faa89955118bc8b0e50c371b7e86b7adf1",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "1A",
+      "provision_key": "v3:47de82f3edff5b5835785ee83fb41ca4045a479038051dc50e7cd6fdc4a43eb2",
+      "provision_sha256": "c53b8189290e668e272fb41ff3744d3e261967a7e96c88407c746f53de7d63b6",
+      "locator": "Part 1 — Preliminary / section 1A Simplified outline",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2a313085302b3dab0015308cbea91d01dff28be93b0ac99d596bdefd3b7e983a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:e988c7c761971d7b97f7fc9c4ac290cd4cc34732d50c25fad21b2bbec173ee86",
+      "provision_sha256": "47859630006557d1b18bad32d76ac79a28d1007599a9b75a983a883388177040",
+      "locator": "Part 1 — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2d59732c81c3aa2b009eaaa13bc2dfe4c8c81b8f3c7250de40be52011f3c0aff",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "3",
+      "provision_key": "v3:8ea545688dbb769a3b6e6094b116544ed6f7367a2659ea96f0dc3c3fb9babc7c",
+      "provision_sha256": "49e35af459daaa551b69e864a56684a1891742365fe9e73dfdf048cf5e9683cf",
+      "locator": "Chapter 1 — Introduction / Part 2 — Objects and principles / section 3 Objects of Act",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "da04d4d46d86f0cc7e4ad23ad2bb2911b313c7851101f67d49e6c6a1564541a9",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "source_url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+      "provision": "2A",
+      "provision_key": "v3:188234c21497fb931997666ec4b25061ada120f31407a9536ef06e6e9c51ddf2",
+      "provision_sha256": "ef74a18ca3c830b434258901b86515c3fd411d9fb518968e0ee88cbe5df84547",
+      "locator": "Part 1 — Preliminary / section 2A Binding the Crown",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "9d8002d1310ddcc4450d8bdb837fde4c23e4a711a6c82220f197fbb32db6c9d7",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+      "provision": "3",
+      "provision_key": "v3:8219fda7eddbcb378318014803c9bfafcaf14f299ad0e56c58dbff67bb0719a2",
+      "provision_sha256": "231376c3ed2b8ad1b92dc2a7ff2a3f7d5cfbe7ea3f3bd3cfc3fa0ef5acf5e258",
+      "locator": "Part 1 — Preliminary / section 3 Repeal and savings",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    }
+  ],
+  "extractor_version": 5,
+  "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
+  "ledger_sha256": "0c20edc388d483134c068dd33326bf4ace7a49bb23e6df02d715f7809f51d6d1",
+  "preferred": {
+    "acts-interpretation-act-1901": [
+      "15AB",
+      "15AC",
+      "15AD",
+      "18A"
+    ],
+    "migration-act-1958": [
+      "501A",
+      "501B",
+      "501BA",
+      "501CA"
+    ],
+    "national-disability-insurance-scheme-act-2013": [
+      "34A",
+      "34B",
+      "35"
+    ]
+  },
+  "limits": "Matching rules do not establish complete legal coverage. Review each provision and its context."
+}

@@ -1,9 +1,15 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the appointments and admissions increment
+**Prepared:** 17 December 2026, after the interpretation and plans increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Interpretation and plans
+
+The [new increment](../docs/INTERPRETATION_AND_PLANS.md) adds 14 checks
+for extrinsic material, migration decision conditions and NDIS plan scope.
+The separate Lean arithmetic model uses supplied funding inputs.
 
 ## Appointments and admissions
 

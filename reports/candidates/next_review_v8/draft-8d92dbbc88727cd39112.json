@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:43:54.038559+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "2",
+  "provision_key": "v3:e988c7c761971d7b97f7fc9c4ac290cd4cc34732d50c25fad21b2bbec173ee86",
+  "locator": "Part 1 — Preliminary / section 2 Commencement",
+  "extractor_version": 5,
+  "provision_sha256": "47859630006557d1b18bad32d76ac79a28d1007599a9b75a983a883388177040",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 127,
+    "sha256": "47859630006557d1b18bad32d76ac79a28d1007599a9b75a983a883388177040"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8d92dbbc88727cd39112.",
+  "usage": {
+    "elapsed_ms": 1642.96,
+    "prompt_sha256": "e98c9d8792450636f1ad126f530234bc462d1e3f75b1988568a4946053e36ff7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 311,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 153,
+    "load_duration_ns": 130213340
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1642.96,
+        "prompt_sha256": "e98c9d8792450636f1ad126f530234bc462d1e3f75b1988568a4946053e36ff7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 311,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 153,
+        "load_duration_ns": 130213340
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_8d92dbbc88727cd39112",
+    "meaning": "true means the several Parts of this Act come into operation on such dates as are respectively fixed by Proclamation",
+    "inputs": [
+      "proclamation_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proclamation_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the specific dates are not modeled",
+      "the mechanism of Proclamation is not modeled",
+      "the effect of Proclamation on different Parts is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "proclamation_made"
+  },
+  "evidence_span": {
+    "start": 15,
+    "end": 127,
+    "sha256": "4810f229a3962ffb179c4eeab81bfca50f1e1d9706510baa8420eaf4f2ccee0e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

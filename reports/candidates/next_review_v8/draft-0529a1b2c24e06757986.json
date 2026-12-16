@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:42:06.890882+00:00",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "provision": "34A",
+  "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+  "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34A Determination reducing funding for groups of supports",
+  "extractor_version": 5,
+  "provision_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+  "focus": "1",
+  "focus_span": {
+    "start": 58,
+    "end": 754,
+    "sha256": "d85c5fa95384aff0833bd33585bb92d89101422bb527dba0833380075c085cca"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0529a1b2c24e06757986.",
+  "usage": {
+    "elapsed_ms": 2061.34,
+    "prompt_sha256": "a97a7e9bcb101fc1eed9cb3e6df563bc5789b5d905eeb48e56ee22e1b8457a11",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 493,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 182,
+    "load_duration_ns": 130335285
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2061.34,
+        "prompt_sha256": "a97a7e9bcb101fc1eed9cb3e6df563bc5789b5d905eeb48e56ee22e1b8457a11",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 493,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 182,
+        "load_duration_ns": 130335285
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_0529a1b2c24e06757986",
+    "meaning": "true means the Minister may determine a percentage and class of plans for reducing funding",
+    "inputs": [
+      "determination_made",
+      "percentage_specified",
+      "plan_class_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "determination_made",
+          "value": true
+        },
+        {
+          "input": "percentage_specified",
+          "value": true
+        },
+        {
+          "input": "plan_class_specified",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "sunsetting_rules_not_applied",
+      "legislative_instrument_required",
+      "only_applicable_to_old_framework_plans"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "determination_made"
+      },
+      {
+        "var": "percentage_specified"
+      },
+      {
+        "var": "plan_class_specified"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 58,
+    "end": 220,
+    "sha256": "8f0e7a810cf5ac35ba96dfac246e2ca27e2a9fced0527e2e455088035f7bde15"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

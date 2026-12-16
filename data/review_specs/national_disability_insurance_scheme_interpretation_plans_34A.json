@@ -1,0 +1,200 @@
+{
+  "source_key": "national-disability-insurance-scheme-act-2013",
+  "version_id": "C2026C00517",
+  "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+  "provision": "34A",
+  "provision_key": "v3:ea9a04fb60aaa41c230676c0f5b437cae5871c3f1bfdea1c17dd430e73aca059",
+  "provision_sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "34A": {
+      "start": 0,
+      "end": 4940,
+      "sha256": "e9c30047e7ae71f41f76b1b895a6b752f2946c8fde38a6ce103f3be992a35d70"
+    },
+    "34A(1A)": {
+      "start": 754,
+      "end": 970,
+      "sha256": "2153fcd8e0db8e32faa849d5799a7f7b2269f603a0e456a07bc7d6e639e7ec3b"
+    },
+    "34A(2)": {
+      "start": 2022,
+      "end": 3263,
+      "sha256": "ba57f855226d0947646cfece5550237fd517f425bd9b381b08c424fe34297806"
+    },
+    "34A(2A)": {
+      "start": 3263,
+      "end": 4042,
+      "sha256": "4a917c21e592e4e383058cc0512667cfe456b301c4dcfec3816cc594eb088333"
+    },
+    "34A(2B)": {
+      "start": 4042,
+      "end": 4297,
+      "sha256": "e950eee684ffdf318d35f84d7509e35b99b59dde21112e6e51af1812f5b298e8"
+    },
+    "34A(3)": {
+      "start": 4297,
+      "end": 4391,
+      "sha256": "e23003f4274c9011b0659d90abd1c605c05076ada41837a41dbcdf836bbe4df2"
+    },
+    "34A(4)": {
+      "start": 4391,
+      "end": 4523,
+      "sha256": "0e423421a4af4262edea80823c018f8975beddb4f06f88260d5dcfc3ef83abbc"
+    }
+  },
+  "rules": [
+    {
+      "id": "ndis_reduction_group",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "socialEconomicCommunityParticipation",
+        "improvedDailyLivingSkills"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "socialEconomicCommunityParticipation"
+          },
+          {
+            "var": "improvedDailyLivingSkills"
+          }
+        ]
+      },
+      "review_note": "Only the two specified groups may be selected under paragraph (1)(a).",
+      "passage_ids": [
+        "34A(1A)"
+      ]
+    },
+    {
+      "id": "ndis_reduction_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "determinationInForce",
+        "oldFrameworkPlan",
+        "planInClass",
+        "groupSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationInForce"
+          },
+          {
+            "var": "oldFrameworkPlan"
+          },
+          {
+            "var": "planInClass"
+          },
+          {
+            "var": "groupSpecified"
+          }
+        ]
+      },
+      "review_note": "An in-force determination applies to the specified group in an old framework plan within its class.",
+      "passage_ids": [
+        "34A(2)"
+      ]
+    },
+    {
+      "id": "ndis_excluded_subgroup",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "excludedSubgroupSpecified",
+        "subclassSpecified",
+        "planInSubclass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "excludedSubgroupSpecified"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "subclassSpecified"
+                }
+              },
+              {
+                "var": "planInSubclass"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The net FCA excludes the attributable subgroup amount when the plan meets the specified subclass condition.",
+      "passage_ids": [
+        "34A(2A)"
+      ]
+    },
+    {
+      "id": "ndis_excluded_method",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "excludedSubgroupSpecified",
+        "attributionMethodSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "excludedSubgroupSpecified"
+          },
+          {
+            "not": {
+              "var": "attributionMethodSpecified"
+            }
+          }
+        ]
+      },
+      "review_note": "The determination must specify how the excluded portion is determined.",
+      "passage_ids": [
+        "34A(2B)"
+      ]
+    },
+    {
+      "id": "ndis_reduction_safety",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "makingDetermination",
+        "participantSafetyConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingDetermination"
+          },
+          {
+            "not": {
+              "var": "participantSafetyConsidered"
+            }
+          }
+        ]
+      },
+      "review_note": "The Minister must have regard to participant safety when making the determination.",
+      "passage_ids": [
+        "34A(3)"
+      ]
+    },
+    {
+      "id": "ndis_reduction_text",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "determinationApplies"
+      ],
+      "formula": {
+        "var": "determinationApplies"
+      },
+      "review_note": "The determination does not alter or require alteration of the plan text.",
+      "passage_ids": [
+        "34A(4)"
+      ]
+    }
+  ]
+}

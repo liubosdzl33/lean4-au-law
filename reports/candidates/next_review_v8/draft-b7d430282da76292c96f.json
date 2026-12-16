@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:43:07.157927+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501CA",
+  "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501CA Cancellation of visa—revocation of decision under subsection 501(3A) (person serving sentence of imprisonment)",
+  "extractor_version": 5,
+  "provision_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+  "focus": "1",
+  "focus_span": {
+    "start": 117,
+    "end": 319,
+    "sha256": "13961da8065b1fd6b829a434c19870a0dbe3c42e002c316933011671d7a0ca81"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b7d430282da76292c96f.",
+  "usage": {
+    "elapsed_ms": 2560.53,
+    "prompt_sha256": "64d5306ed93a5c19220fe20d1ef5b27b6b86aeafe58271cef0d1b7f7e39692cb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 361,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 246,
+    "load_duration_ns": 134408837
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2560.53,
+        "prompt_sha256": "64d5306ed93a5c19220fe20d1ef5b27b6b86aeafe58271cef0d1b7f7e39692cb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 361,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 246,
+        "load_duration_ns": 134408837
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_b7d430282da76292c96f",
+    "meaning": "true means the Minister has made a decision to cancel a visa under subsection 501(3A) to a person serving a sentence of imprisonment",
+    "inputs": [
+      "minister_made_decision",
+      "visa_granted_to_person",
+      "person_serving_sentence",
+      "decision_under_501_3a"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_made_decision",
+          "value": true
+        },
+        {
+          "input": "visa_granted_to_person",
+          "value": true
+        },
+        {
+          "input": "person_serving_sentence",
+          "value": true
+        },
+        {
+          "input": "decision_under_501_3a",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the content of the original decision",
+      "does not model the conditions under which the visa was granted",
+      "does not model the legal basis for revocation beyond the stated subsection"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "minister_made_decision"
+      },
+      {
+        "var": "visa_granted_to_person"
+      },
+      {
+        "var": "person_serving_sentence"
+      },
+      {
+        "var": "decision_under_501_3a"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 117,
+    "end": 318,
+    "sha256": "1b90703593eada7c92285d10d339a265b7e949106b63cb097c9bb9291b861e63"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:44:04.603091+00:00",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "provision": "3",
+  "provision_key": "v3:8ea545688dbb769a3b6e6094b116544ed6f7367a2659ea96f0dc3c3fb9babc7c",
+  "locator": "Chapter 1 — Introduction / Part 2 — Objects and principles / section 3 Objects of Act",
+  "extractor_version": 5,
+  "provision_sha256": "49e35af459daaa551b69e864a56684a1891742365fe9e73dfdf048cf5e9683cf",
+  "focus": "1",
+  "focus_span": {
+    "start": 17,
+    "end": 2370,
+    "sha256": "80c6e2608d99aa0d53a8a79b9ec9891a9209f949cc95977c6097b99821cc3f02"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_9bb0188e2165e21bd6c6.",
+  "usage": {
+    "elapsed_ms": 2061.54,
+    "prompt_sha256": "e3c1f885350d0e3bbf0f338d10e371f673343e1ab9eb97f0a29d93dd974b4014",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 890,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 130058297
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2061.54,
+        "prompt_sha256": "e3c1f885350d0e3bbf0f338d10e371f673343e1ab9eb97f0a29d93dd974b4014",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 890,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 130058297
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_9bb0188e2165e21bd6c6",
+    "meaning": "the objects of the Act include giving effect to Australia's obligations under the Convention on the Rights of Persons with Disability",
+    "inputs": [
+      "convention_rights_persons_disability"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "convention_rights_persons_disability",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the objects of the Act are not limited to this convention",
+      "the objects include other conventions and laws",
+      "the objects are not exhaustive",
+      "the interpretation of 'giving effect' is not defined in the text"
+    ]
+  },
+  "formula": {
+    "var": "convention_rights_persons_disability"
+  },
+  "evidence_span": {
+    "start": 53,
+    "end": 249,
+    "sha256": "053bd50ce2c3f3426ba42307f28ac183dddfb95ddf0d45599c98b5913d388358"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

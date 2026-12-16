@@ -1,0 +1,172 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501CA",
+  "provision_key": "v3:a09e8a46cc86b7d9615da95e240ca31f7a687c2b718830f6b02df2e7614ae235",
+  "provision_sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501CA": {
+      "start": 0,
+      "end": 2146,
+      "sha256": "31604bf7eaea7da2b3df612cf9b4fcca8504842fc35341f11c4a205b49c2299c"
+    },
+    "501CA(1)": {
+      "start": 117,
+      "end": 319,
+      "sha256": "13961da8065b1fd6b829a434c19870a0dbe3c42e002c316933011671d7a0ca81"
+    },
+    "501CA(2)": {
+      "start": 319,
+      "end": 698,
+      "sha256": "63af2e9217dff8a45b5192d589b00cf4375062288212fedd3786083409afc7ba"
+    },
+    "501CA(3)": {
+      "start": 698,
+      "end": 1103,
+      "sha256": "504405033f1477af18344969f56ce86ef1589c85f8d5a88e9d3fa4030693be5a"
+    },
+    "501CA(4)": {
+      "start": 1177,
+      "end": 1495,
+      "sha256": "cab9d9837fce9380fa1c18f4f59d94d62eddc840a2082f136fdd63502ab8cce4"
+    },
+    "501CA(5)": {
+      "start": 1495,
+      "end": 1600,
+      "sha256": "1c9efa8adf6e5ee66c8a7446055b2fe0e0fb18029cce461fd42841b4033205c1"
+    },
+    "501CA(7)": {
+      "start": 1941,
+      "end": 2146,
+      "sha256": "ad8490182eec92986d6c57386d390067636ead8ca49d3b98f7ff2384fb968a5b"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_501ca_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ministerDecisionUnder5013A"
+      ],
+      "formula": {
+        "var": "ministerDecisionUnder5013A"
+      },
+      "review_note": "The section applies to the specified original cancellation decision.",
+      "passage_ids": [
+        "501CA(1)"
+      ]
+    },
+    {
+      "id": "migration_501ca_relevant_info",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "nonDisclosable",
+        "reasonForDecision",
+        "specificallyAboutPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "nonDisclosable"
+            }
+          },
+          {
+            "var": "reasonForDecision"
+          },
+          {
+            "var": "specificallyAboutPerson"
+          }
+        ]
+      },
+      "review_note": "Relevant information excludes non-disclosable information and must satisfy both statutory conditions.",
+      "passage_ids": [
+        "501CA(2)"
+      ]
+    },
+    {
+      "id": "migration_501ca_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "originalDecisionUnder501CA"
+      ],
+      "formula": {
+        "var": "originalDecisionUnder501CA"
+      },
+      "review_note": "As soon as practicable the Minister must give the decision and relevant particulars and invite representations.",
+      "passage_ids": [
+        "501CA(3)"
+      ]
+    },
+    {
+      "id": "migration_501ca_revocation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "representationsInAccordance",
+        "passesCharacterTest",
+        "otherReasonToRevoke",
+        "ministerSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representationsInAccordance"
+          },
+          {
+            "or": [
+              {
+                "var": "passesCharacterTest"
+              },
+              {
+                "var": "otherReasonToRevoke"
+              }
+            ]
+          },
+          {
+            "var": "ministerSatisfied"
+          }
+        ]
+      },
+      "review_note": "The Minister may revoke on compliant representations and the specified satisfaction.",
+      "passage_ids": [
+        "501CA(4)"
+      ]
+    },
+    {
+      "id": "migration_501ca_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "originalDecisionRevoked"
+      ],
+      "formula": {
+        "var": "originalDecisionRevoked"
+      },
+      "review_note": "On revocation the original decision is taken not to have been made.",
+      "passage_ids": [
+        "501CA(5)"
+      ]
+    },
+    {
+      "id": "migration_501ca_review_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "decisionNotToRevokeUnder4"
+      ],
+      "formula": {
+        "var": "decisionNotToRevokeUnder4"
+      },
+      "review_note": "A decision not to revoke is not reviewable by application under Part 5.",
+      "passage_ids": [
+        "501CA(7)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "source_key": "national-disability-insurance-scheme-act-2013",
+  "version_id": "C2026C00517",
+  "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+  "provision": "34B",
+  "provision_key": "v3:70f5480dc7a57a909eb028af7fa408dc6ce7a0d77068f5d81c3a1821a1230216",
+  "provision_sha256": "79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "34B": {
+      "start": 0,
+      "end": 2000,
+      "sha256": "79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119"
+    },
+    "34B(1)": {
+      "start": 105,
+      "end": 350,
+      "sha256": "b05a7d5dfff88fc46a5fc31b6e55545e4fb58287ab18ffa8dc04977e0888e374"
+    },
+    "34B(4)": {
+      "start": 1261,
+      "end": 1869,
+      "sha256": "4db2e3dfadfdc372f01a7fd94b14eb7c15d4c7563a613f8c02908378b56cb12f"
+    },
+    "34B(5)": {
+      "start": 1869,
+      "end": 2000,
+      "sha256": "5670fdbd2e8a030ef41cf7f528eea51d1963daa8d5a25b9a99ac2fb196c750c6"
+    }
+  },
+  "rules": [
+    {
+      "id": "ndis_index_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "madeOrVaried45C"
+      ],
+      "formula": {
+        "var": "madeOrVaried45C"
+      },
+      "review_note": "The Minister must consider a determination when making or varying a section 45C determination.",
+      "passage_ids": [
+        "34B(1)"
+      ]
+    },
+    {
+      "id": "ndis_index_no_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "makingIndexDetermination",
+        "madeOrVaried45C"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingIndexDetermination"
+          },
+          {
+            "not": {
+              "var": "madeOrVaried45C"
+            }
+          }
+        ]
+      },
+      "review_note": "The Minister must not make an indexation determination in other circumstances.",
+      "passage_ids": [
+        "34B(1)"
+      ]
+    },
+    {
+      "id": "ndis_index_unclaimed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "oldFrameworkPlan",
+        "determinationApplies",
+        "indexationDay",
+        "unclaimedAmount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "oldFrameworkPlan"
+          },
+          {
+            "var": "determinationApplies"
+          },
+          {
+            "var": "indexationDay"
+          },
+          {
+            "var": "unclaimedAmount"
+          }
+        ]
+      },
+      "review_note": "On the indexation day the specified unclaimed component is increased by the factor.",
+      "passage_ids": [
+        "34B(4)"
+      ]
+    },
+    {
+      "id": "ndis_index_text",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "determinationApplies"
+      ],
+      "formula": {
+        "var": "determinationApplies"
+      },
+      "review_note": "The determination does not alter or require alteration of plan text.",
+      "passage_ids": [
+        "34B(5)"
+      ]
+    }
+  ]
+}

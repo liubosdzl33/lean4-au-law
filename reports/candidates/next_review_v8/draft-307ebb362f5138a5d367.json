@@ -1,0 +1,151 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:42:18.324942+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501B",
+  "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501B Refusal or cancellation of visa—setting aside and substitution of adverse decision under subsection 501(1) or (2)",
+  "extractor_version": 5,
+  "provision_sha256": "ceb61b156591e0ba11f7c26345a62c2e9475315783e16c7eb20671ca937a4cdd",
+  "focus": "1",
+  "focus_span": {
+    "start": 119,
+    "end": 340,
+    "sha256": "a73233f522cbce10d8d08ac5937ff0317ef3898a6f59aae9dc8ecda0a846dd61"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_307ebb362f5138a5d367.",
+  "usage": {
+    "elapsed_ms": 3756.79,
+    "prompt_sha256": "537d4b6d5491aab96eaba027f1a913d7e216e893b6cfed64725953e7f8a7d0d2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 347,
+    "load_duration_ns": 128631310
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3756.79,
+        "prompt_sha256": "537d4b6d5491aab96eaba027f1a913d7e216e893b6cfed64725953e7f8a7d0d2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 347,
+        "load_duration_ns": 128631310
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_307ebb362f5138a5d367",
+    "meaning": "true means the delegate of the Minister makes a decision under subsection 501(1) or (2) to refuse to grant a visa or cancel a granted visa",
+    "inputs": [
+      "delegate_of_minister",
+      "decision_made",
+      "under_subsection_501_1_or_2",
+      "refusal_to_grant_visa",
+      "cancellation_of_granted_visa"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "delegate_of_minister",
+          "value": true
+        },
+        {
+          "input": "decision_made",
+          "value": true
+        },
+        {
+          "input": "under_subsection_501_1_or_2",
+          "value": true
+        },
+        {
+          "input": "refusal_to_grant_visa",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "delegate_of_minister",
+          "value": true
+        },
+        {
+          "input": "decision_made",
+          "value": true
+        },
+        {
+          "input": "under_subsection_501_1_or_2",
+          "value": true
+        },
+        {
+          "input": "cancellation_of_granted_visa",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the visa or the person involved",
+      "does not model the content of the original decision",
+      "does not model the legal basis for the decision",
+      "does not model the procedural steps taken"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "delegate_of_minister"
+          },
+          {
+            "var": "decision_made"
+          },
+          {
+            "var": "under_subsection_501_1_or_2"
+          },
+          {
+            "var": "refusal_to_grant_visa"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "delegate_of_minister"
+          },
+          {
+            "var": "decision_made"
+          },
+          {
+            "var": "under_subsection_501_1_or_2"
+          },
+          {
+            "var": "cancellation_of_granted_visa"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 119,
+    "end": 339,
+    "sha256": "d78d95cd6d0cf545dbb39afab69422ea72f006f984de619842996333ddfb4da7"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

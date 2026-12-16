@@ -1,0 +1,41 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "18A",
+  "provision_key": "v3:b88ea39987ecd77803fed08c5a567ce0ddb3ae6520df18aef86d3133e54142f3",
+  "provision_sha256": "793f8978ec4bbf8c7cfadfdb5e3e634e09b37ed6ffbbcecc56ab39a8c370eea6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "18A": {
+      "start": 0,
+      "end": 202,
+      "sha256": "793f8978ec4bbf8c7cfadfdb5e3e634e09b37ed6ffbbcecc56ab39a8c370eea6"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_grammatical_forms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "definedWordOrPhrase",
+        "grammaticalVariant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "definedWordOrPhrase"
+          },
+          {
+            "var": "grammaticalVariant"
+          }
+        ]
+      },
+      "review_note": "Other parts of speech and grammatical forms have corresponding meanings.",
+      "passage_ids": [
+        "18A"
+      ]
+    }
+  ]
+}

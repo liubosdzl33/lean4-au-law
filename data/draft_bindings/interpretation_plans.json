@@ -1,0 +1,156 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v8/draft-61e773476aa7c270e73c.json",
+      "reviewed_rule": "interpret_extrinsic_absurd",
+      "variables": [
+        "external",
+        "canAssist",
+        "ambiguous",
+        "unreasonable"
+      ],
+      "candidate_bindings": {
+        "material_not_forming_part_of_act": {
+          "var": "external"
+        },
+        "provision_ambiguous_or_obscure": {
+          "var": "ambiguous"
+        },
+        "ordinary_meaning_leads_to_unreasonable_result": {
+          "var": "unreasonable"
+        }
+      },
+      "reviewed_bindings": {
+        "materialCanAssist": {
+          "and": [
+            {
+              "var": "external"
+            },
+            {
+              "var": "canAssist"
+            }
+          ]
+        },
+        "ordinaryMeaningManifestlyAbsurdOrUnreasonable": {
+          "var": "unreasonable"
+        }
+      },
+      "domain": {
+        "var": "canAssist"
+      },
+      "assumptions": "Compare the unreasonable-result pathway for extrinsic material capable of assisting. The draft additionally requires ambiguity."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v8/draft-1454808361d6180481af.json",
+      "reviewed_rule": "migration_501a_scope",
+      "variables": [
+        "delegateOrArt",
+        "nonAdverse",
+        "passes",
+        "suspects"
+      ],
+      "candidate_bindings": {
+        "delegate_or_art_makes_decision": {
+          "var": "delegateOrArt"
+        },
+        "person_satisfies_character_test": {
+          "var": "passes"
+        },
+        "delegate_or_art_reasonably_suspects_failure": {
+          "var": "suspects"
+        }
+      },
+      "reviewed_bindings": {
+        "delegateOrArt": {
+          "var": "delegateOrArt"
+        },
+        "decisionNotToRefuseOrCancelUnder501": {
+          "var": "nonAdverse"
+        }
+      },
+      "domain": {
+        "var": "nonAdverse"
+      },
+      "assumptions": "The original decision is not to refuse or cancel under section 501. Section 501A(1) applies regardless of the original character findings."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v8/draft-307ebb362f5138a5d367.json",
+      "reviewed_rule": "migration_501b_scope",
+      "variables": [
+        "delegate",
+        "made",
+        "underSection",
+        "refusal",
+        "cancellation"
+      ],
+      "candidate_bindings": {
+        "delegate_of_minister": {
+          "var": "delegate"
+        },
+        "decision_made": {
+          "var": "made"
+        },
+        "under_subsection_501_1_or_2": {
+          "var": "underSection"
+        },
+        "refusal_to_grant_visa": {
+          "var": "refusal"
+        },
+        "cancellation_of_granted_visa": {
+          "var": "cancellation"
+        }
+      },
+      "reviewed_bindings": {
+        "adverseDelegateDecisionUnder501": {
+          "and": [
+            {
+              "var": "delegate"
+            },
+            {
+              "var": "made"
+            },
+            {
+              "var": "underSection"
+            },
+            {
+              "or": [
+                {
+                  "var": "refusal"
+                },
+                {
+                  "var": "cancellation"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "The supplied findings describe the original decision under subsection 501(1) or (2)."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v8/draft-f0d0c2913ec561250bf3.json",
+      "reviewed_rule": "interpret_grammatical_forms",
+      "variables": [
+        "defined",
+        "variant"
+      ],
+      "candidate_bindings": {
+        "word_defined": {
+          "var": "defined"
+        },
+        "grammatical_form": {
+          "var": "variant"
+        }
+      },
+      "reviewed_bindings": {
+        "definedWordOrPhrase": {
+          "var": "defined"
+        },
+        "grammaticalVariant": {
+          "var": "variant"
+        }
+      },
+      "assumptions": "The grammatical form is of the same word or phrase."
+    }
+  ]
+}

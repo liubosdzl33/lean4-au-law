@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:42:02.613240+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "501A",
+  "provision_key": "v3:52d0d8cba809b477a190a651580f6632f0e910f647b80b9fd9e6f10253b6f6d4",
+  "locator": "Part 9 — Miscellaneous / Division 2 — Other / section 501A Refusal or cancellation of visa—setting aside and substitution of non ‑ adverse decision under subsection 501(1) or (2)",
+  "extractor_version": 5,
+  "provision_sha256": "c489d974f11f543b8a2d4c4983031912b9ed4a87c29060451bd90d6bb7fb45ba",
+  "focus": "1",
+  "focus_span": {
+    "start": 125,
+    "end": 721,
+    "sha256": "39c4a09382a62e443f51611bdd77bffccba8e51c430af5173f4e93cf0d0c939e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_1454808361d6180481af.",
+  "usage": {
+    "elapsed_ms": 2747.02,
+    "prompt_sha256": "adb1d6605a65eef28bc42f4f3960da3f8b34eb9e7a55a20000ee39fa436cedc8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 481,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 248,
+    "load_duration_ns": 129952068
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2747.02,
+        "prompt_sha256": "adb1d6605a65eef28bc42f4f3960da3f8b34eb9e7a55a20000ee39fa436cedc8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 481,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 248,
+        "load_duration_ns": 129952068
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_1454808361d6180481af",
+    "meaning": "true means the original decision was not to exercise the power to refuse or cancel a visa, and the person does not satisfy the delegate or the ART that they pass the character test, or the delegate or the ART reasonably suspects they do not.",
+    "inputs": [
+      "delegate_or_art_makes_decision",
+      "person_satisfies_character_test",
+      "delegate_or_art_reasonably_suspects_failure"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "delegate_or_art_makes_decision",
+          "value": true
+        },
+        {
+          "input": "person_satisfies_character_test",
+          "value": false
+        },
+        {
+          "input": "delegate_or_art_reasonably_suspects_failure",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the original decision must be under subsection 501(1) or (2)",
+      "the character test is not explicitly defined in this subsection",
+      "the application of natural justice is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "delegate_or_art_makes_decision"
+      },
+      {
+        "not": {
+          "var": "person_satisfies_character_test"
+        }
+      },
+      {
+        "var": "delegate_or_art_reasonably_suspects_failure"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 125,
+    "end": 153,
+    "sha256": "cba5453b94b610054399e3950e7b197c1a6bc16fba6ceb709b20a5d0a6033df1"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

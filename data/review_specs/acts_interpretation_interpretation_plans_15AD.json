@@ -1,0 +1,48 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "15AD",
+  "provision_key": "v3:4a7299c30b66c78e8d577d543edba92ab82d1b023a5048a29735bd8affd5f60f",
+  "provision_sha256": "1235fec86e23ef04cb4af443b9763becfbd3c042b9883c35a5925fec8a2aed25",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15AD": {
+      "start": 0,
+      "end": 174,
+      "sha256": "1235fec86e23ef04cb4af443b9763becfbd3c042b9883c35a5925fec8a2aed25"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_example_nonexhaustive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "statutoryExample"
+      ],
+      "formula": {
+        "var": "statutoryExample"
+      },
+      "review_note": "An example of a provision’s operation is not exhaustive.",
+      "passage_ids": [
+        "15AD"
+      ]
+    },
+    {
+      "id": "interpret_example_may_extend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "statutoryExample"
+      ],
+      "formula": {
+        "var": "statutoryExample"
+      },
+      "review_note": "An example may extend the operation of the provision.",
+      "passage_ids": [
+        "15AD"
+      ]
+    }
+  ]
+}

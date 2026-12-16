@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:42:22.940657+00:00",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "provision": "34B",
+  "provision_key": "v3:70f5480dc7a57a909eb028af7fa408dc6ce7a0d77068f5d81c3a1821a1230216",
+  "locator": "Chapter 3 — Participants and their plans / Part 2 — Participants’ plans / Division 2 — Preparing participants’ plans / Subdivision C — Content of old framework plans / section 34B Increasing funding under old framework plans to reflect changes in maximum amounts under section 45C",
+  "extractor_version": 5,
+  "provision_sha256": "79993b9b8f7c3efb0197e05dae54ec0b611622a2018ead5bdbebfa3b78fb6119",
+  "focus": "1",
+  "focus_span": {
+    "start": 105,
+    "end": 350,
+    "sha256": "b05a7d5dfff88fc46a5fc31b6e55545e4fb58287ab18ffa8dc04977e0888e374"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b397861408482cecc254.",
+  "usage": {
+    "elapsed_ms": 2401.33,
+    "prompt_sha256": "b5f89a3254fc55be3442e7ce5f2e8c85855411fe0af1cc99eeb3f52fbb600ebd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 380,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 221,
+    "load_duration_ns": 128946347
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2401.33,
+        "prompt_sha256": "b5f89a3254fc55be3442e7ce5f2e8c85855411fe0af1cc99eeb3f52fbb600ebd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 380,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 221,
+        "load_duration_ns": 128946347
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_b397861408482cecc254",
+    "meaning": "true means the Minister must make a determination under section 34B when varying a determination under section 45C",
+    "inputs": [
+      "determination_made_under_45c",
+      "consideration_for_34b",
+      "circumstances_not_other"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "determination_made_under_45c",
+          "value": true
+        },
+        {
+          "input": "consideration_for_34b",
+          "value": true
+        },
+        {
+          "input": "circumstances_not_other",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the content or nature of the determination",
+      "does not model the legal obligations beyond the Boolean condition",
+      "does not model the Minister's discretion in making or varying determinations"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "determination_made_under_45c"
+      },
+      {
+        "var": "consideration_for_34b"
+      },
+      {
+        "var": "circumstances_not_other"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 105,
+    "end": 349,
+    "sha256": "ee7e1655582b70f7348a7aab0fc33224622d5372ebfd153d1bb5b3b52b280b72"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

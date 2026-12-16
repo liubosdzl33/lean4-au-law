@@ -1,0 +1,130 @@
+{
+  "source_key": "national-disability-insurance-scheme-act-2013",
+  "version_id": "C2026C00517",
+  "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+  "provision": "35",
+  "provision_key": "v3:3cb5a727ff86219e820de7f25989951a06380185a6863fd939772e5bd9c6a906",
+  "provision_sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "35": {
+      "start": 0,
+      "end": 1959,
+      "sha256": "e841296126f992772d61ede22fb3c48c775f60edb2d0d139feefff7a12d837b0"
+    },
+    "35(1)": {
+      "start": 84,
+      "end": 863,
+      "sha256": "0265004f18aff7872d4c25e5116a51962de4e05fa44a966fc96beeebc19ecf7d"
+    },
+    "35(2)": {
+      "start": 863,
+      "end": 1057,
+      "sha256": "242384ae9eee7fe08a13f7d9002fe2233a268b44478947bfeef563d6046d6aa7"
+    },
+    "35(4)": {
+      "start": 1057,
+      "end": 1648,
+      "sha256": "d0d0b7c9f0185ae11eb95ed958fd998e19195893eed6e56935ec4e6e87bc666c"
+    },
+    "35(5)": {
+      "start": 1648,
+      "end": 1959,
+      "sha256": "0e19077fb4cbe3362d29bea65eb197d4a1aeb56cfa772d3ef8e98fa81243b423"
+    }
+  },
+  "rules": [
+    {
+      "id": "ndis_rules_support_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ruleAboutFundingOrProvision",
+        "reasonableNecessaryOrGeneralSupport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleAboutFundingOrProvision"
+          },
+          {
+            "var": "reasonableNecessaryOrGeneralSupport"
+          }
+        ]
+      },
+      "review_note": "The rules may provide for funding or provision of the specified kinds of support.",
+      "passage_ids": [
+        "35(1)"
+      ]
+    },
+    {
+      "id": "ndis_rules_delivery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ruleWithinSubsectionOne",
+        "concernsMannerOrProvider"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleWithinSubsectionOne"
+          },
+          {
+            "var": "concernsMannerOrProvider"
+          }
+        ]
+      },
+      "review_note": "Rules may relate to the manner of funding or provision and the provider.",
+      "passage_ids": [
+        "35(2)"
+      ]
+    },
+    {
+      "id": "ndis_rules_compensation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "ruleWithinSubsectionOne",
+        "specifiedCompensationOrInsurance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleWithinSubsectionOne"
+          },
+          {
+            "var": "specifiedCompensationOrInsurance"
+          }
+        ]
+      },
+      "review_note": "Rules may address the specified compensation and insurance matters.",
+      "passage_ids": [
+        "35(4)"
+      ]
+    },
+    {
+      "id": "ndis_rules_surrender",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "ruleWithinSubsectionOne",
+        "compensationForgoneByAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ruleWithinSubsectionOne"
+          },
+          {
+            "var": "compensationForgoneByAgreement"
+          }
+        ]
+      },
+      "review_note": "Rules may address amounts forgone under an agreement to give up compensation rights.",
+      "passage_ids": [
+        "35(5)"
+      ]
+    }
+  ]
+}

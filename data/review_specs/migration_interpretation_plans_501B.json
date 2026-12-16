@@ -1,0 +1,126 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "501B",
+  "provision_key": "v3:1d51e48f47ec989df32e36bddc25dbc1f4d7c8d63b9d794254e2c4ccab80a3f6",
+  "provision_sha256": "ceb61b156591e0ba11f7c26345a62c2e9475315783e16c7eb20671ca937a4cdd",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "501B": {
+      "start": 0,
+      "end": 1236,
+      "sha256": "ceb61b156591e0ba11f7c26345a62c2e9475315783e16c7eb20671ca937a4cdd"
+    },
+    "501B(1)": {
+      "start": 119,
+      "end": 340,
+      "sha256": "a73233f522cbce10d8d08ac5937ff0317ef3898a6f59aae9dc8ecda0a846dd61"
+    },
+    "501B(2)": {
+      "start": 340,
+      "end": 805,
+      "sha256": "23a4df626ca5fb287992135ee7418def5e7217644014069fd90d1f9875a697ec"
+    },
+    "501B(4)": {
+      "start": 890,
+      "end": 974,
+      "sha256": "beafd2ed52cd4bfa5a5b389432c8e9f30fe1bb2187b9674e42739039f2a80b73"
+    },
+    "501B(5)": {
+      "start": 974,
+      "end": 1236,
+      "sha256": "c4f21a097a4cb32a08b598abcebbebb8531c8e4798ec19dd71b6e4537b7ef317"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_501b_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "adverseDelegateDecisionUnder501"
+      ],
+      "formula": {
+        "var": "adverseDelegateDecisionUnder501"
+      },
+      "review_note": "The section applies to a delegate’s specified refusal or cancellation.",
+      "passage_ids": [
+        "501B(1)"
+      ]
+    },
+    {
+      "id": "migration_501b_substitute",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "adverseDelegateDecisionUnder501",
+        "reasonableSuspicion",
+        "personNotSatisfyMinister",
+        "nationalInterestSatisfied",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adverseDelegateDecisionUnder501"
+          },
+          {
+            "var": "reasonableSuspicion"
+          },
+          {
+            "var": "personNotSatisfyMinister"
+          },
+          {
+            "var": "nationalInterestSatisfied"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "review_note": "The Minister personally may substitute a refusal or cancellation on the stated findings.",
+      "passage_ids": [
+        "501B(2)"
+      ]
+    },
+    {
+      "id": "migration_501b_review_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "decisionUnder501B2"
+      ],
+      "formula": {
+        "var": "decisionUnder501B2"
+      },
+      "review_note": "A subsection (2) decision is not reviewable by application under Part 5.",
+      "passage_ids": [
+        "501B(4)"
+      ]
+    },
+    {
+      "id": "migration_501b_pending_review",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "originalWithin501B",
+        "artReviewPending"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalWithin501B"
+          },
+          {
+            "var": "artReviewPending"
+          }
+        ]
+      },
+      "review_note": "An ART review application does not itself prevent the specified substitution.",
+      "passage_ids": [
+        "501B(5)"
+      ]
+    }
+  ]
+}

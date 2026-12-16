@@ -1,0 +1,41 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "15AC",
+  "provision_key": "v3:7117eecfd1baf53ac1cffb8c8a9623bc3f46b7b26cb725b91336096bc0a7ba92",
+  "provision_sha256": "b99618dd74c63ecde44bf860da969c31c1c84b4bd3e880c47ea760061b4030ed",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15AC": {
+      "start": 0,
+      "end": 341,
+      "sha256": "b99618dd74c63ecde44bf860da969c31c1c84b4bd3e880c47ea760061b4030ed"
+    }
+  },
+  "rules": [
+    {
+      "id": "interpret_style_no_difference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "earlierIdea",
+        "laterClearerStyleSameIdea"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierIdea"
+          },
+          {
+            "var": "laterClearerStyleSameIdea"
+          }
+        ]
+      },
+      "review_note": "Different words used in a later Act for clearer style do not alone establish different ideas.",
+      "passage_ids": [
+        "15AC"
+      ]
+    }
+  ]
+}

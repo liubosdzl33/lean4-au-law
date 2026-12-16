@@ -214,6 +214,14 @@ PARK_RULE_JOBS = {
     "235": "When does a proposal take effect in case 1?",
     "236": "When does a change have no effect because a committee found it unreasonable?",
 }
+TRANSFER_JOBS = {
+    "237": "When may a tenant transfer or sublet under section 237?",
+    "238": "When is a lessor taken to have acted unreasonably in refusing a transfer?",
+    "239": "When may the tribunal authorise a transfer without the lessor's agreement?",
+    "240": "What expense may a lessor require for agreeing to a transfer?",
+    "241": "When may a lessor charge a fee for a caravan sale?",
+    "242": "When does an attornment notice operate under section 242?",
+}
 
 def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
     """Repair only an invalid generated identifier and retain its original value."""
@@ -263,6 +271,7 @@ def main() -> None:
     batch.add_argument("--repair-orders", action="store_true", help="use the repair order batch")
     batch.add_argument("--relocation", action="store_true", help="use the moveable dwelling relocation batch")
     batch.add_argument("--park-rules", action="store_true", help="use the park-rule proposal batch")
+    batch.add_argument("--transfers", action="store_true", help="use the transfer and subletting batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -275,9 +284,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules) and args.source != "tenancies":
+    if (args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],

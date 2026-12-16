@@ -169,6 +169,11 @@ PROFILES = {
             "233": "Application to tribunal about proposal", "234": "Decision of tribunal about proposal",
             "235": "When proposal takes effect", "236": "When changes of park rules have no effect",
             "237": "Tenant’s action subject to lessor’s unqualified discretion",
+            "238": "Tenant’s action subject to lessor’s qualified discretion",
+            "239": "Order of tribunal about transfer or subletting",
+            "240": "Lessor’s expenses for transfer or subletting",
+            "241": "Lessor’s fee for sale of caravan",
+            "242": "Transfer by lessor", "243": "End of tenant’s occupation",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -208,7 +213,9 @@ PROFILES = {
                   ("221A","221B"),("221B","221C"),("221C","222"),("222","223"),
                   ("223","224"),("224","225"),("225","226"),("226","227"),("227","228"),
                   ("228","229"),("229","230"),("230","231"),("231","232"),("232","233"),
-                  ("233","234"),("234","235"),("235","236"),("236","237")],
+                  ("233","234"),("234","235"),("235","236"),("236","237"),
+                  ("237","238"),("238","239"),("239","240"),("240","241"),
+                  ("241","242"),("242","243")],
     },
 }
 

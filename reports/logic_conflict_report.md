@@ -3368,3 +3368,12 @@ in sections 233 and 235. A non-resolution notice or dissatisfaction with a
 committee decision can trigger an application. Case 1 can also apply when
 objections are insufficient. These draft differences do not establish
 conflicts in the legislation.
+
+
+## Queensland transfers and attornment
+
+The [transfer comparisons](qld_transfer_comparisons.json) found differences
+in sections 237 and 238. The reference separates the scope of section 237
+from written consent and treats the section 238 deeming grounds as alternatives.
+These differences concern draft encodings and do not establish conflicts in
+the legislation.

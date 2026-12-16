@@ -233,3 +233,16 @@ Run `python3 tools/draft_queensland.py --source tenancies --park-rules`
 to generate missing local drafts. Run
 `python3 -m tools.compare_queensland_park_rules --check --verify-lean`
 to reproduce the restricted comparisons.
+
+## Transfers and attornment
+
+[TransfersAndAttornment.lean](../LeanAuLaw/Queensland/TransfersAndAttornment.lean)
+covers selected rules in sections 237–242. It distinguishes unqualified and
+qualified consent, tribunal authorisation, reasonable expenses, caravan-sale
+fees and transfer notices. The caller supplies reasonableness findings,
+prescribed amounts and the applicable tenancy terms.
+
+Run `python3 tools/draft_queensland.py --source tenancies --transfers` to
+generate missing local drafts. Run
+`python3 -m tools.compare_queensland_transfers --check --verify-lean`
+to reproduce the restricted comparisons.

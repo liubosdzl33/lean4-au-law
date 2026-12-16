@@ -1,0 +1,102 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "060e68bc13b0a9d442f43bea2af6ef00dc878b96496e3906103ce7802d6765d3",
+  "lean_sha256": "03da652e42467e17fca8d8bc720af5e01f5a260321cfd72993b8b3d7c14d5977",
+  "usage": {
+    "attempts": 10,
+    "missing_usage": 0,
+    "prompt_tokens": 6444,
+    "generated_tokens": 2023,
+    "model_elapsed_ms": 23646.44
+  },
+  "comparisons": [
+    {
+      "section": "237",
+      "status": "unreviewed",
+      "assumptions": "Compare permission under section 237 only. Section 238 is a separate regime.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "lessor_state": false,
+            "lessor_receives_assistance": false,
+            "tenancy_from_employment": false,
+            "short_tenancy": false,
+            "lessor_agrees_in_writing": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "lessor_state": true,
+            "lessor_receives_assistance": true,
+            "tenancy_from_employment": true,
+            "short_tenancy": true,
+            "lessor_agrees_in_writing": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "238",
+      "status": "unreviewed",
+      "assumptions": "Section 238 applies. Compare the express deeming grounds only.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "lessor_act_capricious": false,
+            "lessor_act_retaliatory": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_act_capricious": true,
+            "lessor_act_retaliatory": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "239",
+      "status": "unreviewed",
+      "assumptions": "The application is under section 239. The order remains discretionary.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "240",
+      "status": "unreviewed",
+      "assumptions": "The charge is for agreeing to the transfer and equals one unit of expense. The finding identifies reasonable incurred expenses.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "241",
+      "status": "unreviewed",
+      "assumptions": "The site-only long-tenancy scope applies, the fee is within the prescribed cap, and the written agreement is in force when service is supplied.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "242",
+      "status": "unreviewed",
+      "assumptions": "The transfer is subject to the tenancy and notice is written. The direction covers all future rent.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

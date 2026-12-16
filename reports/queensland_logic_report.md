@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 202 pinned sections across two Acts. These are separate from the
+rules in 208 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -289,3 +289,17 @@ for comparable domains. Sections 233 and 235 differed on restricted
 assignments. Four other comparisons agreed on their tested domains.
 Fourteen attempts used 10,384 prompt tokens, 4,389 generated tokens and
 52.00 seconds of model-call time. Waiting and compilation are excluded.
+
+
+## Transfers and attornment
+
+The [model](../LeanAuLaw/Queensland/TransfersAndAttornment.lean) adds selected
+rules in sections 237–242, including the distinct consent regimes, tribunal
+orders, expense limits, caravan fees and attornment notices.
+
+The [comparisons](qld_transfer_comparisons.json) cover six local drafts.
+Section 237 differed on two of 32 assignments. Section 238 differed on two
+of four because either capricious or retaliatory conduct is sufficient for
+the express deeming rule. The other drafts agreed on restricted domains.
+Ten attempts used 6,444 prompt tokens, 2,023 generated tokens and 23.65 seconds
+of model-call time. Waiting and compilation are excluded.

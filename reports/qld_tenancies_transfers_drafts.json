@@ -1,0 +1,657 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "237": "When may a tenant transfer or sublet under section 237?",
+      "238": "When is a lessor taken to have acted unreasonably in refusing a transfer?",
+      "239": "When may the tribunal authorise a transfer without the lessor's agreement?",
+      "240": "What expense may a lessor require for agreeing to a transfer?",
+      "241": "When may a lessor charge a fee for a caravan sale?",
+      "242": "When does an attornment notice operate under section 242?"
+    }
+  },
+  "drafts": {
+    "237": {
+      "binding": {
+        "section": "237",
+        "text_sha256": "98c802a881f89f6e83d87e1a3661598bf1965cf365351ef3a95cc5f75b531cef"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3023.66,
+            "prompt_sha256": "af9a70acbc058264d35195679de24921146bc0d34d20cd9761239f82f2bb2363",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 469,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 274,
+            "load_duration_ns": 141247486
+          },
+          "candidate": {
+            "name": "may_transfer_or_sublet",
+            "meaning": "true means the tenant is permitted to transfer or sublet under the conditions of section 237",
+            "inputs": [
+              "lessor_state",
+              "lessor_receives_assistance",
+              "tenancy_from_employment",
+              "short_tenancy"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_state",
+                  "value": true
+                },
+                {
+                  "input": "lessor_receives_assistance",
+                  "value": true
+                },
+                {
+                  "input": "tenancy_from_employment",
+                  "value": true
+                },
+                {
+                  "input": "short_tenancy",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "requires lessor's written agreement",
+              "only applies if the conditions in subsection (1) are met",
+              "does not model the legal consequences of transfer or subletting",
+              "does not model the nature of the agreement or the premises"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2551.91,
+            "prompt_sha256": "ffb40a4e4272509474f5ffdc6f519dc9f53975f8e99e150d0834f0e1b315b0f9",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 736,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 134232475
+          },
+          "candidate": {
+            "name": "may_transfer_or_sublet",
+            "meaning": "true means the tenant is permitted to transfer or sublet under the conditions of section 237, provided the lessor agrees in writing",
+            "inputs": [
+              "lessor_state",
+              "lessor_receives_assistance",
+              "tenancy_from_employment",
+              "short_tenancy"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_state",
+                  "value": true
+                },
+                {
+                  "input": "lessor_receives_assistance",
+                  "value": true
+                },
+                {
+                  "input": "tenancy_from_employment",
+                  "value": true
+                },
+                {
+                  "input": "short_tenancy",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "does not model the legal consequences of transfer or subletting",
+              "does not model the nature of the agreement or the premises"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2699.23,
+            "prompt_sha256": "f21b29088e922918ad234d68aad1eaff6ee9213417ce1529ee95322c8cd22262",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 722,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 130774271
+          },
+          "candidate": {
+            "name": "may_transfer_or_sublet",
+            "meaning": "true means the tenant is permitted to transfer or sublet under section 237 if the lessor agrees in writing",
+            "inputs": [
+              "lessor_state",
+              "lessor_receives_assistance",
+              "tenancy_from_employment",
+              "short_tenancy"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_state",
+                  "value": true
+                },
+                {
+                  "input": "lessor_receives_assistance",
+                  "value": true
+                },
+                {
+                  "input": "tenancy_from_employment",
+                  "value": true
+                },
+                {
+                  "input": "short_tenancy",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "does not model the legal consequences of transfer or subletting",
+              "does not model the nature of the agreement or the premises"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1997.37,
+            "prompt_sha256": "ecc6c66f8c8cdcad76682c65d345829146560200c087d5e17050c683dd3de9e3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 742,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 189,
+            "load_duration_ns": 128348097
+          },
+          "candidate": {
+            "name": "may_transfer_or_sublet",
+            "meaning": "true means the tenant may transfer or sublet if the lessor agrees in writing",
+            "inputs": [
+              "lessor_state",
+              "lessor_receives_assistance",
+              "tenancy_from_employment",
+              "short_tenancy"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_state",
+                  "value": true
+                },
+                {
+                  "input": "lessor_receives_assistance",
+                  "value": true
+                },
+                {
+                  "input": "tenancy_from_employment",
+                  "value": true
+                },
+                {
+                  "input": "short_tenancy",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "lessor_agrees_in_writing",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L12, L10, L11",
+            "limitations": [
+              "does not model the legal consequences of transfer or subletting",
+              "does not model the nature of the agreement or the premises"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2466.86,
+            "prompt_sha256": "f9120fadf4afb79cba36b2e4be189201669d7e95dd7b1b79e3831508b4acc3fc",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 707,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 126850233
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_transfer_or_sublet",
+        "meaning": "true means the tenant may transfer or sublet if the lessor agrees in writing",
+        "inputs": [
+          "lessor_state",
+          "lessor_receives_assistance",
+          "tenancy_from_employment",
+          "short_tenancy",
+          "lessor_agrees_in_writing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_state",
+              "value": true
+            },
+            {
+              "input": "lessor_receives_assistance",
+              "value": true
+            },
+            {
+              "input": "tenancy_from_employment",
+              "value": true
+            },
+            {
+              "input": "short_tenancy",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "lessor_agrees_in_writing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L10, L11",
+        "limitations": [
+          "does not model the legal consequences of transfer or subletting",
+          "does not model the nature of the agreement or the premises"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "lessor_state"
+              },
+              {
+                "var": "lessor_receives_assistance"
+              },
+              {
+                "var": "tenancy_from_employment"
+              },
+              {
+                "var": "short_tenancy"
+              }
+            ]
+          },
+          {
+            "var": "lessor_agrees_in_writing"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 567,
+        "end": 784,
+        "sha256": "e46c1fcc7729b3b817d2ff4e6ac581fc352e9ad2c633716d521e99248439d154",
+        "truth_table_rows": 32,
+        "true_rows": 17,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_transfer_or_sublet (arg_lessor_state arg_lessor_receives_assistance arg_tenancy_from_employment arg_short_tenancy arg_lessor_agrees_in_writing : Bool) : Bool :=\n  ((arg_lessor_state && arg_lessor_receives_assistance && arg_tenancy_from_employment && arg_short_tenancy) || arg_lessor_agrees_in_writing)\ntheorem candidate_may_transfer_or_sublet_has_true_case : candidate_may_transfer_or_sublet false false false false true = true := by decide\ntheorem candidate_may_transfer_or_sublet_has_false_case : candidate_may_transfer_or_sublet false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "238": {
+      "binding": {
+        "section": "238",
+        "text_sha256": "3bac382d31c93fea06482d59eff87b5edcc21f0a07a08b1967df8ed7329cb06e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2061.65,
+            "prompt_sha256": "6f96a33f251cbcfa79a66711cf6f37edd696921e41e39fa872967cae30df1ea6",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 579,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 131175931
+          }
+        }
+      ],
+      "candidate": {
+        "name": "lessor_act_unreasonably",
+        "meaning": "true means the lessor has failed to agree to the transfer or subletting in a capricious or retaliatory way",
+        "inputs": [
+          "lessor_act_capricious",
+          "lessor_act_retaliatory"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_act_capricious",
+              "value": true
+            },
+            {
+              "input": "lessor_act_retaliatory",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14",
+        "limitations": [
+          "the absence of evidence of capricious or retaliatory behavior",
+          "the presence of a valid reason for the lessor's refusal not captured in the text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_act_capricious"
+          },
+          {
+            "var": "lessor_act_retaliatory"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 791,
+        "end": 819,
+        "sha256": "bfb4190e65208137990c11745ab490ce169622b969a67bc7ac334c9d08c0058e",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_lessor_act_unreasonably (arg_lessor_act_capricious arg_lessor_act_retaliatory : Bool) : Bool :=\n  (arg_lessor_act_capricious && arg_lessor_act_retaliatory)\ntheorem candidate_lessor_act_unreasonably_has_true_case : candidate_lessor_act_unreasonably true true = true := by decide\ntheorem candidate_lessor_act_unreasonably_has_false_case : candidate_lessor_act_unreasonably false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "239": {
+      "binding": {
+        "section": "239",
+        "text_sha256": "3767f24ba844256c3be50aca69de0f4262a31a7db68632088673a9663503931a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2438.72,
+            "prompt_sha256": "7f74306c9da9a2da83daa83b57c3d04159998cba9369e265d474b3b15be22db0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 619,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 131114783
+          },
+          "original_name": "tribunal_authorise_transfer_without_lessor_agreement",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_239",
+        "meaning": "true means the tribunal may make an order authorising the tenant to make the transfer or subletting without the lessor’s agreement",
+        "inputs": [
+          "lessor_fails_to_satisfy_tribunal_reasonableness",
+          "tenant_applies_for_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_fails_to_satisfy_tribunal_reasonableness",
+              "value": true
+            },
+            {
+              "input": "tenant_applies_for_order",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "the tribunal's assessment of reasonableness under subsection (3) is not modeled",
+          "the definition of 'unreasonable' action by the lessor is not modeled",
+          "the criteria for a 'transfer' or 'subletting' are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_fails_to_satisfy_tribunal_reasonableness"
+          },
+          {
+            "var": "tenant_applies_for_order"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 533,
+        "end": 608,
+        "sha256": "8de76b447e2c3ab718e137b6502b0297534906a9ccc971077bffa6404c30e167",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_239 (arg_lessor_fails_to_satisfy_tribunal_reasonableness arg_tenant_applies_for_order : Bool) : Bool :=\n  (arg_lessor_fails_to_satisfy_tribunal_reasonableness && arg_tenant_applies_for_order)\ntheorem candidate_qld_section_239_has_true_case : candidate_qld_section_239 true true = true := by decide\ntheorem candidate_qld_section_239_has_false_case : candidate_qld_section_239 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "240": {
+      "binding": {
+        "section": "240",
+        "text_sha256": "a8c97ce85237dc23791ca01affdb4c39afabad0e539a6e8b2b6781a303159de9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1572.76,
+            "prompt_sha256": "47229c0d7c7a457f0f0a05712fa94b118bc3991f635909cd4c5e79f525321227",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 377,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 138,
+            "load_duration_ns": 132211014
+          }
+        }
+      ],
+      "candidate": {
+        "name": "expense_allowed",
+        "meaning": "true means the expense is for the reasonable expenses incurred by the lessor in agreeing to the transfer or subletting",
+        "inputs": [
+          "expense_type"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "expense_type",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "unmodeled: the definition of 'reasonable expenses' is not explicitly detailed in the source",
+          "unmodeled: the process for determining what constitutes a reasonable expense is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "expense_type"
+      },
+      "evidence": {
+        "start": 287,
+        "end": 363,
+        "sha256": "46673d722d28854764e0695bda6e5edaae78d9daeb0bd096533c27bc08253073",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_expense_allowed (arg_expense_type : Bool) : Bool :=\n  arg_expense_type\ntheorem candidate_expense_allowed_has_true_case : candidate_expense_allowed true = true := by decide\ntheorem candidate_expense_allowed_has_false_case : candidate_expense_allowed false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "241": {
+      "binding": {
+        "section": "241",
+        "text_sha256": "f5abd1b48321f211afc62df1271166ca11ef1005c1c821d14039d940986213ee"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2320.88,
+            "prompt_sha256": "8210c453b1c185a2375f2e0face976a713b11253cea8cc5a108716794244e0bc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 759,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 131555576
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fee_charged_for_caravan_sale",
+        "meaning": "true means the lessor may require the tenant to pay a fee for the sale or attempted sale of a caravan on the premises",
+        "inputs": [
+          "service_supplied",
+          "written_agreement_in_place"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "service_supplied",
+              "value": true
+            },
+            {
+              "input": "written_agreement_in_place",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L16, L18, L19, L20",
+        "limitations": [
+          "not_applicable_to_fixed_dwellings",
+          "not_applicable_to_short_tenancies",
+          "not_applicable_without_service",
+          "not_applicable_without_written_agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "service_supplied"
+          },
+          {
+            "var": "written_agreement_in_place"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 907,
+        "end": 1341,
+        "sha256": "100c9058a93059330cd0ec2a43c081ceeb24792951040507593a90ea352fa00a",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L16",
+          "L18",
+          "L19",
+          "L20"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fee_charged_for_caravan_sale (arg_service_supplied arg_written_agreement_in_place : Bool) : Bool :=\n  (arg_service_supplied && arg_written_agreement_in_place)\ntheorem candidate_fee_charged_for_caravan_sale_has_true_case : candidate_fee_charged_for_caravan_sale true true = true := by decide\ntheorem candidate_fee_charged_for_caravan_sale_has_false_case : candidate_fee_charged_for_caravan_sale false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "242": {
+      "binding": {
+        "section": "242",
+        "text_sha256": "416c9a2a9f9cced74d416718ccce55342f078e53da6884f4dd7a040793b6f3cf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2513.4,
+            "prompt_sha256": "41a742e4f7d869b00f8e92420f2d400f92df0499fa9af56456571a5c49206ca9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 734,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 133455029
+          }
+        }
+      ],
+      "candidate": {
+        "name": "attornment_notice_operates",
+        "meaning": "true means the attornment notice operates as an attornment as tenant to the buyer by the tenant at the rent, and on the other terms of the agreement applying when the notice is given",
+        "inputs": [
+          "notice_states_buyers_name_and_address",
+          "notice_directs_rent_payments_to_buyer"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_states_buyers_name_and_address",
+              "value": true
+            },
+            {
+              "input": "notice_directs_rent_payments_to_buyer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L18, L19",
+        "limitations": [
+          "unmodeled that attornment is an acknowledgment of the tenancy relationship",
+          "unmodeled that unpaid rent may be recovered by the former lessor",
+          "unmodeled that subsection (1)(a) applies regardless of possession"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_states_buyers_name_and_address"
+          },
+          {
+            "var": "notice_directs_rent_payments_to_buyer"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 769,
+        "end": 1166,
+        "sha256": "10a77d1fe1c1dcb8d4085fa9b9ee49a1fdb546461a0b4bc8c913f03cef4edeef",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L18",
+          "L19"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_attornment_notice_operates (arg_notice_states_buyers_name_and_address arg_notice_directs_rent_payments_to_buyer : Bool) : Bool :=\n  (arg_notice_states_buyers_name_and_address && arg_notice_directs_rent_payments_to_buyer)\ntheorem candidate_attornment_notice_operates_has_true_case : candidate_attornment_notice_operates true true = true := by decide\ntheorem candidate_attornment_notice_operates_has_false_case : candidate_attornment_notice_operates false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

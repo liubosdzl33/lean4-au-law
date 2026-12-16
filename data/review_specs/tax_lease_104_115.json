@@ -1,0 +1,104 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-115",
+  "provision_key": "v3:0a1dbf188363dc8f071f394dedf920749bf00e9949a4cf979d539f195f273b39",
+  "provision_sha256": "ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-115": {
+      "start": 0,
+      "end": 1564,
+      "sha256": "ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa"
+    },
+    "104-115(1)": {
+      "start": 53,
+      "end": 753,
+      "sha256": "785a636c3df9cae0d02aa42681ae016c8a728592738490c232294208bb64b78f"
+    },
+    "104-115(2)": {
+      "start": 753,
+      "end": 877,
+      "sha256": "f4cad9c017c54a958d124cbbe93d80db8f469e6c9b8eb61b137717338a3b2d67"
+    },
+    "104-115(3)": {
+      "start": 877,
+      "end": 1147,
+      "sha256": "5112622722878189dacfcc971902d5b805638861785437ab1944895d85b6ca07"
+    },
+    "104-115(4)": {
+      "start": 1147,
+      "end": 1564,
+      "sha256": "800abdb94547e38407e83651694c3f1984a0cc926994862884e0bcb034af1fdb"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_lease_f2_qualifies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "leaseOverLand",
+        "grantRenewOrExtend",
+        "atLeast50Years",
+        "reasonablyExpected50Years",
+        "substantiallySameTerms",
+        "choosesF2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leaseOverLand"
+          },
+          {
+            "var": "grantRenewOrExtend"
+          },
+          {
+            "var": "atLeast50Years"
+          },
+          {
+            "var": "reasonablyExpected50Years"
+          },
+          {
+            "var": "substantiallySameTerms"
+          },
+          {
+            "var": "choosesF2"
+          }
+        ]
+      },
+      "review_note": "All land, duration, reasonable expectation, substantially same terms and choice conditions are required.",
+      "passage_ids": [
+        "104-115(1)"
+      ]
+    },
+    {
+      "id": "tax_lease_f2_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "landAcquiredBefore19850920",
+        "leaseGrantedBefore19850920",
+        "lastRenewalBefore19850920"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "landAcquiredBefore19850920"
+          },
+          {
+            "var": "leaseGrantedBefore19850920"
+          },
+          {
+            "var": "lastRenewalBefore19850920"
+          }
+        ]
+      },
+      "review_note": "Disregard gain or loss for a qualifying pre-20 September 1985 land acquisition, lease grant or last renewal or extension.",
+      "passage_ids": [
+        "104-115(4)"
+      ]
+    }
+  ]
+}

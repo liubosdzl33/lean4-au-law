@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:08:45.392171+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-120",
+  "provision_key": "v3:de6f04cba59850bbf1876cbc63a16d1d5fb5a034a10246652be459d64d20dd76",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-120 Lessor pays lessee to get lease changed: CGT event F3",
+  "extractor_version": 5,
+  "provision_sha256": "966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8",
+  "focus": "1",
+  "focus_span": {
+    "start": 64,
+    "end": 340,
+    "sha256": "6fbdecec3f6d06de8337a06a919486efc962a6a439af11adcbbd3462a2832cc9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event F3 happen under 104-120(1)? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 2234.58,
+    "prompt_sha256": "256e9073307a48177b02169b7f9bdff439bbc9dfe093eeb3cf2a15577aa2f95d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 400,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 186,
+    "load_duration_ns": 141794652
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2234.58,
+        "prompt_sha256": "256e9073307a48177b02169b7f9bdff439bbc9dfe093eeb3cf2a15577aa2f95d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 400,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 141794652
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_f3",
+    "meaning": "cg_t_event_f3 is true when the lessor incurs expenditure to get the lessee's agreement to vary or waive a term of the lease.",
+    "inputs": [
+      "expenditure_incurred",
+      "lessee_agreement_to_vary_or_waive_term"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "expenditure_incurred",
+          "value": true
+        },
+        {
+          "input": "lessee_agreement_to_vary_or_waive_term",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the nature of the expenditure is not modeled",
+      "the definition of 'term of the lease' is not modeled",
+      "the process of obtaining agreement is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "expenditure_incurred"
+      },
+      {
+        "var": "lessee_agreement_to_vary_or_waive_term"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 64,
+    "end": 339,
+    "sha256": "f32985bfd39747ac1ef884d5fa875f0d6f04fb7c4b0c13a8f85754e57a1586ca"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

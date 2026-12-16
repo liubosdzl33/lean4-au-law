@@ -1,9 +1,18 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the AMIT cost-base review
+**Prepared:** 17 December 2026, after the lease CGT review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Lease CGT events
+
+The [lease model](../docs/LEASE_CGT_EVENTS.md) checks that the raw F1 grant
+condition can overlap F2, while the F2 election excludes effective F1.
+F3 expenditure is also excluded for an F2 lease. Three additional scenarios
+pass. Four of five [local drafts](lease_bindings.json) differ under the
+recorded bindings. These checks identify model interactions and drafting
+errors, and do not establish a contradiction in the legislation.
 
 ## AMIT cost-base adjustments
 
@@ -33,7 +42,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate twenty-seven
+The [automated interaction checks](rule_conflict_checks.json) enumerate thirty
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

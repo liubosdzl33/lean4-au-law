@@ -1,0 +1,39 @@
+{
+  "jobs": [
+    {
+      "name": "f1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:f30ee77f522695f27a849c91eb7e2ece4f194e6830f91f2631a7c12d6c0ebc46",
+      "focus": "1",
+      "task": "When does CGT event F1 happen under 104-110(1)? Use short lowercase identifiers."
+    },
+    {
+      "name": "f2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:0a1dbf188363dc8f071f394dedf920749bf00e9949a4cf979d539f195f273b39",
+      "focus": "1",
+      "task": "What conditions make CGT event F2 happen under 104-115(1)? Include the election. Use short lowercase identifiers."
+    },
+    {
+      "name": "f3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:de6f04cba59850bbf1876cbc63a16d1d5fb5a034a10246652be459d64d20dd76",
+      "focus": "1",
+      "task": "When does CGT event F3 happen under 104-120(1)? Use short lowercase identifiers."
+    },
+    {
+      "name": "f4",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:cc6878126b1b3ea51299fb75df8a972a519208cdc466ecf9c716ba5af4b42684",
+      "focus": "1",
+      "task": "When does CGT event F4 happen under 104-125(1)? Use short lowercase identifiers."
+    },
+    {
+      "name": "f5",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d37eda78f0140a235a7f05db6014c342a47c78475cade7e70394d3734f141b53",
+      "focus": "1",
+      "task": "When does CGT event F5 happen under 104-130(1)? Use short lowercase identifiers."
+    }
+  ]
+}

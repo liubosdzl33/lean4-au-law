@@ -1,0 +1,108 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-110",
+  "provision_key": "v3:f30ee77f522695f27a849c91eb7e2ece4f194e6830f91f2631a7c12d6c0ebc46",
+  "provision_sha256": "c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-110": {
+      "start": 0,
+      "end": 1194,
+      "sha256": "c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf"
+    },
+    "104-110(1)": {
+      "start": 41,
+      "end": 304,
+      "sha256": "be8533f42d81f536f611077e948e666adff1c536c1ef5be45e6033cb4fb9503f"
+    },
+    "104-110(2)": {
+      "start": 304,
+      "end": 552,
+      "sha256": "b419a8d5568e8ce91eed2446a80ad6f3ca34ba01ca3d904397cca7306f79e571"
+    },
+    "104-110(3)": {
+      "start": 552,
+      "end": 790,
+      "sha256": "e2ff19e8c9b7ba064cbc2957e3a8b23dffea2a19760c61030a05aad67bc62307"
+    },
+    "104-110(4)": {
+      "start": 790,
+      "end": 1069,
+      "sha256": "de8732a9125a9e35d1dbbd5d31e691fa5a6b5000c585a413507e6ae2c2819273"
+    },
+    "104-110(5)": {
+      "start": 1069,
+      "end": 1194,
+      "sha256": "c37b628d76774362cfcf01e16141b7695565b5b13a957fc5018b81714b4bb8ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_lease_f1_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "grants",
+        "renews",
+        "extendsLease"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "grants"
+          },
+          {
+            "var": "renews"
+          },
+          {
+            "var": "extendsLease"
+          }
+        ]
+      },
+      "review_note": "A lessor grants, renews or extends a lease.",
+      "passage_ids": [
+        "104-110(1)"
+      ]
+    },
+    {
+      "id": "tax_lease_f1_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "validF2Choice"
+      ],
+      "formula": {
+        "var": "validF2Choice"
+      },
+      "review_note": "F1 does not apply when the lessor chooses to apply section 104-115 to a qualifying lease.",
+      "passage_ids": [
+        "104-110(5)"
+      ]
+    },
+    {
+      "id": "tax_lease_f1_expenditure_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "recoupmentNotAssessable",
+        "deductedOrDeductible"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "recoupmentNotAssessable"
+          },
+          {
+            "var": "deductedOrDeductible"
+          }
+        ]
+      },
+      "review_note": "Exclude non-assessable recoupments and amounts deducted or deductible to the relevant extent.",
+      "passage_ids": [
+        "104-110(4)"
+      ]
+    }
+  ]
+}

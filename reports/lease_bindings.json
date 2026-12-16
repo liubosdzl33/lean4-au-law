@@ -1,0 +1,532 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/lease/f1.json",
+      "candidate_sha256": "211f0c06b89af85cac70573424eb8ec4edfd2359a4c41edd01b61d2328184865",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:f30ee77f522695f27a849c91eb7e2ece4f194e6830f91f2631a7c12d6c0ebc46",
+      "reviewed_rule": "tax_lease_f1_grant",
+      "reviewed_formula_sha256": "b9b4ec348a3a75e5b1ae4f165633d2e539cec6e01ae160118fc3d120b389084f",
+      "assumptions": "The draft requires all three changes; the statute lists alternatives.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "grant": false,
+            "renew": false,
+            "extend": true
+          },
+          "candidate_inputs": {
+            "lease_granted": false,
+            "lease_renewed": false,
+            "lease_extended": true
+          },
+          "reviewed_inputs": {
+            "grants": false,
+            "renews": false,
+            "extendsLease": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": false,
+            "renew": true,
+            "extend": false
+          },
+          "candidate_inputs": {
+            "lease_granted": false,
+            "lease_renewed": true,
+            "lease_extended": false
+          },
+          "reviewed_inputs": {
+            "grants": false,
+            "renews": true,
+            "extendsLease": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": false,
+            "renew": true,
+            "extend": true
+          },
+          "candidate_inputs": {
+            "lease_granted": false,
+            "lease_renewed": true,
+            "lease_extended": true
+          },
+          "reviewed_inputs": {
+            "grants": false,
+            "renews": true,
+            "extendsLease": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": false,
+            "extend": false
+          },
+          "candidate_inputs": {
+            "lease_granted": true,
+            "lease_renewed": false,
+            "lease_extended": false
+          },
+          "reviewed_inputs": {
+            "grants": true,
+            "renews": false,
+            "extendsLease": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": false,
+            "extend": true
+          },
+          "candidate_inputs": {
+            "lease_granted": true,
+            "lease_renewed": false,
+            "lease_extended": true
+          },
+          "reviewed_inputs": {
+            "grants": true,
+            "renews": false,
+            "extendsLease": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": true,
+            "extend": false
+          },
+          "candidate_inputs": {
+            "lease_granted": true,
+            "lease_renewed": true,
+            "lease_extended": false
+          },
+          "reviewed_inputs": {
+            "grants": true,
+            "renews": true,
+            "extendsLease": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/lease/f2.json",
+      "candidate_sha256": "66e2c723f3fd098336e6557d109d71fd5fe2497cf685d8dff6914b799faa7c48",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:0a1dbf188363dc8f071f394dedf920749bf00e9949a4cf979d539f195f273b39",
+      "reviewed_rule": "tax_lease_f2_qualifies",
+      "reviewed_formula_sha256": "e2e112e27bd8f8a6e1c5bba70bca49724b94062ffff4fb9e94919315bb32187b",
+      "assumptions": "The draft omits the land condition and does not explicitly include extension.",
+      "assignments": 256,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "grant": false,
+            "renew": false,
+            "extend": true,
+            "land": true,
+            "term": true,
+            "expected": true,
+            "terms": true,
+            "choice": true
+          },
+          "candidate_inputs": {
+            "lease_granted_or_renewed": false,
+            "lease_term_at_least_50_years": true,
+            "reasonable_expectation_50_years": true,
+            "terms_substantially_same": true,
+            "election_applied": true
+          },
+          "reviewed_inputs": {
+            "leaseOverLand": true,
+            "grantRenewOrExtend": true,
+            "atLeast50Years": true,
+            "reasonablyExpected50Years": true,
+            "substantiallySameTerms": true,
+            "choosesF2": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": false,
+            "renew": true,
+            "extend": false,
+            "land": false,
+            "term": true,
+            "expected": true,
+            "terms": true,
+            "choice": true
+          },
+          "candidate_inputs": {
+            "lease_granted_or_renewed": true,
+            "lease_term_at_least_50_years": true,
+            "reasonable_expectation_50_years": true,
+            "terms_substantially_same": true,
+            "election_applied": true
+          },
+          "reviewed_inputs": {
+            "leaseOverLand": false,
+            "grantRenewOrExtend": true,
+            "atLeast50Years": true,
+            "reasonablyExpected50Years": true,
+            "substantiallySameTerms": true,
+            "choosesF2": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "grant": false,
+            "renew": true,
+            "extend": true,
+            "land": false,
+            "term": true,
+            "expected": true,
+            "terms": true,
+            "choice": true
+          },
+          "candidate_inputs": {
+            "lease_granted_or_renewed": true,
+            "lease_term_at_least_50_years": true,
+            "reasonable_expectation_50_years": true,
+            "terms_substantially_same": true,
+            "election_applied": true
+          },
+          "reviewed_inputs": {
+            "leaseOverLand": false,
+            "grantRenewOrExtend": true,
+            "atLeast50Years": true,
+            "reasonablyExpected50Years": true,
+            "substantiallySameTerms": true,
+            "choosesF2": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": false,
+            "extend": false,
+            "land": false,
+            "term": true,
+            "expected": true,
+            "terms": true,
+            "choice": true
+          },
+          "candidate_inputs": {
+            "lease_granted_or_renewed": true,
+            "lease_term_at_least_50_years": true,
+            "reasonable_expectation_50_years": true,
+            "terms_substantially_same": true,
+            "election_applied": true
+          },
+          "reviewed_inputs": {
+            "leaseOverLand": false,
+            "grantRenewOrExtend": true,
+            "atLeast50Years": true,
+            "reasonablyExpected50Years": true,
+            "substantiallySameTerms": true,
+            "choosesF2": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": false,
+            "extend": true,
+            "land": false,
+            "term": true,
+            "expected": true,
+            "terms": true,
+            "choice": true
+          },
+          "candidate_inputs": {
+            "lease_granted_or_renewed": true,
+            "lease_term_at_least_50_years": true,
+            "reasonable_expectation_50_years": true,
+            "terms_substantially_same": true,
+            "election_applied": true
+          },
+          "reviewed_inputs": {
+            "leaseOverLand": false,
+            "grantRenewOrExtend": true,
+            "atLeast50Years": true,
+            "reasonablyExpected50Years": true,
+            "substantiallySameTerms": true,
+            "choosesF2": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": true,
+            "extend": false,
+            "land": false,
+            "term": true,
+            "expected": true,
+            "terms": true,
+            "choice": true
+          },
+          "candidate_inputs": {
+            "lease_granted_or_renewed": true,
+            "lease_term_at_least_50_years": true,
+            "reasonable_expectation_50_years": true,
+            "terms_substantially_same": true,
+            "election_applied": true
+          },
+          "reviewed_inputs": {
+            "leaseOverLand": false,
+            "grantRenewOrExtend": true,
+            "atLeast50Years": true,
+            "reasonablyExpected50Years": true,
+            "substantiallySameTerms": true,
+            "choosesF2": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": true,
+            "extend": true,
+            "land": false,
+            "term": true,
+            "expected": true,
+            "terms": true,
+            "choice": true
+          },
+          "candidate_inputs": {
+            "lease_granted_or_renewed": true,
+            "lease_term_at_least_50_years": true,
+            "reasonable_expectation_50_years": true,
+            "terms_substantially_same": true,
+            "election_applied": true
+          },
+          "reviewed_inputs": {
+            "leaseOverLand": false,
+            "grantRenewOrExtend": true,
+            "atLeast50Years": true,
+            "reasonablyExpected50Years": true,
+            "substantiallySameTerms": true,
+            "choosesF2": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/lease/f3.json",
+      "candidate_sha256": "d4effe4c4528fa632b8262a78fe460d4d9ee70bb93217f0646769b927034903f",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:de6f04cba59850bbf1876cbc63a16d1d5fb5a034a10246652be459d64d20dd76",
+      "reviewed_rule": "tax_lease_f3_expenditure",
+      "reviewed_formula_sha256": "8634ee1bd0f81ec35a84c09c3aafd3e542259d1e98f3084b24b7aa003798ea72",
+      "assumptions": "The draft combines agreement and variation into one input. Expenditure is assumed to be the lessor’s expenditure to obtain agreement.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/lease/f4.json",
+      "candidate_sha256": "6627579fc48b1a0b9d6454c06526e5a5bc6b4cb0c21df45f04b5cbe826cdd134",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:cc6878126b1b3ea51299fb75df8a972a519208cdc466ecf9c716ba5af4b42684",
+      "reviewed_rule": "tax_lease_f4_payment",
+      "reviewed_formula_sha256": "e479322b22661b2b9fadec02012cf4c84343aefe343c56738567ecf73b369317",
+      "assumptions": "The draft omits explicit recipient status and agreement.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "payment": true,
+            "source": true,
+            "agreement": false,
+            "variation": true,
+            "lessee": false
+          },
+          "candidate_inputs": {
+            "payment_received": true,
+            "lessor_source": true,
+            "lease_term_varied_or_waived": true
+          },
+          "reviewed_inputs": {
+            "lessee": false,
+            "receivesFromLessor": true,
+            "agreement": false,
+            "varyOrWaive": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "source": true,
+            "agreement": false,
+            "variation": true,
+            "lessee": true
+          },
+          "candidate_inputs": {
+            "payment_received": true,
+            "lessor_source": true,
+            "lease_term_varied_or_waived": true
+          },
+          "reviewed_inputs": {
+            "lessee": true,
+            "receivesFromLessor": true,
+            "agreement": false,
+            "varyOrWaive": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "source": true,
+            "agreement": true,
+            "variation": true,
+            "lessee": false
+          },
+          "candidate_inputs": {
+            "payment_received": true,
+            "lessor_source": true,
+            "lease_term_varied_or_waived": true
+          },
+          "reviewed_inputs": {
+            "lessee": false,
+            "receivesFromLessor": true,
+            "agreement": true,
+            "varyOrWaive": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/lease/f5.json",
+      "candidate_sha256": "dcd8050e15d6b776a374a9c678c996948befe235a20a27ebbc46ab7f28e1c286",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:d37eda78f0140a235a7f05db6014c342a47c78475cade7e70394d3734f141b53",
+      "reviewed_rule": "tax_lease_f5_payment",
+      "reviewed_formula_sha256": "3ef9c2dafa7de44b98f7d1ea22e8c1e070df9b772fbc8cda22f07980b91bee97",
+      "assumptions": "The draft does not explicitly require a lessor recipient or payment from the lessee.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "payment": true,
+            "source": false,
+            "agreement": true,
+            "variation": true,
+            "lessor": false
+          },
+          "candidate_inputs": {
+            "payment_received": true,
+            "agreement_to_vary_or_waive_term": true
+          },
+          "reviewed_inputs": {
+            "lessor": false,
+            "receivesFromLessee": false,
+            "agreement": true,
+            "varyOrWaive": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "source": false,
+            "agreement": true,
+            "variation": true,
+            "lessor": true
+          },
+          "candidate_inputs": {
+            "payment_received": true,
+            "agreement_to_vary_or_waive_term": true
+          },
+          "reviewed_inputs": {
+            "lessor": true,
+            "receivesFromLessee": false,
+            "agreement": true,
+            "varyOrWaive": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "source": true,
+            "agreement": true,
+            "variation": true,
+            "lessor": false
+          },
+          "candidate_inputs": {
+            "payment_received": true,
+            "agreement_to_vary_or_waive_term": true
+          },
+          "reviewed_inputs": {
+            "lessor": false,
+            "receivesFromLessee": true,
+            "agreement": true,
+            "varyOrWaive": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "6510e13206e53d2621e34254d4e57ee819607e20657d23e76bdfd09bfe656699"
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:08:52.883370+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-125",
+  "provision_key": "v3:cc6878126b1b3ea51299fb75df8a972a519208cdc466ecf9c716ba5af4b42684",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-125 Lessee receives payment for changing lease: CGT event F4",
+  "extractor_version": 5,
+  "provision_sha256": "18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432",
+  "focus": "1",
+  "focus_span": {
+    "start": 67,
+    "end": 252,
+    "sha256": "1a8cb4979fa0ff54fd157f505ad213cfd6a6c836b95455201677f4158f6601df"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event F4 happen under 104-125(1)? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 2267.76,
+    "prompt_sha256": "33bdeeb12fa026713011a753c8bdfd4d384450d18fe328f90e471d81d0d5e30d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 383,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 219,
+    "load_duration_ns": 130100543
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2267.76,
+        "prompt_sha256": "33bdeeb12fa026713011a753c8bdfd4d384450d18fe328f90e471d81d0d5e30d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 383,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 130100543
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_f4_happens",
+    "meaning": "true means the lessee receives a payment from the lessor for agreeing to vary or waive a term of the lease",
+    "inputs": [
+      "payment_received",
+      "lessor_source",
+      "lease_term_varied_or_waived"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "payment_received",
+          "value": true
+        },
+        {
+          "input": "lessor_source",
+          "value": true
+        },
+        {
+          "input": "lease_term_varied_or_waived",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'payment' or 'property' as per section 103-5",
+      "does not model the legal definition of 'lessee' or 'lessor'",
+      "does not model the legal definition of 'vary' or 'waive' in the context of a lease term"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "payment_received"
+      },
+      {
+        "var": "lessor_source"
+      },
+      {
+        "var": "lease_term_varied_or_waived"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 67,
+    "end": 189,
+    "sha256": "2d3d9540271c9e4ee7b729600759010400d08a1626734d1bb5d086f5872165f7"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,75 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-120",
+  "provision_key": "v3:de6f04cba59850bbf1876cbc63a16d1d5fb5a034a10246652be459d64d20dd76",
+  "provision_sha256": "966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-120": {
+      "start": 0,
+      "end": 538,
+      "sha256": "966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8"
+    },
+    "104-120(1)": {
+      "start": 64,
+      "end": 340,
+      "sha256": "6fbdecec3f6d06de8337a06a919486efc962a6a439af11adcbbd3462a2832cc9"
+    },
+    "104-120(2)": {
+      "start": 340,
+      "end": 414,
+      "sha256": "d9bdc009c3a547d2a7d98d2a120df04ce561393d3d3efcda1216250d9e9d4c64"
+    },
+    "104-120(3)": {
+      "start": 414,
+      "end": 538,
+      "sha256": "e5f13d71a174f90831bde0385ae162ca53a02e73c8bf73fab9ccb7b24d3cd37f"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_lease_f3_expenditure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lessorExpenditure",
+        "obtainsAgreement",
+        "varyOrWaive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lessorExpenditure"
+          },
+          {
+            "var": "obtainsAgreement"
+          },
+          {
+            "var": "varyOrWaive"
+          }
+        ]
+      },
+      "review_note": "Lessor incurs expenditure to obtain the lessee agreement to vary or waive a term.",
+      "passage_ids": [
+        "104-120(1)"
+      ]
+    },
+    {
+      "id": "tax_lease_f3_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "appliesF2"
+      ],
+      "formula": {
+        "var": "appliesF2"
+      },
+      "review_note": "F3 does not apply to expenditure for a lease to which the lessor chose to apply section 104-115.",
+      "passage_ids": [
+        "104-120(3)"
+      ]
+    }
+  ]
+}

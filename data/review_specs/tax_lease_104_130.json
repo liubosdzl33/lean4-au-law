@@ -1,0 +1,112 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-130",
+  "provision_key": "v3:d37eda78f0140a235a7f05db6014c342a47c78475cade7e70394d3734f141b53",
+  "provision_sha256": "8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-130": {
+      "start": 0,
+      "end": 1248,
+      "sha256": "8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714"
+    },
+    "104-130(1)": {
+      "start": 67,
+      "end": 252,
+      "sha256": "9be9ea8ccd799c66f40ae15eeb603f8ff1b04d4c4f8e994289948ee9e1439288"
+    },
+    "104-130(2)": {
+      "start": 252,
+      "end": 316,
+      "sha256": "9ad9415ab0eacd86dbc03d0914e9fba3703f753bb2defa732dba8b08343deca7"
+    },
+    "104-130(3)": {
+      "start": 316,
+      "end": 788,
+      "sha256": "254a1aea4c43fe0adfb268316e2669a66a0f1093ada4ebc9e231462a5a60add0"
+    },
+    "104-130(4)": {
+      "start": 788,
+      "end": 1000,
+      "sha256": "fa7ad5e1e43148d4c12bd476f53128c46e3cf2eb9992ee86db0a2f61387de4e4"
+    },
+    "104-130(5)": {
+      "start": 1000,
+      "end": 1248,
+      "sha256": "4f072bff7567246b5ddc2d087b944f84f65482252561f6ccb2125c46273f5c18"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_lease_f5_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lessor",
+        "receivesFromLessee",
+        "agreement",
+        "varyOrWaive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lessor"
+          },
+          {
+            "var": "receivesFromLessee"
+          },
+          {
+            "var": "agreement"
+          },
+          {
+            "var": "varyOrWaive"
+          }
+        ]
+      },
+      "review_note": "Lessor receives payment from lessee for agreement to vary or waive a lease term.",
+      "passage_ids": [
+        "104-130(1)"
+      ]
+    },
+    {
+      "id": "tax_lease_f5_expenditure_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "recoupmentNotAssessable"
+      ],
+      "formula": {
+        "var": "recoupmentNotAssessable"
+      },
+      "review_note": "Exclude non-assessable recoupments from relevant expenditure.",
+      "passage_ids": [
+        "104-130(4)"
+      ]
+    },
+    {
+      "id": "tax_lease_f5_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "leaseGrantedBefore19850920",
+        "lastRenewalBefore19850920"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "leaseGrantedBefore19850920"
+          },
+          {
+            "var": "lastRenewalBefore19850920"
+          }
+        ]
+      },
+      "review_note": "Disregard gain or loss for a lease granted or last renewed or extended before 20 September 1985.",
+      "passage_ids": [
+        "104-130(5)"
+      ]
+    }
+  ]
+}

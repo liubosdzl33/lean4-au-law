@@ -1711,6 +1711,232 @@
       },
       "expect": "disjoint",
       "interpretation": "The effective reduction excludes the proceeds of the specified triggering event."
+    },
+    {
+      "id": "lease-f1-raw-f2",
+      "variables": [
+        "grant",
+        "renew",
+        "extend",
+        "land",
+        "term",
+        "expected",
+        "terms",
+        "choice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_lease_f1_grant",
+          "inputs": {
+            "grants": {
+              "var": "grant"
+            },
+            "renews": {
+              "var": "renew"
+            },
+            "extendsLease": {
+              "var": "extend"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_lease_f2_qualifies",
+          "inputs": {
+            "leaseOverLand": {
+              "var": "land"
+            },
+            "grantRenewOrExtend": {
+              "or": [
+                {
+                  "var": "grant"
+                },
+                {
+                  "var": "renew"
+                },
+                {
+                  "var": "extend"
+                }
+              ]
+            },
+            "atLeast50Years": {
+              "var": "term"
+            },
+            "reasonablyExpected50Years": {
+              "var": "expected"
+            },
+            "substantiallySameTerms": {
+              "var": "terms"
+            },
+            "choosesF2": {
+              "var": "choice"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A qualifying elected long-term lease meets the raw F1 grant condition and F2 conditions."
+    },
+    {
+      "id": "lease-f1-effective-f2",
+      "variables": [
+        "grant",
+        "renew",
+        "extend",
+        "land",
+        "term",
+        "expected",
+        "terms",
+        "choice"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_lease_f1_grant",
+              "inputs": {
+                "grants": {
+                  "var": "grant"
+                },
+                "renews": {
+                  "var": "renew"
+                },
+                "extendsLease": {
+                  "var": "extend"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_lease_f2_qualifies",
+                "inputs": {
+                  "leaseOverLand": {
+                    "var": "land"
+                  },
+                  "grantRenewOrExtend": {
+                    "or": [
+                      {
+                        "var": "grant"
+                      },
+                      {
+                        "var": "renew"
+                      },
+                      {
+                        "var": "extend"
+                      }
+                    ]
+                  },
+                  "atLeast50Years": {
+                    "var": "term"
+                  },
+                  "reasonablyExpected50Years": {
+                    "var": "expected"
+                  },
+                  "substantiallySameTerms": {
+                    "var": "terms"
+                  },
+                  "choosesF2": {
+                    "var": "choice"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_lease_f2_qualifies",
+          "inputs": {
+            "leaseOverLand": {
+              "var": "land"
+            },
+            "grantRenewOrExtend": {
+              "or": [
+                {
+                  "var": "grant"
+                },
+                {
+                  "var": "renew"
+                },
+                {
+                  "var": "extend"
+                }
+              ]
+            },
+            "atLeast50Years": {
+              "var": "term"
+            },
+            "reasonablyExpected50Years": {
+              "var": "expected"
+            },
+            "substantiallySameTerms": {
+              "var": "terms"
+            },
+            "choosesF2": {
+              "var": "choice"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The F1 exception prevents F1 and F2 from both applying."
+    },
+    {
+      "id": "lease-f3-excluded",
+      "variables": [
+        "expense",
+        "agreement",
+        "variation",
+        "f2"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_lease_f3_expenditure",
+              "inputs": {
+                "lessorExpenditure": {
+                  "var": "expense"
+                },
+                "obtainsAgreement": {
+                  "var": "agreement"
+                },
+                "varyOrWaive": {
+                  "var": "variation"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_lease_f3_excluded",
+                "inputs": {
+                  "appliesF2": {
+                    "var": "f2"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_lease_f3_excluded",
+          "inputs": {
+            "appliesF2": {
+              "var": "f2"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "F3 expenditure is excluded when the lessor has chosen F2 for the lease."
     }
   ]
 }

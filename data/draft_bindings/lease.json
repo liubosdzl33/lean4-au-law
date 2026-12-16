@@ -1,0 +1,233 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/lease/f1.json",
+      "reviewed_rule": "tax_lease_f1_grant",
+      "variables": [
+        "grant",
+        "renew",
+        "extend"
+      ],
+      "candidate_bindings": {
+        "lease_granted": {
+          "var": "grant"
+        },
+        "lease_renewed": {
+          "var": "renew"
+        },
+        "lease_extended": {
+          "var": "extend"
+        }
+      },
+      "reviewed_bindings": {
+        "grants": {
+          "var": "grant"
+        },
+        "renews": {
+          "var": "renew"
+        },
+        "extendsLease": {
+          "var": "extend"
+        }
+      },
+      "assumptions": "The draft requires all three changes; the statute lists alternatives."
+    },
+    {
+      "candidate": "reports/candidates/lease/f2.json",
+      "reviewed_rule": "tax_lease_f2_qualifies",
+      "variables": [
+        "grant",
+        "renew",
+        "extend",
+        "land",
+        "term",
+        "expected",
+        "terms",
+        "choice"
+      ],
+      "candidate_bindings": {
+        "lease_granted_or_renewed": {
+          "or": [
+            {
+              "var": "grant"
+            },
+            {
+              "var": "renew"
+            }
+          ]
+        },
+        "lease_term_at_least_50_years": {
+          "var": "term"
+        },
+        "reasonable_expectation_50_years": {
+          "var": "expected"
+        },
+        "terms_substantially_same": {
+          "var": "terms"
+        },
+        "election_applied": {
+          "var": "choice"
+        }
+      },
+      "reviewed_bindings": {
+        "leaseOverLand": {
+          "var": "land"
+        },
+        "grantRenewOrExtend": {
+          "or": [
+            {
+              "var": "grant"
+            },
+            {
+              "var": "renew"
+            },
+            {
+              "var": "extend"
+            }
+          ]
+        },
+        "atLeast50Years": {
+          "var": "term"
+        },
+        "reasonablyExpected50Years": {
+          "var": "expected"
+        },
+        "substantiallySameTerms": {
+          "var": "terms"
+        },
+        "choosesF2": {
+          "var": "choice"
+        }
+      },
+      "assumptions": "The draft omits the land condition and does not explicitly include extension."
+    },
+    {
+      "candidate": "reports/candidates/lease/f3.json",
+      "reviewed_rule": "tax_lease_f3_expenditure",
+      "variables": [
+        "expense",
+        "agreement",
+        "variation"
+      ],
+      "candidate_bindings": {
+        "expenditure_incurred": {
+          "var": "expense"
+        },
+        "lessee_agreement_to_vary_or_waive_term": {
+          "and": [
+            {
+              "var": "agreement"
+            },
+            {
+              "var": "variation"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "lessorExpenditure": {
+          "var": "expense"
+        },
+        "obtainsAgreement": {
+          "var": "agreement"
+        },
+        "varyOrWaive": {
+          "var": "variation"
+        }
+      },
+      "assumptions": "The draft combines agreement and variation into one input. Expenditure is assumed to be the lessor\u2019s expenditure to obtain agreement."
+    },
+    {
+      "candidate": "reports/candidates/lease/f4.json",
+      "reviewed_rule": "tax_lease_f4_payment",
+      "variables": [
+        "payment",
+        "source",
+        "agreement",
+        "variation",
+        "lessee"
+      ],
+      "candidate_bindings": {
+        "payment_received": {
+          "var": "payment"
+        },
+        "lessor_source": {
+          "var": "source"
+        },
+        "lease_term_varied_or_waived": {
+          "var": "variation"
+        }
+      },
+      "reviewed_bindings": {
+        "lessee": {
+          "var": "lessee"
+        },
+        "receivesFromLessor": {
+          "and": [
+            {
+              "var": "payment"
+            },
+            {
+              "var": "source"
+            }
+          ]
+        },
+        "agreement": {
+          "var": "agreement"
+        },
+        "varyOrWaive": {
+          "var": "variation"
+        }
+      },
+      "assumptions": "The draft omits explicit recipient status and agreement."
+    },
+    {
+      "candidate": "reports/candidates/lease/f5.json",
+      "reviewed_rule": "tax_lease_f5_payment",
+      "variables": [
+        "payment",
+        "source",
+        "agreement",
+        "variation",
+        "lessor"
+      ],
+      "candidate_bindings": {
+        "payment_received": {
+          "var": "payment"
+        },
+        "agreement_to_vary_or_waive_term": {
+          "and": [
+            {
+              "var": "agreement"
+            },
+            {
+              "var": "variation"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "lessor": {
+          "var": "lessor"
+        },
+        "receivesFromLessee": {
+          "and": [
+            {
+              "var": "payment"
+            },
+            {
+              "var": "source"
+            }
+          ]
+        },
+        "agreement": {
+          "var": "agreement"
+        },
+        "varyOrWaive": {
+          "var": "variation"
+        }
+      },
+      "assumptions": "The draft does not explicitly require a lessor recipient or payment from the lessee."
+    }
+  ]
+}

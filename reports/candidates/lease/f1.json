@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:08:19.713013+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-110",
+  "provision_key": "v3:f30ee77f522695f27a849c91eb7e2ece4f194e6830f91f2631a7c12d6c0ebc46",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-110 Granting a lease: CGT event F1",
+  "extractor_version": 5,
+  "provision_sha256": "c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf",
+  "focus": "1",
+  "focus_span": {
+    "start": 41,
+    "end": 304,
+    "sha256": "be8533f42d81f536f611077e948e666adff1c536c1ef5be45e6033cb4fb9503f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event F1 happen under 104-110(1)? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 1661.61,
+    "prompt_sha256": "110938df714f35631aadfb56080644a91c65582d8de4ebdc18b2a09fe54105b9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 405,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 133390890
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1661.61,
+        "prompt_sha256": "110938df714f35631aadfb56080644a91c65582d8de4ebdc18b2a09fe54105b9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 133390890
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_f1",
+    "meaning": "true means the lessor grants, renews or extends a lease",
+    "inputs": [
+      "lease_granted",
+      "lease_renewed",
+      "lease_extended"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "lease_granted",
+          "value": true
+        },
+        {
+          "input": "lease_renewed",
+          "value": true
+        },
+        {
+          "input": "lease_extended",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "other_cgt_events_applicable",
+      "special_rules_division_132"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "lease_granted"
+      },
+      {
+        "var": "lease_renewed"
+      },
+      {
+        "var": "lease_extended"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 41,
+    "end": 112,
+    "sha256": "e9bc1b45213e09eef8e8ba38a069ae6aea8cdd7b3b469efea083e01f3a47c4ab"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:08:28.271025+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-115",
+  "provision_key": "v3:0a1dbf188363dc8f071f394dedf920749bf00e9949a4cf979d539f195f273b39",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-115 Granting a long ‑ term lease: CGT event F2",
+  "extractor_version": 5,
+  "provision_sha256": "ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa",
+  "focus": "1",
+  "focus_span": {
+    "start": 53,
+    "end": 753,
+    "sha256": "785a636c3df9cae0d02aa42681ae016c8a728592738490c232294208bb64b78f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What conditions make CGT event F2 happen under 104-115(1)? Include the election. Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 2924.78,
+    "prompt_sha256": "8eb3760c4406ae908756d36feacbcb219dfc5f4ac4ce87b2c3389d73bf606679",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 546,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 270,
+    "load_duration_ns": 138637066
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2924.78,
+        "prompt_sha256": "8eb3760c4406ae908756d36feacbcb219dfc5f4ac4ce87b2c3389d73bf606679",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 546,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 270,
+        "load_duration_ns": 138637066
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_f2",
+    "meaning": "true means the conditions for CGT event F2 are met under subsection 104-115(1) of the Income Tax Assessment Act 1997",
+    "inputs": [
+      "lease_granted_or_renewed",
+      "lease_term_at_least_50_years",
+      "reasonable_expectation_50_years",
+      "terms_substantially_same",
+      "election_applied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "lease_granted_or_renewed",
+          "value": true
+        },
+        {
+          "input": "lease_term_at_least_50_years",
+          "value": true
+        },
+        {
+          "input": "reasonable_expectation_50_years",
+          "value": true
+        },
+        {
+          "input": "terms_substantially_same",
+          "value": true
+        },
+        {
+          "input": "election_applied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the reasonableness of expectation is not quantified in the source",
+      "the definition of 'substantially the same' is not explicitly defined",
+      "the election process is referenced but not detailed in the source"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "lease_granted_or_renewed"
+      },
+      {
+        "var": "lease_term_at_least_50_years"
+      },
+      {
+        "var": "reasonable_expectation_50_years"
+      },
+      {
+        "var": "terms_substantially_same"
+      },
+      {
+        "var": "election_applied"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 53,
+    "end": 81,
+    "sha256": "ae391fe17d737d7a8f2f52af8c52fefd06fa3d0ca6b2d08c9e9635bb36579387"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "52d4319fa932a3dfabf556fe0b6783bf3438eb15821d02c5c0bd503008e4eff1",
+  "scenarios_sha256": "73b46c2c079c5f5d34a1dede92de85e347d7d7793bad403d931ac56cf7a5cde3",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -1019,6 +1019,132 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-107D",
           "sha256": "004584194940ac664cecce9aba54c73e54071ccc2a1a61e3d0604842a2aa228c"
+        }
+      ]
+    },
+    {
+      "id": "lease-f1-raw-f2",
+      "interpretation": "A qualifying elected long-term lease meets the raw F1 grant condition and F2 conditions.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 224,
+      "barred": 7,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "grant": false,
+          "renew": false,
+          "extend": true,
+          "land": true,
+          "term": true,
+          "expected": true,
+          "terms": true,
+          "choice": true
+        },
+        {
+          "grant": false,
+          "renew": true,
+          "extend": false,
+          "land": true,
+          "term": true,
+          "expected": true,
+          "terms": true,
+          "choice": true
+        },
+        {
+          "grant": false,
+          "renew": true,
+          "extend": true,
+          "land": true,
+          "term": true,
+          "expected": true,
+          "terms": true,
+          "choice": true
+        },
+        {
+          "grant": true,
+          "renew": false,
+          "extend": false,
+          "land": true,
+          "term": true,
+          "expected": true,
+          "terms": true,
+          "choice": true
+        },
+        {
+          "grant": true,
+          "renew": false,
+          "extend": true,
+          "land": true,
+          "term": true,
+          "expected": true,
+          "terms": true,
+          "choice": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_lease_f1_grant",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-110",
+          "sha256": "5ac7d5af160d5dd72cfd3662fbe4606d050a219af4a094bb64d3cfa7983dc644"
+        },
+        {
+          "id": "tax_lease_f2_qualifies",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-115",
+          "sha256": "ef06a49b1a01e0dae9796b503926bab7e78bc86dc13f9a683a290023f026ca73"
+        }
+      ]
+    },
+    {
+      "id": "lease-f1-effective-f2",
+      "interpretation": "The F1 exception prevents F1 and F2 from both applying.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 217,
+      "barred": 7,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_lease_f1_grant",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-110",
+          "sha256": "5ac7d5af160d5dd72cfd3662fbe4606d050a219af4a094bb64d3cfa7983dc644"
+        },
+        {
+          "id": "tax_lease_f2_qualifies",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-115",
+          "sha256": "ef06a49b1a01e0dae9796b503926bab7e78bc86dc13f9a683a290023f026ca73"
+        }
+      ]
+    },
+    {
+      "id": "lease-f3-excluded",
+      "interpretation": "F3 expenditure is excluded when the lessor has chosen F2 for the lease.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_lease_f3_excluded",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-120",
+          "sha256": "1c824533d8e8a8a09a3ff9843f3f7a79a876f6eedc490045748d9f8f62290a27"
+        },
+        {
+          "id": "tax_lease_f3_expenditure",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-120",
+          "sha256": "4d6c96c1db2ba11f24092dbc50e2a77ef6dec7511f63a54b3b440b385b16ab53"
         }
       ]
     }

@@ -1,5 +1,21 @@
 # Completion estimate and long-run operation
 
+## Current measured pace — 17 December 2026
+
+Between commits at 23:07 and 01:00 AEDT, matched headings increased from
+535 to 580 in 112.6 minutes, about 24 per hour. The subsequent
+[lease increment](LEASE_CGT_EVENTS.md) brings the count to 585 of 21,601
+headings across 16 pinned Commonwealth sources. There are 21,016 unmatched
+headings and 2,277 source-linked rules.
+
+At the earlier measured pace, the unmatched headings would take about
+37 days of uninterrupted work, or 110 eight-hour workdays. This is a
+first-pass matching scenario. Matched headings may be partially modeled,
+and the rate includes neither independent legal review nor all jurisdictions.
+The observed interval is short and the work mix varies. A nationwide finish
+date remains unsupported. See the scale scenarios below.
+
+
 The [civil hearsay increment](CIVIL_HEARSAY.md) adds eleven source-bound
 rules across Evidence Act sections 63, 64, 67 and 68. The ledger has 2,183
 records across 547 title-section pairs. The pinned-source audit matches 548

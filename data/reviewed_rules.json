@@ -86228,6 +86228,338 @@
       "excerpt_sha256": "e6d9d73d9a66de3fead2291dd655f3e0604cc0a3a08aa74c1c6406dc990df5fe",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-107H Effect of AMIT cost base net amount on cost of AMIT membership interest or unit that is a revenue asset—amount included in assessable income / subsection (1)"
+    },
+    {
+      "id": "tax_lease_f1_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A lessor grants, renews or extends a lease.",
+      "boolean_inputs": [
+        "grants",
+        "renews",
+        "extendsLease"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "grants"
+          },
+          {
+            "var": "renews"
+          },
+          {
+            "var": "extendsLease"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-110",
+      "provision_key": "v3:f30ee77f522695f27a849c91eb7e2ece4f194e6830f91f2631a7c12d6c0ebc46",
+      "extractor_version": 5,
+      "excerpt_sha256": "c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-110 Granting a lease: CGT event F1 / subsection (1)"
+    },
+    {
+      "id": "tax_lease_f1_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "F1 does not apply when the lessor chooses to apply section 104-115 to a qualifying lease.",
+      "boolean_inputs": [
+        "validF2Choice"
+      ],
+      "formula": {
+        "var": "validF2Choice"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-110",
+      "provision_key": "v3:f30ee77f522695f27a849c91eb7e2ece4f194e6830f91f2631a7c12d6c0ebc46",
+      "extractor_version": 5,
+      "excerpt_sha256": "c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-110 Granting a lease: CGT event F1 / subsection (5)"
+    },
+    {
+      "id": "tax_lease_f1_expenditure_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude non-assessable recoupments and amounts deducted or deductible to the relevant extent.",
+      "boolean_inputs": [
+        "recoupmentNotAssessable",
+        "deductedOrDeductible"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "recoupmentNotAssessable"
+          },
+          {
+            "var": "deductedOrDeductible"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-110",
+      "provision_key": "v3:f30ee77f522695f27a849c91eb7e2ece4f194e6830f91f2631a7c12d6c0ebc46",
+      "extractor_version": 5,
+      "excerpt_sha256": "c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-110 Granting a lease: CGT event F1 / subsection (4)"
+    },
+    {
+      "id": "tax_lease_f2_qualifies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "All land, duration, reasonable expectation, substantially same terms and choice conditions are required.",
+      "boolean_inputs": [
+        "leaseOverLand",
+        "grantRenewOrExtend",
+        "atLeast50Years",
+        "reasonablyExpected50Years",
+        "substantiallySameTerms",
+        "choosesF2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leaseOverLand"
+          },
+          {
+            "var": "grantRenewOrExtend"
+          },
+          {
+            "var": "atLeast50Years"
+          },
+          {
+            "var": "reasonablyExpected50Years"
+          },
+          {
+            "var": "substantiallySameTerms"
+          },
+          {
+            "var": "choosesF2"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-115",
+      "provision_key": "v3:0a1dbf188363dc8f071f394dedf920749bf00e9949a4cf979d539f195f273b39",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-115 Granting a long ‑ term lease: CGT event F2 / subsection (1)"
+    },
+    {
+      "id": "tax_lease_f2_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard gain or loss for a qualifying pre-20 September 1985 land acquisition, lease grant or last renewal or extension.",
+      "boolean_inputs": [
+        "landAcquiredBefore19850920",
+        "leaseGrantedBefore19850920",
+        "lastRenewalBefore19850920"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "landAcquiredBefore19850920"
+          },
+          {
+            "var": "leaseGrantedBefore19850920"
+          },
+          {
+            "var": "lastRenewalBefore19850920"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-115",
+      "provision_key": "v3:0a1dbf188363dc8f071f394dedf920749bf00e9949a4cf979d539f195f273b39",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-115 Granting a long ‑ term lease: CGT event F2 / subsection (4)"
+    },
+    {
+      "id": "tax_lease_f3_expenditure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lessor incurs expenditure to obtain the lessee agreement to vary or waive a term.",
+      "boolean_inputs": [
+        "lessorExpenditure",
+        "obtainsAgreement",
+        "varyOrWaive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lessorExpenditure"
+          },
+          {
+            "var": "obtainsAgreement"
+          },
+          {
+            "var": "varyOrWaive"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-120",
+      "provision_key": "v3:de6f04cba59850bbf1876cbc63a16d1d5fb5a034a10246652be459d64d20dd76",
+      "extractor_version": 5,
+      "excerpt_sha256": "966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-120 Lessor pays lessee to get lease changed: CGT event F3 / subsection (1)"
+    },
+    {
+      "id": "tax_lease_f3_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "F3 does not apply to expenditure for a lease to which the lessor chose to apply section 104-115.",
+      "boolean_inputs": [
+        "appliesF2"
+      ],
+      "formula": {
+        "var": "appliesF2"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-120",
+      "provision_key": "v3:de6f04cba59850bbf1876cbc63a16d1d5fb5a034a10246652be459d64d20dd76",
+      "extractor_version": 5,
+      "excerpt_sha256": "966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-120 Lessor pays lessee to get lease changed: CGT event F3 / subsection (3)"
+    },
+    {
+      "id": "tax_lease_f4_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lessee receives payment from lessor for agreement to vary or waive a lease term.",
+      "boolean_inputs": [
+        "lessee",
+        "receivesFromLessor",
+        "agreement",
+        "varyOrWaive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lessee"
+          },
+          {
+            "var": "receivesFromLessor"
+          },
+          {
+            "var": "agreement"
+          },
+          {
+            "var": "varyOrWaive"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-125",
+      "provision_key": "v3:cc6878126b1b3ea51299fb75df8a972a519208cdc466ecf9c716ba5af4b42684",
+      "extractor_version": 5,
+      "excerpt_sha256": "18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-125 Lessee receives payment for changing lease: CGT event F4 / subsection (1)"
+    },
+    {
+      "id": "tax_lease_f4_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard the gain for a lease granted or last renewed or extended before 20 September 1985.",
+      "boolean_inputs": [
+        "leaseGrantedBefore19850920",
+        "lastRenewalBefore19850920"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "leaseGrantedBefore19850920"
+          },
+          {
+            "var": "lastRenewalBefore19850920"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-125",
+      "provision_key": "v3:cc6878126b1b3ea51299fb75df8a972a519208cdc466ecf9c716ba5af4b42684",
+      "extractor_version": 5,
+      "excerpt_sha256": "18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-125 Lessee receives payment for changing lease: CGT event F4 / subsection (5)"
+    },
+    {
+      "id": "tax_lease_f5_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lessor receives payment from lessee for agreement to vary or waive a lease term.",
+      "boolean_inputs": [
+        "lessor",
+        "receivesFromLessee",
+        "agreement",
+        "varyOrWaive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lessor"
+          },
+          {
+            "var": "receivesFromLessee"
+          },
+          {
+            "var": "agreement"
+          },
+          {
+            "var": "varyOrWaive"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-130",
+      "provision_key": "v3:d37eda78f0140a235a7f05db6014c342a47c78475cade7e70394d3734f141b53",
+      "extractor_version": 5,
+      "excerpt_sha256": "8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-130 Lessor receives payment for changing lease: CGT event F5 / subsection (1)"
+    },
+    {
+      "id": "tax_lease_f5_expenditure_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude non-assessable recoupments from relevant expenditure.",
+      "boolean_inputs": [
+        "recoupmentNotAssessable"
+      ],
+      "formula": {
+        "var": "recoupmentNotAssessable"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-130",
+      "provision_key": "v3:d37eda78f0140a235a7f05db6014c342a47c78475cade7e70394d3734f141b53",
+      "extractor_version": 5,
+      "excerpt_sha256": "8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-130 Lessor receives payment for changing lease: CGT event F5 / subsection (4)"
+    },
+    {
+      "id": "tax_lease_f5_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard gain or loss for a lease granted or last renewed or extended before 20 September 1985.",
+      "boolean_inputs": [
+        "leaseGrantedBefore19850920",
+        "lastRenewalBefore19850920"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "leaseGrantedBefore19850920"
+          },
+          {
+            "var": "lastRenewalBefore19850920"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-130",
+      "provision_key": "v3:d37eda78f0140a235a7f05db6014c342a47c78475cade7e70394d3734f141b53",
+      "extractor_version": 5,
+      "excerpt_sha256": "8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-130 Lessor receives payment for changing lease: CGT event F5 / subsection (5)"
     }
   ]
 }

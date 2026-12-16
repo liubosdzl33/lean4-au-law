@@ -1,0 +1,97 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-125",
+  "provision_key": "v3:cc6878126b1b3ea51299fb75df8a972a519208cdc466ecf9c716ba5af4b42684",
+  "provision_sha256": "18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-125": {
+      "start": 0,
+      "end": 1456,
+      "sha256": "18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432"
+    },
+    "104-125(1)": {
+      "start": 67,
+      "end": 252,
+      "sha256": "1a8cb4979fa0ff54fd157f505ad213cfd6a6c836b95455201677f4158f6601df"
+    },
+    "104-125(2)": {
+      "start": 252,
+      "end": 316,
+      "sha256": "9ad9415ab0eacd86dbc03d0914e9fba3703f753bb2defa732dba8b08343deca7"
+    },
+    "104-125(3)": {
+      "start": 316,
+      "end": 588,
+      "sha256": "abf6392a38a825ae7f17eaf41d35fb74f1cf42705a378a17ce91d0c9fb0f0956"
+    },
+    "104-125(4)": {
+      "start": 588,
+      "end": 1226,
+      "sha256": "4b8ede958224421d565f8b9d3b0a7727032515cb279b1147ba48fa2ea4f86f5f"
+    },
+    "104-125(5)": {
+      "start": 1226,
+      "end": 1456,
+      "sha256": "01860afd1098b5cca694e7efacaac3f037eb5ad572151df2158a14a8867f2e59"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_lease_f4_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lessee",
+        "receivesFromLessor",
+        "agreement",
+        "varyOrWaive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lessee"
+          },
+          {
+            "var": "receivesFromLessor"
+          },
+          {
+            "var": "agreement"
+          },
+          {
+            "var": "varyOrWaive"
+          }
+        ]
+      },
+      "review_note": "Lessee receives payment from lessor for agreement to vary or waive a lease term.",
+      "passage_ids": [
+        "104-125(1)"
+      ]
+    },
+    {
+      "id": "tax_lease_f4_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "leaseGrantedBefore19850920",
+        "lastRenewalBefore19850920"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "leaseGrantedBefore19850920"
+          },
+          {
+            "var": "lastRenewalBefore19850920"
+          }
+        ]
+      },
+      "review_note": "Disregard the gain for a lease granted or last renewed or extended before 20 September 1985.",
+      "passage_ids": [
+        "104-125(5)"
+      ]
+    }
+  ]
+}

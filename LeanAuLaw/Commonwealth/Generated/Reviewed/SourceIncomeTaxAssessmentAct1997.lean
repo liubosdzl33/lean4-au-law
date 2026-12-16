@@ -3325,6 +3325,246 @@ theorem tax_amit_revenue_income_depends_on_excessOverCost :
 theorem tax_amit_revenue_income_rejecting_assignment :
     tax_amit_revenue_income false false = false := rfl
 
+/- Reviewed on 2026-12-17. A lessor grants, renews or extends a lease.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-110 Granting a lease: CGT event F1 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf. -/
+def tax_lease_f1_grant (grants renews extendsLease : Bool) : Bool :=
+  (grants || renews || extendsLease)
+theorem tax_lease_f1_grant_satisfying_assignment :
+    tax_lease_f1_grant false false true = true := rfl
+theorem tax_lease_f1_grant_depends_on_grants :
+    (tax_lease_f1_grant false false false = false) ∧
+      tax_lease_f1_grant true false false = true := by constructor <;> rfl
+theorem tax_lease_f1_grant_depends_on_renews :
+    (tax_lease_f1_grant false false false = false) ∧
+      tax_lease_f1_grant false true false = true := by constructor <;> rfl
+theorem tax_lease_f1_grant_depends_on_extendsLease :
+    (tax_lease_f1_grant false false false = false) ∧
+      tax_lease_f1_grant false false true = true := by constructor <;> rfl
+theorem tax_lease_f1_grant_rejecting_assignment :
+    tax_lease_f1_grant false false false = false := rfl
+
+/- Reviewed on 2026-12-17. F1 does not apply when the lessor chooses to apply section 104-115 to a qualifying lease.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-110 Granting a lease: CGT event F1 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf. -/
+def tax_lease_f1_excluded (validF2Choice : Bool) : Bool :=
+  validF2Choice
+theorem tax_lease_f1_excluded_satisfying_assignment :
+    tax_lease_f1_excluded true = true := rfl
+theorem tax_lease_f1_excluded_depends_on_validF2Choice :
+    (tax_lease_f1_excluded false = false) ∧
+      tax_lease_f1_excluded true = true := by constructor <;> rfl
+theorem tax_lease_f1_excluded_rejecting_assignment :
+    tax_lease_f1_excluded false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude non-assessable recoupments and amounts deducted or deductible to the relevant extent.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-110 Granting a lease: CGT event F1 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c623e3ea33f44fd278b9f019a427436b92a42c25df2cc2e18b26821308b035cf. -/
+def tax_lease_f1_expenditure_excluded (recoupmentNotAssessable deductedOrDeductible : Bool) : Bool :=
+  (recoupmentNotAssessable || deductedOrDeductible)
+theorem tax_lease_f1_expenditure_excluded_satisfying_assignment :
+    tax_lease_f1_expenditure_excluded false true = true := rfl
+theorem tax_lease_f1_expenditure_excluded_depends_on_recoupmentNotAssessable :
+    (tax_lease_f1_expenditure_excluded false false = false) ∧
+      tax_lease_f1_expenditure_excluded true false = true := by constructor <;> rfl
+theorem tax_lease_f1_expenditure_excluded_depends_on_deductedOrDeductible :
+    (tax_lease_f1_expenditure_excluded false false = false) ∧
+      tax_lease_f1_expenditure_excluded false true = true := by constructor <;> rfl
+theorem tax_lease_f1_expenditure_excluded_rejecting_assignment :
+    tax_lease_f1_expenditure_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-17. All land, duration, reasonable expectation, substantially same terms and choice conditions are required.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-115 Granting a long ‑ term lease: CGT event F2 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa. -/
+def tax_lease_f2_qualifies (leaseOverLand grantRenewOrExtend atLeast50Years reasonablyExpected50Years substantiallySameTerms choosesF2 : Bool) : Bool :=
+  (leaseOverLand && grantRenewOrExtend && atLeast50Years && reasonablyExpected50Years && substantiallySameTerms && choosesF2)
+theorem tax_lease_f2_qualifies_satisfying_assignment :
+    tax_lease_f2_qualifies true true true true true true = true := rfl
+theorem tax_lease_f2_qualifies_depends_on_leaseOverLand :
+    (tax_lease_f2_qualifies false true true true true true = false) ∧
+      tax_lease_f2_qualifies true true true true true true = true := by constructor <;> rfl
+theorem tax_lease_f2_qualifies_depends_on_grantRenewOrExtend :
+    (tax_lease_f2_qualifies true false true true true true = false) ∧
+      tax_lease_f2_qualifies true true true true true true = true := by constructor <;> rfl
+theorem tax_lease_f2_qualifies_depends_on_atLeast50Years :
+    (tax_lease_f2_qualifies true true false true true true = false) ∧
+      tax_lease_f2_qualifies true true true true true true = true := by constructor <;> rfl
+theorem tax_lease_f2_qualifies_depends_on_reasonablyExpected50Years :
+    (tax_lease_f2_qualifies true true true false true true = false) ∧
+      tax_lease_f2_qualifies true true true true true true = true := by constructor <;> rfl
+theorem tax_lease_f2_qualifies_depends_on_substantiallySameTerms :
+    (tax_lease_f2_qualifies true true true true false true = false) ∧
+      tax_lease_f2_qualifies true true true true true true = true := by constructor <;> rfl
+theorem tax_lease_f2_qualifies_depends_on_choosesF2 :
+    (tax_lease_f2_qualifies true true true true true false = false) ∧
+      tax_lease_f2_qualifies true true true true true true = true := by constructor <;> rfl
+theorem tax_lease_f2_qualifies_rejecting_assignment :
+    tax_lease_f2_qualifies false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard gain or loss for a qualifying pre-20 September 1985 land acquisition, lease grant or last renewal or extension.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-115 Granting a long ‑ term lease: CGT event F2 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ce07715f5f40def34ecacb62b776dfedb2ee7e6572a664bdcad6fb58ba884dfa. -/
+def tax_lease_f2_disregard (landAcquiredBefore19850920 leaseGrantedBefore19850920 lastRenewalBefore19850920 : Bool) : Bool :=
+  (landAcquiredBefore19850920 || leaseGrantedBefore19850920 || lastRenewalBefore19850920)
+theorem tax_lease_f2_disregard_satisfying_assignment :
+    tax_lease_f2_disregard false false true = true := rfl
+theorem tax_lease_f2_disregard_depends_on_landAcquiredBefore19850920 :
+    (tax_lease_f2_disregard false false false = false) ∧
+      tax_lease_f2_disregard true false false = true := by constructor <;> rfl
+theorem tax_lease_f2_disregard_depends_on_leaseGrantedBefore19850920 :
+    (tax_lease_f2_disregard false false false = false) ∧
+      tax_lease_f2_disregard false true false = true := by constructor <;> rfl
+theorem tax_lease_f2_disregard_depends_on_lastRenewalBefore19850920 :
+    (tax_lease_f2_disregard false false false = false) ∧
+      tax_lease_f2_disregard false false true = true := by constructor <;> rfl
+theorem tax_lease_f2_disregard_rejecting_assignment :
+    tax_lease_f2_disregard false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Lessor incurs expenditure to obtain the lessee agreement to vary or waive a term.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-120 Lessor pays lessee to get lease changed: CGT event F3 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8. -/
+def tax_lease_f3_expenditure (lessorExpenditure obtainsAgreement varyOrWaive : Bool) : Bool :=
+  (lessorExpenditure && obtainsAgreement && varyOrWaive)
+theorem tax_lease_f3_expenditure_satisfying_assignment :
+    tax_lease_f3_expenditure true true true = true := rfl
+theorem tax_lease_f3_expenditure_depends_on_lessorExpenditure :
+    (tax_lease_f3_expenditure false true true = false) ∧
+      tax_lease_f3_expenditure true true true = true := by constructor <;> rfl
+theorem tax_lease_f3_expenditure_depends_on_obtainsAgreement :
+    (tax_lease_f3_expenditure true false true = false) ∧
+      tax_lease_f3_expenditure true true true = true := by constructor <;> rfl
+theorem tax_lease_f3_expenditure_depends_on_varyOrWaive :
+    (tax_lease_f3_expenditure true true false = false) ∧
+      tax_lease_f3_expenditure true true true = true := by constructor <;> rfl
+theorem tax_lease_f3_expenditure_rejecting_assignment :
+    tax_lease_f3_expenditure false false false = false := rfl
+
+/- Reviewed on 2026-12-17. F3 does not apply to expenditure for a lease to which the lessor chose to apply section 104-115.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-120 Lessor pays lessee to get lease changed: CGT event F3 / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 966bc590574bc86972b7151edb5c728c4d1a58d8bd8e3a7d0a3987b9271968f8. -/
+def tax_lease_f3_excluded (appliesF2 : Bool) : Bool :=
+  appliesF2
+theorem tax_lease_f3_excluded_satisfying_assignment :
+    tax_lease_f3_excluded true = true := rfl
+theorem tax_lease_f3_excluded_depends_on_appliesF2 :
+    (tax_lease_f3_excluded false = false) ∧
+      tax_lease_f3_excluded true = true := by constructor <;> rfl
+theorem tax_lease_f3_excluded_rejecting_assignment :
+    tax_lease_f3_excluded false = false := rfl
+
+/- Reviewed on 2026-12-17. Lessee receives payment from lessor for agreement to vary or waive a lease term.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-125 Lessee receives payment for changing lease: CGT event F4 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432. -/
+def tax_lease_f4_payment (lessee receivesFromLessor agreement varyOrWaive : Bool) : Bool :=
+  (lessee && receivesFromLessor && agreement && varyOrWaive)
+theorem tax_lease_f4_payment_satisfying_assignment :
+    tax_lease_f4_payment true true true true = true := rfl
+theorem tax_lease_f4_payment_depends_on_lessee :
+    (tax_lease_f4_payment false true true true = false) ∧
+      tax_lease_f4_payment true true true true = true := by constructor <;> rfl
+theorem tax_lease_f4_payment_depends_on_receivesFromLessor :
+    (tax_lease_f4_payment true false true true = false) ∧
+      tax_lease_f4_payment true true true true = true := by constructor <;> rfl
+theorem tax_lease_f4_payment_depends_on_agreement :
+    (tax_lease_f4_payment true true false true = false) ∧
+      tax_lease_f4_payment true true true true = true := by constructor <;> rfl
+theorem tax_lease_f4_payment_depends_on_varyOrWaive :
+    (tax_lease_f4_payment true true true false = false) ∧
+      tax_lease_f4_payment true true true true = true := by constructor <;> rfl
+theorem tax_lease_f4_payment_rejecting_assignment :
+    tax_lease_f4_payment false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the gain for a lease granted or last renewed or extended before 20 September 1985.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-125 Lessee receives payment for changing lease: CGT event F4 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 18ad3b98367b98a83b702b078df31796e6ac66799acf7bd5a9d119bec3311432. -/
+def tax_lease_f4_disregard (leaseGrantedBefore19850920 lastRenewalBefore19850920 : Bool) : Bool :=
+  (leaseGrantedBefore19850920 || lastRenewalBefore19850920)
+theorem tax_lease_f4_disregard_satisfying_assignment :
+    tax_lease_f4_disregard false true = true := rfl
+theorem tax_lease_f4_disregard_depends_on_leaseGrantedBefore19850920 :
+    (tax_lease_f4_disregard false false = false) ∧
+      tax_lease_f4_disregard true false = true := by constructor <;> rfl
+theorem tax_lease_f4_disregard_depends_on_lastRenewalBefore19850920 :
+    (tax_lease_f4_disregard false false = false) ∧
+      tax_lease_f4_disregard false true = true := by constructor <;> rfl
+theorem tax_lease_f4_disregard_rejecting_assignment :
+    tax_lease_f4_disregard false false = false := rfl
+
+/- Reviewed on 2026-12-17. Lessor receives payment from lessee for agreement to vary or waive a lease term.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-130 Lessor receives payment for changing lease: CGT event F5 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714. -/
+def tax_lease_f5_payment (lessor receivesFromLessee agreement varyOrWaive : Bool) : Bool :=
+  (lessor && receivesFromLessee && agreement && varyOrWaive)
+theorem tax_lease_f5_payment_satisfying_assignment :
+    tax_lease_f5_payment true true true true = true := rfl
+theorem tax_lease_f5_payment_depends_on_lessor :
+    (tax_lease_f5_payment false true true true = false) ∧
+      tax_lease_f5_payment true true true true = true := by constructor <;> rfl
+theorem tax_lease_f5_payment_depends_on_receivesFromLessee :
+    (tax_lease_f5_payment true false true true = false) ∧
+      tax_lease_f5_payment true true true true = true := by constructor <;> rfl
+theorem tax_lease_f5_payment_depends_on_agreement :
+    (tax_lease_f5_payment true true false true = false) ∧
+      tax_lease_f5_payment true true true true = true := by constructor <;> rfl
+theorem tax_lease_f5_payment_depends_on_varyOrWaive :
+    (tax_lease_f5_payment true true true false = false) ∧
+      tax_lease_f5_payment true true true true = true := by constructor <;> rfl
+theorem tax_lease_f5_payment_rejecting_assignment :
+    tax_lease_f5_payment false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude non-assessable recoupments from relevant expenditure.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-130 Lessor receives payment for changing lease: CGT event F5 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714. -/
+def tax_lease_f5_expenditure_excluded (recoupmentNotAssessable : Bool) : Bool :=
+  recoupmentNotAssessable
+theorem tax_lease_f5_expenditure_excluded_satisfying_assignment :
+    tax_lease_f5_expenditure_excluded true = true := rfl
+theorem tax_lease_f5_expenditure_excluded_depends_on_recoupmentNotAssessable :
+    (tax_lease_f5_expenditure_excluded false = false) ∧
+      tax_lease_f5_expenditure_excluded true = true := by constructor <;> rfl
+theorem tax_lease_f5_expenditure_excluded_rejecting_assignment :
+    tax_lease_f5_expenditure_excluded false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard gain or loss for a lease granted or last renewed or extended before 20 September 1985.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-130 Lessor receives payment for changing lease: CGT event F5 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714. -/
+def tax_lease_f5_disregard (leaseGrantedBefore19850920 lastRenewalBefore19850920 : Bool) : Bool :=
+  (leaseGrantedBefore19850920 || lastRenewalBefore19850920)
+theorem tax_lease_f5_disregard_satisfying_assignment :
+    tax_lease_f5_disregard false true = true := rfl
+theorem tax_lease_f5_disregard_depends_on_leaseGrantedBefore19850920 :
+    (tax_lease_f5_disregard false false = false) ∧
+      tax_lease_f5_disregard true false = true := by constructor <;> rfl
+theorem tax_lease_f5_disregard_depends_on_lastRenewalBefore19850920 :
+    (tax_lease_f5_disregard false false = false) ∧
+      tax_lease_f5_disregard false true = true := by constructor <;> rfl
+theorem tax_lease_f5_disregard_rejecting_assignment :
+    tax_lease_f5_disregard false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -5236,5 +5476,149 @@ theorem tax_amit_revenue_income_input_assignments_are_distinct : (booleanAssignm
 theorem tax_amit_revenue_income_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_amit_revenue_income_truth_table_true_count : booleanTrueCount tax_amit_revenue_income_truth_table = 1 := by decide
 theorem tax_amit_revenue_income_truth_table_false_count : booleanFalseCount tax_amit_revenue_income_truth_table = 3 := by decide
+
+def tax_lease_f1_grant_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [grants, renews, extendsLease] =>
+        tax_lease_f1_grant grants renews extendsLease
+    | _ => false)
+theorem tax_lease_f1_grant_truth_table_row_count : tax_lease_f1_grant_truth_table.length = 8 := by simp [tax_lease_f1_grant_truth_table, booleanAssignments_length]
+theorem tax_lease_f1_grant_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_lease_f1_grant_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_lease_f1_grant_truth_table_true_count : booleanTrueCount tax_lease_f1_grant_truth_table = 7 := by decide
+theorem tax_lease_f1_grant_truth_table_false_count : booleanFalseCount tax_lease_f1_grant_truth_table = 1 := by decide
+
+def tax_lease_f1_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [validF2Choice] =>
+        tax_lease_f1_excluded validF2Choice
+    | _ => false)
+theorem tax_lease_f1_excluded_truth_table_row_count : tax_lease_f1_excluded_truth_table.length = 2 := by simp [tax_lease_f1_excluded_truth_table, booleanAssignments_length]
+theorem tax_lease_f1_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_lease_f1_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_lease_f1_excluded_truth_table_true_count : booleanTrueCount tax_lease_f1_excluded_truth_table = 1 := by decide
+theorem tax_lease_f1_excluded_truth_table_false_count : booleanFalseCount tax_lease_f1_excluded_truth_table = 1 := by decide
+
+def tax_lease_f1_expenditure_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recoupmentNotAssessable, deductedOrDeductible] =>
+        tax_lease_f1_expenditure_excluded recoupmentNotAssessable deductedOrDeductible
+    | _ => false)
+theorem tax_lease_f1_expenditure_excluded_truth_table_row_count : tax_lease_f1_expenditure_excluded_truth_table.length = 4 := by simp [tax_lease_f1_expenditure_excluded_truth_table, booleanAssignments_length]
+theorem tax_lease_f1_expenditure_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_lease_f1_expenditure_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_lease_f1_expenditure_excluded_truth_table_true_count : booleanTrueCount tax_lease_f1_expenditure_excluded_truth_table = 3 := by decide
+theorem tax_lease_f1_expenditure_excluded_truth_table_false_count : booleanFalseCount tax_lease_f1_expenditure_excluded_truth_table = 1 := by decide
+
+def tax_lease_f2_qualifies_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [leaseOverLand, grantRenewOrExtend, atLeast50Years, reasonablyExpected50Years, substantiallySameTerms, choosesF2] =>
+        tax_lease_f2_qualifies leaseOverLand grantRenewOrExtend atLeast50Years reasonablyExpected50Years substantiallySameTerms choosesF2
+    | _ => false)
+theorem tax_lease_f2_qualifies_truth_table_row_count : tax_lease_f2_qualifies_truth_table.length = 64 := by simp [tax_lease_f2_qualifies_truth_table, booleanAssignments_length]
+theorem tax_lease_f2_qualifies_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_lease_f2_qualifies_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_lease_f2_qualifies_truth_table_true_count : booleanTrueCount tax_lease_f2_qualifies_truth_table = 1 := by decide
+theorem tax_lease_f2_qualifies_truth_table_false_count : booleanFalseCount tax_lease_f2_qualifies_truth_table = 63 := by decide
+
+def tax_lease_f2_disregard_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [landAcquiredBefore19850920, leaseGrantedBefore19850920, lastRenewalBefore19850920] =>
+        tax_lease_f2_disregard landAcquiredBefore19850920 leaseGrantedBefore19850920 lastRenewalBefore19850920
+    | _ => false)
+theorem tax_lease_f2_disregard_truth_table_row_count : tax_lease_f2_disregard_truth_table.length = 8 := by simp [tax_lease_f2_disregard_truth_table, booleanAssignments_length]
+theorem tax_lease_f2_disregard_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_lease_f2_disregard_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_lease_f2_disregard_truth_table_true_count : booleanTrueCount tax_lease_f2_disregard_truth_table = 7 := by decide
+theorem tax_lease_f2_disregard_truth_table_false_count : booleanFalseCount tax_lease_f2_disregard_truth_table = 1 := by decide
+
+def tax_lease_f3_expenditure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [lessorExpenditure, obtainsAgreement, varyOrWaive] =>
+        tax_lease_f3_expenditure lessorExpenditure obtainsAgreement varyOrWaive
+    | _ => false)
+theorem tax_lease_f3_expenditure_truth_table_row_count : tax_lease_f3_expenditure_truth_table.length = 8 := by simp [tax_lease_f3_expenditure_truth_table, booleanAssignments_length]
+theorem tax_lease_f3_expenditure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_lease_f3_expenditure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_lease_f3_expenditure_truth_table_true_count : booleanTrueCount tax_lease_f3_expenditure_truth_table = 1 := by decide
+theorem tax_lease_f3_expenditure_truth_table_false_count : booleanFalseCount tax_lease_f3_expenditure_truth_table = 7 := by decide
+
+def tax_lease_f3_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appliesF2] =>
+        tax_lease_f3_excluded appliesF2
+    | _ => false)
+theorem tax_lease_f3_excluded_truth_table_row_count : tax_lease_f3_excluded_truth_table.length = 2 := by simp [tax_lease_f3_excluded_truth_table, booleanAssignments_length]
+theorem tax_lease_f3_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_lease_f3_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_lease_f3_excluded_truth_table_true_count : booleanTrueCount tax_lease_f3_excluded_truth_table = 1 := by decide
+theorem tax_lease_f3_excluded_truth_table_false_count : booleanFalseCount tax_lease_f3_excluded_truth_table = 1 := by decide
+
+def tax_lease_f4_payment_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [lessee, receivesFromLessor, agreement, varyOrWaive] =>
+        tax_lease_f4_payment lessee receivesFromLessor agreement varyOrWaive
+    | _ => false)
+theorem tax_lease_f4_payment_truth_table_row_count : tax_lease_f4_payment_truth_table.length = 16 := by simp [tax_lease_f4_payment_truth_table, booleanAssignments_length]
+theorem tax_lease_f4_payment_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_lease_f4_payment_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_lease_f4_payment_truth_table_true_count : booleanTrueCount tax_lease_f4_payment_truth_table = 1 := by decide
+theorem tax_lease_f4_payment_truth_table_false_count : booleanFalseCount tax_lease_f4_payment_truth_table = 15 := by decide
+
+def tax_lease_f4_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [leaseGrantedBefore19850920, lastRenewalBefore19850920] =>
+        tax_lease_f4_disregard leaseGrantedBefore19850920 lastRenewalBefore19850920
+    | _ => false)
+theorem tax_lease_f4_disregard_truth_table_row_count : tax_lease_f4_disregard_truth_table.length = 4 := by simp [tax_lease_f4_disregard_truth_table, booleanAssignments_length]
+theorem tax_lease_f4_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_lease_f4_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_lease_f4_disregard_truth_table_true_count : booleanTrueCount tax_lease_f4_disregard_truth_table = 3 := by decide
+theorem tax_lease_f4_disregard_truth_table_false_count : booleanFalseCount tax_lease_f4_disregard_truth_table = 1 := by decide
+
+def tax_lease_f5_payment_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [lessor, receivesFromLessee, agreement, varyOrWaive] =>
+        tax_lease_f5_payment lessor receivesFromLessee agreement varyOrWaive
+    | _ => false)
+theorem tax_lease_f5_payment_truth_table_row_count : tax_lease_f5_payment_truth_table.length = 16 := by simp [tax_lease_f5_payment_truth_table, booleanAssignments_length]
+theorem tax_lease_f5_payment_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_lease_f5_payment_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_lease_f5_payment_truth_table_true_count : booleanTrueCount tax_lease_f5_payment_truth_table = 1 := by decide
+theorem tax_lease_f5_payment_truth_table_false_count : booleanFalseCount tax_lease_f5_payment_truth_table = 15 := by decide
+
+def tax_lease_f5_expenditure_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [recoupmentNotAssessable] =>
+        tax_lease_f5_expenditure_excluded recoupmentNotAssessable
+    | _ => false)
+theorem tax_lease_f5_expenditure_excluded_truth_table_row_count : tax_lease_f5_expenditure_excluded_truth_table.length = 2 := by simp [tax_lease_f5_expenditure_excluded_truth_table, booleanAssignments_length]
+theorem tax_lease_f5_expenditure_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_lease_f5_expenditure_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_lease_f5_expenditure_excluded_truth_table_true_count : booleanTrueCount tax_lease_f5_expenditure_excluded_truth_table = 1 := by decide
+theorem tax_lease_f5_expenditure_excluded_truth_table_false_count : booleanFalseCount tax_lease_f5_expenditure_excluded_truth_table = 1 := by decide
+
+def tax_lease_f5_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [leaseGrantedBefore19850920, lastRenewalBefore19850920] =>
+        tax_lease_f5_disregard leaseGrantedBefore19850920 lastRenewalBefore19850920
+    | _ => false)
+theorem tax_lease_f5_disregard_truth_table_row_count : tax_lease_f5_disregard_truth_table.length = 4 := by simp [tax_lease_f5_disregard_truth_table, booleanAssignments_length]
+theorem tax_lease_f5_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_lease_f5_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_lease_f5_disregard_truth_table_true_count : booleanTrueCount tax_lease_f5_disregard_truth_table = 3 := by decide
+theorem tax_lease_f5_disregard_truth_table_false_count : booleanFalseCount tax_lease_f5_disregard_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

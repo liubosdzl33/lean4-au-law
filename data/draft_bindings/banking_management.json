@@ -1,0 +1,53 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/banking_management/4deda5e9795edd643c201729.json",
+      "reviewed_rule": "banking_18_referral_ground",
+      "variables": [
+        "opinion",
+        "failure",
+        "fit",
+        "relevant"
+      ],
+      "candidate_bindings": {
+        "apra_opinion": {
+          "var": "opinion"
+        },
+        "auditor_failure": {
+          "var": "failure"
+        },
+        "fit_and_proper": {
+          "var": "fit"
+        }
+      },
+      "reviewed_bindings": {
+        "auditor_of_relevant_body": {
+          "var": "relevant"
+        },
+        "apra_opines_inadequate_performance_under_listed_law": {
+          "and": [
+            {
+              "var": "opinion"
+            },
+            {
+              "var": "failure"
+            }
+          ]
+        },
+        "apra_opines_not_fit_and_proper": {
+          "and": [
+            {
+              "var": "opinion"
+            },
+            {
+              "not": {
+                "var": "fit"
+              }
+            }
+          ]
+        }
+      },
+      "assumptions": "Interpret the draft opinion flag as applying to either listed ground and failure as failure under a listed law. The draft omits the relevant-body scope."
+    }
+  ]
+}

@@ -1324,6 +1324,549 @@ theorem banking_12_tasman_cooperation_depends_on_performance_of_division_functio
 theorem banking_12_tasman_cooperation_rejecting_assignment :
     banking_12_tasman_cooperation false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsections (1) and (3A) end directors’ offices on takeover except for a foreign ADI.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f. -/
+def banking_15_cease (manager_takes_control_of_business body_is_foreign_adi : Bool) : Bool :=
+  (manager_takes_control_of_business && (!body_is_foreign_adi))
+theorem banking_15_cease_satisfying_assignment :
+    banking_15_cease true false = true := rfl
+theorem banking_15_cease_depends_on_manager_takes_control_of_business :
+    (banking_15_cease false false = false) ∧
+      banking_15_cease true false = true := by constructor <;> rfl
+theorem banking_15_cease_depends_on_body_is_foreign_adi :
+    (banking_15_cease true false = true) ∧
+      banking_15_cease true true = false := by constructor <;> rfl
+theorem banking_15_cease_rejecting_assignment :
+    banking_15_cease false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (2) and (3A) bar appointment or election during control, subject to 13C(2) and the foreign ADI exclusion.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f. -/
+def banking_15_appointment_bar (manager_in_control body_is_foreign_adi appointment_under_13c_2 : Bool) : Bool :=
+  (manager_in_control && (!body_is_foreign_adi) && (!appointment_under_13c_2))
+theorem banking_15_appointment_bar_satisfying_assignment :
+    banking_15_appointment_bar true false false = true := rfl
+theorem banking_15_appointment_bar_depends_on_manager_in_control :
+    (banking_15_appointment_bar false false false = false) ∧
+      banking_15_appointment_bar true false false = true := by constructor <;> rfl
+theorem banking_15_appointment_bar_depends_on_body_is_foreign_adi :
+    (banking_15_appointment_bar true false false = true) ∧
+      banking_15_appointment_bar true true false = false := by constructor <;> rfl
+theorem banking_15_appointment_bar_depends_on_appointment_under_13c_2 :
+    (banking_15_appointment_bar true false false = true) ∧
+      banking_15_appointment_bar true false true = false := by constructor <;> rfl
+theorem banking_15_appointment_bar_rejecting_assignment :
+    banking_15_appointment_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (3) and (3A) invalidate acts of the specified former or purported directors during control.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f. -/
+def banking_15_invalid_act (manager_in_control body_is_foreign_adi person_ceased_under_15_1 purported_director_appointed_or_elected_in_contravention purports_to_act_for_business : Bool) : Bool :=
+  (manager_in_control && (!body_is_foreign_adi) && (person_ceased_under_15_1 || purported_director_appointed_or_elected_in_contravention) && purports_to_act_for_business)
+theorem banking_15_invalid_act_satisfying_assignment :
+    banking_15_invalid_act true false false true true = true := rfl
+theorem banking_15_invalid_act_depends_on_manager_in_control :
+    (banking_15_invalid_act false false false true true = false) ∧
+      banking_15_invalid_act true false false true true = true := by constructor <;> rfl
+theorem banking_15_invalid_act_depends_on_body_is_foreign_adi :
+    (banking_15_invalid_act true false false true true = true) ∧
+      banking_15_invalid_act true true false true true = false := by constructor <;> rfl
+theorem banking_15_invalid_act_depends_on_person_ceased_under_15_1 :
+    (banking_15_invalid_act true false false false true = false) ∧
+      banking_15_invalid_act true false true false true = true := by constructor <;> rfl
+theorem banking_15_invalid_act_depends_on_purported_director_appointed_or_elected_in_contravention :
+    (banking_15_invalid_act true false false false true = false) ∧
+      banking_15_invalid_act true false false true true = true := by constructor <;> rfl
+theorem banking_15_invalid_act_depends_on_purports_to_act_for_business :
+    (banking_15_invalid_act true false false true false = false) ∧
+      banking_15_invalid_act true false false true true = true := by constructor <;> rfl
+theorem banking_15_invalid_act_rejecting_assignment :
+    banking_15_invalid_act false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3B) specifies the circumstances in which (3C) applies.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f. -/
+def banking_15_foreign_scope (subsections_1_2_3_excluded_by_3a manager_takes_control_of_business director_acts_or_purports_to_act_during_control : Bool) : Bool :=
+  (subsections_1_2_3_excluded_by_3a && manager_takes_control_of_business && director_acts_or_purports_to_act_during_control)
+theorem banking_15_foreign_scope_satisfying_assignment :
+    banking_15_foreign_scope true true true = true := rfl
+theorem banking_15_foreign_scope_depends_on_subsections_1_2_3_excluded_by_3a :
+    (banking_15_foreign_scope false true true = false) ∧
+      banking_15_foreign_scope true true true = true := by constructor <;> rfl
+theorem banking_15_foreign_scope_depends_on_manager_takes_control_of_business :
+    (banking_15_foreign_scope true false true = false) ∧
+      banking_15_foreign_scope true true true = true := by constructor <;> rfl
+theorem banking_15_foreign_scope_depends_on_director_acts_or_purports_to_act_during_control :
+    (banking_15_foreign_scope true true false = false) ∧
+      banking_15_foreign_scope true true true = true := by constructor <;> rfl
+theorem banking_15_foreign_scope_rejecting_assignment :
+    banking_15_foreign_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3C) invalidates acts to the extent of the Australian business connection.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (3C).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f. -/
+def banking_15_foreign_invalid (subsection_3b_applies act_relates_to_australian_business_assets_and_liabilities management_act_relates_to_australian_business_assets_and_liabilities : Bool) : Bool :=
+  (subsection_3b_applies && (act_relates_to_australian_business_assets_and_liabilities || management_act_relates_to_australian_business_assets_and_liabilities))
+theorem banking_15_foreign_invalid_satisfying_assignment :
+    banking_15_foreign_invalid true false true = true := rfl
+theorem banking_15_foreign_invalid_depends_on_subsection_3b_applies :
+    (banking_15_foreign_invalid false false true = false) ∧
+      banking_15_foreign_invalid true false true = true := by constructor <;> rfl
+theorem banking_15_foreign_invalid_depends_on_act_relates_to_australian_business_assets_and_liabilities :
+    (banking_15_foreign_invalid true false false = false) ∧
+      banking_15_foreign_invalid true true false = true := by constructor <;> rfl
+theorem banking_15_foreign_invalid_depends_on_management_act_relates_to_australian_business_assets_and_liabilities :
+    (banking_15_foreign_invalid true false false = false) ∧
+      banking_15_foreign_invalid true false true = true := by constructor <;> rfl
+theorem banking_15_foreign_invalid_rejecting_assignment :
+    banking_15_foreign_invalid false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) adopts the Corporations Act meaning of director.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f. -/
+def banking_15_director_meaning (director_within_corporations_act_meaning : Bool) : Bool :=
+  director_within_corporations_act_meaning
+theorem banking_15_director_meaning_satisfying_assignment :
+    banking_15_director_meaning true = true := rfl
+theorem banking_15_director_meaning_depends_on_director_within_corporations_act_meaning :
+    (banking_15_director_meaning false = false) ∧
+      banking_15_director_meaning true = true := by constructor <;> rfl
+theorem banking_15_director_meaning_rejecting_assignment :
+    banking_15_director_meaning false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) makes specified APRA costs payable from corporate funds and a debt due to APRA.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 16 Costs of statutory management / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: b5e76a677c323367a5e82add63ba0857692a262052c636799f0f56524162b078. -/
+def banking_16_cost_debt (cost_is_apra_cost cost_of_apra_control cost_of_administrator_control : Bool) : Bool :=
+  (cost_is_apra_cost && (cost_of_apra_control || cost_of_administrator_control))
+theorem banking_16_cost_debt_satisfying_assignment :
+    banking_16_cost_debt true false true = true := rfl
+theorem banking_16_cost_debt_depends_on_cost_is_apra_cost :
+    (banking_16_cost_debt false false true = false) ∧
+      banking_16_cost_debt true false true = true := by constructor <;> rfl
+theorem banking_16_cost_debt_depends_on_cost_of_apra_control :
+    (banking_16_cost_debt true false false = false) ∧
+      banking_16_cost_debt true true false = true := by constructor <;> rfl
+theorem banking_16_cost_debt_depends_on_cost_of_administrator_control :
+    (banking_16_cost_debt true false false = false) ∧
+      banking_16_cost_debt true false true = true := by constructor <;> rfl
+theorem banking_16_cost_debt_rejecting_assignment :
+    banking_16_cost_debt false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) gives the debt priority over other unsecured debts subject to 13A(3).
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 16 Costs of statutory management / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: b5e76a677c323367a5e82add63ba0857692a262052c636799f0f56524162b078. -/
+def banking_16_priority (debt_due_under_16_1 body_in_winding_up competing_debt_unsecured section_13a_3_requires_different_priority : Bool) : Bool :=
+  (debt_due_under_16_1 && body_in_winding_up && competing_debt_unsecured && (!section_13a_3_requires_different_priority))
+theorem banking_16_priority_satisfying_assignment :
+    banking_16_priority true true true false = true := rfl
+theorem banking_16_priority_depends_on_debt_due_under_16_1 :
+    (banking_16_priority false true true false = false) ∧
+      banking_16_priority true true true false = true := by constructor <;> rfl
+theorem banking_16_priority_depends_on_body_in_winding_up :
+    (banking_16_priority true false true false = false) ∧
+      banking_16_priority true true true false = true := by constructor <;> rfl
+theorem banking_16_priority_depends_on_competing_debt_unsecured :
+    (banking_16_priority true true false false = false) ∧
+      banking_16_priority true true true false = true := by constructor <;> rfl
+theorem banking_16_priority_depends_on_section_13a_3_requires_different_priority :
+    (banking_16_priority true true true false = true) ∧
+      banking_16_priority true true true true = false := by constructor <;> rfl
+theorem banking_16_priority_rejecting_assignment :
+    banking_16_priority false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) limits the section to appointed auditors of ADIs.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_scope (person_is_appointed_auditor_of_adi : Bool) : Bool :=
+  person_is_appointed_auditor_of_adi
+theorem banking_17_scope_satisfying_assignment :
+    banking_17_scope true = true := rfl
+theorem banking_17_scope_depends_on_person_is_appointed_auditor_of_adi :
+    (banking_17_scope false = false) ∧
+      banking_17_scope true = true := by constructor <;> rfl
+theorem banking_17_scope_rejecting_assignment :
+    banking_17_scope false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(a) concerns APRA satisfaction of inadequate performance under the specified laws or standards.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_performance_ground (appointed_auditor_of_adi apra_satisfied_inadequate_performance_of_required_duties : Bool) : Bool :=
+  (appointed_auditor_of_adi && apra_satisfied_inadequate_performance_of_required_duties)
+theorem banking_17_performance_ground_satisfying_assignment :
+    banking_17_performance_ground true true = true := rfl
+theorem banking_17_performance_ground_depends_on_appointed_auditor_of_adi :
+    (banking_17_performance_ground false true = false) ∧
+      banking_17_performance_ground true true = true := by constructor <;> rfl
+theorem banking_17_performance_ground_depends_on_apra_satisfied_inadequate_performance_of_required_duties :
+    (banking_17_performance_ground true false = false) ∧
+      banking_17_performance_ground true true = true := by constructor <;> rfl
+theorem banking_17_performance_ground_rejecting_assignment :
+    banking_17_performance_ground false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(b) concerns failure of one or more prudential fitness and propriety criteria.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_fitness_ground (appointed_auditor_of_adi apra_satisfied_fails_prudential_fitness_criteria : Bool) : Bool :=
+  (appointed_auditor_of_adi && apra_satisfied_fails_prudential_fitness_criteria)
+theorem banking_17_fitness_ground_satisfying_assignment :
+    banking_17_fitness_ground true true = true := rfl
+theorem banking_17_fitness_ground_depends_on_appointed_auditor_of_adi :
+    (banking_17_fitness_ground false true = false) ∧
+      banking_17_fitness_ground true true = true := by constructor <;> rfl
+theorem banking_17_fitness_ground_depends_on_apra_satisfied_fails_prudential_fitness_criteria :
+    (banking_17_fitness_ground true false = false) ∧
+      banking_17_fitness_ground true true = true := by constructor <;> rfl
+theorem banking_17_fitness_ground_rejecting_assignment :
+    banking_17_fitness_ground false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(c) distinguishes section 21 disqualification from other disqualification.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_disqualification_ground (appointed_auditor_of_adi apra_satisfied_disqualified_from_adi_audit_under_21 apra_satisfied_otherwise_disqualified : Bool) : Bool :=
+  (appointed_auditor_of_adi && (apra_satisfied_disqualified_from_adi_audit_under_21 || apra_satisfied_otherwise_disqualified))
+theorem banking_17_disqualification_ground_satisfying_assignment :
+    banking_17_disqualification_ground true false true = true := rfl
+theorem banking_17_disqualification_ground_depends_on_appointed_auditor_of_adi :
+    (banking_17_disqualification_ground false false true = false) ∧
+      banking_17_disqualification_ground true false true = true := by constructor <;> rfl
+theorem banking_17_disqualification_ground_depends_on_apra_satisfied_disqualified_from_adi_audit_under_21 :
+    (banking_17_disqualification_ground true false false = false) ∧
+      banking_17_disqualification_ground true true false = true := by constructor <;> rfl
+theorem banking_17_disqualification_ground_depends_on_apra_satisfied_otherwise_disqualified :
+    (banking_17_disqualification_ground true false false = false) ∧
+      banking_17_disqualification_ground true false true = true := by constructor <;> rfl
+theorem banking_17_disqualification_ground_rejecting_assignment :
+    banking_17_disqualification_ground false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires a written direction. Grounds and procedural requirements are separate.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_direction_form (direction_in_writing : Bool) : Bool :=
+  direction_in_writing
+theorem banking_17_direction_form_satisfying_assignment :
+    banking_17_direction_form true = true := rfl
+theorem banking_17_direction_form_depends_on_direction_in_writing :
+    (banking_17_direction_form false = false) ∧
+      banking_17_direction_form true = true := by constructor <;> rfl
+theorem banking_17_direction_form_rejecting_assignment :
+    banking_17_direction_form false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) requires written notice and reasonable opportunity for both recipients before direction.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_prior_notice (notice_written_to_auditor notice_written_to_adi reasonable_opportunity_for_each_to_submit : Bool) : Bool :=
+  (notice_written_to_auditor && notice_written_to_adi && reasonable_opportunity_for_each_to_submit)
+theorem banking_17_prior_notice_satisfying_assignment :
+    banking_17_prior_notice true true true = true := rfl
+theorem banking_17_prior_notice_depends_on_notice_written_to_auditor :
+    (banking_17_prior_notice false true true = false) ∧
+      banking_17_prior_notice true true true = true := by constructor <;> rfl
+theorem banking_17_prior_notice_depends_on_notice_written_to_adi :
+    (banking_17_prior_notice true false true = false) ∧
+      banking_17_prior_notice true true true = true := by constructor <;> rfl
+theorem banking_17_prior_notice_depends_on_reasonable_opportunity_for_each_to_submit :
+    (banking_17_prior_notice true true false = false) ∧
+      banking_17_prior_notice true true true = true := by constructor <;> rfl
+theorem banking_17_prior_notice_rejecting_assignment :
+    banking_17_prior_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) requires APRA to have regard to a responsive submission.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_consider_submission (submission_in_response_to_notice : Bool) : Bool :=
+  submission_in_response_to_notice
+theorem banking_17_consider_submission_satisfying_assignment :
+    banking_17_consider_submission true = true := rfl
+theorem banking_17_consider_submission_depends_on_submission_in_response_to_notice :
+    (banking_17_consider_submission false = false) ∧
+      banking_17_consider_submission true = true := by constructor <;> rfl
+theorem banking_17_consider_submission_rejecting_assignment :
+    banking_17_consider_submission false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) permits discussion with persons APRA considers appropriate to assess truth.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_discuss_submission (submission_in_response_to_notice discussion_persons_appropriate_to_assess_truth : Bool) : Bool :=
+  (submission_in_response_to_notice && discussion_persons_appropriate_to_assess_truth)
+theorem banking_17_discuss_submission_satisfying_assignment :
+    banking_17_discuss_submission true true = true := rfl
+theorem banking_17_discuss_submission_depends_on_submission_in_response_to_notice :
+    (banking_17_discuss_submission false true = false) ∧
+      banking_17_discuss_submission true true = true := by constructor <;> rfl
+theorem banking_17_discuss_submission_depends_on_discussion_persons_appropriate_to_assess_truth :
+    (banking_17_discuss_submission true false = false) ∧
+      banking_17_discuss_submission true true = true := by constructor <;> rfl
+theorem banking_17_discuss_submission_rejecting_assignment :
+    banking_17_discuss_submission false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (5) requires notice to state that submissions may be discussed as in subsection (4).
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_notice_content (notice_under_17_3 : Bool) : Bool :=
+  notice_under_17_3
+theorem banking_17_notice_content_satisfying_assignment :
+    banking_17_notice_content true = true := rfl
+theorem banking_17_notice_content_depends_on_notice_under_17_3 :
+    (banking_17_notice_content false = false) ∧
+      banking_17_notice_content true = true := by constructor <;> rfl
+theorem banking_17_notice_content_rejecting_assignment :
+    banking_17_notice_content false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (6) requires the specified effective day to be at least seven days after the direction.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_effective_day (day_specified_at_least_seven_days_after_direction : Bool) : Bool :=
+  day_specified_at_least_seven_days_after_direction
+theorem banking_17_effective_day_satisfying_assignment :
+    banking_17_effective_day true = true := rfl
+theorem banking_17_effective_day_depends_on_day_specified_at_least_seven_days_after_direction :
+    (banking_17_effective_day false = false) ∧
+      banking_17_effective_day true = true := by constructor <;> rfl
+theorem banking_17_effective_day_rejecting_assignment :
+    banking_17_effective_day false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (7) requires a copy to the person and the ADI.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_copy (direction_given_to_adi_to_remove_auditor : Bool) : Bool :=
+  direction_given_to_adi_to_remove_auditor
+theorem banking_17_copy_satisfying_assignment :
+    banking_17_copy true = true := rfl
+theorem banking_17_copy_depends_on_direction_given_to_adi_to_remove_auditor :
+    (banking_17_copy false = false) ∧
+      banking_17_copy true = true := by constructor <;> rfl
+theorem banking_17_copy_rejecting_assignment :
+    banking_17_copy false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (7A) requires an ADI to comply with a direction.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (7A).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_compliance (adi_has_direction_under_17 : Bool) : Bool :=
+  adi_has_direction_under_17
+theorem banking_17_compliance_satisfying_assignment :
+    banking_17_compliance true = true := rfl
+theorem banking_17_compliance_depends_on_adi_has_direction_under_17 :
+    (banking_17_compliance false = false) ∧
+      banking_17_compliance true = true := by constructor <;> rfl
+theorem banking_17_compliance_rejecting_assignment :
+    banking_17_compliance false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (7B) permits compliance through written notice to the subject.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (7B).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_notice_compliance (written_notice_to_subject_of_direction : Bool) : Bool :=
+  written_notice_to_subject_of_direction
+theorem banking_17_notice_compliance_satisfying_assignment :
+    banking_17_notice_compliance true = true := rfl
+theorem banking_17_notice_compliance_depends_on_written_notice_to_subject_of_direction :
+    (banking_17_notice_compliance false = false) ∧
+      banking_17_notice_compliance true = true := by constructor <;> rfl
+theorem banking_17_notice_compliance_rejecting_assignment :
+    banking_17_notice_compliance false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (7C) preserves other removal powers.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (7C).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_other_powers (other_adi_removal_power : Bool) : Bool :=
+  other_adi_removal_power
+theorem banking_17_other_powers_satisfying_assignment :
+    banking_17_other_powers true = true := rfl
+theorem banking_17_other_powers_depends_on_other_adi_removal_power :
+    (banking_17_other_powers false = false) ∧
+      banking_17_other_powers true = true := by constructor <;> rfl
+theorem banking_17_other_powers_rejecting_assignment :
+    banking_17_other_powers false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (8) applies Part VI to the direction.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: 366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a. -/
+def banking_17_review (apra_direction_under_17 : Bool) : Bool :=
+  apra_direction_under_17
+theorem banking_17_review_satisfying_assignment :
+    banking_17_review true = true := rfl
+theorem banking_17_review_depends_on_apra_direction_under_17 :
+    (banking_17_review false = false) ∧
+      banking_17_review true = true := by constructor <;> rfl
+theorem banking_17_review_rejecting_assignment :
+    banking_17_review false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(a)–(b) includes an ADI or authorised NOHC.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b. -/
+def banking_18_relevant_adi_nohc (body_is_adi body_is_authorised_nohc : Bool) : Bool :=
+  (body_is_adi || body_is_authorised_nohc)
+theorem banking_18_relevant_adi_nohc_satisfying_assignment :
+    banking_18_relevant_adi_nohc false true = true := rfl
+theorem banking_18_relevant_adi_nohc_depends_on_body_is_adi :
+    (banking_18_relevant_adi_nohc false false = false) ∧
+      banking_18_relevant_adi_nohc true false = true := by constructor <;> rfl
+theorem banking_18_relevant_adi_nohc_depends_on_body_is_authorised_nohc :
+    (banking_18_relevant_adi_nohc false false = false) ∧
+      banking_18_relevant_adi_nohc false true = true := by constructor <;> rfl
+theorem banking_18_relevant_adi_nohc_rejecting_assignment :
+    banking_18_relevant_adi_nohc false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(c) includes subsidiaries of ADIs and authorised NOHCs.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b. -/
+def banking_18_relevant_subsidiary (body_is_subsidiary_of_adi body_is_subsidiary_of_authorised_nohc : Bool) : Bool :=
+  (body_is_subsidiary_of_adi || body_is_subsidiary_of_authorised_nohc)
+theorem banking_18_relevant_subsidiary_satisfying_assignment :
+    banking_18_relevant_subsidiary false true = true := rfl
+theorem banking_18_relevant_subsidiary_depends_on_body_is_subsidiary_of_adi :
+    (banking_18_relevant_subsidiary false false = false) ∧
+      banking_18_relevant_subsidiary true false = true := by constructor <;> rfl
+theorem banking_18_relevant_subsidiary_depends_on_body_is_subsidiary_of_authorised_nohc :
+    (banking_18_relevant_subsidiary false false = false) ∧
+      banking_18_relevant_subsidiary false true = true := by constructor <;> rfl
+theorem banking_18_relevant_subsidiary_rejecting_assignment :
+    banking_18_relevant_subsidiary false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2)(d) includes the specified Australian-connected subsidiaries of the foreign corporation.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b. -/
+def banking_18_relevant_foreign_sibling (adi_is_subsidiary_of_foreign_corporation body_is_subsidiary_of_same_foreign_corporation body_incorporated_in_australia body_carries_on_business_in_australia : Bool) : Bool :=
+  (adi_is_subsidiary_of_foreign_corporation && body_is_subsidiary_of_same_foreign_corporation && (body_incorporated_in_australia || body_carries_on_business_in_australia))
+theorem banking_18_relevant_foreign_sibling_satisfying_assignment :
+    banking_18_relevant_foreign_sibling true true false true = true := rfl
+theorem banking_18_relevant_foreign_sibling_depends_on_adi_is_subsidiary_of_foreign_corporation :
+    (banking_18_relevant_foreign_sibling false true false true = false) ∧
+      banking_18_relevant_foreign_sibling true true false true = true := by constructor <;> rfl
+theorem banking_18_relevant_foreign_sibling_depends_on_body_is_subsidiary_of_same_foreign_corporation :
+    (banking_18_relevant_foreign_sibling true false false true = false) ∧
+      banking_18_relevant_foreign_sibling true true false true = true := by constructor <;> rfl
+theorem banking_18_relevant_foreign_sibling_depends_on_body_incorporated_in_australia :
+    (banking_18_relevant_foreign_sibling true true false false = false) ∧
+      banking_18_relevant_foreign_sibling true true true false = true := by constructor <;> rfl
+theorem banking_18_relevant_foreign_sibling_depends_on_body_carries_on_business_in_australia :
+    (banking_18_relevant_foreign_sibling true true false false = false) ∧
+      banking_18_relevant_foreign_sibling true true false true = true := by constructor <;> rfl
+theorem banking_18_relevant_foreign_sibling_rejecting_assignment :
+    banking_18_relevant_foreign_sibling false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) permits referral on either opinion; performance may occur inside or outside Australia.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b. -/
+def banking_18_referral_ground (auditor_of_relevant_body apra_opines_inadequate_performance_under_listed_law apra_opines_not_fit_and_proper : Bool) : Bool :=
+  (auditor_of_relevant_body && (apra_opines_inadequate_performance_under_listed_law || apra_opines_not_fit_and_proper))
+theorem banking_18_referral_ground_satisfying_assignment :
+    banking_18_referral_ground true false true = true := rfl
+theorem banking_18_referral_ground_depends_on_auditor_of_relevant_body :
+    (banking_18_referral_ground false false true = false) ∧
+      banking_18_referral_ground true false true = true := by constructor <;> rfl
+theorem banking_18_referral_ground_depends_on_apra_opines_inadequate_performance_under_listed_law :
+    (banking_18_referral_ground true false false = false) ∧
+      banking_18_referral_ground true true false = true := by constructor <;> rfl
+theorem banking_18_referral_ground_depends_on_apra_opines_not_fit_and_proper :
+    (banking_18_referral_ground true false false = false) ∧
+      banking_18_referral_ground true false true = true := by constructor <;> rfl
+theorem banking_18_referral_ground_rejecting_assignment :
+    banking_18_referral_ground false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1)(c) permits referral to the Companies Auditors Disciplinary Board.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b. -/
+def banking_18_board (apra_refers_matter_to_disciplinary_board : Bool) : Bool :=
+  apra_refers_matter_to_disciplinary_board
+theorem banking_18_board_satisfying_assignment :
+    banking_18_board true = true := rfl
+theorem banking_18_board_depends_on_apra_refers_matter_to_disciplinary_board :
+    (banking_18_board false = false) ∧
+      banking_18_board true = true := by constructor <;> rfl
+theorem banking_18_board_rejecting_assignment :
+    banking_18_board false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1)(d) permits referral to the specified association members.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b. -/
+def banking_18_association (recipient_is_member_of_auditor_professional_association apra_believes_member_involved_in_considering_or_taking_action : Bool) : Bool :=
+  (recipient_is_member_of_auditor_professional_association && apra_believes_member_involved_in_considering_or_taking_action)
+theorem banking_18_association_satisfying_assignment :
+    banking_18_association true true = true := rfl
+theorem banking_18_association_depends_on_recipient_is_member_of_auditor_professional_association :
+    (banking_18_association false true = false) ∧
+      banking_18_association true true = true := by constructor <;> rfl
+theorem banking_18_association_depends_on_apra_believes_member_involved_in_considering_or_taking_action :
+    (banking_18_association true false = false) ∧
+      banking_18_association true true = true := by constructor <;> rfl
+theorem banking_18_association_rejecting_assignment :
+    banking_18_association false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) requires written notice of the referral and nature of the matter to the auditor.
+   Source: Banking Act 1959, C2026C00104, Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub
+   Source SHA-256: fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b
+   Extracted provision SHA-256: f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b. -/
+def banking_18_notice (apra_refers_details_under_18 : Bool) : Bool :=
+  apra_refers_details_under_18
+theorem banking_18_notice_satisfying_assignment :
+    banking_18_notice true = true := rfl
+theorem banking_18_notice_depends_on_apra_refers_details_under_18 :
+    (banking_18_notice false = false) ∧
+      banking_18_notice true = true := by constructor <;> rfl
+theorem banking_18_notice_rejecting_assignment :
+    banking_18_notice false = false := rfl
+
 def banking_7_elements_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -2139,5 +2682,365 @@ theorem banking_12_tasman_cooperation_input_assignments_are_distinct : (booleanA
 theorem banking_12_tasman_cooperation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem banking_12_tasman_cooperation_truth_table_true_count : booleanTrueCount banking_12_tasman_cooperation_truth_table = 1 := by decide
 theorem banking_12_tasman_cooperation_truth_table_false_count : booleanFalseCount banking_12_tasman_cooperation_truth_table = 1 := by decide
+
+def banking_15_cease_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [manager_takes_control_of_business, body_is_foreign_adi] =>
+        banking_15_cease manager_takes_control_of_business body_is_foreign_adi
+    | _ => false)
+theorem banking_15_cease_truth_table_row_count : banking_15_cease_truth_table.length = 4 := by simp [banking_15_cease_truth_table, booleanAssignments_length]
+theorem banking_15_cease_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_15_cease_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_15_cease_truth_table_true_count : booleanTrueCount banking_15_cease_truth_table = 1 := by decide
+theorem banking_15_cease_truth_table_false_count : booleanFalseCount banking_15_cease_truth_table = 3 := by decide
+
+def banking_15_appointment_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [manager_in_control, body_is_foreign_adi, appointment_under_13c_2] =>
+        banking_15_appointment_bar manager_in_control body_is_foreign_adi appointment_under_13c_2
+    | _ => false)
+theorem banking_15_appointment_bar_truth_table_row_count : banking_15_appointment_bar_truth_table.length = 8 := by simp [banking_15_appointment_bar_truth_table, booleanAssignments_length]
+theorem banking_15_appointment_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem banking_15_appointment_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem banking_15_appointment_bar_truth_table_true_count : booleanTrueCount banking_15_appointment_bar_truth_table = 1 := by decide
+theorem banking_15_appointment_bar_truth_table_false_count : booleanFalseCount banking_15_appointment_bar_truth_table = 7 := by decide
+
+def banking_15_invalid_act_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [manager_in_control, body_is_foreign_adi, person_ceased_under_15_1, purported_director_appointed_or_elected_in_contravention, purports_to_act_for_business] =>
+        banking_15_invalid_act manager_in_control body_is_foreign_adi person_ceased_under_15_1 purported_director_appointed_or_elected_in_contravention purports_to_act_for_business
+    | _ => false)
+theorem banking_15_invalid_act_truth_table_row_count : banking_15_invalid_act_truth_table.length = 32 := by simp [banking_15_invalid_act_truth_table, booleanAssignments_length]
+theorem banking_15_invalid_act_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem banking_15_invalid_act_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem banking_15_invalid_act_truth_table_true_count : booleanTrueCount banking_15_invalid_act_truth_table = 3 := by decide
+theorem banking_15_invalid_act_truth_table_false_count : booleanFalseCount banking_15_invalid_act_truth_table = 29 := by decide
+
+def banking_15_foreign_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subsections_1_2_3_excluded_by_3a, manager_takes_control_of_business, director_acts_or_purports_to_act_during_control] =>
+        banking_15_foreign_scope subsections_1_2_3_excluded_by_3a manager_takes_control_of_business director_acts_or_purports_to_act_during_control
+    | _ => false)
+theorem banking_15_foreign_scope_truth_table_row_count : banking_15_foreign_scope_truth_table.length = 8 := by simp [banking_15_foreign_scope_truth_table, booleanAssignments_length]
+theorem banking_15_foreign_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem banking_15_foreign_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem banking_15_foreign_scope_truth_table_true_count : booleanTrueCount banking_15_foreign_scope_truth_table = 1 := by decide
+theorem banking_15_foreign_scope_truth_table_false_count : booleanFalseCount banking_15_foreign_scope_truth_table = 7 := by decide
+
+def banking_15_foreign_invalid_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subsection_3b_applies, act_relates_to_australian_business_assets_and_liabilities, management_act_relates_to_australian_business_assets_and_liabilities] =>
+        banking_15_foreign_invalid subsection_3b_applies act_relates_to_australian_business_assets_and_liabilities management_act_relates_to_australian_business_assets_and_liabilities
+    | _ => false)
+theorem banking_15_foreign_invalid_truth_table_row_count : banking_15_foreign_invalid_truth_table.length = 8 := by simp [banking_15_foreign_invalid_truth_table, booleanAssignments_length]
+theorem banking_15_foreign_invalid_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem banking_15_foreign_invalid_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem banking_15_foreign_invalid_truth_table_true_count : booleanTrueCount banking_15_foreign_invalid_truth_table = 3 := by decide
+theorem banking_15_foreign_invalid_truth_table_false_count : booleanFalseCount banking_15_foreign_invalid_truth_table = 5 := by decide
+
+def banking_15_director_meaning_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [director_within_corporations_act_meaning] =>
+        banking_15_director_meaning director_within_corporations_act_meaning
+    | _ => false)
+theorem banking_15_director_meaning_truth_table_row_count : banking_15_director_meaning_truth_table.length = 2 := by simp [banking_15_director_meaning_truth_table, booleanAssignments_length]
+theorem banking_15_director_meaning_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_15_director_meaning_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_15_director_meaning_truth_table_true_count : booleanTrueCount banking_15_director_meaning_truth_table = 1 := by decide
+theorem banking_15_director_meaning_truth_table_false_count : booleanFalseCount banking_15_director_meaning_truth_table = 1 := by decide
+
+def banking_16_cost_debt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [cost_is_apra_cost, cost_of_apra_control, cost_of_administrator_control] =>
+        banking_16_cost_debt cost_is_apra_cost cost_of_apra_control cost_of_administrator_control
+    | _ => false)
+theorem banking_16_cost_debt_truth_table_row_count : banking_16_cost_debt_truth_table.length = 8 := by simp [banking_16_cost_debt_truth_table, booleanAssignments_length]
+theorem banking_16_cost_debt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem banking_16_cost_debt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem banking_16_cost_debt_truth_table_true_count : booleanTrueCount banking_16_cost_debt_truth_table = 3 := by decide
+theorem banking_16_cost_debt_truth_table_false_count : booleanFalseCount banking_16_cost_debt_truth_table = 5 := by decide
+
+def banking_16_priority_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [debt_due_under_16_1, body_in_winding_up, competing_debt_unsecured, section_13a_3_requires_different_priority] =>
+        banking_16_priority debt_due_under_16_1 body_in_winding_up competing_debt_unsecured section_13a_3_requires_different_priority
+    | _ => false)
+theorem banking_16_priority_truth_table_row_count : banking_16_priority_truth_table.length = 16 := by simp [banking_16_priority_truth_table, booleanAssignments_length]
+theorem banking_16_priority_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem banking_16_priority_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem banking_16_priority_truth_table_true_count : booleanTrueCount banking_16_priority_truth_table = 1 := by decide
+theorem banking_16_priority_truth_table_false_count : booleanFalseCount banking_16_priority_truth_table = 15 := by decide
+
+def banking_17_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [person_is_appointed_auditor_of_adi] =>
+        banking_17_scope person_is_appointed_auditor_of_adi
+    | _ => false)
+theorem banking_17_scope_truth_table_row_count : banking_17_scope_truth_table.length = 2 := by simp [banking_17_scope_truth_table, booleanAssignments_length]
+theorem banking_17_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_scope_truth_table_true_count : booleanTrueCount banking_17_scope_truth_table = 1 := by decide
+theorem banking_17_scope_truth_table_false_count : booleanFalseCount banking_17_scope_truth_table = 1 := by decide
+
+def banking_17_performance_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointed_auditor_of_adi, apra_satisfied_inadequate_performance_of_required_duties] =>
+        banking_17_performance_ground appointed_auditor_of_adi apra_satisfied_inadequate_performance_of_required_duties
+    | _ => false)
+theorem banking_17_performance_ground_truth_table_row_count : banking_17_performance_ground_truth_table.length = 4 := by simp [banking_17_performance_ground_truth_table, booleanAssignments_length]
+theorem banking_17_performance_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_17_performance_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_17_performance_ground_truth_table_true_count : booleanTrueCount banking_17_performance_ground_truth_table = 1 := by decide
+theorem banking_17_performance_ground_truth_table_false_count : booleanFalseCount banking_17_performance_ground_truth_table = 3 := by decide
+
+def banking_17_fitness_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointed_auditor_of_adi, apra_satisfied_fails_prudential_fitness_criteria] =>
+        banking_17_fitness_ground appointed_auditor_of_adi apra_satisfied_fails_prudential_fitness_criteria
+    | _ => false)
+theorem banking_17_fitness_ground_truth_table_row_count : banking_17_fitness_ground_truth_table.length = 4 := by simp [banking_17_fitness_ground_truth_table, booleanAssignments_length]
+theorem banking_17_fitness_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_17_fitness_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_17_fitness_ground_truth_table_true_count : booleanTrueCount banking_17_fitness_ground_truth_table = 1 := by decide
+theorem banking_17_fitness_ground_truth_table_false_count : booleanFalseCount banking_17_fitness_ground_truth_table = 3 := by decide
+
+def banking_17_disqualification_ground_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointed_auditor_of_adi, apra_satisfied_disqualified_from_adi_audit_under_21, apra_satisfied_otherwise_disqualified] =>
+        banking_17_disqualification_ground appointed_auditor_of_adi apra_satisfied_disqualified_from_adi_audit_under_21 apra_satisfied_otherwise_disqualified
+    | _ => false)
+theorem banking_17_disqualification_ground_truth_table_row_count : banking_17_disqualification_ground_truth_table.length = 8 := by simp [banking_17_disqualification_ground_truth_table, booleanAssignments_length]
+theorem banking_17_disqualification_ground_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem banking_17_disqualification_ground_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem banking_17_disqualification_ground_truth_table_true_count : booleanTrueCount banking_17_disqualification_ground_truth_table = 3 := by decide
+theorem banking_17_disqualification_ground_truth_table_false_count : booleanFalseCount banking_17_disqualification_ground_truth_table = 5 := by decide
+
+def banking_17_direction_form_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [direction_in_writing] =>
+        banking_17_direction_form direction_in_writing
+    | _ => false)
+theorem banking_17_direction_form_truth_table_row_count : banking_17_direction_form_truth_table.length = 2 := by simp [banking_17_direction_form_truth_table, booleanAssignments_length]
+theorem banking_17_direction_form_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_direction_form_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_direction_form_truth_table_true_count : booleanTrueCount banking_17_direction_form_truth_table = 1 := by decide
+theorem banking_17_direction_form_truth_table_false_count : booleanFalseCount banking_17_direction_form_truth_table = 1 := by decide
+
+def banking_17_prior_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_written_to_auditor, notice_written_to_adi, reasonable_opportunity_for_each_to_submit] =>
+        banking_17_prior_notice notice_written_to_auditor notice_written_to_adi reasonable_opportunity_for_each_to_submit
+    | _ => false)
+theorem banking_17_prior_notice_truth_table_row_count : banking_17_prior_notice_truth_table.length = 8 := by simp [banking_17_prior_notice_truth_table, booleanAssignments_length]
+theorem banking_17_prior_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem banking_17_prior_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem banking_17_prior_notice_truth_table_true_count : booleanTrueCount banking_17_prior_notice_truth_table = 1 := by decide
+theorem banking_17_prior_notice_truth_table_false_count : booleanFalseCount banking_17_prior_notice_truth_table = 7 := by decide
+
+def banking_17_consider_submission_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [submission_in_response_to_notice] =>
+        banking_17_consider_submission submission_in_response_to_notice
+    | _ => false)
+theorem banking_17_consider_submission_truth_table_row_count : banking_17_consider_submission_truth_table.length = 2 := by simp [banking_17_consider_submission_truth_table, booleanAssignments_length]
+theorem banking_17_consider_submission_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_consider_submission_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_consider_submission_truth_table_true_count : booleanTrueCount banking_17_consider_submission_truth_table = 1 := by decide
+theorem banking_17_consider_submission_truth_table_false_count : booleanFalseCount banking_17_consider_submission_truth_table = 1 := by decide
+
+def banking_17_discuss_submission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [submission_in_response_to_notice, discussion_persons_appropriate_to_assess_truth] =>
+        banking_17_discuss_submission submission_in_response_to_notice discussion_persons_appropriate_to_assess_truth
+    | _ => false)
+theorem banking_17_discuss_submission_truth_table_row_count : banking_17_discuss_submission_truth_table.length = 4 := by simp [banking_17_discuss_submission_truth_table, booleanAssignments_length]
+theorem banking_17_discuss_submission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_17_discuss_submission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_17_discuss_submission_truth_table_true_count : booleanTrueCount banking_17_discuss_submission_truth_table = 1 := by decide
+theorem banking_17_discuss_submission_truth_table_false_count : booleanFalseCount banking_17_discuss_submission_truth_table = 3 := by decide
+
+def banking_17_notice_content_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [notice_under_17_3] =>
+        banking_17_notice_content notice_under_17_3
+    | _ => false)
+theorem banking_17_notice_content_truth_table_row_count : banking_17_notice_content_truth_table.length = 2 := by simp [banking_17_notice_content_truth_table, booleanAssignments_length]
+theorem banking_17_notice_content_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_notice_content_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_notice_content_truth_table_true_count : booleanTrueCount banking_17_notice_content_truth_table = 1 := by decide
+theorem banking_17_notice_content_truth_table_false_count : booleanFalseCount banking_17_notice_content_truth_table = 1 := by decide
+
+def banking_17_effective_day_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [day_specified_at_least_seven_days_after_direction] =>
+        banking_17_effective_day day_specified_at_least_seven_days_after_direction
+    | _ => false)
+theorem banking_17_effective_day_truth_table_row_count : banking_17_effective_day_truth_table.length = 2 := by simp [banking_17_effective_day_truth_table, booleanAssignments_length]
+theorem banking_17_effective_day_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_effective_day_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_effective_day_truth_table_true_count : booleanTrueCount banking_17_effective_day_truth_table = 1 := by decide
+theorem banking_17_effective_day_truth_table_false_count : booleanFalseCount banking_17_effective_day_truth_table = 1 := by decide
+
+def banking_17_copy_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [direction_given_to_adi_to_remove_auditor] =>
+        banking_17_copy direction_given_to_adi_to_remove_auditor
+    | _ => false)
+theorem banking_17_copy_truth_table_row_count : banking_17_copy_truth_table.length = 2 := by simp [banking_17_copy_truth_table, booleanAssignments_length]
+theorem banking_17_copy_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_copy_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_copy_truth_table_true_count : booleanTrueCount banking_17_copy_truth_table = 1 := by decide
+theorem banking_17_copy_truth_table_false_count : booleanFalseCount banking_17_copy_truth_table = 1 := by decide
+
+def banking_17_compliance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [adi_has_direction_under_17] =>
+        banking_17_compliance adi_has_direction_under_17
+    | _ => false)
+theorem banking_17_compliance_truth_table_row_count : banking_17_compliance_truth_table.length = 2 := by simp [banking_17_compliance_truth_table, booleanAssignments_length]
+theorem banking_17_compliance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_compliance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_compliance_truth_table_true_count : booleanTrueCount banking_17_compliance_truth_table = 1 := by decide
+theorem banking_17_compliance_truth_table_false_count : booleanFalseCount banking_17_compliance_truth_table = 1 := by decide
+
+def banking_17_notice_compliance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [written_notice_to_subject_of_direction] =>
+        banking_17_notice_compliance written_notice_to_subject_of_direction
+    | _ => false)
+theorem banking_17_notice_compliance_truth_table_row_count : banking_17_notice_compliance_truth_table.length = 2 := by simp [banking_17_notice_compliance_truth_table, booleanAssignments_length]
+theorem banking_17_notice_compliance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_notice_compliance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_notice_compliance_truth_table_true_count : booleanTrueCount banking_17_notice_compliance_truth_table = 1 := by decide
+theorem banking_17_notice_compliance_truth_table_false_count : booleanFalseCount banking_17_notice_compliance_truth_table = 1 := by decide
+
+def banking_17_other_powers_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [other_adi_removal_power] =>
+        banking_17_other_powers other_adi_removal_power
+    | _ => false)
+theorem banking_17_other_powers_truth_table_row_count : banking_17_other_powers_truth_table.length = 2 := by simp [banking_17_other_powers_truth_table, booleanAssignments_length]
+theorem banking_17_other_powers_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_other_powers_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_other_powers_truth_table_true_count : booleanTrueCount banking_17_other_powers_truth_table = 1 := by decide
+theorem banking_17_other_powers_truth_table_false_count : booleanFalseCount banking_17_other_powers_truth_table = 1 := by decide
+
+def banking_17_review_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [apra_direction_under_17] =>
+        banking_17_review apra_direction_under_17
+    | _ => false)
+theorem banking_17_review_truth_table_row_count : banking_17_review_truth_table.length = 2 := by simp [banking_17_review_truth_table, booleanAssignments_length]
+theorem banking_17_review_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_17_review_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_17_review_truth_table_true_count : booleanTrueCount banking_17_review_truth_table = 1 := by decide
+theorem banking_17_review_truth_table_false_count : booleanFalseCount banking_17_review_truth_table = 1 := by decide
+
+def banking_18_relevant_adi_nohc_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [body_is_adi, body_is_authorised_nohc] =>
+        banking_18_relevant_adi_nohc body_is_adi body_is_authorised_nohc
+    | _ => false)
+theorem banking_18_relevant_adi_nohc_truth_table_row_count : banking_18_relevant_adi_nohc_truth_table.length = 4 := by simp [banking_18_relevant_adi_nohc_truth_table, booleanAssignments_length]
+theorem banking_18_relevant_adi_nohc_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_18_relevant_adi_nohc_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_18_relevant_adi_nohc_truth_table_true_count : booleanTrueCount banking_18_relevant_adi_nohc_truth_table = 3 := by decide
+theorem banking_18_relevant_adi_nohc_truth_table_false_count : booleanFalseCount banking_18_relevant_adi_nohc_truth_table = 1 := by decide
+
+def banking_18_relevant_subsidiary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [body_is_subsidiary_of_adi, body_is_subsidiary_of_authorised_nohc] =>
+        banking_18_relevant_subsidiary body_is_subsidiary_of_adi body_is_subsidiary_of_authorised_nohc
+    | _ => false)
+theorem banking_18_relevant_subsidiary_truth_table_row_count : banking_18_relevant_subsidiary_truth_table.length = 4 := by simp [banking_18_relevant_subsidiary_truth_table, booleanAssignments_length]
+theorem banking_18_relevant_subsidiary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_18_relevant_subsidiary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_18_relevant_subsidiary_truth_table_true_count : booleanTrueCount banking_18_relevant_subsidiary_truth_table = 3 := by decide
+theorem banking_18_relevant_subsidiary_truth_table_false_count : booleanFalseCount banking_18_relevant_subsidiary_truth_table = 1 := by decide
+
+def banking_18_relevant_foreign_sibling_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [adi_is_subsidiary_of_foreign_corporation, body_is_subsidiary_of_same_foreign_corporation, body_incorporated_in_australia, body_carries_on_business_in_australia] =>
+        banking_18_relevant_foreign_sibling adi_is_subsidiary_of_foreign_corporation body_is_subsidiary_of_same_foreign_corporation body_incorporated_in_australia body_carries_on_business_in_australia
+    | _ => false)
+theorem banking_18_relevant_foreign_sibling_truth_table_row_count : banking_18_relevant_foreign_sibling_truth_table.length = 16 := by simp [banking_18_relevant_foreign_sibling_truth_table, booleanAssignments_length]
+theorem banking_18_relevant_foreign_sibling_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem banking_18_relevant_foreign_sibling_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem banking_18_relevant_foreign_sibling_truth_table_true_count : booleanTrueCount banking_18_relevant_foreign_sibling_truth_table = 3 := by decide
+theorem banking_18_relevant_foreign_sibling_truth_table_false_count : booleanFalseCount banking_18_relevant_foreign_sibling_truth_table = 13 := by decide
+
+def banking_18_referral_ground_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [auditor_of_relevant_body, apra_opines_inadequate_performance_under_listed_law, apra_opines_not_fit_and_proper] =>
+        banking_18_referral_ground auditor_of_relevant_body apra_opines_inadequate_performance_under_listed_law apra_opines_not_fit_and_proper
+    | _ => false)
+theorem banking_18_referral_ground_truth_table_row_count : banking_18_referral_ground_truth_table.length = 8 := by simp [banking_18_referral_ground_truth_table, booleanAssignments_length]
+theorem banking_18_referral_ground_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem banking_18_referral_ground_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem banking_18_referral_ground_truth_table_true_count : booleanTrueCount banking_18_referral_ground_truth_table = 3 := by decide
+theorem banking_18_referral_ground_truth_table_false_count : booleanFalseCount banking_18_referral_ground_truth_table = 5 := by decide
+
+def banking_18_board_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [apra_refers_matter_to_disciplinary_board] =>
+        banking_18_board apra_refers_matter_to_disciplinary_board
+    | _ => false)
+theorem banking_18_board_truth_table_row_count : banking_18_board_truth_table.length = 2 := by simp [banking_18_board_truth_table, booleanAssignments_length]
+theorem banking_18_board_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_18_board_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_18_board_truth_table_true_count : booleanTrueCount banking_18_board_truth_table = 1 := by decide
+theorem banking_18_board_truth_table_false_count : booleanFalseCount banking_18_board_truth_table = 1 := by decide
+
+def banking_18_association_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recipient_is_member_of_auditor_professional_association, apra_believes_member_involved_in_considering_or_taking_action] =>
+        banking_18_association recipient_is_member_of_auditor_professional_association apra_believes_member_involved_in_considering_or_taking_action
+    | _ => false)
+theorem banking_18_association_truth_table_row_count : banking_18_association_truth_table.length = 4 := by simp [banking_18_association_truth_table, booleanAssignments_length]
+theorem banking_18_association_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem banking_18_association_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem banking_18_association_truth_table_true_count : booleanTrueCount banking_18_association_truth_table = 1 := by decide
+theorem banking_18_association_truth_table_false_count : booleanFalseCount banking_18_association_truth_table = 3 := by decide
+
+def banking_18_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [apra_refers_details_under_18] =>
+        banking_18_notice apra_refers_details_under_18
+    | _ => false)
+theorem banking_18_notice_truth_table_row_count : banking_18_notice_truth_table.length = 2 := by simp [banking_18_notice_truth_table, booleanAssignments_length]
+theorem banking_18_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem banking_18_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem banking_18_notice_truth_table_true_count : booleanTrueCount banking_18_notice_truth_table = 1 := by decide
+theorem banking_18_notice_truth_table_false_count : booleanFalseCount banking_18_notice_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

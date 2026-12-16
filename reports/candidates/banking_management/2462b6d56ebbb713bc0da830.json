@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "15",
+  "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+  "provision_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+  "extractor_version": 5,
+  "segment": {
+    "id": "555495e9cb4dbe85d7929b75bba2a1d925ceff4a83470acc3d767bc0903f4eba",
+    "provision": "15",
+    "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business",
+    "provision_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+    "start": 0,
+    "end": 1815,
+    "sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "directors_cease_to_hold_office",
+    "meaning": "true means the directors of a body corporate cease to hold office when a Banking Act statutory manager takes control of the body corporate’s business",
+    "inputs": [
+      "statutory_manager_takes_control",
+      "directors_cease_to_hold_office"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "statutory_manager_takes_control",
+          "value": true
+        },
+        {
+          "input": "directors_cease_to_hold_office",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the definition of 'director' is referenced but not explicitly defined in this segment",
+      "the applicability to foreign ADIs is excluded but not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "statutory_manager_takes_control"
+      },
+      {
+        "var": "directors_cease_to_hold_office"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 102,
+    "end": 245,
+    "sha256": "729e86aa263be83ce3b4f076ce8f9527fd77a6313d0b234e6777414b6f9f3d63"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2059.25,
+        "prompt_sha256": "c0144dff2c042bd5baded161c0fffbdecc1ed8967fdd58e26e271fef76b7a47c",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 749,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 143332346
+      },
+      "error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1933.02,
+        "prompt_sha256": "675fcddd110b8f67c8cec26fa55ce6a4d6035997e114dcff307509a3b05cb483",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 768,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 135265367
+      }
+    }
+  ]
+}

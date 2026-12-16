@@ -1,0 +1,193 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "18",
+  "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+  "provision_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "18(3)": {
+      "start": 1341,
+      "end": 1503,
+      "sha256": "52e271a7781933621a211e798e50f908a347cabf3de3229427a633f8c1f030c0"
+    },
+    "18(2)": {
+      "start": 951,
+      "end": 1341,
+      "sha256": "cbc20563bab6e172f28cef8d415b1f3ce7726cdf587fde16720781d5e7da317f"
+    },
+    "18(1)": {
+      "start": 63,
+      "end": 951,
+      "sha256": "fd52fa387aad6f1b41e00ad3b025de0a6c724bd8af603bce0bd16c2741faf79e"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_18_relevant_adi_nohc",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "body_is_adi",
+        "body_is_authorised_nohc"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "var": "body_is_authorised_nohc"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(a)–(b) includes an ADI or authorised NOHC.",
+      "passage_ids": [
+        "18(2)"
+      ]
+    },
+    {
+      "id": "banking_18_relevant_subsidiary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "body_is_subsidiary_of_adi",
+        "body_is_subsidiary_of_authorised_nohc"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "body_is_subsidiary_of_adi"
+          },
+          {
+            "var": "body_is_subsidiary_of_authorised_nohc"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(c) includes subsidiaries of ADIs and authorised NOHCs.",
+      "passage_ids": [
+        "18(2)"
+      ]
+    },
+    {
+      "id": "banking_18_relevant_foreign_sibling",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "adi_is_subsidiary_of_foreign_corporation",
+        "body_is_subsidiary_of_same_foreign_corporation",
+        "body_incorporated_in_australia",
+        "body_carries_on_business_in_australia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adi_is_subsidiary_of_foreign_corporation"
+          },
+          {
+            "var": "body_is_subsidiary_of_same_foreign_corporation"
+          },
+          {
+            "or": [
+              {
+                "var": "body_incorporated_in_australia"
+              },
+              {
+                "var": "body_carries_on_business_in_australia"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(d) includes the specified Australian-connected subsidiaries of the foreign corporation.",
+      "passage_ids": [
+        "18(2)"
+      ]
+    },
+    {
+      "id": "banking_18_referral_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "auditor_of_relevant_body",
+        "apra_opines_inadequate_performance_under_listed_law",
+        "apra_opines_not_fit_and_proper"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditor_of_relevant_body"
+          },
+          {
+            "or": [
+              {
+                "var": "apra_opines_inadequate_performance_under_listed_law"
+              },
+              {
+                "var": "apra_opines_not_fit_and_proper"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits referral on either opinion; performance may occur inside or outside Australia.",
+      "passage_ids": [
+        "18(1)"
+      ]
+    },
+    {
+      "id": "banking_18_board",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "apra_refers_matter_to_disciplinary_board"
+      ],
+      "formula": {
+        "var": "apra_refers_matter_to_disciplinary_board"
+      },
+      "review_note": "Subsection (1)(c) permits referral to the Companies Auditors Disciplinary Board.",
+      "passage_ids": [
+        "18(1)"
+      ]
+    },
+    {
+      "id": "banking_18_association",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recipient_is_member_of_auditor_professional_association",
+        "apra_believes_member_involved_in_considering_or_taking_action"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_member_of_auditor_professional_association"
+          },
+          {
+            "var": "apra_believes_member_involved_in_considering_or_taking_action"
+          }
+        ]
+      },
+      "review_note": "Subsection (1)(d) permits referral to the specified association members.",
+      "passage_ids": [
+        "18(1)"
+      ]
+    },
+    {
+      "id": "banking_18_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "apra_refers_details_under_18"
+      ],
+      "formula": {
+        "var": "apra_refers_details_under_18"
+      },
+      "review_note": "Subsection (3) requires written notice of the referral and nature of the matter to the auditor.",
+      "passage_ids": [
+        "18(3)"
+      ]
+    }
+  ]
+}

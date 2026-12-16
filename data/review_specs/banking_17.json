@@ -1,0 +1,345 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "17",
+  "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+  "provision_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "17(7)": {
+      "start": 1533,
+      "end": 1649,
+      "sha256": "fd4fef27e314ee1ec4fc93d58cd7be1276ca4647df45411919feda02e5ceed67"
+    },
+    "17(6)": {
+      "start": 1420,
+      "end": 1533,
+      "sha256": "c3031e0ad9fb7594483884a153f55f555111a178ffd5294c67bece399503a1c3"
+    },
+    "17(7B)": {
+      "start": 1768,
+      "end": 1934,
+      "sha256": "a6d54bdc48c9b07478acefb0c019996e352a2035c2beb6c453acc196ea8109b5"
+    },
+    "17(8)": {
+      "start": 2034,
+      "end": 2102,
+      "sha256": "158a0f0c278f685ab951837c9de27b1e48f20048d15197d713f925173c3a6ee0"
+    },
+    "17(1)": {
+      "start": 40,
+      "end": 116,
+      "sha256": "2ca4180fb645bbee1e577e82eeb35a8aea0c35bfa721badb9211b5f3d43d565e"
+    },
+    "17(7C)": {
+      "start": 1934,
+      "end": 2034,
+      "sha256": "ea588fb712ce374157e4a7c1ef1fd089ea79a6b9311ba124106349871845df48"
+    },
+    "17(7A)": {
+      "start": 1649,
+      "end": 1768,
+      "sha256": "9b76fdc15ed657d08fa304a4c9d8c1e033c6bd88ba402cadb47d912014225e8a"
+    },
+    "17(5)": {
+      "start": 1219,
+      "end": 1420,
+      "sha256": "bdd91680361a159d045e866747d1f531219a690b43a7c611dc3dfe8cb0b2ffee"
+    },
+    "17(3)": {
+      "start": 766,
+      "end": 961,
+      "sha256": "2b16720d18bf5ecb57962b17d24ba572a7c947e72fec060bbb5bcf0b5aff5e1c"
+    },
+    "17(2)": {
+      "start": 116,
+      "end": 766,
+      "sha256": "f4e33a0660af222eccec4cfadac2d4ce7158c2223db2a392f4b59034c964e216"
+    },
+    "17(4)": {
+      "start": 961,
+      "end": 1219,
+      "sha256": "1410aa6446640830a22589b164354c6d71f9ed1fe1a684388ac81e1f6e0de280"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_17_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "person_is_appointed_auditor_of_adi"
+      ],
+      "formula": {
+        "var": "person_is_appointed_auditor_of_adi"
+      },
+      "review_note": "Subsection (1) limits the section to appointed auditors of ADIs.",
+      "passage_ids": [
+        "17(1)"
+      ]
+    },
+    {
+      "id": "banking_17_performance_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "appointed_auditor_of_adi",
+        "apra_satisfied_inadequate_performance_of_required_duties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed_auditor_of_adi"
+          },
+          {
+            "var": "apra_satisfied_inadequate_performance_of_required_duties"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(a) concerns APRA satisfaction of inadequate performance under the specified laws or standards.",
+      "passage_ids": [
+        "17(2)"
+      ]
+    },
+    {
+      "id": "banking_17_fitness_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "appointed_auditor_of_adi",
+        "apra_satisfied_fails_prudential_fitness_criteria"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed_auditor_of_adi"
+          },
+          {
+            "var": "apra_satisfied_fails_prudential_fitness_criteria"
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(b) concerns failure of one or more prudential fitness and propriety criteria.",
+      "passage_ids": [
+        "17(2)"
+      ]
+    },
+    {
+      "id": "banking_17_disqualification_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "appointed_auditor_of_adi",
+        "apra_satisfied_disqualified_from_adi_audit_under_21",
+        "apra_satisfied_otherwise_disqualified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed_auditor_of_adi"
+          },
+          {
+            "or": [
+              {
+                "var": "apra_satisfied_disqualified_from_adi_audit_under_21"
+              },
+              {
+                "var": "apra_satisfied_otherwise_disqualified"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2)(c) distinguishes section 21 disqualification from other disqualification.",
+      "passage_ids": [
+        "17(2)"
+      ]
+    },
+    {
+      "id": "banking_17_direction_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "direction_in_writing"
+      ],
+      "formula": {
+        "var": "direction_in_writing"
+      },
+      "review_note": "Subsection (2) requires a written direction. Grounds and procedural requirements are separate.",
+      "passage_ids": [
+        "17(2)"
+      ]
+    },
+    {
+      "id": "banking_17_prior_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notice_written_to_auditor",
+        "notice_written_to_adi",
+        "reasonable_opportunity_for_each_to_submit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_written_to_auditor"
+          },
+          {
+            "var": "notice_written_to_adi"
+          },
+          {
+            "var": "reasonable_opportunity_for_each_to_submit"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) requires written notice and reasonable opportunity for both recipients before direction.",
+      "passage_ids": [
+        "17(3)"
+      ]
+    },
+    {
+      "id": "banking_17_consider_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "submission_in_response_to_notice"
+      ],
+      "formula": {
+        "var": "submission_in_response_to_notice"
+      },
+      "review_note": "Subsection (4) requires APRA to have regard to a responsive submission.",
+      "passage_ids": [
+        "17(4)"
+      ]
+    },
+    {
+      "id": "banking_17_discuss_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "submission_in_response_to_notice",
+        "discussion_persons_appropriate_to_assess_truth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "submission_in_response_to_notice"
+          },
+          {
+            "var": "discussion_persons_appropriate_to_assess_truth"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) permits discussion with persons APRA considers appropriate to assess truth.",
+      "passage_ids": [
+        "17(4)"
+      ]
+    },
+    {
+      "id": "banking_17_notice_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "notice_under_17_3"
+      ],
+      "formula": {
+        "var": "notice_under_17_3"
+      },
+      "review_note": "Subsection (5) requires notice to state that submissions may be discussed as in subsection (4).",
+      "passage_ids": [
+        "17(5)"
+      ]
+    },
+    {
+      "id": "banking_17_effective_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "day_specified_at_least_seven_days_after_direction"
+      ],
+      "formula": {
+        "var": "day_specified_at_least_seven_days_after_direction"
+      },
+      "review_note": "Subsection (6) requires the specified effective day to be at least seven days after the direction.",
+      "passage_ids": [
+        "17(6)"
+      ]
+    },
+    {
+      "id": "banking_17_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "direction_given_to_adi_to_remove_auditor"
+      ],
+      "formula": {
+        "var": "direction_given_to_adi_to_remove_auditor"
+      },
+      "review_note": "Subsection (7) requires a copy to the person and the ADI.",
+      "passage_ids": [
+        "17(7)"
+      ]
+    },
+    {
+      "id": "banking_17_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7A",
+      "boolean_inputs": [
+        "adi_has_direction_under_17"
+      ],
+      "formula": {
+        "var": "adi_has_direction_under_17"
+      },
+      "review_note": "Subsection (7A) requires an ADI to comply with a direction.",
+      "passage_ids": [
+        "17(7A)"
+      ]
+    },
+    {
+      "id": "banking_17_notice_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7B",
+      "boolean_inputs": [
+        "written_notice_to_subject_of_direction"
+      ],
+      "formula": {
+        "var": "written_notice_to_subject_of_direction"
+      },
+      "review_note": "Subsection (7B) permits compliance through written notice to the subject.",
+      "passage_ids": [
+        "17(7B)"
+      ]
+    },
+    {
+      "id": "banking_17_other_powers",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7C",
+      "boolean_inputs": [
+        "other_adi_removal_power"
+      ],
+      "formula": {
+        "var": "other_adi_removal_power"
+      },
+      "review_note": "Subsection (7C) preserves other removal powers.",
+      "passage_ids": [
+        "17(7C)"
+      ]
+    },
+    {
+      "id": "banking_17_review",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "apra_direction_under_17"
+      ],
+      "formula": {
+        "var": "apra_direction_under_17"
+      },
+      "review_note": "Subsection (8) applies Part VI to the direction.",
+      "passage_ids": [
+        "17(8)"
+      ]
+    }
+  ]
+}

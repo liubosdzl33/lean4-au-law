@@ -1,0 +1,83 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/banking_management/4deda5e9795edd643c201729.json",
+      "candidate_sha256": "818801aafd26c62ddf1ef3278af7c3a8424134d5b9bd67adad7cef2f7d4180d1",
+      "source_key": "banking-act-1959",
+      "version_id": "C2026C00104",
+      "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+      "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+      "reviewed_rule": "banking_18_referral_ground",
+      "reviewed_formula_sha256": "d90809fb19ee365096da077763024081ff300a7643cb0c4736af9f69d252c665",
+      "assumptions": "Interpret the draft opinion flag as applying to either listed ground and failure as failure under a listed law. The draft omits the relevant-body scope.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "opinion": true,
+            "failure": false,
+            "fit": false,
+            "relevant": false
+          },
+          "candidate_inputs": {
+            "apra_opinion": true,
+            "auditor_failure": false,
+            "fit_and_proper": false
+          },
+          "reviewed_inputs": {
+            "auditor_of_relevant_body": false,
+            "apra_opines_inadequate_performance_under_listed_law": false,
+            "apra_opines_not_fit_and_proper": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "opinion": true,
+            "failure": true,
+            "fit": false,
+            "relevant": false
+          },
+          "candidate_inputs": {
+            "apra_opinion": true,
+            "auditor_failure": true,
+            "fit_and_proper": false
+          },
+          "reviewed_inputs": {
+            "auditor_of_relevant_body": false,
+            "apra_opines_inadequate_performance_under_listed_law": true,
+            "apra_opines_not_fit_and_proper": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "opinion": true,
+            "failure": true,
+            "fit": true,
+            "relevant": false
+          },
+          "candidate_inputs": {
+            "apra_opinion": true,
+            "auditor_failure": true,
+            "fit_and_proper": true
+          },
+          "reviewed_inputs": {
+            "auditor_of_relevant_body": false,
+            "apra_opines_inadequate_performance_under_listed_law": true,
+            "apra_opines_not_fit_and_proper": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "7e57cca0eb5667241abe70719289492931387cafe6fb7a93bf10133d25265206"
+}

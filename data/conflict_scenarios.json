@@ -14740,6 +14740,132 @@
       "expect": "overlap",
       "interpretation": "Section 12(1) states both purposes; they can be pursued in the same exercise.",
       "domain": true
+    },
+    {
+      "id": "banking-director-appointment-exception",
+      "variables": [
+        "manager_in_control",
+        "body_is_foreign_adi",
+        "appointment_under_13c_2"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_15_appointment_bar",
+          "inputs": {
+            "manager_in_control": {
+              "var": "manager_in_control"
+            },
+            "body_is_foreign_adi": {
+              "var": "body_is_foreign_adi"
+            },
+            "appointment_under_13c_2": {
+              "var": "appointment_under_13c_2"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "appointment_under_13c_2"
+      },
+      "expect": "disjoint",
+      "interpretation": "The ordinary appointment bar excludes appointments made under 13C(2).",
+      "domain": true
+    },
+    {
+      "id": "banking-foreign-adi-appointment",
+      "variables": [
+        "manager_in_control",
+        "body_is_foreign_adi",
+        "appointment_under_13c_2"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_15_appointment_bar",
+          "inputs": {
+            "manager_in_control": {
+              "var": "manager_in_control"
+            },
+            "body_is_foreign_adi": {
+              "var": "body_is_foreign_adi"
+            },
+            "appointment_under_13c_2": {
+              "var": "appointment_under_13c_2"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "body_is_foreign_adi"
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 15(3A) excludes foreign ADIs from the ordinary appointment bar.",
+      "domain": true
+    },
+    {
+      "id": "banking-priority-qualification",
+      "variables": [
+        "debt_due_under_16_1",
+        "body_in_winding_up",
+        "competing_debt_unsecured",
+        "section_13a_3_requires_different_priority"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_16_priority",
+          "inputs": {
+            "debt_due_under_16_1": {
+              "var": "debt_due_under_16_1"
+            },
+            "body_in_winding_up": {
+              "var": "body_in_winding_up"
+            },
+            "competing_debt_unsecured": {
+              "var": "competing_debt_unsecured"
+            },
+            "section_13a_3_requires_different_priority": {
+              "var": "section_13a_3_requires_different_priority"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "section_13a_3_requires_different_priority"
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 16 priority screen excludes a different priority required by 13A(3).",
+      "domain": true
+    },
+    {
+      "id": "banking-auditor-notice-missing",
+      "variables": [
+        "notice_written_to_auditor",
+        "notice_written_to_adi",
+        "reasonable_opportunity_for_each_to_submit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "banking_17_prior_notice",
+          "inputs": {
+            "notice_written_to_auditor": {
+              "var": "notice_written_to_auditor"
+            },
+            "notice_written_to_adi": {
+              "var": "notice_written_to_adi"
+            },
+            "reasonable_opportunity_for_each_to_submit": {
+              "var": "reasonable_opportunity_for_each_to_submit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notice_written_to_adi"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prior-notice screen requires written notice to the ADI as well as the auditor and opportunity to submit.",
+      "domain": true
     }
   ]
 }

@@ -84,4 +84,40 @@ theorem depositor_and_stability_purposes_can_coexist :
     banking_12_depositor_purpose true true = true ∧
       banking_12_stability_purpose true true = true := by decide
 
+-- The foreign-ADI rule has a separate, Australian-business-limited effect.
+def directorAppointmentBar (inControl foreignAdi appointmentUnder13C : Bool) : Bool :=
+  banking_15_appointment_bar inControl foreignAdi appointmentUnder13C
+
+theorem foreign_adi_outside_ordinary_appointment_bar (control exception_ : Bool) :
+    directorAppointmentBar control true exception_ = false := by
+  simp [directorAppointmentBar, banking_15_appointment_bar]
+
+theorem statutory_appointment_exception (control foreignAdi : Bool) :
+    directorAppointmentBar control foreignAdi true = false := by
+  simp [directorAppointmentBar, banking_15_appointment_bar]
+
+-- The direction is discretionary. These inputs screen the grounds and
+-- procedural preconditions, including consideration of any submission.
+def auditorDirectionScreen (performance fitness disqualified21 otherDisqualified : Bool)
+    (isAuditor noticeAndOpportunity noticeContent submissionMade considered written : Bool)
+    (daysUntilEffect : Nat) : Bool :=
+  let ground := banking_17_performance_ground isAuditor performance ||
+    banking_17_fitness_ground isAuditor fitness ||
+    banking_17_disqualification_ground isAuditor disqualified21 otherDisqualified
+  ground && noticeAndOpportunity && noticeContent &&
+    (!submissionMade || considered) && written && decide (7 ≤ daysUntilEffect)
+
+theorem early_direction_excluded (a b c d e f g h i j : Bool) (days : Nat)
+    (early : days < 7) :
+    auditorDirectionScreen a b c d e f g h i j days = false := by
+  simp [auditorDirectionScreen, Nat.not_le.mpr early]
+
+theorem unconsidered_submission_excludes_direction
+    (a b c d e f g i j : Bool) (days : Nat) :
+    auditorDirectionScreen a b c d e f g true false j days = false := by
+  simp [auditorDirectionScreen]
+
+theorem seven_day_boundary :
+    decide (7 ≤ 6) = false ∧ decide (7 ≤ 7) = true := by decide
+
 end LeanAuLaw.Commonwealth.BankingAuthority

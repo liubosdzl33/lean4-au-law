@@ -3409,3 +3409,12 @@ sections in the division route, and coexistence of the two section 12
 purposes. The last check expects overlap. All 356 configured checks meet
 their stated expectations. The [supervision comparisons](banking_supervision_bindings.json)
 record candidate differences under explicit bindings.
+
+
+## Banking management and auditors
+
+Four additional checks cover the director appointment exception, foreign
+ADIs, the 13A(3) priority qualification and notice to the ADI before auditor
+removal. All 360 configured checks meet their expectations. The
+[section 18 draft comparison](banking_management_bindings.json) concerns
+candidate encoding differences, not a demonstrated conflict in the Act.

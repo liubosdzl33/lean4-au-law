@@ -1,0 +1,213 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "15",
+  "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+  "provision_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15(3B)": {
+      "start": 969,
+      "end": 1393,
+      "sha256": "02a442b1c9f50e5f9f95d668239ca1f926e209f8be409096e594ef59516185ee"
+    },
+    "15(1)": {
+      "start": 102,
+      "end": 305,
+      "sha256": "e57d20820249d2c74c87197eba67640edc1a38c3e5c624ef7fc38928ee8c16be"
+    },
+    "15(3C)": {
+      "start": 1393,
+      "end": 1707,
+      "sha256": "80203f53cfa88356cff838ceab927fdf0707093f867bdf04cb887a7573e4518c"
+    },
+    "15(3)": {
+      "start": 514,
+      "end": 867,
+      "sha256": "f3a565a61ba3774234bf3263bc29e7eb58845051499d9e8fec3282415e1a2617"
+    },
+    "15(2)": {
+      "start": 305,
+      "end": 514,
+      "sha256": "d8dfd3777f3d8a6deeca274a453804d1dc9ff2a0b987d42dce05ab9ddae3c657"
+    },
+    "15(4)": {
+      "start": 1707,
+      "end": 1815,
+      "sha256": "f40081118289bfc7d72d3947756a38127f63a01bb91df0be81e2a77f026294d2"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_15_cease",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "manager_takes_control_of_business",
+        "body_is_foreign_adi"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manager_takes_control_of_business"
+          },
+          {
+            "not": {
+              "var": "body_is_foreign_adi"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (1) and (3A) end directors’ offices on takeover except for a foreign ADI.",
+      "passage_ids": [
+        "15(1)"
+      ]
+    },
+    {
+      "id": "banking_15_appointment_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "manager_in_control",
+        "body_is_foreign_adi",
+        "appointment_under_13c_2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manager_in_control"
+          },
+          {
+            "not": {
+              "var": "body_is_foreign_adi"
+            }
+          },
+          {
+            "not": {
+              "var": "appointment_under_13c_2"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (2) and (3A) bar appointment or election during control, subject to 13C(2) and the foreign ADI exclusion.",
+      "passage_ids": [
+        "15(2)"
+      ]
+    },
+    {
+      "id": "banking_15_invalid_act",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "manager_in_control",
+        "body_is_foreign_adi",
+        "person_ceased_under_15_1",
+        "purported_director_appointed_or_elected_in_contravention",
+        "purports_to_act_for_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manager_in_control"
+          },
+          {
+            "not": {
+              "var": "body_is_foreign_adi"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "person_ceased_under_15_1"
+              },
+              {
+                "var": "purported_director_appointed_or_elected_in_contravention"
+              }
+            ]
+          },
+          {
+            "var": "purports_to_act_for_business"
+          }
+        ]
+      },
+      "review_note": "Subsections (3) and (3A) invalidate acts of the specified former or purported directors during control.",
+      "passage_ids": [
+        "15(3)"
+      ]
+    },
+    {
+      "id": "banking_15_foreign_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "subsections_1_2_3_excluded_by_3a",
+        "manager_takes_control_of_business",
+        "director_acts_or_purports_to_act_during_control"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsections_1_2_3_excluded_by_3a"
+          },
+          {
+            "var": "manager_takes_control_of_business"
+          },
+          {
+            "var": "director_acts_or_purports_to_act_during_control"
+          }
+        ]
+      },
+      "review_note": "Subsection (3B) specifies the circumstances in which (3C) applies.",
+      "passage_ids": [
+        "15(3B)"
+      ]
+    },
+    {
+      "id": "banking_15_foreign_invalid",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3C",
+      "boolean_inputs": [
+        "subsection_3b_applies",
+        "act_relates_to_australian_business_assets_and_liabilities",
+        "management_act_relates_to_australian_business_assets_and_liabilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection_3b_applies"
+          },
+          {
+            "or": [
+              {
+                "var": "act_relates_to_australian_business_assets_and_liabilities"
+              },
+              {
+                "var": "management_act_relates_to_australian_business_assets_and_liabilities"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3C) invalidates acts to the extent of the Australian business connection.",
+      "passage_ids": [
+        "15(3C)"
+      ]
+    },
+    {
+      "id": "banking_15_director_meaning",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "director_within_corporations_act_meaning"
+      ],
+      "formula": {
+        "var": "director_within_corporations_act_meaning"
+      },
+      "review_note": "Subsection (4) adopts the Corporations Act meaning of director.",
+      "passage_ids": [
+        "15(4)"
+      ]
+    }
+  ]
+}

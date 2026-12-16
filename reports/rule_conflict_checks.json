@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d794915149d95fb03812b8c7ed5803440b0dd5b03d01718ecfa3e92e87f5e2dd",
+  "scenarios_sha256": "8fa4b2e4905949bcfa57292188c8006a086350979e1e00c2203b034ef0ceacbc",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8834,6 +8834,82 @@
           "source_key": "banking-act-1959",
           "provision": "12",
           "sha256": "8e1c5fa350acec496e20cf9b5b6ede1cae6db8b717747a032a559730d7e88057"
+        }
+      ]
+    },
+    {
+      "id": "banking-director-appointment-exception",
+      "interpretation": "The ordinary appointment bar excludes appointments made under 13C(2).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_15_appointment_bar",
+          "source_key": "banking-act-1959",
+          "provision": "15",
+          "sha256": "d5d3d928f8b7a302c586768ecb6b273601485e2b8eca106a4ac9f59b135d2d22"
+        }
+      ]
+    },
+    {
+      "id": "banking-foreign-adi-appointment",
+      "interpretation": "Subsection 15(3A) excludes foreign ADIs from the ordinary appointment bar.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_15_appointment_bar",
+          "source_key": "banking-act-1959",
+          "provision": "15",
+          "sha256": "d5d3d928f8b7a302c586768ecb6b273601485e2b8eca106a4ac9f59b135d2d22"
+        }
+      ]
+    },
+    {
+      "id": "banking-priority-qualification",
+      "interpretation": "The section 16 priority screen excludes a different priority required by 13A(3).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_16_priority",
+          "source_key": "banking-act-1959",
+          "provision": "16",
+          "sha256": "4fc0244d2706966ae30d759c4f12d5221f7bf7e0b369993f3660c3a567643efa"
+        }
+      ]
+    },
+    {
+      "id": "banking-auditor-notice-missing",
+      "interpretation": "The prior-notice screen requires written notice to the ADI as well as the auditor and opportunity to submit.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "banking_17_prior_notice",
+          "source_key": "banking-act-1959",
+          "provision": "17",
+          "sha256": "5deede567370ed22818e1f71206cf5a96b04b1bfd001b7f41c14ddbb8bc3729d"
         }
       ]
     }

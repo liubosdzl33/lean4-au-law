@@ -1,0 +1,87 @@
+{
+  "source_key": "banking-act-1959",
+  "version_id": "C2026C00104",
+  "source_sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b",
+  "provision": "16",
+  "provision_key": "v3:579c0f391db622d8b429ca67bad0d88ff0a5b1f30c29b7580f59c2efc3fc97e5",
+  "provision_sha256": "b5e76a677c323367a5e82add63ba0857692a262052c636799f0f56524162b078",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "16(2)": {
+      "start": 308,
+      "end": 718,
+      "sha256": "e3172e3ace14aa61ac895f27ce23be9208d47b00d072052b230c40afe9c26a0f"
+    },
+    "16(1)": {
+      "start": 33,
+      "end": 308,
+      "sha256": "326921cd7ec0cd6552ee7339749e4d13f0f28629da0e4a62f405c17a1e340fe3"
+    }
+  },
+  "rules": [
+    {
+      "id": "banking_16_cost_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cost_is_apra_cost",
+        "cost_of_apra_control",
+        "cost_of_administrator_control"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cost_is_apra_cost"
+          },
+          {
+            "or": [
+              {
+                "var": "cost_of_apra_control"
+              },
+              {
+                "var": "cost_of_administrator_control"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) makes specified APRA costs payable from corporate funds and a debt due to APRA.",
+      "passage_ids": [
+        "16(1)"
+      ]
+    },
+    {
+      "id": "banking_16_priority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "debt_due_under_16_1",
+        "body_in_winding_up",
+        "competing_debt_unsecured",
+        "section_13a_3_requires_different_priority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debt_due_under_16_1"
+          },
+          {
+            "var": "body_in_winding_up"
+          },
+          {
+            "var": "competing_debt_unsecured"
+          },
+          {
+            "not": {
+              "var": "section_13a_3_requires_different_priority"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) gives the debt priority over other unsecured debts subject to 13A(3).",
+      "passage_ids": [
+        "16(2)"
+      ]
+    }
+  ]
+}

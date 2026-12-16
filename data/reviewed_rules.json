@@ -115933,6 +115933,772 @@
       "excerpt_sha256": "4de0bb8ccfc0142ed24fab52a9cacc58ff5ec420abdb361f48d9a1ad70296fbd",
       "reviewed_on": "2026-12-17",
       "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision A — General provisions relating to depositor protection / section 12 APRA to protect depositors / subsection (2)"
+    },
+    {
+      "id": "banking_15_cease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) and (3A) end directors’ offices on takeover except for a foreign ADI.",
+      "boolean_inputs": [
+        "manager_takes_control_of_business",
+        "body_is_foreign_adi"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manager_takes_control_of_business"
+          },
+          {
+            "not": {
+              "var": "body_is_foreign_adi"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "15",
+      "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (1)"
+    },
+    {
+      "id": "banking_15_appointment_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2) and (3A) bar appointment or election during control, subject to 13C(2) and the foreign ADI exclusion.",
+      "boolean_inputs": [
+        "manager_in_control",
+        "body_is_foreign_adi",
+        "appointment_under_13c_2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manager_in_control"
+          },
+          {
+            "not": {
+              "var": "body_is_foreign_adi"
+            }
+          },
+          {
+            "not": {
+              "var": "appointment_under_13c_2"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "15",
+      "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (2)"
+    },
+    {
+      "id": "banking_15_invalid_act",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (3) and (3A) invalidate acts of the specified former or purported directors during control.",
+      "boolean_inputs": [
+        "manager_in_control",
+        "body_is_foreign_adi",
+        "person_ceased_under_15_1",
+        "purported_director_appointed_or_elected_in_contravention",
+        "purports_to_act_for_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "manager_in_control"
+          },
+          {
+            "not": {
+              "var": "body_is_foreign_adi"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "person_ceased_under_15_1"
+              },
+              {
+                "var": "purported_director_appointed_or_elected_in_contravention"
+              }
+            ]
+          },
+          {
+            "var": "purports_to_act_for_business"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "15",
+      "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (3)"
+    },
+    {
+      "id": "banking_15_foreign_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3B) specifies the circumstances in which (3C) applies.",
+      "boolean_inputs": [
+        "subsections_1_2_3_excluded_by_3a",
+        "manager_takes_control_of_business",
+        "director_acts_or_purports_to_act_during_control"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsections_1_2_3_excluded_by_3a"
+          },
+          {
+            "var": "manager_takes_control_of_business"
+          },
+          {
+            "var": "director_acts_or_purports_to_act_during_control"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "15",
+      "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (3B)"
+    },
+    {
+      "id": "banking_15_foreign_invalid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3C) invalidates acts to the extent of the Australian business connection.",
+      "boolean_inputs": [
+        "subsection_3b_applies",
+        "act_relates_to_australian_business_assets_and_liabilities",
+        "management_act_relates_to_australian_business_assets_and_liabilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection_3b_applies"
+          },
+          {
+            "or": [
+              {
+                "var": "act_relates_to_australian_business_assets_and_liabilities"
+              },
+              {
+                "var": "management_act_relates_to_australian_business_assets_and_liabilities"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "15",
+      "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (3C)"
+    },
+    {
+      "id": "banking_15_director_meaning",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) adopts the Corporations Act meaning of director.",
+      "boolean_inputs": [
+        "director_within_corporations_act_meaning"
+      ],
+      "formula": {
+        "var": "director_within_corporations_act_meaning"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "15",
+      "provision_key": "v3:42163d74227d048184972f69ec1d9e877a75ffaad107e55ac320ba363942234f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0c2a349fc7e6d02889ac026f7e223d9b88002d5d26431889c699210a163df8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 15 Effect on directors of Banking Act statutory manager taking control of a body corporate’s business / subsection (4)"
+    },
+    {
+      "id": "banking_16_cost_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) makes specified APRA costs payable from corporate funds and a debt due to APRA.",
+      "boolean_inputs": [
+        "cost_is_apra_cost",
+        "cost_of_apra_control",
+        "cost_of_administrator_control"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cost_is_apra_cost"
+          },
+          {
+            "or": [
+              {
+                "var": "cost_of_apra_control"
+              },
+              {
+                "var": "cost_of_administrator_control"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "16",
+      "provision_key": "v3:579c0f391db622d8b429ca67bad0d88ff0a5b1f30c29b7580f59c2efc3fc97e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "b5e76a677c323367a5e82add63ba0857692a262052c636799f0f56524162b078",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 16 Costs of statutory management / subsection (1)"
+    },
+    {
+      "id": "banking_16_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) gives the debt priority over other unsecured debts subject to 13A(3).",
+      "boolean_inputs": [
+        "debt_due_under_16_1",
+        "body_in_winding_up",
+        "competing_debt_unsecured",
+        "section_13a_3_requires_different_priority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debt_due_under_16_1"
+          },
+          {
+            "var": "body_in_winding_up"
+          },
+          {
+            "var": "competing_debt_unsecured"
+          },
+          {
+            "not": {
+              "var": "section_13a_3_requires_different_priority"
+            }
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "16",
+      "provision_key": "v3:579c0f391db622d8b429ca67bad0d88ff0a5b1f30c29b7580f59c2efc3fc97e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "b5e76a677c323367a5e82add63ba0857692a262052c636799f0f56524162b078",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2 — Protection of depositors / Subdivision B — Provisions dealing with control of a body corporate’s business by a Banking Act statutory manager / section 16 Costs of statutory management / subsection (2)"
+    },
+    {
+      "id": "banking_17_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) limits the section to appointed auditors of ADIs.",
+      "boolean_inputs": [
+        "person_is_appointed_auditor_of_adi"
+      ],
+      "formula": {
+        "var": "person_is_appointed_auditor_of_adi"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (1)"
+    },
+    {
+      "id": "banking_17_performance_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(a) concerns APRA satisfaction of inadequate performance under the specified laws or standards.",
+      "boolean_inputs": [
+        "appointed_auditor_of_adi",
+        "apra_satisfied_inadequate_performance_of_required_duties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed_auditor_of_adi"
+          },
+          {
+            "var": "apra_satisfied_inadequate_performance_of_required_duties"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (2)"
+    },
+    {
+      "id": "banking_17_fitness_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(b) concerns failure of one or more prudential fitness and propriety criteria.",
+      "boolean_inputs": [
+        "appointed_auditor_of_adi",
+        "apra_satisfied_fails_prudential_fitness_criteria"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed_auditor_of_adi"
+          },
+          {
+            "var": "apra_satisfied_fails_prudential_fitness_criteria"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (2)"
+    },
+    {
+      "id": "banking_17_disqualification_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(c) distinguishes section 21 disqualification from other disqualification.",
+      "boolean_inputs": [
+        "appointed_auditor_of_adi",
+        "apra_satisfied_disqualified_from_adi_audit_under_21",
+        "apra_satisfied_otherwise_disqualified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed_auditor_of_adi"
+          },
+          {
+            "or": [
+              {
+                "var": "apra_satisfied_disqualified_from_adi_audit_under_21"
+              },
+              {
+                "var": "apra_satisfied_otherwise_disqualified"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (2)"
+    },
+    {
+      "id": "banking_17_direction_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires a written direction. Grounds and procedural requirements are separate.",
+      "boolean_inputs": [
+        "direction_in_writing"
+      ],
+      "formula": {
+        "var": "direction_in_writing"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (2)"
+    },
+    {
+      "id": "banking_17_prior_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) requires written notice and reasonable opportunity for both recipients before direction.",
+      "boolean_inputs": [
+        "notice_written_to_auditor",
+        "notice_written_to_adi",
+        "reasonable_opportunity_for_each_to_submit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_written_to_auditor"
+          },
+          {
+            "var": "notice_written_to_adi"
+          },
+          {
+            "var": "reasonable_opportunity_for_each_to_submit"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (3)"
+    },
+    {
+      "id": "banking_17_consider_submission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) requires APRA to have regard to a responsive submission.",
+      "boolean_inputs": [
+        "submission_in_response_to_notice"
+      ],
+      "formula": {
+        "var": "submission_in_response_to_notice"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (4)"
+    },
+    {
+      "id": "banking_17_discuss_submission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) permits discussion with persons APRA considers appropriate to assess truth.",
+      "boolean_inputs": [
+        "submission_in_response_to_notice",
+        "discussion_persons_appropriate_to_assess_truth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "submission_in_response_to_notice"
+          },
+          {
+            "var": "discussion_persons_appropriate_to_assess_truth"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (4)"
+    },
+    {
+      "id": "banking_17_notice_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) requires notice to state that submissions may be discussed as in subsection (4).",
+      "boolean_inputs": [
+        "notice_under_17_3"
+      ],
+      "formula": {
+        "var": "notice_under_17_3"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (5)"
+    },
+    {
+      "id": "banking_17_effective_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) requires the specified effective day to be at least seven days after the direction.",
+      "boolean_inputs": [
+        "day_specified_at_least_seven_days_after_direction"
+      ],
+      "formula": {
+        "var": "day_specified_at_least_seven_days_after_direction"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (6)"
+    },
+    {
+      "id": "banking_17_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) requires a copy to the person and the ADI.",
+      "boolean_inputs": [
+        "direction_given_to_adi_to_remove_auditor"
+      ],
+      "formula": {
+        "var": "direction_given_to_adi_to_remove_auditor"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (7)"
+    },
+    {
+      "id": "banking_17_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7A) requires an ADI to comply with a direction.",
+      "boolean_inputs": [
+        "adi_has_direction_under_17"
+      ],
+      "formula": {
+        "var": "adi_has_direction_under_17"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (7A)"
+    },
+    {
+      "id": "banking_17_notice_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7B) permits compliance through written notice to the subject.",
+      "boolean_inputs": [
+        "written_notice_to_subject_of_direction"
+      ],
+      "formula": {
+        "var": "written_notice_to_subject_of_direction"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (7B)"
+    },
+    {
+      "id": "banking_17_other_powers",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7C) preserves other removal powers.",
+      "boolean_inputs": [
+        "other_adi_removal_power"
+      ],
+      "formula": {
+        "var": "other_adi_removal_power"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (7C)"
+    },
+    {
+      "id": "banking_17_review",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (8) applies Part VI to the direction.",
+      "boolean_inputs": [
+        "apra_direction_under_17"
+      ],
+      "formula": {
+        "var": "apra_direction_under_17"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "17",
+      "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+      "extractor_version": 5,
+      "excerpt_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI / subsection (8)"
+    },
+    {
+      "id": "banking_18_relevant_adi_nohc",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(a)–(b) includes an ADI or authorised NOHC.",
+      "boolean_inputs": [
+        "body_is_adi",
+        "body_is_authorised_nohc"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "body_is_adi"
+          },
+          {
+            "var": "body_is_authorised_nohc"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "18",
+      "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (2)"
+    },
+    {
+      "id": "banking_18_relevant_subsidiary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(c) includes subsidiaries of ADIs and authorised NOHCs.",
+      "boolean_inputs": [
+        "body_is_subsidiary_of_adi",
+        "body_is_subsidiary_of_authorised_nohc"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "body_is_subsidiary_of_adi"
+          },
+          {
+            "var": "body_is_subsidiary_of_authorised_nohc"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "18",
+      "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (2)"
+    },
+    {
+      "id": "banking_18_relevant_foreign_sibling",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2)(d) includes the specified Australian-connected subsidiaries of the foreign corporation.",
+      "boolean_inputs": [
+        "adi_is_subsidiary_of_foreign_corporation",
+        "body_is_subsidiary_of_same_foreign_corporation",
+        "body_incorporated_in_australia",
+        "body_carries_on_business_in_australia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adi_is_subsidiary_of_foreign_corporation"
+          },
+          {
+            "var": "body_is_subsidiary_of_same_foreign_corporation"
+          },
+          {
+            "or": [
+              {
+                "var": "body_incorporated_in_australia"
+              },
+              {
+                "var": "body_carries_on_business_in_australia"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "18",
+      "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (2)"
+    },
+    {
+      "id": "banking_18_referral_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits referral on either opinion; performance may occur inside or outside Australia.",
+      "boolean_inputs": [
+        "auditor_of_relevant_body",
+        "apra_opines_inadequate_performance_under_listed_law",
+        "apra_opines_not_fit_and_proper"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditor_of_relevant_body"
+          },
+          {
+            "or": [
+              {
+                "var": "apra_opines_inadequate_performance_under_listed_law"
+              },
+              {
+                "var": "apra_opines_not_fit_and_proper"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "18",
+      "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (1)"
+    },
+    {
+      "id": "banking_18_board",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1)(c) permits referral to the Companies Auditors Disciplinary Board.",
+      "boolean_inputs": [
+        "apra_refers_matter_to_disciplinary_board"
+      ],
+      "formula": {
+        "var": "apra_refers_matter_to_disciplinary_board"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "18",
+      "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (1)"
+    },
+    {
+      "id": "banking_18_association",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1)(d) permits referral to the specified association members.",
+      "boolean_inputs": [
+        "recipient_is_member_of_auditor_professional_association",
+        "apra_believes_member_involved_in_considering_or_taking_action"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_member_of_auditor_professional_association"
+          },
+          {
+            "var": "apra_believes_member_involved_in_considering_or_taking_action"
+          }
+        ]
+      },
+      "source_key": "banking-act-1959",
+      "provision": "18",
+      "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (1)"
+    },
+    {
+      "id": "banking_18_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) requires written notice of the referral and nature of the matter to the auditor.",
+      "boolean_inputs": [
+        "apra_refers_details_under_18"
+      ],
+      "formula": {
+        "var": "apra_refers_details_under_18"
+      },
+      "source_key": "banking-act-1959",
+      "provision": "18",
+      "provision_key": "v3:6e9da357c55277ca25a732f1ab22f6778fde58e156610413e7970a8cdc02c6e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (3)"
     }
   ]
 }

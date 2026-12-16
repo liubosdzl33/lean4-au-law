@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "17",
+  "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+  "provision_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+  "extractor_version": 5,
+  "segment": {
+    "id": "c53367bd8867b488e95117384c7ad64f766cc810b768fa7ba515c6798c931c03",
+    "provision": "17",
+    "provision_key": "v3:b608cd4d8344bc170ebe0450cd8a68676681c8324cfbfbec636dbd78d5649105",
+    "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 17 APRA may remove an auditor of an ADI",
+    "provision_sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a",
+    "start": 0,
+    "end": 2102,
+    "sha256": "366f6fc69c027d7164510dd07305d8208e74dc9ec400fa4681a5127d6395320a"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "apra_can_remove_auditor",
+    "meaning": "true means APRA has the authority to remove an auditor of an ADI as per the stated condition",
+    "inputs": [
+      "apra_has_authority",
+      "adi_exists",
+      "person_is_appointed_auditor"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "apra_has_authority",
+          "value": true
+        },
+        {
+          "input": "adi_exists",
+          "value": true
+        },
+        {
+          "input": "person_is_appointed_auditor",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the conditions under L4-L8 are not modeled",
+      "the procedural steps in L9-L21 are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "apra_has_authority"
+      },
+      {
+        "var": "adi_exists"
+      },
+      {
+        "var": "person_is_appointed_auditor"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 39,
+    "sha256": "a5b53106e5b9f4c18f89753f11697fdb2e5acaf26a5100f6dbc7c48d69a34188"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2167.34,
+        "prompt_sha256": "5bc79ffdf3067358f450fb597a3a50bb3d5873c0994b59c315e37531d5cc1bbf",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 855,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 131114060
+      }
+    }
+  ]
+}

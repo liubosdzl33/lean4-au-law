@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 15:35 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–74
+**Prepared:** 16 December 2026 at 15:43 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–75
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,084 source-reviewed
-Commonwealth rule records across 301 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,092 source-reviewed
+Commonwealth rule records across 302 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,010 Boolean truth tables; Lean's kernel checks 1,009
-exhaustive tables over 69,386 rows. The 15-input Migration Act section 46
+The generator checks 1,018 Boolean truth tables; Lean's kernel checks 1,017
+exhaustive tables over 69,502 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 102,154 assignments. Each table has at least one
+Together the tables cover 102,270 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -288,6 +288,20 @@ checks continuation after the scheduled expiry while a decision is pending.
 It found no contradiction in those cases. This does not decide withdrawal
 effects or disputes over the six-month calendar window. See
 [`NDIS_ACT_73K.md`](../docs/NDIS_ACT_73K.md).
+
+Section 75 adds eight predicates over 116 assignments. They cover the parent
+and parenting-order definition, guardian responsibility and replacement,
+CEO selection among multiple subsection (1) persons, written agreement when
+a State/Territory Minister or Department head is guardian, the Rules-purpose
+scope, and written/non-legislative-instrument classifications. The complete
+source matches C2026C00517. The Qwen3 8B proposal used 747 prompt and 247
+generated tokens in 2.658 seconds; source review restored the exact
+parenting-order tests, replacement limits, and determination form/status. The
+38-job build passed, and the axiom audit checked 11,687 public theorem
+declarations. The composed witness carries a parent or guardian status from
+section 75 through section 74's child request into section 48. Selected cases
+found no contradiction. This does not establish consistency across Australian
+law. See [`NDIS_ACT_75.md`](../docs/NDIS_ACT_75.md).
 
 Section 74 adds fourteen predicates over 332 assignments. The modeled rules
 cover the child-actor gate and conditional State/Territory written agreement;

@@ -24726,6 +24726,177 @@ theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_depends_on_rules_pr
 theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_rejecting_assignment :
     ndis_act_s74_subsection_6_rules_making_purpose_scope true false = false := rfl
 
+/- Reviewed on 2026-12-16. Models s 75(1): parental responsibility exists through either the parent route without a terminating Family Law Act or State/Territory order, or a parenting order that says the child lives with, spends time with, or receives the specified long-term or day-to-day care, welfare and development from the person. Parenting-order meaning remains an external input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792. -/
+def ndis_act_s75_subsection_1_parent_and_parenting_order_routes (person_is_childs_parent person_has_not_ceased_parental_responsibility_under_family_law_or_state_territory_order parenting_order_applies_to_person child_is_to_live_with_person_under_parenting_order child_is_to_spend_time_with_person_under_parenting_order person_has_long_term_or_day_to_day_care_welfare_development_responsibility_under_parenting_order : Bool) : Bool :=
+  ((person_is_childs_parent && person_has_not_ceased_parental_responsibility_under_family_law_or_state_territory_order) || (parenting_order_applies_to_person && (child_is_to_live_with_person_under_parenting_order || child_is_to_spend_time_with_person_under_parenting_order || person_has_long_term_or_day_to_day_care_welfare_development_responsibility_under_parenting_order)))
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_satisfying_assignment :
+    ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false true false false true = true := rfl
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_depends_on_person_is_childs_parent :
+    (ndis_act_s75_subsection_1_parent_and_parenting_order_routes false true false false false false = false) ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes true true false false false false = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_depends_on_person_has_not_ceased_parental_responsibility_under_family_law_or_state_territory_order :
+    (ndis_act_s75_subsection_1_parent_and_parenting_order_routes true false false false false false = false) ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes true true false false false false = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_depends_on_parenting_order_applies_to_person :
+    (ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false false false false true = false) ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false true false false true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_depends_on_child_is_to_live_with_person_under_parenting_order :
+    (ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false true false false false = false) ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false true true false false = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_depends_on_child_is_to_spend_time_with_person_under_parenting_order :
+    (ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false true false false false = false) ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false true false true false = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_depends_on_person_has_long_term_or_day_to_day_care_welfare_development_responsibility_under_parenting_order :
+    (ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false true false false false = false) ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false true false false true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_rejecting_assignment :
+    ndis_act_s75_subsection_1_parent_and_parenting_order_routes false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 75(2): a person with guardianship under Commonwealth, State or Territory law has parental responsibility unless the CEO determines that one or more s 75(1) persons instead have it. Guardianship facts and the CEO determination remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792. -/
+def ndis_act_s75_subsection_2_guardianship_default_and_replacement (person_has_guardianship_of_child_under_commonwealth_state_or_territory_law ceo_determines_subsection_1_persons_instead_have_parental_responsibility : Bool) : Bool :=
+  (person_has_guardianship_of_child_under_commonwealth_state_or_territory_law && (!ceo_determines_subsection_1_persons_instead_have_parental_responsibility))
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_satisfying_assignment :
+    ndis_act_s75_subsection_2_guardianship_default_and_replacement true false = true := rfl
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_depends_on_person_has_guardianship_of_child_under_commonwealth_state_or_territory_law :
+    (ndis_act_s75_subsection_2_guardianship_default_and_replacement false false = false) ∧
+      ndis_act_s75_subsection_2_guardianship_default_and_replacement true false = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_depends_on_ceo_determines_subsection_1_persons_instead_have_parental_responsibility :
+    (ndis_act_s75_subsection_2_guardianship_default_and_replacement true false = true) ∧
+      ndis_act_s75_subsection_2_guardianship_default_and_replacement true true = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_rejecting_assignment :
+    ndis_act_s75_subsection_2_guardianship_default_and_replacement false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 75(2) replacement route: the CEO may determine s 75(1) persons instead only in the guardianship case stated in subsection (2). The selected person must be within the subsection (1) class.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792. -/
+def ndis_act_s75_subsection_2_replacement_person_eligibility (ceo_makes_subsection_2_replacement_determination a_person_has_guardianship_of_child_under_applicable_law selected_replacement_person_is_within_subsection_1_persons : Bool) : Bool :=
+  ((!ceo_makes_subsection_2_replacement_determination) || (a_person_has_guardianship_of_child_under_applicable_law && selected_replacement_person_is_within_subsection_1_persons))
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_satisfying_assignment :
+    ndis_act_s75_subsection_2_replacement_person_eligibility false false false = true := rfl
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_depends_on_ceo_makes_subsection_2_replacement_determination :
+    (ndis_act_s75_subsection_2_replacement_person_eligibility false false false = true) ∧
+      ndis_act_s75_subsection_2_replacement_person_eligibility true false false = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_depends_on_a_person_has_guardianship_of_child_under_applicable_law :
+    (ndis_act_s75_subsection_2_replacement_person_eligibility true false true = false) ∧
+      ndis_act_s75_subsection_2_replacement_person_eligibility true true true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_depends_on_selected_replacement_person_is_within_subsection_1_persons :
+    (ndis_act_s75_subsection_2_replacement_person_eligibility true true false = false) ∧
+      ndis_act_s75_subsection_2_replacement_person_eligibility true true true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_rejecting_assignment :
+    ndis_act_s75_subsection_2_replacement_person_eligibility true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 75(3): a CEO determination selecting one or more people is available only when subsection (1) would give parental responsibility to more than one person, and selected people come from that subsection (1) group. It does not impose a single-person outcome.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792. -/
+def ndis_act_s75_subsection_3_multiple_person_determination_gate (ceo_makes_subsection_3_parental_responsibility_determination subsection_1_would_give_parental_responsibility_to_more_than_one_person each_selected_person_is_one_of_the_subsection_1_persons : Bool) : Bool :=
+  ((!ceo_makes_subsection_3_parental_responsibility_determination) || (subsection_1_would_give_parental_responsibility_to_more_than_one_person && each_selected_person_is_one_of_the_subsection_1_persons))
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_satisfying_assignment :
+    ndis_act_s75_subsection_3_multiple_person_determination_gate false false false = true := rfl
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_depends_on_ceo_makes_subsection_3_parental_responsibility_determination :
+    (ndis_act_s75_subsection_3_multiple_person_determination_gate false false false = true) ∧
+      ndis_act_s75_subsection_3_multiple_person_determination_gate true false false = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_depends_on_subsection_1_would_give_parental_responsibility_to_more_than_one_person :
+    (ndis_act_s75_subsection_3_multiple_person_determination_gate true false true = false) ∧
+      ndis_act_s75_subsection_3_multiple_person_determination_gate true true true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_depends_on_each_selected_person_is_one_of_the_subsection_1_persons :
+    (ndis_act_s75_subsection_3_multiple_person_determination_gate true true false = false) ∧
+      ndis_act_s75_subsection_3_multiple_person_determination_gate true true true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_rejecting_assignment :
+    ndis_act_s75_subsection_3_multiple_person_determination_gate true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 75(3A): a written agreement is required for a subsection (2) or (3) determination only where a State or Territory Minister or Department head has guardianship of the child. This is distinct from the parental-responsibility trigger in s 74(1A).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792. -/
+def ndis_act_s75_subsection_3a_state_guardian_written_agreement (ceo_makes_subsection_2_or_3_determination state_or_territory_minister_or_department_head_has_guardianship_of_child minister_or_department_head_agrees_in_writing_to_determination : Bool) : Bool :=
+  ((!ceo_makes_subsection_2_or_3_determination) || ((!state_or_territory_minister_or_department_head_has_guardianship_of_child) || minister_or_department_head_agrees_in_writing_to_determination))
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_satisfying_assignment :
+    ndis_act_s75_subsection_3a_state_guardian_written_agreement false false false = true := rfl
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_depends_on_ceo_makes_subsection_2_or_3_determination :
+    (ndis_act_s75_subsection_3a_state_guardian_written_agreement false true false = true) ∧
+      ndis_act_s75_subsection_3a_state_guardian_written_agreement true true false = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_depends_on_state_or_territory_minister_or_department_head_has_guardianship_of_child :
+    (ndis_act_s75_subsection_3a_state_guardian_written_agreement true false false = true) ∧
+      ndis_act_s75_subsection_3a_state_guardian_written_agreement true true false = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_depends_on_minister_or_department_head_agrees_in_writing_to_determination :
+    (ndis_act_s75_subsection_3a_state_guardian_written_agreement true true false = false) ∧
+      ndis_act_s75_subsection_3a_state_guardian_written_agreement true true true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_rejecting_assignment :
+    ndis_act_s75_subsection_3a_state_guardian_written_agreement true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the scope stated in s 75(4) for Rules prescribing CEO requirements, criteria or matters to consider when deciding under subsection (2) or (3). It does not encode any actual NDIS Rule.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792. -/
+def ndis_act_s75_subsection_4_rules_determination_criteria_scope (rules_are_made_under_s75_subsection_4 rules_prescribe_requirement_for_ceo_to_comply_with rules_prescribe_criterion_for_ceo_to_apply rules_prescribe_matter_for_ceo_to_have_regard_to : Bool) : Bool :=
+  ((!rules_are_made_under_s75_subsection_4) || (rules_prescribe_requirement_for_ceo_to_comply_with || rules_prescribe_criterion_for_ceo_to_apply || rules_prescribe_matter_for_ceo_to_have_regard_to))
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_satisfying_assignment :
+    ndis_act_s75_subsection_4_rules_determination_criteria_scope false false false false = true := rfl
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_depends_on_rules_are_made_under_s75_subsection_4 :
+    (ndis_act_s75_subsection_4_rules_determination_criteria_scope false false false false = true) ∧
+      ndis_act_s75_subsection_4_rules_determination_criteria_scope true false false false = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_depends_on_rules_prescribe_requirement_for_ceo_to_comply_with :
+    (ndis_act_s75_subsection_4_rules_determination_criteria_scope true false false false = false) ∧
+      ndis_act_s75_subsection_4_rules_determination_criteria_scope true true false false = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_depends_on_rules_prescribe_criterion_for_ceo_to_apply :
+    (ndis_act_s75_subsection_4_rules_determination_criteria_scope true false false false = false) ∧
+      ndis_act_s75_subsection_4_rules_determination_criteria_scope true false true false = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_depends_on_rules_prescribe_matter_for_ceo_to_have_regard_to :
+    (ndis_act_s75_subsection_4_rules_determination_criteria_scope true false false false = false) ∧
+      ndis_act_s75_subsection_4_rules_determination_criteria_scope true false false true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_rejecting_assignment :
+    ndis_act_s75_subsection_4_rules_determination_criteria_scope true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 75(5): a determination under subsection (2) or (3) must be in writing.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792. -/
+def ndis_act_s75_subsection_5_written_determination_requirement (determination_is_made_under_subsection_2_or_3 determination_is_in_writing : Bool) : Bool :=
+  ((!determination_is_made_under_subsection_2_or_3) || determination_is_in_writing)
+theorem ndis_act_s75_subsection_5_written_determination_requirement_satisfying_assignment :
+    ndis_act_s75_subsection_5_written_determination_requirement false false = true := rfl
+theorem ndis_act_s75_subsection_5_written_determination_requirement_depends_on_determination_is_made_under_subsection_2_or_3 :
+    (ndis_act_s75_subsection_5_written_determination_requirement false false = true) ∧
+      ndis_act_s75_subsection_5_written_determination_requirement true false = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_5_written_determination_requirement_depends_on_determination_is_in_writing :
+    (ndis_act_s75_subsection_5_written_determination_requirement true false = false) ∧
+      ndis_act_s75_subsection_5_written_determination_requirement true true = true := by constructor <;> rfl
+theorem ndis_act_s75_subsection_5_written_determination_requirement_rejecting_assignment :
+    ndis_act_s75_subsection_5_written_determination_requirement true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 75(6): a determination under subsection (2) or (3) is not a legislative instrument.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792. -/
+def ndis_act_s75_subsection_6_determination_not_legislative_instrument (determination_is_made_under_subsection_2_or_3 determination_is_a_legislative_instrument : Bool) : Bool :=
+  ((!determination_is_made_under_subsection_2_or_3) || (!determination_is_a_legislative_instrument))
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_satisfying_assignment :
+    ndis_act_s75_subsection_6_determination_not_legislative_instrument false false = true := rfl
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_depends_on_determination_is_made_under_subsection_2_or_3 :
+    (ndis_act_s75_subsection_6_determination_not_legislative_instrument false true = true) ∧
+      ndis_act_s75_subsection_6_determination_not_legislative_instrument true true = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_depends_on_determination_is_a_legislative_instrument :
+    (ndis_act_s75_subsection_6_determination_not_legislative_instrument true false = true) ∧
+      ndis_act_s75_subsection_6_determination_not_legislative_instrument true true = false := by constructor <;> rfl
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_rejecting_assignment :
+    ndis_act_s75_subsection_6_determination_not_legislative_instrument true true = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -36841,6 +37012,102 @@ theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_input_assignments_a
 theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table_true_count : booleanTrueCount ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table = 3 := by decide
 theorem ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table_false_count : booleanFalseCount ndis_act_s74_subsection_6_rules_making_purpose_scope_truth_table = 1 := by decide
+
+def ndis_act_s75_subsection_1_parent_and_parenting_order_routes_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [person_is_childs_parent, person_has_not_ceased_parental_responsibility_under_family_law_or_state_territory_order, parenting_order_applies_to_person, child_is_to_live_with_person_under_parenting_order, child_is_to_spend_time_with_person_under_parenting_order, person_has_long_term_or_day_to_day_care_welfare_development_responsibility_under_parenting_order] =>
+        ndis_act_s75_subsection_1_parent_and_parenting_order_routes person_is_childs_parent person_has_not_ceased_parental_responsibility_under_family_law_or_state_territory_order parenting_order_applies_to_person child_is_to_live_with_person_under_parenting_order child_is_to_spend_time_with_person_under_parenting_order person_has_long_term_or_day_to_day_care_welfare_development_responsibility_under_parenting_order
+    | _ => false)
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_truth_table_row_count : ndis_act_s75_subsection_1_parent_and_parenting_order_routes_truth_table.length = 64 := by simp [ndis_act_s75_subsection_1_parent_and_parenting_order_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_1_parent_and_parenting_order_routes_truth_table = 37 := by decide
+theorem ndis_act_s75_subsection_1_parent_and_parenting_order_routes_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_1_parent_and_parenting_order_routes_truth_table = 27 := by decide
+
+def ndis_act_s75_subsection_2_guardianship_default_and_replacement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_has_guardianship_of_child_under_commonwealth_state_or_territory_law, ceo_determines_subsection_1_persons_instead_have_parental_responsibility] =>
+        ndis_act_s75_subsection_2_guardianship_default_and_replacement person_has_guardianship_of_child_under_commonwealth_state_or_territory_law ceo_determines_subsection_1_persons_instead_have_parental_responsibility
+    | _ => false)
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_truth_table_row_count : ndis_act_s75_subsection_2_guardianship_default_and_replacement_truth_table.length = 4 := by simp [ndis_act_s75_subsection_2_guardianship_default_and_replacement_truth_table, booleanAssignments_length]
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_2_guardianship_default_and_replacement_truth_table = 1 := by decide
+theorem ndis_act_s75_subsection_2_guardianship_default_and_replacement_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_2_guardianship_default_and_replacement_truth_table = 3 := by decide
+
+def ndis_act_s75_subsection_2_replacement_person_eligibility_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ceo_makes_subsection_2_replacement_determination, a_person_has_guardianship_of_child_under_applicable_law, selected_replacement_person_is_within_subsection_1_persons] =>
+        ndis_act_s75_subsection_2_replacement_person_eligibility ceo_makes_subsection_2_replacement_determination a_person_has_guardianship_of_child_under_applicable_law selected_replacement_person_is_within_subsection_1_persons
+    | _ => false)
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_truth_table_row_count : ndis_act_s75_subsection_2_replacement_person_eligibility_truth_table.length = 8 := by simp [ndis_act_s75_subsection_2_replacement_person_eligibility_truth_table, booleanAssignments_length]
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_2_replacement_person_eligibility_truth_table = 5 := by decide
+theorem ndis_act_s75_subsection_2_replacement_person_eligibility_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_2_replacement_person_eligibility_truth_table = 3 := by decide
+
+def ndis_act_s75_subsection_3_multiple_person_determination_gate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ceo_makes_subsection_3_parental_responsibility_determination, subsection_1_would_give_parental_responsibility_to_more_than_one_person, each_selected_person_is_one_of_the_subsection_1_persons] =>
+        ndis_act_s75_subsection_3_multiple_person_determination_gate ceo_makes_subsection_3_parental_responsibility_determination subsection_1_would_give_parental_responsibility_to_more_than_one_person each_selected_person_is_one_of_the_subsection_1_persons
+    | _ => false)
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_truth_table_row_count : ndis_act_s75_subsection_3_multiple_person_determination_gate_truth_table.length = 8 := by simp [ndis_act_s75_subsection_3_multiple_person_determination_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_3_multiple_person_determination_gate_truth_table = 5 := by decide
+theorem ndis_act_s75_subsection_3_multiple_person_determination_gate_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_3_multiple_person_determination_gate_truth_table = 3 := by decide
+
+def ndis_act_s75_subsection_3a_state_guardian_written_agreement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ceo_makes_subsection_2_or_3_determination, state_or_territory_minister_or_department_head_has_guardianship_of_child, minister_or_department_head_agrees_in_writing_to_determination] =>
+        ndis_act_s75_subsection_3a_state_guardian_written_agreement ceo_makes_subsection_2_or_3_determination state_or_territory_minister_or_department_head_has_guardianship_of_child minister_or_department_head_agrees_in_writing_to_determination
+    | _ => false)
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_truth_table_row_count : ndis_act_s75_subsection_3a_state_guardian_written_agreement_truth_table.length = 8 := by simp [ndis_act_s75_subsection_3a_state_guardian_written_agreement_truth_table, booleanAssignments_length]
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_3a_state_guardian_written_agreement_truth_table = 7 := by decide
+theorem ndis_act_s75_subsection_3a_state_guardian_written_agreement_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_3a_state_guardian_written_agreement_truth_table = 1 := by decide
+
+def ndis_act_s75_subsection_4_rules_determination_criteria_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [rules_are_made_under_s75_subsection_4, rules_prescribe_requirement_for_ceo_to_comply_with, rules_prescribe_criterion_for_ceo_to_apply, rules_prescribe_matter_for_ceo_to_have_regard_to] =>
+        ndis_act_s75_subsection_4_rules_determination_criteria_scope rules_are_made_under_s75_subsection_4 rules_prescribe_requirement_for_ceo_to_comply_with rules_prescribe_criterion_for_ceo_to_apply rules_prescribe_matter_for_ceo_to_have_regard_to
+    | _ => false)
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_truth_table_row_count : ndis_act_s75_subsection_4_rules_determination_criteria_scope_truth_table.length = 16 := by simp [ndis_act_s75_subsection_4_rules_determination_criteria_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_4_rules_determination_criteria_scope_truth_table = 15 := by decide
+theorem ndis_act_s75_subsection_4_rules_determination_criteria_scope_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_4_rules_determination_criteria_scope_truth_table = 1 := by decide
+
+def ndis_act_s75_subsection_5_written_determination_requirement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determination_is_made_under_subsection_2_or_3, determination_is_in_writing] =>
+        ndis_act_s75_subsection_5_written_determination_requirement determination_is_made_under_subsection_2_or_3 determination_is_in_writing
+    | _ => false)
+theorem ndis_act_s75_subsection_5_written_determination_requirement_truth_table_row_count : ndis_act_s75_subsection_5_written_determination_requirement_truth_table.length = 4 := by simp [ndis_act_s75_subsection_5_written_determination_requirement_truth_table, booleanAssignments_length]
+theorem ndis_act_s75_subsection_5_written_determination_requirement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s75_subsection_5_written_determination_requirement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s75_subsection_5_written_determination_requirement_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_5_written_determination_requirement_truth_table = 3 := by decide
+theorem ndis_act_s75_subsection_5_written_determination_requirement_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_5_written_determination_requirement_truth_table = 1 := by decide
+
+def ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determination_is_made_under_subsection_2_or_3, determination_is_a_legislative_instrument] =>
+        ndis_act_s75_subsection_6_determination_not_legislative_instrument determination_is_made_under_subsection_2_or_3 determination_is_a_legislative_instrument
+    | _ => false)
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table_row_count : ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table.length = 4 := by simp [ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table, booleanAssignments_length]
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table_true_count : booleanTrueCount ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table = 3 := by decide
+theorem ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table_false_count : booleanFalseCount ndis_act_s75_subsection_6_determination_not_legislative_instrument_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

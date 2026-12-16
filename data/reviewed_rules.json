@@ -52686,6 +52686,296 @@
         ]
       },
       "review_note": "Models the purpose scope of s 74(6): Rules made under this subsection are for determining matters for the purposes of s 74. The subsection gives non-exhaustive examples: CEO requirements, methods or criteria, and matters the CEO may, must or must not consider. This scope predicate does not encode the contents or validity of any particular Rule."
+    },
+    {
+      "id": "ndis_act_s75_subsection_1_parent_and_parenting_order_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "75",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "extractor_version": 5,
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_is_childs_parent",
+        "person_has_not_ceased_parental_responsibility_under_family_law_or_state_territory_order",
+        "parenting_order_applies_to_person",
+        "child_is_to_live_with_person_under_parenting_order",
+        "child_is_to_spend_time_with_person_under_parenting_order",
+        "person_has_long_term_or_day_to_day_care_welfare_development_responsibility_under_parenting_order"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "person_is_childs_parent"
+              },
+              {
+                "var": "person_has_not_ceased_parental_responsibility_under_family_law_or_state_territory_order"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "parenting_order_applies_to_person"
+              },
+              {
+                "or": [
+                  {
+                    "var": "child_is_to_live_with_person_under_parenting_order"
+                  },
+                  {
+                    "var": "child_is_to_spend_time_with_person_under_parenting_order"
+                  },
+                  {
+                    "var": "person_has_long_term_or_day_to_day_care_welfare_development_responsibility_under_parenting_order"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 75(1): parental responsibility exists through either the parent route without a terminating Family Law Act or State/Territory order, or a parenting order that says the child lives with, spends time with, or receives the specified long-term or day-to-day care, welfare and development from the person. Parenting-order meaning remains an external input."
+    },
+    {
+      "id": "ndis_act_s75_subsection_2_guardianship_default_and_replacement",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "75",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "extractor_version": 5,
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_has_guardianship_of_child_under_commonwealth_state_or_territory_law",
+        "ceo_determines_subsection_1_persons_instead_have_parental_responsibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_has_guardianship_of_child_under_commonwealth_state_or_territory_law"
+          },
+          {
+            "not": {
+              "var": "ceo_determines_subsection_1_persons_instead_have_parental_responsibility"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 75(2): a person with guardianship under Commonwealth, State or Territory law has parental responsibility unless the CEO determines that one or more s 75(1) persons instead have it. Guardianship facts and the CEO determination remain inputs."
+    },
+    {
+      "id": "ndis_act_s75_subsection_2_replacement_person_eligibility",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "75",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "extractor_version": 5,
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_makes_subsection_2_replacement_determination",
+        "a_person_has_guardianship_of_child_under_applicable_law",
+        "selected_replacement_person_is_within_subsection_1_persons"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_makes_subsection_2_replacement_determination"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "a_person_has_guardianship_of_child_under_applicable_law"
+              },
+              {
+                "var": "selected_replacement_person_is_within_subsection_1_persons"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models the s 75(2) replacement route: the CEO may determine s 75(1) persons instead only in the guardianship case stated in subsection (2). The selected person must be within the subsection (1) class."
+    },
+    {
+      "id": "ndis_act_s75_subsection_3_multiple_person_determination_gate",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "75",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "extractor_version": 5,
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_makes_subsection_3_parental_responsibility_determination",
+        "subsection_1_would_give_parental_responsibility_to_more_than_one_person",
+        "each_selected_person_is_one_of_the_subsection_1_persons"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_makes_subsection_3_parental_responsibility_determination"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "subsection_1_would_give_parental_responsibility_to_more_than_one_person"
+              },
+              {
+                "var": "each_selected_person_is_one_of_the_subsection_1_persons"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 75(3): a CEO determination selecting one or more people is available only when subsection (1) would give parental responsibility to more than one person, and selected people come from that subsection (1) group. It does not impose a single-person outcome."
+    },
+    {
+      "id": "ndis_act_s75_subsection_3a_state_guardian_written_agreement",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "75",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "extractor_version": 5,
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_makes_subsection_2_or_3_determination",
+        "state_or_territory_minister_or_department_head_has_guardianship_of_child",
+        "minister_or_department_head_agrees_in_writing_to_determination"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_makes_subsection_2_or_3_determination"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "state_or_territory_minister_or_department_head_has_guardianship_of_child"
+                }
+              },
+              {
+                "var": "minister_or_department_head_agrees_in_writing_to_determination"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 75(3A): a written agreement is required for a subsection (2) or (3) determination only where a State or Territory Minister or Department head has guardianship of the child. This is distinct from the parental-responsibility trigger in s 74(1A)."
+    },
+    {
+      "id": "ndis_act_s75_subsection_4_rules_determination_criteria_scope",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "75",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "extractor_version": 5,
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "rules_are_made_under_s75_subsection_4",
+        "rules_prescribe_requirement_for_ceo_to_comply_with",
+        "rules_prescribe_criterion_for_ceo_to_apply",
+        "rules_prescribe_matter_for_ceo_to_have_regard_to"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "rules_are_made_under_s75_subsection_4"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "rules_prescribe_requirement_for_ceo_to_comply_with"
+              },
+              {
+                "var": "rules_prescribe_criterion_for_ceo_to_apply"
+              },
+              {
+                "var": "rules_prescribe_matter_for_ceo_to_have_regard_to"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models the scope stated in s 75(4) for Rules prescribing CEO requirements, criteria or matters to consider when deciding under subsection (2) or (3). It does not encode any actual NDIS Rule."
+    },
+    {
+      "id": "ndis_act_s75_subsection_5_written_determination_requirement",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "75",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "extractor_version": 5,
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "determination_is_made_under_subsection_2_or_3",
+        "determination_is_in_writing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "determination_is_made_under_subsection_2_or_3"
+            }
+          },
+          {
+            "var": "determination_is_in_writing"
+          }
+        ]
+      },
+      "review_note": "Models s 75(5): a determination under subsection (2) or (3) must be in writing."
+    },
+    {
+      "id": "ndis_act_s75_subsection_6_determination_not_legislative_instrument",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "75",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "extractor_version": 5,
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "determination_is_made_under_subsection_2_or_3",
+        "determination_is_a_legislative_instrument"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "determination_is_made_under_subsection_2_or_3"
+            }
+          },
+          {
+            "not": {
+              "var": "determination_is_a_legislative_instrument"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 75(6): a determination under subsection (2) or (3) is not a legislative instrument."
     }
   ]
 }

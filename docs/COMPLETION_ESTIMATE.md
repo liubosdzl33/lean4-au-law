@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 15:35 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 74. The ledger covers 1,084
-Commonwealth rule records across 301 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 15:43 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 75. The ledger covers 1,092
+Commonwealth rule records across 302 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,21 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 75 adds eight predicates over 116 assignments for the parental-
+responsibility definition, the guardian default and CEO replacement routes,
+multiple-person selection, the State/Territory guardian-agreement condition,
+Rules purpose, written determinations, and instrument status. The complete
+1,952-character section is pinned to C2026C00517. The Qwen3 8B proposal used
+747 prompt and 247 generated tokens in 2.658 seconds, with 0.137 seconds of
+reported model-load time. Source review restored the exact parent and
+parenting-order tests, the subsection (2) replacement limit, and the written
+and instrument-status rules. The 38-job Lean build passed; the axiom audit
+checked 11,687 public theorem declarations without `sorry`, `native_decide`,
+or unapproved project axioms. The generator checks 1,018 Boolean tables over
+102,270 assignments: 1,017 Lean tables cover 69,502 rows, with 32,768
+Migration Act section 46 rows enumerated in Python. Luna usage was not
+measured. See [`NDIS_ACT_75.md`](NDIS_ACT_75.md).
 
 Section 74 adds 14 predicates over 332 assignments for child representation,
 the conditional written-agreement requirement, child plan-management request

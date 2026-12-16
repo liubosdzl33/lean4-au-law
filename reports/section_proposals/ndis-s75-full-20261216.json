@@ -1,0 +1,108 @@
+{
+  "created_at_utc": "2026-12-16T04:38:22.244432+00:00",
+  "source_checked_at": "2026-12-16",
+  "source_transport": "verified-local-cache",
+  "source_license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+  "source_attribution": "Sourced from the Federal Register of Legislation at 16 December 2026. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au.",
+  "source": {
+    "key": "national-disability-insurance-scheme-act-2013",
+    "title": "National Disability Insurance Scheme Act 2013",
+    "version_id": "C2026C00517",
+    "version_date": "2026-12-01",
+    "status": "inForce",
+    "status_as_at": "2026-12-16",
+    "format": "epub",
+    "url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+  },
+  "extraction": {
+    "segmenter_version": 5,
+    "candidate_provisions": 374,
+    "identity_scheme": "epub-spine-path-heading-ancestry-label-occurrence;pdf-source-line-label-source-hash",
+    "pdf_page_section_markers_stop_prior_provision_blocks": true,
+    "pdf_wrapped_toc_leaders_excluded": true,
+    "pdf_endnotes_stop_prior_provision_blocks": true,
+    "epub_endnotes_stop_prior_provision_blocks": true,
+    "source_text_saved": false
+  },
+  "model": "qwen3:8b",
+  "settings": {
+    "temperature": 0,
+    "context_tokens": 8192,
+    "excerpt_char_limit": 3000,
+    "prompt_version": "statute-excerpt-json-v1",
+    "keep_alive": "-1"
+  },
+  "proposal_runs": [
+    {
+      "provision": "75",
+      "title": "Definition of parental responsibility",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "version_id": "C2026C00517",
+      "source_url": "https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub",
+      "source_sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def",
+      "excerpt_sha256": "29ab6c2b37846dbc991c583bb5f814b256315d1b1c1d15fe0df568f77a91b792",
+      "excerpt_chars": 1952,
+      "source_section_chars": 1952,
+      "excerpt_truncated": false,
+      "extraction_location": "OEBPS/document_1/document_1.html",
+      "provision_key": "v3:15ef8b3f113d8ef12eb99e0638052ae2502f4fcf3d76c9531183de2aa090d390",
+      "locator": "Chapter 4 — Administration / Part 4 — Children / section 75 Definition of parental responsibility",
+      "identity_quality": "epub-spine-path-and-heading-ancestry",
+      "source_transport": "verified-local-cache",
+      "attempt_number": 1,
+      "elapsed_ms": 2657.87,
+      "load_duration_ns": 136682724,
+      "total_duration_ns": 2657258827,
+      "prompt_tokens": 747,
+      "prompt_cached_tokens": null,
+      "prompt_eval_duration_ns": 154720000,
+      "generated_tokens": 247,
+      "eval_duration_ns": 2245245000,
+      "done_reason": "stop",
+      "response_json_valid": true,
+      "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75\"],\n  \"conditions\": [\"Parental responsibility is defined for the purposes of the Act\", \"Parental responsibility may be determined by a parenting order under the Family Law Act 1975\"],\n  \"consequence\": [\"Persons with guardianship under Commonwealth, State, or Territory law have parental responsibility unless the CEO determines otherwise\"],\n  \"exceptions_or_limits\": [\"CEO may determine if more than one person has parental responsibility\", \"Minister or head of Department must agree to CEO determinations if they have guardianship\"],\n  \"unresolved_terms\": [\"'Parenting order' refers to the meaning under the Family Law Act 1975\", \" 'Guardianship' is defined by Commonwealth, State, or Territory law\"],\n  \"lean_model_sketch\": \"Section 75 defines parental responsibility for NDIS, linking it to parent status, parenting orders, and guardianship. It allows CEO discretion to override, but with ministerial agreement required for certain guardianship cases.\"\n}",
+      "response_attempts": [
+        {
+          "prompt_variant": "primary",
+          "elapsed_ms": 2657.87,
+          "prompt_tokens": 747,
+          "prompt_cached_tokens": null,
+          "prompt_eval_duration_ns": 154720000,
+          "generated_tokens": 247,
+          "eval_duration_ns": 2245245000,
+          "load_duration_ns": 136682724,
+          "total_duration_ns": 2657258827,
+          "done_reason": "stop",
+          "response_json_valid": true,
+          "response": "{\n  \"citation\": [\"National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 4 — Children / section 75\"],\n  \"conditions\": [\"Parental responsibility is defined for the purposes of the Act\", \"Parental responsibility may be determined by a parenting order under the Family Law Act 1975\"],\n  \"consequence\": [\"Persons with guardianship under Commonwealth, State, or Territory law have parental responsibility unless the CEO determines otherwise\"],\n  \"exceptions_or_limits\": [\"CEO may determine if more than one person has parental responsibility\", \"Minister or head of Department must agree to CEO determinations if they have guardianship\"],\n  \"unresolved_terms\": [\"'Parenting order' refers to the meaning under the Family Law Act 1975\", \" 'Guardianship' is defined by Commonwealth, State, or Territory law\"],\n  \"lean_model_sketch\": \"Section 75 defines parental responsibility for NDIS, linking it to parent status, parenting orders, and guardianship. It allows CEO discretion to override, but with ministerial agreement required for certain guardianship cases.\"\n}"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "selected_provisions": 1,
+    "candidate_provisions_total": 374,
+    "completed_provisions": 1,
+    "proposal_attempts": 1,
+    "valid_json_responses": 1,
+    "invalid_json_responses": 0,
+    "token_counted_runs": 1,
+    "timing_counted_runs": 1,
+    "prompt_tokens_total": 747,
+    "prompt_cache_counted_runs": 0,
+    "prompt_cached_tokens_total": 0,
+    "prompt_cache_hit_ratio": null,
+    "generated_tokens_total": 247,
+    "prompt_eval_duration_ns_total": 154720000,
+    "eval_duration_ns_total": 2245245000,
+    "model_elapsed_ms_total": 2657.87,
+    "wall_elapsed_ms": 2657.97,
+    "wall_elapsed_ms_total": 2657.97
+  },
+  "limitations": [
+    "A proposal is not a machine-checked legal interpretation.",
+    "The PDF and EPUB segmenters produce heading candidates; this run does not prove complete section coverage.",
+    "The saved report contains no source excerpt text."
+  ]
+}

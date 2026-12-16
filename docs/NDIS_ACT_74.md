@@ -51,9 +51,11 @@ in subsections (1)–(7):
   considerations.
 
 The scope predicate does not encode the contents of the NDIS Rules. The
-new-framework-plan status, parental responsibility, CEO satisfaction,
-prescribed matters, and section 46 acquittal facts remain inputs rather than
-conclusions of this model.
+section 74 formulas take parental-responsibility status as an input; the
+separate section 75 model supplies parent and guardian routes in the composed
+Lean witness. New-framework-plan status, CEO satisfaction, prescribed matters,
+and section 46 acquittal facts remain inputs rather than conclusions of this
+model. See [`NDIS_ACT_75.md`](NDIS_ACT_75.md).
 
 ## Local-model proposal
 

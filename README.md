@@ -143,6 +143,8 @@ submissions, and deemed-decision rule are documented in
 Section 74's child representation, plan-management request and exception
 routes, risk limits, and child-capacity determination are documented in
 [`docs/NDIS_ACT_74.md`](docs/NDIS_ACT_74.md).
+Section 75's parental-responsibility definition and CEO determination routes
+are documented in [`docs/NDIS_ACT_75.md`](docs/NDIS_ACT_75.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)

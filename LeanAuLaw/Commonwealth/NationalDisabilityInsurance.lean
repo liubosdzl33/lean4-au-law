@@ -1980,6 +1980,71 @@ theorem section_74_child_representation_and_plan_management_routes :
         false false = true := by
   decide
 
+theorem section_75_parental_responsibility_routes_compose_with_section_74 :
+    ndis_act_s75_subsection_1_parent_and_parenting_order_routes
+      true true false false false false = true ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes
+        true false false false false false = false ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes
+        false false true true false false = true ∧
+      ndis_act_s75_subsection_1_parent_and_parenting_order_routes
+        false false true false false false = false ∧
+      ndis_act_s75_subsection_2_guardianship_default_and_replacement
+        true false = true ∧
+      ndis_act_s75_subsection_2_guardianship_default_and_replacement
+        true true = false ∧
+      ndis_act_s75_subsection_2_guardianship_default_and_replacement
+        false false = false ∧
+      ndis_act_s75_subsection_2_replacement_person_eligibility
+        true true true = true ∧
+      ndis_act_s75_subsection_2_replacement_person_eligibility
+        true false true = false ∧
+      ndis_act_s75_subsection_3_multiple_person_determination_gate
+        true true true = true ∧
+      ndis_act_s75_subsection_3_multiple_person_determination_gate
+        true false true = false ∧
+      ndis_act_s75_subsection_3a_state_guardian_written_agreement
+        true false false = true ∧
+      ndis_act_s75_subsection_3a_state_guardian_written_agreement
+        true true false = false ∧
+      ndis_act_s75_subsection_3a_state_guardian_written_agreement
+        true true true = true ∧
+      ndis_act_s75_subsection_4_rules_determination_criteria_scope
+        true true false false = true ∧
+      ndis_act_s75_subsection_4_rules_determination_criteria_scope
+        true false false false = false ∧
+      ndis_act_s75_subsection_4_rules_determination_criteria_scope
+        false false false false = true ∧
+      ndis_act_s75_subsection_5_written_determination_requirement
+        true false = false ∧
+      ndis_act_s75_subsection_5_written_determination_requirement
+        true true = true ∧
+      ndis_act_s75_subsection_6_determination_not_legislative_instrument
+        true true = false ∧
+      ndis_act_s75_subsection_6_determination_not_legislative_instrument
+        false true = true ∧
+      ndis_act_s74_subsection_1_child_actor_authority
+        true
+        (ndis_act_s75_subsection_1_parent_and_parenting_order_routes
+          true true false false false false)
+        false false = true ∧
+      ndis_act_s74_subsection_1_child_actor_authority
+        true
+        (ndis_act_s75_subsection_2_guardianship_default_and_replacement
+          true false)
+        false false = true ∧
+      ndis_act_section_48_subsection_2_initiative_or_valid_request_route
+        false true false false true
+        (ndis_act_s74_subsection_2_child_plan_management_request_routes
+          true true
+          (ndis_act_s74_subsection_1_child_actor_authority
+            true
+            (ndis_act_s75_subsection_1_parent_and_parenting_order_routes
+              true true false false false false)
+            false false)
+          true false false) = true := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

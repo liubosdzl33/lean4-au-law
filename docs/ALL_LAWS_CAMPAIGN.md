@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 15:35 AEDT
+## Live status: 16 December 2026; runtime sampled at 15:43 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,27 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 15:38 AEDT, section 75 added eight predicates over 116 assignments for
+parent and parenting-order qualification, guardianship defaults and CEO
+replacement, selections from multiple subsection (1) persons, the
+State/Territory guardian-agreement condition, Rules purpose, written
+determinations, and instrument status. The full 1,952-character source
+matches C2026C00517. Its complete-text Qwen3 8B proposal used 747 prompt and
+247 generated tokens in 2.658 seconds, including 0.137 seconds of reported
+model-load time. The proposal omitted the parenting-order alternatives,
+replacement-person limits, and determination form and status. Source review
+restored those conditions. The generator rebuilt 1,092 records across 302
+title-section pairs. The 38-job Lean build passed; the axiom audit checked
+11,687 public theorem declarations without `sorry`, `native_decide`, or
+unapproved project axioms. The generator checks 1,018 Boolean tables over
+102,270 assignments: 1,017 Lean tables cover 69,502 rows; the 32,768-row
+Migration Act section 46 table remains Python-enumerated. A composed witness
+connects section 75 parent and guardian status through sections 74 and 48.
+Selected cases found no contradiction. At 15:43 Qwen3 8B remained resident at
+100% GPU placement; the RTX 3080 showed 4% utilization and 7,504 MiB of
+10,240 MiB in use. Luna usage was unavailable. See
+[`NDIS_ACT_75.md`](NDIS_ACT_75.md).
 
 At 15:16 AEDT, section 74 added 14 predicates over 332 assignments for
 children's statutory representatives, the conditional State/Territory

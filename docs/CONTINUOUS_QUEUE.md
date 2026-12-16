@@ -1,6 +1,6 @@
 # Continuous local proposal queue
 
-**Snapshot:** 16 December 2026, 15:35 AEDT. The persistent queue uses one
+**Snapshot:** 16 December 2026, 15:43 AEDT. The persistent queue uses one
 installed local model, Qwen3 8B, for hash-pinned provision drafts. It is an
 intake and proposal worker; it does not approve legal interpretations or mark
 law as formally verified.
@@ -21,13 +21,17 @@ and watching for new manifests; at 14:15 Qwen3 8B was resident on the RTX 3080
 context, keep-alive forever). These are proposal drafts, not source review or
 Lean coverage.
 
-At 15:35 the service was active with zero restarts and exit status 0. Qwen3
+At 15:43 the service was active with zero restarts and exit status 0. Qwen3
 8B remained resident indefinitely at 100% GPU placement; the RTX 3080 showed
-0% utilization and 7,504 MiB of 10,240 MiB in use. A separate full-text
-section 74 proposal used 1,517 prompt and 209 generated tokens in 2.469
-seconds, with 0.135 seconds of reported model-load time. Cached-token counts
-were unavailable. This was a direct source-review run, not a queued job; the
-25 completed queue jobs remain unchanged.
+4% utilization and 7,504 MiB of 10,240 MiB in use. A separate full-text
+section 75 proposal used 747 prompt and 247 generated tokens in 2.658 seconds,
+with 0.137 seconds of reported model-load time. Cached-token counts were
+unavailable. This was a direct source-review run, not a queued job; the 25
+completed queue jobs remain unchanged.
+
+At 15:35, the previous live check found the service active with zero restarts
+and exit status 0. The section 74 proposal was another direct source-review
+run, separate from the queue.
 
 At 15:26, the previous live check also found the service active with zero
 restarts and exit status 0, and Qwen3 resident at 100% GPU placement.

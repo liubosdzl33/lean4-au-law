@@ -1,0 +1,12 @@
+{
+  "observed_at_utc": "2026-12-16T06:23:06Z",
+  "source": "Codex app get_usage_limits",
+  "scope": "shared account Codex usage",
+  "window_minutes": 10080,
+  "used_percent": 35,
+  "remaining_percent": 65,
+  "resets_at_unix_seconds": 1797890549,
+  "model_slug": null,
+  "luna_usage": null,
+  "notes": "The app returned an account-wide window without a model slug. No Luna run was measured. This observation cannot establish per-run or per-model token usage."
+}

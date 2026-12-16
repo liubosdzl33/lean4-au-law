@@ -160,6 +160,10 @@ and nominee deadline outcomes are documented in
 [`docs/NDIS_ACT_82.md`](docs/NDIS_ACT_82.md).
 Section 83's notice and independent reporting duties are in
 [`docs/NDIS_ACT_83.md`](docs/NDIS_ACT_83.md).
+Sections 87–89 cover nominee appointments and mandatory cancellation in
+[the section review](docs/NDIS_ACT_87_89.md). Sections 90–92 cover discretionary
+cancellation, suspension and replacement in
+[the section review](docs/NDIS_ACT_90_92.md).
 Section 76 covers duties to children in [the section review](docs/NDIS_ACT_76.md).
 Sections 84–86 cover disposal statements, accompaniment and appointment in
 [`docs/NDIS_ACT_84_86.md`](docs/NDIS_ACT_84_86.md).

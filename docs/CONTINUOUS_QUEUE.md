@@ -49,6 +49,13 @@ public theorems. The worker remained active with zero restarts and exit status
 showed 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage remains
 unavailable.
 
+At 17:26, the full-text proposals for sections 87–92 used the resident
+Qwen3 8B model. The build passed and the axiom audit checked 12,683 public
+theorems. The passage verifier checked 160 rule links across 138 passages.
+A shared Codex account usage window showed 35% used at 06:23 UTC.
+The app supplied no model identifier, so this reading cannot measure Luna
+usage. See [the observation](../reports/codex_usage_observation_20261216.json).
+
 At 17:14, section 76 used 567 prompt and 195 generated tokens in
 2.066 seconds. The build passed and the axiom audit checked 12,301
 public theorems. Passage checks now cover 122 rule links across

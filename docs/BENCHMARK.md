@@ -130,6 +130,28 @@ The machine-checked results and GGA counterexample are in
 and generated GGA Lean candidates are in
 [`reports/gga_lean_proposals.json`](../reports/gga_lean_proposals.json).
 
+## Ten-source evidence audit
+
+The [evidence report](../reports/ten_source_evidence.json) joins each sampled
+source to its local model attempts, source pin, structural counts, and related
+reviewed rules. It records the Lean build and axiom audit results. The source
+checks use cached files and recheck their hashes and sample excerpts. The
+reported reference counts are structural candidates across each document.
+They do not establish that a model extracted every reference correctly.
+
+Only the Income Tax Assessment Act sample has a reviewed rule with the same
+excerpt hash. The Governor-General Act and section 15AA of the Acts
+Interpretation Act also have separate Lean pilot theorems. Related rules and
+matching text hashes do not prove that a model's response is legally correct.
+The other samples still need a direct comparison of the proposed claims with
+the source and their Lean statements. Luna runs and usage readings remain absent.
+
+Reproduce the audit with the pinned source files cached locally.
+
+```sh
+python3 tools/audit_benchmark_evidence.py --verify-sources --verify-build
+```
+
 ## Luna and estimate limits
 
 The current local benchmark contains one Qwen3 8B proposal sample from each of
@@ -149,6 +171,11 @@ Google sign-in page. There are no before or after readings, reset details, or
 Luna token totals in this report, and no allowance or cost is inferred. To
 finish that comparison, record the visible Usage values before and after the
 same run.
+
+The Codex app usage tool returned a shared account window at 06:23 UTC on
+16 December. It showed 35% used over 10,080 minutes and no model identifier.
+The [observation](../reports/codex_usage_observation_20261216.json) records
+the reset timestamp. It cannot attribute usage to Luna or to this benchmark.
 
 The measured structural source pass took 13.83 seconds across ten documents;
 one-provision Qwen3 8B proposals took 20.31 seconds total, plus the source

@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 17:14 AEDT, after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–86
+**Prepared:** 16 December 2026 at 17:26 AEDT, after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–92
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,152 source-reviewed
-Commonwealth rule records across 313 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,190 source-reviewed
+Commonwealth rule records across 319 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,074 Boolean truth tables. Lean's kernel checks 1,073
-exhaustive tables over 70,554 rows. The 15-input Migration Act section 46
+The generator checks 1,110 Boolean truth tables. Lean's kernel checks 1,109
+exhaustive tables over 71,038 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 103,322 assignments. Each table has at least one
+Together the tables cover 103,806 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -314,6 +314,22 @@ inside the encoded predicates. The underlying legal/factual classifications
 remain inputs, so this is not a law-wide consistency result. The 38-job build
 passed and the axiom audit checked 11,859 public theorem declarations. See
 [`NDIS_ACT_80.md`](../docs/NDIS_ACT_80.md).
+
+Sections 87–92 add 36 predicates over 484 assignments and two time
+constants. The composed section 86 and 87 models reject appointment
+without written consent. Section 88 requires consideration of ability to
+comply with section 80. Copy delivery is checked separately.
+Sections 89 and 90 distinguish mandatory cancellation for an appointment
+made at the participant's request from discretionary cancellation for an
+appointment made on the CEO's initiative. Lean proves the two request
+routes cannot overlap when those origins are exclusive. If both origins
+are asserted, both encoded routes can apply. The text and facts require
+further interpretation in that case. Section 91 separates timely statements
+from the mandatory cancellation route after the statement period.
+Section 92 removes the effect of a suspended appointment.
+The build passed and the axiom audit checked 12,683 public theorem
+declarations. See [sections 87–89](../docs/NDIS_ACT_87_89.md) and
+[sections 90–92](../docs/NDIS_ACT_90_92.md).
 
 Section 76 adds four predicates over 48 assignments. Its duty to ascertain
 the child's wishes and act in their best interests is distinct from the

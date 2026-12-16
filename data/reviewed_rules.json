@@ -55031,6 +55031,1358 @@
         ]
       },
       "review_note": "The Rules may prescribe other duties for a person who may act in relation to a child because of s 74. Supporting the child’s own decisions and giving appropriate weight to views are examples."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "87",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 87 Appointment of correspondence nominee",
+      "provision_key": "v3:39e27dd4e92396495dae8924957291b1fdc5f84f88eb8cbc545e3e58b611c1c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s87_subsection_1_appointment_authority",
+      "boolean_inputs": [
+        "actor_is_ceo",
+        "appointment_in_writing",
+        "appointee_is_person",
+        "appointment_for_participant",
+        "section_88_requirements_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actor_is_ceo"
+          },
+          {
+            "var": "appointment_in_writing"
+          },
+          {
+            "var": "appointee_is_person"
+          },
+          {
+            "var": "appointment_for_participant"
+          },
+          {
+            "var": "section_88_requirements_satisfied"
+          }
+        ]
+      },
+      "review_note": "The CEO may appoint a correspondence nominee in writing for a participant, subject to section 88."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "87",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 87 Appointment of correspondence nominee",
+      "provision_key": "v3:39e27dd4e92396495dae8924957291b1fdc5f84f88eb8cbc545e3e58b611c1c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s87_subsection_2_appointment_route",
+      "boolean_inputs": [
+        "appointment_at_participant_request",
+        "appointment_on_ceo_initiative"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "appointment_at_participant_request"
+          },
+          {
+            "var": "appointment_on_ceo_initiative"
+          }
+        ]
+      },
+      "review_note": "Appointment may be at the participant’s request or on the CEO’s initiative."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "87",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 87 Appointment of correspondence nominee",
+      "provision_key": "v3:39e27dd4e92396495dae8924957291b1fdc5f84f88eb8cbc545e3e58b611c1c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s87_subsection_3_term_scope",
+      "boolean_inputs": [
+        "appointment_has_specified_term",
+        "time_within_specified_term"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_has_specified_term"
+            }
+          },
+          {
+            "var": "time_within_specified_term"
+          }
+        ]
+      },
+      "review_note": "A specified term limits the period of effect when the appointment provides one."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "87",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 87 Appointment of correspondence nominee",
+      "provision_key": "v3:39e27dd4e92396495dae8924957291b1fdc5f84f88eb8cbc545e3e58b611c1c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s87_subsection_4_term_methods",
+      "boolean_inputs": [
+        "term_specified_by_period_expiry",
+        "term_specified_by_event_occurrence",
+        "term_specified_by_other_manner"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "term_specified_by_period_expiry"
+          },
+          {
+            "var": "term_specified_by_event_occurrence"
+          },
+          {
+            "var": "term_specified_by_other_manner"
+          }
+        ]
+      },
+      "review_note": "Period expiry and event occurrence are examples of ways to specify a term. Other methods remain possible."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "88",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments",
+      "provision_key": "v3:1f995955fc315985aaa6c18263c11c2c0e0bf03514791d0ce45aaa75399df75d",
+      "extractor_version": 5,
+      "excerpt_sha256": "14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s88_subsection_1_dual_appointment",
+      "boolean_inputs": [
+        "appointment_otherwise_permitted",
+        "same_person_plan_and_correspondence_nominee_for_same_participant",
+        "dual_appointment_permitted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "appointment_otherwise_permitted"
+                },
+                {
+                  "var": "same_person_plan_and_correspondence_nominee_for_same_participant"
+                }
+              ]
+            }
+          },
+          {
+            "var": "dual_appointment_permitted"
+          }
+        ]
+      },
+      "review_note": "The same person may hold both appointments for the same participant when the other requirements are met."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "88",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments",
+      "provision_key": "v3:1f995955fc315985aaa6c18263c11c2c0e0bf03514791d0ce45aaa75399df75d",
+      "extractor_version": 5,
+      "excerpt_sha256": "14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s88_subsection_2_consent_and_wishes",
+      "boolean_inputs": [
+        "appointment_under_s86_or_s87",
+        "appointee_written_consent",
+        "participant_has_wishes",
+        "participant_wishes_considered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_under_s86_or_s87"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "appointee_written_consent"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "participant_has_wishes"
+                    }
+                  },
+                  {
+                    "var": "participant_wishes_considered"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Appointment under section 86 or 87 requires the appointee’s written consent and consideration of the participant’s wishes if any."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "88",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments",
+      "provision_key": "v3:1f995955fc315985aaa6c18263c11c2c0e0bf03514791d0ce45aaa75399df75d",
+      "extractor_version": 5,
+      "excerpt_sha256": "14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s88_subsection_3_consider_ability",
+      "boolean_inputs": [
+        "appointment_under_s86_or_s87",
+        "ability_to_comply_with_s80_considered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_under_s86_or_s87"
+            }
+          },
+          {
+            "var": "ability_to_comply_with_s80_considered"
+          }
+        ]
+      },
+      "review_note": "The CEO must consider whether the person can comply with section 80. The provision does not require a positive finding in this predicate."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "88",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments",
+      "provision_key": "v3:1f995955fc315985aaa6c18263c11c2c0e0bf03514791d0ce45aaa75399df75d",
+      "extractor_version": 5,
+      "excerpt_sha256": "14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s88_subsection_4_relevant_guardians_considered",
+      "boolean_inputs": [
+        "appointment_under_s86_or_s87",
+        "whether_guardian_under_relevant_law_considered",
+        "whether_relevant_appointed_decision_maker_under_law_considered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_under_s86_or_s87"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "whether_guardian_under_relevant_law_considered"
+              },
+              {
+                "var": "whether_relevant_appointed_decision_maker_under_law_considered"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The CEO must have regard to whether a guardian or a relevant appointed decision maker exists under Commonwealth, State or Territory law. The existence of either is not itself a requirement."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "88",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments",
+      "provision_key": "v3:1f995955fc315985aaa6c18263c11c2c0e0bf03514791d0ce45aaa75399df75d",
+      "extractor_version": 5,
+      "excerpt_sha256": "14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s88_subsection_5_appointment_copies",
+      "boolean_inputs": [
+        "appointment_under_s86_or_s87",
+        "copy_given_to_nominee",
+        "copy_given_to_participant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_under_s86_or_s87"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "copy_given_to_nominee"
+              },
+              {
+                "var": "copy_given_to_participant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The CEO must cause a copy of the appointment to be given to both the nominee and participant."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "88",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments",
+      "provision_key": "v3:1f995955fc315985aaa6c18263c11c2c0e0bf03514791d0ce45aaa75399df75d",
+      "extractor_version": 5,
+      "excerpt_sha256": "14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s88_subsection_6_prescribed_exclusion",
+      "boolean_inputs": [
+        "appointment_under_s86_or_s87",
+        "person_prohibited_by_prescribed_rules",
+        "appointment_made"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "appointment_under_s86_or_s87"
+                },
+                {
+                  "var": "person_prohibited_by_prescribed_rules"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "var": "appointment_made"
+            }
+          }
+        ]
+      },
+      "review_note": "Rules may prescribe persons who must not be appointed. The predicate applies the prohibition when such a person is identified."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "88",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments",
+      "provision_key": "v3:1f995955fc315985aaa6c18263c11c2c0e0bf03514791d0ce45aaa75399df75d",
+      "extractor_version": 5,
+      "excerpt_sha256": "14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s88_subsection_6_prescribed_criteria_and_matters",
+      "boolean_inputs": [
+        "appointment_under_s86_or_s87",
+        "rules_prescribe_criteria_to_apply",
+        "criteria_applied",
+        "rules_prescribe_matters_to_consider",
+        "prescribed_matters_considered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_under_s86_or_s87"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "rules_prescribe_criteria_to_apply"
+                    }
+                  },
+                  {
+                    "var": "criteria_applied"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "rules_prescribe_matters_to_consider"
+                    }
+                  },
+                  {
+                    "var": "prescribed_matters_considered"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "When Rules prescribe criteria or matters for appointment consideration, the CEO must apply the criteria or have regard to the matters as specified."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "89",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees",
+      "provision_key": "v3:5f034ecfe122c59cd2c295237312eee5804a46ed851401f8ca0770612e7e1573",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s89_subsection_1_participant_cancellation_trigger",
+      "boolean_inputs": [
+        "nominee_appointed_under_s86_or_s87_at_participant_request",
+        "participant_requests_cancellation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominee_appointed_under_s86_or_s87_at_participant_request"
+          },
+          {
+            "var": "participant_requests_cancellation"
+          }
+        ]
+      },
+      "review_note": "The participant-request cancellation route applies to an appointment made at the participant’s request when the participant requests cancellation."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "89",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees",
+      "provision_key": "v3:5f034ecfe122c59cd2c295237312eee5804a46ed851401f8ca0770612e7e1573",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s89_subsection_2_oral_request_record",
+      "boolean_inputs": [
+        "request_under_s89_paragraph_1b",
+        "request_in_writing",
+        "ceo_makes_written_record"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "request_under_s89_paragraph_1b"
+                },
+                {
+                  "not": {
+                    "var": "request_in_writing"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "var": "ceo_makes_written_record"
+          }
+        ]
+      },
+      "review_note": "A participant’s request under paragraph 89(1)(b) may be oral. The CEO must make a written record of such a request."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "89",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees",
+      "provision_key": "v3:5f034ecfe122c59cd2c295237312eee5804a46ed851401f8ca0770612e7e1573",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s89_subsection_3_nominee_cancellation_trigger",
+      "boolean_inputs": [
+        "nominee_appointed_under_s86_or_s87",
+        "nominee_informs_ceo_in_writing_no_longer_wishes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominee_appointed_under_s86_or_s87"
+          },
+          {
+            "var": "nominee_informs_ceo_in_writing_no_longer_wishes"
+          }
+        ]
+      },
+      "review_note": "The nominee route applies when an appointed nominee informs the CEO in writing that they no longer wish to be a nominee under that appointment."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "89",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees",
+      "provision_key": "v3:5f034ecfe122c59cd2c295237312eee5804a46ed851401f8ca0770612e7e1573",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s89_subsections_1_3_cancellation_compliance",
+      "boolean_inputs": [
+        "cancellation_required_under_s89",
+        "cancelled_by_written_instrument",
+        "rules_prescribe_period",
+        "cancelled_within_prescribed_period",
+        "cancelled_as_soon_as_reasonably_practicable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "cancellation_required_under_s89"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "cancelled_by_written_instrument"
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "var": "rules_prescribe_period"
+                      },
+                      {
+                        "var": "cancelled_within_prescribed_period"
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "rules_prescribe_period"
+                        }
+                      },
+                      {
+                        "var": "cancelled_as_soon_as_reasonably_practicable"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For either cancellation route the CEO must use a written instrument within the prescribed period, or as soon as reasonably practicable if no such Rules exist."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "89",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees",
+      "provision_key": "v3:5f034ecfe122c59cd2c295237312eee5804a46ed851401f8ca0770612e7e1573",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s89_subsection_4_cancellation_copies",
+      "boolean_inputs": [
+        "appointment_cancelled_under_s89",
+        "copy_given_to_former_nominee",
+        "copy_given_to_participant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_cancelled_under_s89"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "copy_given_to_former_nominee"
+              },
+              {
+                "var": "copy_given_to_participant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The CEO must give both the person and participant a copy of the cancellation instrument."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_1_participant_cancellation_power",
+      "boolean_inputs": [
+        "appointed_under_s86_or_s87_on_ceo_initiative",
+        "participant_requests_cancellation",
+        "ceo_cancels_by_written_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointed_under_s86_or_s87_on_ceo_initiative"
+          },
+          {
+            "var": "participant_requests_cancellation"
+          },
+          {
+            "var": "ceo_cancels_by_written_instrument"
+          }
+        ]
+      },
+      "review_note": "The CEO may cancel by written instrument following a participant request for a nominee appointed on the CEO’s initiative."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_2_oral_request_record",
+      "boolean_inputs": [
+        "request_under_s90_paragraph_1b",
+        "request_in_writing",
+        "ceo_makes_written_record"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "request_under_s90_paragraph_1b"
+                },
+                {
+                  "not": {
+                    "var": "request_in_writing"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "var": "ceo_makes_written_record"
+          }
+        ]
+      },
+      "review_note": "An oral request under paragraph (1)(b) must be recorded in writing by the CEO."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_3_decision_period",
+      "boolean_inputs": [
+        "request_under_s90_paragraph_1b",
+        "rules_prescribe_decision_days",
+        "decided_within_prescribed_days",
+        "decided_within_14_days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "request_under_s90_paragraph_1b"
+            }
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "rules_prescribe_decision_days"
+                  },
+                  {
+                    "var": "decided_within_prescribed_days"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "rules_prescribe_decision_days"
+                    }
+                  },
+                  {
+                    "var": "decided_within_14_days"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The CEO must decide whether to cancel within the prescribed number of days after receipt, or 14 days if no number is prescribed."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_3_refusal_notice",
+      "boolean_inputs": [
+        "request_under_s90_paragraph_1b",
+        "ceo_decides_not_to_cancel",
+        "written_notice_to_person",
+        "written_notice_to_participant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "request_under_s90_paragraph_1b"
+                },
+                {
+                  "var": "ceo_decides_not_to_cancel"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "written_notice_to_person"
+              },
+              {
+                "var": "written_notice_to_participant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "If the CEO decides not to cancel on the request, both the person and participant must receive written notice."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_3a_lost_guardianship_cancellation",
+      "boolean_inputs": [
+        "person_is_nominee",
+        "had_guardianship_when_appointed",
+        "no_longer_has_guardianship",
+        "had_relevant_appointed_decision_role_when_appointed",
+        "no_longer_holds_that_appointment",
+        "ceo_cancels_by_written_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_nominee"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "had_guardianship_when_appointed"
+                  },
+                  {
+                    "var": "no_longer_has_guardianship"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "had_relevant_appointed_decision_role_when_appointed"
+                  },
+                  {
+                    "var": "no_longer_holds_that_appointment"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "ceo_cancels_by_written_instrument"
+          }
+        ]
+      },
+      "review_note": "Cancellation by written instrument is available when the nominee loses the corresponding guardianship or relevant appointment held at appointment."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_4_response_based_action",
+      "boolean_inputs": [
+        "notice_under_s83_1_given",
+        "nominee_reports_event_or_likely_event_in_response",
+        "ceo_satisfied_appropriate_having_regard_to_response",
+        "ceo_suspends_or_cancels_by_written_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_under_s83_1_given"
+          },
+          {
+            "var": "nominee_reports_event_or_likely_event_in_response"
+          },
+          {
+            "var": "ceo_satisfied_appropriate_having_regard_to_response"
+          },
+          {
+            "var": "ceo_suspends_or_cancels_by_written_instrument"
+          }
+        ]
+      },
+      "review_note": "The CEO may suspend or cancel one or more appointments by written instrument after an s 83(1) response and the required satisfaction."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_4a_report_based_action",
+      "boolean_inputs": [
+        "nominee_reports_event_or_likely_event_under_s83_3a",
+        "ceo_satisfied_appropriate_having_regard_to_information",
+        "ceo_suspends_or_cancels_by_written_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominee_reports_event_or_likely_event_under_s83_3a"
+          },
+          {
+            "var": "ceo_satisfied_appropriate_having_regard_to_information"
+          },
+          {
+            "var": "ceo_suspends_or_cancels_by_written_instrument"
+          }
+        ]
+      },
+      "review_note": "An independent s 83(3A) report can support suspension or cancellation by written instrument when the CEO is satisfied it is appropriate."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_5_notice_noncompliance_action",
+      "boolean_inputs": [
+        "notice_under_s83_1_or_s84_1_given",
+        "nominee_fails_to_comply_with_notice_requirement",
+        "ceo_suspends_or_cancels_by_written_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_under_s83_1_or_s84_1_given"
+          },
+          {
+            "var": "nominee_fails_to_comply_with_notice_requirement"
+          },
+          {
+            "var": "ceo_suspends_or_cancels_by_written_instrument"
+          }
+        ]
+      },
+      "review_note": "The CEO may suspend or cancel by written instrument for noncompliance with a requirement in an s 83(1) or 84(1) notice."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_5a_reporting_noncompliance_action",
+      "boolean_inputs": [
+        "nominee_required_to_report_under_s83_3a",
+        "nominee_fails_to_comply_with_reporting_requirement",
+        "ceo_suspends_or_cancels_by_written_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nominee_required_to_report_under_s83_3a"
+          },
+          {
+            "var": "nominee_fails_to_comply_with_reporting_requirement"
+          },
+          {
+            "var": "ceo_suspends_or_cancels_by_written_instrument"
+          }
+        ]
+      },
+      "review_note": "The CEO may suspend or cancel by written instrument for failure to comply with the independent s 83(3A) reporting duty."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s90_subsection_6_instrument_copies",
+      "boolean_inputs": [
+        "appointment_cancelled_or_suspended_under_s90",
+        "copy_given_to_person",
+        "copy_given_to_participant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_cancelled_or_suspended_under_s90"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "copy_given_to_person"
+              },
+              {
+                "var": "copy_given_to_participant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The CEO must give both the person and participant a copy of the instrument."
+    },
+    {
+      "id": "ndis_act_s90_default_decision_period_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "90",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees",
+      "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+      "extractor_version": 5,
+      "excerpt_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+      "reviewed_on": "2026-12-16",
+      "value": 14,
+      "unit": "days",
+      "review_note": "Default period after receipt for the CEO to decide a request under paragraph 90(1)(b)."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "91",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+      "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s91_subsection_1_harm_suspension",
+      "boolean_inputs": [
+        "person_is_nominee",
+        "reasonable_grounds_to_believe_physical_harm_caused_or_likely",
+        "reasonable_grounds_to_believe_mental_harm_caused_or_likely",
+        "reasonable_grounds_to_believe_financial_harm_caused_or_likely",
+        "ceo_suspends_by_written_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_nominee"
+          },
+          {
+            "or": [
+              {
+                "var": "reasonable_grounds_to_believe_physical_harm_caused_or_likely"
+              },
+              {
+                "var": "reasonable_grounds_to_believe_mental_harm_caused_or_likely"
+              },
+              {
+                "var": "reasonable_grounds_to_believe_financial_harm_caused_or_likely"
+              }
+            ]
+          },
+          {
+            "var": "ceo_suspends_by_written_instrument"
+          }
+        ]
+      },
+      "review_note": "Suspension by written instrument is permitted on reasonable grounds of physical, mental or financial harm caused or likely to be caused to the participant."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "91",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+      "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s91_subsection_2_suspension_notice_and_copies",
+      "boolean_inputs": [
+        "suspended_under_s91_1",
+        "copy_given_to_person",
+        "copy_given_to_participant",
+        "written_notice_requests_reasons_from_person",
+        "notice_specifies_28_days_after_given"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "suspended_under_s91_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "copy_given_to_person"
+              },
+              {
+                "var": "copy_given_to_participant"
+              },
+              {
+                "var": "written_notice_requests_reasons_from_person"
+              },
+              {
+                "var": "notice_specifies_28_days_after_given"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Following suspension the CEO gives both copies and requests a statement of reasons by written notice within 28 days after notice is given."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "91",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+      "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s91_subsection_3_timely_statement_cancellation",
+      "boolean_inputs": [
+        "suspended_under_s91_1",
+        "statement_given_within_28_days",
+        "ceo_cancels_by_written_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suspended_under_s91_1"
+          },
+          {
+            "var": "statement_given_within_28_days"
+          },
+          {
+            "var": "ceo_cancels_by_written_instrument"
+          }
+        ]
+      },
+      "review_note": "A timely statement permits cancellation by written instrument after suspension."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "91",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+      "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s91_subsection_4_decision_timing",
+      "boolean_inputs": [
+        "timely_statement_received_under_s91_3",
+        "ceo_decides_as_soon_as_practicable_after_receipt"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "timely_statement_received_under_s91_3"
+            }
+          },
+          {
+            "var": "ceo_decides_as_soon_as_practicable_after_receipt"
+          }
+        ]
+      },
+      "review_note": "The CEO must decide whether to cancel as soon as practicable after receiving the timely statement."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "91",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+      "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s91_subsection_5_no_cancellation_effects",
+      "boolean_inputs": [
+        "ceo_decides_not_to_cancel_under_s91_3",
+        "suspension_ends",
+        "written_decision_notice_to_person",
+        "written_decision_notice_to_participant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ceo_decides_not_to_cancel_under_s91_3"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "suspension_ends"
+              },
+              {
+                "var": "written_decision_notice_to_person"
+              },
+              {
+                "var": "written_decision_notice_to_participant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "If the CEO decides not to cancel, the suspension ends and both parties must receive written notice of the decision."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "91",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+      "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s91_subsection_6_no_statement_cancellation",
+      "boolean_inputs": [
+        "suspended_under_s91_1",
+        "no_statement_within_28_days",
+        "cancelled_by_written_instrument",
+        "cancelled_as_soon_as_practicable_after_period"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "suspended_under_s91_1"
+                },
+                {
+                  "var": "no_statement_within_28_days"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "cancelled_by_written_instrument"
+              },
+              {
+                "var": "cancelled_as_soon_as_practicable_after_period"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Without a timely statement the CEO must cancel by written instrument as soon as practicable after the period ends."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "91",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+      "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s91_subsection_7_cancellation_copies",
+      "boolean_inputs": [
+        "appointment_cancelled_under_s91",
+        "copy_given_to_person",
+        "copy_given_to_participant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_cancelled_under_s91"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "copy_given_to_person"
+              },
+              {
+                "var": "copy_given_to_participant"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The CEO must give both the person and participant a copy of the cancellation instrument."
+    },
+    {
+      "id": "ndis_act_s91_statement_period_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "91",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm",
+      "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+      "reviewed_on": "2026-12-16",
+      "value": 28,
+      "unit": "days",
+      "review_note": "The statement period is 28 days after the written notice is given."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "92",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 92 Other matters relating to cancellation or suspension of appointment",
+      "provision_key": "v3:4e160ef8310160b8d20bf805349db711abc61c4ee4771a659d31005d96fa6898",
+      "extractor_version": 5,
+      "excerpt_sha256": "da3b8e09138bbdf0434a5b8a3ef69398be47f17185da062b1238cb8bde377766",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s92_subsection_1_rules_continue",
+      "boolean_inputs": [
+        "rules_under_s45b_7_apply_to_nominee",
+        "appointment_cancelled_under_s89_90_or_91",
+        "rules_continue_as_if_not_cancelled"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "rules_under_s45b_7_apply_to_nominee"
+                },
+                {
+                  "var": "appointment_cancelled_under_s89_90_or_91"
+                }
+              ]
+            }
+          },
+          {
+            "var": "rules_continue_as_if_not_cancelled"
+          }
+        ]
+      },
+      "review_note": "Rules under s 45B(7) continue to apply as if the appointment had not been cancelled under sections 89–91."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "92",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 92 Other matters relating to cancellation or suspension of appointment",
+      "provision_key": "v3:4e160ef8310160b8d20bf805349db711abc61c4ee4771a659d31005d96fa6898",
+      "extractor_version": 5,
+      "excerpt_sha256": "da3b8e09138bbdf0434a5b8a3ef69398be47f17185da062b1238cb8bde377766",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s92_subsection_2_suspension_no_effect",
+      "boolean_inputs": [
+        "appointment_suspended",
+        "appointment_has_effect_for_act"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appointment_suspended"
+            }
+          },
+          {
+            "not": {
+              "var": "appointment_has_effect_for_act"
+            }
+          }
+        ]
+      },
+      "review_note": "A suspended appointment has no effect for the purposes of the Act while suspended."
+    },
+    {
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "92",
+      "locator": "Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 92 Other matters relating to cancellation or suspension of appointment",
+      "provision_key": "v3:4e160ef8310160b8d20bf805349db711abc61c4ee4771a659d31005d96fa6898",
+      "extractor_version": 5,
+      "excerpt_sha256": "da3b8e09138bbdf0434a5b8a3ef69398be47f17185da062b1238cb8bde377766",
+      "reviewed_on": "2026-12-16",
+      "id": "ndis_act_s92_subsection_3_replacement_appointment",
+      "boolean_inputs": [
+        "appointment_suspended_under_s90_or_s91",
+        "replacement_appointed_under_s86_or_s87",
+        "replacement_period_specified_in_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointment_suspended_under_s90_or_s91"
+          },
+          {
+            "var": "replacement_appointed_under_s86_or_s87"
+          },
+          {
+            "var": "replacement_period_specified_in_instrument"
+          }
+        ]
+      },
+      "review_note": "During a suspension under section 90 or 91 the CEO may appoint another person under section 86 or 87 for a period specified in the instrument."
     }
   ]
 }

@@ -77,6 +77,22 @@ with zero restarts and exit status 0; Qwen3 8B remained resident at 100% GPU
 placement, with 0% utilization and 7,524 MiB of 10,240 MiB in use. Luna usage
 remains unavailable. See [`NDIS_ACT_80.md`](NDIS_ACT_80.md).
 
+At 17:26 AEDT, sections 87–92 added 36 predicates over 484 assignments
+and two time constants. Qwen3 8B produced complete proposals for all six
+sections. Source review separated the section 88 preappointment checks
+from copy delivery, the section 89 mandatory cancellation routes from
+section 90 discretionary actions, and the section 91 timely and missing
+statement branches. The composed section 86 and 87 checks reject missing
+written consent. The section 89 and 90 request routes do not overlap
+when appointment origins are distinct. If both origins are asserted the
+models can overlap, which requires interpretation of the appointment facts.
+The build passed and the axiom audit checked 12,683 public theorems.
+The ledger contains 1,190 records across 319 title-section pairs.
+The generator checked 1,110 Boolean tables over 103,806 assignments,
+including 71,038 rows in 1,109 Lean tables and 32,768 Python-enumerated
+rows. The passage verifier checked 160 rule links across 138 passages.
+See [sections 87–89](NDIS_ACT_87_89.md) and [sections 90–92](NDIS_ACT_90_92.md).
+
 At 17:14 AEDT, section 76 added four predicates over 48 assignments for
 the duty to ascertain a child's wishes and act in their best interests,
 the separate action and omission protections, and the power to prescribe

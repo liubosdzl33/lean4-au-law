@@ -2315,4 +2315,110 @@ theorem section_76_reasonable_belief_protections :
       ndis_act_s76_subsection_4_additional_duties true true true = true := by
   decide
 
+/-- Facts used to assess the preappointment requirements of section 88. -/
+structure Section88AppointmentFacts where
+  writtenConsent : Bool
+  participantHasWishes : Bool
+  wishesConsidered : Bool
+  abilityConsidered : Bool
+  guardianshipConsidered : Bool
+  decisionMakerConsidered : Bool
+  prohibited : Bool
+  criteriaPrescribed : Bool
+  criteriaApplied : Bool
+  mattersPrescribed : Bool
+  mattersConsidered : Bool
+
+/-- Copy delivery under subsection (5) is checked after appointment. -/
+def section88AppointmentRequirements (f : Section88AppointmentFacts) : Bool :=
+  ndis_act_s88_subsection_2_consent_and_wishes true f.writtenConsent
+      f.participantHasWishes f.wishesConsidered &&
+    ndis_act_s88_subsection_3_consider_ability true f.abilityConsidered &&
+    ndis_act_s88_subsection_4_relevant_guardians_considered true
+      f.guardianshipConsidered f.decisionMakerConsidered &&
+    ndis_act_s88_subsection_6_prescribed_exclusion true f.prohibited true &&
+    ndis_act_s88_subsection_6_prescribed_criteria_and_matters true
+      f.criteriaPrescribed f.criteriaApplied f.mattersPrescribed f.mattersConsidered
+
+theorem section_88_written_consent_blocks_both_appointments (f : Section88AppointmentFacts) :
+    ndis_act_s86_subsection_1_appointment_authority true true true true
+        (section88AppointmentRequirements { f with writtenConsent := false }) = false ∧
+      ndis_act_s87_subsection_1_appointment_authority true true true true
+        (section88AppointmentRequirements { f with writtenConsent := false }) = false := by
+  simp [section88AppointmentRequirements, ndis_act_s88_subsection_2_consent_and_wishes,
+    ndis_act_s86_subsection_1_appointment_authority, ndis_act_s87_subsection_1_appointment_authority]
+
+theorem section_88_and_89_appointment_and_cancellation_boundaries :
+    ndis_act_s88_subsection_1_dual_appointment true true true = true ∧
+      ndis_act_s88_subsection_2_consent_and_wishes true true false false = true ∧
+      ndis_act_s88_subsection_2_consent_and_wishes true true true false = false ∧
+      ndis_act_s88_subsection_3_consider_ability true false = false ∧
+      ndis_act_s88_subsection_4_relevant_guardians_considered true true false = false ∧
+      ndis_act_s88_subsection_5_appointment_copies true true false = false ∧
+      ndis_act_s88_subsection_6_prescribed_exclusion true true true = false ∧
+      ndis_act_s89_subsection_1_participant_cancellation_trigger false true = false ∧
+      ndis_act_s89_subsection_2_oral_request_record true false false = false ∧
+      ndis_act_s89_subsection_3_nominee_cancellation_trigger true true = true ∧
+      ndis_act_s89_subsections_1_3_cancellation_compliance true true true false true = false ∧
+      ndis_act_s89_subsections_1_3_cancellation_compliance true true false false true = true ∧
+      ndis_act_s89_subsection_4_cancellation_copies true true false = false := by
+  decide
+
+/-- Section 90(3)(a) uses the prescribed number of days or the default. -/
+def section90DecisionDays (prescribed : Option Nat) : Nat :=
+  prescribed.getD ndis_act_s90_default_decision_period_days
+
+theorem section_90_decision_period_default_and_prescribed (days : Nat) :
+    section90DecisionDays none = 14 ∧ section90DecisionDays (some days) = days := by
+  exact ⟨rfl, rfl⟩
+
+theorem section_90_cancellation_and_suspension_boundaries :
+    ndis_act_s90_subsection_1_participant_cancellation_power true true true = true ∧
+      ndis_act_s90_subsection_1_participant_cancellation_power false true true = false ∧
+      ndis_act_s90_subsection_3_decision_period true true false true = false ∧
+      ndis_act_s90_subsection_3_decision_period true false false true = true ∧
+      ndis_act_s90_subsection_3_refusal_notice true true true false = false ∧
+      ndis_act_s90_subsection_3a_lost_guardianship_cancellation
+        true true false false true true = false ∧
+      ndis_act_s90_subsection_4_response_based_action true true true true = true ∧
+      ndis_act_s90_subsection_4a_report_based_action true false true = false ∧
+      ndis_act_s90_subsection_5_notice_noncompliance_action true false true = false ∧
+      ndis_act_s90_subsection_5a_reporting_noncompliance_action true true true = true ∧
+      ndis_act_s90_subsection_6_instrument_copies true true false = false := by
+  decide
+
+theorem section_91_statement_and_section_92_suspension_boundaries :
+    ndis_act_s91_statement_period_days = 28 ∧
+      ndis_act_s91_subsection_1_harm_suspension true false false true true = true ∧
+      ndis_act_s91_subsection_2_suspension_notice_and_copies true true true true false = false ∧
+      ndis_act_s91_subsection_3_timely_statement_cancellation true false true = false ∧
+      ndis_act_s91_subsection_4_decision_timing true false = false ∧
+      ndis_act_s91_subsection_5_no_cancellation_effects true true true false = false ∧
+      ndis_act_s91_subsection_6_no_statement_cancellation true true true false = false ∧
+      ndis_act_s91_subsection_7_cancellation_copies true true false = false ∧
+      ndis_act_s92_subsection_1_rules_continue true true false = false ∧
+      ndis_act_s92_subsection_2_suspension_no_effect true true = false ∧
+      ndis_act_s92_subsection_3_replacement_appointment true true false = false := by
+  decide
+
+/-- A suspended appointment has no effect in the section 92 model. -/
+theorem section_92_suspension_excludes_effect (hasEffect : Bool) :
+    ndis_act_s92_subsection_2_suspension_no_effect true hasEffect = !hasEffect := by
+  cases hasEffect <;> decide
+
+/-- The two participant-request routes differ by the appointment's origin. -/
+theorem section_89_90_request_routes_do_not_overlap_when_origins_exclusive
+    (atRequest onInitiative cancellationRequested : Bool) :
+    (atRequest && onInitiative) = false →
+      (ndis_act_s89_subsection_1_participant_cancellation_trigger atRequest cancellationRequested &&
+        ndis_act_s90_subsection_1_participant_cancellation_power
+          onInitiative cancellationRequested true) = false := by
+  cases atRequest <;> cases onInitiative <;> cases cancellationRequested <;> decide
+
+/-- If both origins are asserted, the encoded routes can overlap. -/
+theorem section_89_90_request_routes_overlap_if_both_origins_asserted :
+    ndis_act_s89_subsection_1_participant_cancellation_trigger true true = true ∧
+      ndis_act_s90_subsection_1_participant_cancellation_power true true true = true := by
+  decide
+
 end LeanAuLaw.Commonwealth.NationalDisabilityInsurance

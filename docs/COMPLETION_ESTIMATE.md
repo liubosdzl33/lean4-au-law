@@ -1,12 +1,23 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 17:14 AEDT. The ledger covers 1,152
-Commonwealth rule records across 313 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 17:26 AEDT. The ledger covers 1,190
+Commonwealth rule records across 319 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Sections 87–92 local run
+
+These sections add 36 Boolean predicates over 484 assignments and two
+time constants. The build passed and the axiom audit checked 12,683 public
+theorems. The generator checked 1,110 Boolean tables over 103,806
+assignments. Lean checked 71,038 rows in 1,109 tables and Python enumerated
+32,768 rows. The passage verifier checked 160 rule links across 138 passages.
+See [sections 87–89](NDIS_ACT_87_89.md) and [sections 90–92](NDIS_ACT_90_92.md).
+The shared account usage observation in [the benchmark](BENCHMARK.md)
+cannot establish Luna usage or a national completion date.
 
 ## Section 76 local run
 

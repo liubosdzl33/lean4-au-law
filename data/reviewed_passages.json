@@ -640,6 +640,207 @@
               "sha256": "345fa430e830ac0f500fff9fa63108df3ba27f6eb26ffee202f382c2c1d912cd"
             }
           }
+        },
+        "87": {
+          "provision_key": "v3:39e27dd4e92396495dae8924957291b1fdc5f84f88eb8cbc545e3e58b611c1c7",
+          "text_sha256": "20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a",
+          "passages": {
+            "87(1)": {
+              "start": 41,
+              "end": 237,
+              "sha256": "763e096ae466cfa9240800a1dd700c5245e89f56bebf4fa83aa4b4005375f89a"
+            },
+            "87(2)": {
+              "start": 238,
+              "end": 345,
+              "sha256": "58d9eab0582d17dcc99987311166f408326fba6f2f8fe1a65762441db3242378"
+            },
+            "87(3)": {
+              "start": 346,
+              "end": 417,
+              "sha256": "965c76b42f08560177fc8cd18975945c599892d10573c3bf10292e3aa63bad18"
+            },
+            "87(4)": {
+              "start": 418,
+              "end": 615,
+              "sha256": "964c56d4af9baa3d0dfefea59b3b6ac78374c3e93a3a22754281419a566eca36"
+            }
+          }
+        },
+        "88": {
+          "provision_key": "v3:1f995955fc315985aaa6c18263c11c2c0e0bf03514791d0ce45aaa75399df75d",
+          "text_sha256": "14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55",
+          "passages": {
+            "88(1)": {
+              "start": 39,
+              "end": 144,
+              "sha256": "f5ece2f792a4045c03442d02407f0ddc65e1ffb5cbec1e65da6d8afd4983c12a"
+            },
+            "88(2)": {
+              "start": 145,
+              "end": 423,
+              "sha256": "98ca62e024e6ca1deb42a5eaddda9a41f849559a9b037ad5fd6f4b48ae623c4c"
+            },
+            "88(3)": {
+              "start": 424,
+              "end": 580,
+              "sha256": "2465b896f7e82100ffa5ffeb364d8df86a85f492e13c2df9f1cff7ae3d8c4a2a"
+            },
+            "88(4)": {
+              "start": 581,
+              "end": 1043,
+              "sha256": "b7133366b7433696a57f98bfe387052310558960645d19d6d8cf6ec9a501dff0"
+            },
+            "88(5)": {
+              "start": 1044,
+              "end": 1172,
+              "sha256": "485035f8fa986cdc950ed98a98f29dd984c75116e4fc9d6e5bee5fb1976eae7c"
+            },
+            "88(6)": {
+              "start": 1173,
+              "end": 1417,
+              "sha256": "dcd83e67558e5ce2cbff83f5c0125bc574ceed9bc847541188b7a45b3462606f"
+            }
+          }
+        },
+        "89": {
+          "provision_key": "v3:5f034ecfe122c59cd2c295237312eee5804a46ed851401f8ca0770612e7e1573",
+          "text_sha256": "f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b",
+          "passages": {
+            "89(1)": {
+              "start": 102,
+              "end": 565,
+              "sha256": "0971ab4755acf696e3a48a21ca1c5a680a7799f342cc9cdd844bbf444ab2229b"
+            },
+            "89(2)": {
+              "start": 566,
+              "end": 762,
+              "sha256": "b7ae6483f495fc4c8ab150a48ce1a87cf4afaec848d928fbcde462e0fe11b833"
+            },
+            "89(3)": {
+              "start": 763,
+              "end": 1290,
+              "sha256": "5a91c7b799c34b5a76189a25d9719d177f000398023caaef8ad3101f27f09515"
+            },
+            "89(4)": {
+              "start": 1291,
+              "end": 1475,
+              "sha256": "d1429d9684332e4ddccce7a4e038abf9bac91a2f5103fc8fbaacdab31720f5eb"
+            }
+          }
+        },
+        "90": {
+          "provision_key": "v3:28b3ef1aa7fda5d849f61571de86793168646d3e5dd4757ef3372b2054d765dc",
+          "text_sha256": "6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5",
+          "passages": {
+            "90(1)": {
+              "start": 116,
+              "end": 360,
+              "sha256": "a5abfa63045b22f2e4a2b10af3741a87e4e6bfb2daf18b4590f280f6d5043152"
+            },
+            "90(2)": {
+              "start": 361,
+              "end": 516,
+              "sha256": "9a39d22368f3f6b7394cca4ef46aa3f35ea91e6fa6f3534b90878225380de329"
+            },
+            "90(3)": {
+              "start": 517,
+              "end": 1056,
+              "sha256": "b84d83c0763e80c73eced5998ebe16152d5ee471c34937259b080e924a3ca36c"
+            },
+            "90(3A)": {
+              "start": 1057,
+              "end": 1753,
+              "sha256": "f024db731eb9b1f49a6428a3758127e2be82a4827e3dee06cde9265971e3701a"
+            },
+            "90(4)": {
+              "start": 1754,
+              "end": 2156,
+              "sha256": "67f658b9f31db30ef10ca2ae3d80bc9ef43f016bcb939cf01a779d860e9d634a"
+            },
+            "90(4A)": {
+              "start": 2157,
+              "end": 2533,
+              "sha256": "c2684ff28892552fd51e963c1228f049070f13179de7883735a19eee67f5a2e2"
+            },
+            "90(5)": {
+              "start": 2534,
+              "end": 2787,
+              "sha256": "e7a1719d2cbdae0156bb80f52a5413c6df6a55ab0177bfe44ed79079db1d4b54"
+            },
+            "90(5A)": {
+              "start": 2788,
+              "end": 3160,
+              "sha256": "b38a0189d625f9d1a3b64a83551d772d98ba7a44abeb295c1611e79358d5dfc0"
+            },
+            "90(6)": {
+              "start": 3161,
+              "end": 3372,
+              "sha256": "b2ee8974d4221ac6b52a14907346e31c3efabaff6b2257c6a25a0dd6a7377b55"
+            }
+          }
+        },
+        "91": {
+          "provision_key": "v3:d0ce92513cf44da648c48c7011328e94cc670d04572824bc698efd938e82247f",
+          "text_sha256": "d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238",
+          "passages": {
+            "91(1)": {
+              "start": 119,
+              "end": 375,
+              "sha256": "e7ddd59e31598835d37c2d5edf2f1bd3085074be4a6b035fb737848a377e244a"
+            },
+            "91(2)": {
+              "start": 376,
+              "end": 822,
+              "sha256": "c4d3d74f72fe37b5e838108dac849425bba85a8f765777e80ad12763de4b0ba9"
+            },
+            "91(3)": {
+              "start": 823,
+              "end": 965,
+              "sha256": "d6284002255e6f98bf4f854463b38f510546c87693c8a80cd8e4084018459c0d"
+            },
+            "91(4)": {
+              "start": 966,
+              "end": 1107,
+              "sha256": "d59796308f8f02ecf05baa43062669f42a17fbc380d111e2259a403e76310ad2"
+            },
+            "91(5)": {
+              "start": 1108,
+              "end": 1335,
+              "sha256": "78e2788d012a7bd663ca286c68342b899eb751225ce46643d0bc76fcf60a50ff"
+            },
+            "91(6)": {
+              "start": 1336,
+              "end": 1580,
+              "sha256": "20cbcc93a11ccb1350ff18bfebc7c16434199ab226bca08b6b1aa54cb86c15f0"
+            },
+            "91(7)": {
+              "start": 1581,
+              "end": 1732,
+              "sha256": "5bb3d745b15f0610503430579686f279d3658348323ef521c8e1e382f8e4fdda"
+            }
+          }
+        },
+        "92": {
+          "provision_key": "v3:4e160ef8310160b8d20bf805349db711abc61c4ee4771a659d31005d96fa6898",
+          "text_sha256": "da3b8e09138bbdf0434a5b8a3ef69398be47f17185da062b1238cb8bde377766",
+          "passages": {
+            "92(1)": {
+              "start": 99,
+              "end": 468,
+              "sha256": "2ea42c0e5b6119b7dacbaecad2fcf0430b08ed4edd62aa0476c60c7624d36eaa"
+            },
+            "92(2)": {
+              "start": 469,
+              "end": 588,
+              "sha256": "c436a390349a996e99c61660d1a556853a93942105ac72afe9d8afdcfdccdb0b"
+            },
+            "92(3)": {
+              "start": 589,
+              "end": 837,
+              "sha256": "1bcb0c095cb0cda7a96327624f85a4c329cf7c67cd5025bcd97d8252633d2210"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -1049,6 +1250,135 @@
         ],
         "ndis_act_s80_subsection_5_civil_penalty_units": [
           "80(5)"
+        ],
+        "ndis_act_s87_subsection_1_appointment_authority": [
+          "87(1)",
+          "88(2)",
+          "88(3)",
+          "88(4)",
+          "88(6)"
+        ],
+        "ndis_act_s87_subsection_2_appointment_route": [
+          "87(2)"
+        ],
+        "ndis_act_s87_subsection_3_term_scope": [
+          "87(3)"
+        ],
+        "ndis_act_s87_subsection_4_term_methods": [
+          "87(3)",
+          "87(4)"
+        ],
+        "ndis_act_s88_subsection_1_dual_appointment": [
+          "88(1)"
+        ],
+        "ndis_act_s88_subsection_2_consent_and_wishes": [
+          "88(2)"
+        ],
+        "ndis_act_s88_subsection_3_consider_ability": [
+          "88(3)",
+          "80(1)"
+        ],
+        "ndis_act_s88_subsection_4_relevant_guardians_considered": [
+          "88(4)"
+        ],
+        "ndis_act_s88_subsection_5_appointment_copies": [
+          "88(5)"
+        ],
+        "ndis_act_s88_subsection_6_prescribed_exclusion": [
+          "88(6)"
+        ],
+        "ndis_act_s88_subsection_6_prescribed_criteria_and_matters": [
+          "88(6)"
+        ],
+        "ndis_act_s89_subsection_1_participant_cancellation_trigger": [
+          "89(1)"
+        ],
+        "ndis_act_s89_subsection_2_oral_request_record": [
+          "89(1)",
+          "89(2)"
+        ],
+        "ndis_act_s89_subsection_3_nominee_cancellation_trigger": [
+          "89(3)"
+        ],
+        "ndis_act_s89_subsections_1_3_cancellation_compliance": [
+          "89(1)",
+          "89(3)"
+        ],
+        "ndis_act_s89_subsection_4_cancellation_copies": [
+          "89(4)"
+        ],
+        "ndis_act_s90_subsection_1_participant_cancellation_power": [
+          "90(1)"
+        ],
+        "ndis_act_s90_subsection_2_oral_request_record": [
+          "90(1)",
+          "90(2)"
+        ],
+        "ndis_act_s90_subsection_3_decision_period": [
+          "90(3)"
+        ],
+        "ndis_act_s90_subsection_3_refusal_notice": [
+          "90(3)"
+        ],
+        "ndis_act_s90_subsection_3a_lost_guardianship_cancellation": [
+          "90(3A)"
+        ],
+        "ndis_act_s90_subsection_4_response_based_action": [
+          "90(4)"
+        ],
+        "ndis_act_s90_subsection_4a_report_based_action": [
+          "90(4A)",
+          "83(3A)"
+        ],
+        "ndis_act_s90_subsection_5_notice_noncompliance_action": [
+          "90(5)"
+        ],
+        "ndis_act_s90_subsection_5a_reporting_noncompliance_action": [
+          "90(5A)",
+          "83(3A)"
+        ],
+        "ndis_act_s90_subsection_6_instrument_copies": [
+          "90(6)"
+        ],
+        "ndis_act_s90_default_decision_period_days": [
+          "90(3)"
+        ],
+        "ndis_act_s91_subsection_1_harm_suspension": [
+          "91(1)"
+        ],
+        "ndis_act_s91_subsection_2_suspension_notice_and_copies": [
+          "91(2)"
+        ],
+        "ndis_act_s91_subsection_3_timely_statement_cancellation": [
+          "91(3)"
+        ],
+        "ndis_act_s91_subsection_4_decision_timing": [
+          "91(4)"
+        ],
+        "ndis_act_s91_subsection_5_no_cancellation_effects": [
+          "91(5)"
+        ],
+        "ndis_act_s91_subsection_6_no_statement_cancellation": [
+          "91(6)"
+        ],
+        "ndis_act_s91_subsection_7_cancellation_copies": [
+          "91(7)"
+        ],
+        "ndis_act_s91_statement_period_days": [
+          "91(2)",
+          "91(3)",
+          "91(6)"
+        ],
+        "ndis_act_s92_subsection_1_rules_continue": [
+          "92(1)"
+        ],
+        "ndis_act_s92_subsection_2_suspension_no_effect": [
+          "92(2)"
+        ],
+        "ndis_act_s92_subsection_3_replacement_appointment": [
+          "92(3)",
+          "86(1)",
+          "87(1)"
         ]
       }
     }

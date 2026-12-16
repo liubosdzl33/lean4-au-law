@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Join the ten-source benchmark to reviewed rules and record build evidence."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tools.benchmark_local import extract_sample  # noqa: E402
+from tools.parse_commonwealth import analyze_payload, validate_manifest  # noqa: E402
+from tools.source_files import (  # noqa: E402
+    configured_source_dir, default_source_cache_dir, load_local_source,
+)
+
+
+def read(path: str) -> dict:
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
+
+
+def run_check(command: list[str], env: dict) -> dict:
+    started = time.perf_counter()
+    result = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True)
+    return {"command": command, "exit_code": result.returncode,
+            "elapsed_seconds": round(time.perf_counter() - started, 3),
+            "output": (result.stdout + result.stderr)[-4000:]}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify-build", action="store_true", help="run Lean build and axiom audit")
+    parser.add_argument("--verify-sources", action="store_true", help="recheck cached sources and sample hashes")
+    parser.add_argument("--output", type=Path, default=ROOT / "reports/ten_source_evidence.json")
+    args = parser.parse_args()
+    matrix = read("reports/local_model_matrix.json")
+    manifest = read("data/manifest.json")
+    campaign = read("data/campaign_manifests/commonwealth-and-biosecurity.json")
+    validate_manifest(manifest)
+    validate_manifest(campaign)
+    baseline = {s["key"]: s for s in read("reports/local_model_benchmark.json")["source_results"]}
+    ledger = read("data/reviewed_rules.json")["rules"]
+    pins = {s["key"]: s for s in manifest["sources"]}
+    campaign_pins = {s["key"]: s for s in campaign["sources"]}
+    generated = (ROOT / "LeanAuLaw/Commonwealth/Generated/ReviewedRules.lean").read_text()
+    generated_ids = set(re.findall(r"^def ([A-Za-z_][A-Za-z0-9_']*)\b", generated, re.MULTILINE))
+    pilot = read("reports/gga_lean_proposals.json")
+    pilot_lean = (ROOT / "LeanAuLaw/Commonwealth/GovernorGeneral.lean").read_text()
+    sources = []
+    for sample in matrix["sources"]:
+        key = sample["key"]
+        pin = pins[key]
+        if (pin["version_id"], pin["sha256"]) != (sample["version_id"], sample["source_sha256"]):
+            raise ValueError(f"benchmark source pin differs from manifest for {key}")
+        if (baseline[key]["version_id"], baseline[key]["excerpt_sha256"]) != (
+                sample["version_id"], sample["excerpt_sha256"]):
+            raise ValueError(f"baseline sample differs from matrix for {key}")
+        source_check = None
+        if args.verify_sources:
+            directory = configured_source_dir() or default_source_cache_dir()
+            versioned = f"{key}.{pin['version_id']}.{pin['format']}"
+            payload = load_local_source(pin, directory,
+                                        filename=versioned if (directory / versioned).is_file() else None)
+            media_type = "application/epub+zip" if pin["format"] == "epub" else "application/pdf"
+            analysis = analyze_payload(pin, payload, media_type, None)
+            extracted = extract_sample(pin, payload)
+            if (extracted["provision"], extracted["excerpt_sha256"]) != (
+                    sample["provision"], sample["excerpt_sha256"]):
+                raise ValueError(f"cached source sample differs from matrix for {key}")
+            source_check = {"transport": "hash-verified local cache", "bytes": analysis["bytes"],
+                            "analysis_ms": analysis["analysis_ms"],
+                            "heading_candidates": analysis["structure"]["provision_heading_candidates"],
+                            "reference_candidates": analysis["reference_candidates"],
+                            "sample_hash_matches": True}
+        cp = campaign_pins.get(key)
+        same_pin = bool(cp and (cp["version_id"], cp["sha256"]) ==
+                        (sample["version_id"], sample["source_sha256"]))
+        matches = [r["id"] for r in ledger if same_pin and r["source_key"] == key
+                   and r["excerpt_sha256"] == sample["excerpt_sha256"]]
+        section = re.sub(r"\([^)]*\)$", "", sample["provision"])
+        related = [r["id"] for r in ledger if same_pin and r["source_key"] == key
+                   and r["provision"] == section and r["id"] not in matches]
+        missing_defs = sorted(set(matches) - generated_ids)
+        models = []
+        for model in matrix["models"]:
+            attempts = [r for r in matrix["model_runs"] if r["model"] == model and r["source_key"] == key]
+            for attempt in attempts:
+                if (attempt["version_id"], attempt["source_sha256"], attempt["excerpt_sha256"]) != (
+                    sample["version_id"], sample["source_sha256"], sample["excerpt_sha256"]):
+                    raise ValueError(f"model sample mismatch for {model} and {key}")
+            models.append({"model": model, "attempts": len(attempts),
+                           "parseable_json": sum(r.get("response_json_valid") is True for r in attempts),
+                           "version_citations": sum(r.get("citation_contains_version_id") is True for r in attempts),
+                           "elapsed_ms": round(sum(r["elapsed_ms"] for r in attempts), 2),
+                           "prompt_tokens": (sum(r["prompt_tokens"] for r in attempts)
+                                             if attempts and all(isinstance(r.get("prompt_tokens"), int) for r in attempts) else None),
+                           "generated_tokens": (sum(r["generated_tokens"] for r in attempts)
+                                                if attempts and all(isinstance(r.get("generated_tokens"), int) for r in attempts) else None)})
+        pilot_checks = []
+        if key == "governor-general-act-1974":
+            ps = pilot["source_results"][0]
+            if (ps["source_sha256"], ps["excerpt_sha256"]) == (sample["source_sha256"], sample["excerpt_sha256"]):
+                for name in ["shared_condition_equals_distributed_condition",
+                             "qwen3_8b_candidate_has_counterexample", "qwen3_4b_candidate_has_counterexample"]:
+                    if not re.search(r"^theorem " + re.escape(name) + r"\b", pilot_lean, re.MULTILINE):
+                        raise ValueError(f"missing pilot theorem {name}")
+                    pilot_checks.append(name)
+        if key == "acts-interpretation-act-1901":
+            module = (ROOT / "LeanAuLaw/Commonwealth/ActsInterpretation.lean").read_text()
+            if sample["source_sha256"] in module and sample["version_id"] in module:
+                for name in ["best_interpretation_is_preferred_to_each_alternative",
+                             "express_status_does_not_change_preference_rule"]:
+                    if not re.search(r"^theorem " + re.escape(name) + r"\b", module, re.MULTILINE):
+                        raise ValueError(f"missing interpretation theorem {name}")
+                    pilot_checks.append(name)
+        sources.append({"key": key, "title": sample["title"], "version_id": sample["version_id"],
+                        "version_date": sample["version_date"], "status": sample["status"],
+                        "status_as_at": sample["status_as_at"], "format": sample["format"],
+                        "source_url": sample["source_url"], "source_check": source_check,
+                        "baseline_prepare_ms": baseline[key].get("prepare_elapsed_ms"),
+                        "source_sha256": sample["source_sha256"], "excerpt_sha256": sample["excerpt_sha256"],
+                        "provision": sample["provision"], "excerpt_chars": sample["excerpt_chars"],
+                        "excerpt_truncated": sample["excerpt_truncated"], "campaign_pin_matches": same_pin,
+                        "reviewed_rules_with_same_excerpt_hash": matches,
+                        "related_rules_in_same_section": related,
+                        "missing_generated_definitions": missing_defs, "pilot_theorems": pilot_checks,
+                        "local_models": models, "luna": {"run": None, "usage_before": None, "usage_after": None}})
+    checks = {}
+    if args.verify_build:
+        env = dict(os.environ)
+        env["PATH"] = str(Path.home() / ".elan/bin") + os.pathsep + env.get("PATH", "")
+        lake = shutil.which("lake", path=env["PATH"])
+        if not lake:
+            raise ValueError("lake is unavailable")
+        checks["lean_build"] = run_check([lake, "build"], env)
+        if checks["lean_build"]["exit_code"] == 0:
+            checks["axiom_audit"] = run_check(["python3", "tools/audit_lean_axioms.py"], env)
+    report = {"created_at_utc": datetime.now(timezone.utc).isoformat(),
+              "matrix_sha256": sha256((ROOT / "reports/local_model_matrix.json").read_bytes()).hexdigest(),
+              "ledger_sha256": sha256((ROOT / "data/reviewed_rules.json").read_bytes()).hexdigest(),
+              "sources": sources, "checks": checks,
+              "limits": ["Matching an excerpt hash links text to reviewed rules. It does not validate a model response.",
+                         "Related rules and pilot theorems cover selected abstractions. They do not establish model response fidelity.",
+                         "No Luna run or Luna usage readings are recorded."]}
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {len(sources)} source records to {args.output}")
+    return int(any(c["exit_code"] != 0 for c in checks.values()) or any(s["missing_generated_definitions"] for s in sources))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

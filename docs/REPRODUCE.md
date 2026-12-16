@@ -38,7 +38,7 @@ python3 tools/generate_reviewed_rules.py --offline
 lake build
 ```
 
-For the sections 73B–73F and 74–86 passage bindings, place the pinned NDIS Act EPUB in
+For the sections 73B–73F and 74–92 passage bindings, place the pinned NDIS Act EPUB in
 the local source cache (or set `LEAN_AU_LAW_SOURCE_DIR` as below), then run:
 
 ```sh

@@ -26205,6 +26205,816 @@ theorem ndis_act_s76_subsection_4_additional_duties_depends_on_duty_concerns_chi
 theorem ndis_act_s76_subsection_4_additional_duties_rejecting_assignment :
     ndis_act_s76_subsection_4_additional_duties false false false = false := rfl
 
+/- Reviewed on 2026-12-16. The CEO may appoint a correspondence nominee in writing for a participant, subject to section 88.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 87 Appointment of correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a. -/
+def ndis_act_s87_subsection_1_appointment_authority (actor_is_ceo appointment_in_writing appointee_is_person appointment_for_participant section_88_requirements_satisfied : Bool) : Bool :=
+  (actor_is_ceo && appointment_in_writing && appointee_is_person && appointment_for_participant && section_88_requirements_satisfied)
+theorem ndis_act_s87_subsection_1_appointment_authority_satisfying_assignment :
+    ndis_act_s87_subsection_1_appointment_authority true true true true true = true := rfl
+theorem ndis_act_s87_subsection_1_appointment_authority_depends_on_actor_is_ceo :
+    (ndis_act_s87_subsection_1_appointment_authority false true true true true = false) ∧
+      ndis_act_s87_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_1_appointment_authority_depends_on_appointment_in_writing :
+    (ndis_act_s87_subsection_1_appointment_authority true false true true true = false) ∧
+      ndis_act_s87_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_1_appointment_authority_depends_on_appointee_is_person :
+    (ndis_act_s87_subsection_1_appointment_authority true true false true true = false) ∧
+      ndis_act_s87_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_1_appointment_authority_depends_on_appointment_for_participant :
+    (ndis_act_s87_subsection_1_appointment_authority true true true false true = false) ∧
+      ndis_act_s87_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_1_appointment_authority_depends_on_section_88_requirements_satisfied :
+    (ndis_act_s87_subsection_1_appointment_authority true true true true false = false) ∧
+      ndis_act_s87_subsection_1_appointment_authority true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_1_appointment_authority_rejecting_assignment :
+    ndis_act_s87_subsection_1_appointment_authority false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Appointment may be at the participant’s request or on the CEO’s initiative.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 87 Appointment of correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a. -/
+def ndis_act_s87_subsection_2_appointment_route (appointment_at_participant_request appointment_on_ceo_initiative : Bool) : Bool :=
+  (appointment_at_participant_request || appointment_on_ceo_initiative)
+theorem ndis_act_s87_subsection_2_appointment_route_satisfying_assignment :
+    ndis_act_s87_subsection_2_appointment_route false true = true := rfl
+theorem ndis_act_s87_subsection_2_appointment_route_depends_on_appointment_at_participant_request :
+    (ndis_act_s87_subsection_2_appointment_route false false = false) ∧
+      ndis_act_s87_subsection_2_appointment_route true false = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_2_appointment_route_depends_on_appointment_on_ceo_initiative :
+    (ndis_act_s87_subsection_2_appointment_route false false = false) ∧
+      ndis_act_s87_subsection_2_appointment_route false true = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_2_appointment_route_rejecting_assignment :
+    ndis_act_s87_subsection_2_appointment_route false false = false := rfl
+
+/- Reviewed on 2026-12-16. A specified term limits the period of effect when the appointment provides one.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 87 Appointment of correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a. -/
+def ndis_act_s87_subsection_3_term_scope (appointment_has_specified_term time_within_specified_term : Bool) : Bool :=
+  ((!appointment_has_specified_term) || time_within_specified_term)
+theorem ndis_act_s87_subsection_3_term_scope_satisfying_assignment :
+    ndis_act_s87_subsection_3_term_scope false false = true := rfl
+theorem ndis_act_s87_subsection_3_term_scope_depends_on_appointment_has_specified_term :
+    (ndis_act_s87_subsection_3_term_scope false false = true) ∧
+      ndis_act_s87_subsection_3_term_scope true false = false := by constructor <;> rfl
+theorem ndis_act_s87_subsection_3_term_scope_depends_on_time_within_specified_term :
+    (ndis_act_s87_subsection_3_term_scope true false = false) ∧
+      ndis_act_s87_subsection_3_term_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_3_term_scope_rejecting_assignment :
+    ndis_act_s87_subsection_3_term_scope true false = false := rfl
+
+/- Reviewed on 2026-12-16. Period expiry and event occurrence are examples of ways to specify a term. Other methods remain possible.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 87 Appointment of correspondence nominee.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 20c62e025bc0f3e81fbe9e4b74eb96cbf1a0295273f4b98d56c9094604dc643a. -/
+def ndis_act_s87_subsection_4_term_methods (term_specified_by_period_expiry term_specified_by_event_occurrence term_specified_by_other_manner : Bool) : Bool :=
+  (term_specified_by_period_expiry || term_specified_by_event_occurrence || term_specified_by_other_manner)
+theorem ndis_act_s87_subsection_4_term_methods_satisfying_assignment :
+    ndis_act_s87_subsection_4_term_methods false false true = true := rfl
+theorem ndis_act_s87_subsection_4_term_methods_depends_on_term_specified_by_period_expiry :
+    (ndis_act_s87_subsection_4_term_methods false false false = false) ∧
+      ndis_act_s87_subsection_4_term_methods true false false = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_4_term_methods_depends_on_term_specified_by_event_occurrence :
+    (ndis_act_s87_subsection_4_term_methods false false false = false) ∧
+      ndis_act_s87_subsection_4_term_methods false true false = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_4_term_methods_depends_on_term_specified_by_other_manner :
+    (ndis_act_s87_subsection_4_term_methods false false false = false) ∧
+      ndis_act_s87_subsection_4_term_methods false false true = true := by constructor <;> rfl
+theorem ndis_act_s87_subsection_4_term_methods_rejecting_assignment :
+    ndis_act_s87_subsection_4_term_methods false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The same person may hold both appointments for the same participant when the other requirements are met.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55. -/
+def ndis_act_s88_subsection_1_dual_appointment (appointment_otherwise_permitted same_person_plan_and_correspondence_nominee_for_same_participant dual_appointment_permitted : Bool) : Bool :=
+  ((!(appointment_otherwise_permitted && same_person_plan_and_correspondence_nominee_for_same_participant)) || dual_appointment_permitted)
+theorem ndis_act_s88_subsection_1_dual_appointment_satisfying_assignment :
+    ndis_act_s88_subsection_1_dual_appointment false false false = true := rfl
+theorem ndis_act_s88_subsection_1_dual_appointment_depends_on_appointment_otherwise_permitted :
+    (ndis_act_s88_subsection_1_dual_appointment false true false = true) ∧
+      ndis_act_s88_subsection_1_dual_appointment true true false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_1_dual_appointment_depends_on_same_person_plan_and_correspondence_nominee_for_same_participant :
+    (ndis_act_s88_subsection_1_dual_appointment true false false = true) ∧
+      ndis_act_s88_subsection_1_dual_appointment true true false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_1_dual_appointment_depends_on_dual_appointment_permitted :
+    (ndis_act_s88_subsection_1_dual_appointment true true false = false) ∧
+      ndis_act_s88_subsection_1_dual_appointment true true true = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_1_dual_appointment_rejecting_assignment :
+    ndis_act_s88_subsection_1_dual_appointment true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Appointment under section 86 or 87 requires the appointee’s written consent and consideration of the participant’s wishes if any.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55. -/
+def ndis_act_s88_subsection_2_consent_and_wishes (appointment_under_s86_or_s87 appointee_written_consent participant_has_wishes participant_wishes_considered : Bool) : Bool :=
+  ((!appointment_under_s86_or_s87) || (appointee_written_consent && ((!participant_has_wishes) || participant_wishes_considered)))
+theorem ndis_act_s88_subsection_2_consent_and_wishes_satisfying_assignment :
+    ndis_act_s88_subsection_2_consent_and_wishes false false false false = true := rfl
+theorem ndis_act_s88_subsection_2_consent_and_wishes_depends_on_appointment_under_s86_or_s87 :
+    (ndis_act_s88_subsection_2_consent_and_wishes false false false false = true) ∧
+      ndis_act_s88_subsection_2_consent_and_wishes true false false false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_2_consent_and_wishes_depends_on_appointee_written_consent :
+    (ndis_act_s88_subsection_2_consent_and_wishes true false false false = false) ∧
+      ndis_act_s88_subsection_2_consent_and_wishes true true false false = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_2_consent_and_wishes_depends_on_participant_has_wishes :
+    (ndis_act_s88_subsection_2_consent_and_wishes true true false false = true) ∧
+      ndis_act_s88_subsection_2_consent_and_wishes true true true false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_2_consent_and_wishes_depends_on_participant_wishes_considered :
+    (ndis_act_s88_subsection_2_consent_and_wishes true true true false = false) ∧
+      ndis_act_s88_subsection_2_consent_and_wishes true true true true = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_2_consent_and_wishes_rejecting_assignment :
+    ndis_act_s88_subsection_2_consent_and_wishes true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO must consider whether the person can comply with section 80. The provision does not require a positive finding in this predicate.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55. -/
+def ndis_act_s88_subsection_3_consider_ability (appointment_under_s86_or_s87 ability_to_comply_with_s80_considered : Bool) : Bool :=
+  ((!appointment_under_s86_or_s87) || ability_to_comply_with_s80_considered)
+theorem ndis_act_s88_subsection_3_consider_ability_satisfying_assignment :
+    ndis_act_s88_subsection_3_consider_ability false false = true := rfl
+theorem ndis_act_s88_subsection_3_consider_ability_depends_on_appointment_under_s86_or_s87 :
+    (ndis_act_s88_subsection_3_consider_ability false false = true) ∧
+      ndis_act_s88_subsection_3_consider_ability true false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_3_consider_ability_depends_on_ability_to_comply_with_s80_considered :
+    (ndis_act_s88_subsection_3_consider_ability true false = false) ∧
+      ndis_act_s88_subsection_3_consider_ability true true = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_3_consider_ability_rejecting_assignment :
+    ndis_act_s88_subsection_3_consider_ability true false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO must have regard to whether a guardian or a relevant appointed decision maker exists under Commonwealth, State or Territory law. The existence of either is not itself a requirement.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55. -/
+def ndis_act_s88_subsection_4_relevant_guardians_considered (appointment_under_s86_or_s87 whether_guardian_under_relevant_law_considered whether_relevant_appointed_decision_maker_under_law_considered : Bool) : Bool :=
+  ((!appointment_under_s86_or_s87) || (whether_guardian_under_relevant_law_considered && whether_relevant_appointed_decision_maker_under_law_considered))
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_satisfying_assignment :
+    ndis_act_s88_subsection_4_relevant_guardians_considered false false false = true := rfl
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_depends_on_appointment_under_s86_or_s87 :
+    (ndis_act_s88_subsection_4_relevant_guardians_considered false false false = true) ∧
+      ndis_act_s88_subsection_4_relevant_guardians_considered true false false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_depends_on_whether_guardian_under_relevant_law_considered :
+    (ndis_act_s88_subsection_4_relevant_guardians_considered true false true = false) ∧
+      ndis_act_s88_subsection_4_relevant_guardians_considered true true true = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_depends_on_whether_relevant_appointed_decision_maker_under_law_considered :
+    (ndis_act_s88_subsection_4_relevant_guardians_considered true true false = false) ∧
+      ndis_act_s88_subsection_4_relevant_guardians_considered true true true = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_rejecting_assignment :
+    ndis_act_s88_subsection_4_relevant_guardians_considered true false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO must cause a copy of the appointment to be given to both the nominee and participant.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55. -/
+def ndis_act_s88_subsection_5_appointment_copies (appointment_under_s86_or_s87 copy_given_to_nominee copy_given_to_participant : Bool) : Bool :=
+  ((!appointment_under_s86_or_s87) || (copy_given_to_nominee && copy_given_to_participant))
+theorem ndis_act_s88_subsection_5_appointment_copies_satisfying_assignment :
+    ndis_act_s88_subsection_5_appointment_copies false false false = true := rfl
+theorem ndis_act_s88_subsection_5_appointment_copies_depends_on_appointment_under_s86_or_s87 :
+    (ndis_act_s88_subsection_5_appointment_copies false false false = true) ∧
+      ndis_act_s88_subsection_5_appointment_copies true false false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_5_appointment_copies_depends_on_copy_given_to_nominee :
+    (ndis_act_s88_subsection_5_appointment_copies true false true = false) ∧
+      ndis_act_s88_subsection_5_appointment_copies true true true = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_5_appointment_copies_depends_on_copy_given_to_participant :
+    (ndis_act_s88_subsection_5_appointment_copies true true false = false) ∧
+      ndis_act_s88_subsection_5_appointment_copies true true true = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_5_appointment_copies_rejecting_assignment :
+    ndis_act_s88_subsection_5_appointment_copies true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Rules may prescribe persons who must not be appointed. The predicate applies the prohibition when such a person is identified.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55. -/
+def ndis_act_s88_subsection_6_prescribed_exclusion (appointment_under_s86_or_s87 person_prohibited_by_prescribed_rules appointment_made : Bool) : Bool :=
+  ((!(appointment_under_s86_or_s87 && person_prohibited_by_prescribed_rules)) || (!appointment_made))
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_satisfying_assignment :
+    ndis_act_s88_subsection_6_prescribed_exclusion false false false = true := rfl
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_depends_on_appointment_under_s86_or_s87 :
+    (ndis_act_s88_subsection_6_prescribed_exclusion false true true = true) ∧
+      ndis_act_s88_subsection_6_prescribed_exclusion true true true = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_depends_on_person_prohibited_by_prescribed_rules :
+    (ndis_act_s88_subsection_6_prescribed_exclusion true false true = true) ∧
+      ndis_act_s88_subsection_6_prescribed_exclusion true true true = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_depends_on_appointment_made :
+    (ndis_act_s88_subsection_6_prescribed_exclusion true true false = true) ∧
+      ndis_act_s88_subsection_6_prescribed_exclusion true true true = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_rejecting_assignment :
+    ndis_act_s88_subsection_6_prescribed_exclusion true true true = false := rfl
+
+/- Reviewed on 2026-12-16. When Rules prescribe criteria or matters for appointment consideration, the CEO must apply the criteria or have regard to the matters as specified.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 88 Provisions relating to appointments.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 14746f0acf9d366501ca76d544d9e1aaf28e3874262ae4c6fb706358f8428e55. -/
+def ndis_act_s88_subsection_6_prescribed_criteria_and_matters (appointment_under_s86_or_s87 rules_prescribe_criteria_to_apply criteria_applied rules_prescribe_matters_to_consider prescribed_matters_considered : Bool) : Bool :=
+  ((!appointment_under_s86_or_s87) || (((!rules_prescribe_criteria_to_apply) || criteria_applied) && ((!rules_prescribe_matters_to_consider) || prescribed_matters_considered)))
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_satisfying_assignment :
+    ndis_act_s88_subsection_6_prescribed_criteria_and_matters false false false false false = true := rfl
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_depends_on_appointment_under_s86_or_s87 :
+    (ndis_act_s88_subsection_6_prescribed_criteria_and_matters false false false true false = true) ∧
+      ndis_act_s88_subsection_6_prescribed_criteria_and_matters true false false true false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_depends_on_rules_prescribe_criteria_to_apply :
+    (ndis_act_s88_subsection_6_prescribed_criteria_and_matters true false false false false = true) ∧
+      ndis_act_s88_subsection_6_prescribed_criteria_and_matters true true false false false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_depends_on_criteria_applied :
+    (ndis_act_s88_subsection_6_prescribed_criteria_and_matters true true false false false = false) ∧
+      ndis_act_s88_subsection_6_prescribed_criteria_and_matters true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_depends_on_rules_prescribe_matters_to_consider :
+    (ndis_act_s88_subsection_6_prescribed_criteria_and_matters true false false false false = true) ∧
+      ndis_act_s88_subsection_6_prescribed_criteria_and_matters true false false true false = false := by constructor <;> rfl
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_depends_on_prescribed_matters_considered :
+    (ndis_act_s88_subsection_6_prescribed_criteria_and_matters true false false true false = false) ∧
+      ndis_act_s88_subsection_6_prescribed_criteria_and_matters true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_rejecting_assignment :
+    ndis_act_s88_subsection_6_prescribed_criteria_and_matters true false false true false = false := rfl
+
+/- Reviewed on 2026-12-16. The participant-request cancellation route applies to an appointment made at the participant’s request when the participant requests cancellation.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b. -/
+def ndis_act_s89_subsection_1_participant_cancellation_trigger (nominee_appointed_under_s86_or_s87_at_participant_request participant_requests_cancellation : Bool) : Bool :=
+  (nominee_appointed_under_s86_or_s87_at_participant_request && participant_requests_cancellation)
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_satisfying_assignment :
+    ndis_act_s89_subsection_1_participant_cancellation_trigger true true = true := rfl
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_depends_on_nominee_appointed_under_s86_or_s87_at_participant_request :
+    (ndis_act_s89_subsection_1_participant_cancellation_trigger false true = false) ∧
+      ndis_act_s89_subsection_1_participant_cancellation_trigger true true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_depends_on_participant_requests_cancellation :
+    (ndis_act_s89_subsection_1_participant_cancellation_trigger true false = false) ∧
+      ndis_act_s89_subsection_1_participant_cancellation_trigger true true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_rejecting_assignment :
+    ndis_act_s89_subsection_1_participant_cancellation_trigger false false = false := rfl
+
+/- Reviewed on 2026-12-16. A participant’s request under paragraph 89(1)(b) may be oral. The CEO must make a written record of such a request.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b. -/
+def ndis_act_s89_subsection_2_oral_request_record (request_under_s89_paragraph_1b request_in_writing ceo_makes_written_record : Bool) : Bool :=
+  ((!(request_under_s89_paragraph_1b && (!request_in_writing))) || ceo_makes_written_record)
+theorem ndis_act_s89_subsection_2_oral_request_record_satisfying_assignment :
+    ndis_act_s89_subsection_2_oral_request_record false false false = true := rfl
+theorem ndis_act_s89_subsection_2_oral_request_record_depends_on_request_under_s89_paragraph_1b :
+    (ndis_act_s89_subsection_2_oral_request_record false false false = true) ∧
+      ndis_act_s89_subsection_2_oral_request_record true false false = false := by constructor <;> rfl
+theorem ndis_act_s89_subsection_2_oral_request_record_depends_on_request_in_writing :
+    (ndis_act_s89_subsection_2_oral_request_record true false false = false) ∧
+      ndis_act_s89_subsection_2_oral_request_record true true false = true := by constructor <;> rfl
+theorem ndis_act_s89_subsection_2_oral_request_record_depends_on_ceo_makes_written_record :
+    (ndis_act_s89_subsection_2_oral_request_record true false false = false) ∧
+      ndis_act_s89_subsection_2_oral_request_record true false true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsection_2_oral_request_record_rejecting_assignment :
+    ndis_act_s89_subsection_2_oral_request_record true false false = false := rfl
+
+/- Reviewed on 2026-12-16. The nominee route applies when an appointed nominee informs the CEO in writing that they no longer wish to be a nominee under that appointment.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b. -/
+def ndis_act_s89_subsection_3_nominee_cancellation_trigger (nominee_appointed_under_s86_or_s87 nominee_informs_ceo_in_writing_no_longer_wishes : Bool) : Bool :=
+  (nominee_appointed_under_s86_or_s87 && nominee_informs_ceo_in_writing_no_longer_wishes)
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_satisfying_assignment :
+    ndis_act_s89_subsection_3_nominee_cancellation_trigger true true = true := rfl
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_depends_on_nominee_appointed_under_s86_or_s87 :
+    (ndis_act_s89_subsection_3_nominee_cancellation_trigger false true = false) ∧
+      ndis_act_s89_subsection_3_nominee_cancellation_trigger true true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_depends_on_nominee_informs_ceo_in_writing_no_longer_wishes :
+    (ndis_act_s89_subsection_3_nominee_cancellation_trigger true false = false) ∧
+      ndis_act_s89_subsection_3_nominee_cancellation_trigger true true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_rejecting_assignment :
+    ndis_act_s89_subsection_3_nominee_cancellation_trigger false false = false := rfl
+
+/- Reviewed on 2026-12-16. For either cancellation route the CEO must use a written instrument within the prescribed period, or as soon as reasonably practicable if no such Rules exist.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b. -/
+def ndis_act_s89_subsections_1_3_cancellation_compliance (cancellation_required_under_s89 cancelled_by_written_instrument rules_prescribe_period cancelled_within_prescribed_period cancelled_as_soon_as_reasonably_practicable : Bool) : Bool :=
+  ((!cancellation_required_under_s89) || (cancelled_by_written_instrument && ((rules_prescribe_period && cancelled_within_prescribed_period) || ((!rules_prescribe_period) && cancelled_as_soon_as_reasonably_practicable))))
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_satisfying_assignment :
+    ndis_act_s89_subsections_1_3_cancellation_compliance false false false false false = true := rfl
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_depends_on_cancellation_required_under_s89 :
+    (ndis_act_s89_subsections_1_3_cancellation_compliance false false false false false = true) ∧
+      ndis_act_s89_subsections_1_3_cancellation_compliance true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_depends_on_cancelled_by_written_instrument :
+    (ndis_act_s89_subsections_1_3_cancellation_compliance true false false false true = false) ∧
+      ndis_act_s89_subsections_1_3_cancellation_compliance true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_depends_on_rules_prescribe_period :
+    (ndis_act_s89_subsections_1_3_cancellation_compliance true true false false true = true) ∧
+      ndis_act_s89_subsections_1_3_cancellation_compliance true true true false true = false := by constructor <;> rfl
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_depends_on_cancelled_within_prescribed_period :
+    (ndis_act_s89_subsections_1_3_cancellation_compliance true true true false false = false) ∧
+      ndis_act_s89_subsections_1_3_cancellation_compliance true true true true false = true := by constructor <;> rfl
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_depends_on_cancelled_as_soon_as_reasonably_practicable :
+    (ndis_act_s89_subsections_1_3_cancellation_compliance true true false false false = false) ∧
+      ndis_act_s89_subsections_1_3_cancellation_compliance true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_rejecting_assignment :
+    ndis_act_s89_subsections_1_3_cancellation_compliance true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO must give both the person and participant a copy of the cancellation instrument.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 89 Circumstances in which the CEO must cancel appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: f0f7d0847e0e8ea01a3c45615f39bbbc78e58078a03019064ebeb7c9a9ac0f5b. -/
+def ndis_act_s89_subsection_4_cancellation_copies (appointment_cancelled_under_s89 copy_given_to_former_nominee copy_given_to_participant : Bool) : Bool :=
+  ((!appointment_cancelled_under_s89) || (copy_given_to_former_nominee && copy_given_to_participant))
+theorem ndis_act_s89_subsection_4_cancellation_copies_satisfying_assignment :
+    ndis_act_s89_subsection_4_cancellation_copies false false false = true := rfl
+theorem ndis_act_s89_subsection_4_cancellation_copies_depends_on_appointment_cancelled_under_s89 :
+    (ndis_act_s89_subsection_4_cancellation_copies false false false = true) ∧
+      ndis_act_s89_subsection_4_cancellation_copies true false false = false := by constructor <;> rfl
+theorem ndis_act_s89_subsection_4_cancellation_copies_depends_on_copy_given_to_former_nominee :
+    (ndis_act_s89_subsection_4_cancellation_copies true false true = false) ∧
+      ndis_act_s89_subsection_4_cancellation_copies true true true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsection_4_cancellation_copies_depends_on_copy_given_to_participant :
+    (ndis_act_s89_subsection_4_cancellation_copies true true false = false) ∧
+      ndis_act_s89_subsection_4_cancellation_copies true true true = true := by constructor <;> rfl
+theorem ndis_act_s89_subsection_4_cancellation_copies_rejecting_assignment :
+    ndis_act_s89_subsection_4_cancellation_copies true false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO may cancel by written instrument following a participant request for a nominee appointed on the CEO’s initiative.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_1_participant_cancellation_power (appointed_under_s86_or_s87_on_ceo_initiative participant_requests_cancellation ceo_cancels_by_written_instrument : Bool) : Bool :=
+  (appointed_under_s86_or_s87_on_ceo_initiative && participant_requests_cancellation && ceo_cancels_by_written_instrument)
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_satisfying_assignment :
+    ndis_act_s90_subsection_1_participant_cancellation_power true true true = true := rfl
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_depends_on_appointed_under_s86_or_s87_on_ceo_initiative :
+    (ndis_act_s90_subsection_1_participant_cancellation_power false true true = false) ∧
+      ndis_act_s90_subsection_1_participant_cancellation_power true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_depends_on_participant_requests_cancellation :
+    (ndis_act_s90_subsection_1_participant_cancellation_power true false true = false) ∧
+      ndis_act_s90_subsection_1_participant_cancellation_power true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_depends_on_ceo_cancels_by_written_instrument :
+    (ndis_act_s90_subsection_1_participant_cancellation_power true true false = false) ∧
+      ndis_act_s90_subsection_1_participant_cancellation_power true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_rejecting_assignment :
+    ndis_act_s90_subsection_1_participant_cancellation_power false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An oral request under paragraph (1)(b) must be recorded in writing by the CEO.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_2_oral_request_record (request_under_s90_paragraph_1b request_in_writing ceo_makes_written_record : Bool) : Bool :=
+  ((!(request_under_s90_paragraph_1b && (!request_in_writing))) || ceo_makes_written_record)
+theorem ndis_act_s90_subsection_2_oral_request_record_satisfying_assignment :
+    ndis_act_s90_subsection_2_oral_request_record false false false = true := rfl
+theorem ndis_act_s90_subsection_2_oral_request_record_depends_on_request_under_s90_paragraph_1b :
+    (ndis_act_s90_subsection_2_oral_request_record false false false = true) ∧
+      ndis_act_s90_subsection_2_oral_request_record true false false = false := by constructor <;> rfl
+theorem ndis_act_s90_subsection_2_oral_request_record_depends_on_request_in_writing :
+    (ndis_act_s90_subsection_2_oral_request_record true false false = false) ∧
+      ndis_act_s90_subsection_2_oral_request_record true true false = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_2_oral_request_record_depends_on_ceo_makes_written_record :
+    (ndis_act_s90_subsection_2_oral_request_record true false false = false) ∧
+      ndis_act_s90_subsection_2_oral_request_record true false true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_2_oral_request_record_rejecting_assignment :
+    ndis_act_s90_subsection_2_oral_request_record true false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO must decide whether to cancel within the prescribed number of days after receipt, or 14 days if no number is prescribed.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_3_decision_period (request_under_s90_paragraph_1b rules_prescribe_decision_days decided_within_prescribed_days decided_within_14_days : Bool) : Bool :=
+  ((!request_under_s90_paragraph_1b) || ((rules_prescribe_decision_days && decided_within_prescribed_days) || ((!rules_prescribe_decision_days) && decided_within_14_days)))
+theorem ndis_act_s90_subsection_3_decision_period_satisfying_assignment :
+    ndis_act_s90_subsection_3_decision_period false false false false = true := rfl
+theorem ndis_act_s90_subsection_3_decision_period_depends_on_request_under_s90_paragraph_1b :
+    (ndis_act_s90_subsection_3_decision_period false false false false = true) ∧
+      ndis_act_s90_subsection_3_decision_period true false false false = false := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3_decision_period_depends_on_rules_prescribe_decision_days :
+    (ndis_act_s90_subsection_3_decision_period true false false true = true) ∧
+      ndis_act_s90_subsection_3_decision_period true true false true = false := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3_decision_period_depends_on_decided_within_prescribed_days :
+    (ndis_act_s90_subsection_3_decision_period true true false false = false) ∧
+      ndis_act_s90_subsection_3_decision_period true true true false = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3_decision_period_depends_on_decided_within_14_days :
+    (ndis_act_s90_subsection_3_decision_period true false false false = false) ∧
+      ndis_act_s90_subsection_3_decision_period true false false true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3_decision_period_rejecting_assignment :
+    ndis_act_s90_subsection_3_decision_period true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. If the CEO decides not to cancel on the request, both the person and participant must receive written notice.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_3_refusal_notice (request_under_s90_paragraph_1b ceo_decides_not_to_cancel written_notice_to_person written_notice_to_participant : Bool) : Bool :=
+  ((!(request_under_s90_paragraph_1b && ceo_decides_not_to_cancel)) || (written_notice_to_person && written_notice_to_participant))
+theorem ndis_act_s90_subsection_3_refusal_notice_satisfying_assignment :
+    ndis_act_s90_subsection_3_refusal_notice false false false false = true := rfl
+theorem ndis_act_s90_subsection_3_refusal_notice_depends_on_request_under_s90_paragraph_1b :
+    (ndis_act_s90_subsection_3_refusal_notice false true false false = true) ∧
+      ndis_act_s90_subsection_3_refusal_notice true true false false = false := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3_refusal_notice_depends_on_ceo_decides_not_to_cancel :
+    (ndis_act_s90_subsection_3_refusal_notice true false false false = true) ∧
+      ndis_act_s90_subsection_3_refusal_notice true true false false = false := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3_refusal_notice_depends_on_written_notice_to_person :
+    (ndis_act_s90_subsection_3_refusal_notice true true false true = false) ∧
+      ndis_act_s90_subsection_3_refusal_notice true true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3_refusal_notice_depends_on_written_notice_to_participant :
+    (ndis_act_s90_subsection_3_refusal_notice true true true false = false) ∧
+      ndis_act_s90_subsection_3_refusal_notice true true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3_refusal_notice_rejecting_assignment :
+    ndis_act_s90_subsection_3_refusal_notice true true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Cancellation by written instrument is available when the nominee loses the corresponding guardianship or relevant appointment held at appointment.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_3a_lost_guardianship_cancellation (person_is_nominee had_guardianship_when_appointed no_longer_has_guardianship had_relevant_appointed_decision_role_when_appointed no_longer_holds_that_appointment ceo_cancels_by_written_instrument : Bool) : Bool :=
+  (person_is_nominee && ((had_guardianship_when_appointed && no_longer_has_guardianship) || (had_relevant_appointed_decision_role_when_appointed && no_longer_holds_that_appointment)) && ceo_cancels_by_written_instrument)
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_satisfying_assignment :
+    ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false false true true true = true := rfl
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_depends_on_person_is_nominee :
+    (ndis_act_s90_subsection_3a_lost_guardianship_cancellation false false false true true true = false) ∧
+      ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false false true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_depends_on_had_guardianship_when_appointed :
+    (ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false true false false true = false) ∧
+      ndis_act_s90_subsection_3a_lost_guardianship_cancellation true true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_depends_on_no_longer_has_guardianship :
+    (ndis_act_s90_subsection_3a_lost_guardianship_cancellation true true false false false true = false) ∧
+      ndis_act_s90_subsection_3a_lost_guardianship_cancellation true true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_depends_on_had_relevant_appointed_decision_role_when_appointed :
+    (ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false false false true true = false) ∧
+      ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false false true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_depends_on_no_longer_holds_that_appointment :
+    (ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false false true false true = false) ∧
+      ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false false true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_depends_on_ceo_cancels_by_written_instrument :
+    (ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false false true true false = false) ∧
+      ndis_act_s90_subsection_3a_lost_guardianship_cancellation true false false true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_rejecting_assignment :
+    ndis_act_s90_subsection_3a_lost_guardianship_cancellation false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO may suspend or cancel one or more appointments by written instrument after an s 83(1) response and the required satisfaction.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_4_response_based_action (notice_under_s83_1_given nominee_reports_event_or_likely_event_in_response ceo_satisfied_appropriate_having_regard_to_response ceo_suspends_or_cancels_by_written_instrument : Bool) : Bool :=
+  (notice_under_s83_1_given && nominee_reports_event_or_likely_event_in_response && ceo_satisfied_appropriate_having_regard_to_response && ceo_suspends_or_cancels_by_written_instrument)
+theorem ndis_act_s90_subsection_4_response_based_action_satisfying_assignment :
+    ndis_act_s90_subsection_4_response_based_action true true true true = true := rfl
+theorem ndis_act_s90_subsection_4_response_based_action_depends_on_notice_under_s83_1_given :
+    (ndis_act_s90_subsection_4_response_based_action false true true true = false) ∧
+      ndis_act_s90_subsection_4_response_based_action true true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_4_response_based_action_depends_on_nominee_reports_event_or_likely_event_in_response :
+    (ndis_act_s90_subsection_4_response_based_action true false true true = false) ∧
+      ndis_act_s90_subsection_4_response_based_action true true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_4_response_based_action_depends_on_ceo_satisfied_appropriate_having_regard_to_response :
+    (ndis_act_s90_subsection_4_response_based_action true true false true = false) ∧
+      ndis_act_s90_subsection_4_response_based_action true true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_4_response_based_action_depends_on_ceo_suspends_or_cancels_by_written_instrument :
+    (ndis_act_s90_subsection_4_response_based_action true true true false = false) ∧
+      ndis_act_s90_subsection_4_response_based_action true true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_4_response_based_action_rejecting_assignment :
+    ndis_act_s90_subsection_4_response_based_action false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An independent s 83(3A) report can support suspension or cancellation by written instrument when the CEO is satisfied it is appropriate.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_4a_report_based_action (nominee_reports_event_or_likely_event_under_s83_3a ceo_satisfied_appropriate_having_regard_to_information ceo_suspends_or_cancels_by_written_instrument : Bool) : Bool :=
+  (nominee_reports_event_or_likely_event_under_s83_3a && ceo_satisfied_appropriate_having_regard_to_information && ceo_suspends_or_cancels_by_written_instrument)
+theorem ndis_act_s90_subsection_4a_report_based_action_satisfying_assignment :
+    ndis_act_s90_subsection_4a_report_based_action true true true = true := rfl
+theorem ndis_act_s90_subsection_4a_report_based_action_depends_on_nominee_reports_event_or_likely_event_under_s83_3a :
+    (ndis_act_s90_subsection_4a_report_based_action false true true = false) ∧
+      ndis_act_s90_subsection_4a_report_based_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_4a_report_based_action_depends_on_ceo_satisfied_appropriate_having_regard_to_information :
+    (ndis_act_s90_subsection_4a_report_based_action true false true = false) ∧
+      ndis_act_s90_subsection_4a_report_based_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_4a_report_based_action_depends_on_ceo_suspends_or_cancels_by_written_instrument :
+    (ndis_act_s90_subsection_4a_report_based_action true true false = false) ∧
+      ndis_act_s90_subsection_4a_report_based_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_4a_report_based_action_rejecting_assignment :
+    ndis_act_s90_subsection_4a_report_based_action false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO may suspend or cancel by written instrument for noncompliance with a requirement in an s 83(1) or 84(1) notice.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_5_notice_noncompliance_action (notice_under_s83_1_or_s84_1_given nominee_fails_to_comply_with_notice_requirement ceo_suspends_or_cancels_by_written_instrument : Bool) : Bool :=
+  (notice_under_s83_1_or_s84_1_given && nominee_fails_to_comply_with_notice_requirement && ceo_suspends_or_cancels_by_written_instrument)
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_satisfying_assignment :
+    ndis_act_s90_subsection_5_notice_noncompliance_action true true true = true := rfl
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_depends_on_notice_under_s83_1_or_s84_1_given :
+    (ndis_act_s90_subsection_5_notice_noncompliance_action false true true = false) ∧
+      ndis_act_s90_subsection_5_notice_noncompliance_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_depends_on_nominee_fails_to_comply_with_notice_requirement :
+    (ndis_act_s90_subsection_5_notice_noncompliance_action true false true = false) ∧
+      ndis_act_s90_subsection_5_notice_noncompliance_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_depends_on_ceo_suspends_or_cancels_by_written_instrument :
+    (ndis_act_s90_subsection_5_notice_noncompliance_action true true false = false) ∧
+      ndis_act_s90_subsection_5_notice_noncompliance_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_rejecting_assignment :
+    ndis_act_s90_subsection_5_notice_noncompliance_action false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO may suspend or cancel by written instrument for failure to comply with the independent s 83(3A) reporting duty.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_5a_reporting_noncompliance_action (nominee_required_to_report_under_s83_3a nominee_fails_to_comply_with_reporting_requirement ceo_suspends_or_cancels_by_written_instrument : Bool) : Bool :=
+  (nominee_required_to_report_under_s83_3a && nominee_fails_to_comply_with_reporting_requirement && ceo_suspends_or_cancels_by_written_instrument)
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_satisfying_assignment :
+    ndis_act_s90_subsection_5a_reporting_noncompliance_action true true true = true := rfl
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_depends_on_nominee_required_to_report_under_s83_3a :
+    (ndis_act_s90_subsection_5a_reporting_noncompliance_action false true true = false) ∧
+      ndis_act_s90_subsection_5a_reporting_noncompliance_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_depends_on_nominee_fails_to_comply_with_reporting_requirement :
+    (ndis_act_s90_subsection_5a_reporting_noncompliance_action true false true = false) ∧
+      ndis_act_s90_subsection_5a_reporting_noncompliance_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_depends_on_ceo_suspends_or_cancels_by_written_instrument :
+    (ndis_act_s90_subsection_5a_reporting_noncompliance_action true true false = false) ∧
+      ndis_act_s90_subsection_5a_reporting_noncompliance_action true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_rejecting_assignment :
+    ndis_act_s90_subsection_5a_reporting_noncompliance_action false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO must give both the person and participant a copy of the instrument.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+def ndis_act_s90_subsection_6_instrument_copies (appointment_cancelled_or_suspended_under_s90 copy_given_to_person copy_given_to_participant : Bool) : Bool :=
+  ((!appointment_cancelled_or_suspended_under_s90) || (copy_given_to_person && copy_given_to_participant))
+theorem ndis_act_s90_subsection_6_instrument_copies_satisfying_assignment :
+    ndis_act_s90_subsection_6_instrument_copies false false false = true := rfl
+theorem ndis_act_s90_subsection_6_instrument_copies_depends_on_appointment_cancelled_or_suspended_under_s90 :
+    (ndis_act_s90_subsection_6_instrument_copies false false false = true) ∧
+      ndis_act_s90_subsection_6_instrument_copies true false false = false := by constructor <;> rfl
+theorem ndis_act_s90_subsection_6_instrument_copies_depends_on_copy_given_to_person :
+    (ndis_act_s90_subsection_6_instrument_copies true false true = false) ∧
+      ndis_act_s90_subsection_6_instrument_copies true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_6_instrument_copies_depends_on_copy_given_to_participant :
+    (ndis_act_s90_subsection_6_instrument_copies true true false = false) ∧
+      ndis_act_s90_subsection_6_instrument_copies true true true = true := by constructor <;> rfl
+theorem ndis_act_s90_subsection_6_instrument_copies_rejecting_assignment :
+    ndis_act_s90_subsection_6_instrument_copies true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Default period after receipt for the CEO to decide a request under paragraph 90(1)(b).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 90 General circumstances in which CEO may cancel or suspend appointment of nominees.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 6dca60a83715bc5a3ecb565ef640cf1eccf2ed4a0da5b4492f934df22dc5f8f5. -/
+/-- The source amount is expressed in days. -/
+def ndis_act_s90_default_decision_period_days : Nat := 14
+theorem ndis_act_s90_default_decision_period_days_equals_14 : ndis_act_s90_default_decision_period_days = 14 := rfl
+
+/- Reviewed on 2026-12-16. Suspension by written instrument is permitted on reasonable grounds of physical, mental or financial harm caused or likely to be caused to the participant.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238. -/
+def ndis_act_s91_subsection_1_harm_suspension (person_is_nominee reasonable_grounds_to_believe_physical_harm_caused_or_likely reasonable_grounds_to_believe_mental_harm_caused_or_likely reasonable_grounds_to_believe_financial_harm_caused_or_likely ceo_suspends_by_written_instrument : Bool) : Bool :=
+  (person_is_nominee && (reasonable_grounds_to_believe_physical_harm_caused_or_likely || reasonable_grounds_to_believe_mental_harm_caused_or_likely || reasonable_grounds_to_believe_financial_harm_caused_or_likely) && ceo_suspends_by_written_instrument)
+theorem ndis_act_s91_subsection_1_harm_suspension_satisfying_assignment :
+    ndis_act_s91_subsection_1_harm_suspension true false false true true = true := rfl
+theorem ndis_act_s91_subsection_1_harm_suspension_depends_on_person_is_nominee :
+    (ndis_act_s91_subsection_1_harm_suspension false false false true true = false) ∧
+      ndis_act_s91_subsection_1_harm_suspension true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_1_harm_suspension_depends_on_reasonable_grounds_to_believe_physical_harm_caused_or_likely :
+    (ndis_act_s91_subsection_1_harm_suspension true false false false true = false) ∧
+      ndis_act_s91_subsection_1_harm_suspension true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_1_harm_suspension_depends_on_reasonable_grounds_to_believe_mental_harm_caused_or_likely :
+    (ndis_act_s91_subsection_1_harm_suspension true false false false true = false) ∧
+      ndis_act_s91_subsection_1_harm_suspension true false true false true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_1_harm_suspension_depends_on_reasonable_grounds_to_believe_financial_harm_caused_or_likely :
+    (ndis_act_s91_subsection_1_harm_suspension true false false false true = false) ∧
+      ndis_act_s91_subsection_1_harm_suspension true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_1_harm_suspension_depends_on_ceo_suspends_by_written_instrument :
+    (ndis_act_s91_subsection_1_harm_suspension true false false true false = false) ∧
+      ndis_act_s91_subsection_1_harm_suspension true false false true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_1_harm_suspension_rejecting_assignment :
+    ndis_act_s91_subsection_1_harm_suspension false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Following suspension the CEO gives both copies and requests a statement of reasons by written notice within 28 days after notice is given.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238. -/
+def ndis_act_s91_subsection_2_suspension_notice_and_copies (suspended_under_s91_1 copy_given_to_person copy_given_to_participant written_notice_requests_reasons_from_person notice_specifies_28_days_after_given : Bool) : Bool :=
+  ((!suspended_under_s91_1) || (copy_given_to_person && copy_given_to_participant && written_notice_requests_reasons_from_person && notice_specifies_28_days_after_given))
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_satisfying_assignment :
+    ndis_act_s91_subsection_2_suspension_notice_and_copies false false false false false = true := rfl
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_depends_on_suspended_under_s91_1 :
+    (ndis_act_s91_subsection_2_suspension_notice_and_copies false false false false false = true) ∧
+      ndis_act_s91_subsection_2_suspension_notice_and_copies true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_depends_on_copy_given_to_person :
+    (ndis_act_s91_subsection_2_suspension_notice_and_copies true false true true true = false) ∧
+      ndis_act_s91_subsection_2_suspension_notice_and_copies true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_depends_on_copy_given_to_participant :
+    (ndis_act_s91_subsection_2_suspension_notice_and_copies true true false true true = false) ∧
+      ndis_act_s91_subsection_2_suspension_notice_and_copies true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_depends_on_written_notice_requests_reasons_from_person :
+    (ndis_act_s91_subsection_2_suspension_notice_and_copies true true true false true = false) ∧
+      ndis_act_s91_subsection_2_suspension_notice_and_copies true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_depends_on_notice_specifies_28_days_after_given :
+    (ndis_act_s91_subsection_2_suspension_notice_and_copies true true true true false = false) ∧
+      ndis_act_s91_subsection_2_suspension_notice_and_copies true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_rejecting_assignment :
+    ndis_act_s91_subsection_2_suspension_notice_and_copies true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A timely statement permits cancellation by written instrument after suspension.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238. -/
+def ndis_act_s91_subsection_3_timely_statement_cancellation (suspended_under_s91_1 statement_given_within_28_days ceo_cancels_by_written_instrument : Bool) : Bool :=
+  (suspended_under_s91_1 && statement_given_within_28_days && ceo_cancels_by_written_instrument)
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_satisfying_assignment :
+    ndis_act_s91_subsection_3_timely_statement_cancellation true true true = true := rfl
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_depends_on_suspended_under_s91_1 :
+    (ndis_act_s91_subsection_3_timely_statement_cancellation false true true = false) ∧
+      ndis_act_s91_subsection_3_timely_statement_cancellation true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_depends_on_statement_given_within_28_days :
+    (ndis_act_s91_subsection_3_timely_statement_cancellation true false true = false) ∧
+      ndis_act_s91_subsection_3_timely_statement_cancellation true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_depends_on_ceo_cancels_by_written_instrument :
+    (ndis_act_s91_subsection_3_timely_statement_cancellation true true false = false) ∧
+      ndis_act_s91_subsection_3_timely_statement_cancellation true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_rejecting_assignment :
+    ndis_act_s91_subsection_3_timely_statement_cancellation false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO must decide whether to cancel as soon as practicable after receiving the timely statement.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238. -/
+def ndis_act_s91_subsection_4_decision_timing (timely_statement_received_under_s91_3 ceo_decides_as_soon_as_practicable_after_receipt : Bool) : Bool :=
+  ((!timely_statement_received_under_s91_3) || ceo_decides_as_soon_as_practicable_after_receipt)
+theorem ndis_act_s91_subsection_4_decision_timing_satisfying_assignment :
+    ndis_act_s91_subsection_4_decision_timing false false = true := rfl
+theorem ndis_act_s91_subsection_4_decision_timing_depends_on_timely_statement_received_under_s91_3 :
+    (ndis_act_s91_subsection_4_decision_timing false false = true) ∧
+      ndis_act_s91_subsection_4_decision_timing true false = false := by constructor <;> rfl
+theorem ndis_act_s91_subsection_4_decision_timing_depends_on_ceo_decides_as_soon_as_practicable_after_receipt :
+    (ndis_act_s91_subsection_4_decision_timing true false = false) ∧
+      ndis_act_s91_subsection_4_decision_timing true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_4_decision_timing_rejecting_assignment :
+    ndis_act_s91_subsection_4_decision_timing true false = false := rfl
+
+/- Reviewed on 2026-12-16. If the CEO decides not to cancel, the suspension ends and both parties must receive written notice of the decision.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238. -/
+def ndis_act_s91_subsection_5_no_cancellation_effects (ceo_decides_not_to_cancel_under_s91_3 suspension_ends written_decision_notice_to_person written_decision_notice_to_participant : Bool) : Bool :=
+  ((!ceo_decides_not_to_cancel_under_s91_3) || (suspension_ends && written_decision_notice_to_person && written_decision_notice_to_participant))
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_satisfying_assignment :
+    ndis_act_s91_subsection_5_no_cancellation_effects false false false false = true := rfl
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_depends_on_ceo_decides_not_to_cancel_under_s91_3 :
+    (ndis_act_s91_subsection_5_no_cancellation_effects false false false false = true) ∧
+      ndis_act_s91_subsection_5_no_cancellation_effects true false false false = false := by constructor <;> rfl
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_depends_on_suspension_ends :
+    (ndis_act_s91_subsection_5_no_cancellation_effects true false true true = false) ∧
+      ndis_act_s91_subsection_5_no_cancellation_effects true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_depends_on_written_decision_notice_to_person :
+    (ndis_act_s91_subsection_5_no_cancellation_effects true true false true = false) ∧
+      ndis_act_s91_subsection_5_no_cancellation_effects true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_depends_on_written_decision_notice_to_participant :
+    (ndis_act_s91_subsection_5_no_cancellation_effects true true true false = false) ∧
+      ndis_act_s91_subsection_5_no_cancellation_effects true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_rejecting_assignment :
+    ndis_act_s91_subsection_5_no_cancellation_effects true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Without a timely statement the CEO must cancel by written instrument as soon as practicable after the period ends.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238. -/
+def ndis_act_s91_subsection_6_no_statement_cancellation (suspended_under_s91_1 no_statement_within_28_days cancelled_by_written_instrument cancelled_as_soon_as_practicable_after_period : Bool) : Bool :=
+  ((!(suspended_under_s91_1 && no_statement_within_28_days)) || (cancelled_by_written_instrument && cancelled_as_soon_as_practicable_after_period))
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_satisfying_assignment :
+    ndis_act_s91_subsection_6_no_statement_cancellation false false false false = true := rfl
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_depends_on_suspended_under_s91_1 :
+    (ndis_act_s91_subsection_6_no_statement_cancellation false true false false = true) ∧
+      ndis_act_s91_subsection_6_no_statement_cancellation true true false false = false := by constructor <;> rfl
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_depends_on_no_statement_within_28_days :
+    (ndis_act_s91_subsection_6_no_statement_cancellation true false false false = true) ∧
+      ndis_act_s91_subsection_6_no_statement_cancellation true true false false = false := by constructor <;> rfl
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_depends_on_cancelled_by_written_instrument :
+    (ndis_act_s91_subsection_6_no_statement_cancellation true true false true = false) ∧
+      ndis_act_s91_subsection_6_no_statement_cancellation true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_depends_on_cancelled_as_soon_as_practicable_after_period :
+    (ndis_act_s91_subsection_6_no_statement_cancellation true true true false = false) ∧
+      ndis_act_s91_subsection_6_no_statement_cancellation true true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_rejecting_assignment :
+    ndis_act_s91_subsection_6_no_statement_cancellation true true false false = false := rfl
+
+/- Reviewed on 2026-12-16. The CEO must give both the person and participant a copy of the cancellation instrument.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238. -/
+def ndis_act_s91_subsection_7_cancellation_copies (appointment_cancelled_under_s91 copy_given_to_person copy_given_to_participant : Bool) : Bool :=
+  ((!appointment_cancelled_under_s91) || (copy_given_to_person && copy_given_to_participant))
+theorem ndis_act_s91_subsection_7_cancellation_copies_satisfying_assignment :
+    ndis_act_s91_subsection_7_cancellation_copies false false false = true := rfl
+theorem ndis_act_s91_subsection_7_cancellation_copies_depends_on_appointment_cancelled_under_s91 :
+    (ndis_act_s91_subsection_7_cancellation_copies false false false = true) ∧
+      ndis_act_s91_subsection_7_cancellation_copies true false false = false := by constructor <;> rfl
+theorem ndis_act_s91_subsection_7_cancellation_copies_depends_on_copy_given_to_person :
+    (ndis_act_s91_subsection_7_cancellation_copies true false true = false) ∧
+      ndis_act_s91_subsection_7_cancellation_copies true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_7_cancellation_copies_depends_on_copy_given_to_participant :
+    (ndis_act_s91_subsection_7_cancellation_copies true true false = false) ∧
+      ndis_act_s91_subsection_7_cancellation_copies true true true = true := by constructor <;> rfl
+theorem ndis_act_s91_subsection_7_cancellation_copies_rejecting_assignment :
+    ndis_act_s91_subsection_7_cancellation_copies true false false = false := rfl
+
+/- Reviewed on 2026-12-16. The statement period is 28 days after the written notice is given.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 91 Suspension etc. of appointment of nominees in cases of physical, mental or financial harm.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: d4d1eff621d4db03ff9d206f97ad8e227ac5802d27f09709b4d0ac95ce98c238. -/
+/-- The source amount is expressed in days. -/
+def ndis_act_s91_statement_period_days : Nat := 28
+theorem ndis_act_s91_statement_period_days_equals_28 : ndis_act_s91_statement_period_days = 28 := rfl
+
+/- Reviewed on 2026-12-16. Rules under s 45B(7) continue to apply as if the appointment had not been cancelled under sections 89–91.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 92 Other matters relating to cancellation or suspension of appointment.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: da3b8e09138bbdf0434a5b8a3ef69398be47f17185da062b1238cb8bde377766. -/
+def ndis_act_s92_subsection_1_rules_continue (rules_under_s45b_7_apply_to_nominee appointment_cancelled_under_s89_90_or_91 rules_continue_as_if_not_cancelled : Bool) : Bool :=
+  ((!(rules_under_s45b_7_apply_to_nominee && appointment_cancelled_under_s89_90_or_91)) || rules_continue_as_if_not_cancelled)
+theorem ndis_act_s92_subsection_1_rules_continue_satisfying_assignment :
+    ndis_act_s92_subsection_1_rules_continue false false false = true := rfl
+theorem ndis_act_s92_subsection_1_rules_continue_depends_on_rules_under_s45b_7_apply_to_nominee :
+    (ndis_act_s92_subsection_1_rules_continue false true false = true) ∧
+      ndis_act_s92_subsection_1_rules_continue true true false = false := by constructor <;> rfl
+theorem ndis_act_s92_subsection_1_rules_continue_depends_on_appointment_cancelled_under_s89_90_or_91 :
+    (ndis_act_s92_subsection_1_rules_continue true false false = true) ∧
+      ndis_act_s92_subsection_1_rules_continue true true false = false := by constructor <;> rfl
+theorem ndis_act_s92_subsection_1_rules_continue_depends_on_rules_continue_as_if_not_cancelled :
+    (ndis_act_s92_subsection_1_rules_continue true true false = false) ∧
+      ndis_act_s92_subsection_1_rules_continue true true true = true := by constructor <;> rfl
+theorem ndis_act_s92_subsection_1_rules_continue_rejecting_assignment :
+    ndis_act_s92_subsection_1_rules_continue true true false = false := rfl
+
+/- Reviewed on 2026-12-16. A suspended appointment has no effect for the purposes of the Act while suspended.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 92 Other matters relating to cancellation or suspension of appointment.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: da3b8e09138bbdf0434a5b8a3ef69398be47f17185da062b1238cb8bde377766. -/
+def ndis_act_s92_subsection_2_suspension_no_effect (appointment_suspended appointment_has_effect_for_act : Bool) : Bool :=
+  ((!appointment_suspended) || (!appointment_has_effect_for_act))
+theorem ndis_act_s92_subsection_2_suspension_no_effect_satisfying_assignment :
+    ndis_act_s92_subsection_2_suspension_no_effect false false = true := rfl
+theorem ndis_act_s92_subsection_2_suspension_no_effect_depends_on_appointment_suspended :
+    (ndis_act_s92_subsection_2_suspension_no_effect false true = true) ∧
+      ndis_act_s92_subsection_2_suspension_no_effect true true = false := by constructor <;> rfl
+theorem ndis_act_s92_subsection_2_suspension_no_effect_depends_on_appointment_has_effect_for_act :
+    (ndis_act_s92_subsection_2_suspension_no_effect true false = true) ∧
+      ndis_act_s92_subsection_2_suspension_no_effect true true = false := by constructor <;> rfl
+theorem ndis_act_s92_subsection_2_suspension_no_effect_rejecting_assignment :
+    ndis_act_s92_subsection_2_suspension_no_effect true true = false := rfl
+
+/- Reviewed on 2026-12-16. During a suspension under section 90 or 91 the CEO may appoint another person under section 86 or 87 for a period specified in the instrument.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 5 — Nominees / Division 2 — Appointment and cancellation or suspension of appointment / section 92 Other matters relating to cancellation or suspension of appointment.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: da3b8e09138bbdf0434a5b8a3ef69398be47f17185da062b1238cb8bde377766. -/
+def ndis_act_s92_subsection_3_replacement_appointment (appointment_suspended_under_s90_or_s91 replacement_appointed_under_s86_or_s87 replacement_period_specified_in_instrument : Bool) : Bool :=
+  (appointment_suspended_under_s90_or_s91 && replacement_appointed_under_s86_or_s87 && replacement_period_specified_in_instrument)
+theorem ndis_act_s92_subsection_3_replacement_appointment_satisfying_assignment :
+    ndis_act_s92_subsection_3_replacement_appointment true true true = true := rfl
+theorem ndis_act_s92_subsection_3_replacement_appointment_depends_on_appointment_suspended_under_s90_or_s91 :
+    (ndis_act_s92_subsection_3_replacement_appointment false true true = false) ∧
+      ndis_act_s92_subsection_3_replacement_appointment true true true = true := by constructor <;> rfl
+theorem ndis_act_s92_subsection_3_replacement_appointment_depends_on_replacement_appointed_under_s86_or_s87 :
+    (ndis_act_s92_subsection_3_replacement_appointment true false true = false) ∧
+      ndis_act_s92_subsection_3_replacement_appointment true true true = true := by constructor <;> rfl
+theorem ndis_act_s92_subsection_3_replacement_appointment_depends_on_replacement_period_specified_in_instrument :
+    (ndis_act_s92_subsection_3_replacement_appointment true true false = false) ∧
+      ndis_act_s92_subsection_3_replacement_appointment true true true = true := by constructor <;> rfl
+theorem ndis_act_s92_subsection_3_replacement_appointment_rejecting_assignment :
+    ndis_act_s92_subsection_3_replacement_appointment false false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -39088,6 +39898,438 @@ theorem ndis_act_s76_subsection_4_additional_duties_input_assignments_are_distin
 theorem ndis_act_s76_subsection_4_additional_duties_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_s76_subsection_4_additional_duties_truth_table_true_count : booleanTrueCount ndis_act_s76_subsection_4_additional_duties_truth_table = 1 := by decide
 theorem ndis_act_s76_subsection_4_additional_duties_truth_table_false_count : booleanFalseCount ndis_act_s76_subsection_4_additional_duties_truth_table = 7 := by decide
+
+def ndis_act_s87_subsection_1_appointment_authority_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [actor_is_ceo, appointment_in_writing, appointee_is_person, appointment_for_participant, section_88_requirements_satisfied] =>
+        ndis_act_s87_subsection_1_appointment_authority actor_is_ceo appointment_in_writing appointee_is_person appointment_for_participant section_88_requirements_satisfied
+    | _ => false)
+theorem ndis_act_s87_subsection_1_appointment_authority_truth_table_row_count : ndis_act_s87_subsection_1_appointment_authority_truth_table.length = 32 := by simp [ndis_act_s87_subsection_1_appointment_authority_truth_table, booleanAssignments_length]
+theorem ndis_act_s87_subsection_1_appointment_authority_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s87_subsection_1_appointment_authority_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s87_subsection_1_appointment_authority_truth_table_true_count : booleanTrueCount ndis_act_s87_subsection_1_appointment_authority_truth_table = 1 := by decide
+theorem ndis_act_s87_subsection_1_appointment_authority_truth_table_false_count : booleanFalseCount ndis_act_s87_subsection_1_appointment_authority_truth_table = 31 := by decide
+
+def ndis_act_s87_subsection_2_appointment_route_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointment_at_participant_request, appointment_on_ceo_initiative] =>
+        ndis_act_s87_subsection_2_appointment_route appointment_at_participant_request appointment_on_ceo_initiative
+    | _ => false)
+theorem ndis_act_s87_subsection_2_appointment_route_truth_table_row_count : ndis_act_s87_subsection_2_appointment_route_truth_table.length = 4 := by simp [ndis_act_s87_subsection_2_appointment_route_truth_table, booleanAssignments_length]
+theorem ndis_act_s87_subsection_2_appointment_route_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s87_subsection_2_appointment_route_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s87_subsection_2_appointment_route_truth_table_true_count : booleanTrueCount ndis_act_s87_subsection_2_appointment_route_truth_table = 3 := by decide
+theorem ndis_act_s87_subsection_2_appointment_route_truth_table_false_count : booleanFalseCount ndis_act_s87_subsection_2_appointment_route_truth_table = 1 := by decide
+
+def ndis_act_s87_subsection_3_term_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointment_has_specified_term, time_within_specified_term] =>
+        ndis_act_s87_subsection_3_term_scope appointment_has_specified_term time_within_specified_term
+    | _ => false)
+theorem ndis_act_s87_subsection_3_term_scope_truth_table_row_count : ndis_act_s87_subsection_3_term_scope_truth_table.length = 4 := by simp [ndis_act_s87_subsection_3_term_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s87_subsection_3_term_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s87_subsection_3_term_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s87_subsection_3_term_scope_truth_table_true_count : booleanTrueCount ndis_act_s87_subsection_3_term_scope_truth_table = 3 := by decide
+theorem ndis_act_s87_subsection_3_term_scope_truth_table_false_count : booleanFalseCount ndis_act_s87_subsection_3_term_scope_truth_table = 1 := by decide
+
+def ndis_act_s87_subsection_4_term_methods_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [term_specified_by_period_expiry, term_specified_by_event_occurrence, term_specified_by_other_manner] =>
+        ndis_act_s87_subsection_4_term_methods term_specified_by_period_expiry term_specified_by_event_occurrence term_specified_by_other_manner
+    | _ => false)
+theorem ndis_act_s87_subsection_4_term_methods_truth_table_row_count : ndis_act_s87_subsection_4_term_methods_truth_table.length = 8 := by simp [ndis_act_s87_subsection_4_term_methods_truth_table, booleanAssignments_length]
+theorem ndis_act_s87_subsection_4_term_methods_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s87_subsection_4_term_methods_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s87_subsection_4_term_methods_truth_table_true_count : booleanTrueCount ndis_act_s87_subsection_4_term_methods_truth_table = 7 := by decide
+theorem ndis_act_s87_subsection_4_term_methods_truth_table_false_count : booleanFalseCount ndis_act_s87_subsection_4_term_methods_truth_table = 1 := by decide
+
+def ndis_act_s88_subsection_1_dual_appointment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_otherwise_permitted, same_person_plan_and_correspondence_nominee_for_same_participant, dual_appointment_permitted] =>
+        ndis_act_s88_subsection_1_dual_appointment appointment_otherwise_permitted same_person_plan_and_correspondence_nominee_for_same_participant dual_appointment_permitted
+    | _ => false)
+theorem ndis_act_s88_subsection_1_dual_appointment_truth_table_row_count : ndis_act_s88_subsection_1_dual_appointment_truth_table.length = 8 := by simp [ndis_act_s88_subsection_1_dual_appointment_truth_table, booleanAssignments_length]
+theorem ndis_act_s88_subsection_1_dual_appointment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s88_subsection_1_dual_appointment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s88_subsection_1_dual_appointment_truth_table_true_count : booleanTrueCount ndis_act_s88_subsection_1_dual_appointment_truth_table = 7 := by decide
+theorem ndis_act_s88_subsection_1_dual_appointment_truth_table_false_count : booleanFalseCount ndis_act_s88_subsection_1_dual_appointment_truth_table = 1 := by decide
+
+def ndis_act_s88_subsection_2_consent_and_wishes_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [appointment_under_s86_or_s87, appointee_written_consent, participant_has_wishes, participant_wishes_considered] =>
+        ndis_act_s88_subsection_2_consent_and_wishes appointment_under_s86_or_s87 appointee_written_consent participant_has_wishes participant_wishes_considered
+    | _ => false)
+theorem ndis_act_s88_subsection_2_consent_and_wishes_truth_table_row_count : ndis_act_s88_subsection_2_consent_and_wishes_truth_table.length = 16 := by simp [ndis_act_s88_subsection_2_consent_and_wishes_truth_table, booleanAssignments_length]
+theorem ndis_act_s88_subsection_2_consent_and_wishes_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s88_subsection_2_consent_and_wishes_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s88_subsection_2_consent_and_wishes_truth_table_true_count : booleanTrueCount ndis_act_s88_subsection_2_consent_and_wishes_truth_table = 11 := by decide
+theorem ndis_act_s88_subsection_2_consent_and_wishes_truth_table_false_count : booleanFalseCount ndis_act_s88_subsection_2_consent_and_wishes_truth_table = 5 := by decide
+
+def ndis_act_s88_subsection_3_consider_ability_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointment_under_s86_or_s87, ability_to_comply_with_s80_considered] =>
+        ndis_act_s88_subsection_3_consider_ability appointment_under_s86_or_s87 ability_to_comply_with_s80_considered
+    | _ => false)
+theorem ndis_act_s88_subsection_3_consider_ability_truth_table_row_count : ndis_act_s88_subsection_3_consider_ability_truth_table.length = 4 := by simp [ndis_act_s88_subsection_3_consider_ability_truth_table, booleanAssignments_length]
+theorem ndis_act_s88_subsection_3_consider_ability_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s88_subsection_3_consider_ability_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s88_subsection_3_consider_ability_truth_table_true_count : booleanTrueCount ndis_act_s88_subsection_3_consider_ability_truth_table = 3 := by decide
+theorem ndis_act_s88_subsection_3_consider_ability_truth_table_false_count : booleanFalseCount ndis_act_s88_subsection_3_consider_ability_truth_table = 1 := by decide
+
+def ndis_act_s88_subsection_4_relevant_guardians_considered_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_under_s86_or_s87, whether_guardian_under_relevant_law_considered, whether_relevant_appointed_decision_maker_under_law_considered] =>
+        ndis_act_s88_subsection_4_relevant_guardians_considered appointment_under_s86_or_s87 whether_guardian_under_relevant_law_considered whether_relevant_appointed_decision_maker_under_law_considered
+    | _ => false)
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_truth_table_row_count : ndis_act_s88_subsection_4_relevant_guardians_considered_truth_table.length = 8 := by simp [ndis_act_s88_subsection_4_relevant_guardians_considered_truth_table, booleanAssignments_length]
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_truth_table_true_count : booleanTrueCount ndis_act_s88_subsection_4_relevant_guardians_considered_truth_table = 5 := by decide
+theorem ndis_act_s88_subsection_4_relevant_guardians_considered_truth_table_false_count : booleanFalseCount ndis_act_s88_subsection_4_relevant_guardians_considered_truth_table = 3 := by decide
+
+def ndis_act_s88_subsection_5_appointment_copies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_under_s86_or_s87, copy_given_to_nominee, copy_given_to_participant] =>
+        ndis_act_s88_subsection_5_appointment_copies appointment_under_s86_or_s87 copy_given_to_nominee copy_given_to_participant
+    | _ => false)
+theorem ndis_act_s88_subsection_5_appointment_copies_truth_table_row_count : ndis_act_s88_subsection_5_appointment_copies_truth_table.length = 8 := by simp [ndis_act_s88_subsection_5_appointment_copies_truth_table, booleanAssignments_length]
+theorem ndis_act_s88_subsection_5_appointment_copies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s88_subsection_5_appointment_copies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s88_subsection_5_appointment_copies_truth_table_true_count : booleanTrueCount ndis_act_s88_subsection_5_appointment_copies_truth_table = 5 := by decide
+theorem ndis_act_s88_subsection_5_appointment_copies_truth_table_false_count : booleanFalseCount ndis_act_s88_subsection_5_appointment_copies_truth_table = 3 := by decide
+
+def ndis_act_s88_subsection_6_prescribed_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_under_s86_or_s87, person_prohibited_by_prescribed_rules, appointment_made] =>
+        ndis_act_s88_subsection_6_prescribed_exclusion appointment_under_s86_or_s87 person_prohibited_by_prescribed_rules appointment_made
+    | _ => false)
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_truth_table_row_count : ndis_act_s88_subsection_6_prescribed_exclusion_truth_table.length = 8 := by simp [ndis_act_s88_subsection_6_prescribed_exclusion_truth_table, booleanAssignments_length]
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_truth_table_true_count : booleanTrueCount ndis_act_s88_subsection_6_prescribed_exclusion_truth_table = 7 := by decide
+theorem ndis_act_s88_subsection_6_prescribed_exclusion_truth_table_false_count : booleanFalseCount ndis_act_s88_subsection_6_prescribed_exclusion_truth_table = 1 := by decide
+
+def ndis_act_s88_subsection_6_prescribed_criteria_and_matters_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [appointment_under_s86_or_s87, rules_prescribe_criteria_to_apply, criteria_applied, rules_prescribe_matters_to_consider, prescribed_matters_considered] =>
+        ndis_act_s88_subsection_6_prescribed_criteria_and_matters appointment_under_s86_or_s87 rules_prescribe_criteria_to_apply criteria_applied rules_prescribe_matters_to_consider prescribed_matters_considered
+    | _ => false)
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_truth_table_row_count : ndis_act_s88_subsection_6_prescribed_criteria_and_matters_truth_table.length = 32 := by simp [ndis_act_s88_subsection_6_prescribed_criteria_and_matters_truth_table, booleanAssignments_length]
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_truth_table_true_count : booleanTrueCount ndis_act_s88_subsection_6_prescribed_criteria_and_matters_truth_table = 25 := by decide
+theorem ndis_act_s88_subsection_6_prescribed_criteria_and_matters_truth_table_false_count : booleanFalseCount ndis_act_s88_subsection_6_prescribed_criteria_and_matters_truth_table = 7 := by decide
+
+def ndis_act_s89_subsection_1_participant_cancellation_trigger_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [nominee_appointed_under_s86_or_s87_at_participant_request, participant_requests_cancellation] =>
+        ndis_act_s89_subsection_1_participant_cancellation_trigger nominee_appointed_under_s86_or_s87_at_participant_request participant_requests_cancellation
+    | _ => false)
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_truth_table_row_count : ndis_act_s89_subsection_1_participant_cancellation_trigger_truth_table.length = 4 := by simp [ndis_act_s89_subsection_1_participant_cancellation_trigger_truth_table, booleanAssignments_length]
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_truth_table_true_count : booleanTrueCount ndis_act_s89_subsection_1_participant_cancellation_trigger_truth_table = 1 := by decide
+theorem ndis_act_s89_subsection_1_participant_cancellation_trigger_truth_table_false_count : booleanFalseCount ndis_act_s89_subsection_1_participant_cancellation_trigger_truth_table = 3 := by decide
+
+def ndis_act_s89_subsection_2_oral_request_record_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [request_under_s89_paragraph_1b, request_in_writing, ceo_makes_written_record] =>
+        ndis_act_s89_subsection_2_oral_request_record request_under_s89_paragraph_1b request_in_writing ceo_makes_written_record
+    | _ => false)
+theorem ndis_act_s89_subsection_2_oral_request_record_truth_table_row_count : ndis_act_s89_subsection_2_oral_request_record_truth_table.length = 8 := by simp [ndis_act_s89_subsection_2_oral_request_record_truth_table, booleanAssignments_length]
+theorem ndis_act_s89_subsection_2_oral_request_record_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s89_subsection_2_oral_request_record_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s89_subsection_2_oral_request_record_truth_table_true_count : booleanTrueCount ndis_act_s89_subsection_2_oral_request_record_truth_table = 7 := by decide
+theorem ndis_act_s89_subsection_2_oral_request_record_truth_table_false_count : booleanFalseCount ndis_act_s89_subsection_2_oral_request_record_truth_table = 1 := by decide
+
+def ndis_act_s89_subsection_3_nominee_cancellation_trigger_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [nominee_appointed_under_s86_or_s87, nominee_informs_ceo_in_writing_no_longer_wishes] =>
+        ndis_act_s89_subsection_3_nominee_cancellation_trigger nominee_appointed_under_s86_or_s87 nominee_informs_ceo_in_writing_no_longer_wishes
+    | _ => false)
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_truth_table_row_count : ndis_act_s89_subsection_3_nominee_cancellation_trigger_truth_table.length = 4 := by simp [ndis_act_s89_subsection_3_nominee_cancellation_trigger_truth_table, booleanAssignments_length]
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_truth_table_true_count : booleanTrueCount ndis_act_s89_subsection_3_nominee_cancellation_trigger_truth_table = 1 := by decide
+theorem ndis_act_s89_subsection_3_nominee_cancellation_trigger_truth_table_false_count : booleanFalseCount ndis_act_s89_subsection_3_nominee_cancellation_trigger_truth_table = 3 := by decide
+
+def ndis_act_s89_subsections_1_3_cancellation_compliance_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [cancellation_required_under_s89, cancelled_by_written_instrument, rules_prescribe_period, cancelled_within_prescribed_period, cancelled_as_soon_as_reasonably_practicable] =>
+        ndis_act_s89_subsections_1_3_cancellation_compliance cancellation_required_under_s89 cancelled_by_written_instrument rules_prescribe_period cancelled_within_prescribed_period cancelled_as_soon_as_reasonably_practicable
+    | _ => false)
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_truth_table_row_count : ndis_act_s89_subsections_1_3_cancellation_compliance_truth_table.length = 32 := by simp [ndis_act_s89_subsections_1_3_cancellation_compliance_truth_table, booleanAssignments_length]
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_truth_table_true_count : booleanTrueCount ndis_act_s89_subsections_1_3_cancellation_compliance_truth_table = 20 := by decide
+theorem ndis_act_s89_subsections_1_3_cancellation_compliance_truth_table_false_count : booleanFalseCount ndis_act_s89_subsections_1_3_cancellation_compliance_truth_table = 12 := by decide
+
+def ndis_act_s89_subsection_4_cancellation_copies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_cancelled_under_s89, copy_given_to_former_nominee, copy_given_to_participant] =>
+        ndis_act_s89_subsection_4_cancellation_copies appointment_cancelled_under_s89 copy_given_to_former_nominee copy_given_to_participant
+    | _ => false)
+theorem ndis_act_s89_subsection_4_cancellation_copies_truth_table_row_count : ndis_act_s89_subsection_4_cancellation_copies_truth_table.length = 8 := by simp [ndis_act_s89_subsection_4_cancellation_copies_truth_table, booleanAssignments_length]
+theorem ndis_act_s89_subsection_4_cancellation_copies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s89_subsection_4_cancellation_copies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s89_subsection_4_cancellation_copies_truth_table_true_count : booleanTrueCount ndis_act_s89_subsection_4_cancellation_copies_truth_table = 5 := by decide
+theorem ndis_act_s89_subsection_4_cancellation_copies_truth_table_false_count : booleanFalseCount ndis_act_s89_subsection_4_cancellation_copies_truth_table = 3 := by decide
+
+def ndis_act_s90_subsection_1_participant_cancellation_power_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointed_under_s86_or_s87_on_ceo_initiative, participant_requests_cancellation, ceo_cancels_by_written_instrument] =>
+        ndis_act_s90_subsection_1_participant_cancellation_power appointed_under_s86_or_s87_on_ceo_initiative participant_requests_cancellation ceo_cancels_by_written_instrument
+    | _ => false)
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_truth_table_row_count : ndis_act_s90_subsection_1_participant_cancellation_power_truth_table.length = 8 := by simp [ndis_act_s90_subsection_1_participant_cancellation_power_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_1_participant_cancellation_power_truth_table = 1 := by decide
+theorem ndis_act_s90_subsection_1_participant_cancellation_power_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_1_participant_cancellation_power_truth_table = 7 := by decide
+
+def ndis_act_s90_subsection_2_oral_request_record_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [request_under_s90_paragraph_1b, request_in_writing, ceo_makes_written_record] =>
+        ndis_act_s90_subsection_2_oral_request_record request_under_s90_paragraph_1b request_in_writing ceo_makes_written_record
+    | _ => false)
+theorem ndis_act_s90_subsection_2_oral_request_record_truth_table_row_count : ndis_act_s90_subsection_2_oral_request_record_truth_table.length = 8 := by simp [ndis_act_s90_subsection_2_oral_request_record_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_2_oral_request_record_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s90_subsection_2_oral_request_record_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s90_subsection_2_oral_request_record_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_2_oral_request_record_truth_table = 7 := by decide
+theorem ndis_act_s90_subsection_2_oral_request_record_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_2_oral_request_record_truth_table = 1 := by decide
+
+def ndis_act_s90_subsection_3_decision_period_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [request_under_s90_paragraph_1b, rules_prescribe_decision_days, decided_within_prescribed_days, decided_within_14_days] =>
+        ndis_act_s90_subsection_3_decision_period request_under_s90_paragraph_1b rules_prescribe_decision_days decided_within_prescribed_days decided_within_14_days
+    | _ => false)
+theorem ndis_act_s90_subsection_3_decision_period_truth_table_row_count : ndis_act_s90_subsection_3_decision_period_truth_table.length = 16 := by simp [ndis_act_s90_subsection_3_decision_period_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_3_decision_period_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s90_subsection_3_decision_period_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s90_subsection_3_decision_period_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_3_decision_period_truth_table = 12 := by decide
+theorem ndis_act_s90_subsection_3_decision_period_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_3_decision_period_truth_table = 4 := by decide
+
+def ndis_act_s90_subsection_3_refusal_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [request_under_s90_paragraph_1b, ceo_decides_not_to_cancel, written_notice_to_person, written_notice_to_participant] =>
+        ndis_act_s90_subsection_3_refusal_notice request_under_s90_paragraph_1b ceo_decides_not_to_cancel written_notice_to_person written_notice_to_participant
+    | _ => false)
+theorem ndis_act_s90_subsection_3_refusal_notice_truth_table_row_count : ndis_act_s90_subsection_3_refusal_notice_truth_table.length = 16 := by simp [ndis_act_s90_subsection_3_refusal_notice_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_3_refusal_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s90_subsection_3_refusal_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s90_subsection_3_refusal_notice_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_3_refusal_notice_truth_table = 13 := by decide
+theorem ndis_act_s90_subsection_3_refusal_notice_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_3_refusal_notice_truth_table = 3 := by decide
+
+def ndis_act_s90_subsection_3a_lost_guardianship_cancellation_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [person_is_nominee, had_guardianship_when_appointed, no_longer_has_guardianship, had_relevant_appointed_decision_role_when_appointed, no_longer_holds_that_appointment, ceo_cancels_by_written_instrument] =>
+        ndis_act_s90_subsection_3a_lost_guardianship_cancellation person_is_nominee had_guardianship_when_appointed no_longer_has_guardianship had_relevant_appointed_decision_role_when_appointed no_longer_holds_that_appointment ceo_cancels_by_written_instrument
+    | _ => false)
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_truth_table_row_count : ndis_act_s90_subsection_3a_lost_guardianship_cancellation_truth_table.length = 64 := by simp [ndis_act_s90_subsection_3a_lost_guardianship_cancellation_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_3a_lost_guardianship_cancellation_truth_table = 7 := by decide
+theorem ndis_act_s90_subsection_3a_lost_guardianship_cancellation_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_3a_lost_guardianship_cancellation_truth_table = 57 := by decide
+
+def ndis_act_s90_subsection_4_response_based_action_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notice_under_s83_1_given, nominee_reports_event_or_likely_event_in_response, ceo_satisfied_appropriate_having_regard_to_response, ceo_suspends_or_cancels_by_written_instrument] =>
+        ndis_act_s90_subsection_4_response_based_action notice_under_s83_1_given nominee_reports_event_or_likely_event_in_response ceo_satisfied_appropriate_having_regard_to_response ceo_suspends_or_cancels_by_written_instrument
+    | _ => false)
+theorem ndis_act_s90_subsection_4_response_based_action_truth_table_row_count : ndis_act_s90_subsection_4_response_based_action_truth_table.length = 16 := by simp [ndis_act_s90_subsection_4_response_based_action_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_4_response_based_action_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s90_subsection_4_response_based_action_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s90_subsection_4_response_based_action_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_4_response_based_action_truth_table = 1 := by decide
+theorem ndis_act_s90_subsection_4_response_based_action_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_4_response_based_action_truth_table = 15 := by decide
+
+def ndis_act_s90_subsection_4a_report_based_action_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nominee_reports_event_or_likely_event_under_s83_3a, ceo_satisfied_appropriate_having_regard_to_information, ceo_suspends_or_cancels_by_written_instrument] =>
+        ndis_act_s90_subsection_4a_report_based_action nominee_reports_event_or_likely_event_under_s83_3a ceo_satisfied_appropriate_having_regard_to_information ceo_suspends_or_cancels_by_written_instrument
+    | _ => false)
+theorem ndis_act_s90_subsection_4a_report_based_action_truth_table_row_count : ndis_act_s90_subsection_4a_report_based_action_truth_table.length = 8 := by simp [ndis_act_s90_subsection_4a_report_based_action_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_4a_report_based_action_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s90_subsection_4a_report_based_action_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s90_subsection_4a_report_based_action_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_4a_report_based_action_truth_table = 1 := by decide
+theorem ndis_act_s90_subsection_4a_report_based_action_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_4a_report_based_action_truth_table = 7 := by decide
+
+def ndis_act_s90_subsection_5_notice_noncompliance_action_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notice_under_s83_1_or_s84_1_given, nominee_fails_to_comply_with_notice_requirement, ceo_suspends_or_cancels_by_written_instrument] =>
+        ndis_act_s90_subsection_5_notice_noncompliance_action notice_under_s83_1_or_s84_1_given nominee_fails_to_comply_with_notice_requirement ceo_suspends_or_cancels_by_written_instrument
+    | _ => false)
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_truth_table_row_count : ndis_act_s90_subsection_5_notice_noncompliance_action_truth_table.length = 8 := by simp [ndis_act_s90_subsection_5_notice_noncompliance_action_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_5_notice_noncompliance_action_truth_table = 1 := by decide
+theorem ndis_act_s90_subsection_5_notice_noncompliance_action_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_5_notice_noncompliance_action_truth_table = 7 := by decide
+
+def ndis_act_s90_subsection_5a_reporting_noncompliance_action_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nominee_required_to_report_under_s83_3a, nominee_fails_to_comply_with_reporting_requirement, ceo_suspends_or_cancels_by_written_instrument] =>
+        ndis_act_s90_subsection_5a_reporting_noncompliance_action nominee_required_to_report_under_s83_3a nominee_fails_to_comply_with_reporting_requirement ceo_suspends_or_cancels_by_written_instrument
+    | _ => false)
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_truth_table_row_count : ndis_act_s90_subsection_5a_reporting_noncompliance_action_truth_table.length = 8 := by simp [ndis_act_s90_subsection_5a_reporting_noncompliance_action_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_5a_reporting_noncompliance_action_truth_table = 1 := by decide
+theorem ndis_act_s90_subsection_5a_reporting_noncompliance_action_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_5a_reporting_noncompliance_action_truth_table = 7 := by decide
+
+def ndis_act_s90_subsection_6_instrument_copies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_cancelled_or_suspended_under_s90, copy_given_to_person, copy_given_to_participant] =>
+        ndis_act_s90_subsection_6_instrument_copies appointment_cancelled_or_suspended_under_s90 copy_given_to_person copy_given_to_participant
+    | _ => false)
+theorem ndis_act_s90_subsection_6_instrument_copies_truth_table_row_count : ndis_act_s90_subsection_6_instrument_copies_truth_table.length = 8 := by simp [ndis_act_s90_subsection_6_instrument_copies_truth_table, booleanAssignments_length]
+theorem ndis_act_s90_subsection_6_instrument_copies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s90_subsection_6_instrument_copies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s90_subsection_6_instrument_copies_truth_table_true_count : booleanTrueCount ndis_act_s90_subsection_6_instrument_copies_truth_table = 5 := by decide
+theorem ndis_act_s90_subsection_6_instrument_copies_truth_table_false_count : booleanFalseCount ndis_act_s90_subsection_6_instrument_copies_truth_table = 3 := by decide
+
+def ndis_act_s91_subsection_1_harm_suspension_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [person_is_nominee, reasonable_grounds_to_believe_physical_harm_caused_or_likely, reasonable_grounds_to_believe_mental_harm_caused_or_likely, reasonable_grounds_to_believe_financial_harm_caused_or_likely, ceo_suspends_by_written_instrument] =>
+        ndis_act_s91_subsection_1_harm_suspension person_is_nominee reasonable_grounds_to_believe_physical_harm_caused_or_likely reasonable_grounds_to_believe_mental_harm_caused_or_likely reasonable_grounds_to_believe_financial_harm_caused_or_likely ceo_suspends_by_written_instrument
+    | _ => false)
+theorem ndis_act_s91_subsection_1_harm_suspension_truth_table_row_count : ndis_act_s91_subsection_1_harm_suspension_truth_table.length = 32 := by simp [ndis_act_s91_subsection_1_harm_suspension_truth_table, booleanAssignments_length]
+theorem ndis_act_s91_subsection_1_harm_suspension_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s91_subsection_1_harm_suspension_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s91_subsection_1_harm_suspension_truth_table_true_count : booleanTrueCount ndis_act_s91_subsection_1_harm_suspension_truth_table = 7 := by decide
+theorem ndis_act_s91_subsection_1_harm_suspension_truth_table_false_count : booleanFalseCount ndis_act_s91_subsection_1_harm_suspension_truth_table = 25 := by decide
+
+def ndis_act_s91_subsection_2_suspension_notice_and_copies_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [suspended_under_s91_1, copy_given_to_person, copy_given_to_participant, written_notice_requests_reasons_from_person, notice_specifies_28_days_after_given] =>
+        ndis_act_s91_subsection_2_suspension_notice_and_copies suspended_under_s91_1 copy_given_to_person copy_given_to_participant written_notice_requests_reasons_from_person notice_specifies_28_days_after_given
+    | _ => false)
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_truth_table_row_count : ndis_act_s91_subsection_2_suspension_notice_and_copies_truth_table.length = 32 := by simp [ndis_act_s91_subsection_2_suspension_notice_and_copies_truth_table, booleanAssignments_length]
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_truth_table_true_count : booleanTrueCount ndis_act_s91_subsection_2_suspension_notice_and_copies_truth_table = 17 := by decide
+theorem ndis_act_s91_subsection_2_suspension_notice_and_copies_truth_table_false_count : booleanFalseCount ndis_act_s91_subsection_2_suspension_notice_and_copies_truth_table = 15 := by decide
+
+def ndis_act_s91_subsection_3_timely_statement_cancellation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [suspended_under_s91_1, statement_given_within_28_days, ceo_cancels_by_written_instrument] =>
+        ndis_act_s91_subsection_3_timely_statement_cancellation suspended_under_s91_1 statement_given_within_28_days ceo_cancels_by_written_instrument
+    | _ => false)
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_truth_table_row_count : ndis_act_s91_subsection_3_timely_statement_cancellation_truth_table.length = 8 := by simp [ndis_act_s91_subsection_3_timely_statement_cancellation_truth_table, booleanAssignments_length]
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_truth_table_true_count : booleanTrueCount ndis_act_s91_subsection_3_timely_statement_cancellation_truth_table = 1 := by decide
+theorem ndis_act_s91_subsection_3_timely_statement_cancellation_truth_table_false_count : booleanFalseCount ndis_act_s91_subsection_3_timely_statement_cancellation_truth_table = 7 := by decide
+
+def ndis_act_s91_subsection_4_decision_timing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [timely_statement_received_under_s91_3, ceo_decides_as_soon_as_practicable_after_receipt] =>
+        ndis_act_s91_subsection_4_decision_timing timely_statement_received_under_s91_3 ceo_decides_as_soon_as_practicable_after_receipt
+    | _ => false)
+theorem ndis_act_s91_subsection_4_decision_timing_truth_table_row_count : ndis_act_s91_subsection_4_decision_timing_truth_table.length = 4 := by simp [ndis_act_s91_subsection_4_decision_timing_truth_table, booleanAssignments_length]
+theorem ndis_act_s91_subsection_4_decision_timing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s91_subsection_4_decision_timing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s91_subsection_4_decision_timing_truth_table_true_count : booleanTrueCount ndis_act_s91_subsection_4_decision_timing_truth_table = 3 := by decide
+theorem ndis_act_s91_subsection_4_decision_timing_truth_table_false_count : booleanFalseCount ndis_act_s91_subsection_4_decision_timing_truth_table = 1 := by decide
+
+def ndis_act_s91_subsection_5_no_cancellation_effects_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ceo_decides_not_to_cancel_under_s91_3, suspension_ends, written_decision_notice_to_person, written_decision_notice_to_participant] =>
+        ndis_act_s91_subsection_5_no_cancellation_effects ceo_decides_not_to_cancel_under_s91_3 suspension_ends written_decision_notice_to_person written_decision_notice_to_participant
+    | _ => false)
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_truth_table_row_count : ndis_act_s91_subsection_5_no_cancellation_effects_truth_table.length = 16 := by simp [ndis_act_s91_subsection_5_no_cancellation_effects_truth_table, booleanAssignments_length]
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_truth_table_true_count : booleanTrueCount ndis_act_s91_subsection_5_no_cancellation_effects_truth_table = 9 := by decide
+theorem ndis_act_s91_subsection_5_no_cancellation_effects_truth_table_false_count : booleanFalseCount ndis_act_s91_subsection_5_no_cancellation_effects_truth_table = 7 := by decide
+
+def ndis_act_s91_subsection_6_no_statement_cancellation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [suspended_under_s91_1, no_statement_within_28_days, cancelled_by_written_instrument, cancelled_as_soon_as_practicable_after_period] =>
+        ndis_act_s91_subsection_6_no_statement_cancellation suspended_under_s91_1 no_statement_within_28_days cancelled_by_written_instrument cancelled_as_soon_as_practicable_after_period
+    | _ => false)
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_truth_table_row_count : ndis_act_s91_subsection_6_no_statement_cancellation_truth_table.length = 16 := by simp [ndis_act_s91_subsection_6_no_statement_cancellation_truth_table, booleanAssignments_length]
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_truth_table_true_count : booleanTrueCount ndis_act_s91_subsection_6_no_statement_cancellation_truth_table = 13 := by decide
+theorem ndis_act_s91_subsection_6_no_statement_cancellation_truth_table_false_count : booleanFalseCount ndis_act_s91_subsection_6_no_statement_cancellation_truth_table = 3 := by decide
+
+def ndis_act_s91_subsection_7_cancellation_copies_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_cancelled_under_s91, copy_given_to_person, copy_given_to_participant] =>
+        ndis_act_s91_subsection_7_cancellation_copies appointment_cancelled_under_s91 copy_given_to_person copy_given_to_participant
+    | _ => false)
+theorem ndis_act_s91_subsection_7_cancellation_copies_truth_table_row_count : ndis_act_s91_subsection_7_cancellation_copies_truth_table.length = 8 := by simp [ndis_act_s91_subsection_7_cancellation_copies_truth_table, booleanAssignments_length]
+theorem ndis_act_s91_subsection_7_cancellation_copies_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s91_subsection_7_cancellation_copies_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s91_subsection_7_cancellation_copies_truth_table_true_count : booleanTrueCount ndis_act_s91_subsection_7_cancellation_copies_truth_table = 5 := by decide
+theorem ndis_act_s91_subsection_7_cancellation_copies_truth_table_false_count : booleanFalseCount ndis_act_s91_subsection_7_cancellation_copies_truth_table = 3 := by decide
+
+def ndis_act_s92_subsection_1_rules_continue_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rules_under_s45b_7_apply_to_nominee, appointment_cancelled_under_s89_90_or_91, rules_continue_as_if_not_cancelled] =>
+        ndis_act_s92_subsection_1_rules_continue rules_under_s45b_7_apply_to_nominee appointment_cancelled_under_s89_90_or_91 rules_continue_as_if_not_cancelled
+    | _ => false)
+theorem ndis_act_s92_subsection_1_rules_continue_truth_table_row_count : ndis_act_s92_subsection_1_rules_continue_truth_table.length = 8 := by simp [ndis_act_s92_subsection_1_rules_continue_truth_table, booleanAssignments_length]
+theorem ndis_act_s92_subsection_1_rules_continue_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s92_subsection_1_rules_continue_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s92_subsection_1_rules_continue_truth_table_true_count : booleanTrueCount ndis_act_s92_subsection_1_rules_continue_truth_table = 7 := by decide
+theorem ndis_act_s92_subsection_1_rules_continue_truth_table_false_count : booleanFalseCount ndis_act_s92_subsection_1_rules_continue_truth_table = 1 := by decide
+
+def ndis_act_s92_subsection_2_suspension_no_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointment_suspended, appointment_has_effect_for_act] =>
+        ndis_act_s92_subsection_2_suspension_no_effect appointment_suspended appointment_has_effect_for_act
+    | _ => false)
+theorem ndis_act_s92_subsection_2_suspension_no_effect_truth_table_row_count : ndis_act_s92_subsection_2_suspension_no_effect_truth_table.length = 4 := by simp [ndis_act_s92_subsection_2_suspension_no_effect_truth_table, booleanAssignments_length]
+theorem ndis_act_s92_subsection_2_suspension_no_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s92_subsection_2_suspension_no_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s92_subsection_2_suspension_no_effect_truth_table_true_count : booleanTrueCount ndis_act_s92_subsection_2_suspension_no_effect_truth_table = 3 := by decide
+theorem ndis_act_s92_subsection_2_suspension_no_effect_truth_table_false_count : booleanFalseCount ndis_act_s92_subsection_2_suspension_no_effect_truth_table = 1 := by decide
+
+def ndis_act_s92_subsection_3_replacement_appointment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appointment_suspended_under_s90_or_s91, replacement_appointed_under_s86_or_s87, replacement_period_specified_in_instrument] =>
+        ndis_act_s92_subsection_3_replacement_appointment appointment_suspended_under_s90_or_s91 replacement_appointed_under_s86_or_s87 replacement_period_specified_in_instrument
+    | _ => false)
+theorem ndis_act_s92_subsection_3_replacement_appointment_truth_table_row_count : ndis_act_s92_subsection_3_replacement_appointment_truth_table.length = 8 := by simp [ndis_act_s92_subsection_3_replacement_appointment_truth_table, booleanAssignments_length]
+theorem ndis_act_s92_subsection_3_replacement_appointment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s92_subsection_3_replacement_appointment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s92_subsection_3_replacement_appointment_truth_table_true_count : booleanTrueCount ndis_act_s92_subsection_3_replacement_appointment_truth_table = 1 := by decide
+theorem ndis_act_s92_subsection_3_replacement_appointment_truth_table_false_count : booleanFalseCount ndis_act_s92_subsection_3_replacement_appointment_truth_table = 7 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T14:23:57.199111+00:00",
+  "jobs_sha256": "381d64272036b746aef6b0b12f74af220a519a94627c0cb789668f00c2fa974f",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "i2-assets-retry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2050230215f6ca10d68beb1a039600976c7b3793cb6f4207a5ecd3b1ee07ce16"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:23:12.270934+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-170",
+  "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2",
+  "extractor_version": 5,
+  "provision_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+  "focus": "5",
+  "focus_span": {
+    "start": 1358,
+    "end": 1482,
+    "sha256": "95d3f3b9d5b29d32f695f4c9faf5b053cdb8a3407a5990608b8619ad54865429"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the trustee gain or loss disregarded? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 1533.51,
+    "prompt_sha256": "79a7fc9b276f845795a545a9dfe9097a8d870f17640ea220991f76dd4c6046fe",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 353,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 135089066
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1533.51,
+        "prompt_sha256": "79a7fc9b276f845795a545a9dfe9097a8d870f17640ea220991f76dd4c6046fe",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 353,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 135089066
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "trustee_gain_or_loss_disregarded",
+    "meaning": "the trustee gain or loss is disregarded",
+    "inputs": [
+      "asset_acquired_before_1985"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "asset_acquired_before_1985",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'trustee'",
+      "does not model the definition of 'capital gain or capital loss'",
+      "does not model the definition of 'asset'"
+    ]
+  },
+  "formula": {
+    "var": "asset_acquired_before_1985"
+  },
+  "evidence_span": {
+    "start": 1358,
+    "end": 1482,
+    "sha256": "95d3f3b9d5b29d32f695f4c9faf5b053cdb8a3407a5990608b8619ad54865429"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

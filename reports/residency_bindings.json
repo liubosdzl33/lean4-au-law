@@ -1,0 +1,462 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/residency/i1.json",
+      "candidate_sha256": "520eb9ec065a2fd6633fd905cc8ea8b4aadc2f767ec17c4cbe7b5ae07e1a2757",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "reviewed_rule": "tax_res_i1_event",
+      "reviewed_formula_sha256": "1874ecc4c8df1e19e497cad15c085e4a5e1bdf653afa88a06fb49b2b1bdf0f4b",
+      "assumptions": "Residence cessation is supplied as a legal classification.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/residency/i1-assets.json",
+      "candidate_sha256": "7aeb9ba24b0dc5634a96795242da9a04816e43167b0bc9865245055540765037",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "reviewed_rule": "tax_res_i1_asset",
+      "reviewed_formula_sha256": "aaa3a23427bf9d36835136b36a458a8a537689a0ab4d1a80e0fb019a8b00d208",
+      "assumptions": "The draft reverses the specified property exclusions. Other taxable Australian property is a separate classification.",
+      "assignments": 32,
+      "differences": 10,
+      "counterexamples": [
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": false,
+            "option": false,
+            "otherTAP": false
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": true,
+            "covered_by_item_1_or_3": false,
+            "covered_by_item_4_and_linked_to_item_1_or_3": false
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": false,
+            "item3": false,
+            "optionItem4To1Or3": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": false,
+            "option": false,
+            "otherTAP": true
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": false,
+            "covered_by_item_4_and_linked_to_item_1_or_3": false
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": false,
+            "item3": false,
+            "optionItem4To1Or3": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": false,
+            "option": true,
+            "otherTAP": false
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": false,
+            "covered_by_item_4_and_linked_to_item_1_or_3": true
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": false,
+            "item3": false,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": false,
+            "option": true,
+            "otherTAP": true
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": false,
+            "covered_by_item_4_and_linked_to_item_1_or_3": true
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": false,
+            "item3": false,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": true,
+            "option": true,
+            "otherTAP": false
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": true,
+            "covered_by_item_4_and_linked_to_item_1_or_3": true
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": false,
+            "item3": true,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": true,
+            "option": true,
+            "otherTAP": true
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": true,
+            "covered_by_item_4_and_linked_to_item_1_or_3": true
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": false,
+            "item3": true,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": true,
+            "item3": false,
+            "option": true,
+            "otherTAP": false
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": true,
+            "covered_by_item_4_and_linked_to_item_1_or_3": true
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": true,
+            "item3": false,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": true,
+            "item3": false,
+            "option": true,
+            "otherTAP": true
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": true,
+            "covered_by_item_4_and_linked_to_item_1_or_3": true
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": true,
+            "item3": false,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": true,
+            "item3": true,
+            "option": true,
+            "otherTAP": false
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": true,
+            "covered_by_item_4_and_linked_to_item_1_or_3": true
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": true,
+            "item3": true,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": true,
+            "item3": true,
+            "option": true,
+            "otherTAP": true
+          },
+          "candidate_inputs": {
+            "owned_before_event": true,
+            "not_taxable_australian_property": false,
+            "covered_by_item_1_or_3": true,
+            "covered_by_item_4_and_linked_to_item_1_or_3": true
+          },
+          "reviewed_inputs": {
+            "ownedJustBefore": true,
+            "item1": true,
+            "item3": true,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/residency/choice.json",
+      "candidate_sha256": "dcf772eee1b4be07d5cc48e8998445ad2ced69ed20109e4c5447a27fdb1fec7c",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:8ec96ff0049a159cbc8d38bab61aedff007b1193948df196ce773a65490f2efc",
+      "reviewed_rule": "tax_res_i1_choice",
+      "reviewed_formula_sha256": "4ea850f49c2a471c601b152915c8fbccf01bf0e6ceae9ba0bd3e45781de15055",
+      "assumptions": "The choice is available to an individual and applies to all covered assets.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/residency/i2.json",
+      "candidate_sha256": "dd342bf263b6f9d722918766ec4245563acb208016fc5a19104cba0363cba771",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "reviewed_rule": "tax_res_i2_event",
+      "reviewed_formula_sha256": "8b94a1be3ee3df5ede78cf7b209fcaf50fa332889d6561183a14f35cfd958371",
+      "assumptions": "Trust residence for CGT purposes is supplied.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/residency/i2-assets-retry.json",
+      "candidate_sha256": "2050230215f6ca10d68beb1a039600976c7b3793cb6f4207a5ecd3b1ee07ce16",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "reviewed_rule": "tax_res_i2_asset",
+      "reviewed_formula_sha256": "50d6bee7beceffdeed09f0a87e34844fff4c22e18fbe5aa7b02db9c63c1c842a",
+      "assumptions": "The draft omits the specified property exclusions.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": false,
+            "option": true
+          },
+          "candidate_inputs": {
+            "trustee_owns_asset_before_i2": true
+          },
+          "reviewed_inputs": {
+            "ownedAsTrusteeJustBefore": true,
+            "item1": false,
+            "item3": false,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": true,
+            "option": false
+          },
+          "candidate_inputs": {
+            "trustee_owns_asset_before_i2": true
+          },
+          "reviewed_inputs": {
+            "ownedAsTrusteeJustBefore": true,
+            "item1": false,
+            "item3": true,
+            "optionItem4To1Or3": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": false,
+            "item3": true,
+            "option": true
+          },
+          "candidate_inputs": {
+            "trustee_owns_asset_before_i2": true
+          },
+          "reviewed_inputs": {
+            "ownedAsTrusteeJustBefore": true,
+            "item1": false,
+            "item3": true,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": true,
+            "item3": false,
+            "option": false
+          },
+          "candidate_inputs": {
+            "trustee_owns_asset_before_i2": true
+          },
+          "reviewed_inputs": {
+            "ownedAsTrusteeJustBefore": true,
+            "item1": true,
+            "item3": false,
+            "optionItem4To1Or3": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": true,
+            "item3": false,
+            "option": true
+          },
+          "candidate_inputs": {
+            "trustee_owns_asset_before_i2": true
+          },
+          "reviewed_inputs": {
+            "ownedAsTrusteeJustBefore": true,
+            "item1": true,
+            "item3": false,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": true,
+            "item3": true,
+            "option": false
+          },
+          "candidate_inputs": {
+            "trustee_owns_asset_before_i2": true
+          },
+          "reviewed_inputs": {
+            "ownedAsTrusteeJustBefore": true,
+            "item1": true,
+            "item3": true,
+            "optionItem4To1Or3": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "owned": true,
+            "item1": true,
+            "item3": true,
+            "option": true
+          },
+          "candidate_inputs": {
+            "trustee_owns_asset_before_i2": true
+          },
+          "reviewed_inputs": {
+            "ownedAsTrusteeJustBefore": true,
+            "item1": true,
+            "item3": true,
+            "optionItem4To1Or3": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/residency/i2-disregard.json",
+      "candidate_sha256": "290b129547dc3186feb188e660f70a9fe0e4974b8da1524852473de40390bcda",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "reviewed_rule": "tax_res_i2_pre_cgt",
+      "reviewed_formula_sha256": "43f0922016494037c8115c3a3d458e0efd0bae4520b8183d62fa2ee1ead23a73",
+      "assumptions": "The cutoff is before 20 September 1985.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "f13ea4976bc6f0955488e176da14da58b3d57dd11465f73579508905a7597a33"
+}

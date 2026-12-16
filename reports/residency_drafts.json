@@ -1,0 +1,39 @@
+{
+  "updated_at_utc": "2026-12-16T14:23:12.287673+00:00",
+  "jobs_sha256": "5746b1def3b6169fdafc354b3a0c01e75fa3e841dad327778df7870506a38f80",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "i1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "520eb9ec065a2fd6633fd905cc8ea8b4aadc2f767ec17c4cbe7b5ae07e1a2757"
+    },
+    {
+      "name": "i1-assets",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7aeb9ba24b0dc5634a96795242da9a04816e43167b0bc9865245055540765037"
+    },
+    {
+      "name": "choice",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dcf772eee1b4be07d5cc48e8998445ad2ced69ed20109e4c5447a27fdb1fec7c"
+    },
+    {
+      "name": "i2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dd342bf263b6f9d722918766ec4245563acb208016fc5a19104cba0363cba771"
+    },
+    {
+      "name": "i2-assets",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/residency/i2-assets.failure.json",
+      "failure_report_sha256": "0274bf704078eee8f8618800a13f5c73f5179153eb8f92ae8fc3d99f1bf3cd1a"
+    },
+    {
+      "name": "i2-disregard",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "290b129547dc3186feb188e660f70a9fe0e4974b8da1524852473de40390bcda"
+    }
+  ]
+}

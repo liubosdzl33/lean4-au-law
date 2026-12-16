@@ -1,9 +1,16 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the share and receipt CGT review
+**Prepared:** 17 December 2026, after the residency CGT review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Residency ending
+
+The [residency model](../docs/RESIDENCY_CGT.md) checks that first-element
+resets cannot coexist with the relevant disregard, including the individual
+I1 choice. Five additional scenarios pass. The asset exclusions concern
+specific items of section 855-15. The model does not infer those classifications.
 
 ## Share payments and special receipts
 
@@ -50,7 +57,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate thirty-six
+The [automated interaction checks](rule_conflict_checks.json) enumerate forty-one
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

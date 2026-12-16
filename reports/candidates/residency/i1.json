@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:22:11.908028+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-160",
+  "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1",
+  "extractor_version": 5,
+  "provision_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+  "focus": "1",
+  "focus_span": {
+    "start": 81,
+    "end": 148,
+    "sha256": "9946d93d68137d5d866faeccab3da7106d9f0ed7e246081a90bbcd93112c0fb2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event I1 happen? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 1198.69,
+    "prompt_sha256": "1519a5352eade407a73a739408a4f2aa83e788d16fa710188cc3d20efbb35eb8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 337,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 85,
+    "load_duration_ns": 126478739
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1198.69,
+        "prompt_sha256": "1519a5352eade407a73a739408a4f2aa83e788d16fa710188cc3d20efbb35eb8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 337,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 85,
+        "load_duration_ns": 126478739
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_i1_happens",
+    "meaning": "true means you stop being an Australian resident",
+    "inputs": [
+      "residency_stopped"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "residency_stopped",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "legal interpretation not modeled",
+      "circumstances of stopping residency not modeled"
+    ]
+  },
+  "formula": {
+    "var": "residency_stopped"
+  },
+  "evidence_span": {
+    "start": 81,
+    "end": 147,
+    "sha256": "51b94f22a50d1f4a40553c360c08b114096a3234a8c8d27adf9247f3d04ab1bf"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

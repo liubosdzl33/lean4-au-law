@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:22:31.788313+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-165",
+  "provision_key": "v3:8ec96ff0049a159cbc8d38bab61aedff007b1193948df196ce773a65490f2efc",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-165 Exception for individuals",
+  "extractor_version": 5,
+  "provision_sha256": "e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c",
+  "focus": "2",
+  "focus_span": {
+    "start": 80,
+    "end": 231,
+    "sha256": "d49e20773f12c7811d9ebab578feceb0b990ae2bcb77c47f645b285ca018a740"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Who can choose to disregard gains and losses under 104-165(2)? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 1672.35,
+    "prompt_sha256": "a78d67d0028eae6aa450a0c4cf822ee9dcd09d4cfe74adb822e7ed79ec882656",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 359,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 128,
+    "load_duration_ns": 142689876
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1672.35,
+        "prompt_sha256": "a78d67d0028eae6aa450a0c4cf822ee9dcd09d4cfe74adb822e7ed79ec882656",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 359,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 128,
+        "load_duration_ns": 142689876
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_disregard_gain_loss",
+    "meaning": "true means the individual has chosen to disregard gains and losses from CGT assets covered by CGT event I1",
+    "inputs": [
+      "is_individual",
+      "has_chosen_to_disregard"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_individual",
+          "value": true
+        },
+        {
+          "input": "has_chosen_to_disregard",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the choice must be made in accordance with the Act",
+      "the assets must be covered by CGT event I1"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_individual"
+      },
+      {
+        "var": "has_chosen_to_disregard"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 80,
+    "end": 230,
+    "sha256": "50ad8cf7cf06ba8310aaed67f6f47274283fbe56253c1aaeb965e2ae4c3b26d0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

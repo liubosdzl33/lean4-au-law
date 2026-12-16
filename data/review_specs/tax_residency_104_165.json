@@ -1,0 +1,74 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-165",
+  "provision_key": "v3:8ec96ff0049a159cbc8d38bab61aedff007b1193948df196ce773a65490f2efc",
+  "provision_sha256": "e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-165": {
+      "start": 0,
+      "end": 832,
+      "sha256": "e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c"
+    },
+    "104-165(2)": {
+      "start": 80,
+      "end": 231,
+      "sha256": "d49e20773f12c7811d9ebab578feceb0b990ae2bcb77c47f645b285ca018a740"
+    },
+    "104-165(3)": {
+      "start": 231,
+      "end": 832,
+      "sha256": "999cede9ac9fea68c75eb2cdbb7c5351ab9ea88aa4e9401cd92dff9121b137b0"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_res_i1_choice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "individual",
+        "chooses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "chooses"
+          }
+        ]
+      },
+      "review_note": "An individual may choose to disregard gains and losses from all assets covered by I1.",
+      "passage_ids": [
+        "104-165(2)"
+      ]
+    },
+    {
+      "id": "tax_res_i1_deemed_property",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "choiceMade",
+        "coveredAsset"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "choiceMade"
+          },
+          {
+            "var": "coveredAsset"
+          }
+        ]
+      },
+      "review_note": "Each covered asset is treated as taxable Australian property when the individual chooses.",
+      "passage_ids": [
+        "104-165(3)"
+      ]
+    }
+  ]
+}

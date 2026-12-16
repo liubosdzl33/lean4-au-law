@@ -2383,6 +2383,263 @@
       },
       "expect": "disjoint",
       "interpretation": "The effective H2 route excludes borrowing and credit."
+    },
+    {
+      "id": "i1-reset-raw-bar",
+      "variables": [
+        "indirectRealProperty",
+        "optionOrRightToIndirect",
+        "disregarded5",
+        "disregarded6",
+        "individualChoice165"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_res_i1_reset_class",
+          "inputs": {
+            "indirectRealProperty": {
+              "var": "indirectRealProperty"
+            },
+            "optionOrRightToIndirect": {
+              "var": "optionOrRightToIndirect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_res_i1_reset_bar",
+          "inputs": {
+            "disregarded5": {
+              "var": "disregarded5"
+            },
+            "disregarded6": {
+              "var": "disregarded6"
+            },
+            "individualChoice165": {
+              "var": "individualChoice165"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A qualifying property class can meet a reset exception."
+    },
+    {
+      "id": "i1-reset-effective-bar",
+      "variables": [
+        "indirectRealProperty",
+        "optionOrRightToIndirect",
+        "disregarded5",
+        "disregarded6",
+        "individualChoice165"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_res_i1_reset_class",
+              "inputs": {
+                "indirectRealProperty": {
+                  "var": "indirectRealProperty"
+                },
+                "optionOrRightToIndirect": {
+                  "var": "optionOrRightToIndirect"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_res_i1_reset_bar",
+                "inputs": {
+                  "disregarded5": {
+                    "var": "disregarded5"
+                  },
+                  "disregarded6": {
+                    "var": "disregarded6"
+                  },
+                  "individualChoice165": {
+                    "var": "individualChoice165"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_res_i1_reset_bar",
+          "inputs": {
+            "disregarded5": {
+              "var": "disregarded5"
+            },
+            "disregarded6": {
+              "var": "disregarded6"
+            },
+            "individualChoice165": {
+              "var": "individualChoice165"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The first-element reset is disabled by a listed disregard."
+    },
+    {
+      "id": "i1-choice-reset-bar",
+      "variables": [
+        "indirectRealProperty",
+        "optionOrRightToIndirect",
+        "disregarded5",
+        "disregarded6",
+        "individual",
+        "chooses"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_res_i1_reset_class",
+              "inputs": {
+                "indirectRealProperty": {
+                  "var": "indirectRealProperty"
+                },
+                "optionOrRightToIndirect": {
+                  "var": "optionOrRightToIndirect"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_res_i1_reset_bar",
+                "inputs": {
+                  "disregarded5": {
+                    "var": "disregarded5"
+                  },
+                  "disregarded6": {
+                    "var": "disregarded6"
+                  },
+                  "individualChoice165": {
+                    "rule": {
+                      "id": "tax_res_i1_choice",
+                      "inputs": {
+                        "individual": {
+                          "var": "individual"
+                        },
+                        "chooses": {
+                          "var": "chooses"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_res_i1_choice",
+          "inputs": {
+            "individual": {
+              "var": "individual"
+            },
+            "chooses": {
+              "var": "chooses"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An individual choice prevents the first-element reset."
+    },
+    {
+      "id": "i2-reset-raw-bar",
+      "variables": [
+        "indirectRealProperty",
+        "optionOrRightToIndirect",
+        "disregarded5"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_res_i2_reset_class",
+          "inputs": {
+            "indirectRealProperty": {
+              "var": "indirectRealProperty"
+            },
+            "optionOrRightToIndirect": {
+              "var": "optionOrRightToIndirect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_res_i2_reset_bar",
+          "inputs": {
+            "disregarded5": {
+              "var": "disregarded5"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A trust asset may qualify by class and be disregarded under subsection 5."
+    },
+    {
+      "id": "i2-reset-effective-bar",
+      "variables": [
+        "indirectRealProperty",
+        "optionOrRightToIndirect",
+        "disregarded5"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_res_i2_reset_class",
+              "inputs": {
+                "indirectRealProperty": {
+                  "var": "indirectRealProperty"
+                },
+                "optionOrRightToIndirect": {
+                  "var": "optionOrRightToIndirect"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_res_i2_reset_bar",
+                "inputs": {
+                  "disregarded5": {
+                    "var": "disregarded5"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_res_i2_reset_bar",
+          "inputs": {
+            "disregarded5": {
+              "var": "disregarded5"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A pre-CGT disregard prevents the I2 first-element reset."
     }
   ]
 }

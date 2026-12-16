@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [residency increment](RESIDENCY_CGT.md) adds 12 rules across sections 104-160, 104-165 and 104-170. The ledger has 2,306 rules and the pinned-source audit matches 592 headings, with 21,009 unmatched.
+
 The [share and receipt increment](SHARE_AND_RECEIPT_CGT.md) adds 17 rules across sections 104-135, 104-145, 104-150 and 104-155. The ledger has 2,294 rules and the pinned-source audit matches 589 headings, with 21,012 unmatched.
 
 The [lease CGT increment](LEASE_CGT_EVENTS.md) adds 12 rules across sections 104-110 to 104-130. The ledger has 2,277 rules and the pinned-source audit matches 585 headings, with 21,016 unmatched.

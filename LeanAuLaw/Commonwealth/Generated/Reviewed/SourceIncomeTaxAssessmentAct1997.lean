@@ -3925,6 +3925,222 @@ theorem tax_shares_h2_bar_option_depends_on_unitTrustAcquire :
 theorem tax_shares_h2_bar_option_rejecting_assignment :
     tax_shares_h2_bar_option false false false = false := rfl
 
+/- Reviewed on 2026-12-17. I1 happens when Australian residence ceases.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b. -/
+def tax_res_i1_event (stopsAustralianResident : Bool) : Bool :=
+  stopsAustralianResident
+theorem tax_res_i1_event_satisfying_assignment :
+    tax_res_i1_event true = true := rfl
+theorem tax_res_i1_event_depends_on_stopsAustralianResident :
+    (tax_res_i1_event false = false) ∧
+      tax_res_i1_event true = true := by constructor <;> rfl
+theorem tax_res_i1_event_rejecting_assignment :
+    tax_res_i1_event false = false := rfl
+
+/- Reviewed on 2026-12-17. Review each asset owned just before cessation except the specified taxable Australian property.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b. -/
+def tax_res_i1_asset (ownedJustBefore item1 item3 optionItem4To1Or3 : Bool) : Bool :=
+  (ownedJustBefore && (!(item1 || item3 || optionItem4To1Or3)))
+theorem tax_res_i1_asset_satisfying_assignment :
+    tax_res_i1_asset true false false false = true := rfl
+theorem tax_res_i1_asset_depends_on_ownedJustBefore :
+    (tax_res_i1_asset false false false false = false) ∧
+      tax_res_i1_asset true false false false = true := by constructor <;> rfl
+theorem tax_res_i1_asset_depends_on_item1 :
+    (tax_res_i1_asset true false false false = true) ∧
+      tax_res_i1_asset true true false false = false := by constructor <;> rfl
+theorem tax_res_i1_asset_depends_on_item3 :
+    (tax_res_i1_asset true false false false = true) ∧
+      tax_res_i1_asset true false true false = false := by constructor <;> rfl
+theorem tax_res_i1_asset_depends_on_optionItem4To1Or3 :
+    (tax_res_i1_asset true false false false = true) ∧
+      tax_res_i1_asset true false false true = false := by constructor <;> rfl
+theorem tax_res_i1_asset_rejecting_assignment :
+    tax_res_i1_asset false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The first elements reset for an indirect Australian real property interest or a right or option to acquire one, subject to subsection 4B.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b. -/
+def tax_res_i1_reset_class (indirectRealProperty optionOrRightToIndirect : Bool) : Bool :=
+  (indirectRealProperty || optionOrRightToIndirect)
+theorem tax_res_i1_reset_class_satisfying_assignment :
+    tax_res_i1_reset_class false true = true := rfl
+theorem tax_res_i1_reset_class_depends_on_indirectRealProperty :
+    (tax_res_i1_reset_class false false = false) ∧
+      tax_res_i1_reset_class true false = true := by constructor <;> rfl
+theorem tax_res_i1_reset_class_depends_on_optionOrRightToIndirect :
+    (tax_res_i1_reset_class false false = false) ∧
+      tax_res_i1_reset_class false true = true := by constructor <;> rfl
+theorem tax_res_i1_reset_class_rejecting_assignment :
+    tax_res_i1_reset_class false false = false := rfl
+
+/- Reviewed on 2026-12-17. The first-element reset does not apply when the gain or loss is disregarded under the listed provisions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (4B).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b. -/
+def tax_res_i1_reset_bar (disregarded5 disregarded6 individualChoice165 : Bool) : Bool :=
+  (disregarded5 || disregarded6 || individualChoice165)
+theorem tax_res_i1_reset_bar_satisfying_assignment :
+    tax_res_i1_reset_bar false false true = true := rfl
+theorem tax_res_i1_reset_bar_depends_on_disregarded5 :
+    (tax_res_i1_reset_bar false false false = false) ∧
+      tax_res_i1_reset_bar true false false = true := by constructor <;> rfl
+theorem tax_res_i1_reset_bar_depends_on_disregarded6 :
+    (tax_res_i1_reset_bar false false false = false) ∧
+      tax_res_i1_reset_bar false true false = true := by constructor <;> rfl
+theorem tax_res_i1_reset_bar_depends_on_individualChoice165 :
+    (tax_res_i1_reset_bar false false false = false) ∧
+      tax_res_i1_reset_bar false false true = true := by constructor <;> rfl
+theorem tax_res_i1_reset_bar_rejecting_assignment :
+    tax_res_i1_reset_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard gain or loss for an asset acquired before 20 September 1985.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b. -/
+def tax_res_i1_pre_cgt (acquiredBefore19850920 : Bool) : Bool :=
+  acquiredBefore19850920
+theorem tax_res_i1_pre_cgt_satisfying_assignment :
+    tax_res_i1_pre_cgt true = true := rfl
+theorem tax_res_i1_pre_cgt_depends_on_acquiredBefore19850920 :
+    (tax_res_i1_pre_cgt false = false) ∧
+      tax_res_i1_pre_cgt true = true := by constructor <;> rfl
+theorem tax_res_i1_pre_cgt_rejecting_assignment :
+    tax_res_i1_pre_cgt false = false := rfl
+
+/- Reviewed on 2026-12-17. An individual may choose to disregard gains and losses from all assets covered by I1.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-165 Exception for individuals / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c. -/
+def tax_res_i1_choice (individual chooses : Bool) : Bool :=
+  (individual && chooses)
+theorem tax_res_i1_choice_satisfying_assignment :
+    tax_res_i1_choice true true = true := rfl
+theorem tax_res_i1_choice_depends_on_individual :
+    (tax_res_i1_choice false true = false) ∧
+      tax_res_i1_choice true true = true := by constructor <;> rfl
+theorem tax_res_i1_choice_depends_on_chooses :
+    (tax_res_i1_choice true false = false) ∧
+      tax_res_i1_choice true true = true := by constructor <;> rfl
+theorem tax_res_i1_choice_rejecting_assignment :
+    tax_res_i1_choice false false = false := rfl
+
+/- Reviewed on 2026-12-17. Each covered asset is treated as taxable Australian property when the individual chooses.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-165 Exception for individuals / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c. -/
+def tax_res_i1_deemed_property (choiceMade coveredAsset : Bool) : Bool :=
+  (choiceMade && coveredAsset)
+theorem tax_res_i1_deemed_property_satisfying_assignment :
+    tax_res_i1_deemed_property true true = true := rfl
+theorem tax_res_i1_deemed_property_depends_on_choiceMade :
+    (tax_res_i1_deemed_property false true = false) ∧
+      tax_res_i1_deemed_property true true = true := by constructor <;> rfl
+theorem tax_res_i1_deemed_property_depends_on_coveredAsset :
+    (tax_res_i1_deemed_property true false = false) ∧
+      tax_res_i1_deemed_property true true = true := by constructor <;> rfl
+theorem tax_res_i1_deemed_property_rejecting_assignment :
+    tax_res_i1_deemed_property false false = false := rfl
+
+/- Reviewed on 2026-12-17. I2 happens when a trust stops being a resident trust for CGT purposes.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df. -/
+def tax_res_i2_event (trustStopsResidentForCGT : Bool) : Bool :=
+  trustStopsResidentForCGT
+theorem tax_res_i2_event_satisfying_assignment :
+    tax_res_i2_event true = true := rfl
+theorem tax_res_i2_event_depends_on_trustStopsResidentForCGT :
+    (tax_res_i2_event false = false) ∧
+      tax_res_i2_event true = true := by constructor <;> rfl
+theorem tax_res_i2_event_rejecting_assignment :
+    tax_res_i2_event false = false := rfl
+
+/- Reviewed on 2026-12-17. Review each asset owned as trustee just before cessation except the specified taxable Australian property.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df. -/
+def tax_res_i2_asset (ownedAsTrusteeJustBefore item1 item3 optionItem4To1Or3 : Bool) : Bool :=
+  (ownedAsTrusteeJustBefore && (!(item1 || item3 || optionItem4To1Or3)))
+theorem tax_res_i2_asset_satisfying_assignment :
+    tax_res_i2_asset true false false false = true := rfl
+theorem tax_res_i2_asset_depends_on_ownedAsTrusteeJustBefore :
+    (tax_res_i2_asset false false false false = false) ∧
+      tax_res_i2_asset true false false false = true := by constructor <;> rfl
+theorem tax_res_i2_asset_depends_on_item1 :
+    (tax_res_i2_asset true false false false = true) ∧
+      tax_res_i2_asset true true false false = false := by constructor <;> rfl
+theorem tax_res_i2_asset_depends_on_item3 :
+    (tax_res_i2_asset true false false false = true) ∧
+      tax_res_i2_asset true false true false = false := by constructor <;> rfl
+theorem tax_res_i2_asset_depends_on_optionItem4To1Or3 :
+    (tax_res_i2_asset true false false false = true) ∧
+      tax_res_i2_asset true false false true = false := by constructor <;> rfl
+theorem tax_res_i2_asset_rejecting_assignment :
+    tax_res_i2_asset false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The first elements reset for an indirect Australian real property interest or a right or option to acquire one, subject to subsection 4B.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df. -/
+def tax_res_i2_reset_class (indirectRealProperty optionOrRightToIndirect : Bool) : Bool :=
+  (indirectRealProperty || optionOrRightToIndirect)
+theorem tax_res_i2_reset_class_satisfying_assignment :
+    tax_res_i2_reset_class false true = true := rfl
+theorem tax_res_i2_reset_class_depends_on_indirectRealProperty :
+    (tax_res_i2_reset_class false false = false) ∧
+      tax_res_i2_reset_class true false = true := by constructor <;> rfl
+theorem tax_res_i2_reset_class_depends_on_optionOrRightToIndirect :
+    (tax_res_i2_reset_class false false = false) ∧
+      tax_res_i2_reset_class false true = true := by constructor <;> rfl
+theorem tax_res_i2_reset_class_rejecting_assignment :
+    tax_res_i2_reset_class false false = false := rfl
+
+/- Reviewed on 2026-12-17. The reset does not apply when the trustee gain or loss is disregarded under subsection 5.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (4B).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df. -/
+def tax_res_i2_reset_bar (disregarded5 : Bool) : Bool :=
+  disregarded5
+theorem tax_res_i2_reset_bar_satisfying_assignment :
+    tax_res_i2_reset_bar true = true := rfl
+theorem tax_res_i2_reset_bar_depends_on_disregarded5 :
+    (tax_res_i2_reset_bar false = false) ∧
+      tax_res_i2_reset_bar true = true := by constructor <;> rfl
+theorem tax_res_i2_reset_bar_rejecting_assignment :
+    tax_res_i2_reset_bar false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard the trustee gain or loss for a pre-20 September 1985 acquisition.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df. -/
+def tax_res_i2_pre_cgt (acquiredBefore19850920 : Bool) : Bool :=
+  acquiredBefore19850920
+theorem tax_res_i2_pre_cgt_satisfying_assignment :
+    tax_res_i2_pre_cgt true = true := rfl
+theorem tax_res_i2_pre_cgt_depends_on_acquiredBefore19850920 :
+    (tax_res_i2_pre_cgt false = false) ∧
+      tax_res_i2_pre_cgt true = true := by constructor <;> rfl
+theorem tax_res_i2_pre_cgt_rejecting_assignment :
+    tax_res_i2_pre_cgt false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -6184,5 +6400,149 @@ theorem tax_shares_h2_bar_option_input_assignments_are_distinct : (booleanAssign
 theorem tax_shares_h2_bar_option_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem tax_shares_h2_bar_option_truth_table_true_count : booleanTrueCount tax_shares_h2_bar_option_truth_table = 7 := by decide
 theorem tax_shares_h2_bar_option_truth_table_false_count : booleanFalseCount tax_shares_h2_bar_option_truth_table = 1 := by decide
+
+def tax_res_i1_event_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [stopsAustralianResident] =>
+        tax_res_i1_event stopsAustralianResident
+    | _ => false)
+theorem tax_res_i1_event_truth_table_row_count : tax_res_i1_event_truth_table.length = 2 := by simp [tax_res_i1_event_truth_table, booleanAssignments_length]
+theorem tax_res_i1_event_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_res_i1_event_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_res_i1_event_truth_table_true_count : booleanTrueCount tax_res_i1_event_truth_table = 1 := by decide
+theorem tax_res_i1_event_truth_table_false_count : booleanFalseCount tax_res_i1_event_truth_table = 1 := by decide
+
+def tax_res_i1_asset_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ownedJustBefore, item1, item3, optionItem4To1Or3] =>
+        tax_res_i1_asset ownedJustBefore item1 item3 optionItem4To1Or3
+    | _ => false)
+theorem tax_res_i1_asset_truth_table_row_count : tax_res_i1_asset_truth_table.length = 16 := by simp [tax_res_i1_asset_truth_table, booleanAssignments_length]
+theorem tax_res_i1_asset_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_res_i1_asset_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_res_i1_asset_truth_table_true_count : booleanTrueCount tax_res_i1_asset_truth_table = 1 := by decide
+theorem tax_res_i1_asset_truth_table_false_count : booleanFalseCount tax_res_i1_asset_truth_table = 15 := by decide
+
+def tax_res_i1_reset_class_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [indirectRealProperty, optionOrRightToIndirect] =>
+        tax_res_i1_reset_class indirectRealProperty optionOrRightToIndirect
+    | _ => false)
+theorem tax_res_i1_reset_class_truth_table_row_count : tax_res_i1_reset_class_truth_table.length = 4 := by simp [tax_res_i1_reset_class_truth_table, booleanAssignments_length]
+theorem tax_res_i1_reset_class_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_res_i1_reset_class_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_res_i1_reset_class_truth_table_true_count : booleanTrueCount tax_res_i1_reset_class_truth_table = 3 := by decide
+theorem tax_res_i1_reset_class_truth_table_false_count : booleanFalseCount tax_res_i1_reset_class_truth_table = 1 := by decide
+
+def tax_res_i1_reset_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disregarded5, disregarded6, individualChoice165] =>
+        tax_res_i1_reset_bar disregarded5 disregarded6 individualChoice165
+    | _ => false)
+theorem tax_res_i1_reset_bar_truth_table_row_count : tax_res_i1_reset_bar_truth_table.length = 8 := by simp [tax_res_i1_reset_bar_truth_table, booleanAssignments_length]
+theorem tax_res_i1_reset_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_res_i1_reset_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_res_i1_reset_bar_truth_table_true_count : booleanTrueCount tax_res_i1_reset_bar_truth_table = 7 := by decide
+theorem tax_res_i1_reset_bar_truth_table_false_count : booleanFalseCount tax_res_i1_reset_bar_truth_table = 1 := by decide
+
+def tax_res_i1_pre_cgt_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquiredBefore19850920] =>
+        tax_res_i1_pre_cgt acquiredBefore19850920
+    | _ => false)
+theorem tax_res_i1_pre_cgt_truth_table_row_count : tax_res_i1_pre_cgt_truth_table.length = 2 := by simp [tax_res_i1_pre_cgt_truth_table, booleanAssignments_length]
+theorem tax_res_i1_pre_cgt_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_res_i1_pre_cgt_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_res_i1_pre_cgt_truth_table_true_count : booleanTrueCount tax_res_i1_pre_cgt_truth_table = 1 := by decide
+theorem tax_res_i1_pre_cgt_truth_table_false_count : booleanFalseCount tax_res_i1_pre_cgt_truth_table = 1 := by decide
+
+def tax_res_i1_choice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [individual, chooses] =>
+        tax_res_i1_choice individual chooses
+    | _ => false)
+theorem tax_res_i1_choice_truth_table_row_count : tax_res_i1_choice_truth_table.length = 4 := by simp [tax_res_i1_choice_truth_table, booleanAssignments_length]
+theorem tax_res_i1_choice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_res_i1_choice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_res_i1_choice_truth_table_true_count : booleanTrueCount tax_res_i1_choice_truth_table = 1 := by decide
+theorem tax_res_i1_choice_truth_table_false_count : booleanFalseCount tax_res_i1_choice_truth_table = 3 := by decide
+
+def tax_res_i1_deemed_property_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [choiceMade, coveredAsset] =>
+        tax_res_i1_deemed_property choiceMade coveredAsset
+    | _ => false)
+theorem tax_res_i1_deemed_property_truth_table_row_count : tax_res_i1_deemed_property_truth_table.length = 4 := by simp [tax_res_i1_deemed_property_truth_table, booleanAssignments_length]
+theorem tax_res_i1_deemed_property_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_res_i1_deemed_property_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_res_i1_deemed_property_truth_table_true_count : booleanTrueCount tax_res_i1_deemed_property_truth_table = 1 := by decide
+theorem tax_res_i1_deemed_property_truth_table_false_count : booleanFalseCount tax_res_i1_deemed_property_truth_table = 3 := by decide
+
+def tax_res_i2_event_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [trustStopsResidentForCGT] =>
+        tax_res_i2_event trustStopsResidentForCGT
+    | _ => false)
+theorem tax_res_i2_event_truth_table_row_count : tax_res_i2_event_truth_table.length = 2 := by simp [tax_res_i2_event_truth_table, booleanAssignments_length]
+theorem tax_res_i2_event_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_res_i2_event_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_res_i2_event_truth_table_true_count : booleanTrueCount tax_res_i2_event_truth_table = 1 := by decide
+theorem tax_res_i2_event_truth_table_false_count : booleanFalseCount tax_res_i2_event_truth_table = 1 := by decide
+
+def tax_res_i2_asset_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ownedAsTrusteeJustBefore, item1, item3, optionItem4To1Or3] =>
+        tax_res_i2_asset ownedAsTrusteeJustBefore item1 item3 optionItem4To1Or3
+    | _ => false)
+theorem tax_res_i2_asset_truth_table_row_count : tax_res_i2_asset_truth_table.length = 16 := by simp [tax_res_i2_asset_truth_table, booleanAssignments_length]
+theorem tax_res_i2_asset_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_res_i2_asset_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_res_i2_asset_truth_table_true_count : booleanTrueCount tax_res_i2_asset_truth_table = 1 := by decide
+theorem tax_res_i2_asset_truth_table_false_count : booleanFalseCount tax_res_i2_asset_truth_table = 15 := by decide
+
+def tax_res_i2_reset_class_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [indirectRealProperty, optionOrRightToIndirect] =>
+        tax_res_i2_reset_class indirectRealProperty optionOrRightToIndirect
+    | _ => false)
+theorem tax_res_i2_reset_class_truth_table_row_count : tax_res_i2_reset_class_truth_table.length = 4 := by simp [tax_res_i2_reset_class_truth_table, booleanAssignments_length]
+theorem tax_res_i2_reset_class_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_res_i2_reset_class_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_res_i2_reset_class_truth_table_true_count : booleanTrueCount tax_res_i2_reset_class_truth_table = 3 := by decide
+theorem tax_res_i2_reset_class_truth_table_false_count : booleanFalseCount tax_res_i2_reset_class_truth_table = 1 := by decide
+
+def tax_res_i2_reset_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [disregarded5] =>
+        tax_res_i2_reset_bar disregarded5
+    | _ => false)
+theorem tax_res_i2_reset_bar_truth_table_row_count : tax_res_i2_reset_bar_truth_table.length = 2 := by simp [tax_res_i2_reset_bar_truth_table, booleanAssignments_length]
+theorem tax_res_i2_reset_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_res_i2_reset_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_res_i2_reset_bar_truth_table_true_count : booleanTrueCount tax_res_i2_reset_bar_truth_table = 1 := by decide
+theorem tax_res_i2_reset_bar_truth_table_false_count : booleanFalseCount tax_res_i2_reset_bar_truth_table = 1 := by decide
+
+def tax_res_i2_pre_cgt_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquiredBefore19850920] =>
+        tax_res_i2_pre_cgt acquiredBefore19850920
+    | _ => false)
+theorem tax_res_i2_pre_cgt_truth_table_row_count : tax_res_i2_pre_cgt_truth_table.length = 2 := by simp [tax_res_i2_pre_cgt_truth_table, booleanAssignments_length]
+theorem tax_res_i2_pre_cgt_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_res_i2_pre_cgt_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_res_i2_pre_cgt_truth_table_true_count : booleanTrueCount tax_res_i2_pre_cgt_truth_table = 1 := by decide
+theorem tax_res_i2_pre_cgt_truth_table_false_count : booleanFalseCount tax_res_i2_pre_cgt_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

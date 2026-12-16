@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "i1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "focus": "1",
+      "task": "When does CGT event I1 happen? Use short identifiers."
+    },
+    {
+      "name": "i1-assets",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "focus": "3",
+      "task": "Which assets are reviewed under 104-160(3)? Use short identifiers."
+    },
+    {
+      "name": "choice",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:8ec96ff0049a159cbc8d38bab61aedff007b1193948df196ce773a65490f2efc",
+      "focus": "2",
+      "task": "Who can choose to disregard gains and losses under 104-165(2)? Use short identifiers."
+    },
+    {
+      "name": "i2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "focus": "1",
+      "task": "When does CGT event I2 happen? Use short identifiers."
+    },
+    {
+      "name": "i2-assets",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "focus": "3",
+      "task": "Which assets are reviewed under 104-170(3)? Use short identifiers."
+    },
+    {
+      "name": "i2-disregard",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "focus": "5",
+      "task": "When is the trustee gain or loss disregarded? Use short identifiers."
+    }
+  ]
+}

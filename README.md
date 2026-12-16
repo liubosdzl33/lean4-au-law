@@ -127,8 +127,8 @@ building and testing. To run drafting, see the
 
 ## Current scope
 
-The pinned-source audit currently matches **589 of 21,601 extracted
-heading candidates**, with **2,294** source-linked rule records. These
+The pinned-source audit currently matches **592 of 21,601 extracted
+heading candidates**, with **2,306** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. See the

@@ -1,0 +1,158 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-170",
+  "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+  "provision_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-170": {
+      "start": 0,
+      "end": 1482,
+      "sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df"
+    },
+    "104-170(1)": {
+      "start": 59,
+      "end": 144,
+      "sha256": "a045692ed6ef8bc9b73b547362b4e6654586c4316cb9ceba9c45186955ef1704"
+    },
+    "104-170(2)": {
+      "start": 144,
+      "end": 205,
+      "sha256": "f41c1dfd6c48f0961a3fb9d8e2d21bf5f5306103225a8d86891153e84c95a32f"
+    },
+    "104-170(3)": {
+      "start": 205,
+      "end": 650,
+      "sha256": "736ae887becd9ba6fe264a1937a15f079e47bc91fafda6db27f180da791983cf"
+    },
+    "104-170(4)": {
+      "start": 650,
+      "end": 887,
+      "sha256": "8cf198a61aa69a9ec4ff098a159c18192db1a3e1808f7dab388c57327b33d75e"
+    },
+    "104-170(4A)": {
+      "start": 887,
+      "end": 1217,
+      "sha256": "e6917e6c2b97eb099424268545af21d46c70518119e81f272c7556b9b0549bab"
+    },
+    "104-170(4B)": {
+      "start": 1217,
+      "end": 1358,
+      "sha256": "7be745b903536116ca006bbd09184d2b232dc143a76a6528b26b8e16d6fb104e"
+    },
+    "104-170(5)": {
+      "start": 1358,
+      "end": 1482,
+      "sha256": "95d3f3b9d5b29d32f695f4c9faf5b053cdb8a3407a5990608b8619ad54865429"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_res_i2_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trustStopsResidentForCGT"
+      ],
+      "formula": {
+        "var": "trustStopsResidentForCGT"
+      },
+      "review_note": "I2 happens when a trust stops being a resident trust for CGT purposes.",
+      "passage_ids": [
+        "104-170(1)"
+      ]
+    },
+    {
+      "id": "tax_res_i2_asset",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "ownedAsTrusteeJustBefore",
+        "item1",
+        "item3",
+        "optionItem4To1Or3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownedAsTrusteeJustBefore"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "item1"
+                },
+                {
+                  "var": "item3"
+                },
+                {
+                  "var": "optionItem4To1Or3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Review each asset owned as trustee just before cessation except the specified taxable Australian property.",
+      "passage_ids": [
+        "104-170(3)"
+      ]
+    },
+    {
+      "id": "tax_res_i2_reset_class",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4A",
+      "boolean_inputs": [
+        "indirectRealProperty",
+        "optionOrRightToIndirect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "indirectRealProperty"
+          },
+          {
+            "var": "optionOrRightToIndirect"
+          }
+        ]
+      },
+      "review_note": "The first elements reset for an indirect Australian real property interest or a right or option to acquire one, subject to subsection 4B.",
+      "passage_ids": [
+        "104-170(4A)"
+      ]
+    },
+    {
+      "id": "tax_res_i2_reset_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4B",
+      "boolean_inputs": [
+        "disregarded5"
+      ],
+      "formula": {
+        "var": "disregarded5"
+      },
+      "review_note": "The reset does not apply when the trustee gain or loss is disregarded under subsection 5.",
+      "passage_ids": [
+        "104-170(4B)"
+      ]
+    },
+    {
+      "id": "tax_res_i2_pre_cgt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "review_note": "Disregard the trustee gain or loss for a pre-20 September 1985 acquisition.",
+      "passage_ids": [
+        "104-170(5)"
+      ]
+    }
+  ]
+}

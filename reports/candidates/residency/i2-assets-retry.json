@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:23:57.182874+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-170",
+  "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2",
+  "extractor_version": 5,
+  "provision_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+  "focus": "3",
+  "focus_span": {
+    "start": 205,
+    "end": 650,
+    "sha256": "736ae887becd9ba6fe264a1937a15f079e47bc91fafda6db27f180da791983cf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Use short lowercase names only. Model the trustee owns the asset just before I2 and none of the item 1, item 3 or linked item 4 exclusions applies.",
+  "usage": {
+    "elapsed_ms": 1229.12,
+    "prompt_sha256": "d994f5616939744dc19abfd4a374da6ef6fae2704f7af28a1e388b3625000d6a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 470,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 100,
+    "load_duration_ns": 130539738
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1229.12,
+        "prompt_sha256": "d994f5616939744dc19abfd4a374da6ef6fae2704f7af28a1e388b3625000d6a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 470,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 100,
+        "load_duration_ns": 130539738
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "trustee_owns_asset_before_i2",
+    "meaning": "true means the trustee owned the asset just before I2",
+    "inputs": [
+      "trustee_owns_asset_before_i2"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trustee_owns_asset_before_i2",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "item_1_exclusion",
+      "item_3_exclusion",
+      "item_4_linked_exclusion"
+    ]
+  },
+  "formula": {
+    "var": "trustee_owns_asset_before_i2"
+  },
+  "evidence_span": {
+    "start": 205,
+    "end": 451,
+    "sha256": "165f4b1b25ac658c6d528038cafd26c772147d2133587af7ad9171a6cfe67012"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

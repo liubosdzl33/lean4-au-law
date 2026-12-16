@@ -1,0 +1,175 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/residency/i1.json",
+      "reviewed_rule": "tax_res_i1_event",
+      "variables": [
+        "stopped"
+      ],
+      "candidate_bindings": {
+        "residency_stopped": {
+          "var": "stopped"
+        }
+      },
+      "reviewed_bindings": {
+        "stopsAustralianResident": {
+          "var": "stopped"
+        }
+      },
+      "assumptions": "Residence cessation is supplied as a legal classification."
+    },
+    {
+      "candidate": "reports/candidates/residency/i1-assets.json",
+      "reviewed_rule": "tax_res_i1_asset",
+      "variables": [
+        "owned",
+        "item1",
+        "item3",
+        "option",
+        "otherTAP"
+      ],
+      "candidate_bindings": {
+        "owned_before_event": {
+          "var": "owned"
+        },
+        "not_taxable_australian_property": {
+          "not": {
+            "or": [
+              {
+                "var": "item1"
+              },
+              {
+                "var": "item3"
+              },
+              {
+                "var": "option"
+              },
+              {
+                "var": "otherTAP"
+              }
+            ]
+          }
+        },
+        "covered_by_item_1_or_3": {
+          "or": [
+            {
+              "var": "item1"
+            },
+            {
+              "var": "item3"
+            }
+          ]
+        },
+        "covered_by_item_4_and_linked_to_item_1_or_3": {
+          "var": "option"
+        }
+      },
+      "reviewed_bindings": {
+        "ownedJustBefore": {
+          "var": "owned"
+        },
+        "item1": {
+          "var": "item1"
+        },
+        "item3": {
+          "var": "item3"
+        },
+        "optionItem4To1Or3": {
+          "var": "option"
+        }
+      },
+      "assumptions": "The draft reverses the specified property exclusions. Other taxable Australian property is a separate classification."
+    },
+    {
+      "candidate": "reports/candidates/residency/choice.json",
+      "reviewed_rule": "tax_res_i1_choice",
+      "variables": [
+        "individual",
+        "choice"
+      ],
+      "candidate_bindings": {
+        "is_individual": {
+          "var": "individual"
+        },
+        "has_chosen_to_disregard": {
+          "var": "choice"
+        }
+      },
+      "reviewed_bindings": {
+        "individual": {
+          "var": "individual"
+        },
+        "chooses": {
+          "var": "choice"
+        }
+      },
+      "assumptions": "The choice is available to an individual and applies to all covered assets."
+    },
+    {
+      "candidate": "reports/candidates/residency/i2.json",
+      "reviewed_rule": "tax_res_i2_event",
+      "variables": [
+        "stopped"
+      ],
+      "candidate_bindings": {
+        "trust_stops_being_resident": {
+          "var": "stopped"
+        }
+      },
+      "reviewed_bindings": {
+        "trustStopsResidentForCGT": {
+          "var": "stopped"
+        }
+      },
+      "assumptions": "Trust residence for CGT purposes is supplied."
+    },
+    {
+      "candidate": "reports/candidates/residency/i2-assets-retry.json",
+      "reviewed_rule": "tax_res_i2_asset",
+      "variables": [
+        "owned",
+        "item1",
+        "item3",
+        "option"
+      ],
+      "candidate_bindings": {
+        "trustee_owns_asset_before_i2": {
+          "var": "owned"
+        }
+      },
+      "reviewed_bindings": {
+        "ownedAsTrusteeJustBefore": {
+          "var": "owned"
+        },
+        "item1": {
+          "var": "item1"
+        },
+        "item3": {
+          "var": "item3"
+        },
+        "optionItem4To1Or3": {
+          "var": "option"
+        }
+      },
+      "assumptions": "The draft omits the specified property exclusions."
+    },
+    {
+      "candidate": "reports/candidates/residency/i2-disregard.json",
+      "reviewed_rule": "tax_res_i2_pre_cgt",
+      "variables": [
+        "old"
+      ],
+      "candidate_bindings": {
+        "asset_acquired_before_1985": {
+          "var": "old"
+        }
+      },
+      "reviewed_bindings": {
+        "acquiredBefore19850920": {
+          "var": "old"
+        }
+      },
+      "assumptions": "The cutoff is before 20 September 1985."
+    }
+  ]
+}

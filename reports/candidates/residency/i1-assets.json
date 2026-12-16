@@ -1,0 +1,129 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:22:23.391021+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-160",
+  "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1",
+  "extractor_version": 5,
+  "provision_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+  "focus": "3",
+  "focus_span": {
+    "start": 202,
+    "end": 600,
+    "sha256": "f68887ae7f899c60379a19966970c635e5f767c18572438a1aa8ea36ca690398"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which assets are reviewed under 104-160(3)? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 2957.9,
+    "prompt_sha256": "bdcb885a883ee17efc6325a04d0ceb95e1fe8e6465776c2d466bb76de0f81387",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 446,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 285,
+    "load_duration_ns": 130708707
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2957.9,
+        "prompt_sha256": "bdcb885a883ee17efc6325a04d0ceb95e1fe8e6465776c2d466bb76de0f81387",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 446,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 285,
+        "load_duration_ns": 130708707
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "assets_reviewed",
+    "meaning": "true means the asset is subject to review under 104-160(3) for CGT event I1",
+    "inputs": [
+      "owned_before_event",
+      "not_taxable_australian_property",
+      "covered_by_item_1_or_3",
+      "covered_by_item_4_and_linked_to_item_1_or_3"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "owned_before_event",
+          "value": true
+        },
+        {
+          "input": "not_taxable_australian_property",
+          "value": true
+        },
+        {
+          "input": "covered_by_item_1_or_3",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "owned_before_event",
+          "value": true
+        },
+        {
+          "input": "covered_by_item_4_and_linked_to_item_1_or_3",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of CGT asset",
+      "does not model the definition of taxable Australian property",
+      "does not model the definition of covered by item 1 or 3",
+      "does not model the definition of covered by item 4 and linked to item 1 or 3"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "owned_before_event"
+          },
+          {
+            "var": "not_taxable_australian_property"
+          },
+          {
+            "var": "covered_by_item_1_or_3"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "owned_before_event"
+          },
+          {
+            "var": "covered_by_item_4_and_linked_to_item_1_or_3"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 202,
+    "end": 401,
+    "sha256": "7cbba4d91eb67f28bd459ad75706ffe3b9841f3af22222e6230aed4e60988a7b"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

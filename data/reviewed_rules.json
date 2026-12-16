@@ -87098,6 +87098,310 @@
       "excerpt_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5)"
+    },
+    {
+      "id": "tax_res_i1_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "I1 happens when Australian residence ceases.",
+      "boolean_inputs": [
+        "stopsAustralianResident"
+      ],
+      "formula": {
+        "var": "stopsAustralianResident"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-160",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "extractor_version": 5,
+      "excerpt_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (1)"
+    },
+    {
+      "id": "tax_res_i1_asset",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Review each asset owned just before cessation except the specified taxable Australian property.",
+      "boolean_inputs": [
+        "ownedJustBefore",
+        "item1",
+        "item3",
+        "optionItem4To1Or3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownedJustBefore"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "item1"
+                },
+                {
+                  "var": "item3"
+                },
+                {
+                  "var": "optionItem4To1Or3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-160",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "extractor_version": 5,
+      "excerpt_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (3)"
+    },
+    {
+      "id": "tax_res_i1_reset_class",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first elements reset for an indirect Australian real property interest or a right or option to acquire one, subject to subsection 4B.",
+      "boolean_inputs": [
+        "indirectRealProperty",
+        "optionOrRightToIndirect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "indirectRealProperty"
+          },
+          {
+            "var": "optionOrRightToIndirect"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-160",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "extractor_version": 5,
+      "excerpt_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (4A)"
+    },
+    {
+      "id": "tax_res_i1_reset_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first-element reset does not apply when the gain or loss is disregarded under the listed provisions.",
+      "boolean_inputs": [
+        "disregarded5",
+        "disregarded6",
+        "individualChoice165"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "disregarded5"
+          },
+          {
+            "var": "disregarded6"
+          },
+          {
+            "var": "individualChoice165"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-160",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "extractor_version": 5,
+      "excerpt_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (4B)"
+    },
+    {
+      "id": "tax_res_i1_pre_cgt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard gain or loss for an asset acquired before 20 September 1985.",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-160",
+      "provision_key": "v3:e2b5e3781ec2eb5e5b33e4ae8125b149b11613d105dcb9ed207015c604252b33",
+      "extractor_version": 5,
+      "excerpt_sha256": "468658ce657b12f756c8f39a56f61f627a9ace4eb9ce952fd93729dbdc38923b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-160 Individual or company stops being an Australian resident: CGT event I1 / subsection (5)"
+    },
+    {
+      "id": "tax_res_i1_choice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual may choose to disregard gains and losses from all assets covered by I1.",
+      "boolean_inputs": [
+        "individual",
+        "chooses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "chooses"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-165",
+      "provision_key": "v3:8ec96ff0049a159cbc8d38bab61aedff007b1193948df196ce773a65490f2efc",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-165 Exception for individuals / subsection (2)"
+    },
+    {
+      "id": "tax_res_i1_deemed_property",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each covered asset is treated as taxable Australian property when the individual chooses.",
+      "boolean_inputs": [
+        "choiceMade",
+        "coveredAsset"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "choiceMade"
+          },
+          {
+            "var": "coveredAsset"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-165",
+      "provision_key": "v3:8ec96ff0049a159cbc8d38bab61aedff007b1193948df196ce773a65490f2efc",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1f2e4c09759b215b2969b67c5ac8cbf13ccf0cb464c37b5ce81c8e61edbed8c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-165 Exception for individuals / subsection (3)"
+    },
+    {
+      "id": "tax_res_i2_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "I2 happens when a trust stops being a resident trust for CGT purposes.",
+      "boolean_inputs": [
+        "trustStopsResidentForCGT"
+      ],
+      "formula": {
+        "var": "trustStopsResidentForCGT"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-170",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (1)"
+    },
+    {
+      "id": "tax_res_i2_asset",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Review each asset owned as trustee just before cessation except the specified taxable Australian property.",
+      "boolean_inputs": [
+        "ownedAsTrusteeJustBefore",
+        "item1",
+        "item3",
+        "optionItem4To1Or3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownedAsTrusteeJustBefore"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "item1"
+                },
+                {
+                  "var": "item3"
+                },
+                {
+                  "var": "optionItem4To1Or3"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-170",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (3)"
+    },
+    {
+      "id": "tax_res_i2_reset_class",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The first elements reset for an indirect Australian real property interest or a right or option to acquire one, subject to subsection 4B.",
+      "boolean_inputs": [
+        "indirectRealProperty",
+        "optionOrRightToIndirect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "indirectRealProperty"
+          },
+          {
+            "var": "optionOrRightToIndirect"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-170",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (4A)"
+    },
+    {
+      "id": "tax_res_i2_reset_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The reset does not apply when the trustee gain or loss is disregarded under subsection 5.",
+      "boolean_inputs": [
+        "disregarded5"
+      ],
+      "formula": {
+        "var": "disregarded5"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-170",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (4B)"
+    },
+    {
+      "id": "tax_res_i2_pre_cgt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard the trustee gain or loss for a pre-20 September 1985 acquisition.",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-170",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2 / subsection (5)"
     }
   ]
 }

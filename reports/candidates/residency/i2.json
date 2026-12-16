@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:22:48.095992+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-170",
+  "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ I — Australian residency ends / section 104-170 Trust stops being a resident trust: CGT event I2",
+  "extractor_version": 5,
+  "provision_sha256": "a20dcd5f604336890b32abb78b58f878b7773ea959d7745e2cc7f991ebba73df",
+  "focus": "1",
+  "focus_span": {
+    "start": 59,
+    "end": 144,
+    "sha256": "a045692ed6ef8bc9b73b547362b4e6654586c4316cb9ceba9c45186955ef1704"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event I2 happen? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 1239.38,
+    "prompt_sha256": "d4575b07fc0d46b14aab384889956a0dcac284d222e84d513751a4f67296eae5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 341,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 97,
+    "load_duration_ns": 132151102
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1239.38,
+        "prompt_sha256": "d4575b07fc0d46b14aab384889956a0dcac284d222e84d513751a4f67296eae5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 341,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 97,
+        "load_duration_ns": 132151102
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_i2_happens",
+    "meaning": "trust stops being a resident trust for cgt purposes",
+    "inputs": [
+      "trust_stops_being_resident"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trust_stops_being_resident",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "definition of resident trust not modeled",
+      "circumstances leading to stop being resident not modeled"
+    ]
+  },
+  "formula": {
+    "var": "trust_stops_being_resident"
+  },
+  "evidence_span": {
+    "start": 59,
+    "end": 143,
+    "sha256": "72c6322d977b77952c465846e951cfac49b384a2738ad33193e396797eba1ffc"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

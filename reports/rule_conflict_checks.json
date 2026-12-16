@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "9c0494b9910c9fcd6540f9eb6d36d41c74657de705104563ef35f5b451014421",
+  "scenarios_sha256": "b897890da26fb01a649a299dfee50c2aa37fc4d21fde23fd14ab442e8c89c7e6",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -1344,6 +1344,189 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-155",
           "sha256": "f11edf3a38483b4ee1703ad27c3681aacea341f0cf4a7132c8ffa0a0a2ec569e"
+        }
+      ]
+    },
+    {
+      "id": "i1-reset-raw-bar",
+      "interpretation": "A qualifying property class can meet a reset exception.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 24,
+      "barred": 28,
+      "overlap": 21,
+      "witnesses": [
+        {
+          "indirectRealProperty": false,
+          "optionOrRightToIndirect": true,
+          "disregarded5": false,
+          "disregarded6": false,
+          "individualChoice165": true
+        },
+        {
+          "indirectRealProperty": false,
+          "optionOrRightToIndirect": true,
+          "disregarded5": false,
+          "disregarded6": true,
+          "individualChoice165": false
+        },
+        {
+          "indirectRealProperty": false,
+          "optionOrRightToIndirect": true,
+          "disregarded5": false,
+          "disregarded6": true,
+          "individualChoice165": true
+        },
+        {
+          "indirectRealProperty": false,
+          "optionOrRightToIndirect": true,
+          "disregarded5": true,
+          "disregarded6": false,
+          "individualChoice165": false
+        },
+        {
+          "indirectRealProperty": false,
+          "optionOrRightToIndirect": true,
+          "disregarded5": true,
+          "disregarded6": false,
+          "individualChoice165": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_res_i1_reset_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-160",
+          "sha256": "dedd35711cdfbf9444177f6c74d6bde17b125331e3d3b19804d207737f51370c"
+        },
+        {
+          "id": "tax_res_i1_reset_class",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-160",
+          "sha256": "5e7276565a9430a63c463a124286d89f099eae13ff2bdb58b75529a1c2768749"
+        }
+      ]
+    },
+    {
+      "id": "i1-reset-effective-bar",
+      "interpretation": "The first-element reset is disabled by a listed disregard.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 28,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_res_i1_reset_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-160",
+          "sha256": "dedd35711cdfbf9444177f6c74d6bde17b125331e3d3b19804d207737f51370c"
+        },
+        {
+          "id": "tax_res_i1_reset_class",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-160",
+          "sha256": "5e7276565a9430a63c463a124286d89f099eae13ff2bdb58b75529a1c2768749"
+        }
+      ]
+    },
+    {
+      "id": "i1-choice-reset-bar",
+      "interpretation": "An individual choice prevents the first-element reset.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 9,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_res_i1_choice",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-165",
+          "sha256": "c827fd4baffcfaf2ca6be169f4198e8d4cc716478e932bddb4b2dd1c44ed6079"
+        },
+        {
+          "id": "tax_res_i1_reset_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-160",
+          "sha256": "dedd35711cdfbf9444177f6c74d6bde17b125331e3d3b19804d207737f51370c"
+        },
+        {
+          "id": "tax_res_i1_reset_class",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-160",
+          "sha256": "5e7276565a9430a63c463a124286d89f099eae13ff2bdb58b75529a1c2768749"
+        }
+      ]
+    },
+    {
+      "id": "i2-reset-raw-bar",
+      "interpretation": "A trust asset may qualify by class and be disregarded under subsection 5.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 6,
+      "barred": 4,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "indirectRealProperty": false,
+          "optionOrRightToIndirect": true,
+          "disregarded5": true
+        },
+        {
+          "indirectRealProperty": true,
+          "optionOrRightToIndirect": false,
+          "disregarded5": true
+        },
+        {
+          "indirectRealProperty": true,
+          "optionOrRightToIndirect": true,
+          "disregarded5": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_res_i2_reset_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-170",
+          "sha256": "dd3b47240850761759009519f52807f40f3028b6669d68622f8fbe305e2ca265"
+        },
+        {
+          "id": "tax_res_i2_reset_class",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-170",
+          "sha256": "1d522c62a83e0977b4724d21333d254cd1534238307c19b6ce2fcbd1330b03c8"
+        }
+      ]
+    },
+    {
+      "id": "i2-reset-effective-bar",
+      "interpretation": "A pre-CGT disregard prevents the I2 first-element reset.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_res_i2_reset_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-170",
+          "sha256": "dd3b47240850761759009519f52807f40f3028b6669d68622f8fbe305e2ca265"
+        },
+        {
+          "id": "tax_res_i2_reset_class",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-170",
+          "sha256": "1d522c62a83e0977b4724d21333d254cd1534238307c19b6ce2fcbd1330b03c8"
         }
       ]
     }

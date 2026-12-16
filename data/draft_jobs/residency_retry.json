@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "i2-assets-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:3927df20b3cee102f97278760be14b7e508f4695255ffeb6fb1801a2ab9aaf4d",
+      "focus": "3",
+      "task": "Use short lowercase names only. Model the trustee owns the asset just before I2 and none of the item 1, item 3 or linked item 4 exclusions applies."
+    }
+  ]
+}

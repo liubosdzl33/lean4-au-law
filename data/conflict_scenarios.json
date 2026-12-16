@@ -663,6 +663,317 @@
       },
       "expect": "disjoint",
       "interpretation": "An established A1 event cannot coexist with the no-CGT-event bar in section 100-20(1). Other conditions for a gain or loss remain open."
+    },
+    {
+      "id": "cgt-d2-raw-issuer-exception",
+      "variables": [
+        "grant",
+        "renew",
+        "extend",
+        "company",
+        "trustee"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_cgt_d2_grant",
+          "inputs": {
+            "grantsOptionToEntity": {
+              "var": "grant"
+            },
+            "renewsOwnOption": {
+              "var": "renew"
+            },
+            "extendsOwnOption": {
+              "var": "extend"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_cgt_d2_issuer_exclusion",
+          "inputs": {
+            "companySpecifiedOption": {
+              "var": "company"
+            },
+            "unitTrusteeSpecifiedOption": {
+              "var": "trustee"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The grant condition can hold while the issuer exclusion removes the option from D2."
+    },
+    {
+      "id": "cgt-d2-effective-issuer",
+      "variables": [
+        "grant",
+        "renew",
+        "extend",
+        "company",
+        "trustee",
+        "personal",
+        "collectable"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_cgt_d2_grant",
+              "inputs": {
+                "grantsOptionToEntity": {
+                  "var": "grant"
+                },
+                "renewsOwnOption": {
+                  "var": "renew"
+                },
+                "extendsOwnOption": {
+                  "var": "extend"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_cgt_d2_issuer_exclusion",
+                "inputs": {
+                  "companySpecifiedOption": {
+                    "var": "company"
+                  },
+                  "unitTrusteeSpecifiedOption": {
+                    "var": "trustee"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_cgt_d2_asset_exclusion",
+                "inputs": {
+                  "personalUseAsset": {
+                    "var": "personal"
+                  },
+                  "collectable": {
+                    "var": "collectable"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_cgt_d2_issuer_exclusion",
+          "inputs": {
+            "companySpecifiedOption": {
+              "var": "company"
+            },
+            "unitTrusteeSpecifiedOption": {
+              "var": "trustee"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An option within the issuer exclusion cannot be an effective D2 event."
+    },
+    {
+      "id": "cgt-d2-effective-exercise",
+      "variables": [
+        "grant",
+        "renew",
+        "extend",
+        "company",
+        "trustee",
+        "personal",
+        "collectable",
+        "exercised"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "and": [
+              {
+                "rule": {
+                  "id": "tax_cgt_d2_grant",
+                  "inputs": {
+                    "grantsOptionToEntity": {
+                      "var": "grant"
+                    },
+                    "renewsOwnOption": {
+                      "var": "renew"
+                    },
+                    "extendsOwnOption": {
+                      "var": "extend"
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "rule": {
+                    "id": "tax_cgt_d2_issuer_exclusion",
+                    "inputs": {
+                      "companySpecifiedOption": {
+                        "var": "company"
+                      },
+                      "unitTrusteeSpecifiedOption": {
+                        "var": "trustee"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "not": {
+                  "rule": {
+                    "id": "tax_cgt_d2_asset_exclusion",
+                    "inputs": {
+                      "personalUseAsset": {
+                        "var": "personal"
+                      },
+                      "collectable": {
+                        "var": "collectable"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "rule": {
+              "id": "tax_cgt_d2_disregard",
+              "inputs": {
+                "optionExercised": {
+                  "var": "exercised"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_cgt_d2_disregard",
+            "inputs": {
+              "optionExercised": {
+                "var": "exercised"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Exercise disregards the outcome of an effective D2 event. It does not cancel the event."
+    },
+    {
+      "id": "cgt-e5-e7-beneficiary-disregard",
+      "variables": [
+        "noExpenditure",
+        "notAssignment",
+        "before",
+        "residence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_cgt_e5_beneficiary_disregard",
+          "inputs": {
+            "noExpenditure": {
+              "var": "noExpenditure"
+            },
+            "andNotAssignment": {
+              "var": "notAssignment"
+            },
+            "acquiredBefore19850920": {
+              "var": "before"
+            },
+            "trusteeMainResidenceDisregard": {
+              "var": "residence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_cgt_e7_beneficiary_disregard",
+            "inputs": {
+              "noExpenditure": {
+                "var": "noExpenditure"
+              },
+              "andNotAssignment": {
+                "var": "notAssignment"
+              },
+              "acquiredBefore19850920": {
+                "var": "before"
+              },
+              "trusteeMainResidenceDisregard": {
+                "var": "residence"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For identical supplied beneficiary facts, the two disregard tests agree. Each event still requires its own conditions."
+    },
+    {
+      "id": "cgt-e7-e5-beneficiary-disregard",
+      "variables": [
+        "noExpenditure",
+        "notAssignment",
+        "before",
+        "residence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_cgt_e7_beneficiary_disregard",
+          "inputs": {
+            "noExpenditure": {
+              "var": "noExpenditure"
+            },
+            "andNotAssignment": {
+              "var": "notAssignment"
+            },
+            "acquiredBefore19850920": {
+              "var": "before"
+            },
+            "trusteeMainResidenceDisregard": {
+              "var": "residence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_cgt_e5_beneficiary_disregard",
+            "inputs": {
+              "noExpenditure": {
+                "var": "noExpenditure"
+              },
+              "andNotAssignment": {
+                "var": "notAssignment"
+              },
+              "acquiredBefore19850920": {
+                "var": "before"
+              },
+              "trusteeMainResidenceDisregard": {
+                "var": "residence"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The reverse implication checks agreement of the E7 and E5 beneficiary disregard tests."
     }
   ]
 }

@@ -1,0 +1,212 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/d2-grant.json",
+      "reviewed_rule": "tax_cgt_d2_grant",
+      "variables": [
+        "grant",
+        "renew",
+        "extend"
+      ],
+      "candidate_bindings": {
+        "option_granted_to_entity": {
+          "var": "grant"
+        },
+        "previous_option_renewed": {
+          "var": "renew"
+        },
+        "previous_option_extended": {
+          "var": "extend"
+        }
+      },
+      "reviewed_bindings": {
+        "grantsOptionToEntity": {
+          "var": "grant"
+        },
+        "renewsOwnOption": {
+          "var": "renew"
+        },
+        "extendsOwnOption": {
+          "var": "extend"
+        }
+      },
+      "assumptions": "Renewal and extension refer to the taxpayer\u2019s previously granted option. This compares the raw grant gate only."
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/d2-disregard.json",
+      "reviewed_rule": "tax_cgt_d2_disregard",
+      "variables": [
+        "exercised"
+      ],
+      "candidate_bindings": {
+        "option_exercised": {
+          "var": "exercised"
+        }
+      },
+      "reviewed_bindings": {
+        "optionExercised": {
+          "var": "exercised"
+        }
+      },
+      "assumptions": "An otherwise relevant D2 gain or loss has already been identified."
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/d3-grant.json",
+      "reviewed_rule": "tax_cgt_d3_grant",
+      "variables": [
+        "entitlement",
+        "grant",
+        "permitted",
+        "ordinary",
+        "statutory"
+      ],
+      "candidate_bindings": {
+        "entitlement_ownership": {
+          "var": "entitlement"
+        },
+        "granted_income_right": {
+          "var": "grant"
+        },
+        "permitted_operations": {
+          "var": "permitted"
+        }
+      },
+      "reviewed_bindings": {
+        "ownsProspectingEntitlement": false,
+        "ownsMiningEntitlement": false,
+        "ownsInterestInEither": {
+          "var": "entitlement"
+        },
+        "grantsOtherEntityIncomeRight": {
+          "var": "grant"
+        },
+        "permittedOperations": {
+          "var": "permitted"
+        },
+        "ordinaryIncome": {
+          "var": "ordinary"
+        },
+        "statutoryIncome": {
+          "var": "statutory"
+        }
+      },
+      "assumptions": "Entitlement includes an interest in either entitlement. The draft has no separate ordinary or statutory income classification."
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/e2-exclusion.json",
+      "reviewed_rule": "tax_cgt_e2_exclusion",
+      "variables": [
+        "sole",
+        "absolute",
+        "notUnit"
+      ],
+      "candidate_bindings": {
+        "sole_beneficiary": {
+          "var": "sole"
+        },
+        "absolutely_entitled": {
+          "var": "absolute"
+        },
+        "not_unit_trust": {
+          "var": "notUnit"
+        }
+      },
+      "reviewed_bindings": {
+        "soleBeneficiary": {
+          "var": "sole"
+        },
+        "absolutelyEntitled": {
+          "var": "absolute"
+        },
+        "notUnitTrust": {
+          "var": "notUnit"
+        }
+      },
+      "assumptions": "Absolute entitlement is against the trustee, disregarding legal disability."
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/e5-entitlement.json",
+      "reviewed_rule": "tax_cgt_e5_entitlement",
+      "variables": [
+        "absolute",
+        "asset",
+        "notUnit",
+        "notDivision"
+      ],
+      "candidate_bindings": {
+        "beneficiary_entitled_to_cgt_asset": {
+          "and": [
+            {
+              "var": "absolute"
+            },
+            {
+              "var": "asset"
+            }
+          ]
+        },
+        "not_unit_trust": {
+          "var": "notUnit"
+        },
+        "not_division_128_trust": {
+          "var": "notDivision"
+        }
+      },
+      "reviewed_bindings": {
+        "beneficiaryAbsolutelyEntitled": {
+          "var": "absolute"
+        },
+        "cgtAsset": {
+          "var": "asset"
+        },
+        "notUnitTrust": {
+          "var": "notUnit"
+        },
+        "notDivision128Trust": {
+          "var": "notDivision"
+        }
+      },
+      "assumptions": "Entitlement is against the trustee, disregarding legal disability. The draft combines entitlement and asset status."
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/e7-disregard.json",
+      "reviewed_rule": "tax_cgt_e7_beneficiary_disregard",
+      "variables": [
+        "noExpense",
+        "before",
+        "residence",
+        "assignment"
+      ],
+      "candidate_bindings": {
+        "acquired_cgt_asset_no_expenditure": {
+          "var": "noExpense"
+        },
+        "acquired_before_1985": {
+          "var": "before"
+        },
+        "trustee_gain_disregarded_sub118b": {
+          "var": "residence"
+        },
+        "assignment_exception": {
+          "var": "assignment"
+        }
+      },
+      "reviewed_bindings": {
+        "noExpenditure": {
+          "var": "noExpense"
+        },
+        "andNotAssignment": {
+          "not": {
+            "var": "assignment"
+          }
+        },
+        "acquiredBefore19850920": {
+          "var": "before"
+        },
+        "trusteeMainResidenceDisregard": {
+          "var": "residence"
+        }
+      },
+      "assumptions": "Assignment exception means acquisition by assignment from another entity. The date means before 20 September 1985 and residence includes partial disregard."
+    }
+  ]
+}

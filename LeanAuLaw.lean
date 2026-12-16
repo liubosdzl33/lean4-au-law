@@ -82,3 +82,5 @@ import LeanAuLaw.Commonwealth.CivilHearsay
 import LeanAuLaw.Commonwealth.BusinessRecords
 
 import LeanAuLaw.Commonwealth.CapitalGainsEvents
+
+import LeanAuLaw.Commonwealth.CapitalGainsOptionsAndTrusts

@@ -1,9 +1,13 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the capital gains review
+**Prepared:** 17 December 2026, after the capital gains options and trusts review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Capital gains options and trusts
+
+The [new model](../docs/CAPITAL_GAINS_OPTIONS_AND_TRUSTS.md) separates the D2 grant, issuer exclusion and exercise disregard. A raw grant can overlap the issuer exclusion, while effective D2 cannot. E5 and E7 beneficiary disregard tests agree for identical supplied facts. The [draft comparisons](cgt_options_trusts_bindings.json) show three differing candidates out of six. These are model differences and do not establish a statutory contradiction.
 
 ## Capital gains events
 
@@ -17,7 +21,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate nine
+The [automated interaction checks](rule_conflict_checks.json) enumerate fourteen
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

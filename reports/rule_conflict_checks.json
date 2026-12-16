@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "1f5be4c66a8e8b38e0bf7adc5ae647c6b4e6806ed8a529dcaf711e55082808bb",
+  "scenarios_sha256": "9cddd2a434109c132f6e2f2d72b744fc6c1b90994fe16f93970934030d6525d4",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -459,6 +459,185 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "100-20",
           "sha256": "3eb1254d4d65fde95474fa93217cc3c63340762cad5402a9a7bdd9e9a0239f87"
+        }
+      ]
+    },
+    {
+      "id": "cgt-d2-raw-issuer-exception",
+      "interpretation": "The grant condition can hold while the issuer exclusion removes the option from D2.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 28,
+      "barred": 24,
+      "overlap": 21,
+      "witnesses": [
+        {
+          "grant": false,
+          "renew": false,
+          "extend": true,
+          "company": false,
+          "trustee": true
+        },
+        {
+          "grant": false,
+          "renew": false,
+          "extend": true,
+          "company": true,
+          "trustee": false
+        },
+        {
+          "grant": false,
+          "renew": false,
+          "extend": true,
+          "company": true,
+          "trustee": true
+        },
+        {
+          "grant": false,
+          "renew": true,
+          "extend": false,
+          "company": false,
+          "trustee": true
+        },
+        {
+          "grant": false,
+          "renew": true,
+          "extend": false,
+          "company": true,
+          "trustee": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_d2_grant",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "37e1e9bfbdc5634c2ce02e47e7c23bad5a7abfb005ecd853125d95561c3e4601"
+        },
+        {
+          "id": "tax_cgt_d2_issuer_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "c4fa0b1d17978c350b3932a8d0a35adb6782d69fa2b1aa6e1ccafd0f34a4a942"
+        }
+      ]
+    },
+    {
+      "id": "cgt-d2-effective-issuer",
+      "interpretation": "An option within the issuer exclusion cannot be an effective D2 event.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 7,
+      "barred": 96,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_d2_asset_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "4ef6b6eaf4d74ba5a27ce45d5e765783820217f4fe0673b0798cfe634d4aaced"
+        },
+        {
+          "id": "tax_cgt_d2_grant",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "37e1e9bfbdc5634c2ce02e47e7c23bad5a7abfb005ecd853125d95561c3e4601"
+        },
+        {
+          "id": "tax_cgt_d2_issuer_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "c4fa0b1d17978c350b3932a8d0a35adb6782d69fa2b1aa6e1ccafd0f34a4a942"
+        }
+      ]
+    },
+    {
+      "id": "cgt-d2-effective-exercise",
+      "interpretation": "Exercise disregards the outcome of an effective D2 event. It does not cancel the event.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 7,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_d2_asset_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "4ef6b6eaf4d74ba5a27ce45d5e765783820217f4fe0673b0798cfe634d4aaced"
+        },
+        {
+          "id": "tax_cgt_d2_disregard",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "9a60dbb7664de20b94cea7de42d32ac401911434a557002213495a7b25d81ac8"
+        },
+        {
+          "id": "tax_cgt_d2_grant",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "37e1e9bfbdc5634c2ce02e47e7c23bad5a7abfb005ecd853125d95561c3e4601"
+        },
+        {
+          "id": "tax_cgt_d2_issuer_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-40",
+          "sha256": "c4fa0b1d17978c350b3932a8d0a35adb6782d69fa2b1aa6e1ccafd0f34a4a942"
+        }
+      ]
+    },
+    {
+      "id": "cgt-e5-e7-beneficiary-disregard",
+      "interpretation": "For identical supplied beneficiary facts, the two disregard tests agree. Each event still requires its own conditions.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 13,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_e5_beneficiary_disregard",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-75",
+          "sha256": "2a6298d47b838a2bde3f5127ccd2a688082c39925af980a280a37369835b5709"
+        },
+        {
+          "id": "tax_cgt_e7_beneficiary_disregard",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-85",
+          "sha256": "acd3c8dbda3812c584888750d55ce77eb31c98c9aa450d7f44e8d2d68d76d48c"
+        }
+      ]
+    },
+    {
+      "id": "cgt-e7-e5-beneficiary-disregard",
+      "interpretation": "The reverse implication checks agreement of the E7 and E5 beneficiary disregard tests.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 13,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_e5_beneficiary_disregard",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-75",
+          "sha256": "2a6298d47b838a2bde3f5127ccd2a688082c39925af980a280a37369835b5709"
+        },
+        {
+          "id": "tax_cgt_e7_beneficiary_disregard",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-85",
+          "sha256": "acd3c8dbda3812c584888750d55ce77eb31c98c9aa450d7f44e8d2d68d76d48c"
         }
       ]
     }

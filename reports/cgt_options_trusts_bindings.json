@@ -1,0 +1,371 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/d2-grant.json",
+      "candidate_sha256": "6d374ec45513f593e9d49bcaa715a5d1019d8e6b039454f73b6d84261e6fed10",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+      "reviewed_rule": "tax_cgt_d2_grant",
+      "reviewed_formula_sha256": "daea254aa1466443ec9bb6e71e3094feac82eccd961efaa15d2ac16a063f2e56",
+      "assumptions": "Renewal and extension refer to the taxpayer’s previously granted option. This compares the raw grant gate only.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "grant": false,
+            "renew": false,
+            "extend": true
+          },
+          "candidate_inputs": {
+            "option_granted_to_entity": false,
+            "previous_option_renewed": false,
+            "previous_option_extended": true
+          },
+          "reviewed_inputs": {
+            "grantsOptionToEntity": false,
+            "renewsOwnOption": false,
+            "extendsOwnOption": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": false,
+            "renew": true,
+            "extend": false
+          },
+          "candidate_inputs": {
+            "option_granted_to_entity": false,
+            "previous_option_renewed": true,
+            "previous_option_extended": false
+          },
+          "reviewed_inputs": {
+            "grantsOptionToEntity": false,
+            "renewsOwnOption": true,
+            "extendsOwnOption": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": false,
+            "renew": true,
+            "extend": true
+          },
+          "candidate_inputs": {
+            "option_granted_to_entity": false,
+            "previous_option_renewed": true,
+            "previous_option_extended": true
+          },
+          "reviewed_inputs": {
+            "grantsOptionToEntity": false,
+            "renewsOwnOption": true,
+            "extendsOwnOption": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": false,
+            "extend": false
+          },
+          "candidate_inputs": {
+            "option_granted_to_entity": true,
+            "previous_option_renewed": false,
+            "previous_option_extended": false
+          },
+          "reviewed_inputs": {
+            "grantsOptionToEntity": true,
+            "renewsOwnOption": false,
+            "extendsOwnOption": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": false,
+            "extend": true
+          },
+          "candidate_inputs": {
+            "option_granted_to_entity": true,
+            "previous_option_renewed": false,
+            "previous_option_extended": true
+          },
+          "reviewed_inputs": {
+            "grantsOptionToEntity": true,
+            "renewsOwnOption": false,
+            "extendsOwnOption": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "grant": true,
+            "renew": true,
+            "extend": false
+          },
+          "candidate_inputs": {
+            "option_granted_to_entity": true,
+            "previous_option_renewed": true,
+            "previous_option_extended": false
+          },
+          "reviewed_inputs": {
+            "grantsOptionToEntity": true,
+            "renewsOwnOption": true,
+            "extendsOwnOption": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/d2-disregard.json",
+      "candidate_sha256": "ad5c5b123b165fe0188139bb19ede5abe1beffa74434e2293d24d70c87267a0c",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+      "reviewed_rule": "tax_cgt_d2_disregard",
+      "reviewed_formula_sha256": "f5d215e59abdb57dc99352ea438b515d9b7b1de0aaa351033c85b85ff2394e3f",
+      "assumptions": "An otherwise relevant D2 gain or loss has already been identified.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/d3-grant.json",
+      "candidate_sha256": "b4cb61cb178ed295f3d77a653fe5995cf042fbe9907e77f581375a1f48ee498e",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:6a5683765147eeeed47c39c9376441bdad0945aca3958f2eb2dd97acde9d1fc5",
+      "reviewed_rule": "tax_cgt_d3_grant",
+      "reviewed_formula_sha256": "c9c3c4873d9cd42a183f7354b154ebdd4fdb1116c81220e6a2afe7b56b367d74",
+      "assumptions": "Entitlement includes an interest in either entitlement. The draft has no separate ordinary or statutory income classification.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "entitlement": true,
+            "grant": true,
+            "permitted": true,
+            "ordinary": false,
+            "statutory": false
+          },
+          "candidate_inputs": {
+            "entitlement_ownership": true,
+            "granted_income_right": true,
+            "permitted_operations": true
+          },
+          "reviewed_inputs": {
+            "ownsProspectingEntitlement": false,
+            "ownsMiningEntitlement": false,
+            "ownsInterestInEither": true,
+            "grantsOtherEntityIncomeRight": true,
+            "permittedOperations": true,
+            "ordinaryIncome": false,
+            "statutoryIncome": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/e2-exclusion.json",
+      "candidate_sha256": "5a458dea476d2a7de7c9a19d3674d6fbe6b6045b806451887a83cdc2c30c4924",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:1a25ea8c6cc1acdf72ba1ecfe612606605107e3ffc5f253bc808a1d1e6f31502",
+      "reviewed_rule": "tax_cgt_e2_exclusion",
+      "reviewed_formula_sha256": "1abab65ee488a6d4ffd31a4c04e5ac093ddb045813dba54a6819ae1c2aeedc0c",
+      "assumptions": "Absolute entitlement is against the trustee, disregarding legal disability.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/e5-entitlement.json",
+      "candidate_sha256": "927763b606c78d4dc50add44ca1ac180d64bd9c3c38b63a8d3e74dbaca771de3",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:2ad7a8818a8023c1f1b55d2d2debb8bfa073cb79a79c799964346860a5d0a970",
+      "reviewed_rule": "tax_cgt_e5_entitlement",
+      "reviewed_formula_sha256": "6a68cb79d4294e98419f1ca6b302f5dd06622f2a0d1c1b7638d8eeb7316b226a",
+      "assumptions": "Entitlement is against the trustee, disregarding legal disability. The draft combines entitlement and asset status.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_options_trusts/e7-disregard.json",
+      "candidate_sha256": "5e1b6cebf8c150404d41ef8f0a838342a5eeed8a735b6c2fa15c6aeceed7daa8",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5b20aa78c53c579a1593af8874e8f1798d497a3060293d3748dc954cfde48521",
+      "reviewed_rule": "tax_cgt_e7_beneficiary_disregard",
+      "reviewed_formula_sha256": "66b5d06b951b78bb6805ac9dc594ff740367866e26fe725b70dcf21404e278c7",
+      "assumptions": "Assignment exception means acquisition by assignment from another entity. The date means before 20 September 1985 and residence includes partial disregard.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "noExpense": false,
+            "before": false,
+            "residence": true,
+            "assignment": false
+          },
+          "candidate_inputs": {
+            "acquired_cgt_asset_no_expenditure": false,
+            "acquired_before_1985": false,
+            "trustee_gain_disregarded_sub118b": true,
+            "assignment_exception": false
+          },
+          "reviewed_inputs": {
+            "noExpenditure": false,
+            "andNotAssignment": true,
+            "acquiredBefore19850920": false,
+            "trusteeMainResidenceDisregard": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "noExpense": false,
+            "before": true,
+            "residence": false,
+            "assignment": false
+          },
+          "candidate_inputs": {
+            "acquired_cgt_asset_no_expenditure": false,
+            "acquired_before_1985": true,
+            "trustee_gain_disregarded_sub118b": false,
+            "assignment_exception": false
+          },
+          "reviewed_inputs": {
+            "noExpenditure": false,
+            "andNotAssignment": true,
+            "acquiredBefore19850920": true,
+            "trusteeMainResidenceDisregard": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "noExpense": false,
+            "before": true,
+            "residence": false,
+            "assignment": true
+          },
+          "candidate_inputs": {
+            "acquired_cgt_asset_no_expenditure": false,
+            "acquired_before_1985": true,
+            "trustee_gain_disregarded_sub118b": false,
+            "assignment_exception": true
+          },
+          "reviewed_inputs": {
+            "noExpenditure": false,
+            "andNotAssignment": false,
+            "acquiredBefore19850920": true,
+            "trusteeMainResidenceDisregard": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "noExpense": false,
+            "before": true,
+            "residence": true,
+            "assignment": false
+          },
+          "candidate_inputs": {
+            "acquired_cgt_asset_no_expenditure": false,
+            "acquired_before_1985": true,
+            "trustee_gain_disregarded_sub118b": true,
+            "assignment_exception": false
+          },
+          "reviewed_inputs": {
+            "noExpenditure": false,
+            "andNotAssignment": true,
+            "acquiredBefore19850920": true,
+            "trusteeMainResidenceDisregard": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "noExpense": true,
+            "before": false,
+            "residence": false,
+            "assignment": false
+          },
+          "candidate_inputs": {
+            "acquired_cgt_asset_no_expenditure": true,
+            "acquired_before_1985": false,
+            "trustee_gain_disregarded_sub118b": false,
+            "assignment_exception": false
+          },
+          "reviewed_inputs": {
+            "noExpenditure": true,
+            "andNotAssignment": true,
+            "acquiredBefore19850920": false,
+            "trusteeMainResidenceDisregard": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "noExpense": true,
+            "before": false,
+            "residence": true,
+            "assignment": false
+          },
+          "candidate_inputs": {
+            "acquired_cgt_asset_no_expenditure": true,
+            "acquired_before_1985": false,
+            "trustee_gain_disregarded_sub118b": true,
+            "assignment_exception": false
+          },
+          "reviewed_inputs": {
+            "noExpenditure": true,
+            "andNotAssignment": true,
+            "acquiredBefore19850920": false,
+            "trusteeMainResidenceDisregard": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "42adb7decc895de7050708bb207b819f2d4937357daf899e5542c17112cdb13f"
+}

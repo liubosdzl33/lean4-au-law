@@ -1,0 +1,141 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-40",
+  "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+  "provision_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-40": {
+      "start": 0,
+      "end": 1762,
+      "sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30"
+    },
+    "104-40(1)": {
+      "start": 42,
+      "end": 215,
+      "sha256": "8cfc9ca7151ab4a77a03ebdfb1ed0fb074d800701cd488fa815d3a6571d41efe"
+    },
+    "104-40(2)": {
+      "start": 215,
+      "end": 288,
+      "sha256": "475e08b203129e5343021b58f6e5dfed5946d2d77277f0be537840b2b768e207"
+    },
+    "104-40(3)": {
+      "start": 288,
+      "end": 527,
+      "sha256": "de190b47a3e72a19c9682a780a4eff11776473a3947a2dd8ec44fd1af6770b34"
+    },
+    "104-40(4)": {
+      "start": 527,
+      "end": 807,
+      "sha256": "2fa57a4054b4ed36513eaff6c2d6060a203e4333ceef7c19d345dcd02975f8de"
+    },
+    "104-40(5)": {
+      "start": 807,
+      "end": 1365,
+      "sha256": "6b9e63f5574e180e800a3e3954abf99e1e602b1860838e0a14aaeaff1c37d52c"
+    },
+    "104-40(6)": {
+      "start": 1365,
+      "end": 1673,
+      "sha256": "fea34ddef9df51a5ce17a8784d149cfa059fa3f26315c402a1bd3955ab2ad111"
+    },
+    "104-40(7)": {
+      "start": 1673,
+      "end": 1762,
+      "sha256": "68147b557f7c732d0c0cf0b55c15339b9994d6d911b18632f82e4bb1b6cb5056"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_d2_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "grantsOptionToEntity",
+        "renewsOwnOption",
+        "extendsOwnOption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "grantsOptionToEntity"
+          },
+          {
+            "var": "renewsOwnOption"
+          },
+          {
+            "var": "extendsOwnOption"
+          }
+        ]
+      },
+      "review_note": "Grant to an entity or renewal or extension of an option previously granted.",
+      "passage_ids": [
+        "104-40(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_d2_issuer_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "companySpecifiedOption",
+        "unitTrusteeSpecifiedOption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "companySpecifiedOption"
+          },
+          {
+            "var": "unitTrusteeSpecifiedOption"
+          }
+        ]
+      },
+      "review_note": "Company or unit trustee grants, renews or extends an option for the matching specified shares, units or debentures.",
+      "passage_ids": [
+        "104-40(6)"
+      ]
+    },
+    {
+      "id": "tax_cgt_d2_asset_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "personalUseAsset",
+        "collectable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personalUseAsset"
+          },
+          {
+            "var": "collectable"
+          }
+        ]
+      },
+      "review_note": "Options relating to personal use assets or collectables are excluded.",
+      "passage_ids": [
+        "104-40(7)"
+      ]
+    },
+    {
+      "id": "tax_cgt_d2_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "optionExercised"
+      ],
+      "formula": {
+        "var": "optionExercised"
+      },
+      "review_note": "A gain or loss from the grant, renewal or extension is disregarded on exercise.",
+      "passage_ids": [
+        "104-40(5)"
+      ]
+    }
+  ]
+}

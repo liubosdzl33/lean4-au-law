@@ -1,0 +1,136 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-60",
+  "provision_key": "v3:1a25ea8c6cc1acdf72ba1ecfe612606605107e3ffc5f253bc808a1d1e6f31502",
+  "provision_sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-60": {
+      "start": 0,
+      "end": 1277,
+      "sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21"
+    },
+    "104-60(1)": {
+      "start": 59,
+      "end": 372,
+      "sha256": "6136ff37ced745ad7aafa3030d58e2c3d4581490adf3300259c8d4c88fc4636d"
+    },
+    "104-60(2)": {
+      "start": 372,
+      "end": 432,
+      "sha256": "5da642d010963e886a2e8f22148f73e4a3b4d459fc22d45dc3cbb00a7a81acc4"
+    },
+    "104-60(3)": {
+      "start": 432,
+      "end": 640,
+      "sha256": "47b739a9bebc853ff429a4b67eb7c21c5da820b5899a45a5a5f16ffe8284d897"
+    },
+    "104-60(4)": {
+      "start": 640,
+      "end": 934,
+      "sha256": "c43dd992c566cad616d233dcda8d657cb1581277d5f937d0117fd0acee738cf4"
+    },
+    "104-60(5)": {
+      "start": 934,
+      "end": 1161,
+      "sha256": "aba0df22a5b0b659aff261a4f12918710ffd3fdbbe13345b3cdfebe1da422c61"
+    },
+    "104-60(6)": {
+      "start": 1161,
+      "end": 1277,
+      "sha256": "2138bdac1458f4157c9ae2140b9e9471dbe3546d5bac825830771059111ce181"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_e2_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cgtAsset",
+        "transferToExistingTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "transferToExistingTrust"
+          }
+        ]
+      },
+      "review_note": "Transfer a CGT asset to an existing trust. A trustee change alone is not a transfer.",
+      "passage_ids": [
+        "104-60(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e2_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "soleBeneficiary",
+        "absolutelyEntitled",
+        "notUnitTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "soleBeneficiary"
+          },
+          {
+            "var": "absolutelyEntitled"
+          },
+          {
+            "var": "notUnitTrust"
+          }
+        ]
+      },
+      "review_note": "Sole beneficiary absolutely entitled against trustee, ignoring legal disability, and not a unit trust.",
+      "passage_ids": [
+        "104-60(5)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e2_market_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "isTrustee",
+        "noBeneficiaryAbsolutelyEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isTrustee"
+          },
+          {
+            "var": "noBeneficiaryAbsolutelyEntitled"
+          }
+        ]
+      },
+      "review_note": "Trustee with no absolutely entitled beneficiary uses market value for first cost-base elements.",
+      "passage_ids": [
+        "104-60(4)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e2_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "review_note": "Disregard a gain or loss for an asset acquired before 20 September 1985.",
+      "passage_ids": [
+        "104-60(6)"
+      ]
+    }
+  ]
+}

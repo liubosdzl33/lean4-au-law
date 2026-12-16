@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:33:36.913435+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-45",
+  "provision_key": "v3:6a5683765147eeeed47c39c9376441bdad0945aca3958f2eb2dd97acde9d1fc5",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-45 Granting a right to income from mining: CGT event D3",
+  "extractor_version": 5,
+  "provision_sha256": "7c9e58f83a177bb8df260a8008b2832b391b1e14b52f137c7e8ec3d9e390904c",
+  "focus": "1",
+  "focus_span": {
+    "start": 62,
+    "end": 395,
+    "sha256": "54251763b1b68cfe383b3ceee2ddda9d243a285bb3b5774d21b3894aa16e4d80"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event D3 happen under subsection 104-45(1)? Include entitlement ownership and the granted income right from permitted operations.",
+  "usage": {
+    "elapsed_ms": 2182.18,
+    "prompt_sha256": "54e55908abf97595dfa8c09e3fad72a506d76cad1bbf4c3adb753bee8b85f4d2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 129993323
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2182.18,
+        "prompt_sha256": "54e55908abf97595dfa8c09e3fad72a506d76cad1bbf4c3adb753bee8b85f4d2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 129993323
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_d3",
+    "meaning": "true means the conditions for CGT event D3 are met",
+    "inputs": [
+      "entitlement_ownership",
+      "granted_income_right",
+      "permitted_operations"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entitlement_ownership",
+          "value": true
+        },
+        {
+          "input": "granted_income_right",
+          "value": true
+        },
+        {
+          "input": "permitted_operations",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'prospecting entitlement' or 'mining entitlement'",
+      "does not model the definition of 'ordinary income' or 'statutory income'",
+      "does not model the definition of 'operations permitted to be carried on by the entitlement'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "entitlement_ownership"
+      },
+      {
+        "var": "granted_income_right"
+      },
+      {
+        "var": "permitted_operations"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 62,
+    "end": 324,
+    "sha256": "2850c572d9c978ca206d7d7133418e450482fee5549930a8f36ddc7ce44127aa"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

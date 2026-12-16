@@ -1,0 +1,37 @@
+{
+  "updated_at_utc": "2026-12-16T13:34:42.144781+00:00",
+  "jobs_sha256": "6fc0f3a4f7c5b19c6da437da8d56aba3df4a3aac59032c5f6b88e0469fdef691",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "d2-disregard",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "ad5c5b123b165fe0188139bb19ede5abe1beffa74434e2293d24d70c87267a0c"
+    },
+    {
+      "name": "d2-grant",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "6d374ec45513f593e9d49bcaa715a5d1019d8e6b039454f73b6d84261e6fed10"
+    },
+    {
+      "name": "d3-grant",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "b4cb61cb178ed295f3d77a653fe5995cf042fbe9907e77f581375a1f48ee498e"
+    },
+    {
+      "name": "e2-exclusion",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "5a458dea476d2a7de7c9a19d3674d6fbe6b6045b806451887a83cdc2c30c4924"
+    },
+    {
+      "name": "e5-entitlement",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "927763b606c78d4dc50add44ca1ac180d64bd9c3c38b63a8d3e74dbaca771de3"
+    },
+    {
+      "name": "e7-disregard",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "5e1b6cebf8c150404d41ef8f0a838342a5eeed8a735b6c2fa15c6aeceed7daa8"
+    }
+  ]
+}

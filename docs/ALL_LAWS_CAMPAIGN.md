@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [CGT options and trusts increment](CAPITAL_GAINS_OPTIONS_AND_TRUSTS.md) adds 15 rules across five Income Tax Assessment Act provisions. The ledger has 2,220 rules and the pinned-source audit matches 562 headings, with 21,039 unmatched.
+
 The [CGT events increment](CAPITAL_GAINS_EVENTS.md) adds 14 rules across six
 Income Tax Assessment Act provisions. The ledger has 2,205 rules and the
 pinned-source audit matches 557 headings, with 21,044 unmatched.

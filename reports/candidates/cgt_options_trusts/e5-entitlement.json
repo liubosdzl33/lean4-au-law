@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:33:55.158921+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-75",
+  "provision_key": "v3:2ad7a8818a8023c1f1b55d2d2debb8bfa073cb79a79c799964346860a5d0a970",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-75 Beneficiary becoming entitled to a trust asset: CGT event E5",
+  "extractor_version": 5,
+  "provision_sha256": "7a69995f97bba9ca1bcf2eb715ca0897d5c3255e49b9871a3889896d4e1287b6",
+  "focus": "1",
+  "focus_span": {
+    "start": 70,
+    "end": 367,
+    "sha256": "f2f40ac0f075840ef61aa3654e6aa287a59055f1d23598fbdf61db9a85a086fe"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event E5 happen under subsection 104-75(1), including the excluded trusts?",
+  "usage": {
+    "elapsed_ms": 2072.12,
+    "prompt_sha256": "5df57251d5cbcad38b3fdc05c08c7700189be437505d8c621d70b6e09cebc351",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 403,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 199,
+    "load_duration_ns": 132694348
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2072.12,
+        "prompt_sha256": "5df57251d5cbcad38b3fdc05c08c7700189be437505d8c621d70b6e09cebc351",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 403,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 199,
+        "load_duration_ns": 132694348
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_e5_happens",
+    "meaning": "true means the beneficiary has become absolutely entitled to a CGT asset of a trust (except a unit trust or a trust to which Division 128 applies) as against the trustee",
+    "inputs": [
+      "beneficiary_entitled_to_cgt_asset",
+      "not_unit_trust",
+      "not_division_128_trust"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "beneficiary_entitled_to_cgt_asset",
+          "value": true
+        },
+        {
+          "input": "not_unit_trust",
+          "value": true
+        },
+        {
+          "input": "not_division_128_trust",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "legal_disability_not_considered",
+      "death_effect_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "beneficiary_entitled_to_cgt_asset"
+      },
+      {
+        "var": "not_unit_trust"
+      },
+      {
+        "var": "not_division_128_trust"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 70,
+    "end": 315,
+    "sha256": "a3c7a16b2f3341a7f7584105d305ef8315a78a61a33660fe4d13983ceb1ad754"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

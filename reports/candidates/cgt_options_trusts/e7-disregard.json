@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:34:03.600675+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-85",
+  "provision_key": "v3:5b20aa78c53c579a1593af8874e8f1798d497a3060293d3748dc954cfde48521",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-85 Disposal to beneficiary to end capital interest: CGT event E7",
+  "extractor_version": 5,
+  "provision_sha256": "ae6170d03a048e539e26a09cfd3591ed47fbed6ce090b82d0806fed74675bc57",
+  "focus": "6",
+  "focus_span": {
+    "start": 1217,
+    "end": 1928,
+    "sha256": "c88cd260e757f629f19d2b63b353bdbeb77382f6bc17ccb3ba29459ab89ddac6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the beneficiary's gain or loss disregarded under subsection 104-85(6)? Include each alternative and the assignment exception.",
+  "usage": {
+    "elapsed_ms": 2348.59,
+    "prompt_sha256": "19949717f8403333600fc4b553bf30c7f70d303877c897776dbcc4fbec6a1b37",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 556,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 219,
+    "load_duration_ns": 142201214
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2348.59,
+        "prompt_sha256": "19949717f8403333600fc4b553bf30c7f70d303877c897776dbcc4fbec6a1b37",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 556,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 142201214
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "beneficiary_gain_or_loss_disregarded",
+    "meaning": "the beneficiary's gain or loss is disregarded",
+    "inputs": [
+      "acquired_cgt_asset_no_expenditure",
+      "acquired_before_1985",
+      "trustee_gain_disregarded_sub118b",
+      "assignment_exception"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "acquired_cgt_asset_no_expenditure",
+          "value": true
+        },
+        {
+          "input": "acquired_before_1985",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "trustee_gain_disregarded_sub118b",
+          "value": true
+        },
+        {
+          "input": "assignment_exception",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "expenditure_includes_property",
+      "provisions_affecting_sub118b",
+      "employee_share_trust_exception"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "acquired_cgt_asset_no_expenditure"
+          },
+          {
+            "var": "acquired_before_1985"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "trustee_gain_disregarded_sub118b"
+          },
+          {
+            "var": "assignment_exception"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1217,
+    "end": 1296,
+    "sha256": "4de6670984282d56f6942db3960c273912ef9472b51d326d91c6b05f0be54cbf"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

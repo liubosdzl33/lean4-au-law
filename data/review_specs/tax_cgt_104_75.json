@@ -1,0 +1,129 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-75",
+  "provision_key": "v3:2ad7a8818a8023c1f1b55d2d2debb8bfa073cb79a79c799964346860a5d0a970",
+  "provision_sha256": "7a69995f97bba9ca1bcf2eb715ca0897d5c3255e49b9871a3889896d4e1287b6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-75": {
+      "start": 0,
+      "end": 2154,
+      "sha256": "7a69995f97bba9ca1bcf2eb715ca0897d5c3255e49b9871a3889896d4e1287b6"
+    },
+    "104-75(1)": {
+      "start": 70,
+      "end": 367,
+      "sha256": "f2f40ac0f075840ef61aa3654e6aa287a59055f1d23598fbdf61db9a85a086fe"
+    },
+    "104-75(2)": {
+      "start": 367,
+      "end": 496,
+      "sha256": "44b9070f3ba92a9bb3963a9975b5ba6eed0adde92d3b1f176ddd87bcb72b7a51"
+    },
+    "104-75(3)": {
+      "start": 496,
+      "end": 747,
+      "sha256": "24229a1241764e04c4ec846dc4e6f08f44096fc1b2c06860747ee7c2058acc5c"
+    },
+    "104-75(4)": {
+      "start": 747,
+      "end": 995,
+      "sha256": "ca600dd43eb33aea2142eb1c9aefd63bf0885b4c41652792d03ab200da07fab2"
+    },
+    "104-75(5)": {
+      "start": 995,
+      "end": 1430,
+      "sha256": "ff4d230b809144dfe4cc88a480bd47188658d71950b6d8030ccf684ade67e5d7"
+    },
+    "104-75(6)": {
+      "start": 1430,
+      "end": 2154,
+      "sha256": "ce2151665f230220801b69a3f31ca45c83b9fc12ee17ef23204fcfc6ecfc070d"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_e5_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "beneficiaryAbsolutelyEntitled",
+        "cgtAsset",
+        "notUnitTrust",
+        "notDivision128Trust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beneficiaryAbsolutelyEntitled"
+          },
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "notUnitTrust"
+          },
+          {
+            "var": "notDivision128Trust"
+          }
+        ]
+      },
+      "review_note": "Beneficiary becomes absolutely entitled against trustee, ignoring legal disability, excluding unit and Division 128 trusts.",
+      "passage_ids": [
+        "104-75(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e5_trustee_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "trusteeAcquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "trusteeAcquiredBefore19850920"
+      },
+      "review_note": "Trustee gain or loss is disregarded for pre-20 September 1985 acquisition.",
+      "passage_ids": [
+        "104-75(4)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e5_beneficiary_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "noExpenditure",
+        "andNotAssignment",
+        "acquiredBefore19850920",
+        "trusteeMainResidenceDisregard"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "noExpenditure"
+              },
+              {
+                "var": "andNotAssignment"
+              }
+            ]
+          },
+          {
+            "var": "acquiredBefore19850920"
+          },
+          {
+            "var": "trusteeMainResidenceDisregard"
+          }
+        ]
+      },
+      "review_note": "Beneficiary disregard for no expenditure except assignment, pre-CGT acquisition, or trustee main-residence disregard in whole or part.",
+      "passage_ids": [
+        "104-75(6)"
+      ]
+    }
+  ]
+}

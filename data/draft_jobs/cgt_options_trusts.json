@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "d2-disregard",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+      "focus": "5",
+      "task": "When is a gain or loss from granting, renewing or extending an option disregarded under subsection 104-40(5)?"
+    },
+    {
+      "name": "d2-grant",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+      "focus": "1",
+      "task": "When is an option granted to an entity or an option previously granted renewed or extended under subsection 104-40(1)? Model the raw grant condition."
+    },
+    {
+      "name": "d3-grant",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:6a5683765147eeeed47c39c9376441bdad0945aca3958f2eb2dd97acde9d1fc5",
+      "focus": "1",
+      "task": "When does CGT event D3 happen under subsection 104-45(1)? Include entitlement ownership and the granted income right from permitted operations."
+    },
+    {
+      "name": "e2-exclusion",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:1a25ea8c6cc1acdf72ba1ecfe612606605107e3ffc5f253bc808a1d1e6f31502",
+      "focus": "5",
+      "task": "When does subsection 104-60(5) prevent CGT event E2 from happening?"
+    },
+    {
+      "name": "e5-entitlement",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:2ad7a8818a8023c1f1b55d2d2debb8bfa073cb79a79c799964346860a5d0a970",
+      "focus": "1",
+      "task": "When does CGT event E5 happen under subsection 104-75(1), including the excluded trusts?"
+    },
+    {
+      "name": "e7-disregard",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:5b20aa78c53c579a1593af8874e8f1798d497a3060293d3748dc954cfde48521",
+      "focus": "6",
+      "task": "When is the beneficiary's gain or loss disregarded under subsection 104-85(6)? Include each alternative and the assignment exception."
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-45",
+  "provision_key": "v3:6a5683765147eeeed47c39c9376441bdad0945aca3958f2eb2dd97acde9d1fc5",
+  "provision_sha256": "7c9e58f83a177bb8df260a8008b2832b391b1e14b52f137c7e8ec3d9e390904c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-45": {
+      "start": 0,
+      "end": 1063,
+      "sha256": "7c9e58f83a177bb8df260a8008b2832b391b1e14b52f137c7e8ec3d9e390904c"
+    },
+    "104-45(1)": {
+      "start": 62,
+      "end": 395,
+      "sha256": "54251763b1b68cfe383b3ceee2ddda9d243a285bb3b5774d21b3894aa16e4d80"
+    },
+    "104-45(2)": {
+      "start": 395,
+      "end": 593,
+      "sha256": "e3586d517273ef4f71c6ac6a06f3a961153d90b0c9915f6e221399d7205b5ee8"
+    },
+    "104-45(3)": {
+      "start": 593,
+      "end": 795,
+      "sha256": "cb4ea5b84d2cd16075290168678dd836f9cf6e773c502629d64e5f8b04e109a3"
+    },
+    "104-45(4)": {
+      "start": 795,
+      "end": 1063,
+      "sha256": "22d9e396bd327ff75e92d8770e70d3a27f4d5a3a4ae0a9f4f8d43bea6b5d53c5"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_d3_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ownsProspectingEntitlement",
+        "ownsMiningEntitlement",
+        "ownsInterestInEither",
+        "grantsOtherEntityIncomeRight",
+        "permittedOperations",
+        "ordinaryIncome",
+        "statutoryIncome"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ownsProspectingEntitlement"
+              },
+              {
+                "var": "ownsMiningEntitlement"
+              },
+              {
+                "var": "ownsInterestInEither"
+              }
+            ]
+          },
+          {
+            "var": "grantsOtherEntityIncomeRight"
+          },
+          {
+            "var": "permittedOperations"
+          },
+          {
+            "or": [
+              {
+                "var": "ordinaryIncome"
+              },
+              {
+                "var": "statutoryIncome"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Own the entitlement or an interest and grant another entity a right to ordinary or statutory income from permitted operations.",
+      "passage_ids": [
+        "104-45(1)"
+      ]
+    }
+  ]
+}

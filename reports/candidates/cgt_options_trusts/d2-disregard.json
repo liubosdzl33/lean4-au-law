@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:33:29.574587+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-40",
+  "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-40 Granting an option: CGT event D2",
+  "extractor_version": 5,
+  "provision_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+  "focus": "5",
+  "focus_span": {
+    "start": 807,
+    "end": 1365,
+    "sha256": "6b9e63f5574e180e800a3e3954abf99e1e602b1860838e0a14aaeaff1c37d52c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a gain or loss from granting, renewing or extending an option disregarded under subsection 104-40(5)?",
+  "usage": {
+    "elapsed_ms": 1627.53,
+    "prompt_sha256": "906e40a1e7b2a706091ed204c789bb0fa3a5d2aab7a1ba3873a8fc985df6aa8a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 498,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 142,
+    "load_duration_ns": 127402659
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1627.53,
+        "prompt_sha256": "906e40a1e7b2a706091ed204c789bb0fa3a5d2aab7a1ba3873a8fc985df6aa8a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 498,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 142,
+        "load_duration_ns": 127402659
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gain_or_loss_disregarded",
+    "meaning": "true means the gain or loss is disregarded under subsection 104-40(5) when the option is exercised",
+    "inputs": [
+      "option_exercised"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "option_exercised",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the note about former Part IIIA and transitional provisions",
+      "does not model the note about section 134-1 and consequences of option being exercised"
+    ]
+  },
+  "formula": {
+    "var": "option_exercised"
+  },
+  "evidence_span": {
+    "start": 807,
+    "end": 948,
+    "sha256": "6e8df85226bae28b5ca5a0470104e5a1c5765f56c6b6a9434c8d9d6ddee49704"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

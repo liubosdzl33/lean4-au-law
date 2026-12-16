@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:33:44.369296+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-60",
+  "provision_key": "v3:1a25ea8c6cc1acdf72ba1ecfe612606605107e3ffc5f253bc808a1d1e6f31502",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-60 Transferring a CGT asset to a trust: CGT event E2",
+  "extractor_version": 5,
+  "provision_sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21",
+  "focus": "5",
+  "focus_span": {
+    "start": 934,
+    "end": 1161,
+    "sha256": "aba0df22a5b0b659aff261a4f12918710ffd3fdbbe13345b3cdfebe1da422c61"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 104-60(5) prevent CGT event E2 from happening?",
+  "usage": {
+    "elapsed_ms": 1989.2,
+    "prompt_sha256": "08380a738426dad8844f8c5d9513e20cea0c9835f6d1a11d6e8f541a80d2327f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 391,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 126892251
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1989.2,
+        "prompt_sha256": "08380a738426dad8844f8c5d9513e20cea0c9835f6d1a11d6e8f541a80d2327f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 391,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 126892251
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_e2_prevented",
+    "meaning": "true means CGT event E2 is prevented by subsection 104-60(5)",
+    "inputs": [
+      "sole_beneficiary",
+      "absolutely_entitled",
+      "not_unit_trust"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "sole_beneficiary",
+          "value": true
+        },
+        {
+          "input": "absolutely_entitled",
+          "value": true
+        },
+        {
+          "input": "not_unit_trust",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal disability exception in (a)",
+      "does not model the definition of 'trust' or 'unit trust'",
+      "does not model the conditions under which the trust is established"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "sole_beneficiary"
+      },
+      {
+        "var": "absolutely_entitled"
+      },
+      {
+        "var": "not_unit_trust"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 934,
+    "end": 1016,
+    "sha256": "f4bdd5331ae6658b6a528a3ea3de7566fab35b937c4ab35aab780a679f3489dd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

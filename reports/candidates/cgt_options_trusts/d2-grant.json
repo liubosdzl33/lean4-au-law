@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:33:19.061596+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-40",
+  "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-40 Granting an option: CGT event D2",
+  "extractor_version": 5,
+  "provision_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+  "focus": "1",
+  "focus_span": {
+    "start": 42,
+    "end": 215,
+    "sha256": "8cfc9ca7151ab4a77a03ebdfb1ed0fb074d800701cd488fa815d3a6571d41efe"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an option granted to an entity or an option previously granted renewed or extended under subsection 104-40(1)? Model the raw grant condition.",
+  "usage": {
+    "elapsed_ms": 1883.33,
+    "prompt_sha256": "7473027d725c03808aa6a14fecdc015ed6c0aa4c35adeefbad9480b5a8f032dc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 388,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 173,
+    "load_duration_ns": 137511544
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1883.33,
+        "prompt_sha256": "7473027d725c03808aa6a14fecdc015ed6c0aa4c35adeefbad9480b5a8f032dc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 388,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 137511544
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "grant_or_renew_option",
+    "meaning": "true means the option is granted to an entity or previously granted option is renewed or extended under subsection 104-40(1)",
+    "inputs": [
+      "option_granted_to_entity",
+      "previous_option_renewed",
+      "previous_option_extended"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "option_granted_to_entity",
+          "value": true
+        },
+        {
+          "input": "previous_option_renewed",
+          "value": true
+        },
+        {
+          "input": "previous_option_extended",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excluded_options_not_covered",
+      "subsections_6_and_7_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "option_granted_to_entity"
+      },
+      {
+        "var": "previous_option_renewed"
+      },
+      {
+        "var": "previous_option_extended"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 42,
+    "end": 149,
+    "sha256": "f47a4675b6047a96c2a7dfb906ce5e3f735b633cc5a6976092e410c470c59f16"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -84508,6 +84508,448 @@
       "excerpt_sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (6)"
+    },
+    {
+      "id": "tax_cgt_d2_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Grant to an entity or renewal or extension of an option previously granted.",
+      "boolean_inputs": [
+        "grantsOptionToEntity",
+        "renewsOwnOption",
+        "extendsOwnOption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "grantsOptionToEntity"
+          },
+          {
+            "var": "renewsOwnOption"
+          },
+          {
+            "var": "extendsOwnOption"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-40",
+      "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-40 Granting an option: CGT event D2 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_d2_issuer_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Company or unit trustee grants, renews or extends an option for the matching specified shares, units or debentures.",
+      "boolean_inputs": [
+        "companySpecifiedOption",
+        "unitTrusteeSpecifiedOption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "companySpecifiedOption"
+          },
+          {
+            "var": "unitTrusteeSpecifiedOption"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-40",
+      "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-40 Granting an option: CGT event D2 / subsection (6)"
+    },
+    {
+      "id": "tax_cgt_d2_asset_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Options relating to personal use assets or collectables are excluded.",
+      "boolean_inputs": [
+        "personalUseAsset",
+        "collectable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personalUseAsset"
+          },
+          {
+            "var": "collectable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-40",
+      "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-40 Granting an option: CGT event D2 / subsection (7)"
+    },
+    {
+      "id": "tax_cgt_d2_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A gain or loss from the grant, renewal or extension is disregarded on exercise.",
+      "boolean_inputs": [
+        "optionExercised"
+      ],
+      "formula": {
+        "var": "optionExercised"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-40",
+      "provision_key": "v3:beafd90c5b7d5f1703754edf550b1d5fd2e245043d260db990a16b374b99f2c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "52dabfd124b9ff649d7a8f263bb54397d075eaaea7d4bc64347d2094b9332b30",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-40 Granting an option: CGT event D2 / subsection (5)"
+    },
+    {
+      "id": "tax_cgt_d3_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Own the entitlement or an interest and grant another entity a right to ordinary or statutory income from permitted operations.",
+      "boolean_inputs": [
+        "ownsProspectingEntitlement",
+        "ownsMiningEntitlement",
+        "ownsInterestInEither",
+        "grantsOtherEntityIncomeRight",
+        "permittedOperations",
+        "ordinaryIncome",
+        "statutoryIncome"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ownsProspectingEntitlement"
+              },
+              {
+                "var": "ownsMiningEntitlement"
+              },
+              {
+                "var": "ownsInterestInEither"
+              }
+            ]
+          },
+          {
+            "var": "grantsOtherEntityIncomeRight"
+          },
+          {
+            "var": "permittedOperations"
+          },
+          {
+            "or": [
+              {
+                "var": "ordinaryIncome"
+              },
+              {
+                "var": "statutoryIncome"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-45",
+      "provision_key": "v3:6a5683765147eeeed47c39c9376441bdad0945aca3958f2eb2dd97acde9d1fc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c9e58f83a177bb8df260a8008b2832b391b1e14b52f137c7e8ec3d9e390904c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-45 Granting a right to income from mining: CGT event D3 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_e2_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Transfer a CGT asset to an existing trust. A trustee change alone is not a transfer.",
+      "boolean_inputs": [
+        "cgtAsset",
+        "transferToExistingTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "transferToExistingTrust"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-60",
+      "provision_key": "v3:1a25ea8c6cc1acdf72ba1ecfe612606605107e3ffc5f253bc808a1d1e6f31502",
+      "extractor_version": 5,
+      "excerpt_sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-60 Transferring a CGT asset to a trust: CGT event E2 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_e2_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sole beneficiary absolutely entitled against trustee, ignoring legal disability, and not a unit trust.",
+      "boolean_inputs": [
+        "soleBeneficiary",
+        "absolutelyEntitled",
+        "notUnitTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "soleBeneficiary"
+          },
+          {
+            "var": "absolutelyEntitled"
+          },
+          {
+            "var": "notUnitTrust"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-60",
+      "provision_key": "v3:1a25ea8c6cc1acdf72ba1ecfe612606605107e3ffc5f253bc808a1d1e6f31502",
+      "extractor_version": 5,
+      "excerpt_sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-60 Transferring a CGT asset to a trust: CGT event E2 / subsection (5)"
+    },
+    {
+      "id": "tax_cgt_e2_market_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trustee with no absolutely entitled beneficiary uses market value for first cost-base elements.",
+      "boolean_inputs": [
+        "isTrustee",
+        "noBeneficiaryAbsolutelyEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isTrustee"
+          },
+          {
+            "var": "noBeneficiaryAbsolutelyEntitled"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-60",
+      "provision_key": "v3:1a25ea8c6cc1acdf72ba1ecfe612606605107e3ffc5f253bc808a1d1e6f31502",
+      "extractor_version": 5,
+      "excerpt_sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-60 Transferring a CGT asset to a trust: CGT event E2 / subsection (4)"
+    },
+    {
+      "id": "tax_cgt_e2_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard a gain or loss for an asset acquired before 20 September 1985.",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-60",
+      "provision_key": "v3:1a25ea8c6cc1acdf72ba1ecfe612606605107e3ffc5f253bc808a1d1e6f31502",
+      "extractor_version": 5,
+      "excerpt_sha256": "37b3db59b47c7b5b563c066b954653f145bc8baa702a31483640a984809bbf21",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-60 Transferring a CGT asset to a trust: CGT event E2 / subsection (6)"
+    },
+    {
+      "id": "tax_cgt_e5_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Beneficiary becomes absolutely entitled against trustee, ignoring legal disability, excluding unit and Division 128 trusts.",
+      "boolean_inputs": [
+        "beneficiaryAbsolutelyEntitled",
+        "cgtAsset",
+        "notUnitTrust",
+        "notDivision128Trust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beneficiaryAbsolutelyEntitled"
+          },
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "notUnitTrust"
+          },
+          {
+            "var": "notDivision128Trust"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-75",
+      "provision_key": "v3:2ad7a8818a8023c1f1b55d2d2debb8bfa073cb79a79c799964346860a5d0a970",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69995f97bba9ca1bcf2eb715ca0897d5c3255e49b9871a3889896d4e1287b6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-75 Beneficiary becoming entitled to a trust asset: CGT event E5 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_e5_trustee_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trustee gain or loss is disregarded for pre-20 September 1985 acquisition.",
+      "boolean_inputs": [
+        "trusteeAcquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "trusteeAcquiredBefore19850920"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-75",
+      "provision_key": "v3:2ad7a8818a8023c1f1b55d2d2debb8bfa073cb79a79c799964346860a5d0a970",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69995f97bba9ca1bcf2eb715ca0897d5c3255e49b9871a3889896d4e1287b6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-75 Beneficiary becoming entitled to a trust asset: CGT event E5 / subsection (4)"
+    },
+    {
+      "id": "tax_cgt_e5_beneficiary_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Beneficiary disregard for no expenditure except assignment, pre-CGT acquisition, or trustee main-residence disregard in whole or part.",
+      "boolean_inputs": [
+        "noExpenditure",
+        "andNotAssignment",
+        "acquiredBefore19850920",
+        "trusteeMainResidenceDisregard"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "noExpenditure"
+              },
+              {
+                "var": "andNotAssignment"
+              }
+            ]
+          },
+          {
+            "var": "acquiredBefore19850920"
+          },
+          {
+            "var": "trusteeMainResidenceDisregard"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-75",
+      "provision_key": "v3:2ad7a8818a8023c1f1b55d2d2debb8bfa073cb79a79c799964346860a5d0a970",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69995f97bba9ca1bcf2eb715ca0897d5c3255e49b9871a3889896d4e1287b6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-75 Beneficiary becoming entitled to a trust asset: CGT event E5 / subsection (6)"
+    },
+    {
+      "id": "tax_cgt_e7_disposal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trustee disposes of a trust CGT asset to satisfy all or part of a beneficiary capital interest, excluding unit and Division 128 trusts.",
+      "boolean_inputs": [
+        "isTrustee",
+        "notUnitTrust",
+        "notDivision128Trust",
+        "cgtAsset",
+        "disposalToBeneficiary",
+        "satisfiesCapitalInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isTrustee"
+          },
+          {
+            "var": "notUnitTrust"
+          },
+          {
+            "var": "notDivision128Trust"
+          },
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "disposalToBeneficiary"
+          },
+          {
+            "var": "satisfiesCapitalInterest"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-85",
+      "provision_key": "v3:5b20aa78c53c579a1593af8874e8f1798d497a3060293d3748dc954cfde48521",
+      "extractor_version": 5,
+      "excerpt_sha256": "ae6170d03a048e539e26a09cfd3591ed47fbed6ce090b82d0806fed74675bc57",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-85 Disposal to beneficiary to end capital interest: CGT event E7 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_e7_trustee_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Trustee gain or loss is disregarded for pre-20 September 1985 acquisition.",
+      "boolean_inputs": [
+        "trusteeAcquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "trusteeAcquiredBefore19850920"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-85",
+      "provision_key": "v3:5b20aa78c53c579a1593af8874e8f1798d497a3060293d3748dc954cfde48521",
+      "extractor_version": 5,
+      "excerpt_sha256": "ae6170d03a048e539e26a09cfd3591ed47fbed6ce090b82d0806fed74675bc57",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-85 Disposal to beneficiary to end capital interest: CGT event E7 / subsection (4)"
+    },
+    {
+      "id": "tax_cgt_e7_beneficiary_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Beneficiary disregard for no expenditure except assignment, pre-CGT acquisition, or trustee main-residence disregard in whole or part.",
+      "boolean_inputs": [
+        "noExpenditure",
+        "andNotAssignment",
+        "acquiredBefore19850920",
+        "trusteeMainResidenceDisregard"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "noExpenditure"
+              },
+              {
+                "var": "andNotAssignment"
+              }
+            ]
+          },
+          {
+            "var": "acquiredBefore19850920"
+          },
+          {
+            "var": "trusteeMainResidenceDisregard"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-85",
+      "provision_key": "v3:5b20aa78c53c579a1593af8874e8f1798d497a3060293d3748dc954cfde48521",
+      "extractor_version": 5,
+      "excerpt_sha256": "ae6170d03a048e539e26a09cfd3591ed47fbed6ce090b82d0806fed74675bc57",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-85 Disposal to beneficiary to end capital interest: CGT event E7 / subsection (6)"
     }
   ]
 }

@@ -51202,6 +51202,224 @@
         ]
       },
       "review_note": "Models s 73L(6): a variation takes effect on the day specified in the written notice under subsection (1). The calendar date itself remains an input."
+    },
+    {
+      "id": "ndis_act_s73m_registered_provider_may_apply",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73M",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration",
+      "provision_key": "v3:76d3effeb79799ecf04dd791cdc6021dbbe25af71a127ba1efdc43ba393d2830",
+      "extractor_version": 5,
+      "excerpt_sha256": "415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "provider_makes_s73m_application",
+        "provider_is_registered_ndis_provider"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "provider_makes_s73m_application"
+            }
+          },
+          {
+            "var": "provider_is_registered_ndis_provider"
+          }
+        ]
+      },
+      "review_note": "Models s 73M(1): a person making an application for variation under the section must be a registered NDIS provider."
+    },
+    {
+      "id": "ndis_act_s73m_subsection_2_application_requirements",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73M",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration",
+      "provision_key": "v3:76d3effeb79799ecf04dd791cdc6021dbbe25af71a127ba1efdc43ba393d2830",
+      "extractor_version": 5,
+      "excerpt_sha256": "415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "provider_makes_s73m_application",
+        "application_is_in_writing",
+        "approved_written_form_is_used_if_one_exists",
+        "application_includes_commissioner_required_information_and_documents"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "provider_makes_s73m_application"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "application_is_in_writing"
+              },
+              {
+                "var": "approved_written_form_is_used_if_one_exists"
+              },
+              {
+                "var": "application_includes_commissioner_required_information_and_documents"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73M(2): a provider's application must be in writing, use a form if the Commissioner has approved one in writing, and include required information and documents."
+    },
+    {
+      "id": "ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73M",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration",
+      "provision_key": "v3:76d3effeb79799ecf04dd791cdc6021dbbe25af71a127ba1efdc43ba393d2830",
+      "extractor_version": 5,
+      "excerpt_sha256": "415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "application_complies_with_s73m_subsection_2",
+        "commissioner_is_required_to_make_a_decision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "application_complies_with_s73m_subsection_2"
+          },
+          {
+            "not": {
+              "var": "commissioner_is_required_to_make_a_decision"
+            }
+          }
+        ]
+      },
+      "review_note": "Models the s 73M(2) note and s 197B consequence: if the application does not comply with subsection (2), the Commissioner is not required to make a decision on it."
+    },
+    {
+      "id": "ndis_act_s73m_subsection_3_further_information_request",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73M",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration",
+      "provision_key": "v3:76d3effeb79799ecf04dd791cdc6021dbbe25af71a127ba1efdc43ba393d2830",
+      "extractor_version": 5,
+      "excerpt_sha256": "415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_requires_further_information_or_documents",
+        "request_is_made_by_written_notice",
+        "requested_items_are_in_relation_to_the_application",
+        "requested_items_are_reasonably_required_by_the_commissioner"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_requires_further_information_or_documents"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "request_is_made_by_written_notice"
+              },
+              {
+                "var": "requested_items_are_in_relation_to_the_application"
+              },
+              {
+                "var": "requested_items_are_reasonably_required_by_the_commissioner"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73M(3): a further-information request must be by written notice, concern the application, and seek information or documents the Commissioner reasonably requires."
+    },
+    {
+      "id": "ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73M",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration",
+      "provision_key": "v3:76d3effeb79799ecf04dd791cdc6021dbbe25af71a127ba1efdc43ba393d2830",
+      "extractor_version": 5,
+      "excerpt_sha256": "415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_made_s73m_subsection_3_request",
+        "applicant_complies_with_that_further_information_request",
+        "commissioner_is_required_to_make_a_decision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "commissioner_made_s73m_subsection_3_request"
+                },
+                {
+                  "not": {
+                    "var": "applicant_complies_with_that_further_information_request"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "var": "commissioner_is_required_to_make_a_decision"
+            }
+          }
+        ]
+      },
+      "review_note": "Models the s 73M(3) note and s 197B consequence: when the applicant fails to comply with a subsection (3) request, the Commissioner is not required to decide the application."
+    },
+    {
+      "id": "ndis_act_s73m_subsection_4_minimum_response_period",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73M",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration",
+      "provision_key": "v3:76d3effeb79799ecf04dd791cdc6021dbbe25af71a127ba1efdc43ba393d2830",
+      "extractor_version": 5,
+      "excerpt_sha256": "415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "notice_specifies_a_response_period",
+        "specified_response_period_is_at_least_14_days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "notice_specifies_a_response_period"
+            }
+          },
+          {
+            "var": "specified_response_period_is_at_least_14_days"
+          }
+        ]
+      },
+      "review_note": "Models s 73M(4): if a subsection (3) notice specifies a response period, that period must be at least 14 days."
+    },
+    {
+      "id": "ndis_act_s73m_minimum_response_period_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73M",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration",
+      "provision_key": "v3:76d3effeb79799ecf04dd791cdc6021dbbe25af71a127ba1efdc43ba393d2830",
+      "extractor_version": 5,
+      "excerpt_sha256": "415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3",
+      "reviewed_on": "2026-12-16",
+      "value": 14,
+      "unit": "days",
+      "review_note": "Records s 73M(4)'s minimum 14-day response period when the subsection (3) notice specifies a period."
     }
   ]
 }

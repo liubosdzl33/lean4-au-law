@@ -53,10 +53,13 @@ Lean exhaustively checks all six truth tables. A composed decision screen
 requires both an allowed route with written notice and the appropriateness
 condition. The witness also checks the listed and other variation matters,
 the certificate and refusal-notice duties, and the effective day. These cases
-reveal no contradiction in the encoded model. The section 73M process and
-external judgments about appropriateness remain outside this slice.
+reveal no contradiction in the encoded model. Section 73M's application and
+information-request conditions are modeled separately; the application's
+facts and the Commissioner's appropriateness judgment remain inputs.
 
 The generated rules are in
 [`ReviewedRules.lean`](../LeanAuLaw/Commonwealth/Generated/ReviewedRules.lean);
 the composed witness is in
 [`NationalDisabilityInsurance.lean`](../LeanAuLaw/Commonwealth/NationalDisabilityInsurance.lean).
+Section 73M's provider application and information-request rules are in
+[`NDIS_ACT_73M.md`](NDIS_ACT_73M.md).

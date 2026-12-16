@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime and Lean validation sampled at 14:24 AEDT
+## Live status: 16 December 2026; runtime and Lean validation sampled at 14:32 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,26 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 14:32 AEDT, section 73M added six predicates over 52 assignments for
+registered-provider eligibility, complete written applications, the two
+section 197B non-decision consequences, scoped further-information requests,
+and the 14-day minimum response period. A separate natural constant records
+the minimum. The complete 991-character source matches C2026C00517. We reused
+the complete saved Qwen3 8B proposal (525 prompt and 139 generated tokens in
+3.235 seconds, including 0.127 seconds of reported model-load time); the
+increment needed no new model call. Source review restored required information
+and documents, the scope and reasonableness limits on requests, the exact
+section 197B consequences, and the deadline floor. The generator rebuilt 1,051
+records across 298 title-section pairs. The 38-job Lean build passed and the
+axiom audit checked 11,271 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. The inventory contains 981
+predicates over 100,290 assignments: 980 Lean tables cover 67,522 rows; the
+32,768-row Migration Act section 46 table remains Python-enumerated. Selected
+witnesses found no contradiction in the modeled application and request cases.
+Luna usage was not measured. Qwen3 8B remained resident at 100% GPU
+placement; the RTX 3080 sample showed 0% utilization and 7,508 MiB of
+10,240 MiB in use. See [`NDIS_ACT_73M.md`](NDIS_ACT_73M.md).
 
 At 14:24 AEDT, section 73L added six predicates over 96 assignments for
 variation routes, the appropriateness condition, the open variation-topic

@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 14:24 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73L. The ledger covers 1,044
-Commonwealth rule records across 297 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 14:32 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 73M. The ledger covers 1,051
+Commonwealth rule records across 298 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,21 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 73M adds six predicates over 52 assignments and a separate 14-day
+minimum constant for registered-provider eligibility, application form and
+content, the section 197B non-decision consequences, further-information
+requests, and the minimum response period. Its complete 991-character source
+is pinned to C2026C00517. We reused the saved Qwen3 8B proposal (525 prompt and
+139 generated tokens in 3.235 seconds; about 0.127 seconds of reported
+model-load time), making no new inference call. Source review restored missing
+application content, request scope and reasonableness, exact non-decision
+conditions, and the deadline floor. The 38-job Lean build passed; the axiom
+audit checked 11,271 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. The inventory contains 981
+predicates over 100,290 assignments: 980 Lean tables check 67,522 rows; 32,768
+Migration Act section 46 rows remain Python-enumerated. Luna usage was not
+measured. See [`NDIS_ACT_73M.md`](NDIS_ACT_73M.md).
 
 Section 73L adds six predicates over 96 assignments for written-notice
 variation routes, appropriateness, the open subject list, a certificate as

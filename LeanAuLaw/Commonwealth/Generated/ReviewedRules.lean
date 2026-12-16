@@ -23838,6 +23838,138 @@ theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_depends_on_varia
 theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_rejecting_assignment :
     ndis_act_s73l_subsection_6_effective_day_matches_notice true false false = false := rfl
 
+/- Reviewed on 2026-12-16. Models s 73M(1): a person making an application for variation under the section must be a registered NDIS provider.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3. -/
+def ndis_act_s73m_registered_provider_may_apply (provider_makes_s73m_application provider_is_registered_ndis_provider : Bool) : Bool :=
+  ((!provider_makes_s73m_application) || provider_is_registered_ndis_provider)
+theorem ndis_act_s73m_registered_provider_may_apply_satisfying_assignment :
+    ndis_act_s73m_registered_provider_may_apply false false = true := rfl
+theorem ndis_act_s73m_registered_provider_may_apply_depends_on_provider_makes_s73m_application :
+    (ndis_act_s73m_registered_provider_may_apply false false = true) ∧
+      ndis_act_s73m_registered_provider_may_apply true false = false := by constructor <;> rfl
+theorem ndis_act_s73m_registered_provider_may_apply_depends_on_provider_is_registered_ndis_provider :
+    (ndis_act_s73m_registered_provider_may_apply true false = false) ∧
+      ndis_act_s73m_registered_provider_may_apply true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_registered_provider_may_apply_rejecting_assignment :
+    ndis_act_s73m_registered_provider_may_apply true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73M(2): a provider's application must be in writing, use a form if the Commissioner has approved one in writing, and include required information and documents.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3. -/
+def ndis_act_s73m_subsection_2_application_requirements (provider_makes_s73m_application application_is_in_writing approved_written_form_is_used_if_one_exists application_includes_commissioner_required_information_and_documents : Bool) : Bool :=
+  ((!provider_makes_s73m_application) || (application_is_in_writing && approved_written_form_is_used_if_one_exists && application_includes_commissioner_required_information_and_documents))
+theorem ndis_act_s73m_subsection_2_application_requirements_satisfying_assignment :
+    ndis_act_s73m_subsection_2_application_requirements false false false false = true := rfl
+theorem ndis_act_s73m_subsection_2_application_requirements_depends_on_provider_makes_s73m_application :
+    (ndis_act_s73m_subsection_2_application_requirements false false false false = true) ∧
+      ndis_act_s73m_subsection_2_application_requirements true false false false = false := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_2_application_requirements_depends_on_application_is_in_writing :
+    (ndis_act_s73m_subsection_2_application_requirements true false true true = false) ∧
+      ndis_act_s73m_subsection_2_application_requirements true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_2_application_requirements_depends_on_approved_written_form_is_used_if_one_exists :
+    (ndis_act_s73m_subsection_2_application_requirements true true false true = false) ∧
+      ndis_act_s73m_subsection_2_application_requirements true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_2_application_requirements_depends_on_application_includes_commissioner_required_information_and_documents :
+    (ndis_act_s73m_subsection_2_application_requirements true true true false = false) ∧
+      ndis_act_s73m_subsection_2_application_requirements true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_2_application_requirements_rejecting_assignment :
+    ndis_act_s73m_subsection_2_application_requirements true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 73M(2) note and s 197B consequence: if the application does not comply with subsection (2), the Commissioner is not required to make a decision on it.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3. -/
+def ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty (application_complies_with_s73m_subsection_2 commissioner_is_required_to_make_a_decision : Bool) : Bool :=
+  (application_complies_with_s73m_subsection_2 || (!commissioner_is_required_to_make_a_decision))
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_satisfying_assignment :
+    ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty false false = true := rfl
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_depends_on_application_complies_with_s73m_subsection_2 :
+    (ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty false true = false) ∧
+      ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_depends_on_commissioner_is_required_to_make_a_decision :
+    (ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty false false = true) ∧
+      ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty false true = false := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_rejecting_assignment :
+    ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73M(3): a further-information request must be by written notice, concern the application, and seek information or documents the Commissioner reasonably requires.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3. -/
+def ndis_act_s73m_subsection_3_further_information_request (commissioner_requires_further_information_or_documents request_is_made_by_written_notice requested_items_are_in_relation_to_the_application requested_items_are_reasonably_required_by_the_commissioner : Bool) : Bool :=
+  ((!commissioner_requires_further_information_or_documents) || (request_is_made_by_written_notice && requested_items_are_in_relation_to_the_application && requested_items_are_reasonably_required_by_the_commissioner))
+theorem ndis_act_s73m_subsection_3_further_information_request_satisfying_assignment :
+    ndis_act_s73m_subsection_3_further_information_request false false false false = true := rfl
+theorem ndis_act_s73m_subsection_3_further_information_request_depends_on_commissioner_requires_further_information_or_documents :
+    (ndis_act_s73m_subsection_3_further_information_request false false false false = true) ∧
+      ndis_act_s73m_subsection_3_further_information_request true false false false = false := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_3_further_information_request_depends_on_request_is_made_by_written_notice :
+    (ndis_act_s73m_subsection_3_further_information_request true false true true = false) ∧
+      ndis_act_s73m_subsection_3_further_information_request true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_3_further_information_request_depends_on_requested_items_are_in_relation_to_the_application :
+    (ndis_act_s73m_subsection_3_further_information_request true true false true = false) ∧
+      ndis_act_s73m_subsection_3_further_information_request true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_3_further_information_request_depends_on_requested_items_are_reasonably_required_by_the_commissioner :
+    (ndis_act_s73m_subsection_3_further_information_request true true true false = false) ∧
+      ndis_act_s73m_subsection_3_further_information_request true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_3_further_information_request_rejecting_assignment :
+    ndis_act_s73m_subsection_3_further_information_request true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 73M(3) note and s 197B consequence: when the applicant fails to comply with a subsection (3) request, the Commissioner is not required to decide the application.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3. -/
+def ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty (commissioner_made_s73m_subsection_3_request applicant_complies_with_that_further_information_request commissioner_is_required_to_make_a_decision : Bool) : Bool :=
+  ((!(commissioner_made_s73m_subsection_3_request && (!applicant_complies_with_that_further_information_request))) || (!commissioner_is_required_to_make_a_decision))
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_satisfying_assignment :
+    ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty false false false = true := rfl
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_depends_on_commissioner_made_s73m_subsection_3_request :
+    (ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty false false true = true) ∧
+      ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty true false true = false := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_depends_on_applicant_complies_with_that_further_information_request :
+    (ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty true false true = false) ∧
+      ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty true true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_depends_on_commissioner_is_required_to_make_a_decision :
+    (ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty true false false = true) ∧
+      ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty true false true = false := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_rejecting_assignment :
+    ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty true false true = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73M(4): if a subsection (3) notice specifies a response period, that period must be at least 14 days.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3. -/
+def ndis_act_s73m_subsection_4_minimum_response_period (notice_specifies_a_response_period specified_response_period_is_at_least_14_days : Bool) : Bool :=
+  ((!notice_specifies_a_response_period) || specified_response_period_is_at_least_14_days)
+theorem ndis_act_s73m_subsection_4_minimum_response_period_satisfying_assignment :
+    ndis_act_s73m_subsection_4_minimum_response_period false false = true := rfl
+theorem ndis_act_s73m_subsection_4_minimum_response_period_depends_on_notice_specifies_a_response_period :
+    (ndis_act_s73m_subsection_4_minimum_response_period false false = true) ∧
+      ndis_act_s73m_subsection_4_minimum_response_period true false = false := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_4_minimum_response_period_depends_on_specified_response_period_is_at_least_14_days :
+    (ndis_act_s73m_subsection_4_minimum_response_period true false = false) ∧
+      ndis_act_s73m_subsection_4_minimum_response_period true true = true := by constructor <;> rfl
+theorem ndis_act_s73m_subsection_4_minimum_response_period_rejecting_assignment :
+    ndis_act_s73m_subsection_4_minimum_response_period true false = false := rfl
+
+/- Reviewed on 2026-12-16. Records s 73M(4)'s minimum 14-day response period when the subsection (3) notice specifies a period.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73M Application for variation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 415ea2df430eca913864148496ea66ba38ba137203ddc26242fd20f30999fad3. -/
+/-- The source amount is expressed in days. -/
+def ndis_act_s73m_minimum_response_period_days : Nat := 14
+theorem ndis_act_s73m_minimum_response_period_days_equals_14 : ndis_act_s73m_minimum_response_period_days = 14 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -35533,6 +35665,78 @@ theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_input_assignment
 theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table_true_count : booleanTrueCount ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table = 5 := by decide
 theorem ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table_false_count : booleanFalseCount ndis_act_s73l_subsection_6_effective_day_matches_notice_truth_table = 3 := by decide
+
+def ndis_act_s73m_registered_provider_may_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [provider_makes_s73m_application, provider_is_registered_ndis_provider] =>
+        ndis_act_s73m_registered_provider_may_apply provider_makes_s73m_application provider_is_registered_ndis_provider
+    | _ => false)
+theorem ndis_act_s73m_registered_provider_may_apply_truth_table_row_count : ndis_act_s73m_registered_provider_may_apply_truth_table.length = 4 := by simp [ndis_act_s73m_registered_provider_may_apply_truth_table, booleanAssignments_length]
+theorem ndis_act_s73m_registered_provider_may_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73m_registered_provider_may_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73m_registered_provider_may_apply_truth_table_true_count : booleanTrueCount ndis_act_s73m_registered_provider_may_apply_truth_table = 3 := by decide
+theorem ndis_act_s73m_registered_provider_may_apply_truth_table_false_count : booleanFalseCount ndis_act_s73m_registered_provider_may_apply_truth_table = 1 := by decide
+
+def ndis_act_s73m_subsection_2_application_requirements_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [provider_makes_s73m_application, application_is_in_writing, approved_written_form_is_used_if_one_exists, application_includes_commissioner_required_information_and_documents] =>
+        ndis_act_s73m_subsection_2_application_requirements provider_makes_s73m_application application_is_in_writing approved_written_form_is_used_if_one_exists application_includes_commissioner_required_information_and_documents
+    | _ => false)
+theorem ndis_act_s73m_subsection_2_application_requirements_truth_table_row_count : ndis_act_s73m_subsection_2_application_requirements_truth_table.length = 16 := by simp [ndis_act_s73m_subsection_2_application_requirements_truth_table, booleanAssignments_length]
+theorem ndis_act_s73m_subsection_2_application_requirements_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s73m_subsection_2_application_requirements_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s73m_subsection_2_application_requirements_truth_table_true_count : booleanTrueCount ndis_act_s73m_subsection_2_application_requirements_truth_table = 9 := by decide
+theorem ndis_act_s73m_subsection_2_application_requirements_truth_table_false_count : booleanFalseCount ndis_act_s73m_subsection_2_application_requirements_truth_table = 7 := by decide
+
+def ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [application_complies_with_s73m_subsection_2, commissioner_is_required_to_make_a_decision] =>
+        ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty application_complies_with_s73m_subsection_2 commissioner_is_required_to_make_a_decision
+    | _ => false)
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_truth_table_row_count : ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_truth_table.length = 4 := by simp [ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_truth_table, booleanAssignments_length]
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_truth_table_true_count : booleanTrueCount ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_truth_table = 3 := by decide
+theorem ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_truth_table_false_count : booleanFalseCount ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty_truth_table = 1 := by decide
+
+def ndis_act_s73m_subsection_3_further_information_request_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commissioner_requires_further_information_or_documents, request_is_made_by_written_notice, requested_items_are_in_relation_to_the_application, requested_items_are_reasonably_required_by_the_commissioner] =>
+        ndis_act_s73m_subsection_3_further_information_request commissioner_requires_further_information_or_documents request_is_made_by_written_notice requested_items_are_in_relation_to_the_application requested_items_are_reasonably_required_by_the_commissioner
+    | _ => false)
+theorem ndis_act_s73m_subsection_3_further_information_request_truth_table_row_count : ndis_act_s73m_subsection_3_further_information_request_truth_table.length = 16 := by simp [ndis_act_s73m_subsection_3_further_information_request_truth_table, booleanAssignments_length]
+theorem ndis_act_s73m_subsection_3_further_information_request_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s73m_subsection_3_further_information_request_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s73m_subsection_3_further_information_request_truth_table_true_count : booleanTrueCount ndis_act_s73m_subsection_3_further_information_request_truth_table = 9 := by decide
+theorem ndis_act_s73m_subsection_3_further_information_request_truth_table_false_count : booleanFalseCount ndis_act_s73m_subsection_3_further_information_request_truth_table = 7 := by decide
+
+def ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commissioner_made_s73m_subsection_3_request, applicant_complies_with_that_further_information_request, commissioner_is_required_to_make_a_decision] =>
+        ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty commissioner_made_s73m_subsection_3_request applicant_complies_with_that_further_information_request commissioner_is_required_to_make_a_decision
+    | _ => false)
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_truth_table_row_count : ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_truth_table.length = 8 := by simp [ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_truth_table, booleanAssignments_length]
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_truth_table_true_count : booleanTrueCount ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_truth_table = 7 := by decide
+theorem ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_truth_table_false_count : booleanFalseCount ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty_truth_table = 1 := by decide
+
+def ndis_act_s73m_subsection_4_minimum_response_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notice_specifies_a_response_period, specified_response_period_is_at_least_14_days] =>
+        ndis_act_s73m_subsection_4_minimum_response_period notice_specifies_a_response_period specified_response_period_is_at_least_14_days
+    | _ => false)
+theorem ndis_act_s73m_subsection_4_minimum_response_period_truth_table_row_count : ndis_act_s73m_subsection_4_minimum_response_period_truth_table.length = 4 := by simp [ndis_act_s73m_subsection_4_minimum_response_period_truth_table, booleanAssignments_length]
+theorem ndis_act_s73m_subsection_4_minimum_response_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73m_subsection_4_minimum_response_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73m_subsection_4_minimum_response_period_truth_table_true_count : booleanTrueCount ndis_act_s73m_subsection_4_minimum_response_period_truth_table = 3 := by decide
+theorem ndis_act_s73m_subsection_4_minimum_response_period_truth_table_false_count : booleanFalseCount ndis_act_s73m_subsection_4_minimum_response_period_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

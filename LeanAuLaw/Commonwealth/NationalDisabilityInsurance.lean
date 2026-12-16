@@ -1779,6 +1779,47 @@ theorem section_73l_variation_and_refusal_notice_routes :
       ndis_act_s73l_subsection_6_effective_day_matches_notice false false false = true := by
   decide
 
+/-- A compliant section 73M application supplies section 73L's provider-
+application route for a registered provider. -/
+def ndis_act_s73m_valid_application_to_s73l_route
+    (provider_is_registered application_is_made application_is_written
+      approved_form_is_used required_information_is_included variation_notice_is_written
+      commissioner_considers_variation_appropriate : Bool) : Bool :=
+  ndis_act_s73l_valid_variation_decision provider_is_registered variation_notice_is_written
+    false
+    (ndis_act_s73m_registered_provider_may_apply application_is_made provider_is_registered &&
+      ndis_act_s73m_subsection_2_application_requirements application_is_made
+        application_is_written approved_form_is_used required_information_is_included)
+    commissioner_considers_variation_appropriate
+
+theorem section_73m_application_requirements_and_variation_route :
+    ndis_act_s73m_registered_provider_may_apply true true = true ∧
+      ndis_act_s73m_registered_provider_may_apply true false = false ∧
+      ndis_act_s73m_subsection_2_application_requirements true true true true = true ∧
+      ndis_act_s73m_subsection_2_application_requirements true true false true = false ∧
+      ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty false false = true ∧
+      ndis_act_s73m_subsection_2_noncompliance_removes_decision_duty false true = false ∧
+      ndis_act_s73m_valid_application_to_s73l_route true true true true true true true = true ∧
+      ndis_act_s73m_valid_application_to_s73l_route false true true true true true true = false ∧
+      ndis_act_s73m_valid_application_to_s73l_route true true true false true true true = false := by
+  decide
+
+theorem section_73m_further_information_and_deadline :
+    ndis_act_s73m_subsection_3_further_information_request true true true true = true ∧
+      ndis_act_s73m_subsection_3_further_information_request true false true true = false ∧
+      ndis_act_s73m_subsection_3_further_information_request true true true false = false ∧
+      ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty
+        true false false = true ∧
+      ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty
+        true false true = false ∧
+      ndis_act_s73m_subsection_3_noncompliance_removes_decision_duty
+        false false true = true ∧
+      ndis_act_s73m_subsection_4_minimum_response_period true true = true ∧
+      ndis_act_s73m_subsection_4_minimum_response_period true false = false ∧
+      ndis_act_s73m_subsection_4_minimum_response_period false false = true ∧
+      ndis_act_s73m_minimum_response_period_days = 14 := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

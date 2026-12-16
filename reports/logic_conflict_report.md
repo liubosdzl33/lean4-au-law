@@ -1,9 +1,15 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the residence and consumer increment
+**Prepared:** 17 December 2026, after the joint ventures and employee choice increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Joint ventures and employee choice
+
+The [new increment](../docs/JOINT_VENTURES_AND_EMPLOYEE_CHOICE.md) adds
+13 checks covering venture scope, workplace referral, arbitration and
+order safeguards, and selected income-stream conditions.
 
 ## Residence and consumer screens
 

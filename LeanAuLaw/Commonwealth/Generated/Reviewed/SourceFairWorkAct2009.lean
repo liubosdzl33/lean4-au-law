@@ -7706,6 +7706,273 @@ theorem fair_work_change_status_depends_on_onOrAfterSpecifiedDay :
 theorem fair_work_change_status_rejecting_assignment :
     fair_work_change_status false false = false := rfl
 
+/- Reviewed on 2026-12-17. An employer must not take the listed actions to avoid a right or obligation under the Division.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66L Other rights and obligations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747. -/
+def fair_choice_avoidance_bar (purposeAvoidDivision reduceOrVaryHours changeWorkPattern terminateEmployment : Bool) : Bool :=
+  (purposeAvoidDivision && (reduceOrVaryHours || changeWorkPattern || terminateEmployment))
+theorem fair_choice_avoidance_bar_satisfying_assignment :
+    fair_choice_avoidance_bar true false false true = true := rfl
+theorem fair_choice_avoidance_bar_depends_on_purposeAvoidDivision :
+    (fair_choice_avoidance_bar false false false true = false) ∧
+      fair_choice_avoidance_bar true false false true = true := by constructor <;> rfl
+theorem fair_choice_avoidance_bar_depends_on_reduceOrVaryHours :
+    (fair_choice_avoidance_bar true false false false = false) ∧
+      fair_choice_avoidance_bar true true false false = true := by constructor <;> rfl
+theorem fair_choice_avoidance_bar_depends_on_changeWorkPattern :
+    (fair_choice_avoidance_bar true false false false = false) ∧
+      fair_choice_avoidance_bar true false true false = true := by constructor <;> rfl
+theorem fair_choice_avoidance_bar_depends_on_terminateEmployment :
+    (fair_choice_avoidance_bar true false false false = false) ∧
+      fair_choice_avoidance_bar true false false true = true := by constructor <;> rfl
+theorem fair_choice_avoidance_bar_rejecting_assignment :
+    fair_choice_avoidance_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Division does not require an employee to change to full-time or part-time employment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66L Other rights and obligations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747. -/
+def fair_choice_no_compelled_change (purportedRequirementUnderDivision changeToFullOrPartTime : Bool) : Bool :=
+  (purportedRequirementUnderDivision && changeToFullOrPartTime)
+theorem fair_choice_no_compelled_change_satisfying_assignment :
+    fair_choice_no_compelled_change true true = true := rfl
+theorem fair_choice_no_compelled_change_depends_on_purportedRequirementUnderDivision :
+    (fair_choice_no_compelled_change false true = false) ∧
+      fair_choice_no_compelled_change true true = true := by constructor <;> rfl
+theorem fair_choice_no_compelled_change_depends_on_changeToFullOrPartTime :
+    (fair_choice_no_compelled_change true false = false) ∧
+      fair_choice_no_compelled_change true true = true := by constructor <;> rfl
+theorem fair_choice_no_compelled_change_rejecting_assignment :
+    fair_choice_no_compelled_change false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Division does not permit an employer to require such a change.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66L Other rights and obligations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747. -/
+def fair_choice_no_employer_compulsion (divisionInvoked employerRequiresChangeToFullOrPartTime : Bool) : Bool :=
+  (divisionInvoked && employerRequiresChangeToFullOrPartTime)
+theorem fair_choice_no_employer_compulsion_satisfying_assignment :
+    fair_choice_no_employer_compulsion true true = true := rfl
+theorem fair_choice_no_employer_compulsion_depends_on_divisionInvoked :
+    (fair_choice_no_employer_compulsion false true = false) ∧
+      fair_choice_no_employer_compulsion true true = true := by constructor <;> rfl
+theorem fair_choice_no_employer_compulsion_depends_on_employerRequiresChangeToFullOrPartTime :
+    (fair_choice_no_employer_compulsion true false = false) ∧
+      fair_choice_no_employer_compulsion true true = true := by constructor <;> rfl
+theorem fair_choice_no_employer_compulsion_rejecting_assignment :
+    fair_choice_no_employer_compulsion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Each listed action or status is a workplace right for Part 3-1.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66L Other rights and obligations / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747. -/
+def fair_choice_workplace_right (notificationUnder66AAB responseUnder66AAC statusUnder66AAD offerNoticeUnder66BorC acceptanceNoticeUnder66E disputeParticipationUnder66MorMA : Bool) : Bool :=
+  (notificationUnder66AAB || responseUnder66AAC || statusUnder66AAD || offerNoticeUnder66BorC || acceptanceNoticeUnder66E || disputeParticipationUnder66MorMA)
+theorem fair_choice_workplace_right_satisfying_assignment :
+    fair_choice_workplace_right false false false false false true = true := rfl
+theorem fair_choice_workplace_right_depends_on_notificationUnder66AAB :
+    (fair_choice_workplace_right false false false false false false = false) ∧
+      fair_choice_workplace_right true false false false false false = true := by constructor <;> rfl
+theorem fair_choice_workplace_right_depends_on_responseUnder66AAC :
+    (fair_choice_workplace_right false false false false false false = false) ∧
+      fair_choice_workplace_right false true false false false false = true := by constructor <;> rfl
+theorem fair_choice_workplace_right_depends_on_statusUnder66AAD :
+    (fair_choice_workplace_right false false false false false false = false) ∧
+      fair_choice_workplace_right false false true false false false = true := by constructor <;> rfl
+theorem fair_choice_workplace_right_depends_on_offerNoticeUnder66BorC :
+    (fair_choice_workplace_right false false false false false false = false) ∧
+      fair_choice_workplace_right false false false true false false = true := by constructor <;> rfl
+theorem fair_choice_workplace_right_depends_on_acceptanceNoticeUnder66E :
+    (fair_choice_workplace_right false false false false false false = false) ∧
+      fair_choice_workplace_right false false false false true false = true := by constructor <;> rfl
+theorem fair_choice_workplace_right_depends_on_disputeParticipationUnder66MorMA :
+    (fair_choice_workplace_right false false false false false false = false) ∧
+      fair_choice_workplace_right false false false false false true = true := by constructor <;> rfl
+theorem fair_choice_workplace_right_rejecting_assignment :
+    fair_choice_workplace_right false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The section applies to employer–employee disputes about Subdivision B.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625. -/
+def fair_choice_dispute_scope (employerEmployeeDispute subdivisionB : Bool) : Bool :=
+  (employerEmployeeDispute && subdivisionB)
+theorem fair_choice_dispute_scope_satisfying_assignment :
+    fair_choice_dispute_scope true true = true := rfl
+theorem fair_choice_dispute_scope_depends_on_employerEmployeeDispute :
+    (fair_choice_dispute_scope false true = false) ∧
+      fair_choice_dispute_scope true true = true := by constructor <;> rfl
+theorem fair_choice_dispute_scope_depends_on_subdivisionB :
+    (fair_choice_dispute_scope true false = false) ∧
+      fair_choice_dispute_scope true true = true := by constructor <;> rfl
+theorem fair_choice_dispute_scope_rejecting_assignment :
+    fair_choice_dispute_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. The parties must first attempt workplace resolution through discussions.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625. -/
+def fair_choice_workplace_first (disputeWithin66M : Bool) : Bool :=
+  disputeWithin66M
+theorem fair_choice_workplace_first_satisfying_assignment :
+    fair_choice_workplace_first true = true := rfl
+theorem fair_choice_workplace_first_depends_on_disputeWithin66M :
+    (fair_choice_workplace_first false = false) ∧
+      fair_choice_workplace_first true = true := by constructor <;> rfl
+theorem fair_choice_workplace_first_rejecting_assignment :
+    fair_choice_workplace_first false = false := rfl
+
+/- Reviewed on 2026-12-17. A party may refer an unresolved workplace dispute to the FWC.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625. -/
+def fair_choice_referral (disputeWithin66M workplaceDiscussionsUnresolved : Bool) : Bool :=
+  (disputeWithin66M && workplaceDiscussionsUnresolved)
+theorem fair_choice_referral_satisfying_assignment :
+    fair_choice_referral true true = true := rfl
+theorem fair_choice_referral_depends_on_disputeWithin66M :
+    (fair_choice_referral false true = false) ∧
+      fair_choice_referral true true = true := by constructor <;> rfl
+theorem fair_choice_referral_depends_on_workplaceDiscussionsUnresolved :
+    (fair_choice_referral true false = false) ∧
+      fair_choice_referral true true = true := by constructor <;> rfl
+theorem fair_choice_referral_rejecting_assignment :
+    fair_choice_referral false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must first use means other than arbitration unless exceptional circumstances apply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625. -/
+def fair_choice_nonarbitral_first (referredUnder66M5 exceptionalCircumstances : Bool) : Bool :=
+  (referredUnder66M5 && (!exceptionalCircumstances))
+theorem fair_choice_nonarbitral_first_satisfying_assignment :
+    fair_choice_nonarbitral_first true false = true := rfl
+theorem fair_choice_nonarbitral_first_depends_on_referredUnder66M5 :
+    (fair_choice_nonarbitral_first false false = false) ∧
+      fair_choice_nonarbitral_first true false = true := by constructor <;> rfl
+theorem fair_choice_nonarbitral_first_depends_on_exceptionalCircumstances :
+    (fair_choice_nonarbitral_first true false = true) ∧
+      fair_choice_nonarbitral_first true true = false := by constructor <;> rfl
+theorem fair_choice_nonarbitral_first_rejecting_assignment :
+    fair_choice_nonarbitral_first false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC may arbitrate in accordance with section 66MA.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625. -/
+def fair_choice_arbitration (referredUnder66M5 : Bool) : Bool :=
+  referredUnder66M5
+theorem fair_choice_arbitration_satisfying_assignment :
+    fair_choice_arbitration true = true := rfl
+theorem fair_choice_arbitration_depends_on_referredUnder66M5 :
+    (fair_choice_arbitration false = false) ∧
+      fair_choice_arbitration true = true := by constructor <;> rfl
+theorem fair_choice_arbitration_rejecting_assignment :
+    fair_choice_arbitration false = false := rfl
+
+/- Reviewed on 2026-12-17. An order must not be made unless the FWC considers it fair and reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6. -/
+def fair_choice_unfair_order_bar (orderUnderSection fairAndReasonable : Bool) : Bool :=
+  (orderUnderSection && (!fairAndReasonable))
+theorem fair_choice_unfair_order_bar_satisfying_assignment :
+    fair_choice_unfair_order_bar true false = true := rfl
+theorem fair_choice_unfair_order_bar_depends_on_orderUnderSection :
+    (fair_choice_unfair_order_bar false false = false) ∧
+      fair_choice_unfair_order_bar true false = true := by constructor <;> rfl
+theorem fair_choice_unfair_order_bar_depends_on_fairAndReasonable :
+    (fair_choice_unfair_order_bar true false = true) ∧
+      fair_choice_unfair_order_bar true true = false := by constructor <;> rfl
+theorem fair_choice_unfair_order_bar_rejecting_assignment :
+    fair_choice_unfair_order_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order must not be inconsistent with the Act or the applicable instrument.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6. -/
+def fair_choice_order_inconsistent (orderUnderSection inconsistentWithAct inconsistentWithApplicableInstrument : Bool) : Bool :=
+  (orderUnderSection && (inconsistentWithAct || inconsistentWithApplicableInstrument))
+theorem fair_choice_order_inconsistent_satisfying_assignment :
+    fair_choice_order_inconsistent true false true = true := rfl
+theorem fair_choice_order_inconsistent_depends_on_orderUnderSection :
+    (fair_choice_order_inconsistent false false true = false) ∧
+      fair_choice_order_inconsistent true false true = true := by constructor <;> rfl
+theorem fair_choice_order_inconsistent_depends_on_inconsistentWithAct :
+    (fair_choice_order_inconsistent true false false = false) ∧
+      fair_choice_order_inconsistent true true false = true := by constructor <;> rfl
+theorem fair_choice_order_inconsistent_depends_on_inconsistentWithApplicableInstrument :
+    (fair_choice_order_inconsistent true false false = false) ∧
+      fair_choice_order_inconsistent true false true = true := by constructor <;> rfl
+theorem fair_choice_order_inconsistent_rejecting_assignment :
+    fair_choice_order_inconsistent false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A status change order may take effect on the first day of the first full pay period after the order or a later appropriate day.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6. -/
+def fair_choice_order_start (statusChangeOrder firstFullPayPeriodAfterOrder laterDayConsideredAppropriate : Bool) : Bool :=
+  (statusChangeOrder && (firstFullPayPeriodAfterOrder || laterDayConsideredAppropriate))
+theorem fair_choice_order_start_satisfying_assignment :
+    fair_choice_order_start true false true = true := rfl
+theorem fair_choice_order_start_depends_on_statusChangeOrder :
+    (fair_choice_order_start false false true = false) ∧
+      fair_choice_order_start true false true = true := by constructor <;> rfl
+theorem fair_choice_order_start_depends_on_firstFullPayPeriodAfterOrder :
+    (fair_choice_order_start true false false = false) ∧
+      fair_choice_order_start true true false = true := by constructor <;> rfl
+theorem fair_choice_order_start_depends_on_laterDayConsideredAppropriate :
+    (fair_choice_order_start true false false = false) ∧
+      fair_choice_order_start true false true = true := by constructor <;> rfl
+theorem fair_choice_order_start_rejecting_assignment :
+    fair_choice_order_start false false false = false := rfl
+
+/- Reviewed on 2026-12-17. In considering an order for the specified dispute the FWC must disregard conduct after notification.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6. -/
+def fair_choice_disregard_later (subdivisionBDispute conductAfterNotification : Bool) : Bool :=
+  (subdivisionBDispute && conductAfterNotification)
+theorem fair_choice_disregard_later_satisfying_assignment :
+    fair_choice_disregard_later true true = true := rfl
+theorem fair_choice_disregard_later_depends_on_subdivisionBDispute :
+    (fair_choice_disregard_later false true = false) ∧
+      fair_choice_disregard_later true true = true := by constructor <;> rfl
+theorem fair_choice_disregard_later_depends_on_conductAfterNotification :
+    (fair_choice_disregard_later true false = false) ∧
+      fair_choice_disregard_later true true = true := by constructor <;> rfl
+theorem fair_choice_disregard_later_rejecting_assignment :
+    fair_choice_disregard_later false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person must not contravene a term of an order under this section.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6. -/
+def fair_choice_order_breach (personContravenesOrderUnderSection : Bool) : Bool :=
+  personContravenesOrderUnderSection
+theorem fair_choice_order_breach_satisfying_assignment :
+    fair_choice_order_breach true = true := rfl
+theorem fair_choice_order_breach_depends_on_personContravenesOrderUnderSection :
+    (fair_choice_order_breach false = false) ∧
+      fair_choice_order_breach true = true := by constructor <;> rfl
+theorem fair_choice_order_breach_rejecting_assignment :
+    fair_choice_order_breach false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -12109,5 +12376,173 @@ theorem fair_work_change_status_input_assignments_are_distinct : (booleanAssignm
 theorem fair_work_change_status_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fair_work_change_status_truth_table_true_count : booleanTrueCount fair_work_change_status_truth_table = 1 := by decide
 theorem fair_work_change_status_truth_table_false_count : booleanFalseCount fair_work_change_status_truth_table = 3 := by decide
+
+def fair_choice_avoidance_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [purposeAvoidDivision, reduceOrVaryHours, changeWorkPattern, terminateEmployment] =>
+        fair_choice_avoidance_bar purposeAvoidDivision reduceOrVaryHours changeWorkPattern terminateEmployment
+    | _ => false)
+theorem fair_choice_avoidance_bar_truth_table_row_count : fair_choice_avoidance_bar_truth_table.length = 16 := by simp [fair_choice_avoidance_bar_truth_table, booleanAssignments_length]
+theorem fair_choice_avoidance_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_choice_avoidance_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_choice_avoidance_bar_truth_table_true_count : booleanTrueCount fair_choice_avoidance_bar_truth_table = 7 := by decide
+theorem fair_choice_avoidance_bar_truth_table_false_count : booleanFalseCount fair_choice_avoidance_bar_truth_table = 9 := by decide
+
+def fair_choice_no_compelled_change_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [purportedRequirementUnderDivision, changeToFullOrPartTime] =>
+        fair_choice_no_compelled_change purportedRequirementUnderDivision changeToFullOrPartTime
+    | _ => false)
+theorem fair_choice_no_compelled_change_truth_table_row_count : fair_choice_no_compelled_change_truth_table.length = 4 := by simp [fair_choice_no_compelled_change_truth_table, booleanAssignments_length]
+theorem fair_choice_no_compelled_change_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_choice_no_compelled_change_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_choice_no_compelled_change_truth_table_true_count : booleanTrueCount fair_choice_no_compelled_change_truth_table = 1 := by decide
+theorem fair_choice_no_compelled_change_truth_table_false_count : booleanFalseCount fair_choice_no_compelled_change_truth_table = 3 := by decide
+
+def fair_choice_no_employer_compulsion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [divisionInvoked, employerRequiresChangeToFullOrPartTime] =>
+        fair_choice_no_employer_compulsion divisionInvoked employerRequiresChangeToFullOrPartTime
+    | _ => false)
+theorem fair_choice_no_employer_compulsion_truth_table_row_count : fair_choice_no_employer_compulsion_truth_table.length = 4 := by simp [fair_choice_no_employer_compulsion_truth_table, booleanAssignments_length]
+theorem fair_choice_no_employer_compulsion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_choice_no_employer_compulsion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_choice_no_employer_compulsion_truth_table_true_count : booleanTrueCount fair_choice_no_employer_compulsion_truth_table = 1 := by decide
+theorem fair_choice_no_employer_compulsion_truth_table_false_count : booleanFalseCount fair_choice_no_employer_compulsion_truth_table = 3 := by decide
+
+def fair_choice_workplace_right_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [notificationUnder66AAB, responseUnder66AAC, statusUnder66AAD, offerNoticeUnder66BorC, acceptanceNoticeUnder66E, disputeParticipationUnder66MorMA] =>
+        fair_choice_workplace_right notificationUnder66AAB responseUnder66AAC statusUnder66AAD offerNoticeUnder66BorC acceptanceNoticeUnder66E disputeParticipationUnder66MorMA
+    | _ => false)
+theorem fair_choice_workplace_right_truth_table_row_count : fair_choice_workplace_right_truth_table.length = 64 := by simp [fair_choice_workplace_right_truth_table, booleanAssignments_length]
+theorem fair_choice_workplace_right_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fair_choice_workplace_right_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fair_choice_workplace_right_truth_table_true_count : booleanTrueCount fair_choice_workplace_right_truth_table = 63 := by decide
+theorem fair_choice_workplace_right_truth_table_false_count : booleanFalseCount fair_choice_workplace_right_truth_table = 1 := by decide
+
+def fair_choice_dispute_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employerEmployeeDispute, subdivisionB] =>
+        fair_choice_dispute_scope employerEmployeeDispute subdivisionB
+    | _ => false)
+theorem fair_choice_dispute_scope_truth_table_row_count : fair_choice_dispute_scope_truth_table.length = 4 := by simp [fair_choice_dispute_scope_truth_table, booleanAssignments_length]
+theorem fair_choice_dispute_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_choice_dispute_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_choice_dispute_scope_truth_table_true_count : booleanTrueCount fair_choice_dispute_scope_truth_table = 1 := by decide
+theorem fair_choice_dispute_scope_truth_table_false_count : booleanFalseCount fair_choice_dispute_scope_truth_table = 3 := by decide
+
+def fair_choice_workplace_first_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [disputeWithin66M] =>
+        fair_choice_workplace_first disputeWithin66M
+    | _ => false)
+theorem fair_choice_workplace_first_truth_table_row_count : fair_choice_workplace_first_truth_table.length = 2 := by simp [fair_choice_workplace_first_truth_table, booleanAssignments_length]
+theorem fair_choice_workplace_first_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_choice_workplace_first_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_choice_workplace_first_truth_table_true_count : booleanTrueCount fair_choice_workplace_first_truth_table = 1 := by decide
+theorem fair_choice_workplace_first_truth_table_false_count : booleanFalseCount fair_choice_workplace_first_truth_table = 1 := by decide
+
+def fair_choice_referral_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [disputeWithin66M, workplaceDiscussionsUnresolved] =>
+        fair_choice_referral disputeWithin66M workplaceDiscussionsUnresolved
+    | _ => false)
+theorem fair_choice_referral_truth_table_row_count : fair_choice_referral_truth_table.length = 4 := by simp [fair_choice_referral_truth_table, booleanAssignments_length]
+theorem fair_choice_referral_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_choice_referral_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_choice_referral_truth_table_true_count : booleanTrueCount fair_choice_referral_truth_table = 1 := by decide
+theorem fair_choice_referral_truth_table_false_count : booleanFalseCount fair_choice_referral_truth_table = 3 := by decide
+
+def fair_choice_nonarbitral_first_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referredUnder66M5, exceptionalCircumstances] =>
+        fair_choice_nonarbitral_first referredUnder66M5 exceptionalCircumstances
+    | _ => false)
+theorem fair_choice_nonarbitral_first_truth_table_row_count : fair_choice_nonarbitral_first_truth_table.length = 4 := by simp [fair_choice_nonarbitral_first_truth_table, booleanAssignments_length]
+theorem fair_choice_nonarbitral_first_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_choice_nonarbitral_first_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_choice_nonarbitral_first_truth_table_true_count : booleanTrueCount fair_choice_nonarbitral_first_truth_table = 1 := by decide
+theorem fair_choice_nonarbitral_first_truth_table_false_count : booleanFalseCount fair_choice_nonarbitral_first_truth_table = 3 := by decide
+
+def fair_choice_arbitration_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [referredUnder66M5] =>
+        fair_choice_arbitration referredUnder66M5
+    | _ => false)
+theorem fair_choice_arbitration_truth_table_row_count : fair_choice_arbitration_truth_table.length = 2 := by simp [fair_choice_arbitration_truth_table, booleanAssignments_length]
+theorem fair_choice_arbitration_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_choice_arbitration_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_choice_arbitration_truth_table_true_count : booleanTrueCount fair_choice_arbitration_truth_table = 1 := by decide
+theorem fair_choice_arbitration_truth_table_false_count : booleanFalseCount fair_choice_arbitration_truth_table = 1 := by decide
+
+def fair_choice_unfair_order_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderUnderSection, fairAndReasonable] =>
+        fair_choice_unfair_order_bar orderUnderSection fairAndReasonable
+    | _ => false)
+theorem fair_choice_unfair_order_bar_truth_table_row_count : fair_choice_unfair_order_bar_truth_table.length = 4 := by simp [fair_choice_unfair_order_bar_truth_table, booleanAssignments_length]
+theorem fair_choice_unfair_order_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_choice_unfair_order_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_choice_unfair_order_bar_truth_table_true_count : booleanTrueCount fair_choice_unfair_order_bar_truth_table = 1 := by decide
+theorem fair_choice_unfair_order_bar_truth_table_false_count : booleanFalseCount fair_choice_unfair_order_bar_truth_table = 3 := by decide
+
+def fair_choice_order_inconsistent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [orderUnderSection, inconsistentWithAct, inconsistentWithApplicableInstrument] =>
+        fair_choice_order_inconsistent orderUnderSection inconsistentWithAct inconsistentWithApplicableInstrument
+    | _ => false)
+theorem fair_choice_order_inconsistent_truth_table_row_count : fair_choice_order_inconsistent_truth_table.length = 8 := by simp [fair_choice_order_inconsistent_truth_table, booleanAssignments_length]
+theorem fair_choice_order_inconsistent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_choice_order_inconsistent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_choice_order_inconsistent_truth_table_true_count : booleanTrueCount fair_choice_order_inconsistent_truth_table = 3 := by decide
+theorem fair_choice_order_inconsistent_truth_table_false_count : booleanFalseCount fair_choice_order_inconsistent_truth_table = 5 := by decide
+
+def fair_choice_order_start_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [statusChangeOrder, firstFullPayPeriodAfterOrder, laterDayConsideredAppropriate] =>
+        fair_choice_order_start statusChangeOrder firstFullPayPeriodAfterOrder laterDayConsideredAppropriate
+    | _ => false)
+theorem fair_choice_order_start_truth_table_row_count : fair_choice_order_start_truth_table.length = 8 := by simp [fair_choice_order_start_truth_table, booleanAssignments_length]
+theorem fair_choice_order_start_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_choice_order_start_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_choice_order_start_truth_table_true_count : booleanTrueCount fair_choice_order_start_truth_table = 3 := by decide
+theorem fair_choice_order_start_truth_table_false_count : booleanFalseCount fair_choice_order_start_truth_table = 5 := by decide
+
+def fair_choice_disregard_later_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subdivisionBDispute, conductAfterNotification] =>
+        fair_choice_disregard_later subdivisionBDispute conductAfterNotification
+    | _ => false)
+theorem fair_choice_disregard_later_truth_table_row_count : fair_choice_disregard_later_truth_table.length = 4 := by simp [fair_choice_disregard_later_truth_table, booleanAssignments_length]
+theorem fair_choice_disregard_later_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_choice_disregard_later_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_choice_disregard_later_truth_table_true_count : booleanTrueCount fair_choice_disregard_later_truth_table = 1 := by decide
+theorem fair_choice_disregard_later_truth_table_false_count : booleanFalseCount fair_choice_disregard_later_truth_table = 3 := by decide
+
+def fair_choice_order_breach_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [personContravenesOrderUnderSection] =>
+        fair_choice_order_breach personContravenesOrderUnderSection
+    | _ => false)
+theorem fair_choice_order_breach_truth_table_row_count : fair_choice_order_breach_truth_table.length = 2 := by simp [fair_choice_order_breach_truth_table, booleanAssignments_length]
+theorem fair_choice_order_breach_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_choice_order_breach_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_choice_order_breach_truth_table_true_count : booleanTrueCount fair_choice_order_breach_truth_table = 1 := by decide
+theorem fair_choice_order_breach_truth_table_false_count : booleanFalseCount fair_choice_order_breach_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

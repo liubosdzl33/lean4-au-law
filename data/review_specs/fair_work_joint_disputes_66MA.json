@@ -1,0 +1,168 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "66MA",
+  "provision_key": "v3:dd8dc235d5c272ecf8799fcbf70437a575433ec765e86efd284556f2b7bd2faf",
+  "provision_sha256": "fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66MA": {
+      "start": 0,
+      "end": 2245,
+      "sha256": "fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6"
+    },
+    "66MA(2)": {
+      "start": 306,
+      "end": 571,
+      "sha256": "03ffa1a0c6c7a483cb31c9de0696727af5f7c7ceb69f6bc7bd5682d1b6925157"
+    },
+    "66MA(3)": {
+      "start": 571,
+      "end": 895,
+      "sha256": "135c1f0944dda490bc861a613c748811d62a5961036294b9d60ba049e4350d68"
+    },
+    "66MA(4)": {
+      "start": 895,
+      "end": 1296,
+      "sha256": "a4b0382ca66596891ee8b3ec99839e9470b6b8bbe3fb71c1e87cde4681eeca19"
+    },
+    "66MA(5)": {
+      "start": 1296,
+      "end": 2099,
+      "sha256": "7516a2c90c3c83e904bba25b4b6ba55c0c7eda024fe9d037d3deac4781422761"
+    },
+    "66MA(8)": {
+      "start": 2099,
+      "end": 2245,
+      "sha256": "97cd89482a575839f00a343f7241b418edb2f29ba251374761cc459e076de1f0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_choice_unfair_order_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "orderUnderSection",
+        "fairAndReasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderSection"
+          },
+          {
+            "not": {
+              "var": "fairAndReasonable"
+            }
+          }
+        ]
+      },
+      "review_note": "An order must not be made unless the FWC considers it fair and reasonable.",
+      "passage_ids": [
+        "66MA(2)"
+      ]
+    },
+    {
+      "id": "fair_choice_order_inconsistent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "orderUnderSection",
+        "inconsistentWithAct",
+        "inconsistentWithApplicableInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderSection"
+          },
+          {
+            "or": [
+              {
+                "var": "inconsistentWithAct"
+              },
+              {
+                "var": "inconsistentWithApplicableInstrument"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An order must not be inconsistent with the Act or the applicable instrument.",
+      "passage_ids": [
+        "66MA(3)"
+      ]
+    },
+    {
+      "id": "fair_choice_order_start",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "statusChangeOrder",
+        "firstFullPayPeriodAfterOrder",
+        "laterDayConsideredAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statusChangeOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "firstFullPayPeriodAfterOrder"
+              },
+              {
+                "var": "laterDayConsideredAppropriate"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A status change order may take effect on the first day of the first full pay period after the order or a later appropriate day.",
+      "passage_ids": [
+        "66MA(4)"
+      ]
+    },
+    {
+      "id": "fair_choice_disregard_later",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "subdivisionBDispute",
+        "conductAfterNotification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subdivisionBDispute"
+          },
+          {
+            "var": "conductAfterNotification"
+          }
+        ]
+      },
+      "review_note": "In considering an order for the specified dispute the FWC must disregard conduct after notification.",
+      "passage_ids": [
+        "66MA(5)"
+      ]
+    },
+    {
+      "id": "fair_choice_order_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "personContravenesOrderUnderSection"
+      ],
+      "formula": {
+        "var": "personContravenesOrderUnderSection"
+      },
+      "review_note": "A person must not contravene a term of an order under this section.",
+      "passage_ids": [
+        "66MA(8)"
+      ]
+    }
+  ]
+}

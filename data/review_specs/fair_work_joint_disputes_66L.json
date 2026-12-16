@@ -1,0 +1,153 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "66L",
+  "provision_key": "v3:b33af32acaf0d59238f531c5a5dd9362ef99fb782854841479d28e9d677a13a2",
+  "provision_sha256": "7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66L": {
+      "start": 0,
+      "end": 1719,
+      "sha256": "7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747"
+    },
+    "66L(1)": {
+      "start": 33,
+      "end": 510,
+      "sha256": "36c75192832d4064ce4da25bc669ca64aba90f2cb6b25d56610c591d650058d6"
+    },
+    "66L(2)": {
+      "start": 510,
+      "end": 962,
+      "sha256": "ed23b846cdcabd97bcd680a4098bf28a6e66282bff774c843f06e885c25bd565"
+    },
+    "66L(3)": {
+      "start": 962,
+      "end": 1719,
+      "sha256": "d1e327cf627e796c595203525d9a607ce608286629ecac502847381804a6abd7"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_choice_avoidance_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "purposeAvoidDivision",
+        "reduceOrVaryHours",
+        "changeWorkPattern",
+        "terminateEmployment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purposeAvoidDivision"
+          },
+          {
+            "or": [
+              {
+                "var": "reduceOrVaryHours"
+              },
+              {
+                "var": "changeWorkPattern"
+              },
+              {
+                "var": "terminateEmployment"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An employer must not take the listed actions to avoid a right or obligation under the Division.",
+      "passage_ids": [
+        "66L(1)"
+      ]
+    },
+    {
+      "id": "fair_choice_no_compelled_change",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "purportedRequirementUnderDivision",
+        "changeToFullOrPartTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportedRequirementUnderDivision"
+          },
+          {
+            "var": "changeToFullOrPartTime"
+          }
+        ]
+      },
+      "review_note": "The Division does not require an employee to change to full-time or part-time employment.",
+      "passage_ids": [
+        "66L(2)"
+      ]
+    },
+    {
+      "id": "fair_choice_no_employer_compulsion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "divisionInvoked",
+        "employerRequiresChangeToFullOrPartTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionInvoked"
+          },
+          {
+            "var": "employerRequiresChangeToFullOrPartTime"
+          }
+        ]
+      },
+      "review_note": "The Division does not permit an employer to require such a change.",
+      "passage_ids": [
+        "66L(2)"
+      ]
+    },
+    {
+      "id": "fair_choice_workplace_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notificationUnder66AAB",
+        "responseUnder66AAC",
+        "statusUnder66AAD",
+        "offerNoticeUnder66BorC",
+        "acceptanceNoticeUnder66E",
+        "disputeParticipationUnder66MorMA"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "notificationUnder66AAB"
+          },
+          {
+            "var": "responseUnder66AAC"
+          },
+          {
+            "var": "statusUnder66AAD"
+          },
+          {
+            "var": "offerNoticeUnder66BorC"
+          },
+          {
+            "var": "acceptanceNoticeUnder66E"
+          },
+          {
+            "var": "disputeParticipationUnder66MorMA"
+          }
+        ]
+      },
+      "review_note": "Each listed action or status is a workplace right for Part 3-1.",
+      "passage_ids": [
+        "66L(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "4H",
+  "provision_key": "v3:a5c5bd519dee90176d3b26cef859472b81b05671200a0267fef1366d346173df",
+  "provision_sha256": "110c9c369f323212bf69dfbf0dd0bdeabe689fc5233bfc376685b2dd205da391",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "4H": {
+      "start": 0,
+      "end": 751,
+      "sha256": "110c9c369f323212bf69dfbf0dd0bdeabe689fc5233bfc376685b2dd205da391"
+    }
+  },
+  "rules": [
+    {
+      "id": "cca_contract_lease",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "leaseOrLicence",
+        "landOrBuilding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leaseOrLicence"
+          },
+          {
+            "var": "landOrBuilding"
+          }
+        ]
+      },
+      "review_note": "A contract reference includes a lease or licence of land or a building or part of a building.",
+      "passage_ids": [
+        "4H"
+      ]
+    },
+    {
+      "id": "cca_contract_grant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "makingContract",
+        "landLeaseOrLicence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingContract"
+          },
+          {
+            "var": "landLeaseOrLicence"
+          }
+        ]
+      },
+      "review_note": "Making or entering into a contract includes granting or taking the relevant lease or licence.",
+      "passage_ids": [
+        "4H"
+      ]
+    },
+    {
+      "id": "cca_contract_party",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "landLeaseOrLicence",
+        "boundByProvision",
+        "entitledToBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "landLeaseOrLicence"
+          },
+          {
+            "or": [
+              {
+                "var": "boundByProvision"
+              },
+              {
+                "var": "entitledToBenefit"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A party reference includes persons bound by or entitled to a benefit under a relevant lease or licence.",
+      "passage_ids": [
+        "4H"
+      ]
+    }
+  ]
+}

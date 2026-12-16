@@ -1,0 +1,78 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "9B",
+  "provision_key": "v3:9dd73570f00234a7876018d9b334df76c742c9e6984ac3f97f9c2afc598be98b",
+  "provision_sha256": "3df41c5afd5518b83922ae77df117b0e37286fae21fd72216ca71e3836d42cd3",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9B": {
+      "start": 0,
+      "end": 13899,
+      "sha256": "3df41c5afd5518b83922ae77df117b0e37286fae21fd72216ca71e3836d42cd3"
+    },
+    "9B(3)": {
+      "start": 12148,
+      "end": 12606,
+      "sha256": "eafe6bb12386d4df512e5a479b6c60cc0a7fe392ef2c91d36f4f181c86bc3dd5"
+    },
+    "9B(4)": {
+      "start": 12606,
+      "end": 12864,
+      "sha256": "a8cdcaa97c2b48cee12c88dbb4c3f6417eead535b77115e8e1335d218fbd4473"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_expectancy_negative_determination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "meetsSubsectionTwo",
+        "repeatedEarlyCommutations",
+        "secretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetsSubsectionTwo"
+          },
+          {
+            "var": "repeatedEarlyCommutations"
+          },
+          {
+            "var": "secretarySatisfied"
+          }
+        ]
+      },
+      "review_note": "The Secretary may determine non-exemption on the three or more commutations within six months of commencement since first receiving a social security payment.",
+      "passage_ids": [
+        "9B(3)"
+      ]
+    },
+    {
+      "id": "social_expectancy_determination_guidelines",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "makingDetermination",
+        "guidelinesInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingDetermination"
+          },
+          {
+            "var": "guidelinesInForce"
+          }
+        ]
+      },
+      "review_note": "The Secretary must have regard to any guidelines when making a subsection (4) determination.",
+      "passage_ids": [
+        "9B(4)"
+      ]
+    }
+  ]
+}

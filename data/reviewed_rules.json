@@ -102654,6 +102654,828 @@
       "excerpt_sha256": "1c196a87dd3d703c5393e1ccbe5e0726ee34ee23470f36f9fbd21bf5b0a34fc7",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 7 Australian residence definitions / subsection (2G)"
+    },
+    {
+      "id": "cca_contract_lease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A contract reference includes a lease or licence of land or a building or part of a building.",
+      "boolean_inputs": [
+        "leaseOrLicence",
+        "landOrBuilding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "leaseOrLicence"
+          },
+          {
+            "var": "landOrBuilding"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4H",
+      "provision_key": "v3:a5c5bd519dee90176d3b26cef859472b81b05671200a0267fef1366d346173df",
+      "extractor_version": 5,
+      "excerpt_sha256": "110c9c369f323212bf69dfbf0dd0bdeabe689fc5233bfc376685b2dd205da391",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4H Application of Act in relation to leases and licences of land and buildings"
+    },
+    {
+      "id": "cca_contract_grant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Making or entering into a contract includes granting or taking the relevant lease or licence.",
+      "boolean_inputs": [
+        "makingContract",
+        "landLeaseOrLicence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingContract"
+          },
+          {
+            "var": "landLeaseOrLicence"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4H",
+      "provision_key": "v3:a5c5bd519dee90176d3b26cef859472b81b05671200a0267fef1366d346173df",
+      "extractor_version": 5,
+      "excerpt_sha256": "110c9c369f323212bf69dfbf0dd0bdeabe689fc5233bfc376685b2dd205da391",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4H Application of Act in relation to leases and licences of land and buildings"
+    },
+    {
+      "id": "cca_contract_party",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party reference includes persons bound by or entitled to a benefit under a relevant lease or licence.",
+      "boolean_inputs": [
+        "landLeaseOrLicence",
+        "boundByProvision",
+        "entitledToBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "landLeaseOrLicence"
+          },
+          {
+            "or": [
+              {
+                "var": "boundByProvision"
+              },
+              {
+                "var": "entitledToBenefit"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4H",
+      "provision_key": "v3:a5c5bd519dee90176d3b26cef859472b81b05671200a0267fef1366d346173df",
+      "extractor_version": 5,
+      "excerpt_sha256": "110c9c369f323212bf69dfbf0dd0bdeabe689fc5233bfc376685b2dd205da391",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4H Application of Act in relation to leases and licences of land and buildings"
+    },
+    {
+      "id": "cca_joint_venture_activity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The definition covers joint trade or commerce by persons or a qualifying jointly formed body corporate.",
+      "boolean_inputs": [
+        "tradeOrCommerce",
+        "jointlyByPersons",
+        "corporateJointActivity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeOrCommerce"
+          },
+          {
+            "or": [
+              {
+                "var": "jointlyByPersons"
+              },
+              {
+                "var": "corporateJointActivity"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4J",
+      "provision_key": "v3:809c8bb322d2feab3ef2609145b578379a9853dde490ceb68829e52acf01237f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e465833e8f47a2751dcbf8b25e80fe060a1cc0962a81baae2992f329d5211606",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4J Joint ventures"
+    },
+    {
+      "id": "cca_joint_venture_constitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "References to arrangements for a corporate joint venture include its constituting documents.",
+      "boolean_inputs": [
+        "corporateJointActivity",
+        "constitutingDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateJointActivity"
+          },
+          {
+            "var": "constitutingDocument"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4J",
+      "provision_key": "v3:809c8bb322d2feab3ef2609145b578379a9853dde490ceb68829e52acf01237f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e465833e8f47a2751dcbf8b25e80fe060a1cc0962a81baae2992f329d5211606",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4J Joint ventures"
+    },
+    {
+      "id": "cca_loss_includes_injury",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "References to loss or damage, excluding amount references, include injury.",
+      "boolean_inputs": [
+        "injury",
+        "amountOfLossReference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "injury"
+          },
+          {
+            "not": {
+              "var": "amountOfLossReference"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4K",
+      "provision_key": "v3:4af36d538e9b46484c98cc834c34ff686fc2a39c96dfe9f9f7a7c32c183f76c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "08aaaa70226b4a63c839f4e901b6f0cdec2b453bebf823dfc43359a158dcf620",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4K Loss or damage to include injury"
+    },
+    {
+      "id": "cca_amount_injury_damages",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An amount reference includes damages in respect of injury.",
+      "boolean_inputs": [
+        "amountOfLossReference",
+        "damagesForInjury"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amountOfLossReference"
+          },
+          {
+            "var": "damagesForInjury"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "4K",
+      "provision_key": "v3:4af36d538e9b46484c98cc834c34ff686fc2a39c96dfe9f9f7a7c32c183f76c9",
+      "extractor_version": 5,
+      "excerpt_sha256": "08aaaa70226b4a63c839f4e901b6f0cdec2b453bebf823dfc43359a158dcf620",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 4K Loss or damage to include injury"
+    },
+    {
+      "id": "fair_choice_avoidance_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employer must not take the listed actions to avoid a right or obligation under the Division.",
+      "boolean_inputs": [
+        "purposeAvoidDivision",
+        "reduceOrVaryHours",
+        "changeWorkPattern",
+        "terminateEmployment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purposeAvoidDivision"
+          },
+          {
+            "or": [
+              {
+                "var": "reduceOrVaryHours"
+              },
+              {
+                "var": "changeWorkPattern"
+              },
+              {
+                "var": "terminateEmployment"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66L",
+      "provision_key": "v3:b33af32acaf0d59238f531c5a5dd9362ef99fb782854841479d28e9d677a13a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66L Other rights and obligations / subsection (1)"
+    },
+    {
+      "id": "fair_choice_no_compelled_change",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not require an employee to change to full-time or part-time employment.",
+      "boolean_inputs": [
+        "purportedRequirementUnderDivision",
+        "changeToFullOrPartTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purportedRequirementUnderDivision"
+          },
+          {
+            "var": "changeToFullOrPartTime"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66L",
+      "provision_key": "v3:b33af32acaf0d59238f531c5a5dd9362ef99fb782854841479d28e9d677a13a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66L Other rights and obligations / subsection (2)"
+    },
+    {
+      "id": "fair_choice_no_employer_compulsion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not permit an employer to require such a change.",
+      "boolean_inputs": [
+        "divisionInvoked",
+        "employerRequiresChangeToFullOrPartTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionInvoked"
+          },
+          {
+            "var": "employerRequiresChangeToFullOrPartTime"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66L",
+      "provision_key": "v3:b33af32acaf0d59238f531c5a5dd9362ef99fb782854841479d28e9d677a13a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66L Other rights and obligations / subsection (2)"
+    },
+    {
+      "id": "fair_choice_workplace_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each listed action or status is a workplace right for Part 3-1.",
+      "boolean_inputs": [
+        "notificationUnder66AAB",
+        "responseUnder66AAC",
+        "statusUnder66AAD",
+        "offerNoticeUnder66BorC",
+        "acceptanceNoticeUnder66E",
+        "disputeParticipationUnder66MorMA"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "notificationUnder66AAB"
+          },
+          {
+            "var": "responseUnder66AAC"
+          },
+          {
+            "var": "statusUnder66AAD"
+          },
+          {
+            "var": "offerNoticeUnder66BorC"
+          },
+          {
+            "var": "acceptanceNoticeUnder66E"
+          },
+          {
+            "var": "disputeParticipationUnder66MorMA"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66L",
+      "provision_key": "v3:b33af32acaf0d59238f531c5a5dd9362ef99fb782854841479d28e9d677a13a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66L Other rights and obligations / subsection (3)"
+    },
+    {
+      "id": "fair_choice_dispute_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to employer–employee disputes about Subdivision B.",
+      "boolean_inputs": [
+        "employerEmployeeDispute",
+        "subdivisionB"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerEmployeeDispute"
+          },
+          {
+            "var": "subdivisionB"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66M",
+      "provision_key": "v3:cf9b2e45cdae91380d55f38b54806e3175c4c5815dba5f6656fd5d9f3136f156",
+      "extractor_version": 5,
+      "excerpt_sha256": "a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (1)"
+    },
+    {
+      "id": "fair_choice_workplace_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The parties must first attempt workplace resolution through discussions.",
+      "boolean_inputs": [
+        "disputeWithin66M"
+      ],
+      "formula": {
+        "var": "disputeWithin66M"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66M",
+      "provision_key": "v3:cf9b2e45cdae91380d55f38b54806e3175c4c5815dba5f6656fd5d9f3136f156",
+      "extractor_version": 5,
+      "excerpt_sha256": "a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (4)"
+    },
+    {
+      "id": "fair_choice_referral",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party may refer an unresolved workplace dispute to the FWC.",
+      "boolean_inputs": [
+        "disputeWithin66M",
+        "workplaceDiscussionsUnresolved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disputeWithin66M"
+          },
+          {
+            "var": "workplaceDiscussionsUnresolved"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66M",
+      "provision_key": "v3:cf9b2e45cdae91380d55f38b54806e3175c4c5815dba5f6656fd5d9f3136f156",
+      "extractor_version": 5,
+      "excerpt_sha256": "a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (5)"
+    },
+    {
+      "id": "fair_choice_nonarbitral_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC must first use means other than arbitration unless exceptional circumstances apply.",
+      "boolean_inputs": [
+        "referredUnder66M5",
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referredUnder66M5"
+          },
+          {
+            "not": {
+              "var": "exceptionalCircumstances"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66M",
+      "provision_key": "v3:cf9b2e45cdae91380d55f38b54806e3175c4c5815dba5f6656fd5d9f3136f156",
+      "extractor_version": 5,
+      "excerpt_sha256": "a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (6)"
+    },
+    {
+      "id": "fair_choice_arbitration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may arbitrate in accordance with section 66MA.",
+      "boolean_inputs": [
+        "referredUnder66M5"
+      ],
+      "formula": {
+        "var": "referredUnder66M5"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66M",
+      "provision_key": "v3:cf9b2e45cdae91380d55f38b54806e3175c4c5815dba5f6656fd5d9f3136f156",
+      "extractor_version": 5,
+      "excerpt_sha256": "a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66M Disputes about the operation of this Division / subsection (6)"
+    },
+    {
+      "id": "fair_choice_unfair_order_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order must not be made unless the FWC considers it fair and reasonable.",
+      "boolean_inputs": [
+        "orderUnderSection",
+        "fairAndReasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderSection"
+          },
+          {
+            "not": {
+              "var": "fairAndReasonable"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66MA",
+      "provision_key": "v3:dd8dc235d5c272ecf8799fcbf70437a575433ec765e86efd284556f2b7bd2faf",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (2)"
+    },
+    {
+      "id": "fair_choice_order_inconsistent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order must not be inconsistent with the Act or the applicable instrument.",
+      "boolean_inputs": [
+        "orderUnderSection",
+        "inconsistentWithAct",
+        "inconsistentWithApplicableInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderSection"
+          },
+          {
+            "or": [
+              {
+                "var": "inconsistentWithAct"
+              },
+              {
+                "var": "inconsistentWithApplicableInstrument"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66MA",
+      "provision_key": "v3:dd8dc235d5c272ecf8799fcbf70437a575433ec765e86efd284556f2b7bd2faf",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (3)"
+    },
+    {
+      "id": "fair_choice_order_start",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A status change order may take effect on the first day of the first full pay period after the order or a later appropriate day.",
+      "boolean_inputs": [
+        "statusChangeOrder",
+        "firstFullPayPeriodAfterOrder",
+        "laterDayConsideredAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statusChangeOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "firstFullPayPeriodAfterOrder"
+              },
+              {
+                "var": "laterDayConsideredAppropriate"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66MA",
+      "provision_key": "v3:dd8dc235d5c272ecf8799fcbf70437a575433ec765e86efd284556f2b7bd2faf",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (4)"
+    },
+    {
+      "id": "fair_choice_disregard_later",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In considering an order for the specified dispute the FWC must disregard conduct after notification.",
+      "boolean_inputs": [
+        "subdivisionBDispute",
+        "conductAfterNotification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subdivisionBDispute"
+          },
+          {
+            "var": "conductAfterNotification"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66MA",
+      "provision_key": "v3:dd8dc235d5c272ecf8799fcbf70437a575433ec765e86efd284556f2b7bd2faf",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (5)"
+    },
+    {
+      "id": "fair_choice_order_breach",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person must not contravene a term of an order under this section.",
+      "boolean_inputs": [
+        "personContravenesOrderUnderSection"
+      ],
+      "formula": {
+        "var": "personContravenesOrderUnderSection"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66MA",
+      "provision_key": "v3:dd8dc235d5c272ecf8799fcbf70437a575433ec765e86efd284556f2b7bd2faf",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc11ae1583560b49ed19934f44baa38423faea0a50e579a11b05afaa2cf2bfb6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66MA Arbitration / subsection (8)"
+    },
+    {
+      "id": "social_financial_asset",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A financial asset is a financial investment or a deprived asset.",
+      "boolean_inputs": [
+        "financialInvestment",
+        "deprivedAsset"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "financialInvestment"
+          },
+          {
+            "var": "deprivedAsset"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9",
+      "provision_key": "v3:a66478ce5a38db19f22b07909aa0792074419341d9e0c0f6baa36cadc40781ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "466f6538eada11ace5549d2e27e1746fbcfa5f080181da1781457aa5541cdba0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9 Financial assets and income streams definitions / subsection (1)"
+    },
+    {
+      "id": "social_financial_investment_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed categories are examples within the financial investment definition.",
+      "boolean_inputs": [
+        "availableMoney",
+        "depositMoney",
+        "managedInvestment",
+        "listedSecurity",
+        "loanNotRepaid",
+        "unlistedPublicSecurity",
+        "preciousMetalBullion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "availableMoney"
+          },
+          {
+            "var": "depositMoney"
+          },
+          {
+            "var": "managedInvestment"
+          },
+          {
+            "var": "listedSecurity"
+          },
+          {
+            "var": "loanNotRepaid"
+          },
+          {
+            "var": "unlistedPublicSecurity"
+          },
+          {
+            "var": "preciousMetalBullion"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9",
+      "provision_key": "v3:a66478ce5a38db19f22b07909aa0792074419341d9e0c0f6baa36cadc40781ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "466f6538eada11ace5549d2e27e1746fbcfa5f080181da1781457aa5541cdba0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9 Financial assets and income streams definitions / subsection (1)"
+    },
+    {
+      "id": "social_short_term_residual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An income stream outside the exempt, long-term and lifetime categories falls within the residual short-term definition.",
+      "boolean_inputs": [
+        "incomeStream",
+        "assetTestExempt",
+        "longTerm",
+        "lifetime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incomeStream"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "assetTestExempt"
+                },
+                {
+                  "var": "longTerm"
+                },
+                {
+                  "var": "lifetime"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9",
+      "provision_key": "v3:a66478ce5a38db19f22b07909aa0792074419341d9e0c0f6baa36cadc40781ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "466f6538eada11ace5549d2e27e1746fbcfa5f080181da1781457aa5541cdba0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9 Financial assets and income streams definitions / subsection (1)"
+    },
+    {
+      "id": "social_lifetime_exempt_determination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A determination under subsection (5) makes the income stream asset-test exempt.",
+      "boolean_inputs": [
+        "determinationUnder9A5"
+      ],
+      "formula": {
+        "var": "determinationUnder9A5"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9A",
+      "provision_key": "v3:dd09069ed2a9ebae004f580de6cb53ed60e300d457f7afeb240b5b0e9d959db0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f18cf62d077d269d9ec41383800a18cb7292bd1388ec1b9a8f484fd6af4af8b4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9A Meaning of asset ‑ test exempt income stream —lifetime income streams / subsection (1A)"
+    },
+    {
+      "id": "social_lifetime_start_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The commencement date condition in paragraph (1)(aa) does not apply to defined benefit streams.",
+      "boolean_inputs": [
+        "definedBenefitIncomeStream"
+      ],
+      "formula": {
+        "var": "definedBenefitIncomeStream"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9A",
+      "provision_key": "v3:dd09069ed2a9ebae004f580de6cb53ed60e300d457f7afeb240b5b0e9d959db0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f18cf62d077d269d9ec41383800a18cb7292bd1388ec1b9a8f484fd6af4af8b4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9A Meaning of asset ‑ test exempt income stream —lifetime income streams / subsection (1AA)"
+    },
+    {
+      "id": "social_lifetime_negative_determination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may determine non-exemption on the three or more commutations within six months of commencement since first receiving a social security payment.",
+      "boolean_inputs": [
+        "meetsSubsectionTwo",
+        "repeatedEarlyCommutations",
+        "secretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetsSubsectionTwo"
+          },
+          {
+            "var": "repeatedEarlyCommutations"
+          },
+          {
+            "var": "secretarySatisfied"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9A",
+      "provision_key": "v3:dd09069ed2a9ebae004f580de6cb53ed60e300d457f7afeb240b5b0e9d959db0",
+      "extractor_version": 5,
+      "excerpt_sha256": "f18cf62d077d269d9ec41383800a18cb7292bd1388ec1b9a8f484fd6af4af8b4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9A Meaning of asset ‑ test exempt income stream —lifetime income streams / subsection (4)"
+    },
+    {
+      "id": "social_expectancy_negative_determination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may determine non-exemption on the three or more commutations within six months of commencement since first receiving a social security payment.",
+      "boolean_inputs": [
+        "meetsSubsectionTwo",
+        "repeatedEarlyCommutations",
+        "secretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetsSubsectionTwo"
+          },
+          {
+            "var": "repeatedEarlyCommutations"
+          },
+          {
+            "var": "secretarySatisfied"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9B",
+      "provision_key": "v3:9dd73570f00234a7876018d9b334df76c742c9e6984ac3f97f9c2afc598be98b",
+      "extractor_version": 5,
+      "excerpt_sha256": "3df41c5afd5518b83922ae77df117b0e37286fae21fd72216ca71e3836d42cd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9B Meaning of asset ‑ test exempt income stream —life expectancy income streams / subsection (3)"
+    },
+    {
+      "id": "social_expectancy_determination_guidelines",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary must have regard to any guidelines when making a subsection (4) determination.",
+      "boolean_inputs": [
+        "makingDetermination",
+        "guidelinesInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingDetermination"
+          },
+          {
+            "var": "guidelinesInForce"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "9B",
+      "provision_key": "v3:9dd73570f00234a7876018d9b334df76c742c9e6984ac3f97f9c2afc598be98b",
+      "extractor_version": 5,
+      "excerpt_sha256": "3df41c5afd5518b83922ae77df117b0e37286fae21fd72216ca71e3836d42cd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9B Meaning of asset ‑ test exempt income stream —life expectancy income streams / subsection (4)"
     }
   ]
 }

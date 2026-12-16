@@ -1,0 +1,139 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "66M",
+  "provision_key": "v3:cf9b2e45cdae91380d55f38b54806e3175c4c5815dba5f6656fd5d9f3136f156",
+  "provision_sha256": "a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66M": {
+      "start": 0,
+      "end": 2532,
+      "sha256": "a992a0ead2e6655a5b980a0dc4be9f19c0b968afcda96b2c209481312d34a625"
+    },
+    "66M(1)": {
+      "start": 112,
+      "end": 260,
+      "sha256": "150765180b9752f5cbe8b7bf465a9b4a64645ae4c94d52ce7e4382325fedad28"
+    },
+    "66M(4)": {
+      "start": 260,
+      "end": 925,
+      "sha256": "b42747c97d9a1e00af1c468b0c5675d2d3695e359dcd7d10398fe813e18281af"
+    },
+    "66M(5)": {
+      "start": 925,
+      "end": 1052,
+      "sha256": "8d4d3fd0ee0aff33db127b18a729fe0494cd7d689878cff6fe8ff3632956e848"
+    },
+    "66M(6)": {
+      "start": 1052,
+      "end": 1547,
+      "sha256": "3e135cc5cc57db856f26e0cf2041495dd93da3c1f1874e018651f5606c42a0d3"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_choice_dispute_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employerEmployeeDispute",
+        "subdivisionB"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerEmployeeDispute"
+          },
+          {
+            "var": "subdivisionB"
+          }
+        ]
+      },
+      "review_note": "The section applies to employer–employee disputes about Subdivision B.",
+      "passage_ids": [
+        "66M(1)"
+      ]
+    },
+    {
+      "id": "fair_choice_workplace_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "disputeWithin66M"
+      ],
+      "formula": {
+        "var": "disputeWithin66M"
+      },
+      "review_note": "The parties must first attempt workplace resolution through discussions.",
+      "passage_ids": [
+        "66M(4)"
+      ]
+    },
+    {
+      "id": "fair_choice_referral",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "disputeWithin66M",
+        "workplaceDiscussionsUnresolved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disputeWithin66M"
+          },
+          {
+            "var": "workplaceDiscussionsUnresolved"
+          }
+        ]
+      },
+      "review_note": "A party may refer an unresolved workplace dispute to the FWC.",
+      "passage_ids": [
+        "66M(5)"
+      ]
+    },
+    {
+      "id": "fair_choice_nonarbitral_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "referredUnder66M5",
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referredUnder66M5"
+          },
+          {
+            "not": {
+              "var": "exceptionalCircumstances"
+            }
+          }
+        ]
+      },
+      "review_note": "The FWC must first use means other than arbitration unless exceptional circumstances apply.",
+      "passage_ids": [
+        "66M(6)"
+      ]
+    },
+    {
+      "id": "fair_choice_arbitration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "referredUnder66M5"
+      ],
+      "formula": {
+        "var": "referredUnder66M5"
+      },
+      "review_note": "The FWC may arbitrate in accordance with section 66MA.",
+      "passage_ids": [
+        "66M(6)"
+      ]
+    }
+  ]
+}

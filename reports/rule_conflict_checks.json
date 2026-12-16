@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b47868375cd1d7c23990dcd9881f18f6cc06817d9585933c1fd52f2b4d1bcb60",
+  "scenarios_sha256": "5fdeaf98322e72fc42c542705323b864070fe817e0430eede61d53451e157eb5",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -5815,6 +5815,264 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "4-5",
           "sha256": "bef050b8283be733ab3c3847890db24499c7eafbc78dc3df2c255b426cb02bc8"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-venture-trade",
+      "interpretation": "The definition requires activity in trade or commerce.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_joint_venture_activity",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4J",
+          "sha256": "6b62f873a9c97a79a8b56a7683074a8012771f5d1119e563166fb79f5e869ed4"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-party-lease",
+      "interpretation": "The extended party reference concerns a relevant lease or licence.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_contract_party",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4H",
+          "sha256": "bc70e6004e0583cf69a8c2ea58fc273746e2a5e3d01c71f56d5afb58f068c836"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-loss-amount",
+      "interpretation": "The injury reference and amount reference are treated separately.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "cca_loss_includes_injury",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "4K",
+          "sha256": "27dc4d2fec01ae7890c8bbd30522d9d6a2b7c5362e53cf50201148764aa0382c"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-avoidance-purpose",
+      "interpretation": "The prohibition requires the purpose of avoiding a Division right or obligation.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_choice_avoidance_bar",
+          "source_key": "fair-work-act-2009",
+          "provision": "66L",
+          "sha256": "c04ffbe50436d8f8e01de7baf02c403e22589726e01885601999935aca9373c0"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-workplace-referral",
+      "interpretation": "Referral follows unsuccessful workplace discussions.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_choice_referral",
+          "source_key": "fair-work-act-2009",
+          "provision": "66M",
+          "sha256": "1882ae8add1249c9fd4da8b1066797b913532a25b71d3f8978e92b8232ff76ee"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-referral-scope",
+      "interpretation": "The referral route concerns a dispute within section 66M.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_choice_referral",
+          "source_key": "fair-work-act-2009",
+          "provision": "66M",
+          "sha256": "1882ae8add1249c9fd4da8b1066797b913532a25b71d3f8978e92b8232ff76ee"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-exceptional-first",
+      "interpretation": "Exceptional circumstances remove the first-use requirement.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_choice_nonarbitral_first",
+          "source_key": "fair-work-act-2009",
+          "provision": "66M",
+          "sha256": "0a05fa7538bd0d62d61258fd9bf82cf478b4cfb8294e9f8442e2bec3f98cd2a4"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-arbitration-first",
+      "interpretation": "The power to arbitrate can coexist with the requirement to try other means first.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "exceptionalCircumstances": false,
+          "referredUnder66M5": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_choice_arbitration",
+          "source_key": "fair-work-act-2009",
+          "provision": "66M",
+          "sha256": "8f92a2edc374d1a710146d602b6bcb97f000a8b06ff91835435c346206d6d25a"
+        },
+        {
+          "id": "fair_choice_nonarbitral_first",
+          "source_key": "fair-work-act-2009",
+          "provision": "66M",
+          "sha256": "0a05fa7538bd0d62d61258fd9bf82cf478b4cfb8294e9f8442e2bec3f98cd2a4"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-unfair-order",
+      "interpretation": "The unfair-order bar is absent when the FWC considers the order fair and reasonable.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_choice_unfair_order_bar",
+          "source_key": "fair-work-act-2009",
+          "provision": "66MA",
+          "sha256": "621620a004fbd003834c2de41ee225e6b43944508d0761ad9db647d981a6713b"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-order-inconsistent",
+      "interpretation": "The inconsistency bar requires inconsistency with the Act or applicable instrument.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_choice_order_inconsistent",
+          "source_key": "fair-work-act-2009",
+          "provision": "66MA",
+          "sha256": "18a3a5d1e8ee5d3bf1efdd6b72dfa22691c85ea60d5a34cea2b4f5049cbe241c"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-financial-residual",
+      "interpretation": "The residual short-term pathway excludes exempt streams.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_short_term_residual",
+          "source_key": "social-security-act-1991",
+          "provision": "9",
+          "sha256": "ca89dc8bd21e08242c3a425336c76ae3b9f19b8150312ccf840ed3fd68488041"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-lifetime-determination",
+      "interpretation": "The determination pathway depends on a subsection 9A(5) determination.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_lifetime_exempt_determination",
+          "source_key": "social-security-act-1991",
+          "provision": "9A",
+          "sha256": "14c7f719d63613d786a8736fc0edc73b8de168f9dfb84873262ff0c0dd427d13"
+        }
+      ]
+    },
+    {
+      "id": "joint-disputes-negative-determination-grounds",
+      "interpretation": "The specified repeated early commutations are required for the subsection 9A(4) determination pathway.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_lifetime_negative_determination",
+          "source_key": "social-security-act-1991",
+          "provision": "9A",
+          "sha256": "b1477cd6d23e61f09fc14b1ffdc33bf0b7484ddb22505cb6a16f73b5d7de2116"
         }
       ]
     }

@@ -1312,6 +1312,171 @@ theorem social_scv_determination_required_absence_depends_on_protectedUnder2B :
 theorem social_scv_determination_required_absence_rejecting_assignment :
     social_scv_determination_required_absence false = false := rfl
 
+/- Reviewed on 2026-12-17. A financial asset is a financial investment or a deprived asset.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9 Financial assets and income streams definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 466f6538eada11ace5549d2e27e1746fbcfa5f080181da1781457aa5541cdba0. -/
+def social_financial_asset (financialInvestment deprivedAsset : Bool) : Bool :=
+  (financialInvestment || deprivedAsset)
+theorem social_financial_asset_satisfying_assignment :
+    social_financial_asset false true = true := rfl
+theorem social_financial_asset_depends_on_financialInvestment :
+    (social_financial_asset false false = false) ∧
+      social_financial_asset true false = true := by constructor <;> rfl
+theorem social_financial_asset_depends_on_deprivedAsset :
+    (social_financial_asset false false = false) ∧
+      social_financial_asset false true = true := by constructor <;> rfl
+theorem social_financial_asset_rejecting_assignment :
+    social_financial_asset false false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed categories are examples within the financial investment definition.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9 Financial assets and income streams definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 466f6538eada11ace5549d2e27e1746fbcfa5f080181da1781457aa5541cdba0. -/
+def social_financial_investment_examples (availableMoney depositMoney managedInvestment listedSecurity loanNotRepaid unlistedPublicSecurity preciousMetalBullion : Bool) : Bool :=
+  (availableMoney || depositMoney || managedInvestment || listedSecurity || loanNotRepaid || unlistedPublicSecurity || preciousMetalBullion)
+theorem social_financial_investment_examples_satisfying_assignment :
+    social_financial_investment_examples false false false false false false true = true := rfl
+theorem social_financial_investment_examples_depends_on_availableMoney :
+    (social_financial_investment_examples false false false false false false false = false) ∧
+      social_financial_investment_examples true false false false false false false = true := by constructor <;> rfl
+theorem social_financial_investment_examples_depends_on_depositMoney :
+    (social_financial_investment_examples false false false false false false false = false) ∧
+      social_financial_investment_examples false true false false false false false = true := by constructor <;> rfl
+theorem social_financial_investment_examples_depends_on_managedInvestment :
+    (social_financial_investment_examples false false false false false false false = false) ∧
+      social_financial_investment_examples false false true false false false false = true := by constructor <;> rfl
+theorem social_financial_investment_examples_depends_on_listedSecurity :
+    (social_financial_investment_examples false false false false false false false = false) ∧
+      social_financial_investment_examples false false false true false false false = true := by constructor <;> rfl
+theorem social_financial_investment_examples_depends_on_loanNotRepaid :
+    (social_financial_investment_examples false false false false false false false = false) ∧
+      social_financial_investment_examples false false false false true false false = true := by constructor <;> rfl
+theorem social_financial_investment_examples_depends_on_unlistedPublicSecurity :
+    (social_financial_investment_examples false false false false false false false = false) ∧
+      social_financial_investment_examples false false false false false true false = true := by constructor <;> rfl
+theorem social_financial_investment_examples_depends_on_preciousMetalBullion :
+    (social_financial_investment_examples false false false false false false false = false) ∧
+      social_financial_investment_examples false false false false false false true = true := by constructor <;> rfl
+theorem social_financial_investment_examples_rejecting_assignment :
+    social_financial_investment_examples false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An income stream outside the exempt, long-term and lifetime categories falls within the residual short-term definition.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9 Financial assets and income streams definitions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 466f6538eada11ace5549d2e27e1746fbcfa5f080181da1781457aa5541cdba0. -/
+def social_short_term_residual (incomeStream assetTestExempt longTerm lifetime : Bool) : Bool :=
+  (incomeStream && (!(assetTestExempt || longTerm || lifetime)))
+theorem social_short_term_residual_satisfying_assignment :
+    social_short_term_residual true false false false = true := rfl
+theorem social_short_term_residual_depends_on_incomeStream :
+    (social_short_term_residual false false false false = false) ∧
+      social_short_term_residual true false false false = true := by constructor <;> rfl
+theorem social_short_term_residual_depends_on_assetTestExempt :
+    (social_short_term_residual true false false false = true) ∧
+      social_short_term_residual true true false false = false := by constructor <;> rfl
+theorem social_short_term_residual_depends_on_longTerm :
+    (social_short_term_residual true false false false = true) ∧
+      social_short_term_residual true false true false = false := by constructor <;> rfl
+theorem social_short_term_residual_depends_on_lifetime :
+    (social_short_term_residual true false false false = true) ∧
+      social_short_term_residual true false false true = false := by constructor <;> rfl
+theorem social_short_term_residual_rejecting_assignment :
+    social_short_term_residual false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A determination under subsection (5) makes the income stream asset-test exempt.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9A Meaning of asset ‑ test exempt income stream —lifetime income streams / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f18cf62d077d269d9ec41383800a18cb7292bd1388ec1b9a8f484fd6af4af8b4. -/
+def social_lifetime_exempt_determination (determinationUnder9A5 : Bool) : Bool :=
+  determinationUnder9A5
+theorem social_lifetime_exempt_determination_satisfying_assignment :
+    social_lifetime_exempt_determination true = true := rfl
+theorem social_lifetime_exempt_determination_depends_on_determinationUnder9A5 :
+    (social_lifetime_exempt_determination false = false) ∧
+      social_lifetime_exempt_determination true = true := by constructor <;> rfl
+theorem social_lifetime_exempt_determination_rejecting_assignment :
+    social_lifetime_exempt_determination false = false := rfl
+
+/- Reviewed on 2026-12-17. The commencement date condition in paragraph (1)(aa) does not apply to defined benefit streams.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9A Meaning of asset ‑ test exempt income stream —lifetime income streams / subsection (1AA).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f18cf62d077d269d9ec41383800a18cb7292bd1388ec1b9a8f484fd6af4af8b4. -/
+def social_lifetime_start_exception (definedBenefitIncomeStream : Bool) : Bool :=
+  definedBenefitIncomeStream
+theorem social_lifetime_start_exception_satisfying_assignment :
+    social_lifetime_start_exception true = true := rfl
+theorem social_lifetime_start_exception_depends_on_definedBenefitIncomeStream :
+    (social_lifetime_start_exception false = false) ∧
+      social_lifetime_start_exception true = true := by constructor <;> rfl
+theorem social_lifetime_start_exception_rejecting_assignment :
+    social_lifetime_start_exception false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary may determine non-exemption on the three or more commutations within six months of commencement since first receiving a social security payment.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9A Meaning of asset ‑ test exempt income stream —lifetime income streams / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: f18cf62d077d269d9ec41383800a18cb7292bd1388ec1b9a8f484fd6af4af8b4. -/
+def social_lifetime_negative_determination (meetsSubsectionTwo repeatedEarlyCommutations secretarySatisfied : Bool) : Bool :=
+  (meetsSubsectionTwo && repeatedEarlyCommutations && secretarySatisfied)
+theorem social_lifetime_negative_determination_satisfying_assignment :
+    social_lifetime_negative_determination true true true = true := rfl
+theorem social_lifetime_negative_determination_depends_on_meetsSubsectionTwo :
+    (social_lifetime_negative_determination false true true = false) ∧
+      social_lifetime_negative_determination true true true = true := by constructor <;> rfl
+theorem social_lifetime_negative_determination_depends_on_repeatedEarlyCommutations :
+    (social_lifetime_negative_determination true false true = false) ∧
+      social_lifetime_negative_determination true true true = true := by constructor <;> rfl
+theorem social_lifetime_negative_determination_depends_on_secretarySatisfied :
+    (social_lifetime_negative_determination true true false = false) ∧
+      social_lifetime_negative_determination true true true = true := by constructor <;> rfl
+theorem social_lifetime_negative_determination_rejecting_assignment :
+    social_lifetime_negative_determination false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary may determine non-exemption on the three or more commutations within six months of commencement since first receiving a social security payment.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9B Meaning of asset ‑ test exempt income stream —life expectancy income streams / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3df41c5afd5518b83922ae77df117b0e37286fae21fd72216ca71e3836d42cd3. -/
+def social_expectancy_negative_determination (meetsSubsectionTwo repeatedEarlyCommutations secretarySatisfied : Bool) : Bool :=
+  (meetsSubsectionTwo && repeatedEarlyCommutations && secretarySatisfied)
+theorem social_expectancy_negative_determination_satisfying_assignment :
+    social_expectancy_negative_determination true true true = true := rfl
+theorem social_expectancy_negative_determination_depends_on_meetsSubsectionTwo :
+    (social_expectancy_negative_determination false true true = false) ∧
+      social_expectancy_negative_determination true true true = true := by constructor <;> rfl
+theorem social_expectancy_negative_determination_depends_on_repeatedEarlyCommutations :
+    (social_expectancy_negative_determination true false true = false) ∧
+      social_expectancy_negative_determination true true true = true := by constructor <;> rfl
+theorem social_expectancy_negative_determination_depends_on_secretarySatisfied :
+    (social_expectancy_negative_determination true true false = false) ∧
+      social_expectancy_negative_determination true true true = true := by constructor <;> rfl
+theorem social_expectancy_negative_determination_rejecting_assignment :
+    social_expectancy_negative_determination false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary must have regard to any guidelines when making a subsection (4) determination.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.2 — Definitions / section 9B Meaning of asset ‑ test exempt income stream —life expectancy income streams / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 3df41c5afd5518b83922ae77df117b0e37286fae21fd72216ca71e3836d42cd3. -/
+def social_expectancy_determination_guidelines (makingDetermination guidelinesInForce : Bool) : Bool :=
+  (makingDetermination && guidelinesInForce)
+theorem social_expectancy_determination_guidelines_satisfying_assignment :
+    social_expectancy_determination_guidelines true true = true := rfl
+theorem social_expectancy_determination_guidelines_depends_on_makingDetermination :
+    (social_expectancy_determination_guidelines false true = false) ∧
+      social_expectancy_determination_guidelines true true = true := by constructor <;> rfl
+theorem social_expectancy_determination_guidelines_depends_on_guidelinesInForce :
+    (social_expectancy_determination_guidelines true false = false) ∧
+      social_expectancy_determination_guidelines true true = true := by constructor <;> rfl
+theorem social_expectancy_determination_guidelines_rejecting_assignment :
+    social_expectancy_determination_guidelines false false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -1947,5 +2112,101 @@ theorem social_scv_determination_required_absence_input_assignments_are_distinct
 theorem social_scv_determination_required_absence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem social_scv_determination_required_absence_truth_table_true_count : booleanTrueCount social_scv_determination_required_absence_truth_table = 1 := by decide
 theorem social_scv_determination_required_absence_truth_table_false_count : booleanFalseCount social_scv_determination_required_absence_truth_table = 1 := by decide
+
+def social_financial_asset_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [financialInvestment, deprivedAsset] =>
+        social_financial_asset financialInvestment deprivedAsset
+    | _ => false)
+theorem social_financial_asset_truth_table_row_count : social_financial_asset_truth_table.length = 4 := by simp [social_financial_asset_truth_table, booleanAssignments_length]
+theorem social_financial_asset_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_financial_asset_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_financial_asset_truth_table_true_count : booleanTrueCount social_financial_asset_truth_table = 3 := by decide
+theorem social_financial_asset_truth_table_false_count : booleanFalseCount social_financial_asset_truth_table = 1 := by decide
+
+def social_financial_investment_examples_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [availableMoney, depositMoney, managedInvestment, listedSecurity, loanNotRepaid, unlistedPublicSecurity, preciousMetalBullion] =>
+        social_financial_investment_examples availableMoney depositMoney managedInvestment listedSecurity loanNotRepaid unlistedPublicSecurity preciousMetalBullion
+    | _ => false)
+theorem social_financial_investment_examples_truth_table_row_count : social_financial_investment_examples_truth_table.length = 128 := by simp [social_financial_investment_examples_truth_table, booleanAssignments_length]
+theorem social_financial_investment_examples_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem social_financial_investment_examples_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem social_financial_investment_examples_truth_table_true_count : booleanTrueCount social_financial_investment_examples_truth_table = 127 := by decide
+theorem social_financial_investment_examples_truth_table_false_count : booleanFalseCount social_financial_investment_examples_truth_table = 1 := by decide
+
+def social_short_term_residual_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [incomeStream, assetTestExempt, longTerm, lifetime] =>
+        social_short_term_residual incomeStream assetTestExempt longTerm lifetime
+    | _ => false)
+theorem social_short_term_residual_truth_table_row_count : social_short_term_residual_truth_table.length = 16 := by simp [social_short_term_residual_truth_table, booleanAssignments_length]
+theorem social_short_term_residual_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_short_term_residual_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_short_term_residual_truth_table_true_count : booleanTrueCount social_short_term_residual_truth_table = 1 := by decide
+theorem social_short_term_residual_truth_table_false_count : booleanFalseCount social_short_term_residual_truth_table = 15 := by decide
+
+def social_lifetime_exempt_determination_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationUnder9A5] =>
+        social_lifetime_exempt_determination determinationUnder9A5
+    | _ => false)
+theorem social_lifetime_exempt_determination_truth_table_row_count : social_lifetime_exempt_determination_truth_table.length = 2 := by simp [social_lifetime_exempt_determination_truth_table, booleanAssignments_length]
+theorem social_lifetime_exempt_determination_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_lifetime_exempt_determination_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_lifetime_exempt_determination_truth_table_true_count : booleanTrueCount social_lifetime_exempt_determination_truth_table = 1 := by decide
+theorem social_lifetime_exempt_determination_truth_table_false_count : booleanFalseCount social_lifetime_exempt_determination_truth_table = 1 := by decide
+
+def social_lifetime_start_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [definedBenefitIncomeStream] =>
+        social_lifetime_start_exception definedBenefitIncomeStream
+    | _ => false)
+theorem social_lifetime_start_exception_truth_table_row_count : social_lifetime_start_exception_truth_table.length = 2 := by simp [social_lifetime_start_exception_truth_table, booleanAssignments_length]
+theorem social_lifetime_start_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_lifetime_start_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_lifetime_start_exception_truth_table_true_count : booleanTrueCount social_lifetime_start_exception_truth_table = 1 := by decide
+theorem social_lifetime_start_exception_truth_table_false_count : booleanFalseCount social_lifetime_start_exception_truth_table = 1 := by decide
+
+def social_lifetime_negative_determination_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [meetsSubsectionTwo, repeatedEarlyCommutations, secretarySatisfied] =>
+        social_lifetime_negative_determination meetsSubsectionTwo repeatedEarlyCommutations secretarySatisfied
+    | _ => false)
+theorem social_lifetime_negative_determination_truth_table_row_count : social_lifetime_negative_determination_truth_table.length = 8 := by simp [social_lifetime_negative_determination_truth_table, booleanAssignments_length]
+theorem social_lifetime_negative_determination_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_lifetime_negative_determination_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_lifetime_negative_determination_truth_table_true_count : booleanTrueCount social_lifetime_negative_determination_truth_table = 1 := by decide
+theorem social_lifetime_negative_determination_truth_table_false_count : booleanFalseCount social_lifetime_negative_determination_truth_table = 7 := by decide
+
+def social_expectancy_negative_determination_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [meetsSubsectionTwo, repeatedEarlyCommutations, secretarySatisfied] =>
+        social_expectancy_negative_determination meetsSubsectionTwo repeatedEarlyCommutations secretarySatisfied
+    | _ => false)
+theorem social_expectancy_negative_determination_truth_table_row_count : social_expectancy_negative_determination_truth_table.length = 8 := by simp [social_expectancy_negative_determination_truth_table, booleanAssignments_length]
+theorem social_expectancy_negative_determination_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_expectancy_negative_determination_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_expectancy_negative_determination_truth_table_true_count : booleanTrueCount social_expectancy_negative_determination_truth_table = 1 := by decide
+theorem social_expectancy_negative_determination_truth_table_false_count : booleanFalseCount social_expectancy_negative_determination_truth_table = 7 := by decide
+
+def social_expectancy_determination_guidelines_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [makingDetermination, guidelinesInForce] =>
+        social_expectancy_determination_guidelines makingDetermination guidelinesInForce
+    | _ => false)
+theorem social_expectancy_determination_guidelines_truth_table_row_count : social_expectancy_determination_guidelines_truth_table.length = 4 := by simp [social_expectancy_determination_guidelines_truth_table, booleanAssignments_length]
+theorem social_expectancy_determination_guidelines_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_expectancy_determination_guidelines_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_expectancy_determination_guidelines_truth_table_true_count : booleanTrueCount social_expectancy_determination_guidelines_truth_table = 1 := by decide
+theorem social_expectancy_determination_guidelines_truth_table_false_count : booleanFalseCount social_expectancy_determination_guidelines_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

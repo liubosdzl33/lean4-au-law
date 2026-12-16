@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [joint ventures and employee choice increment](JOINT_VENTURES_AND_EMPLOYEE_CHOICE.md) adds 29 rules across nine headings. The ledger now has 2,890 rules and the pinned-source audit matches 777 headings, with 20,824 unmatched.
+
 The [residence and consumer increment](RESIDENCE_AND_CONSUMER.md) adds 22 rules across eight headings. The ledger now has 2,861 rules and the pinned-source audit matches 768 headings, with 20,833 unmatched.
 
 The [fault and tax increment](FAULT_AND_TAX.md) adds 26 rules across 10 headings. The [board limits, maintenance and cancellation increment](LIMITS_CANCELLATION.md) adds 65 rules across 23 headings. The ledger has 2,839 rules and the pinned-source audit matches 760 headings, with 20,841 unmatched.

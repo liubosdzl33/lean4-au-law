@@ -6370,6 +6370,138 @@ theorem cca_lessening_competition_depends_on_hinderingCompetition :
 theorem cca_lessening_competition_rejecting_assignment :
     cca_lessening_competition false false = false := rfl
 
+/- Reviewed on 2026-12-17. A contract reference includes a lease or licence of land or a building or part of a building.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4H Application of Act in relation to leases and licences of land and buildings.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 110c9c369f323212bf69dfbf0dd0bdeabe689fc5233bfc376685b2dd205da391. -/
+def cca_contract_lease (leaseOrLicence landOrBuilding : Bool) : Bool :=
+  (leaseOrLicence && landOrBuilding)
+theorem cca_contract_lease_satisfying_assignment :
+    cca_contract_lease true true = true := rfl
+theorem cca_contract_lease_depends_on_leaseOrLicence :
+    (cca_contract_lease false true = false) ∧
+      cca_contract_lease true true = true := by constructor <;> rfl
+theorem cca_contract_lease_depends_on_landOrBuilding :
+    (cca_contract_lease true false = false) ∧
+      cca_contract_lease true true = true := by constructor <;> rfl
+theorem cca_contract_lease_rejecting_assignment :
+    cca_contract_lease false false = false := rfl
+
+/- Reviewed on 2026-12-17. Making or entering into a contract includes granting or taking the relevant lease or licence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4H Application of Act in relation to leases and licences of land and buildings.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 110c9c369f323212bf69dfbf0dd0bdeabe689fc5233bfc376685b2dd205da391. -/
+def cca_contract_grant (makingContract landLeaseOrLicence : Bool) : Bool :=
+  (makingContract && landLeaseOrLicence)
+theorem cca_contract_grant_satisfying_assignment :
+    cca_contract_grant true true = true := rfl
+theorem cca_contract_grant_depends_on_makingContract :
+    (cca_contract_grant false true = false) ∧
+      cca_contract_grant true true = true := by constructor <;> rfl
+theorem cca_contract_grant_depends_on_landLeaseOrLicence :
+    (cca_contract_grant true false = false) ∧
+      cca_contract_grant true true = true := by constructor <;> rfl
+theorem cca_contract_grant_rejecting_assignment :
+    cca_contract_grant false false = false := rfl
+
+/- Reviewed on 2026-12-17. A party reference includes persons bound by or entitled to a benefit under a relevant lease or licence.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4H Application of Act in relation to leases and licences of land and buildings.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 110c9c369f323212bf69dfbf0dd0bdeabe689fc5233bfc376685b2dd205da391. -/
+def cca_contract_party (landLeaseOrLicence boundByProvision entitledToBenefit : Bool) : Bool :=
+  (landLeaseOrLicence && (boundByProvision || entitledToBenefit))
+theorem cca_contract_party_satisfying_assignment :
+    cca_contract_party true false true = true := rfl
+theorem cca_contract_party_depends_on_landLeaseOrLicence :
+    (cca_contract_party false false true = false) ∧
+      cca_contract_party true false true = true := by constructor <;> rfl
+theorem cca_contract_party_depends_on_boundByProvision :
+    (cca_contract_party true false false = false) ∧
+      cca_contract_party true true false = true := by constructor <;> rfl
+theorem cca_contract_party_depends_on_entitledToBenefit :
+    (cca_contract_party true false false = false) ∧
+      cca_contract_party true false true = true := by constructor <;> rfl
+theorem cca_contract_party_rejecting_assignment :
+    cca_contract_party false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The definition covers joint trade or commerce by persons or a qualifying jointly formed body corporate.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4J Joint ventures.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e465833e8f47a2751dcbf8b25e80fe060a1cc0962a81baae2992f329d5211606. -/
+def cca_joint_venture_activity (tradeOrCommerce jointlyByPersons corporateJointActivity : Bool) : Bool :=
+  (tradeOrCommerce && (jointlyByPersons || corporateJointActivity))
+theorem cca_joint_venture_activity_satisfying_assignment :
+    cca_joint_venture_activity true false true = true := rfl
+theorem cca_joint_venture_activity_depends_on_tradeOrCommerce :
+    (cca_joint_venture_activity false false true = false) ∧
+      cca_joint_venture_activity true false true = true := by constructor <;> rfl
+theorem cca_joint_venture_activity_depends_on_jointlyByPersons :
+    (cca_joint_venture_activity true false false = false) ∧
+      cca_joint_venture_activity true true false = true := by constructor <;> rfl
+theorem cca_joint_venture_activity_depends_on_corporateJointActivity :
+    (cca_joint_venture_activity true false false = false) ∧
+      cca_joint_venture_activity true false true = true := by constructor <;> rfl
+theorem cca_joint_venture_activity_rejecting_assignment :
+    cca_joint_venture_activity false false false = false := rfl
+
+/- Reviewed on 2026-12-17. References to arrangements for a corporate joint venture include its constituting documents.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4J Joint ventures.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: e465833e8f47a2751dcbf8b25e80fe060a1cc0962a81baae2992f329d5211606. -/
+def cca_joint_venture_constitution (corporateJointActivity constitutingDocument : Bool) : Bool :=
+  (corporateJointActivity && constitutingDocument)
+theorem cca_joint_venture_constitution_satisfying_assignment :
+    cca_joint_venture_constitution true true = true := rfl
+theorem cca_joint_venture_constitution_depends_on_corporateJointActivity :
+    (cca_joint_venture_constitution false true = false) ∧
+      cca_joint_venture_constitution true true = true := by constructor <;> rfl
+theorem cca_joint_venture_constitution_depends_on_constitutingDocument :
+    (cca_joint_venture_constitution true false = false) ∧
+      cca_joint_venture_constitution true true = true := by constructor <;> rfl
+theorem cca_joint_venture_constitution_rejecting_assignment :
+    cca_joint_venture_constitution false false = false := rfl
+
+/- Reviewed on 2026-12-17. References to loss or damage, excluding amount references, include injury.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4K Loss or damage to include injury.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 08aaaa70226b4a63c839f4e901b6f0cdec2b453bebf823dfc43359a158dcf620. -/
+def cca_loss_includes_injury (injury amountOfLossReference : Bool) : Bool :=
+  (injury && (!amountOfLossReference))
+theorem cca_loss_includes_injury_satisfying_assignment :
+    cca_loss_includes_injury true false = true := rfl
+theorem cca_loss_includes_injury_depends_on_injury :
+    (cca_loss_includes_injury false false = false) ∧
+      cca_loss_includes_injury true false = true := by constructor <;> rfl
+theorem cca_loss_includes_injury_depends_on_amountOfLossReference :
+    (cca_loss_includes_injury true false = true) ∧
+      cca_loss_includes_injury true true = false := by constructor <;> rfl
+theorem cca_loss_includes_injury_rejecting_assignment :
+    cca_loss_includes_injury false false = false := rfl
+
+/- Reviewed on 2026-12-17. An amount reference includes damages in respect of injury.
+   Source: Competition and Consumer Act 2010, C2026C00486, Chapter 1 — Preliminary / Part I — Preliminary / section 4K Loss or damage to include injury.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 08aaaa70226b4a63c839f4e901b6f0cdec2b453bebf823dfc43359a158dcf620. -/
+def cca_amount_injury_damages (amountOfLossReference damagesForInjury : Bool) : Bool :=
+  (amountOfLossReference && damagesForInjury)
+theorem cca_amount_injury_damages_satisfying_assignment :
+    cca_amount_injury_damages true true = true := rfl
+theorem cca_amount_injury_damages_depends_on_amountOfLossReference :
+    (cca_amount_injury_damages false true = false) ∧
+      cca_amount_injury_damages true true = true := by constructor <;> rfl
+theorem cca_amount_injury_damages_depends_on_damagesForInjury :
+    (cca_amount_injury_damages true false = false) ∧
+      cca_amount_injury_damages true true = true := by constructor <;> rfl
+theorem cca_amount_injury_damages_rejecting_assignment :
+    cca_amount_injury_damages false false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -10077,5 +10209,89 @@ theorem cca_lessening_competition_input_assignments_are_distinct : (booleanAssig
 theorem cca_lessening_competition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem cca_lessening_competition_truth_table_true_count : booleanTrueCount cca_lessening_competition_truth_table = 3 := by decide
 theorem cca_lessening_competition_truth_table_false_count : booleanFalseCount cca_lessening_competition_truth_table = 1 := by decide
+
+def cca_contract_lease_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [leaseOrLicence, landOrBuilding] =>
+        cca_contract_lease leaseOrLicence landOrBuilding
+    | _ => false)
+theorem cca_contract_lease_truth_table_row_count : cca_contract_lease_truth_table.length = 4 := by simp [cca_contract_lease_truth_table, booleanAssignments_length]
+theorem cca_contract_lease_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_contract_lease_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_contract_lease_truth_table_true_count : booleanTrueCount cca_contract_lease_truth_table = 1 := by decide
+theorem cca_contract_lease_truth_table_false_count : booleanFalseCount cca_contract_lease_truth_table = 3 := by decide
+
+def cca_contract_grant_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [makingContract, landLeaseOrLicence] =>
+        cca_contract_grant makingContract landLeaseOrLicence
+    | _ => false)
+theorem cca_contract_grant_truth_table_row_count : cca_contract_grant_truth_table.length = 4 := by simp [cca_contract_grant_truth_table, booleanAssignments_length]
+theorem cca_contract_grant_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_contract_grant_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_contract_grant_truth_table_true_count : booleanTrueCount cca_contract_grant_truth_table = 1 := by decide
+theorem cca_contract_grant_truth_table_false_count : booleanFalseCount cca_contract_grant_truth_table = 3 := by decide
+
+def cca_contract_party_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [landLeaseOrLicence, boundByProvision, entitledToBenefit] =>
+        cca_contract_party landLeaseOrLicence boundByProvision entitledToBenefit
+    | _ => false)
+theorem cca_contract_party_truth_table_row_count : cca_contract_party_truth_table.length = 8 := by simp [cca_contract_party_truth_table, booleanAssignments_length]
+theorem cca_contract_party_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem cca_contract_party_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem cca_contract_party_truth_table_true_count : booleanTrueCount cca_contract_party_truth_table = 3 := by decide
+theorem cca_contract_party_truth_table_false_count : booleanFalseCount cca_contract_party_truth_table = 5 := by decide
+
+def cca_joint_venture_activity_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tradeOrCommerce, jointlyByPersons, corporateJointActivity] =>
+        cca_joint_venture_activity tradeOrCommerce jointlyByPersons corporateJointActivity
+    | _ => false)
+theorem cca_joint_venture_activity_truth_table_row_count : cca_joint_venture_activity_truth_table.length = 8 := by simp [cca_joint_venture_activity_truth_table, booleanAssignments_length]
+theorem cca_joint_venture_activity_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem cca_joint_venture_activity_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem cca_joint_venture_activity_truth_table_true_count : booleanTrueCount cca_joint_venture_activity_truth_table = 3 := by decide
+theorem cca_joint_venture_activity_truth_table_false_count : booleanFalseCount cca_joint_venture_activity_truth_table = 5 := by decide
+
+def cca_joint_venture_constitution_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [corporateJointActivity, constitutingDocument] =>
+        cca_joint_venture_constitution corporateJointActivity constitutingDocument
+    | _ => false)
+theorem cca_joint_venture_constitution_truth_table_row_count : cca_joint_venture_constitution_truth_table.length = 4 := by simp [cca_joint_venture_constitution_truth_table, booleanAssignments_length]
+theorem cca_joint_venture_constitution_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_joint_venture_constitution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_joint_venture_constitution_truth_table_true_count : booleanTrueCount cca_joint_venture_constitution_truth_table = 1 := by decide
+theorem cca_joint_venture_constitution_truth_table_false_count : booleanFalseCount cca_joint_venture_constitution_truth_table = 3 := by decide
+
+def cca_loss_includes_injury_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [injury, amountOfLossReference] =>
+        cca_loss_includes_injury injury amountOfLossReference
+    | _ => false)
+theorem cca_loss_includes_injury_truth_table_row_count : cca_loss_includes_injury_truth_table.length = 4 := by simp [cca_loss_includes_injury_truth_table, booleanAssignments_length]
+theorem cca_loss_includes_injury_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_loss_includes_injury_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_loss_includes_injury_truth_table_true_count : booleanTrueCount cca_loss_includes_injury_truth_table = 1 := by decide
+theorem cca_loss_includes_injury_truth_table_false_count : booleanFalseCount cca_loss_includes_injury_truth_table = 3 := by decide
+
+def cca_amount_injury_damages_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [amountOfLossReference, damagesForInjury] =>
+        cca_amount_injury_damages amountOfLossReference damagesForInjury
+    | _ => false)
+theorem cca_amount_injury_damages_truth_table_row_count : cca_amount_injury_damages_truth_table.length = 4 := by simp [cca_amount_injury_damages_truth_table, booleanAssignments_length]
+theorem cca_amount_injury_damages_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem cca_amount_injury_damages_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem cca_amount_injury_damages_truth_table_true_count : booleanTrueCount cca_amount_injury_damages_truth_table = 1 := by decide
+theorem cca_amount_injury_damages_truth_table_false_count : booleanFalseCount cca_amount_injury_damages_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

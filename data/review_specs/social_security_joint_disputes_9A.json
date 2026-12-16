@@ -1,0 +1,90 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "9A",
+  "provision_key": "v3:dd09069ed2a9ebae004f580de6cb53ed60e300d457f7afeb240b5b0e9d959db0",
+  "provision_sha256": "f18cf62d077d269d9ec41383800a18cb7292bd1388ec1b9a8f484fd6af4af8b4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9A": {
+      "start": 0,
+      "end": 14443,
+      "sha256": "f18cf62d077d269d9ec41383800a18cb7292bd1388ec1b9a8f484fd6af4af8b4"
+    },
+    "9A(1A)": {
+      "start": 1384,
+      "end": 1623,
+      "sha256": "85c72532f60079b02dde6b267401e6c36c76a6fa1f0f5b92a4a8e6973a4148fb"
+    },
+    "9A(1AA)": {
+      "start": 1623,
+      "end": 1765,
+      "sha256": "e740d3b70f6e704af36cbda474f9ef5ca32d0a644b92af83c02d151631c2d7ea"
+    },
+    "9A(4)": {
+      "start": 9168,
+      "end": 9626,
+      "sha256": "7a9d6d32b9251a53812533b61da84aaf4e061d69e972476a38f8f3776cc2dac1"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_lifetime_exempt_determination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "determinationUnder9A5"
+      ],
+      "formula": {
+        "var": "determinationUnder9A5"
+      },
+      "review_note": "A determination under subsection (5) makes the income stream asset-test exempt.",
+      "passage_ids": [
+        "9A(1A)"
+      ]
+    },
+    {
+      "id": "social_lifetime_start_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AA",
+      "boolean_inputs": [
+        "definedBenefitIncomeStream"
+      ],
+      "formula": {
+        "var": "definedBenefitIncomeStream"
+      },
+      "review_note": "The commencement date condition in paragraph (1)(aa) does not apply to defined benefit streams.",
+      "passage_ids": [
+        "9A(1AA)"
+      ]
+    },
+    {
+      "id": "social_lifetime_negative_determination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "meetsSubsectionTwo",
+        "repeatedEarlyCommutations",
+        "secretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "meetsSubsectionTwo"
+          },
+          {
+            "var": "repeatedEarlyCommutations"
+          },
+          {
+            "var": "secretarySatisfied"
+          }
+        ]
+      },
+      "review_note": "The Secretary may determine non-exemption on the three or more commutations within six months of commencement since first receiving a social security payment.",
+      "passage_ids": [
+        "9A(4)"
+      ]
+    }
+  ]
+}

@@ -9477,6 +9477,391 @@
       },
       "expect": "disjoint",
       "interpretation": "The general entity interpretation yields to express limitation."
+    },
+    {
+      "id": "joint-disputes-venture-trade",
+      "variables": [
+        "corporateJointActivity",
+        "jointlyByPersons",
+        "tradeOrCommerce"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_joint_venture_activity",
+          "inputs": {
+            "tradeOrCommerce": {
+              "var": "tradeOrCommerce"
+            },
+            "jointlyByPersons": {
+              "var": "jointlyByPersons"
+            },
+            "corporateJointActivity": {
+              "var": "corporateJointActivity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "tradeOrCommerce"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The definition requires activity in trade or commerce."
+    },
+    {
+      "id": "joint-disputes-party-lease",
+      "variables": [
+        "boundByProvision",
+        "entitledToBenefit",
+        "landLeaseOrLicence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_contract_party",
+          "inputs": {
+            "landLeaseOrLicence": {
+              "var": "landLeaseOrLicence"
+            },
+            "boundByProvision": {
+              "var": "boundByProvision"
+            },
+            "entitledToBenefit": {
+              "var": "entitledToBenefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "landLeaseOrLicence"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The extended party reference concerns a relevant lease or licence."
+    },
+    {
+      "id": "joint-disputes-loss-amount",
+      "variables": [
+        "amountOfLossReference",
+        "injury"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "cca_loss_includes_injury",
+          "inputs": {
+            "injury": {
+              "var": "injury"
+            },
+            "amountOfLossReference": {
+              "var": "amountOfLossReference"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "amountOfLossReference"
+      },
+      "expect": "disjoint",
+      "interpretation": "The injury reference and amount reference are treated separately."
+    },
+    {
+      "id": "joint-disputes-avoidance-purpose",
+      "variables": [
+        "changeWorkPattern",
+        "purposeAvoidDivision",
+        "reduceOrVaryHours",
+        "terminateEmployment"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_choice_avoidance_bar",
+          "inputs": {
+            "purposeAvoidDivision": {
+              "var": "purposeAvoidDivision"
+            },
+            "reduceOrVaryHours": {
+              "var": "reduceOrVaryHours"
+            },
+            "changeWorkPattern": {
+              "var": "changeWorkPattern"
+            },
+            "terminateEmployment": {
+              "var": "terminateEmployment"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "purposeAvoidDivision"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prohibition requires the purpose of avoiding a Division right or obligation."
+    },
+    {
+      "id": "joint-disputes-workplace-referral",
+      "variables": [
+        "disputeWithin66M",
+        "workplaceDiscussionsUnresolved"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_choice_referral",
+          "inputs": {
+            "disputeWithin66M": {
+              "var": "disputeWithin66M"
+            },
+            "workplaceDiscussionsUnresolved": {
+              "var": "workplaceDiscussionsUnresolved"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "workplaceDiscussionsUnresolved"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Referral follows unsuccessful workplace discussions."
+    },
+    {
+      "id": "joint-disputes-referral-scope",
+      "variables": [
+        "disputeWithin66M",
+        "workplaceDiscussionsUnresolved"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_choice_referral",
+          "inputs": {
+            "disputeWithin66M": {
+              "var": "disputeWithin66M"
+            },
+            "workplaceDiscussionsUnresolved": {
+              "var": "workplaceDiscussionsUnresolved"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "disputeWithin66M"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The referral route concerns a dispute within section 66M."
+    },
+    {
+      "id": "joint-disputes-exceptional-first",
+      "variables": [
+        "exceptionalCircumstances",
+        "referredUnder66M5"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_choice_nonarbitral_first",
+          "inputs": {
+            "referredUnder66M5": {
+              "var": "referredUnder66M5"
+            },
+            "exceptionalCircumstances": {
+              "var": "exceptionalCircumstances"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exceptionalCircumstances"
+      },
+      "expect": "disjoint",
+      "interpretation": "Exceptional circumstances remove the first-use requirement."
+    },
+    {
+      "id": "joint-disputes-arbitration-first",
+      "variables": [
+        "exceptionalCircumstances",
+        "referredUnder66M5"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_choice_arbitration",
+          "inputs": {
+            "referredUnder66M5": {
+              "var": "referredUnder66M5"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fair_choice_nonarbitral_first",
+          "inputs": {
+            "referredUnder66M5": {
+              "var": "referredUnder66M5"
+            },
+            "exceptionalCircumstances": {
+              "var": "exceptionalCircumstances"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The power to arbitrate can coexist with the requirement to try other means first."
+    },
+    {
+      "id": "joint-disputes-unfair-order",
+      "variables": [
+        "fairAndReasonable",
+        "orderUnderSection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_choice_unfair_order_bar",
+          "inputs": {
+            "orderUnderSection": {
+              "var": "orderUnderSection"
+            },
+            "fairAndReasonable": {
+              "var": "fairAndReasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "fairAndReasonable"
+      },
+      "expect": "disjoint",
+      "interpretation": "The unfair-order bar is absent when the FWC considers the order fair and reasonable."
+    },
+    {
+      "id": "joint-disputes-order-inconsistent",
+      "variables": [
+        "inconsistentWithAct",
+        "inconsistentWithApplicableInstrument",
+        "orderUnderSection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_choice_order_inconsistent",
+          "inputs": {
+            "orderUnderSection": {
+              "var": "orderUnderSection"
+            },
+            "inconsistentWithAct": {
+              "var": "inconsistentWithAct"
+            },
+            "inconsistentWithApplicableInstrument": {
+              "var": "inconsistentWithApplicableInstrument"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "inconsistentWithAct"
+            }
+          },
+          {
+            "not": {
+              "var": "inconsistentWithApplicableInstrument"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The inconsistency bar requires inconsistency with the Act or applicable instrument."
+    },
+    {
+      "id": "joint-disputes-financial-residual",
+      "variables": [
+        "assetTestExempt",
+        "incomeStream",
+        "lifetime",
+        "longTerm"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_short_term_residual",
+          "inputs": {
+            "incomeStream": {
+              "var": "incomeStream"
+            },
+            "assetTestExempt": {
+              "var": "assetTestExempt"
+            },
+            "longTerm": {
+              "var": "longTerm"
+            },
+            "lifetime": {
+              "var": "lifetime"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "assetTestExempt"
+      },
+      "expect": "disjoint",
+      "interpretation": "The residual short-term pathway excludes exempt streams."
+    },
+    {
+      "id": "joint-disputes-lifetime-determination",
+      "variables": [
+        "determinationUnder9A5"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_lifetime_exempt_determination",
+          "inputs": {
+            "determinationUnder9A5": {
+              "var": "determinationUnder9A5"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "determinationUnder9A5"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The determination pathway depends on a subsection 9A(5) determination."
+    },
+    {
+      "id": "joint-disputes-negative-determination-grounds",
+      "variables": [
+        "meetsSubsectionTwo",
+        "repeatedEarlyCommutations",
+        "secretarySatisfied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_lifetime_negative_determination",
+          "inputs": {
+            "meetsSubsectionTwo": {
+              "var": "meetsSubsectionTwo"
+            },
+            "repeatedEarlyCommutations": {
+              "var": "repeatedEarlyCommutations"
+            },
+            "secretarySatisfied": {
+              "var": "secretarySatisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "repeatedEarlyCommutations"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified repeated early commutations are required for the subsection 9A(4) determination pathway."
     }
   ]
 }

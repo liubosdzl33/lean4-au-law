@@ -1,0 +1,126 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "9",
+  "provision_key": "v3:a66478ce5a38db19f22b07909aa0792074419341d9e0c0f6baa36cadc40781ff",
+  "provision_sha256": "466f6538eada11ace5549d2e27e1746fbcfa5f080181da1781457aa5541cdba0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9": {
+      "start": 0,
+      "end": 18523,
+      "sha256": "466f6538eada11ace5549d2e27e1746fbcfa5f080181da1781457aa5541cdba0"
+    },
+    "9(1)": {
+      "start": 50,
+      "end": 11459,
+      "sha256": "39f670060ddd7cebd3ce8ab633a6e777c7c1239f8c8c5c7c0e97d3f54c8ec2b7"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_financial_asset",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "financialInvestment",
+        "deprivedAsset"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "financialInvestment"
+          },
+          {
+            "var": "deprivedAsset"
+          }
+        ]
+      },
+      "review_note": "A financial asset is a financial investment or a deprived asset.",
+      "passage_ids": [
+        "9(1)"
+      ]
+    },
+    {
+      "id": "social_financial_investment_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "availableMoney",
+        "depositMoney",
+        "managedInvestment",
+        "listedSecurity",
+        "loanNotRepaid",
+        "unlistedPublicSecurity",
+        "preciousMetalBullion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "availableMoney"
+          },
+          {
+            "var": "depositMoney"
+          },
+          {
+            "var": "managedInvestment"
+          },
+          {
+            "var": "listedSecurity"
+          },
+          {
+            "var": "loanNotRepaid"
+          },
+          {
+            "var": "unlistedPublicSecurity"
+          },
+          {
+            "var": "preciousMetalBullion"
+          }
+        ]
+      },
+      "review_note": "The listed categories are examples within the financial investment definition.",
+      "passage_ids": [
+        "9(1)"
+      ]
+    },
+    {
+      "id": "social_short_term_residual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "incomeStream",
+        "assetTestExempt",
+        "longTerm",
+        "lifetime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incomeStream"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "assetTestExempt"
+                },
+                {
+                  "var": "longTerm"
+                },
+                {
+                  "var": "lifetime"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "An income stream outside the exempt, long-term and lifetime categories falls within the residual short-term definition.",
+      "passage_ids": [
+        "9(1)"
+      ]
+    }
+  ]
+}

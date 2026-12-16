@@ -91,6 +91,11 @@ class BooleanCandidateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             focused_span(TEXT, "3")
 
+    def test_example_numbering_does_not_duplicate_subsections(self):
+        text = "(1) Rule.\n(2) Exception.\nExamples:\n(1) Illustration.\n"
+        start, end = focused_span(text, "1")
+        self.assertEqual(text[start:end], "(1) Rule.\n")
+
     def test_paragraph_focus_preserves_offsets_and_rejects_ambiguity(self):
         text = "(1) Scope:\n(a) First.\n(b) Second:\n(i) One.\n(ii) Two.\n(c) Third.\n(2) Next.\n"
         start, end = focused_span(text, "1(b)")

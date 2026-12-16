@@ -83302,6 +83302,170 @@
       "excerpt_sha256": "1fa47cb4c9295e8f4ef2fbdf3553224f073f10e098e3c0572b855a78d346c6ed",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.1 — Relevance / section 58 Inferences as to relevance / subsection (1)"
+    },
+    {
+      "id": "evidence_hearsay_rule_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The rule excludes proof of an intended asserted fact by a previous representation. Subsection (3) disapplies it to the extent of the specified regulatory evidentiary effect.",
+      "boolean_inputs": [
+        "previousRepresentation",
+        "toProveFact",
+        "reasonablySupposedIntendedAssertion",
+        "regulatoryDocumentEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "previousRepresentation"
+          },
+          {
+            "var": "toProveFact"
+          },
+          {
+            "var": "reasonablySupposedIntendedAssertion"
+          },
+          {
+            "not": {
+              "var": "regulatoryDocumentEffect"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "59",
+      "provision_key": "v3:dc14b952bac5b4a551c34acf12fd10841080e766bfef9cd6b505dfbae209f356",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d0aaa264ea447f2daeb6d29ebf8e53a851d83601106e611fa1a276000ed0916",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 59 The hearsay rule—exclusion of hearsay evidence / subsection (1)"
+    },
+    {
+      "id": "evidence_nonhearsay_purpose_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 60 disapplies the rule for a representation admitted for another relevant purpose, except for an admission in a criminal proceeding. Personal knowledge is not required by section 60.",
+      "boolean_inputs": [
+        "admittedForOtherRelevantPurpose",
+        "criminalProceeding",
+        "admission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admittedForOtherRelevantPurpose"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "criminalProceeding"
+                },
+                {
+                  "var": "admission"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "60",
+      "provision_key": "v3:520197af7e405ec1d961221a752714d530ef0e3e1bb8e86332f07d7e236cf403",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b650dec7896a483dbd62e2f6c592d78d1014f2fe155599009bef71473d7b466",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 60 Exception: evidence relevant for a non ‑ hearsay purpose / subsection (1)"
+    },
+    {
+      "id": "evidence_part_competency_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This Part does not enable proof of an asserted fact if the maker was incompetent under 13(1) when making the representation. Subsection (2) excludes contemporaneous listed personal-state representations.",
+      "boolean_inputs": [
+        "incompetentUnder13AtRepresentation",
+        "contemporaneousListedPersonalState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incompetentUnder13AtRepresentation"
+          },
+          {
+            "not": {
+              "var": "contemporaneousListedPersonalState"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "61",
+      "provision_key": "v3:26bc95f3a69f047ad2969d7c6634bdcb7f82a56b7f9a1b47776e532886a3dc44",
+      "extractor_version": 5,
+      "excerpt_sha256": "929f403fd681a3f04a351ae8fab5e136baddf881123c5a2761e8e57b6d39a9a1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 61 Exceptions to the hearsay rule dependent on competency / subsection (1)"
+    },
+    {
+      "id": "evidence_competency_presumed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Competence at the time of the representation is presumed unless the contrary is proved.",
+      "boolean_inputs": [
+        "contraryProved"
+      ],
+      "formula": {
+        "not": {
+          "var": "contraryProved"
+        }
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "61",
+      "provision_key": "v3:26bc95f3a69f047ad2969d7c6634bdcb7f82a56b7f9a1b47776e532886a3dc44",
+      "extractor_version": 5,
+      "excerpt_sha256": "929f403fd681a3f04a351ae8fab5e136baddf881123c5a2761e8e57b6d39a9a1",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 61 Exceptions to the hearsay rule dependent on competency / subsection (3)"
+    },
+    {
+      "id": "evidence_first_hand_personal_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Personal knowledge is based, or reasonably supposed to be based, on perception other than another person’s previous representation about the fact.",
+      "boolean_inputs": [
+        "knowledgeFromPerceptionOtherThanAnotherRepresentation"
+      ],
+      "formula": {
+        "var": "knowledgeFromPerceptionOtherThanAnotherRepresentation"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "62",
+      "provision_key": "v3:4dcc2115e30f525e8d844a6ce88aa704a678d6cb6919d9472222d6662104988c",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bb85740ef65297e12c4a0e052853df381a994a620d2b62840a2cd952dfd20ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 62 Restriction to “first ‑ hand” hearsay / subsection (2)"
+    },
+    {
+      "id": "evidence_66a_personal_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For section 66A, personal knowledge includes the person’s listed personal state at the time of the representation.",
+      "boolean_inputs": [
+        "listedPersonalState",
+        "atTimeOfRepresentation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedPersonalState"
+          },
+          {
+            "var": "atTimeOfRepresentation"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "62",
+      "provision_key": "v3:4dcc2115e30f525e8d844a6ce88aa704a678d6cb6919d9472222d6662104988c",
+      "extractor_version": 5,
+      "excerpt_sha256": "6bb85740ef65297e12c4a0e052853df381a994a620d2b62840a2cd952dfd20ac",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 62 Restriction to “first ‑ hand” hearsay / subsection (3)"
     }
   ]
 }

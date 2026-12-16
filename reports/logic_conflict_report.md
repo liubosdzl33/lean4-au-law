@@ -1,9 +1,21 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the Evidence Act relevance review
+**Prepared:** 16 December 2026, after the hearsay review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Hearsay
+
+The [model](../docs/EVIDENCE_HEARSAY.md) separates the asserted-fact rule,
+non-hearsay purpose exception, competency restriction and first-hand
+knowledge. It checks that the criminal-admission carveout and competency
+restriction can remain relevant after a non-hearsay purpose is established.
+
+The [local comparisons](evidence_hearsay_bindings.json) found 1/8, 1/8,
+1/4 and 6/16 differences under recorded assumptions. The first attempt at
+section 59 failed before model invocation. No statutory contradiction was
+established by these checks.
 
 ## Evidence relevance
 
@@ -139,7 +151,7 @@ and 6/12 differences under their stated bindings.
 
 ## Current check
 
-The ledger contains 2,166 source-bound records across 539 title-section
+The ledger contains 2,172 source-bound records across 543 title-section
 pairs. The current build and axiom audit are recorded in the
 [ten-source evidence](ten_source_evidence.json). The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.

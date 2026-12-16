@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "evidence-hearsay-59",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:dc14b952bac5b4a551c34acf12fd10841080e766bfef9cd6b505dfbae209f356",
+      "focus": "1",
+      "task": "When does the hearsay rule apply, including the document exception?"
+    },
+    {
+      "name": "evidence-purpose-60",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:520197af7e405ec1d961221a752714d530ef0e3e1bb8e86332f07d7e236cf403",
+      "focus": "1",
+      "task": "When does the non-hearsay purpose exception apply?"
+    },
+    {
+      "name": "evidence-competency-61",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:26bc95f3a69f047ad2969d7c6634bdcb7f82a56b7f9a1b47776e532886a3dc44",
+      "focus": "1",
+      "task": "When does this Part fail to enable use because of incompetence?"
+    },
+    {
+      "name": "evidence-knowledge-62",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:4dcc2115e30f525e8d844a6ce88aa704a678d6cb6919d9472222d6662104988c",
+      "focus": "2",
+      "task": "When does a person have personal knowledge of the asserted fact?"
+    }
+  ]
+}

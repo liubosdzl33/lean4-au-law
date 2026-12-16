@@ -1,5 +1,10 @@
 # Australia-wide legislation campaign
 
+The [hearsay increment](EVIDENCE_HEARSAY.md) adds six source-bound rules
+across Evidence Act sections 59–62. The ledger has 2,172 records across
+543 title-section pairs. The pinned-source audit matches 544 headings, with
+21,057 unmatched. National coverage remains incomplete.
+
 The [Evidence Act relevance increment](EVIDENCE_RELEVANCE.md) adds six
 source-bound rules across sections 55–58. The ledger has 2,166 records across
 539 title-section pairs. The pinned-source audit matches 540 headings, with

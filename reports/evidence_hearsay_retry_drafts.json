@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T12:41:38.230226+00:00",
+  "jobs_sha256": "9a0e2880e8b99dadf5921453fbc334552182ab1ea4ccd459da67ae386bc538bd",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "evidence-hearsay-59-full",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6152496d1301041599cf78259d4c864e04bfe1400812e06531f95f4f06c198ec"
+    }
+  ]
+}

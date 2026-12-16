@@ -1,0 +1,68 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "60",
+  "provision_key": "v3:520197af7e405ec1d961221a752714d530ef0e3e1bb8e86332f07d7e236cf403",
+  "provision_sha256": "9b650dec7896a483dbd62e2f6c592d78d1014f2fe155599009bef71473d7b466",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "60": {
+      "start": 0,
+      "end": 770,
+      "sha256": "9b650dec7896a483dbd62e2f6c592d78d1014f2fe155599009bef71473d7b466"
+    },
+    "60(1)": {
+      "start": 60,
+      "end": 228,
+      "sha256": "9fcdc9000267e6ea966943ade2fbcb4550f95eae350f3adac96ba296f31bfff3"
+    },
+    "60(2)": {
+      "start": 229,
+      "end": 393,
+      "sha256": "e82ef9be3fc09dac3b5806e9e025c1aaeb7e37aa0f6001b09f41d524185acf3d"
+    },
+    "60(3)": {
+      "start": 528,
+      "end": 622,
+      "sha256": "45d8841d6c7367e5d020444f194fcaf1a5515f084995976e56ea012b856fe97a"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_nonhearsay_purpose_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "admittedForOtherRelevantPurpose",
+        "criminalProceeding",
+        "admission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "admittedForOtherRelevantPurpose"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "criminalProceeding"
+                },
+                {
+                  "var": "admission"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Section 60 disapplies the rule for a representation admitted for another relevant purpose, except for an admission in a criminal proceeding. Personal knowledge is not required by section 60.",
+      "passage_ids": [
+        "60(1)",
+        "60(2)",
+        "60(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/evidence_hearsay_drafts.json",
+      "sha256": "99556f83a1c0d1f48f7da804330d91ff772402153544d3465b65bc854b3d0cb2",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "evidence-hearsay-59",
+          "status": "failed",
+          "attempts": [],
+          "unmeasured": true
+        },
+        {
+          "name": "evidence-purpose-60",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1215.17,
+                "prompt_sha256": "c99fe61c27bf2b6ebb23dd3abb9d6eaf1483a528ec0f302144fb6dffb45261bb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 319,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 103,
+                "load_duration_ns": 131639549
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "evidence-competency-61",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1467.43,
+                "prompt_sha256": "c006ea94b73ed90a10a627cb3a47fc480961139c3a4eafdd4a387dd11367954f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 335,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 127,
+                "load_duration_ns": 137738434
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "evidence-knowledge-62",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2020.79,
+                "prompt_sha256": "8e357e8390d228d0dd9f9ec031a82e5673ee655ffeb69d5770f9035e1c98acc0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 344,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 185,
+                "load_duration_ns": 131900887
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/evidence_hearsay_retry_drafts.json",
+      "sha256": "176c0100a169702afadddf9f10d60f1190d7666691e38459e0f52e59a230d900",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "evidence-hearsay-59-full",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5096.54,
+                "prompt_sha256": "332410945c48d2df7447d373b2ce5a1779a2b29af8835ad05ba7cde80a506a38",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 817,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 407,
+                "load_duration_ns": 128779217
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3987.51,
+                "prompt_sha256": "8ffc674c8e8602ff0eab6748e11d5f8066f30dbb84e92bc76d0769820efb69c5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1195,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 353,
+                "load_duration_ns": 148081259
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 5,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 3010,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 1175,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 13787.44,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 1,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

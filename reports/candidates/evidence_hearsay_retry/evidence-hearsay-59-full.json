@@ -1,0 +1,214 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:41:38.214334+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "59",
+  "provision_key": "v3:dc14b952bac5b4a551c34acf12fd10841080e766bfef9cd6b505dfbae209f356",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 59 The hearsay rule—exclusion of hearsay evidence",
+  "extractor_version": 5,
+  "provision_sha256": "7d0aaa264ea447f2daeb6d29ebf8e53a851d83601106e611fa1a276000ed0916",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2201,
+    "sha256": "7d0aaa264ea447f2daeb6d29ebf8e53a851d83601106e611fa1a276000ed0916"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the hearsay rule apply, including the document exception?",
+  "usage": {
+    "elapsed_ms": 3987.51,
+    "prompt_sha256": "8ffc674c8e8602ff0eab6748e11d5f8066f30dbb84e92bc76d0769820efb69c5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1195,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 353,
+    "load_duration_ns": 148081259
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5096.54,
+        "prompt_sha256": "332410945c48d2df7447d373b2ce5a1779a2b29af8835ad05ba7cde80a506a38",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 817,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 407,
+        "load_duration_ns": 128779217
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3987.51,
+        "prompt_sha256": "8ffc674c8e8602ff0eab6748e11d5f8066f30dbb84e92bc76d0769820efb69c5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1195,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 353,
+        "load_duration_ns": 148081259
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "hearsay_rule_applies",
+    "meaning": "true means the representation is not admissible to prove the existence of an asserted fact",
+    "inputs": [
+      "representation_made",
+      "intended_to_assert",
+      "not_exception",
+      "not_certificate_or_document",
+      "not_civil_unavailable",
+      "not_civil_available",
+      "not_criminal_unavailable",
+      "not_criminal_available"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representation_made",
+          "value": true
+        },
+        {
+          "input": "intended_to_assert",
+          "value": true
+        },
+        {
+          "input": "not_exception",
+          "value": true
+        },
+        {
+          "input": "not_certificate_or_document",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "representation_made",
+          "value": true
+        },
+        {
+          "input": "intended_to_assert",
+          "value": true
+        },
+        {
+          "input": "not_exception",
+          "value": true
+        },
+        {
+          "input": "not_civil_unavailable",
+          "value": true
+        },
+        {
+          "input": "not_civil_available",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "representation_made",
+          "value": true
+        },
+        {
+          "input": "intended_to_assert",
+          "value": true
+        },
+        {
+          "input": "not_exception",
+          "value": true
+        },
+        {
+          "input": "not_criminal_unavailable",
+          "value": true
+        },
+        {
+          "input": "not_criminal_available",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of the regulations under which a certificate or document may have evidentiary effect",
+      "does not model the exact nature of the asserted fact",
+      "does not model the court's discretion under subsection (2A)",
+      "does not model the interaction between the hearsay rule and other exceptions"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "representation_made"
+          },
+          {
+            "var": "intended_to_assert"
+          },
+          {
+            "var": "not_exception"
+          },
+          {
+            "var": "not_certificate_or_document"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "representation_made"
+          },
+          {
+            "var": "intended_to_assert"
+          },
+          {
+            "var": "not_exception"
+          },
+          {
+            "var": "not_civil_unavailable"
+          },
+          {
+            "var": "not_civil_available"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "representation_made"
+          },
+          {
+            "var": "intended_to_assert"
+          },
+          {
+            "var": "not_exception"
+          },
+          {
+            "var": "not_criminal_unavailable"
+          },
+          {
+            "var": "not_criminal_available"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 49,
+    "sha256": "93b3eb46b27e2a8c6c0b391ff74b9f4a224200cb5882f1218b633cd8fc1004ba"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 23,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,242 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/evidence_hearsay_retry/evidence-hearsay-59-full.json",
+      "candidate_sha256": "6152496d1301041599cf78259d4c864e04bfe1400812e06531f95f4f06c198ec",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:dc14b952bac5b4a551c34acf12fd10841080e766bfef9cd6b505dfbae209f356",
+      "reviewed_rule": "evidence_hearsay_rule_applies",
+      "reviewed_formula_sha256": "21da439aed7f78aacb926ad3e125be7e528578452880912f598ae88d18efb62c",
+      "assumptions": "Proof of the asserted fact is the purpose. Intended means reasonably supposed intended assertion. No other Part 3.2 exception applies. The document flag means the specified regulatory evidentiary effect, not any document. The draft includes branches for other exceptions.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "previous": true,
+            "intended": true,
+            "regulatoryEffect": true
+          },
+          "candidate_inputs": {
+            "representation_made": true,
+            "intended_to_assert": true,
+            "not_exception": true,
+            "not_certificate_or_document": false,
+            "not_civil_unavailable": true,
+            "not_civil_available": true,
+            "not_criminal_unavailable": true,
+            "not_criminal_available": true
+          },
+          "reviewed_inputs": {
+            "previousRepresentation": true,
+            "toProveFact": true,
+            "reasonablySupposedIntendedAssertion": true,
+            "regulatoryDocumentEffect": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/evidence_hearsay/evidence-purpose-60.json",
+      "candidate_sha256": "8f6e4a68d467e90a8b8cbae3bf0414be4529e6ab929c724c9cecf18d8eb3a289",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:520197af7e405ec1d961221a752714d530ef0e3e1bb8e86332f07d7e236cf403",
+      "reviewed_rule": "evidence_nonhearsay_purpose_exception",
+      "reviewed_formula_sha256": "fbcf19f1a8f76e4e1ed772e30db3b5412031ac9f0e8432a16a5ce315d8b894fd",
+      "assumptions": "The purpose flag means the evidence was admitted because it is relevant for another purpose. Section 60 excludes admissions in criminal proceedings.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "purpose": true,
+            "criminal": true,
+            "admission": true
+          },
+          "candidate_inputs": {
+            "purpose_is_non_hearsay": true
+          },
+          "reviewed_inputs": {
+            "admittedForOtherRelevantPurpose": true,
+            "criminalProceeding": true,
+            "admission": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/evidence_hearsay/evidence-competency-61.json",
+      "candidate_sha256": "9dedfdbfe12bba595b48c664d3a3eb9ba39c8fa732236f2a306b4395b5098abf",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:26bc95f3a69f047ad2969d7c6634bdcb7f82a56b7f9a1b47776e532886a3dc44",
+      "reviewed_rule": "evidence_part_competency_restriction",
+      "reviewed_formula_sha256": "16ed2e3fe69627c8a1ead9bf9eb63205c61fe60b70f9407f5462f7170f1035b7",
+      "assumptions": "Incompetence is under section 13(1) at the time of representation. Contemporary means a contemporaneous representation about the maker’s listed personal state.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "incompetent": true,
+            "contemporary": true
+          },
+          "candidate_inputs": {
+            "person_incompetent": true
+          },
+          "reviewed_inputs": {
+            "incompetentUnder13AtRepresentation": true,
+            "contemporaneousListedPersonalState": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/evidence_hearsay/evidence-knowledge-62.json",
+      "candidate_sha256": "bd9950f8b5f5b5ed84442594313eda102c6919160a09fbc760eea92161d98fce",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:4dcc2115e30f525e8d844a6ce88aa704a678d6cb6919d9472222d6662104988c",
+      "reviewed_rule": "evidence_first_hand_personal_knowledge",
+      "reviewed_formula_sha256": "4c09061fa02e16f11ec086557f969f3668f17396cf1eb8da9de0c0b1387d330d",
+      "assumptions": "The flags describe alternative bases for knowledge. Previous means the basis is another person’s previous representation about the fact. Perceived means otherwise perceived. Reasonable supposition of the basis is included.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "saw": false,
+            "heard": false,
+            "otherwise": true,
+            "previous": false
+          },
+          "candidate_inputs": {
+            "saw_fact": false,
+            "heard_fact": false,
+            "perceived_fact": true,
+            "not_previous_representation": true
+          },
+          "reviewed_inputs": {
+            "knowledgeFromPerceptionOtherThanAnotherRepresentation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": false,
+            "heard": true,
+            "otherwise": false,
+            "previous": false
+          },
+          "candidate_inputs": {
+            "saw_fact": false,
+            "heard_fact": true,
+            "perceived_fact": false,
+            "not_previous_representation": true
+          },
+          "reviewed_inputs": {
+            "knowledgeFromPerceptionOtherThanAnotherRepresentation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": false,
+            "heard": true,
+            "otherwise": true,
+            "previous": false
+          },
+          "candidate_inputs": {
+            "saw_fact": false,
+            "heard_fact": true,
+            "perceived_fact": true,
+            "not_previous_representation": true
+          },
+          "reviewed_inputs": {
+            "knowledgeFromPerceptionOtherThanAnotherRepresentation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": true,
+            "heard": false,
+            "otherwise": false,
+            "previous": false
+          },
+          "candidate_inputs": {
+            "saw_fact": true,
+            "heard_fact": false,
+            "perceived_fact": false,
+            "not_previous_representation": true
+          },
+          "reviewed_inputs": {
+            "knowledgeFromPerceptionOtherThanAnotherRepresentation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": true,
+            "heard": false,
+            "otherwise": true,
+            "previous": false
+          },
+          "candidate_inputs": {
+            "saw_fact": true,
+            "heard_fact": false,
+            "perceived_fact": true,
+            "not_previous_representation": true
+          },
+          "reviewed_inputs": {
+            "knowledgeFromPerceptionOtherThanAnotherRepresentation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "saw": true,
+            "heard": true,
+            "otherwise": false,
+            "previous": false
+          },
+          "candidate_inputs": {
+            "saw_fact": true,
+            "heard_fact": true,
+            "perceived_fact": false,
+            "not_previous_representation": true
+          },
+          "reviewed_inputs": {
+            "knowledgeFromPerceptionOtherThanAnotherRepresentation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "8972d5a9fc81942696011daae6cee117599feb99f56b2e413253a1ebb39afddd"
+}

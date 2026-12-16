@@ -4534,6 +4534,117 @@ theorem evidence_document_inference_permission_depends_on_documentOrThing :
 theorem evidence_document_inference_permission_rejecting_assignment :
     evidence_document_inference_permission false false = false := rfl
 
+/- Reviewed on 2026-12-16. The rule excludes proof of an intended asserted fact by a previous representation. Subsection (3) disapplies it to the extent of the specified regulatory evidentiary effect.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 59 The hearsay rule—exclusion of hearsay evidence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 7d0aaa264ea447f2daeb6d29ebf8e53a851d83601106e611fa1a276000ed0916. -/
+def evidence_hearsay_rule_applies (previousRepresentation toProveFact reasonablySupposedIntendedAssertion regulatoryDocumentEffect : Bool) : Bool :=
+  (previousRepresentation && toProveFact && reasonablySupposedIntendedAssertion && (!regulatoryDocumentEffect))
+theorem evidence_hearsay_rule_applies_satisfying_assignment :
+    evidence_hearsay_rule_applies true true true false = true := rfl
+theorem evidence_hearsay_rule_applies_depends_on_previousRepresentation :
+    (evidence_hearsay_rule_applies false true true false = false) ∧
+      evidence_hearsay_rule_applies true true true false = true := by constructor <;> rfl
+theorem evidence_hearsay_rule_applies_depends_on_toProveFact :
+    (evidence_hearsay_rule_applies true false true false = false) ∧
+      evidence_hearsay_rule_applies true true true false = true := by constructor <;> rfl
+theorem evidence_hearsay_rule_applies_depends_on_reasonablySupposedIntendedAssertion :
+    (evidence_hearsay_rule_applies true true false false = false) ∧
+      evidence_hearsay_rule_applies true true true false = true := by constructor <;> rfl
+theorem evidence_hearsay_rule_applies_depends_on_regulatoryDocumentEffect :
+    (evidence_hearsay_rule_applies true true true false = true) ∧
+      evidence_hearsay_rule_applies true true true true = false := by constructor <;> rfl
+theorem evidence_hearsay_rule_applies_rejecting_assignment :
+    evidence_hearsay_rule_applies false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 60 disapplies the rule for a representation admitted for another relevant purpose, except for an admission in a criminal proceeding. Personal knowledge is not required by section 60.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 60 Exception: evidence relevant for a non ‑ hearsay purpose / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 9b650dec7896a483dbd62e2f6c592d78d1014f2fe155599009bef71473d7b466. -/
+def evidence_nonhearsay_purpose_exception (admittedForOtherRelevantPurpose criminalProceeding admission : Bool) : Bool :=
+  (admittedForOtherRelevantPurpose && (!(criminalProceeding && admission)))
+theorem evidence_nonhearsay_purpose_exception_satisfying_assignment :
+    evidence_nonhearsay_purpose_exception true false false = true := rfl
+theorem evidence_nonhearsay_purpose_exception_depends_on_admittedForOtherRelevantPurpose :
+    (evidence_nonhearsay_purpose_exception false false false = false) ∧
+      evidence_nonhearsay_purpose_exception true false false = true := by constructor <;> rfl
+theorem evidence_nonhearsay_purpose_exception_depends_on_criminalProceeding :
+    (evidence_nonhearsay_purpose_exception true false true = true) ∧
+      evidence_nonhearsay_purpose_exception true true true = false := by constructor <;> rfl
+theorem evidence_nonhearsay_purpose_exception_depends_on_admission :
+    (evidence_nonhearsay_purpose_exception true true false = true) ∧
+      evidence_nonhearsay_purpose_exception true true true = false := by constructor <;> rfl
+theorem evidence_nonhearsay_purpose_exception_rejecting_assignment :
+    evidence_nonhearsay_purpose_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-16. This Part does not enable proof of an asserted fact if the maker was incompetent under 13(1) when making the representation. Subsection (2) excludes contemporaneous listed personal-state representations.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 61 Exceptions to the hearsay rule dependent on competency / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 929f403fd681a3f04a351ae8fab5e136baddf881123c5a2761e8e57b6d39a9a1. -/
+def evidence_part_competency_restriction (incompetentUnder13AtRepresentation contemporaneousListedPersonalState : Bool) : Bool :=
+  (incompetentUnder13AtRepresentation && (!contemporaneousListedPersonalState))
+theorem evidence_part_competency_restriction_satisfying_assignment :
+    evidence_part_competency_restriction true false = true := rfl
+theorem evidence_part_competency_restriction_depends_on_incompetentUnder13AtRepresentation :
+    (evidence_part_competency_restriction false false = false) ∧
+      evidence_part_competency_restriction true false = true := by constructor <;> rfl
+theorem evidence_part_competency_restriction_depends_on_contemporaneousListedPersonalState :
+    (evidence_part_competency_restriction true false = true) ∧
+      evidence_part_competency_restriction true true = false := by constructor <;> rfl
+theorem evidence_part_competency_restriction_rejecting_assignment :
+    evidence_part_competency_restriction false false = false := rfl
+
+/- Reviewed on 2026-12-16. Competence at the time of the representation is presumed unless the contrary is proved.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 1 — The hearsay rule / section 61 Exceptions to the hearsay rule dependent on competency / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 929f403fd681a3f04a351ae8fab5e136baddf881123c5a2761e8e57b6d39a9a1. -/
+def evidence_competency_presumed (contraryProved : Bool) : Bool :=
+  (!contraryProved)
+theorem evidence_competency_presumed_satisfying_assignment :
+    evidence_competency_presumed false = true := rfl
+theorem evidence_competency_presumed_depends_on_contraryProved :
+    (evidence_competency_presumed false = true) ∧
+      evidence_competency_presumed true = false := by constructor <;> rfl
+theorem evidence_competency_presumed_rejecting_assignment :
+    evidence_competency_presumed true = false := rfl
+
+/- Reviewed on 2026-12-16. Personal knowledge is based, or reasonably supposed to be based, on perception other than another person’s previous representation about the fact.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 62 Restriction to “first ‑ hand” hearsay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6bb85740ef65297e12c4a0e052853df381a994a620d2b62840a2cd952dfd20ac. -/
+def evidence_first_hand_personal_knowledge (knowledgeFromPerceptionOtherThanAnotherRepresentation : Bool) : Bool :=
+  knowledgeFromPerceptionOtherThanAnotherRepresentation
+theorem evidence_first_hand_personal_knowledge_satisfying_assignment :
+    evidence_first_hand_personal_knowledge true = true := rfl
+theorem evidence_first_hand_personal_knowledge_depends_on_knowledgeFromPerceptionOtherThanAnotherRepresentation :
+    (evidence_first_hand_personal_knowledge false = false) ∧
+      evidence_first_hand_personal_knowledge true = true := by constructor <;> rfl
+theorem evidence_first_hand_personal_knowledge_rejecting_assignment :
+    evidence_first_hand_personal_knowledge false = false := rfl
+
+/- Reviewed on 2026-12-16. For section 66A, personal knowledge includes the person’s listed personal state at the time of the representation.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 62 Restriction to “first ‑ hand” hearsay / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6bb85740ef65297e12c4a0e052853df381a994a620d2b62840a2cd952dfd20ac. -/
+def evidence_66a_personal_knowledge (listedPersonalState atTimeOfRepresentation : Bool) : Bool :=
+  (listedPersonalState && atTimeOfRepresentation)
+theorem evidence_66a_personal_knowledge_satisfying_assignment :
+    evidence_66a_personal_knowledge true true = true := rfl
+theorem evidence_66a_personal_knowledge_depends_on_listedPersonalState :
+    (evidence_66a_personal_knowledge false true = false) ∧
+      evidence_66a_personal_knowledge true true = true := by constructor <;> rfl
+theorem evidence_66a_personal_knowledge_depends_on_atTimeOfRepresentation :
+    (evidence_66a_personal_knowledge true false = false) ∧
+      evidence_66a_personal_knowledge true true = true := by constructor <;> rfl
+theorem evidence_66a_personal_knowledge_rejecting_assignment :
+    evidence_66a_personal_knowledge false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -6861,5 +6972,77 @@ theorem evidence_document_inference_permission_input_assignments_are_distinct : 
 theorem evidence_document_inference_permission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem evidence_document_inference_permission_truth_table_true_count : booleanTrueCount evidence_document_inference_permission_truth_table = 1 := by decide
 theorem evidence_document_inference_permission_truth_table_false_count : booleanFalseCount evidence_document_inference_permission_truth_table = 3 := by decide
+
+def evidence_hearsay_rule_applies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [previousRepresentation, toProveFact, reasonablySupposedIntendedAssertion, regulatoryDocumentEffect] =>
+        evidence_hearsay_rule_applies previousRepresentation toProveFact reasonablySupposedIntendedAssertion regulatoryDocumentEffect
+    | _ => false)
+theorem evidence_hearsay_rule_applies_truth_table_row_count : evidence_hearsay_rule_applies_truth_table.length = 16 := by simp [evidence_hearsay_rule_applies_truth_table, booleanAssignments_length]
+theorem evidence_hearsay_rule_applies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_hearsay_rule_applies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_hearsay_rule_applies_truth_table_true_count : booleanTrueCount evidence_hearsay_rule_applies_truth_table = 1 := by decide
+theorem evidence_hearsay_rule_applies_truth_table_false_count : booleanFalseCount evidence_hearsay_rule_applies_truth_table = 15 := by decide
+
+def evidence_nonhearsay_purpose_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [admittedForOtherRelevantPurpose, criminalProceeding, admission] =>
+        evidence_nonhearsay_purpose_exception admittedForOtherRelevantPurpose criminalProceeding admission
+    | _ => false)
+theorem evidence_nonhearsay_purpose_exception_truth_table_row_count : evidence_nonhearsay_purpose_exception_truth_table.length = 8 := by simp [evidence_nonhearsay_purpose_exception_truth_table, booleanAssignments_length]
+theorem evidence_nonhearsay_purpose_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_nonhearsay_purpose_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_nonhearsay_purpose_exception_truth_table_true_count : booleanTrueCount evidence_nonhearsay_purpose_exception_truth_table = 3 := by decide
+theorem evidence_nonhearsay_purpose_exception_truth_table_false_count : booleanFalseCount evidence_nonhearsay_purpose_exception_truth_table = 5 := by decide
+
+def evidence_part_competency_restriction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [incompetentUnder13AtRepresentation, contemporaneousListedPersonalState] =>
+        evidence_part_competency_restriction incompetentUnder13AtRepresentation contemporaneousListedPersonalState
+    | _ => false)
+theorem evidence_part_competency_restriction_truth_table_row_count : evidence_part_competency_restriction_truth_table.length = 4 := by simp [evidence_part_competency_restriction_truth_table, booleanAssignments_length]
+theorem evidence_part_competency_restriction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_part_competency_restriction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_part_competency_restriction_truth_table_true_count : booleanTrueCount evidence_part_competency_restriction_truth_table = 1 := by decide
+theorem evidence_part_competency_restriction_truth_table_false_count : booleanFalseCount evidence_part_competency_restriction_truth_table = 3 := by decide
+
+def evidence_competency_presumed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contraryProved] =>
+        evidence_competency_presumed contraryProved
+    | _ => false)
+theorem evidence_competency_presumed_truth_table_row_count : evidence_competency_presumed_truth_table.length = 2 := by simp [evidence_competency_presumed_truth_table, booleanAssignments_length]
+theorem evidence_competency_presumed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_competency_presumed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_competency_presumed_truth_table_true_count : booleanTrueCount evidence_competency_presumed_truth_table = 1 := by decide
+theorem evidence_competency_presumed_truth_table_false_count : booleanFalseCount evidence_competency_presumed_truth_table = 1 := by decide
+
+def evidence_first_hand_personal_knowledge_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [knowledgeFromPerceptionOtherThanAnotherRepresentation] =>
+        evidence_first_hand_personal_knowledge knowledgeFromPerceptionOtherThanAnotherRepresentation
+    | _ => false)
+theorem evidence_first_hand_personal_knowledge_truth_table_row_count : evidence_first_hand_personal_knowledge_truth_table.length = 2 := by simp [evidence_first_hand_personal_knowledge_truth_table, booleanAssignments_length]
+theorem evidence_first_hand_personal_knowledge_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_first_hand_personal_knowledge_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_first_hand_personal_knowledge_truth_table_true_count : booleanTrueCount evidence_first_hand_personal_knowledge_truth_table = 1 := by decide
+theorem evidence_first_hand_personal_knowledge_truth_table_false_count : booleanFalseCount evidence_first_hand_personal_knowledge_truth_table = 1 := by decide
+
+def evidence_66a_personal_knowledge_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedPersonalState, atTimeOfRepresentation] =>
+        evidence_66a_personal_knowledge listedPersonalState atTimeOfRepresentation
+    | _ => false)
+theorem evidence_66a_personal_knowledge_truth_table_row_count : evidence_66a_personal_knowledge_truth_table.length = 4 := by simp [evidence_66a_personal_knowledge_truth_table, booleanAssignments_length]
+theorem evidence_66a_personal_knowledge_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_66a_personal_knowledge_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_66a_personal_knowledge_truth_table_true_count : booleanTrueCount evidence_66a_personal_knowledge_truth_table = 1 := by decide
+theorem evidence_66a_personal_knowledge_truth_table_false_count : booleanFalseCount evidence_66a_personal_knowledge_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

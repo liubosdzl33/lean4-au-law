@@ -3,6 +3,9 @@
 The primary repository is [liubosdzl33/lean4-au-law](https://github.com/liubosdzl33/lean4-au-law).
 The Web3Jenks copy is retained for a possible later migration.
 
+The Evidence Act hearsay screens are documented in
+[`docs/EVIDENCE_HEARSAY.md`](docs/EVIDENCE_HEARSAY.md).
+
 Evidence Act relevance and provisional admissibility are documented in
 [`docs/EVIDENCE_RELEVANCE.md`](docs/EVIDENCE_RELEVANCE.md).
 

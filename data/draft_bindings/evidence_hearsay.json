@@ -1,0 +1,143 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/evidence_hearsay_retry/evidence-hearsay-59-full.json",
+      "reviewed_rule": "evidence_hearsay_rule_applies",
+      "variables": [
+        "previous",
+        "intended",
+        "regulatoryEffect"
+      ],
+      "candidate_bindings": {
+        "representation_made": {
+          "var": "previous"
+        },
+        "intended_to_assert": {
+          "var": "intended"
+        },
+        "not_exception": true,
+        "not_certificate_or_document": {
+          "not": {
+            "var": "regulatoryEffect"
+          }
+        },
+        "not_civil_unavailable": true,
+        "not_civil_available": true,
+        "not_criminal_unavailable": true,
+        "not_criminal_available": true
+      },
+      "reviewed_bindings": {
+        "previousRepresentation": {
+          "var": "previous"
+        },
+        "toProveFact": true,
+        "reasonablySupposedIntendedAssertion": {
+          "var": "intended"
+        },
+        "regulatoryDocumentEffect": {
+          "var": "regulatoryEffect"
+        }
+      },
+      "assumptions": "Proof of the asserted fact is the purpose. Intended means reasonably supposed intended assertion. No other Part 3.2 exception applies. The document flag means the specified regulatory evidentiary effect, not any document. The draft includes branches for other exceptions."
+    },
+    {
+      "candidate": "reports/candidates/evidence_hearsay/evidence-purpose-60.json",
+      "reviewed_rule": "evidence_nonhearsay_purpose_exception",
+      "variables": [
+        "purpose",
+        "criminal",
+        "admission"
+      ],
+      "candidate_bindings": {
+        "purpose_is_non_hearsay": {
+          "var": "purpose"
+        }
+      },
+      "reviewed_bindings": {
+        "admittedForOtherRelevantPurpose": {
+          "var": "purpose"
+        },
+        "criminalProceeding": {
+          "var": "criminal"
+        },
+        "admission": {
+          "var": "admission"
+        }
+      },
+      "assumptions": "The purpose flag means the evidence was admitted because it is relevant for another purpose. Section 60 excludes admissions in criminal proceedings."
+    },
+    {
+      "candidate": "reports/candidates/evidence_hearsay/evidence-competency-61.json",
+      "reviewed_rule": "evidence_part_competency_restriction",
+      "variables": [
+        "incompetent",
+        "contemporary"
+      ],
+      "candidate_bindings": {
+        "person_incompetent": {
+          "var": "incompetent"
+        }
+      },
+      "reviewed_bindings": {
+        "incompetentUnder13AtRepresentation": {
+          "var": "incompetent"
+        },
+        "contemporaneousListedPersonalState": {
+          "var": "contemporary"
+        }
+      },
+      "assumptions": "Incompetence is under section 13(1) at the time of representation. Contemporary means a contemporaneous representation about the maker\u2019s listed personal state."
+    },
+    {
+      "candidate": "reports/candidates/evidence_hearsay/evidence-knowledge-62.json",
+      "reviewed_rule": "evidence_first_hand_personal_knowledge",
+      "variables": [
+        "saw",
+        "heard",
+        "otherwise",
+        "previous"
+      ],
+      "candidate_bindings": {
+        "saw_fact": {
+          "var": "saw"
+        },
+        "heard_fact": {
+          "var": "heard"
+        },
+        "perceived_fact": {
+          "var": "otherwise"
+        },
+        "not_previous_representation": {
+          "not": {
+            "var": "previous"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "knowledgeFromPerceptionOtherThanAnotherRepresentation": {
+          "and": [
+            {
+              "or": [
+                {
+                  "var": "saw"
+                },
+                {
+                  "var": "heard"
+                },
+                {
+                  "var": "otherwise"
+                }
+              ]
+            },
+            {
+              "not": {
+                "var": "previous"
+              }
+            }
+          ]
+        }
+      },
+      "assumptions": "The flags describe alternative bases for knowledge. Previous means the basis is another person\u2019s previous representation about the fact. Perceived means otherwise perceived. Reasonable supposition of the basis is included."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "evidence-hearsay-59-full",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:dc14b952bac5b4a551c34acf12fd10841080e766bfef9cd6b505dfbae209f356",
+      "focus": "",
+      "task": "When does the hearsay rule apply, including the document exception?"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "updated_at_utc": "2026-12-16T12:39:37.399590+00:00",
+  "jobs_sha256": "9e25ffa4c66f2aa59774799053aee1a08255df61899c18bbbfd0ba766e63d659",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "evidence-hearsay-59",
+      "status": "failed",
+      "error": "draft generation failed: lean-au-law/tools/propose_boolean_rule.py\", line 367, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 300, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 104, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 71, in focused_span\n    raise ValueError(f\"subsection {focus} is not unique\")\nValueError: subsection 1 is not unique\n"
+    },
+    {
+      "name": "evidence-purpose-60",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8f6e4a68d467e90a8b8cbae3bf0414be4529e6ab929c724c9cecf18d8eb3a289"
+    },
+    {
+      "name": "evidence-competency-61",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9dedfdbfe12bba595b48c664d3a3eb9ba39c8fa732236f2a306b4395b5098abf"
+    },
+    {
+      "name": "evidence-knowledge-62",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bd9950f8b5f5b5ed84442594313eda102c6919160a09fbc760eea92161d98fce"
+    }
+  ]
+}

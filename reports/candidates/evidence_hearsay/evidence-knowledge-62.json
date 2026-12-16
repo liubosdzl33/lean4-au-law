@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:39:37.387147+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "62",
+  "provision_key": "v3:4dcc2115e30f525e8d844a6ce88aa704a678d6cb6919d9472222d6662104988c",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 2 — First ‑ hand hearsay / section 62 Restriction to “first ‑ hand” hearsay",
+  "extractor_version": 5,
+  "provision_sha256": "6bb85740ef65297e12c4a0e052853df381a994a620d2b62840a2cd952dfd20ac",
+  "focus": "2",
+  "focus_span": {
+    "start": 252,
+    "end": 542,
+    "sha256": "b8e32ddfaf0de87c0ab1dcb5eac232213f9262161ee34ec5e97429d8aeb721f3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a person have personal knowledge of the asserted fact?",
+  "usage": {
+    "elapsed_ms": 2020.79,
+    "prompt_sha256": "8e357e8390d228d0dd9f9ec031a82e5673ee655ffeb69d5770f9035e1c98acc0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 344,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 131900887
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2020.79,
+        "prompt_sha256": "8e357e8390d228d0dd9f9ec031a82e5673ee655ffeb69d5770f9035e1c98acc0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 344,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 131900887
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "has_personal_knowledge",
+    "meaning": "true means the person's knowledge of the fact was based on perception, not a previous representation",
+    "inputs": [
+      "saw_fact",
+      "heard_fact",
+      "perceived_fact",
+      "not_previous_representation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "saw_fact",
+          "value": true
+        },
+        {
+          "input": "heard_fact",
+          "value": true
+        },
+        {
+          "input": "perceived_fact",
+          "value": true
+        },
+        {
+          "input": "not_previous_representation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the reasonableness of supposition",
+      "does not model the nature of the asserted fact",
+      "does not model the context of perception"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "saw_fact"
+      },
+      {
+        "var": "heard_fact"
+      },
+      {
+        "var": "perceived_fact"
+      },
+      {
+        "var": "not_previous_representation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 252,
+    "end": 541,
+    "sha256": "0c6fce35ed19859ce218b2c814f1976de5561757fd6cfdb9e8113dc92c445551"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

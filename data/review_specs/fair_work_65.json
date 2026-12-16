@@ -1,0 +1,266 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "65",
+  "provision_key": "v3:811387f87723182646fbcaa00c21bbb34f4e6c2689cc146ce220e0b48df44fba",
+  "provision_sha256": "825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "65(1)": {
+      "start": 98,
+      "end": 551,
+      "sha256": "0b406d7d97217fb2b2682b437e627e507fd2d90985896e2922472f45dd516665"
+    },
+    "65(1A)": {
+      "start": 552,
+      "end": 1177,
+      "sha256": "b0fc21dc7b39dbfeb7709c8a440b4f9a7343163b91168c8b2066094a68f83df8"
+    },
+    "65(1B)": {
+      "start": 1178,
+      "end": 1494,
+      "sha256": "942abb35e97e583babf2eccd2129e1ad2dc0851759d7b6d77ac663c0988737a5"
+    },
+    "65(2)": {
+      "start": 1495,
+      "end": 2090,
+      "sha256": "9595bd2a7eade7be74103fdcd262682d3c2ea1808f3a965d38a62ffc666ac8d2"
+    },
+    "65(2A)": {
+      "start": 2091,
+      "end": 2408,
+      "sha256": "9ee138ae320e37a10b64caba555dd4080c36629c0f586e137a4b868983f70c9c"
+    },
+    "65(3)": {
+      "start": 2409,
+      "end": 2553,
+      "sha256": "f7cdfbecd4e9b34284c659f12a38644ad1d55a2c3ddf7d7123ff43d0b1cc5dae"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s65_circumstances",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "pregnant",
+        "parent_or_carer_school_age_or_younger",
+        "carer_under_act",
+        "disability",
+        "age_at_least_55",
+        "experiencing_family_domestic_violence",
+        "care_for_affected_family_or_household_member"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "pregnant"
+          },
+          {
+            "var": "parent_or_carer_school_age_or_younger"
+          },
+          {
+            "var": "carer_under_act"
+          },
+          {
+            "var": "disability"
+          },
+          {
+            "var": "age_at_least_55"
+          },
+          {
+            "var": "experiencing_family_domestic_violence"
+          },
+          {
+            "var": "care_for_affected_family_or_household_member"
+          }
+        ]
+      },
+      "review_note": "Each listed circumstance is an independent route. The final input includes the family or household relationship and the member’s need arising from violence.",
+      "passage_ids": [
+        "65(1A)"
+      ]
+    },
+    {
+      "id": "fair_work_s65_age_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1A",
+      "value": 55,
+      "unit": "years",
+      "review_note": "The age circumstance begins at 55 years.",
+      "passage_ids": [
+        "65(1A)"
+      ]
+    },
+    {
+      "id": "fair_work_s65_service_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 12,
+      "unit": "months",
+      "review_note": "Both service routes use at least 12 months immediately before the request, with distinct continuity and regularity tests.",
+      "passage_ids": [
+        "65(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s65_general_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "circumstance_applies",
+        "wants_change_because_of_circumstance",
+        "change_relates_to_circumstance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "circumstance_applies"
+          },
+          {
+            "var": "wants_change_because_of_circumstance"
+          },
+          {
+            "var": "change_relates_to_circumstance"
+          }
+        ]
+      },
+      "review_note": "The general request concerns a change related to an applicable circumstance that motivates the employee.",
+      "passage_ids": [
+        "65(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s65_return_part_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "parent_or_responsible_for_child",
+        "returning_from_birth_or_adoption_leave",
+        "part_time_to_assist_child_care"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parent_or_responsible_for_child"
+          },
+          {
+            "var": "returning_from_birth_or_adoption_leave"
+          },
+          {
+            "var": "part_time_to_assist_child_care"
+          }
+        ]
+      },
+      "review_note": "Subsection 1B clarifies the part-time request on return from birth or adoption leave. Subsection 2 and 3 still apply.",
+      "passage_ids": [
+        "65(1B)"
+      ]
+    },
+    {
+      "id": "fair_work_s65_noncasual_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "not_casual",
+        "continuous_service_at_least_12_months_immediately_before"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "not_casual"
+          },
+          {
+            "var": "continuous_service_at_least_12_months_immediately_before"
+          }
+        ]
+      },
+      "review_note": "The non-casual route requires 12 months continuous service immediately before the request.",
+      "passage_ids": [
+        "65(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s65_casual_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "casual",
+        "regular_casual_immediately_before",
+        "sequence_regular_periods_at_least_12_months",
+        "reasonable_expectation_regular_systematic_continuing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "regular_casual_immediately_before"
+          },
+          {
+            "var": "sequence_regular_periods_at_least_12_months"
+          },
+          {
+            "var": "reasonable_expectation_regular_systematic_continuing"
+          }
+        ]
+      },
+      "review_note": "The casual route requires regular casual employment immediately before the request, a sequence spanning at least 12 months, and reasonable expectation of continuing regular and systematic employment.",
+      "passage_ids": [
+        "65(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s65_casual_service_counts",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "employment_changed_under_division_4a",
+        "period_as_regular_casual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employment_changed_under_division_4a"
+          },
+          {
+            "var": "period_as_regular_casual"
+          }
+        ]
+      },
+      "review_note": "For paragraph 2(a), regular casual periods of the employer count as continuous service where employment changed under Division 4A of Part 2-2.",
+      "passage_ids": [
+        "65(2A)"
+      ]
+    },
+    {
+      "id": "fair_work_s65_formal_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "written",
+        "details_change",
+        "details_reasons"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "details_change"
+          },
+          {
+            "var": "details_reasons"
+          }
+        ]
+      },
+      "review_note": "The request must be in writing and specify the change and reasons.",
+      "passage_ids": [
+        "65(3)"
+      ]
+    }
+  ]
+}

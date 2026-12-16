@@ -1,0 +1,47 @@
+{
+  "updated_at_utc": "2026-12-16T07:17:33.201012+00:00",
+  "jobs_sha256": "4fdc09bed3897add710f440f6578702dfd5bf2bdbee5592ae0a023991038cee9",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-65-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n"
+    },
+    {
+      "name": "fair-work-65a-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9c285cbc6298f51aa7de189f0420edd25730d2dbab01fc24def707b461d327cb"
+    },
+    {
+      "name": "fair-work-65a-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "50d2a49a5b0536e1861261fc726d1e5b8562da96c54f99d4acd78c38857be6ad"
+    },
+    {
+      "name": "fair-work-65b-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f97fabaaf7f61a7b10e95e649d4a7f90b4be94722fa07ddfb3c69195137f81b7"
+    },
+    {
+      "name": "fair-work-65b-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7302cb76f011004ff0dfa4297f15ac429fbeef4811134ef752f64fa5f696c119"
+    },
+    {
+      "name": "fair-work-65c-2a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b2a5c25c23173e9fbf8cba4733b0342adca0f310f6dbb96d58f43fb0cf28071b"
+    },
+    {
+      "name": "fair-work-65c-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5507161d8dfb7725367651fea76c1aec0a5fa72a24bab7e0a292dd187078dd12"
+    },
+    {
+      "name": "fair-work-65c-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "44cb0f56e14e803065f58b19e4eed38d5b663654f7878b0f1af39dee9628614d"
+    }
+  ]
+}

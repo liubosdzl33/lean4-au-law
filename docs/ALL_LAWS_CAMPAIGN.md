@@ -4,6 +4,15 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Flexible working increment — 16 December 2026
+
+Sections 65–65C add 34 records. The ledger contains 1,261 records across
+332 title-section pairs. The generator checks 1,172 Boolean tables over
+104,504 assignments, including 71,736 rows in 1,171 Lean tables and 32,768
+Python rows. The passage check verified 242 links across 263 passages.
+Eight local drafts and 24 comparison cases expose several missing conditions.
+See [flexible working](FAIR_WORK_FLEXIBLE.md).
+
 ## Latest averaging increment — 16 December 2026
 
 Sections 63 and 64 add seven records. The ledger now contains 1,227 records

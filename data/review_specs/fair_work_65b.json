@@ -1,0 +1,183 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "65B",
+  "provision_key": "v3:c7ed76a345d7edbc5beb6c5daf9ed07c2fb09b9ed6641e6f31b15ea15cfc3b68",
+  "provision_sha256": "f7a7b8864f5d0aaccc0cd49126fc75e567c1a22adc09786303a4fc7efd0e364c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "65B(1)": {
+      "start": 78,
+      "end": 1102,
+      "sha256": "0bec32d1219e287247d0c37683d89e8c73986e0637a89b1f0c1f65e43371a0f1"
+    },
+    "65B(2)": {
+      "start": 1103,
+      "end": 1279,
+      "sha256": "1e95ae7c6edaeccbef8a3642a9ac63db9e29ac31fb3b369ba7e9a5da4292382e"
+    },
+    "65B(3)": {
+      "start": 1280,
+      "end": 1406,
+      "sha256": "cd3ddbae192e9eb7a2d8e4a10a0c80c4acf40286fbc252a77c66ca764221e5a2"
+    },
+    "65B(4)": {
+      "start": 1407,
+      "end": 1969,
+      "sha256": "d5614b38496ecd0c0c0bb2cbd579cee9b3248a30ac0c739064b36ad667fc5399"
+    },
+    "65B(5)": {
+      "start": 1970,
+      "end": 2364,
+      "sha256": "b28b0d4b70377a707b58023c5ed597cea612a86125f7c66781137f93cabffc9b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s65b_dispute_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_employee_division_dispute",
+        "request_under_65_1",
+        "related_to_applicable_circumstances",
+        "refused",
+        "twenty_one_days_passed",
+        "no_written_65a_response"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_employee_division_dispute"
+          },
+          {
+            "var": "request_under_65_1"
+          },
+          {
+            "var": "related_to_applicable_circumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "refused"
+              },
+              {
+                "and": [
+                  {
+                    "var": "twenty_one_days_passed"
+                  },
+                  {
+                    "var": "no_written_65a_response"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The refusal and 21-day no-written-response routes are alternatives.",
+      "passage_ids": [
+        "65B(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s65b_workplace_referral",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "discussions_at_workplace",
+        "unresolved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discussions_at_workplace"
+          },
+          {
+            "var": "unresolved"
+          }
+        ]
+      },
+      "review_note": "A party may refer the dispute if workplace discussions have not resolved it. Subsection 2 requires an initial workplace attempt.",
+      "passage_ids": [
+        "65B(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s65b_nonarbitral_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "referred_under_3",
+        "exceptional_circumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred_under_3"
+          },
+          {
+            "not": {
+              "var": "exceptional_circumstances"
+            }
+          }
+        ]
+      },
+      "review_note": "On a subsection 3 referral the FWC must first use non-arbitral means unless circumstances are exceptional.",
+      "passage_ids": [
+        "65B(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s65b_arbitration_available",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "referred_under_3",
+        "in_accordance_with_65c"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred_under_3"
+          },
+          {
+            "var": "in_accordance_with_65c"
+          }
+        ]
+      },
+      "review_note": "The FWC may arbitrate in accordance with 65C. This permission does not require an award.",
+      "passage_ids": [
+        "65B(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s65b_representation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "employer_or_employee",
+        "appoints_person_or_industrial_association",
+        "for_dispute_resolution_or_fwc"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_or_employee"
+          },
+          {
+            "var": "appoints_person_or_industrial_association"
+          },
+          {
+            "var": "for_dispute_resolution_or_fwc"
+          }
+        ]
+      },
+      "review_note": "A party may appoint a person or industrial association for support or representation. Lawyer and paid-agent permission is separately governed by section 596.",
+      "passage_ids": [
+        "65B(5)"
+      ]
+    }
+  ]
+}

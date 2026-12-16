@@ -1,0 +1,246 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "65C",
+  "provision_key": "v3:1d855748bbdd11298241175d7156dd1b7ea0438df1c824cafe73e07a2a291c3c",
+  "provision_sha256": "8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "65C(1)": {
+      "start": 16,
+      "end": 1493,
+      "sha256": "b4ca090f3e6d8e272066835d935b5baabacef20373eb1f716b5e22073773a0d2"
+    },
+    "65C(2)": {
+      "start": 1494,
+      "end": 1617,
+      "sha256": "7901ef17eab68c9647e3853c9511abce2b21aadf7e3ed4fcd1e07b597ab1e184"
+    },
+    "65C(2A)": {
+      "start": 1618,
+      "end": 1915,
+      "sha256": "f9e868baf0885cfa34ab91e32ed19fb51e7b347f28d9bcfd4dd4e9bb8738db3f"
+    },
+    "65C(3)": {
+      "start": 1916,
+      "end": 2101,
+      "sha256": "d078067b79315fa255e5cf9b648ab907f3652f09042a293848db58ed8876bc69"
+    },
+    "65C(4)": {
+      "start": 2102,
+      "end": 2206,
+      "sha256": "4590abe3782bbc095ac07c79771b681ee9c3cb97656484eead51a6ff47f0af5d"
+    },
+    "65C(5)": {
+      "start": 2207,
+      "end": 2548,
+      "sha256": "1aca6e79d356f82f048519bb885718c27baee2a067c9076dee43787608d4cc48"
+    },
+    "65C(6)": {
+      "start": 2549,
+      "end": 2695,
+      "sha256": "3e66bb1ad72c7f6561ccd188c90bfd15b18d5ae92b95a613f07763197d29558a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s65c_deemed_refusal_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "no_written_65a_response"
+      ],
+      "formula": {
+        "var": "no_written_65a_response"
+      },
+      "review_note": "In arbitration the FWC may order a refusal to be taken as made if no written response was given.",
+      "passage_ids": [
+        "65C(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_grounds_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_refused"
+      ],
+      "formula": {
+        "var": "employer_refused"
+      },
+      "review_note": "After refusal the FWC may order it appropriate for the grounds to be taken as reasonable or not reasonable.",
+      "passage_ids": [
+        "65C(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_further_steps_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fwc_satisfied_no_response_or_inadequate"
+      ],
+      "formula": {
+        "var": "fwc_satisfied_no_response_or_inadequate"
+      },
+      "review_note": "The FWC may order further appropriate steps, having regard to section 65A, if satisfied there was no adequate response.",
+      "passage_ids": [
+        "65C(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_inconsistent_order_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "order_under_e_or_f",
+        "inconsistent_with_act",
+        "inconsistent_with_prior_applicable_instrument_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_under_e_or_f"
+          },
+          {
+            "or": [
+              {
+                "var": "inconsistent_with_act"
+              },
+              {
+                "var": "inconsistent_with_prior_applicable_instrument_term"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraphs 1(e) and 1(f) cannot conflict with the Act or a fair work instrument term applying to both immediately before the order, excluding an order under that paragraph.",
+      "passage_ids": [
+        "65C(2A)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_final_change_order_safeguards",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "fwc_satisfied_no_reasonable_prospect_without_order",
+        "fairness_taken_into_account",
+        "consistent_with_act",
+        "consistent_with_prior_applicable_instrument_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_satisfied_no_reasonable_prospect_without_order"
+          },
+          {
+            "var": "fairness_taken_into_account"
+          },
+          {
+            "var": "consistent_with_act"
+          },
+          {
+            "var": "consistent_with_prior_applicable_instrument_term"
+          }
+        ]
+      },
+      "review_note": "A paragraph 1(f) order requires FWC satisfaction of no reasonable prospect without the order. Subsections 2 and 2A require consideration of fairness and consistency. Discretion remains.",
+      "passage_ids": [
+        "65C(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_fairness_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "order_under_1",
+        "fairness_taken_into_account"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_under_1"
+          },
+          {
+            "var": "fairness_taken_into_account"
+          }
+        ]
+      },
+      "review_note": "In making any subsection 1 order the FWC must take fairness between the parties into account.",
+      "passage_ids": [
+        "65C(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_refusal_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "order_under_1a_made"
+      ],
+      "formula": {
+        "var": "order_under_1a_made"
+      },
+      "review_note": "An order under 1(a) deems the employer to have refused the request.",
+      "passage_ids": [
+        "65C(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_grounds_deemed_reasonable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "order_under_1b_i_made"
+      ],
+      "formula": {
+        "var": "order_under_1b_i_made"
+      },
+      "review_note": "An order under 1(b)(i) deems the grounds reasonable business grounds. An order under 1(b)(ii) has the opposite effect.",
+      "passage_ids": [
+        "65C(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_grounds_deemed_unreasonable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "order_under_1b_ii_made"
+      ],
+      "formula": {
+        "var": "order_under_1b_ii_made"
+      },
+      "review_note": "An order under 1(b)(ii) deems the grounds not reasonable business grounds.",
+      "passage_ids": [
+        "65C(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s65c_contravention_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "person",
+        "contravenes_term_of_subsection_1_order"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person"
+          },
+          {
+            "var": "contravenes_term_of_subsection_1_order"
+          }
+        ]
+      },
+      "review_note": "A person must not contravene a term of a subsection 1 order. The subsection is a civil remedy provision.",
+      "passage_ids": [
+        "65C(6)"
+      ]
+    }
+  ]
+}

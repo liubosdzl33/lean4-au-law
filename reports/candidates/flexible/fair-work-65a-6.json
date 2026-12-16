@@ -1,0 +1,124 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:17:15.039667+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "65A",
+  "provision_key": "v3:06ade3adb3c816889a0471c0fe71dfabff81dfddc4e6dd179e90c5b9362effb5",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements",
+  "extractor_version": 5,
+  "provision_sha256": "10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4",
+  "focus": "6",
+  "focus_span": {
+    "start": 3096,
+    "end": 3817,
+    "sha256": "c549daff96bebf7e9171b90ebaba0e1c598c75c93c68b1401bc0b7a4baf372b8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a written refusal response contains the required reasons, grounds, alternatives and dispute information.",
+  "usage": {
+    "elapsed_ms": 2389.92,
+    "prompt_tokens": 489,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 230,
+    "load_duration_ns": 128307320
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2937.02,
+        "prompt_tokens": 470,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 284,
+        "load_duration_ns": 133878990
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2389.92,
+        "prompt_tokens": 489,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 230,
+        "load_duration_ns": 128307320
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "response_contains_required_details",
+    "meaning": "true means the written refusal response includes the required reasons, grounds, alternatives and dispute information as specified in the subsection.",
+    "inputs": [
+      "reasons_for_refusal",
+      "business_grounds",
+      "grounds_apply",
+      "alternatives_or_no_changes",
+      "effect_of_sections_65b_and_65c"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasons_for_refusal",
+          "value": true
+        },
+        {
+          "input": "business_grounds",
+          "value": true
+        },
+        {
+          "input": "grounds_apply",
+          "value": true
+        },
+        {
+          "input": "alternatives_or_no_changes",
+          "value": true
+        },
+        {
+          "input": "effect_of_sections_65b_and_65c",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the subsection does not specify how to determine if the response is 'written' or 'contains' the required information",
+      "the subsection does not define 'effect of sections 65B and 65C' in detail"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reasons_for_refusal"
+      },
+      {
+        "var": "business_grounds"
+      },
+      {
+        "var": "grounds_apply"
+      },
+      {
+        "var": "alternatives_or_no_changes"
+      },
+      {
+        "var": "effect_of_sections_65b_and_65c"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3096,
+    "end": 3184,
+    "sha256": "ac5a6f2435d4925837cea2accc1c61d0008822d5cd42b6ca0ab034414c25f4a2"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

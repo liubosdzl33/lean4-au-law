@@ -1,0 +1,131 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:17:18.856628+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "65B",
+  "provision_key": "v3:c7ed76a345d7edbc5beb6c5daf9ed07c2fb09b9ed6641e6f31b15ea15cfc3b68",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65B Disputes about the operation of this Division",
+  "extractor_version": 5,
+  "provision_sha256": "f7a7b8864f5d0aaccc0cd49126fc75e567c1a22adc09786303a4fc7efd0e364c",
+  "focus": "1",
+  "focus_span": {
+    "start": 78,
+    "end": 1103,
+    "sha256": "7fdcf768766fa854f00749c46161efd1b4aa84de6f180a2819fb81a9e0316382"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether this dispute falls within subsection 1, including refusal or the elapsed-time and no-response route.",
+  "usage": {
+    "elapsed_ms": 2683.22,
+    "prompt_tokens": 526,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 249,
+    "load_duration_ns": 136127338
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2683.22,
+        "prompt_tokens": 526,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 249,
+        "load_duration_ns": 136127338
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "dispute_within_subsection_1",
+    "meaning": "true means the dispute meets the criteria in subsection 1",
+    "inputs": [
+      "dispute_between_employer_and_employee",
+      "dispute_relates_to_request_under_65_1",
+      "dispute_involves_refusal",
+      "dispute_involves_elapsed_time_and_no_response"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "dispute_between_employer_and_employee",
+          "value": true
+        },
+        {
+          "input": "dispute_relates_to_request_under_65_1",
+          "value": true
+        },
+        {
+          "input": "dispute_involves_refusal",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "dispute_between_employer_and_employee",
+          "value": true
+        },
+        {
+          "input": "dispute_relates_to_request_under_65_1",
+          "value": true
+        },
+        {
+          "input": "dispute_involves_elapsed_time_and_no_response",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "resolution_procedure_under_65A",
+      "modern_award_dispute_procedure",
+      "ancillary_terms_under_55"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "dispute_between_employer_and_employee"
+          },
+          {
+            "var": "dispute_relates_to_request_under_65_1"
+          },
+          {
+            "var": "dispute_involves_refusal"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "dispute_between_employer_and_employee"
+          },
+          {
+            "var": "dispute_relates_to_request_under_65_1"
+          },
+          {
+            "var": "dispute_involves_elapsed_time_and_no_response"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 78,
+    "end": 192,
+    "sha256": "2fa85f429f39e10df461c62e9c4bd155334211dd1277c00232188023816ac2da"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

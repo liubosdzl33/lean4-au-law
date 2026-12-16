@@ -1,0 +1,494 @@
+{
+  "method": "Source comparison with explicit input interpretations and source-bound reference formulas.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/flexible/fair-work-65-2-casual.json",
+      "candidate_sha256": "489cde7a303e5754aa0a896551821bde00299c0983ddd7802ebfcfcf12f88020",
+      "reviewed_rules": {
+        "fair_work_s65_casual_service": "c8f81bc381801c02232c9f13cbe17fad091e08c8a23541fea6b663436b803bb8"
+      },
+      "reference_formula": {
+        "var": "fair_work_s65_casual_service"
+      },
+      "reference_variables": [
+        "fair_work_s65_casual_service"
+      ],
+      "findings": "The draft does not explicitly require the expectation to be of regular and systematic employment.",
+      "assumptions": "The employee is casual. The draft\u2019s 12-month input is read as the statutory sequence of periods.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "is_regular_casual_employee": true,
+            "employed_on_casual_basis_for_12_months": true,
+            "reasonable_expectation_of_continuing_employment": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "regular_casual_immediately_before": true,
+            "sequence_regular_periods_at_least_12_months": true,
+            "reasonable_expectation_regular_systematic_continuing": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "is_regular_casual_employee": true,
+            "employed_on_casual_basis_for_12_months": true,
+            "reasonable_expectation_of_continuing_employment": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "regular_casual_immediately_before": true,
+            "sequence_regular_periods_at_least_12_months": true,
+            "reasonable_expectation_regular_systematic_continuing": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "is_regular_casual_employee": true,
+            "employed_on_casual_basis_for_12_months": false,
+            "reasonable_expectation_of_continuing_employment": true
+          },
+          "reviewed_inputs": {
+            "casual": true,
+            "regular_casual_immediately_before": true,
+            "sequence_regular_periods_at_least_12_months": false,
+            "reasonable_expectation_regular_systematic_continuing": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/flexible/fair-work-65a-3.json",
+      "candidate_sha256": "9c285cbc6298f51aa7de189f0420edd25730d2dbab01fc24def707b461d327cb",
+      "reviewed_rules": {
+        "fair_work_s65a_refusal_conditions": "886c8322bc6dc27f44e5cf30d593b537e54dc9f772907f5058f14a546ed3f5ac"
+      },
+      "reference_formula": {
+        "var": "fair_work_s65a_refusal_conditions"
+      },
+      "reference_variables": [
+        "fair_work_s65a_refusal_conditions"
+      ],
+      "findings": "The conjunction matches the reviewed refusal conditions for the tested assignments.",
+      "assumptions": "Inputs represent the required contextual findings for an in-scope request.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "discussed_request": true,
+            "genuinely_tried_agreement": true,
+            "no_agreement_reached": true,
+            "regard_consequences": true,
+            "reasonable_business_grounds": true
+          },
+          "reviewed_inputs": {
+            "discussed": true,
+            "genuinely_tried_to_agree": true,
+            "no_agreement": true,
+            "regard_to_consequences": true,
+            "reasonable_business_grounds": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "discussed_request": false,
+            "genuinely_tried_agreement": true,
+            "no_agreement_reached": true,
+            "regard_consequences": true,
+            "reasonable_business_grounds": true
+          },
+          "reviewed_inputs": {
+            "discussed": false,
+            "genuinely_tried_to_agree": true,
+            "no_agreement": true,
+            "regard_to_consequences": true,
+            "reasonable_business_grounds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "discussed_request": true,
+            "genuinely_tried_agreement": true,
+            "no_agreement_reached": true,
+            "regard_consequences": false,
+            "reasonable_business_grounds": true
+          },
+          "reviewed_inputs": {
+            "discussed": true,
+            "genuinely_tried_to_agree": true,
+            "no_agreement": true,
+            "regard_to_consequences": false,
+            "reasonable_business_grounds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/flexible/fair-work-65a-6.json",
+      "candidate_sha256": "50d2a49a5b0536e1861261fc726d1e5b8562da96c54f99d4acd78c38857be6ad",
+      "reviewed_rules": {
+        "fair_work_s65a_refusal_contents": "64dbcb3f0ff89c165ff6826433482ea9cb608102686a523ddd257580cd313c9e"
+      },
+      "reference_formula": {
+        "var": "fair_work_s65a_refusal_contents"
+      },
+      "reference_variables": [
+        "fair_work_s65a_refusal_contents"
+      ],
+      "findings": "The draft matches the disclosure conjunction if its alternatives input includes the statutory willingness and accommodation conditions.",
+      "assumptions": "The response is written and a refusal. Alternative disclosure is evaluated under 65A(6)(c).",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "reasons_for_refusal": true,
+            "business_grounds": true,
+            "grounds_apply": true,
+            "alternatives_or_no_changes": true,
+            "effect_of_sections_65b_and_65c": true
+          },
+          "reviewed_inputs": {
+            "details_reasons": true,
+            "particular_business_grounds": true,
+            "explains_application": true,
+            "alternatives_disclosed": true,
+            "effect_65b_65c": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "reasons_for_refusal": true,
+            "business_grounds": true,
+            "grounds_apply": false,
+            "alternatives_or_no_changes": true,
+            "effect_of_sections_65b_and_65c": true
+          },
+          "reviewed_inputs": {
+            "details_reasons": true,
+            "particular_business_grounds": true,
+            "explains_application": false,
+            "alternatives_disclosed": true,
+            "effect_65b_65c": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "reasons_for_refusal": true,
+            "business_grounds": true,
+            "grounds_apply": true,
+            "alternatives_or_no_changes": false,
+            "effect_of_sections_65b_and_65c": true
+          },
+          "reviewed_inputs": {
+            "details_reasons": true,
+            "particular_business_grounds": true,
+            "explains_application": true,
+            "alternatives_disclosed": false,
+            "effect_65b_65c": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/flexible/fair-work-65b-1.json",
+      "candidate_sha256": "f97fabaaf7f61a7b10e95e649d4a7f90b4be94722fa07ddfb3c69195137f81b7",
+      "reviewed_rules": {
+        "fair_work_s65b_dispute_scope": "1617d2fbc9c7111879356722640703dc216c0f3675c3321eec85ddc882015c9c"
+      },
+      "reference_formula": {
+        "var": "fair_work_s65b_dispute_scope"
+      },
+      "reference_variables": [
+        "fair_work_s65b_dispute_scope"
+      ],
+      "findings": "The alternatives agree if the draft\u2019s request and elapsed-time inputs carry the statutory qualifications.",
+      "assumptions": "The request input includes applicable circumstances, and elapsed time means 21 days passed without a written 65A response.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "dispute_between_employer_and_employee": true,
+            "dispute_relates_to_request_under_65_1": true,
+            "dispute_involves_refusal": true,
+            "dispute_involves_elapsed_time_and_no_response": false
+          },
+          "reviewed_inputs": {
+            "employer_employee_division_dispute": true,
+            "request_under_65_1": true,
+            "related_to_applicable_circumstances": true,
+            "refused": true,
+            "twenty_one_days_passed": false,
+            "no_written_65a_response": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "dispute_between_employer_and_employee": true,
+            "dispute_relates_to_request_under_65_1": true,
+            "dispute_involves_refusal": false,
+            "dispute_involves_elapsed_time_and_no_response": true
+          },
+          "reviewed_inputs": {
+            "employer_employee_division_dispute": true,
+            "request_under_65_1": true,
+            "related_to_applicable_circumstances": true,
+            "refused": false,
+            "twenty_one_days_passed": true,
+            "no_written_65a_response": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "dispute_between_employer_and_employee": true,
+            "dispute_relates_to_request_under_65_1": true,
+            "dispute_involves_refusal": false,
+            "dispute_involves_elapsed_time_and_no_response": false
+          },
+          "reviewed_inputs": {
+            "employer_employee_division_dispute": true,
+            "request_under_65_1": true,
+            "related_to_applicable_circumstances": true,
+            "refused": false,
+            "twenty_one_days_passed": true,
+            "no_written_65a_response": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/flexible/fair-work-65b-3.json",
+      "candidate_sha256": "7302cb76f011004ff0dfa4297f15ac429fbeef4811134ef752f64fa5f696c119",
+      "reviewed_rules": {
+        "fair_work_s65b_workplace_referral": "09c865cc27d028ad1ccd163584287a43f17ad7668aa870881fc32e174f657391"
+      },
+      "reference_formula": {
+        "var": "fair_work_s65b_workplace_referral"
+      },
+      "reference_variables": [
+        "fair_work_s65b_workplace_referral"
+      ],
+      "findings": "Unresolved discussions alone omit the workplace-discussion requirement.",
+      "assumptions": "The dispute is within 65B(1); discussions_resolved is false when the dispute remains unresolved.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "discussions_resolved": false
+          },
+          "reviewed_inputs": {
+            "discussions_at_workplace": false,
+            "unresolved": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "discussions_resolved": false
+          },
+          "reviewed_inputs": {
+            "discussions_at_workplace": true,
+            "unresolved": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "discussions_resolved": true
+          },
+          "reviewed_inputs": {
+            "discussions_at_workplace": true,
+            "unresolved": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/flexible/fair-work-65c-2a.json",
+      "candidate_sha256": "b2a5c25c23173e9fbf8cba4733b0342adca0f310f6dbb96d58f43fb0cf28071b",
+      "reviewed_rules": {
+        "fair_work_s65c_inconsistent_order_bar": "abd8c507140646aaef9b4b6ea7c6e0dc5ffaf5adba198a7d0a616d5c03c1fdaa"
+      },
+      "reference_formula": {
+        "var": "fair_work_s65c_inconsistent_order_bar"
+      },
+      "reference_variables": [
+        "fair_work_s65c_inconsistent_order_bar"
+      ],
+      "findings": "The draft requires both inconsistencies. Either inconsistency bars an order under 1(e) or 1(f).",
+      "assumptions": "The order is under 1(e) or 1(f) and the instrument term meets the immediately-prior applicability and exclusion conditions.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "provision_of_act_consistent": false,
+            "fair_work_instrument_term_consistent": true
+          },
+          "reviewed_inputs": {
+            "order_under_e_or_f": true,
+            "inconsistent_with_act": true,
+            "inconsistent_with_prior_applicable_instrument_term": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "provision_of_act_consistent": true,
+            "fair_work_instrument_term_consistent": false
+          },
+          "reviewed_inputs": {
+            "order_under_e_or_f": true,
+            "inconsistent_with_act": false,
+            "inconsistent_with_prior_applicable_instrument_term": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "provision_of_act_consistent": false,
+            "fair_work_instrument_term_consistent": false
+          },
+          "reviewed_inputs": {
+            "order_under_e_or_f": true,
+            "inconsistent_with_act": true,
+            "inconsistent_with_prior_applicable_instrument_term": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "provision_of_act_consistent": true,
+            "fair_work_instrument_term_consistent": true
+          },
+          "reviewed_inputs": {
+            "order_under_e_or_f": true,
+            "inconsistent_with_act": false,
+            "inconsistent_with_prior_applicable_instrument_term": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/flexible/fair-work-65c-3.json",
+      "candidate_sha256": "5507161d8dfb7725367651fea76c1aec0a5fa72a24bab7e0a292dd187078dd12",
+      "reviewed_rules": {
+        "fair_work_s65c_final_change_order_safeguards": "58345bc54c1ad0039c8c7c1736b6215aa532d3b39b6102795d45ba8584900c15"
+      },
+      "reference_formula": {
+        "var": "fair_work_s65c_final_change_order_safeguards"
+      },
+      "reference_variables": [
+        "fair_work_s65c_final_change_order_safeguards"
+      ],
+      "findings": "The draft omits the FWC satisfaction finding. Dispute existence alone does not establish no reasonable prospect.",
+      "assumptions": "Fairness and consistency are assumed for this comparison. The draft\u2019s prospect input is an objective assessment.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "reasonable_prospect_of_resolution": false,
+            "dispute_exists": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_no_reasonable_prospect_without_order": false,
+            "fairness_taken_into_account": true,
+            "consistent_with_act": true,
+            "consistent_with_prior_applicable_instrument_term": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "reasonable_prospect_of_resolution": false,
+            "dispute_exists": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_no_reasonable_prospect_without_order": true,
+            "fairness_taken_into_account": true,
+            "consistent_with_act": true,
+            "consistent_with_prior_applicable_instrument_term": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/flexible/fair-work-65c-5.json",
+      "candidate_sha256": "44cb0f56e14e803065f58b19e4eed38d5b663654f7878b0f1af39dee9628614d",
+      "reviewed_rules": {
+        "fair_work_s65c_grounds_deemed_reasonable": "d96108990764744337206a9a545ddd803fd488b069dae920e4f1a14ccb627531"
+      },
+      "reference_formula": {
+        "var": "fair_work_s65c_grounds_deemed_reasonable"
+      },
+      "reference_variables": [
+        "fair_work_s65c_grounds_deemed_reasonable"
+      ],
+      "findings": "No order does not deem grounds reasonable. The two alternative orders have opposite effects.",
+      "assumptions": "Only one 1(b) order can apply to the same determination. Inputs identify the order actually made.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "order_under_subparagraph_1b_i": false,
+            "order_under_subparagraph_1b_ii": false
+          },
+          "reviewed_inputs": {
+            "order_under_1b_i_made": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "order_under_subparagraph_1b_i": true,
+            "order_under_subparagraph_1b_ii": false
+          },
+          "reviewed_inputs": {
+            "order_under_1b_i_made": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "order_under_subparagraph_1b_i": false,
+            "order_under_subparagraph_1b_ii": true
+          },
+          "reviewed_inputs": {
+            "order_under_1b_i_made": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ]
+}

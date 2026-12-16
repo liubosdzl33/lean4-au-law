@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-65-2-casual",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:811387f87723182646fbcaa00c21bbb34f4e6c2689cc146ce220e0b48df44fba",
+      "focus": "2",
+      "task": "For a casual employee only, determine whether the regular casual service and continuing employment requirements in subsection 2(b) are met."
+    }
+  ]
+}

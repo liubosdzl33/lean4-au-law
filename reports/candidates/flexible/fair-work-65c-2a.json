@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:17:24.554618+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "65C",
+  "provision_key": "v3:1d855748bbdd11298241175d7156dd1b7ea0438df1c824cafe73e07a2a291c3c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration",
+  "extractor_version": 5,
+  "provision_sha256": "8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff",
+  "focus": "2A",
+  "focus_span": {
+    "start": 1618,
+    "end": 1916,
+    "sha256": "837bf312490508d90e1642e1640e1d0f625134ff6d664ef60ffeeb56217f77f6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a proposed order under paragraph 1(e) or (f) is barred by inconsistency with the Act or an applicable fair work instrument.",
+  "usage": {
+    "elapsed_ms": 1926.35,
+    "prompt_tokens": 357,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 129400056
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1926.35,
+        "prompt_tokens": 357,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 129400056
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "order_barred_by_inconsistency",
+    "meaning": "true means the proposed order would be inconsistent with a provision of the Act or a term of a fair work instrument applicable to the employer and employee.",
+    "inputs": [
+      "provision_of_act_consistent",
+      "fair_work_instrument_term_consistent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "provision_of_act_consistent",
+          "value": false
+        },
+        {
+          "input": "fair_work_instrument_term_consistent",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of the Act or fair work instrument terms",
+      "does not model the process of determining inconsistency",
+      "does not model the timing of when the fair work instrument term applies"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "provision_of_act_consistent"
+        }
+      },
+      {
+        "not": {
+          "var": "fair_work_instrument_term_consistent"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1618,
+    "end": 1716,
+    "sha256": "03dee9f1dad0ffd4271b094e752dedaf663eb4ab329a195c11cb5d491653d014"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

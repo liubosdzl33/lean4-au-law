@@ -27699,6 +27699,654 @@ theorem fair_work_s64_full_time_hours_equals_38 : fair_work_s64_full_time_hours 
 def fair_work_s64_maximum_period_weeks : Nat := 26
 theorem fair_work_s64_maximum_period_weeks_equals_26 : fair_work_s64_maximum_period_weeks = 26 := rfl
 
+/- Reviewed on 2026-12-16. Each listed circumstance is an independent route. The final input includes the family or household relationship and the member’s need arising from violence.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+def fair_work_s65_circumstances (pregnant parent_or_carer_school_age_or_younger carer_under_act disability age_at_least_55 experiencing_family_domestic_violence care_for_affected_family_or_household_member : Bool) : Bool :=
+  (pregnant || parent_or_carer_school_age_or_younger || carer_under_act || disability || age_at_least_55 || experiencing_family_domestic_violence || care_for_affected_family_or_household_member)
+theorem fair_work_s65_circumstances_satisfying_assignment :
+    fair_work_s65_circumstances false false false false false false true = true := rfl
+theorem fair_work_s65_circumstances_depends_on_pregnant :
+    (fair_work_s65_circumstances false false false false false false false = false) ∧
+      fair_work_s65_circumstances true false false false false false false = true := by constructor <;> rfl
+theorem fair_work_s65_circumstances_depends_on_parent_or_carer_school_age_or_younger :
+    (fair_work_s65_circumstances false false false false false false false = false) ∧
+      fair_work_s65_circumstances false true false false false false false = true := by constructor <;> rfl
+theorem fair_work_s65_circumstances_depends_on_carer_under_act :
+    (fair_work_s65_circumstances false false false false false false false = false) ∧
+      fair_work_s65_circumstances false false true false false false false = true := by constructor <;> rfl
+theorem fair_work_s65_circumstances_depends_on_disability :
+    (fair_work_s65_circumstances false false false false false false false = false) ∧
+      fair_work_s65_circumstances false false false true false false false = true := by constructor <;> rfl
+theorem fair_work_s65_circumstances_depends_on_age_at_least_55 :
+    (fair_work_s65_circumstances false false false false false false false = false) ∧
+      fair_work_s65_circumstances false false false false true false false = true := by constructor <;> rfl
+theorem fair_work_s65_circumstances_depends_on_experiencing_family_domestic_violence :
+    (fair_work_s65_circumstances false false false false false false false = false) ∧
+      fair_work_s65_circumstances false false false false false true false = true := by constructor <;> rfl
+theorem fair_work_s65_circumstances_depends_on_care_for_affected_family_or_household_member :
+    (fair_work_s65_circumstances false false false false false false false = false) ∧
+      fair_work_s65_circumstances false false false false false false true = true := by constructor <;> rfl
+theorem fair_work_s65_circumstances_rejecting_assignment :
+    fair_work_s65_circumstances false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The age circumstance begins at 55 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+/-- The source amount is expressed in years. -/
+def fair_work_s65_age_years : Nat := 55
+theorem fair_work_s65_age_years_equals_55 : fair_work_s65_age_years = 55 := rfl
+
+/- Reviewed on 2026-12-16. Both service routes use at least 12 months immediately before the request, with distinct continuity and regularity tests.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+/-- The source amount is expressed in months. -/
+def fair_work_s65_service_months : Nat := 12
+theorem fair_work_s65_service_months_equals_12 : fair_work_s65_service_months = 12 := rfl
+
+/- Reviewed on 2026-12-16. The general request concerns a change related to an applicable circumstance that motivates the employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+def fair_work_s65_general_request (circumstance_applies wants_change_because_of_circumstance change_relates_to_circumstance : Bool) : Bool :=
+  (circumstance_applies && wants_change_because_of_circumstance && change_relates_to_circumstance)
+theorem fair_work_s65_general_request_satisfying_assignment :
+    fair_work_s65_general_request true true true = true := rfl
+theorem fair_work_s65_general_request_depends_on_circumstance_applies :
+    (fair_work_s65_general_request false true true = false) ∧
+      fair_work_s65_general_request true true true = true := by constructor <;> rfl
+theorem fair_work_s65_general_request_depends_on_wants_change_because_of_circumstance :
+    (fair_work_s65_general_request true false true = false) ∧
+      fair_work_s65_general_request true true true = true := by constructor <;> rfl
+theorem fair_work_s65_general_request_depends_on_change_relates_to_circumstance :
+    (fair_work_s65_general_request true true false = false) ∧
+      fair_work_s65_general_request true true true = true := by constructor <;> rfl
+theorem fair_work_s65_general_request_rejecting_assignment :
+    fair_work_s65_general_request false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection 1B clarifies the part-time request on return from birth or adoption leave. Subsection 2 and 3 still apply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+def fair_work_s65_return_part_time (parent_or_responsible_for_child returning_from_birth_or_adoption_leave part_time_to_assist_child_care : Bool) : Bool :=
+  (parent_or_responsible_for_child && returning_from_birth_or_adoption_leave && part_time_to_assist_child_care)
+theorem fair_work_s65_return_part_time_satisfying_assignment :
+    fair_work_s65_return_part_time true true true = true := rfl
+theorem fair_work_s65_return_part_time_depends_on_parent_or_responsible_for_child :
+    (fair_work_s65_return_part_time false true true = false) ∧
+      fair_work_s65_return_part_time true true true = true := by constructor <;> rfl
+theorem fair_work_s65_return_part_time_depends_on_returning_from_birth_or_adoption_leave :
+    (fair_work_s65_return_part_time true false true = false) ∧
+      fair_work_s65_return_part_time true true true = true := by constructor <;> rfl
+theorem fair_work_s65_return_part_time_depends_on_part_time_to_assist_child_care :
+    (fair_work_s65_return_part_time true true false = false) ∧
+      fair_work_s65_return_part_time true true true = true := by constructor <;> rfl
+theorem fair_work_s65_return_part_time_rejecting_assignment :
+    fair_work_s65_return_part_time false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The non-casual route requires 12 months continuous service immediately before the request.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+def fair_work_s65_noncasual_service (not_casual continuous_service_at_least_12_months_immediately_before : Bool) : Bool :=
+  (not_casual && continuous_service_at_least_12_months_immediately_before)
+theorem fair_work_s65_noncasual_service_satisfying_assignment :
+    fair_work_s65_noncasual_service true true = true := rfl
+theorem fair_work_s65_noncasual_service_depends_on_not_casual :
+    (fair_work_s65_noncasual_service false true = false) ∧
+      fair_work_s65_noncasual_service true true = true := by constructor <;> rfl
+theorem fair_work_s65_noncasual_service_depends_on_continuous_service_at_least_12_months_immediately_before :
+    (fair_work_s65_noncasual_service true false = false) ∧
+      fair_work_s65_noncasual_service true true = true := by constructor <;> rfl
+theorem fair_work_s65_noncasual_service_rejecting_assignment :
+    fair_work_s65_noncasual_service false false = false := rfl
+
+/- Reviewed on 2026-12-16. The casual route requires regular casual employment immediately before the request, a sequence spanning at least 12 months, and reasonable expectation of continuing regular and systematic employment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+def fair_work_s65_casual_service (casual regular_casual_immediately_before sequence_regular_periods_at_least_12_months reasonable_expectation_regular_systematic_continuing : Bool) : Bool :=
+  (casual && regular_casual_immediately_before && sequence_regular_periods_at_least_12_months && reasonable_expectation_regular_systematic_continuing)
+theorem fair_work_s65_casual_service_satisfying_assignment :
+    fair_work_s65_casual_service true true true true = true := rfl
+theorem fair_work_s65_casual_service_depends_on_casual :
+    (fair_work_s65_casual_service false true true true = false) ∧
+      fair_work_s65_casual_service true true true true = true := by constructor <;> rfl
+theorem fair_work_s65_casual_service_depends_on_regular_casual_immediately_before :
+    (fair_work_s65_casual_service true false true true = false) ∧
+      fair_work_s65_casual_service true true true true = true := by constructor <;> rfl
+theorem fair_work_s65_casual_service_depends_on_sequence_regular_periods_at_least_12_months :
+    (fair_work_s65_casual_service true true false true = false) ∧
+      fair_work_s65_casual_service true true true true = true := by constructor <;> rfl
+theorem fair_work_s65_casual_service_depends_on_reasonable_expectation_regular_systematic_continuing :
+    (fair_work_s65_casual_service true true true false = false) ∧
+      fair_work_s65_casual_service true true true true = true := by constructor <;> rfl
+theorem fair_work_s65_casual_service_rejecting_assignment :
+    fair_work_s65_casual_service false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For paragraph 2(a), regular casual periods of the employer count as continuous service where employment changed under Division 4A of Part 2-2.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+def fair_work_s65_casual_service_counts (employment_changed_under_division_4a period_as_regular_casual : Bool) : Bool :=
+  (employment_changed_under_division_4a && period_as_regular_casual)
+theorem fair_work_s65_casual_service_counts_satisfying_assignment :
+    fair_work_s65_casual_service_counts true true = true := rfl
+theorem fair_work_s65_casual_service_counts_depends_on_employment_changed_under_division_4a :
+    (fair_work_s65_casual_service_counts false true = false) ∧
+      fair_work_s65_casual_service_counts true true = true := by constructor <;> rfl
+theorem fair_work_s65_casual_service_counts_depends_on_period_as_regular_casual :
+    (fair_work_s65_casual_service_counts true false = false) ∧
+      fair_work_s65_casual_service_counts true true = true := by constructor <;> rfl
+theorem fair_work_s65_casual_service_counts_rejecting_assignment :
+    fair_work_s65_casual_service_counts false false = false := rfl
+
+/- Reviewed on 2026-12-16. The request must be in writing and specify the change and reasons.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd. -/
+def fair_work_s65_formal_request (written details_change details_reasons : Bool) : Bool :=
+  (written && details_change && details_reasons)
+theorem fair_work_s65_formal_request_satisfying_assignment :
+    fair_work_s65_formal_request true true true = true := rfl
+theorem fair_work_s65_formal_request_depends_on_written :
+    (fair_work_s65_formal_request false true true = false) ∧
+      fair_work_s65_formal_request true true true = true := by constructor <;> rfl
+theorem fair_work_s65_formal_request_depends_on_details_change :
+    (fair_work_s65_formal_request true false true = false) ∧
+      fair_work_s65_formal_request true true true = true := by constructor <;> rfl
+theorem fair_work_s65_formal_request_depends_on_details_reasons :
+    (fair_work_s65_formal_request true true false = false) ∧
+      fair_work_s65_formal_request true true true = true := by constructor <;> rfl
+theorem fair_work_s65_formal_request_rejecting_assignment :
+    fair_work_s65_formal_request false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Written response is due within 21 days of a request under subsection 65(1).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+/-- The source amount is expressed in days. -/
+def fair_work_s65a_response_days : Nat := 21
+theorem fair_work_s65a_response_days_equals_21 : fair_work_s65a_response_days = 21 := rfl
+
+/- Reviewed on 2026-12-16. A request under 65(1) relating to applicable circumstances triggers the written response duty.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_response_due (request_under_65_1 related_to_applicable_circumstances : Bool) : Bool :=
+  (request_under_65_1 && related_to_applicable_circumstances)
+theorem fair_work_s65a_response_due_satisfying_assignment :
+    fair_work_s65a_response_due true true = true := rfl
+theorem fair_work_s65a_response_due_depends_on_request_under_65_1 :
+    (fair_work_s65a_response_due false true = false) ∧
+      fair_work_s65a_response_due true true = true := by constructor <;> rfl
+theorem fair_work_s65a_response_due_depends_on_related_to_applicable_circumstances :
+    (fair_work_s65a_response_due true false = false) ∧
+      fair_work_s65a_response_due true true = true := by constructor <;> rfl
+theorem fair_work_s65a_response_due_rejecting_assignment :
+    fair_work_s65a_response_due false false = false := rfl
+
+/- Reviewed on 2026-12-16. A response may state that the employer grants the request.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_grant_response (response_states_grant : Bool) : Bool :=
+  response_states_grant
+theorem fair_work_s65a_grant_response_satisfying_assignment :
+    fair_work_s65a_grant_response true = true := rfl
+theorem fair_work_s65a_grant_response_depends_on_response_states_grant :
+    (fair_work_s65a_grant_response false = false) ∧
+      fair_work_s65a_grant_response true = true := by constructor <;> rfl
+theorem fair_work_s65a_grant_response_rejecting_assignment :
+    fair_work_s65a_grant_response false = false := rfl
+
+/- Reviewed on 2026-12-16. After discussion, a different agreed change may be set out in the response.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_agreed_response (discussed agreed_different_change response_sets_out_agreed_change : Bool) : Bool :=
+  (discussed && agreed_different_change && response_sets_out_agreed_change)
+theorem fair_work_s65a_agreed_response_satisfying_assignment :
+    fair_work_s65a_agreed_response true true true = true := rfl
+theorem fair_work_s65a_agreed_response_depends_on_discussed :
+    (fair_work_s65a_agreed_response false true true = false) ∧
+      fair_work_s65a_agreed_response true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_agreed_response_depends_on_agreed_different_change :
+    (fair_work_s65a_agreed_response true false true = false) ∧
+      fair_work_s65a_agreed_response true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_agreed_response_depends_on_response_sets_out_agreed_change :
+    (fair_work_s65a_agreed_response true true false = false) ∧
+      fair_work_s65a_agreed_response true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_agreed_response_rejecting_assignment :
+    fair_work_s65a_agreed_response false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Every condition is necessary for refusal. Reasonableness and genuine efforts require contextual findings.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_refusal_conditions (discussed genuinely_tried_to_agree no_agreement regard_to_consequences reasonable_business_grounds : Bool) : Bool :=
+  (discussed && genuinely_tried_to_agree && no_agreement && regard_to_consequences && reasonable_business_grounds)
+theorem fair_work_s65a_refusal_conditions_satisfying_assignment :
+    fair_work_s65a_refusal_conditions true true true true true = true := rfl
+theorem fair_work_s65a_refusal_conditions_depends_on_discussed :
+    (fair_work_s65a_refusal_conditions false true true true true = false) ∧
+      fair_work_s65a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_conditions_depends_on_genuinely_tried_to_agree :
+    (fair_work_s65a_refusal_conditions true false true true true = false) ∧
+      fair_work_s65a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_conditions_depends_on_no_agreement :
+    (fair_work_s65a_refusal_conditions true true false true true = false) ∧
+      fair_work_s65a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_conditions_depends_on_regard_to_consequences :
+    (fair_work_s65a_refusal_conditions true true true false true = false) ∧
+      fair_work_s65a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_conditions_depends_on_reasonable_business_grounds :
+    (fair_work_s65a_refusal_conditions true true true true false = false) ∧
+      fair_work_s65a_refusal_conditions true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_conditions_rejecting_assignment :
+    fair_work_s65a_refusal_conditions false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A refusal response must be permitted by subsection 3 and include subsection 6 matters.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_refusal_response (states_refusal refusal_permitted includes_subsection_6 : Bool) : Bool :=
+  (states_refusal && refusal_permitted && includes_subsection_6)
+theorem fair_work_s65a_refusal_response_satisfying_assignment :
+    fair_work_s65a_refusal_response true true true = true := rfl
+theorem fair_work_s65a_refusal_response_depends_on_states_refusal :
+    (fair_work_s65a_refusal_response false true true = false) ∧
+      fair_work_s65a_refusal_response true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_response_depends_on_refusal_permitted :
+    (fair_work_s65a_refusal_response true false true = false) ∧
+      fair_work_s65a_refusal_response true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_response_depends_on_includes_subsection_6 :
+    (fair_work_s65a_refusal_response true true false = false) ∧
+      fair_work_s65a_refusal_response true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_response_rejecting_assignment :
+    fair_work_s65a_refusal_response false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The genuine attempt provision does not require agreement to a change if reasonable business grounds would justify refusing it.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_alternative_not_required (reasonable_business_grounds_for_alternative : Bool) : Bool :=
+  reasonable_business_grounds_for_alternative
+theorem fair_work_s65a_alternative_not_required_satisfying_assignment :
+    fair_work_s65a_alternative_not_required true = true := rfl
+theorem fair_work_s65a_alternative_not_required_depends_on_reasonable_business_grounds_for_alternative :
+    (fair_work_s65a_alternative_not_required false = false) ∧
+      fair_work_s65a_alternative_not_required true = true := by constructor <;> rfl
+theorem fair_work_s65a_alternative_not_required_rejecting_assignment :
+    fair_work_s65a_alternative_not_required false = false := rfl
+
+/- Reviewed on 2026-12-16. These are examples only. A different ground can still be reasonable in the employer’s circumstances.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_illustrative_grounds (too_costly no_capacity_to_change_others impractical_change_others_or_recruit likely_significant_efficiency_productivity_loss likely_significant_negative_customer_service_impact : Bool) : Bool :=
+  (too_costly || no_capacity_to_change_others || impractical_change_others_or_recruit || likely_significant_efficiency_productivity_loss || likely_significant_negative_customer_service_impact)
+theorem fair_work_s65a_illustrative_grounds_satisfying_assignment :
+    fair_work_s65a_illustrative_grounds false false false false true = true := rfl
+theorem fair_work_s65a_illustrative_grounds_depends_on_too_costly :
+    (fair_work_s65a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s65a_illustrative_grounds true false false false false = true := by constructor <;> rfl
+theorem fair_work_s65a_illustrative_grounds_depends_on_no_capacity_to_change_others :
+    (fair_work_s65a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s65a_illustrative_grounds false true false false false = true := by constructor <;> rfl
+theorem fair_work_s65a_illustrative_grounds_depends_on_impractical_change_others_or_recruit :
+    (fair_work_s65a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s65a_illustrative_grounds false false true false false = true := by constructor <;> rfl
+theorem fair_work_s65a_illustrative_grounds_depends_on_likely_significant_efficiency_productivity_loss :
+    (fair_work_s65a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s65a_illustrative_grounds false false false true false = true := by constructor <;> rfl
+theorem fair_work_s65a_illustrative_grounds_depends_on_likely_significant_negative_customer_service_impact :
+    (fair_work_s65a_illustrative_grounds false false false false false = false) ∧
+      fair_work_s65a_illustrative_grounds false false false false true = true := by constructor <;> rfl
+theorem fair_work_s65a_illustrative_grounds_rejecting_assignment :
+    fair_work_s65a_illustrative_grounds false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Set out other changes the employer is willing to make that accommodate the circumstances to any extent, or state there are none.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_alternatives_disclosure (sets_out_willing_accommodating_alternatives states_no_such_changes : Bool) : Bool :=
+  (sets_out_willing_accommodating_alternatives || states_no_such_changes)
+theorem fair_work_s65a_alternatives_disclosure_satisfying_assignment :
+    fair_work_s65a_alternatives_disclosure false true = true := rfl
+theorem fair_work_s65a_alternatives_disclosure_depends_on_sets_out_willing_accommodating_alternatives :
+    (fair_work_s65a_alternatives_disclosure false false = false) ∧
+      fair_work_s65a_alternatives_disclosure true false = true := by constructor <;> rfl
+theorem fair_work_s65a_alternatives_disclosure_depends_on_states_no_such_changes :
+    (fair_work_s65a_alternatives_disclosure false false = false) ∧
+      fair_work_s65a_alternatives_disclosure false true = true := by constructor <;> rfl
+theorem fair_work_s65a_alternatives_disclosure_rejecting_assignment :
+    fair_work_s65a_alternatives_disclosure false false = false := rfl
+
+/- Reviewed on 2026-12-16. All refusal disclosures are required. Alternatives disclosed uses the two routes in subsection 6(c).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4. -/
+def fair_work_s65a_refusal_contents (details_reasons particular_business_grounds explains_application alternatives_disclosed effect_65b_65c : Bool) : Bool :=
+  (details_reasons && particular_business_grounds && explains_application && alternatives_disclosed && effect_65b_65c)
+theorem fair_work_s65a_refusal_contents_satisfying_assignment :
+    fair_work_s65a_refusal_contents true true true true true = true := rfl
+theorem fair_work_s65a_refusal_contents_depends_on_details_reasons :
+    (fair_work_s65a_refusal_contents false true true true true = false) ∧
+      fair_work_s65a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_contents_depends_on_particular_business_grounds :
+    (fair_work_s65a_refusal_contents true false true true true = false) ∧
+      fair_work_s65a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_contents_depends_on_explains_application :
+    (fair_work_s65a_refusal_contents true true false true true = false) ∧
+      fair_work_s65a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_contents_depends_on_alternatives_disclosed :
+    (fair_work_s65a_refusal_contents true true true false true = false) ∧
+      fair_work_s65a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_contents_depends_on_effect_65b_65c :
+    (fair_work_s65a_refusal_contents true true true true false = false) ∧
+      fair_work_s65a_refusal_contents true true true true true = true := by constructor <;> rfl
+theorem fair_work_s65a_refusal_contents_rejecting_assignment :
+    fair_work_s65a_refusal_contents false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The refusal and 21-day no-written-response routes are alternatives.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65B Disputes about the operation of this Division / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f7a7b8864f5d0aaccc0cd49126fc75e567c1a22adc09786303a4fc7efd0e364c. -/
+def fair_work_s65b_dispute_scope (employer_employee_division_dispute request_under_65_1 related_to_applicable_circumstances refused twenty_one_days_passed no_written_65a_response : Bool) : Bool :=
+  (employer_employee_division_dispute && request_under_65_1 && related_to_applicable_circumstances && (refused || (twenty_one_days_passed && no_written_65a_response)))
+theorem fair_work_s65b_dispute_scope_satisfying_assignment :
+    fair_work_s65b_dispute_scope true true true false true true = true := rfl
+theorem fair_work_s65b_dispute_scope_depends_on_employer_employee_division_dispute :
+    (fair_work_s65b_dispute_scope false true true false true true = false) ∧
+      fair_work_s65b_dispute_scope true true true false true true = true := by constructor <;> rfl
+theorem fair_work_s65b_dispute_scope_depends_on_request_under_65_1 :
+    (fair_work_s65b_dispute_scope true false true false true true = false) ∧
+      fair_work_s65b_dispute_scope true true true false true true = true := by constructor <;> rfl
+theorem fair_work_s65b_dispute_scope_depends_on_related_to_applicable_circumstances :
+    (fair_work_s65b_dispute_scope true true false false true true = false) ∧
+      fair_work_s65b_dispute_scope true true true false true true = true := by constructor <;> rfl
+theorem fair_work_s65b_dispute_scope_depends_on_refused :
+    (fair_work_s65b_dispute_scope true true true false false false = false) ∧
+      fair_work_s65b_dispute_scope true true true true false false = true := by constructor <;> rfl
+theorem fair_work_s65b_dispute_scope_depends_on_twenty_one_days_passed :
+    (fair_work_s65b_dispute_scope true true true false false true = false) ∧
+      fair_work_s65b_dispute_scope true true true false true true = true := by constructor <;> rfl
+theorem fair_work_s65b_dispute_scope_depends_on_no_written_65a_response :
+    (fair_work_s65b_dispute_scope true true true false true false = false) ∧
+      fair_work_s65b_dispute_scope true true true false true true = true := by constructor <;> rfl
+theorem fair_work_s65b_dispute_scope_rejecting_assignment :
+    fair_work_s65b_dispute_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A party may refer the dispute if workplace discussions have not resolved it. Subsection 2 requires an initial workplace attempt.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65B Disputes about the operation of this Division / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f7a7b8864f5d0aaccc0cd49126fc75e567c1a22adc09786303a4fc7efd0e364c. -/
+def fair_work_s65b_workplace_referral (discussions_at_workplace unresolved : Bool) : Bool :=
+  (discussions_at_workplace && unresolved)
+theorem fair_work_s65b_workplace_referral_satisfying_assignment :
+    fair_work_s65b_workplace_referral true true = true := rfl
+theorem fair_work_s65b_workplace_referral_depends_on_discussions_at_workplace :
+    (fair_work_s65b_workplace_referral false true = false) ∧
+      fair_work_s65b_workplace_referral true true = true := by constructor <;> rfl
+theorem fair_work_s65b_workplace_referral_depends_on_unresolved :
+    (fair_work_s65b_workplace_referral true false = false) ∧
+      fair_work_s65b_workplace_referral true true = true := by constructor <;> rfl
+theorem fair_work_s65b_workplace_referral_rejecting_assignment :
+    fair_work_s65b_workplace_referral false false = false := rfl
+
+/- Reviewed on 2026-12-16. On a subsection 3 referral the FWC must first use non-arbitral means unless circumstances are exceptional.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65B Disputes about the operation of this Division / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f7a7b8864f5d0aaccc0cd49126fc75e567c1a22adc09786303a4fc7efd0e364c. -/
+def fair_work_s65b_nonarbitral_first (referred_under_3 exceptional_circumstances : Bool) : Bool :=
+  (referred_under_3 && (!exceptional_circumstances))
+theorem fair_work_s65b_nonarbitral_first_satisfying_assignment :
+    fair_work_s65b_nonarbitral_first true false = true := rfl
+theorem fair_work_s65b_nonarbitral_first_depends_on_referred_under_3 :
+    (fair_work_s65b_nonarbitral_first false false = false) ∧
+      fair_work_s65b_nonarbitral_first true false = true := by constructor <;> rfl
+theorem fair_work_s65b_nonarbitral_first_depends_on_exceptional_circumstances :
+    (fair_work_s65b_nonarbitral_first true false = true) ∧
+      fair_work_s65b_nonarbitral_first true true = false := by constructor <;> rfl
+theorem fair_work_s65b_nonarbitral_first_rejecting_assignment :
+    fair_work_s65b_nonarbitral_first false false = false := rfl
+
+/- Reviewed on 2026-12-16. The FWC may arbitrate in accordance with 65C. This permission does not require an award.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65B Disputes about the operation of this Division / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f7a7b8864f5d0aaccc0cd49126fc75e567c1a22adc09786303a4fc7efd0e364c. -/
+def fair_work_s65b_arbitration_available (referred_under_3 in_accordance_with_65c : Bool) : Bool :=
+  (referred_under_3 && in_accordance_with_65c)
+theorem fair_work_s65b_arbitration_available_satisfying_assignment :
+    fair_work_s65b_arbitration_available true true = true := rfl
+theorem fair_work_s65b_arbitration_available_depends_on_referred_under_3 :
+    (fair_work_s65b_arbitration_available false true = false) ∧
+      fair_work_s65b_arbitration_available true true = true := by constructor <;> rfl
+theorem fair_work_s65b_arbitration_available_depends_on_in_accordance_with_65c :
+    (fair_work_s65b_arbitration_available true false = false) ∧
+      fair_work_s65b_arbitration_available true true = true := by constructor <;> rfl
+theorem fair_work_s65b_arbitration_available_rejecting_assignment :
+    fair_work_s65b_arbitration_available false false = false := rfl
+
+/- Reviewed on 2026-12-16. A party may appoint a person or industrial association for support or representation. Lawyer and paid-agent permission is separately governed by section 596.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65B Disputes about the operation of this Division / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f7a7b8864f5d0aaccc0cd49126fc75e567c1a22adc09786303a4fc7efd0e364c. -/
+def fair_work_s65b_representation (employer_or_employee appoints_person_or_industrial_association for_dispute_resolution_or_fwc : Bool) : Bool :=
+  (employer_or_employee && appoints_person_or_industrial_association && for_dispute_resolution_or_fwc)
+theorem fair_work_s65b_representation_satisfying_assignment :
+    fair_work_s65b_representation true true true = true := rfl
+theorem fair_work_s65b_representation_depends_on_employer_or_employee :
+    (fair_work_s65b_representation false true true = false) ∧
+      fair_work_s65b_representation true true true = true := by constructor <;> rfl
+theorem fair_work_s65b_representation_depends_on_appoints_person_or_industrial_association :
+    (fair_work_s65b_representation true false true = false) ∧
+      fair_work_s65b_representation true true true = true := by constructor <;> rfl
+theorem fair_work_s65b_representation_depends_on_for_dispute_resolution_or_fwc :
+    (fair_work_s65b_representation true true false = false) ∧
+      fair_work_s65b_representation true true true = true := by constructor <;> rfl
+theorem fair_work_s65b_representation_rejecting_assignment :
+    fair_work_s65b_representation false false false = false := rfl
+
+/- Reviewed on 2026-12-16. In arbitration the FWC may order a refusal to be taken as made if no written response was given.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_deemed_refusal_order (no_written_65a_response : Bool) : Bool :=
+  no_written_65a_response
+theorem fair_work_s65c_deemed_refusal_order_satisfying_assignment :
+    fair_work_s65c_deemed_refusal_order true = true := rfl
+theorem fair_work_s65c_deemed_refusal_order_depends_on_no_written_65a_response :
+    (fair_work_s65c_deemed_refusal_order false = false) ∧
+      fair_work_s65c_deemed_refusal_order true = true := by constructor <;> rfl
+theorem fair_work_s65c_deemed_refusal_order_rejecting_assignment :
+    fair_work_s65c_deemed_refusal_order false = false := rfl
+
+/- Reviewed on 2026-12-16. After refusal the FWC may order it appropriate for the grounds to be taken as reasonable or not reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_grounds_order (employer_refused : Bool) : Bool :=
+  employer_refused
+theorem fair_work_s65c_grounds_order_satisfying_assignment :
+    fair_work_s65c_grounds_order true = true := rfl
+theorem fair_work_s65c_grounds_order_depends_on_employer_refused :
+    (fair_work_s65c_grounds_order false = false) ∧
+      fair_work_s65c_grounds_order true = true := by constructor <;> rfl
+theorem fair_work_s65c_grounds_order_rejecting_assignment :
+    fair_work_s65c_grounds_order false = false := rfl
+
+/- Reviewed on 2026-12-16. The FWC may order further appropriate steps, having regard to section 65A, if satisfied there was no adequate response.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_further_steps_order (fwc_satisfied_no_response_or_inadequate : Bool) : Bool :=
+  fwc_satisfied_no_response_or_inadequate
+theorem fair_work_s65c_further_steps_order_satisfying_assignment :
+    fair_work_s65c_further_steps_order true = true := rfl
+theorem fair_work_s65c_further_steps_order_depends_on_fwc_satisfied_no_response_or_inadequate :
+    (fair_work_s65c_further_steps_order false = false) ∧
+      fair_work_s65c_further_steps_order true = true := by constructor <;> rfl
+theorem fair_work_s65c_further_steps_order_rejecting_assignment :
+    fair_work_s65c_further_steps_order false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraphs 1(e) and 1(f) cannot conflict with the Act or a fair work instrument term applying to both immediately before the order, excluding an order under that paragraph.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_inconsistent_order_bar (order_under_e_or_f inconsistent_with_act inconsistent_with_prior_applicable_instrument_term : Bool) : Bool :=
+  (order_under_e_or_f && (inconsistent_with_act || inconsistent_with_prior_applicable_instrument_term))
+theorem fair_work_s65c_inconsistent_order_bar_satisfying_assignment :
+    fair_work_s65c_inconsistent_order_bar true false true = true := rfl
+theorem fair_work_s65c_inconsistent_order_bar_depends_on_order_under_e_or_f :
+    (fair_work_s65c_inconsistent_order_bar false false true = false) ∧
+      fair_work_s65c_inconsistent_order_bar true false true = true := by constructor <;> rfl
+theorem fair_work_s65c_inconsistent_order_bar_depends_on_inconsistent_with_act :
+    (fair_work_s65c_inconsistent_order_bar true false false = false) ∧
+      fair_work_s65c_inconsistent_order_bar true true false = true := by constructor <;> rfl
+theorem fair_work_s65c_inconsistent_order_bar_depends_on_inconsistent_with_prior_applicable_instrument_term :
+    (fair_work_s65c_inconsistent_order_bar true false false = false) ∧
+      fair_work_s65c_inconsistent_order_bar true false true = true := by constructor <;> rfl
+theorem fair_work_s65c_inconsistent_order_bar_rejecting_assignment :
+    fair_work_s65c_inconsistent_order_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A paragraph 1(f) order requires FWC satisfaction of no reasonable prospect without the order. Subsections 2 and 2A require consideration of fairness and consistency. Discretion remains.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_final_change_order_safeguards (fwc_satisfied_no_reasonable_prospect_without_order fairness_taken_into_account consistent_with_act consistent_with_prior_applicable_instrument_term : Bool) : Bool :=
+  (fwc_satisfied_no_reasonable_prospect_without_order && fairness_taken_into_account && consistent_with_act && consistent_with_prior_applicable_instrument_term)
+theorem fair_work_s65c_final_change_order_safeguards_satisfying_assignment :
+    fair_work_s65c_final_change_order_safeguards true true true true = true := rfl
+theorem fair_work_s65c_final_change_order_safeguards_depends_on_fwc_satisfied_no_reasonable_prospect_without_order :
+    (fair_work_s65c_final_change_order_safeguards false true true true = false) ∧
+      fair_work_s65c_final_change_order_safeguards true true true true = true := by constructor <;> rfl
+theorem fair_work_s65c_final_change_order_safeguards_depends_on_fairness_taken_into_account :
+    (fair_work_s65c_final_change_order_safeguards true false true true = false) ∧
+      fair_work_s65c_final_change_order_safeguards true true true true = true := by constructor <;> rfl
+theorem fair_work_s65c_final_change_order_safeguards_depends_on_consistent_with_act :
+    (fair_work_s65c_final_change_order_safeguards true true false true = false) ∧
+      fair_work_s65c_final_change_order_safeguards true true true true = true := by constructor <;> rfl
+theorem fair_work_s65c_final_change_order_safeguards_depends_on_consistent_with_prior_applicable_instrument_term :
+    (fair_work_s65c_final_change_order_safeguards true true true false = false) ∧
+      fair_work_s65c_final_change_order_safeguards true true true true = true := by constructor <;> rfl
+theorem fair_work_s65c_final_change_order_safeguards_rejecting_assignment :
+    fair_work_s65c_final_change_order_safeguards false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. In making any subsection 1 order the FWC must take fairness between the parties into account.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_fairness_required (order_under_1 fairness_taken_into_account : Bool) : Bool :=
+  (order_under_1 && fairness_taken_into_account)
+theorem fair_work_s65c_fairness_required_satisfying_assignment :
+    fair_work_s65c_fairness_required true true = true := rfl
+theorem fair_work_s65c_fairness_required_depends_on_order_under_1 :
+    (fair_work_s65c_fairness_required false true = false) ∧
+      fair_work_s65c_fairness_required true true = true := by constructor <;> rfl
+theorem fair_work_s65c_fairness_required_depends_on_fairness_taken_into_account :
+    (fair_work_s65c_fairness_required true false = false) ∧
+      fair_work_s65c_fairness_required true true = true := by constructor <;> rfl
+theorem fair_work_s65c_fairness_required_rejecting_assignment :
+    fair_work_s65c_fairness_required false false = false := rfl
+
+/- Reviewed on 2026-12-16. An order under 1(a) deems the employer to have refused the request.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_refusal_deemed (order_under_1a_made : Bool) : Bool :=
+  order_under_1a_made
+theorem fair_work_s65c_refusal_deemed_satisfying_assignment :
+    fair_work_s65c_refusal_deemed true = true := rfl
+theorem fair_work_s65c_refusal_deemed_depends_on_order_under_1a_made :
+    (fair_work_s65c_refusal_deemed false = false) ∧
+      fair_work_s65c_refusal_deemed true = true := by constructor <;> rfl
+theorem fair_work_s65c_refusal_deemed_rejecting_assignment :
+    fair_work_s65c_refusal_deemed false = false := rfl
+
+/- Reviewed on 2026-12-16. An order under 1(b)(i) deems the grounds reasonable business grounds. An order under 1(b)(ii) has the opposite effect.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_grounds_deemed_reasonable (order_under_1b_i_made : Bool) : Bool :=
+  order_under_1b_i_made
+theorem fair_work_s65c_grounds_deemed_reasonable_satisfying_assignment :
+    fair_work_s65c_grounds_deemed_reasonable true = true := rfl
+theorem fair_work_s65c_grounds_deemed_reasonable_depends_on_order_under_1b_i_made :
+    (fair_work_s65c_grounds_deemed_reasonable false = false) ∧
+      fair_work_s65c_grounds_deemed_reasonable true = true := by constructor <;> rfl
+theorem fair_work_s65c_grounds_deemed_reasonable_rejecting_assignment :
+    fair_work_s65c_grounds_deemed_reasonable false = false := rfl
+
+/- Reviewed on 2026-12-16. An order under 1(b)(ii) deems the grounds not reasonable business grounds.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_grounds_deemed_unreasonable (order_under_1b_ii_made : Bool) : Bool :=
+  order_under_1b_ii_made
+theorem fair_work_s65c_grounds_deemed_unreasonable_satisfying_assignment :
+    fair_work_s65c_grounds_deemed_unreasonable true = true := rfl
+theorem fair_work_s65c_grounds_deemed_unreasonable_depends_on_order_under_1b_ii_made :
+    (fair_work_s65c_grounds_deemed_unreasonable false = false) ∧
+      fair_work_s65c_grounds_deemed_unreasonable true = true := by constructor <;> rfl
+theorem fair_work_s65c_grounds_deemed_unreasonable_rejecting_assignment :
+    fair_work_s65c_grounds_deemed_unreasonable false = false := rfl
+
+/- Reviewed on 2026-12-16. A person must not contravene a term of a subsection 1 order. The subsection is a civil remedy provision.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff. -/
+def fair_work_s65c_contravention_prohibited (person contravenes_term_of_subsection_1_order : Bool) : Bool :=
+  (person && contravenes_term_of_subsection_1_order)
+theorem fair_work_s65c_contravention_prohibited_satisfying_assignment :
+    fair_work_s65c_contravention_prohibited true true = true := rfl
+theorem fair_work_s65c_contravention_prohibited_depends_on_person :
+    (fair_work_s65c_contravention_prohibited false true = false) ∧
+      fair_work_s65c_contravention_prohibited true true = true := by constructor <;> rfl
+theorem fair_work_s65c_contravention_prohibited_depends_on_contravenes_term_of_subsection_1_order :
+    (fair_work_s65c_contravention_prohibited true false = false) ∧
+      fair_work_s65c_contravention_prohibited true true = true := by constructor <;> rfl
+theorem fair_work_s65c_contravention_prohibited_rejecting_assignment :
+    fair_work_s65c_contravention_prohibited false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -41386,6 +42034,378 @@ theorem fair_work_s64_excess_average_exception_input_assignments_are_distinct : 
 theorem fair_work_s64_excess_average_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fair_work_s64_excess_average_exception_truth_table_true_count : booleanTrueCount fair_work_s64_excess_average_exception_truth_table = 1 := by decide
 theorem fair_work_s64_excess_average_exception_truth_table_false_count : booleanFalseCount fair_work_s64_excess_average_exception_truth_table = 3 := by decide
+
+def fair_work_s65_circumstances_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [pregnant, parent_or_carer_school_age_or_younger, carer_under_act, disability, age_at_least_55, experiencing_family_domestic_violence, care_for_affected_family_or_household_member] =>
+        fair_work_s65_circumstances pregnant parent_or_carer_school_age_or_younger carer_under_act disability age_at_least_55 experiencing_family_domestic_violence care_for_affected_family_or_household_member
+    | _ => false)
+theorem fair_work_s65_circumstances_truth_table_row_count : fair_work_s65_circumstances_truth_table.length = 128 := by simp [fair_work_s65_circumstances_truth_table, booleanAssignments_length]
+theorem fair_work_s65_circumstances_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem fair_work_s65_circumstances_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem fair_work_s65_circumstances_truth_table_true_count : booleanTrueCount fair_work_s65_circumstances_truth_table = 127 := by decide
+theorem fair_work_s65_circumstances_truth_table_false_count : booleanFalseCount fair_work_s65_circumstances_truth_table = 1 := by decide
+
+def fair_work_s65_general_request_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [circumstance_applies, wants_change_because_of_circumstance, change_relates_to_circumstance] =>
+        fair_work_s65_general_request circumstance_applies wants_change_because_of_circumstance change_relates_to_circumstance
+    | _ => false)
+theorem fair_work_s65_general_request_truth_table_row_count : fair_work_s65_general_request_truth_table.length = 8 := by simp [fair_work_s65_general_request_truth_table, booleanAssignments_length]
+theorem fair_work_s65_general_request_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s65_general_request_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s65_general_request_truth_table_true_count : booleanTrueCount fair_work_s65_general_request_truth_table = 1 := by decide
+theorem fair_work_s65_general_request_truth_table_false_count : booleanFalseCount fair_work_s65_general_request_truth_table = 7 := by decide
+
+def fair_work_s65_return_part_time_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [parent_or_responsible_for_child, returning_from_birth_or_adoption_leave, part_time_to_assist_child_care] =>
+        fair_work_s65_return_part_time parent_or_responsible_for_child returning_from_birth_or_adoption_leave part_time_to_assist_child_care
+    | _ => false)
+theorem fair_work_s65_return_part_time_truth_table_row_count : fair_work_s65_return_part_time_truth_table.length = 8 := by simp [fair_work_s65_return_part_time_truth_table, booleanAssignments_length]
+theorem fair_work_s65_return_part_time_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s65_return_part_time_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s65_return_part_time_truth_table_true_count : booleanTrueCount fair_work_s65_return_part_time_truth_table = 1 := by decide
+theorem fair_work_s65_return_part_time_truth_table_false_count : booleanFalseCount fair_work_s65_return_part_time_truth_table = 7 := by decide
+
+def fair_work_s65_noncasual_service_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [not_casual, continuous_service_at_least_12_months_immediately_before] =>
+        fair_work_s65_noncasual_service not_casual continuous_service_at_least_12_months_immediately_before
+    | _ => false)
+theorem fair_work_s65_noncasual_service_truth_table_row_count : fair_work_s65_noncasual_service_truth_table.length = 4 := by simp [fair_work_s65_noncasual_service_truth_table, booleanAssignments_length]
+theorem fair_work_s65_noncasual_service_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65_noncasual_service_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65_noncasual_service_truth_table_true_count : booleanTrueCount fair_work_s65_noncasual_service_truth_table = 1 := by decide
+theorem fair_work_s65_noncasual_service_truth_table_false_count : booleanFalseCount fair_work_s65_noncasual_service_truth_table = 3 := by decide
+
+def fair_work_s65_casual_service_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [casual, regular_casual_immediately_before, sequence_regular_periods_at_least_12_months, reasonable_expectation_regular_systematic_continuing] =>
+        fair_work_s65_casual_service casual regular_casual_immediately_before sequence_regular_periods_at_least_12_months reasonable_expectation_regular_systematic_continuing
+    | _ => false)
+theorem fair_work_s65_casual_service_truth_table_row_count : fair_work_s65_casual_service_truth_table.length = 16 := by simp [fair_work_s65_casual_service_truth_table, booleanAssignments_length]
+theorem fair_work_s65_casual_service_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s65_casual_service_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s65_casual_service_truth_table_true_count : booleanTrueCount fair_work_s65_casual_service_truth_table = 1 := by decide
+theorem fair_work_s65_casual_service_truth_table_false_count : booleanFalseCount fair_work_s65_casual_service_truth_table = 15 := by decide
+
+def fair_work_s65_casual_service_counts_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employment_changed_under_division_4a, period_as_regular_casual] =>
+        fair_work_s65_casual_service_counts employment_changed_under_division_4a period_as_regular_casual
+    | _ => false)
+theorem fair_work_s65_casual_service_counts_truth_table_row_count : fair_work_s65_casual_service_counts_truth_table.length = 4 := by simp [fair_work_s65_casual_service_counts_truth_table, booleanAssignments_length]
+theorem fair_work_s65_casual_service_counts_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65_casual_service_counts_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65_casual_service_counts_truth_table_true_count : booleanTrueCount fair_work_s65_casual_service_counts_truth_table = 1 := by decide
+theorem fair_work_s65_casual_service_counts_truth_table_false_count : booleanFalseCount fair_work_s65_casual_service_counts_truth_table = 3 := by decide
+
+def fair_work_s65_formal_request_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written, details_change, details_reasons] =>
+        fair_work_s65_formal_request written details_change details_reasons
+    | _ => false)
+theorem fair_work_s65_formal_request_truth_table_row_count : fair_work_s65_formal_request_truth_table.length = 8 := by simp [fair_work_s65_formal_request_truth_table, booleanAssignments_length]
+theorem fair_work_s65_formal_request_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s65_formal_request_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s65_formal_request_truth_table_true_count : booleanTrueCount fair_work_s65_formal_request_truth_table = 1 := by decide
+theorem fair_work_s65_formal_request_truth_table_false_count : booleanFalseCount fair_work_s65_formal_request_truth_table = 7 := by decide
+
+def fair_work_s65a_response_due_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [request_under_65_1, related_to_applicable_circumstances] =>
+        fair_work_s65a_response_due request_under_65_1 related_to_applicable_circumstances
+    | _ => false)
+theorem fair_work_s65a_response_due_truth_table_row_count : fair_work_s65a_response_due_truth_table.length = 4 := by simp [fair_work_s65a_response_due_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_response_due_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65a_response_due_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65a_response_due_truth_table_true_count : booleanTrueCount fair_work_s65a_response_due_truth_table = 1 := by decide
+theorem fair_work_s65a_response_due_truth_table_false_count : booleanFalseCount fair_work_s65a_response_due_truth_table = 3 := by decide
+
+def fair_work_s65a_grant_response_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [response_states_grant] =>
+        fair_work_s65a_grant_response response_states_grant
+    | _ => false)
+theorem fair_work_s65a_grant_response_truth_table_row_count : fair_work_s65a_grant_response_truth_table.length = 2 := by simp [fair_work_s65a_grant_response_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_grant_response_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s65a_grant_response_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s65a_grant_response_truth_table_true_count : booleanTrueCount fair_work_s65a_grant_response_truth_table = 1 := by decide
+theorem fair_work_s65a_grant_response_truth_table_false_count : booleanFalseCount fair_work_s65a_grant_response_truth_table = 1 := by decide
+
+def fair_work_s65a_agreed_response_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [discussed, agreed_different_change, response_sets_out_agreed_change] =>
+        fair_work_s65a_agreed_response discussed agreed_different_change response_sets_out_agreed_change
+    | _ => false)
+theorem fair_work_s65a_agreed_response_truth_table_row_count : fair_work_s65a_agreed_response_truth_table.length = 8 := by simp [fair_work_s65a_agreed_response_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_agreed_response_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s65a_agreed_response_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s65a_agreed_response_truth_table_true_count : booleanTrueCount fair_work_s65a_agreed_response_truth_table = 1 := by decide
+theorem fair_work_s65a_agreed_response_truth_table_false_count : booleanFalseCount fair_work_s65a_agreed_response_truth_table = 7 := by decide
+
+def fair_work_s65a_refusal_conditions_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [discussed, genuinely_tried_to_agree, no_agreement, regard_to_consequences, reasonable_business_grounds] =>
+        fair_work_s65a_refusal_conditions discussed genuinely_tried_to_agree no_agreement regard_to_consequences reasonable_business_grounds
+    | _ => false)
+theorem fair_work_s65a_refusal_conditions_truth_table_row_count : fair_work_s65a_refusal_conditions_truth_table.length = 32 := by simp [fair_work_s65a_refusal_conditions_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_refusal_conditions_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s65a_refusal_conditions_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s65a_refusal_conditions_truth_table_true_count : booleanTrueCount fair_work_s65a_refusal_conditions_truth_table = 1 := by decide
+theorem fair_work_s65a_refusal_conditions_truth_table_false_count : booleanFalseCount fair_work_s65a_refusal_conditions_truth_table = 31 := by decide
+
+def fair_work_s65a_refusal_response_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [states_refusal, refusal_permitted, includes_subsection_6] =>
+        fair_work_s65a_refusal_response states_refusal refusal_permitted includes_subsection_6
+    | _ => false)
+theorem fair_work_s65a_refusal_response_truth_table_row_count : fair_work_s65a_refusal_response_truth_table.length = 8 := by simp [fair_work_s65a_refusal_response_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_refusal_response_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s65a_refusal_response_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s65a_refusal_response_truth_table_true_count : booleanTrueCount fair_work_s65a_refusal_response_truth_table = 1 := by decide
+theorem fair_work_s65a_refusal_response_truth_table_false_count : booleanFalseCount fair_work_s65a_refusal_response_truth_table = 7 := by decide
+
+def fair_work_s65a_alternative_not_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonable_business_grounds_for_alternative] =>
+        fair_work_s65a_alternative_not_required reasonable_business_grounds_for_alternative
+    | _ => false)
+theorem fair_work_s65a_alternative_not_required_truth_table_row_count : fair_work_s65a_alternative_not_required_truth_table.length = 2 := by simp [fair_work_s65a_alternative_not_required_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_alternative_not_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s65a_alternative_not_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s65a_alternative_not_required_truth_table_true_count : booleanTrueCount fair_work_s65a_alternative_not_required_truth_table = 1 := by decide
+theorem fair_work_s65a_alternative_not_required_truth_table_false_count : booleanFalseCount fair_work_s65a_alternative_not_required_truth_table = 1 := by decide
+
+def fair_work_s65a_illustrative_grounds_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [too_costly, no_capacity_to_change_others, impractical_change_others_or_recruit, likely_significant_efficiency_productivity_loss, likely_significant_negative_customer_service_impact] =>
+        fair_work_s65a_illustrative_grounds too_costly no_capacity_to_change_others impractical_change_others_or_recruit likely_significant_efficiency_productivity_loss likely_significant_negative_customer_service_impact
+    | _ => false)
+theorem fair_work_s65a_illustrative_grounds_truth_table_row_count : fair_work_s65a_illustrative_grounds_truth_table.length = 32 := by simp [fair_work_s65a_illustrative_grounds_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_illustrative_grounds_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s65a_illustrative_grounds_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s65a_illustrative_grounds_truth_table_true_count : booleanTrueCount fair_work_s65a_illustrative_grounds_truth_table = 31 := by decide
+theorem fair_work_s65a_illustrative_grounds_truth_table_false_count : booleanFalseCount fair_work_s65a_illustrative_grounds_truth_table = 1 := by decide
+
+def fair_work_s65a_alternatives_disclosure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sets_out_willing_accommodating_alternatives, states_no_such_changes] =>
+        fair_work_s65a_alternatives_disclosure sets_out_willing_accommodating_alternatives states_no_such_changes
+    | _ => false)
+theorem fair_work_s65a_alternatives_disclosure_truth_table_row_count : fair_work_s65a_alternatives_disclosure_truth_table.length = 4 := by simp [fair_work_s65a_alternatives_disclosure_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_alternatives_disclosure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65a_alternatives_disclosure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65a_alternatives_disclosure_truth_table_true_count : booleanTrueCount fair_work_s65a_alternatives_disclosure_truth_table = 3 := by decide
+theorem fair_work_s65a_alternatives_disclosure_truth_table_false_count : booleanFalseCount fair_work_s65a_alternatives_disclosure_truth_table = 1 := by decide
+
+def fair_work_s65a_refusal_contents_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [details_reasons, particular_business_grounds, explains_application, alternatives_disclosed, effect_65b_65c] =>
+        fair_work_s65a_refusal_contents details_reasons particular_business_grounds explains_application alternatives_disclosed effect_65b_65c
+    | _ => false)
+theorem fair_work_s65a_refusal_contents_truth_table_row_count : fair_work_s65a_refusal_contents_truth_table.length = 32 := by simp [fair_work_s65a_refusal_contents_truth_table, booleanAssignments_length]
+theorem fair_work_s65a_refusal_contents_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s65a_refusal_contents_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s65a_refusal_contents_truth_table_true_count : booleanTrueCount fair_work_s65a_refusal_contents_truth_table = 1 := by decide
+theorem fair_work_s65a_refusal_contents_truth_table_false_count : booleanFalseCount fair_work_s65a_refusal_contents_truth_table = 31 := by decide
+
+def fair_work_s65b_dispute_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [employer_employee_division_dispute, request_under_65_1, related_to_applicable_circumstances, refused, twenty_one_days_passed, no_written_65a_response] =>
+        fair_work_s65b_dispute_scope employer_employee_division_dispute request_under_65_1 related_to_applicable_circumstances refused twenty_one_days_passed no_written_65a_response
+    | _ => false)
+theorem fair_work_s65b_dispute_scope_truth_table_row_count : fair_work_s65b_dispute_scope_truth_table.length = 64 := by simp [fair_work_s65b_dispute_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s65b_dispute_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fair_work_s65b_dispute_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fair_work_s65b_dispute_scope_truth_table_true_count : booleanTrueCount fair_work_s65b_dispute_scope_truth_table = 5 := by decide
+theorem fair_work_s65b_dispute_scope_truth_table_false_count : booleanFalseCount fair_work_s65b_dispute_scope_truth_table = 59 := by decide
+
+def fair_work_s65b_workplace_referral_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [discussions_at_workplace, unresolved] =>
+        fair_work_s65b_workplace_referral discussions_at_workplace unresolved
+    | _ => false)
+theorem fair_work_s65b_workplace_referral_truth_table_row_count : fair_work_s65b_workplace_referral_truth_table.length = 4 := by simp [fair_work_s65b_workplace_referral_truth_table, booleanAssignments_length]
+theorem fair_work_s65b_workplace_referral_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65b_workplace_referral_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65b_workplace_referral_truth_table_true_count : booleanTrueCount fair_work_s65b_workplace_referral_truth_table = 1 := by decide
+theorem fair_work_s65b_workplace_referral_truth_table_false_count : booleanFalseCount fair_work_s65b_workplace_referral_truth_table = 3 := by decide
+
+def fair_work_s65b_nonarbitral_first_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referred_under_3, exceptional_circumstances] =>
+        fair_work_s65b_nonarbitral_first referred_under_3 exceptional_circumstances
+    | _ => false)
+theorem fair_work_s65b_nonarbitral_first_truth_table_row_count : fair_work_s65b_nonarbitral_first_truth_table.length = 4 := by simp [fair_work_s65b_nonarbitral_first_truth_table, booleanAssignments_length]
+theorem fair_work_s65b_nonarbitral_first_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65b_nonarbitral_first_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65b_nonarbitral_first_truth_table_true_count : booleanTrueCount fair_work_s65b_nonarbitral_first_truth_table = 1 := by decide
+theorem fair_work_s65b_nonarbitral_first_truth_table_false_count : booleanFalseCount fair_work_s65b_nonarbitral_first_truth_table = 3 := by decide
+
+def fair_work_s65b_arbitration_available_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referred_under_3, in_accordance_with_65c] =>
+        fair_work_s65b_arbitration_available referred_under_3 in_accordance_with_65c
+    | _ => false)
+theorem fair_work_s65b_arbitration_available_truth_table_row_count : fair_work_s65b_arbitration_available_truth_table.length = 4 := by simp [fair_work_s65b_arbitration_available_truth_table, booleanAssignments_length]
+theorem fair_work_s65b_arbitration_available_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65b_arbitration_available_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65b_arbitration_available_truth_table_true_count : booleanTrueCount fair_work_s65b_arbitration_available_truth_table = 1 := by decide
+theorem fair_work_s65b_arbitration_available_truth_table_false_count : booleanFalseCount fair_work_s65b_arbitration_available_truth_table = 3 := by decide
+
+def fair_work_s65b_representation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employer_or_employee, appoints_person_or_industrial_association, for_dispute_resolution_or_fwc] =>
+        fair_work_s65b_representation employer_or_employee appoints_person_or_industrial_association for_dispute_resolution_or_fwc
+    | _ => false)
+theorem fair_work_s65b_representation_truth_table_row_count : fair_work_s65b_representation_truth_table.length = 8 := by simp [fair_work_s65b_representation_truth_table, booleanAssignments_length]
+theorem fair_work_s65b_representation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s65b_representation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s65b_representation_truth_table_true_count : booleanTrueCount fair_work_s65b_representation_truth_table = 1 := by decide
+theorem fair_work_s65b_representation_truth_table_false_count : booleanFalseCount fair_work_s65b_representation_truth_table = 7 := by decide
+
+def fair_work_s65c_deemed_refusal_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [no_written_65a_response] =>
+        fair_work_s65c_deemed_refusal_order no_written_65a_response
+    | _ => false)
+theorem fair_work_s65c_deemed_refusal_order_truth_table_row_count : fair_work_s65c_deemed_refusal_order_truth_table.length = 2 := by simp [fair_work_s65c_deemed_refusal_order_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_deemed_refusal_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s65c_deemed_refusal_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s65c_deemed_refusal_order_truth_table_true_count : booleanTrueCount fair_work_s65c_deemed_refusal_order_truth_table = 1 := by decide
+theorem fair_work_s65c_deemed_refusal_order_truth_table_false_count : booleanFalseCount fair_work_s65c_deemed_refusal_order_truth_table = 1 := by decide
+
+def fair_work_s65c_grounds_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employer_refused] =>
+        fair_work_s65c_grounds_order employer_refused
+    | _ => false)
+theorem fair_work_s65c_grounds_order_truth_table_row_count : fair_work_s65c_grounds_order_truth_table.length = 2 := by simp [fair_work_s65c_grounds_order_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_grounds_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s65c_grounds_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s65c_grounds_order_truth_table_true_count : booleanTrueCount fair_work_s65c_grounds_order_truth_table = 1 := by decide
+theorem fair_work_s65c_grounds_order_truth_table_false_count : booleanFalseCount fair_work_s65c_grounds_order_truth_table = 1 := by decide
+
+def fair_work_s65c_further_steps_order_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [fwc_satisfied_no_response_or_inadequate] =>
+        fair_work_s65c_further_steps_order fwc_satisfied_no_response_or_inadequate
+    | _ => false)
+theorem fair_work_s65c_further_steps_order_truth_table_row_count : fair_work_s65c_further_steps_order_truth_table.length = 2 := by simp [fair_work_s65c_further_steps_order_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_further_steps_order_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s65c_further_steps_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s65c_further_steps_order_truth_table_true_count : booleanTrueCount fair_work_s65c_further_steps_order_truth_table = 1 := by decide
+theorem fair_work_s65c_further_steps_order_truth_table_false_count : booleanFalseCount fair_work_s65c_further_steps_order_truth_table = 1 := by decide
+
+def fair_work_s65c_inconsistent_order_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [order_under_e_or_f, inconsistent_with_act, inconsistent_with_prior_applicable_instrument_term] =>
+        fair_work_s65c_inconsistent_order_bar order_under_e_or_f inconsistent_with_act inconsistent_with_prior_applicable_instrument_term
+    | _ => false)
+theorem fair_work_s65c_inconsistent_order_bar_truth_table_row_count : fair_work_s65c_inconsistent_order_bar_truth_table.length = 8 := by simp [fair_work_s65c_inconsistent_order_bar_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_inconsistent_order_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s65c_inconsistent_order_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s65c_inconsistent_order_bar_truth_table_true_count : booleanTrueCount fair_work_s65c_inconsistent_order_bar_truth_table = 3 := by decide
+theorem fair_work_s65c_inconsistent_order_bar_truth_table_false_count : booleanFalseCount fair_work_s65c_inconsistent_order_bar_truth_table = 5 := by decide
+
+def fair_work_s65c_final_change_order_safeguards_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [fwc_satisfied_no_reasonable_prospect_without_order, fairness_taken_into_account, consistent_with_act, consistent_with_prior_applicable_instrument_term] =>
+        fair_work_s65c_final_change_order_safeguards fwc_satisfied_no_reasonable_prospect_without_order fairness_taken_into_account consistent_with_act consistent_with_prior_applicable_instrument_term
+    | _ => false)
+theorem fair_work_s65c_final_change_order_safeguards_truth_table_row_count : fair_work_s65c_final_change_order_safeguards_truth_table.length = 16 := by simp [fair_work_s65c_final_change_order_safeguards_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_final_change_order_safeguards_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s65c_final_change_order_safeguards_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s65c_final_change_order_safeguards_truth_table_true_count : booleanTrueCount fair_work_s65c_final_change_order_safeguards_truth_table = 1 := by decide
+theorem fair_work_s65c_final_change_order_safeguards_truth_table_false_count : booleanFalseCount fair_work_s65c_final_change_order_safeguards_truth_table = 15 := by decide
+
+def fair_work_s65c_fairness_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [order_under_1, fairness_taken_into_account] =>
+        fair_work_s65c_fairness_required order_under_1 fairness_taken_into_account
+    | _ => false)
+theorem fair_work_s65c_fairness_required_truth_table_row_count : fair_work_s65c_fairness_required_truth_table.length = 4 := by simp [fair_work_s65c_fairness_required_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_fairness_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65c_fairness_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65c_fairness_required_truth_table_true_count : booleanTrueCount fair_work_s65c_fairness_required_truth_table = 1 := by decide
+theorem fair_work_s65c_fairness_required_truth_table_false_count : booleanFalseCount fair_work_s65c_fairness_required_truth_table = 3 := by decide
+
+def fair_work_s65c_refusal_deemed_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [order_under_1a_made] =>
+        fair_work_s65c_refusal_deemed order_under_1a_made
+    | _ => false)
+theorem fair_work_s65c_refusal_deemed_truth_table_row_count : fair_work_s65c_refusal_deemed_truth_table.length = 2 := by simp [fair_work_s65c_refusal_deemed_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_refusal_deemed_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s65c_refusal_deemed_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s65c_refusal_deemed_truth_table_true_count : booleanTrueCount fair_work_s65c_refusal_deemed_truth_table = 1 := by decide
+theorem fair_work_s65c_refusal_deemed_truth_table_false_count : booleanFalseCount fair_work_s65c_refusal_deemed_truth_table = 1 := by decide
+
+def fair_work_s65c_grounds_deemed_reasonable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [order_under_1b_i_made] =>
+        fair_work_s65c_grounds_deemed_reasonable order_under_1b_i_made
+    | _ => false)
+theorem fair_work_s65c_grounds_deemed_reasonable_truth_table_row_count : fair_work_s65c_grounds_deemed_reasonable_truth_table.length = 2 := by simp [fair_work_s65c_grounds_deemed_reasonable_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_grounds_deemed_reasonable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s65c_grounds_deemed_reasonable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s65c_grounds_deemed_reasonable_truth_table_true_count : booleanTrueCount fair_work_s65c_grounds_deemed_reasonable_truth_table = 1 := by decide
+theorem fair_work_s65c_grounds_deemed_reasonable_truth_table_false_count : booleanFalseCount fair_work_s65c_grounds_deemed_reasonable_truth_table = 1 := by decide
+
+def fair_work_s65c_grounds_deemed_unreasonable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [order_under_1b_ii_made] =>
+        fair_work_s65c_grounds_deemed_unreasonable order_under_1b_ii_made
+    | _ => false)
+theorem fair_work_s65c_grounds_deemed_unreasonable_truth_table_row_count : fair_work_s65c_grounds_deemed_unreasonable_truth_table.length = 2 := by simp [fair_work_s65c_grounds_deemed_unreasonable_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_grounds_deemed_unreasonable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s65c_grounds_deemed_unreasonable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s65c_grounds_deemed_unreasonable_truth_table_true_count : booleanTrueCount fair_work_s65c_grounds_deemed_unreasonable_truth_table = 1 := by decide
+theorem fair_work_s65c_grounds_deemed_unreasonable_truth_table_false_count : booleanFalseCount fair_work_s65c_grounds_deemed_unreasonable_truth_table = 1 := by decide
+
+def fair_work_s65c_contravention_prohibited_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person, contravenes_term_of_subsection_1_order] =>
+        fair_work_s65c_contravention_prohibited person contravenes_term_of_subsection_1_order
+    | _ => false)
+theorem fair_work_s65c_contravention_prohibited_truth_table_row_count : fair_work_s65c_contravention_prohibited_truth_table.length = 4 := by simp [fair_work_s65c_contravention_prohibited_truth_table, booleanAssignments_length]
+theorem fair_work_s65c_contravention_prohibited_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s65c_contravention_prohibited_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s65c_contravention_prohibited_truth_table_true_count : booleanTrueCount fair_work_s65c_contravention_prohibited_truth_table = 1 := by decide
+theorem fair_work_s65c_contravention_prohibited_truth_table_false_count : booleanFalseCount fair_work_s65c_contravention_prohibited_truth_table = 3 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

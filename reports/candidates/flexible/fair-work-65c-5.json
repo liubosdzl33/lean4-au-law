@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:17:33.187700+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "65C",
+  "provision_key": "v3:1d855748bbdd11298241175d7156dd1b7ea0438df1c824cafe73e07a2a291c3c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration",
+  "extractor_version": 5,
+  "provision_sha256": "8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff",
+  "focus": "5",
+  "focus_span": {
+    "start": 2207,
+    "end": 2549,
+    "sha256": "51987bacfea136f8dce45583b855a2b6f87b74726d4a3ba3a89b2b158b5f9708"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the grounds are taken to be reasonable business grounds following the specified FWC order.",
+  "usage": {
+    "elapsed_ms": 2028.65,
+    "prompt_tokens": 377,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 130562250
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2337.16,
+        "prompt_tokens": 358,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 224,
+        "load_duration_ns": 134205223
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2028.65,
+        "prompt_tokens": 377,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 130562250
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "reasonable_business_grounds_after_fwc_order",
+    "meaning": "true means the grounds are taken to be reasonable business grounds following the specified FWC order",
+    "inputs": [
+      "order_under_subparagraph_1b_i",
+      "order_under_subparagraph_1b_ii"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_under_subparagraph_1b_i",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "order_under_subparagraph_1b_ii",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the actual content of the request or the nature of the refusal",
+      "does not model the specific criteria for what constitutes reasonable business grounds",
+      "does not model the process by which the FWC makes the order"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "order_under_subparagraph_1b_i"
+      },
+      {
+        "not": {
+          "var": "order_under_subparagraph_1b_ii"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2326,
+    "end": 2414,
+    "sha256": "688a9c956391fa6e22fe309c3e2b7797e0ba6d8a8599b24f1a5173b40a6a1e5d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

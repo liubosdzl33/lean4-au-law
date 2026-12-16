@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T07:19:52.394438+00:00",
+  "jobs_sha256": "dc8baa9a1127e8eeeda5efcf2179a287414a1706e800b69699227d9db47167ff",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-65-2-casual",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "489cde7a303e5754aa0a896551821bde00299c0983ddd7802ebfcfcf12f88020"
+    }
+  ]
+}

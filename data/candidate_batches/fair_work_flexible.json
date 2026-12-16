@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-65-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:811387f87723182646fbcaa00c21bbb34f4e6c2689cc146ce220e0b48df44fba",
+      "focus": "2",
+      "task": "Whether the employee meets the service requirement for a flexible working request, including the separate casual and non-casual routes."
+    },
+    {
+      "name": "fair-work-65a-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:06ade3adb3c816889a0471c0fe71dfabff81dfddc4e6dd179e90c5b9362effb5",
+      "focus": "3",
+      "task": "Whether the employer may refuse the request under subsection 3, accounting for every required condition."
+    },
+    {
+      "name": "fair-work-65a-6",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:06ade3adb3c816889a0471c0fe71dfabff81dfddc4e6dd179e90c5b9362effb5",
+      "focus": "6",
+      "task": "Whether a written refusal response contains the required reasons, grounds, alternatives and dispute information."
+    },
+    {
+      "name": "fair-work-65b-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c7ed76a345d7edbc5beb6c5daf9ed07c2fb09b9ed6641e6f31b15ea15cfc3b68",
+      "focus": "1",
+      "task": "Whether this dispute falls within subsection 1, including refusal or the elapsed-time and no-response route."
+    },
+    {
+      "name": "fair-work-65b-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c7ed76a345d7edbc5beb6c5daf9ed07c2fb09b9ed6641e6f31b15ea15cfc3b68",
+      "focus": "3",
+      "task": "Whether a party may refer the dispute to the FWC after workplace discussions."
+    },
+    {
+      "name": "fair-work-65c-2a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1d855748bbdd11298241175d7156dd1b7ea0438df1c824cafe73e07a2a291c3c",
+      "focus": "2A",
+      "task": "Whether a proposed order under paragraph 1(e) or (f) is barred by inconsistency with the Act or an applicable fair work instrument."
+    },
+    {
+      "name": "fair-work-65c-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1d855748bbdd11298241175d7156dd1b7ea0438df1c824cafe73e07a2a291c3c",
+      "focus": "3",
+      "task": "Whether the additional requirement for an order under paragraph 1(f) is met."
+    },
+    {
+      "name": "fair-work-65c-5",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:1d855748bbdd11298241175d7156dd1b7ea0438df1c824cafe73e07a2a291c3c",
+      "focus": "5",
+      "task": "Whether the grounds are taken to be reasonable business grounds following the specified FWC order."
+    }
+  ]
+}

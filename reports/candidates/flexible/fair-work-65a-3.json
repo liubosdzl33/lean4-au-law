@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:17:08.571178+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "65A",
+  "provision_key": "v3:06ade3adb3c816889a0471c0fe71dfabff81dfddc4e6dd179e90c5b9362effb5",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65A Responding to requests for flexible working arrangements",
+  "extractor_version": 5,
+  "provision_sha256": "10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4",
+  "focus": "3",
+  "focus_span": {
+    "start": 760,
+    "end": 1471,
+    "sha256": "045199d99acbee3c57961e696bd6dc44382d7a270f03722bac525072f77ebac1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employer may refuse the request under subsection 3, accounting for every required condition.",
+  "usage": {
+    "elapsed_ms": 2712.17,
+    "prompt_tokens": 443,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 263,
+    "load_duration_ns": 125030238
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2712.17,
+        "prompt_tokens": 443,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 263,
+        "load_duration_ns": 125030238
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_refuse_request",
+    "meaning": "true means the employer is permitted to refuse the request under subsection 3",
+    "inputs": [
+      "discussed_request",
+      "genuinely_tried_agreement",
+      "no_agreement_reached",
+      "regard_consequences",
+      "reasonable_business_grounds"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "discussed_request",
+          "value": true
+        },
+        {
+          "input": "genuinely_tried_agreement",
+          "value": true
+        },
+        {
+          "input": "no_agreement_reached",
+          "value": true
+        },
+        {
+          "input": "regard_consequences",
+          "value": true
+        },
+        {
+          "input": "reasonable_business_grounds",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness of business grounds is not explicitly defined in this subsection and is subject to interpretation under subsection 65C(5)",
+      "the phrase 'genuinely tried to reach an agreement' is not quantified and may be subject to subjective interpretation",
+      "the consequences of refusal are not specified, leaving the assessment of 'regard to consequences' open to interpretation"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "discussed_request"
+      },
+      {
+        "var": "genuinely_tried_agreement"
+      },
+      {
+        "var": "no_agreement_reached"
+      },
+      {
+        "var": "regard_consequences"
+      },
+      {
+        "var": "reasonable_business_grounds"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 760,
+    "end": 808,
+    "sha256": "e1ac09ada7ea0fb0d36300fae8e6a47550a4b0a72bd47a02cacc0f6af76df44e"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

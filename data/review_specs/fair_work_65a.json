@@ -1,0 +1,294 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "65A",
+  "provision_key": "v3:06ade3adb3c816889a0471c0fe71dfabff81dfddc4e6dd179e90c5b9362effb5",
+  "provision_sha256": "10fc6d50c2f2f88ac1ee82a8a9cabb796795da46833bf096d404ae127b7853c4",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "65A(1)": {
+      "start": 87,
+      "end": 328,
+      "sha256": "4570db5b98b256e1cc3be60379be78798c022cbe49a93574dee6cf0f4c4ef1b4"
+    },
+    "65A(2)": {
+      "start": 329,
+      "end": 759,
+      "sha256": "f1b3065b15fc2bf12b210a4bf419b16442a3e227a9e04d47a1f92786d3c4f350"
+    },
+    "65A(3)": {
+      "start": 760,
+      "end": 1470,
+      "sha256": "0eb274121368a83fb2c301d4c2fecf7a9008f66e185c30d31f86ad16f5d4dcc3"
+    },
+    "65A(4)": {
+      "start": 1471,
+      "end": 1748,
+      "sha256": "0eefb17e6e290b8ec8d7107935afbaf0a2bb30d8fcc338c68240e1d7649e90de"
+    },
+    "65A(5)": {
+      "start": 1749,
+      "end": 3095,
+      "sha256": "3aba02ba90bbf9290e2d922e1cad1ccae6500316ad976e160679eb0587362a8e"
+    },
+    "65A(6)": {
+      "start": 3096,
+      "end": 3816,
+      "sha256": "c739330af041f837d14eea3424022d562f7db90b77967a91e389a40d7234acbf"
+    },
+    "65A(7)": {
+      "start": 3817,
+      "end": 4011,
+      "sha256": "390265331a6ac9d9f8977f8e155a6ed83a505a51aa623318b617884b99197552"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s65a_response_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 21,
+      "unit": "days",
+      "review_note": "Written response is due within 21 days of a request under subsection 65(1).",
+      "passage_ids": [
+        "65A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_response_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "request_under_65_1",
+        "related_to_applicable_circumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request_under_65_1"
+          },
+          {
+            "var": "related_to_applicable_circumstances"
+          }
+        ]
+      },
+      "review_note": "A request under 65(1) relating to applicable circumstances triggers the written response duty.",
+      "passage_ids": [
+        "65A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_grant_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "response_states_grant"
+      ],
+      "formula": {
+        "var": "response_states_grant"
+      },
+      "review_note": "A response may state that the employer grants the request.",
+      "passage_ids": [
+        "65A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_agreed_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "discussed",
+        "agreed_different_change",
+        "response_sets_out_agreed_change"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discussed"
+          },
+          {
+            "var": "agreed_different_change"
+          },
+          {
+            "var": "response_sets_out_agreed_change"
+          }
+        ]
+      },
+      "review_note": "After discussion, a different agreed change may be set out in the response.",
+      "passage_ids": [
+        "65A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_refusal_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "discussed",
+        "genuinely_tried_to_agree",
+        "no_agreement",
+        "regard_to_consequences",
+        "reasonable_business_grounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discussed"
+          },
+          {
+            "var": "genuinely_tried_to_agree"
+          },
+          {
+            "var": "no_agreement"
+          },
+          {
+            "var": "regard_to_consequences"
+          },
+          {
+            "var": "reasonable_business_grounds"
+          }
+        ]
+      },
+      "review_note": "Every condition is necessary for refusal. Reasonableness and genuine efforts require contextual findings.",
+      "passage_ids": [
+        "65A(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_refusal_response",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "states_refusal",
+        "refusal_permitted",
+        "includes_subsection_6"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "states_refusal"
+          },
+          {
+            "var": "refusal_permitted"
+          },
+          {
+            "var": "includes_subsection_6"
+          }
+        ]
+      },
+      "review_note": "A refusal response must be permitted by subsection 3 and include subsection 6 matters.",
+      "passage_ids": [
+        "65A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_alternative_not_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "reasonable_business_grounds_for_alternative"
+      ],
+      "formula": {
+        "var": "reasonable_business_grounds_for_alternative"
+      },
+      "review_note": "The genuine attempt provision does not require agreement to a change if reasonable business grounds would justify refusing it.",
+      "passage_ids": [
+        "65A(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_illustrative_grounds",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "too_costly",
+        "no_capacity_to_change_others",
+        "impractical_change_others_or_recruit",
+        "likely_significant_efficiency_productivity_loss",
+        "likely_significant_negative_customer_service_impact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "too_costly"
+          },
+          {
+            "var": "no_capacity_to_change_others"
+          },
+          {
+            "var": "impractical_change_others_or_recruit"
+          },
+          {
+            "var": "likely_significant_efficiency_productivity_loss"
+          },
+          {
+            "var": "likely_significant_negative_customer_service_impact"
+          }
+        ]
+      },
+      "review_note": "These are examples only. A different ground can still be reasonable in the employer’s circumstances.",
+      "passage_ids": [
+        "65A(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_alternatives_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "sets_out_willing_accommodating_alternatives",
+        "states_no_such_changes"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sets_out_willing_accommodating_alternatives"
+          },
+          {
+            "var": "states_no_such_changes"
+          }
+        ]
+      },
+      "review_note": "Set out other changes the employer is willing to make that accommodate the circumstances to any extent, or state there are none.",
+      "passage_ids": [
+        "65A(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s65a_refusal_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "details_reasons",
+        "particular_business_grounds",
+        "explains_application",
+        "alternatives_disclosed",
+        "effect_65b_65c"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "details_reasons"
+          },
+          {
+            "var": "particular_business_grounds"
+          },
+          {
+            "var": "explains_application"
+          },
+          {
+            "var": "alternatives_disclosed"
+          },
+          {
+            "var": "effect_65b_65c"
+          }
+        ]
+      },
+      "review_note": "All refusal disclosures are required. Alternatives disclosed uses the two routes in subsection 6(c).",
+      "passage_ids": [
+        "65A(6)"
+      ]
+    }
+  ]
+}

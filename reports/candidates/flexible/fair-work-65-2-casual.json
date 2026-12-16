@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:19:52.381479+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "65",
+  "provision_key": "v3:811387f87723182646fbcaa00c21bbb34f4e6c2689cc146ce220e0b48df44fba",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65 Requests for flexible working arrangements",
+  "extractor_version": 5,
+  "provision_sha256": "825566fb625aa159d740c3dc1b057fe5deea553354894a4e9bfdfc47bf64cecd",
+  "focus": "2",
+  "focus_span": {
+    "start": 1495,
+    "end": 2091,
+    "sha256": "887b03be7750071801f4c15645f58058a7d619905871b749705efde7527acde1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For a casual employee only, determine whether the regular casual service and continuing employment requirements in subsection 2(b) are met.",
+  "usage": {
+    "elapsed_ms": 2237.49,
+    "prompt_tokens": 408,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 224,
+    "load_duration_ns": 124619683
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2237.49,
+        "prompt_tokens": 408,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 224,
+        "load_duration_ns": 124619683
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "casual_employee_meets_requirements",
+    "meaning": "true means the casual employee satisfies the regular casual service and continuing employment requirements in subsection 2(b) of section 65",
+    "inputs": [
+      "is_regular_casual_employee",
+      "employed_on_casual_basis_for_12_months",
+      "reasonable_expectation_of_continuing_employment"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_regular_casual_employee",
+          "value": true
+        },
+        {
+          "input": "employed_on_casual_basis_for_12_months",
+          "value": true
+        },
+        {
+          "input": "reasonable_expectation_of_continuing_employment",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the definition of 'regular casual employee'",
+      "does not model the definition of 'reasonable expectation'",
+      "does not model the sequence of employment periods"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_regular_casual_employee"
+      },
+      {
+        "var": "employed_on_casual_basis_for_12_months"
+      },
+      {
+        "var": "reasonable_expectation_of_continuing_employment"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1981,
+    "end": 2090,
+    "sha256": "1db56553d493ee8f50920667e6ff2426c61abce5b951de3e77332418e73ba734"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

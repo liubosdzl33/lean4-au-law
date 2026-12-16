@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:17:27.693891+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "65C",
+  "provision_key": "v3:1d855748bbdd11298241175d7156dd1b7ea0438df1c824cafe73e07a2a291c3c",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4 — Requests for flexible working arrangements / section 65C Arbitration",
+  "extractor_version": 5,
+  "provision_sha256": "8f8145adeed9152961fc7b1cc7128335b94646db5e131a346786e57fcce053ff",
+  "focus": "3",
+  "focus_span": {
+    "start": 1916,
+    "end": 2102,
+    "sha256": "27fc5f0694cf9be02fb6a32e03fb086210632672c28c85119f7fc36649c6ee35"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the additional requirement for an order under paragraph 1(f) is met.",
+  "usage": {
+    "elapsed_ms": 1998.88,
+    "prompt_tokens": 305,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 137254073
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1998.88,
+        "prompt_tokens": 305,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 137254073
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "order_under_1f_may_be_made",
+    "meaning": "true means the Fair Work Commission is satisfied there is no reasonable prospect of the dispute being resolved without the making of an order under paragraph (1)(f) of section 65C",
+    "inputs": [
+      "reasonable_prospect_of_resolution",
+      "dispute_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_prospect_of_resolution",
+          "value": false
+        },
+        {
+          "input": "dispute_exists",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the definition of 'reasonable prospect' is not modeled",
+      "the criteria for determining whether a dispute exists is not modeled",
+      "the subjective satisfaction of the FWC is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "reasonable_prospect_of_resolution"
+        }
+      },
+      {
+        "var": "dispute_exists"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1916,
+    "end": 2101,
+    "sha256": "d078067b79315fa255e5cf9b648ab907f3652f09042a293848db58ed8876bc69"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

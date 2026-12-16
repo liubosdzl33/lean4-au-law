@@ -1,0 +1,242 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "b7d771fa149b107beac94b4ed250aa0c93cce2f7275d2a068edcc00a3195659e",
+  "lean_sha256": "02b70c8fad5d110d3326c7287cda09de96f8e1210ec786cf982f870ebaf1ccdc",
+  "usage": {
+    "attempts": 21,
+    "missing_usage": 0,
+    "prompt_tokens": 12763,
+    "generated_tokens": 4594,
+    "model_elapsed_ms": 52831.71
+  },
+  "comparisons": [
+    {
+      "section": "125",
+      "status": "unreviewed",
+      "assumptions": "A single target is stated and the form is approved. Lessor and provider share a role in Lean.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_application_for_payment": true,
+            "is_payment_directed_to_lessor": false,
+            "is_payment_directed_to_provider": false,
+            "is_payment_directed_to_contributor": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_application_for_payment": true,
+            "is_payment_directed_to_lessor": false,
+            "is_payment_directed_to_provider": true,
+            "is_payment_directed_to_contributor": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_application_for_payment": true,
+            "is_payment_directed_to_lessor": true,
+            "is_payment_directed_to_provider": false,
+            "is_payment_directed_to_contributor": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "128",
+      "status": "unreviewed",
+      "assumptions": "There is one contributor. Compare whether that contributor is the interested person.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "application_directs_payment_to_contributor": false,
+            "application_made_only_by_lessor_or_provider": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_directs_payment_to_contributor": true,
+            "application_made_only_by_lessor_or_provider": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "132",
+      "status": "unreviewed",
+      "assumptions": "One contributor is non-applicant. Proportional and full-share findings cover the entire application.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "non_applicant_contributor": true,
+            "application_directs_payment_to_non_applicant": false,
+            "payment_proportional_to_share_of_bond": false,
+            "payment_entire_share_of_bond": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "non_applicant_contributor": true,
+            "application_directs_payment_to_non_applicant": false,
+            "payment_proportional_to_share_of_bond": false,
+            "payment_entire_share_of_bond": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "non_applicant_contributor": true,
+            "application_directs_payment_to_non_applicant": false,
+            "payment_proportional_to_share_of_bond": true,
+            "payment_entire_share_of_bond": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "non_applicant_contributor": true,
+            "application_directs_payment_to_non_applicant": false,
+            "payment_proportional_to_share_of_bond": true,
+            "payment_entire_share_of_bond": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "non_applicant_contributor": true,
+            "application_directs_payment_to_non_applicant": true,
+            "payment_proportional_to_share_of_bond": false,
+            "payment_entire_share_of_bond": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "non_applicant_contributor": true,
+            "application_directs_payment_to_non_applicant": true,
+            "payment_proportional_to_share_of_bond": false,
+            "payment_entire_share_of_bond": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "non_applicant_contributor": true,
+            "application_directs_payment_to_non_applicant": true,
+            "payment_proportional_to_share_of_bond": true,
+            "payment_entire_share_of_bond": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "non_applicant_contributor": true,
+            "application_directs_payment_to_non_applicant": true,
+            "payment_proportional_to_share_of_bond": true,
+            "payment_entire_share_of_bond": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "135A",
+      "status": "unreviewed",
+      "assumptions": "The applicant satisfies the statutory termination test when qualified is true.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "application_made_by_person_mentioned_in_1": true,
+            "subdivisions_2_and_3_do_not_apply": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "136",
+      "status": "unreviewed",
+      "assumptions": "The application is under section 125 and the route is known.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "136A",
+      "status": "unreviewed",
+      "assumptions": "Notice was received when given. The person is an interested person.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "136AA",
+      "status": "unreviewed",
+      "assumptions": "A claim to the provider is in scope. Compare the reasonable-efforts exception.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "136B",
+      "status": "unreviewed",
+      "assumptions": "The applicant is interested and the application is within seven days.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "136C",
+      "status": "unreviewed",
+      "assumptions": "The person is eligible and any request is within the claim period, for one day.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "136E",
+      "status": "unreviewed",
+      "assumptions": "All dispute requests were withdrawn. The draft has no input for that statutory route.",
+      "assignments": 1,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "dispute_resolution_requests_made": true,
+            "conciliation_process_ends_without_resolution": false,
+            "applications_to_tribunal_withdrawn_or_dismissed": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

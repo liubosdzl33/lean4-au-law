@@ -1,0 +1,963 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "125": "When may an application direct a payment to a person?",
+      "128": "When is the contributor an interested person for a provider-only application?",
+      "132": "When is a non-applicant contributor an interested person?",
+      "135A": "When does the affected-applicant subdivision displace subdivisions 2 and 3?",
+      "136": "When must the authority give written notice to interested persons?",
+      "136A": "When may an interested person request dispute resolution?",
+      "136AA": "When is the duty to give claim evidence excluded?",
+      "136B": "When may an interested person apply to the tribunal after conciliation?",
+      "136C": "When may the authority grant an extension of the claim period?",
+      "136E": "When must the authority pay as directed after all dispute requests are withdrawn?"
+    }
+  },
+  "drafts": {
+    "125": {
+      "binding": {
+        "section": "125",
+        "text_sha256": "67a58afddfa817d2dafb802f07876c330ef95f0084cf7bd8cb746571015e316f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2439.85,
+            "prompt_sha256": "4ed6a9447a0fb13111a76c12ee15d5377ba39ea40fd1a7dc04ad8c9862fe88e6",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 340,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 229,
+            "load_duration_ns": 132102958
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_direct_payment_to_person",
+        "meaning": "true means the application may direct a payment to be made to the lessor, provider or a contributor for the bond",
+        "inputs": [
+          "is_application_for_payment",
+          "is_payment_directed_to_lessor",
+          "is_payment_directed_to_provider",
+          "is_payment_directed_to_contributor"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_application_for_payment",
+              "value": true
+            },
+            {
+              "input": "is_payment_directed_to_lessor",
+              "value": true
+            },
+            {
+              "input": "is_payment_directed_to_provider",
+              "value": true
+            },
+            {
+              "input": "is_payment_directed_to_contributor",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "does not model the requirement for the application to be in the approved form",
+          "does not model the condition that the payment must be for a rental bond",
+          "does not model the legal authority or jurisdictional context"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_application_for_payment"
+          },
+          {
+            "var": "is_payment_directed_to_lessor"
+          },
+          {
+            "var": "is_payment_directed_to_provider"
+          },
+          {
+            "var": "is_payment_directed_to_contributor"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 159,
+        "end": 231,
+        "sha256": "8ea88e8861297245a7ca6124d68322f75c1099d801e3283f4269e694385817d6",
+        "truth_table_rows": 16,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_direct_payment_to_person (arg_is_application_for_payment arg_is_payment_directed_to_lessor arg_is_payment_directed_to_provider arg_is_payment_directed_to_contributor : Bool) : Bool :=\n  (arg_is_application_for_payment && arg_is_payment_directed_to_lessor && arg_is_payment_directed_to_provider && arg_is_payment_directed_to_contributor)\ntheorem candidate_may_direct_payment_to_person_has_true_case : candidate_may_direct_payment_to_person true true true true = true := by decide\ntheorem candidate_may_direct_payment_to_person_has_false_case : candidate_may_direct_payment_to_person false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "128": {
+      "binding": {
+        "section": "128",
+        "text_sha256": "86877d6c3b2872975f1d9728e600d4d7f103a9a6fd55246db90cc673973068d0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2067.03,
+            "prompt_sha256": "747b2a1520c546b22ed8620964ec626f923cbd7cd1a2b7281ce4da912e8da581",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 394,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 137577961
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1574.02,
+            "prompt_sha256": "3e23b4dcc77796bc1791a88cb962c7932ded76e496166f943d49ed575bd0b8a8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 411,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 118,
+            "load_duration_ns": 160389435
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1852.09,
+            "prompt_sha256": "6bf7593f32eacbe9e9678648ffe63b8f6378bafdf0afd8dcf4ba9a300c02c8c8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 414,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 129384673
+          }
+        }
+      ],
+      "candidate": {
+        "name": "contributor_is_interested_person",
+        "meaning": "true means the contributor is the interested person for the payment",
+        "inputs": [
+          "application_directs_payment_to_contributor",
+          "application_made_only_by_lessor_or_provider"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_directs_payment_to_contributor",
+              "value": true
+            },
+            {
+              "input": "application_made_only_by_lessor_or_provider",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "does not model the definition of 'interested person' or 'payment'",
+          "does not model the conditions of subdivision 4",
+          "does not model the context of 'provider-only application'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_directs_payment_to_contributor"
+          },
+          {
+            "var": "application_made_only_by_lessor_or_provider"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 506,
+        "end": 584,
+        "sha256": "1cb0e3a78bc51705bd0ea75410351dd8533b9878f42ab3cfbc8c45b75addd189",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_contributor_is_interested_person (arg_application_directs_payment_to_contributor arg_application_made_only_by_lessor_or_provider : Bool) : Bool :=\n  (arg_application_directs_payment_to_contributor && arg_application_made_only_by_lessor_or_provider)\ntheorem candidate_contributor_is_interested_person_has_true_case : candidate_contributor_is_interested_person true true = true := by decide\ntheorem candidate_contributor_is_interested_person_has_false_case : candidate_contributor_is_interested_person false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "132": {
+      "binding": {
+        "section": "132",
+        "text_sha256": "20f7d26b616c62b06fa01eb3fe69a9918914d668dc8610cd8e53bffdf3a86087"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2485.78,
+            "prompt_sha256": "c5af1dc32c3477081ec094c99263a047d6d350a00181ed0705457d575b81fb14",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 671,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 231,
+            "load_duration_ns": 128922707
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1995.53,
+            "prompt_sha256": "e37f3ef9c38d849ea72436536c1c3031e2340b83f01db6e71e7807bc66f36060",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 688,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 127420164
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3605.7,
+            "prompt_sha256": "e37f3ef9c38d849ea72436536c1c3031e2340b83f01db6e71e7807bc66f36060",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 688,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 294,
+            "load_duration_ns": 127684690
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2943.75,
+            "prompt_sha256": "faf853e7588c35fa96d9968c4795fbc1fa039380b601e4168bdaf735fa963211",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 739,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 273,
+            "load_duration_ns": 128948786
+          },
+          "original_name": "is_non_applicant_contributor_an_interested_person",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_132",
+        "meaning": "true means the non-applicant contributor is an interested person for the payment",
+        "inputs": [
+          "non_applicant_contributor",
+          "application_directs_payment_to_non_applicant",
+          "payment_proportional_to_share_of_bond",
+          "payment_entire_share_of_bond"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "non_applicant_contributor",
+              "value": true
+            },
+            {
+              "input": "application_directs_payment_to_non_applicant",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "non_applicant_contributor",
+              "value": true
+            },
+            {
+              "input": "payment_proportional_to_share_of_bond",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "non_applicant_contributor",
+              "value": true
+            },
+            {
+              "input": "payment_entire_share_of_bond",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L24",
+        "limitations": [
+          "does not model the definition of 'contributor' or 'applicant'",
+          "does not model the conditions under which a payment is required",
+          "does not model the definition of 'interested person'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "non_applicant_contributor"
+              },
+              {
+                "var": "application_directs_payment_to_non_applicant"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "non_applicant_contributor"
+              },
+              {
+                "var": "payment_proportional_to_share_of_bond"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "non_applicant_contributor"
+              },
+              {
+                "var": "payment_entire_share_of_bond"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1501,
+        "end": 1576,
+        "sha256": "9a3c6cf639bd5dec70c3e56ac042e2dc4390c73323aeb49339181e7fba84e455",
+        "truth_table_rows": 16,
+        "true_rows": 7
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_132 (arg_non_applicant_contributor arg_application_directs_payment_to_non_applicant arg_payment_proportional_to_share_of_bond arg_payment_entire_share_of_bond : Bool) : Bool :=\n  ((arg_non_applicant_contributor && arg_application_directs_payment_to_non_applicant) || (arg_non_applicant_contributor && arg_payment_proportional_to_share_of_bond) || (arg_non_applicant_contributor && arg_payment_entire_share_of_bond))\ntheorem candidate_qld_section_132_has_true_case : candidate_qld_section_132 true false false true = true := by decide\ntheorem candidate_qld_section_132_has_false_case : candidate_qld_section_132 false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "135A": {
+      "binding": {
+        "section": "135A",
+        "text_sha256": "7c3473ef205bbc09d17946d49ce8e1eb035e374184d23fca0d52e350d7ae8de5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2331.36,
+            "prompt_sha256": "25d532fbc5725f14df6cd1bc9f6a1f023c0344baed3f2a0870ef3a20ad076f0a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 589,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 130345993
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2252.59,
+            "prompt_sha256": "0f67028cff5daed7971db23b03f899fe6911b93a3fd1b2f6855d85c92abfc254",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 606,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 213,
+            "load_duration_ns": 132931112
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2765.33,
+            "prompt_sha256": "0f67028cff5daed7971db23b03f899fe6911b93a3fd1b2f6855d85c92abfc254",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 606,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 133824220
+          }
+        }
+      ],
+      "candidate": {
+        "name": "affected_applicant_displaces_2_3",
+        "meaning": "true means the affected-applicant subdivision displaces subdivisions 2 and 3",
+        "inputs": [
+          "application_made_by_person_mentioned_in_1",
+          "subdivisions_2_and_3_do_not_apply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_by_person_mentioned_in_1",
+              "value": true
+            },
+            {
+              "input": "subdivisions_2_and_3_do_not_apply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L17",
+        "limitations": [
+          "the exact nature of the 'person mentioned in subsection (1)' is not modeled",
+          "the conditions under subsection (1) are not fully expanded",
+          "the interaction with subdivisions 2 and 3 is not fully modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made_by_person_mentioned_in_1"
+          },
+          {
+            "var": "subdivisions_2_and_3_do_not_apply"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1109,
+        "end": 1169,
+        "sha256": "b319fa31a97430aef1d6a7541e0f6b8b311bd4a7565caa3166e5a0d9f75514f5",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_affected_applicant_displaces_2_3 (arg_application_made_by_person_mentioned_in_1 arg_subdivisions_2_and_3_do_not_apply : Bool) : Bool :=\n  (arg_application_made_by_person_mentioned_in_1 && arg_subdivisions_2_and_3_do_not_apply)\ntheorem candidate_affected_applicant_displaces_2_3_has_true_case : candidate_affected_applicant_displaces_2_3 true true = true := by decide\ntheorem candidate_affected_applicant_displaces_2_3_has_false_case : candidate_affected_applicant_displaces_2_3 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "136": {
+      "binding": {
+        "section": "136",
+        "text_sha256": "661ba673091d0f25eec1971f36d2f2047cccb0e757c830431cddacaa7ee83c60"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1681.89,
+            "prompt_sha256": "dc06a0ea88b58c497a47aaa08b0f1e4f361914bec71a31eb32e8e49bcdc408bd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 378,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 127249407
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the authority has provided written notice to each interested person as required by the Act",
+        "inputs": [
+          "application_received",
+          "interested_persons_exist"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_received",
+              "value": true
+            },
+            {
+              "input": "interested_persons_exist",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8",
+        "limitations": [
+          "the exact content and timing of the notice are not modeled",
+          "the definition of 'interested persons' is not fully specified",
+          "the process for responding to the notice is not included"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_received"
+          },
+          {
+            "var": "interested_persons_exist"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 428,
+        "end": 503,
+        "sha256": "9b155138cbc289749d16d88b83e9c827b117a55d6dddf528961c4f992dfeab90",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_application_received arg_interested_persons_exist : Bool) : Bool :=\n  (arg_application_received && arg_interested_persons_exist)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "136A": {
+      "binding": {
+        "section": "136A",
+        "text_sha256": "66a067a8ddb7bed459353e7c975e7b2a1f3d95154f26a25ebd08b6a63ee6f0ba"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1889.9,
+            "prompt_sha256": "f56f9b2ce5545df4cce9ab0e60132da3c76528de40b949c158a71b7567ab6b16",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 454,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 130956067
+          }
+        }
+      ],
+      "candidate": {
+        "name": "request_dispute_resolution",
+        "meaning": "true means the interested person has made a dispute resolution request to the authority about the payment within 14 days after receiving the written notice.",
+        "inputs": [
+          "notice_given",
+          "time_within_14_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "time_within_14_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "the request must be made about the payment of a rental bond",
+          "the notice must be written",
+          "the request must be made to the authority"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "time_within_14_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 660,
+        "end": 733,
+        "sha256": "4b3eeddcbddacb486406761b757923c9a8ec8a9033bafa6da41f835e2b489521",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_request_dispute_resolution (arg_notice_given arg_time_within_14_days : Bool) : Bool :=\n  (arg_notice_given && arg_time_within_14_days)\ntheorem candidate_request_dispute_resolution_has_true_case : candidate_request_dispute_resolution true true = true := by decide\ntheorem candidate_request_dispute_resolution_has_false_case : candidate_request_dispute_resolution false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "136AA": {
+      "binding": {
+        "section": "136AA",
+        "text_sha256": "09ccba008eee625c249c13ba84ae094d8a1d8ba367175dcadd3f796f18eb7da1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1914.71,
+            "prompt_sha256": "b5e9308c106256cac3898ed7ab5f59a51ccfe74ddccbc3540ec2877f633d4815",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 904,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 161,
+            "load_duration_ns": 128725354
+          }
+        }
+      ],
+      "candidate": {
+        "name": "duty_to_give_evidence_excluded",
+        "meaning": "true means the lessor, lessor’s agent, provider or provider’s agent has been unable to contact the tenant or resident after making reasonable efforts",
+        "inputs": [
+          "unable_to_contact_after_reasonable_efforts"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "unable_to_contact_after_reasonable_efforts",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L21",
+        "limitations": [
+          "the definition of reasonable efforts is not modeled",
+          "the process of making reasonable efforts is not modeled",
+          "the consequences of being unable to contact are not modeled"
+        ]
+      },
+      "formula": {
+        "var": "unable_to_contact_after_reasonable_efforts"
+      },
+      "evidence": {
+        "start": 1195,
+        "end": 1267,
+        "sha256": "776b3bf60d39aea198d4bebd4fa42616f886a87478756625edab5ff0b4691f67",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_duty_to_give_evidence_excluded (arg_unable_to_contact_after_reasonable_efforts : Bool) : Bool :=\n  arg_unable_to_contact_after_reasonable_efforts\ntheorem candidate_duty_to_give_evidence_excluded_has_true_case : candidate_duty_to_give_evidence_excluded true = true := by decide\ntheorem candidate_duty_to_give_evidence_excluded_has_false_case : candidate_duty_to_give_evidence_excluded false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "136B": {
+      "binding": {
+        "section": "136B",
+        "text_sha256": "3f0a550246a81916bfd2b6b979f973706ff61c1e59e7f7d7aacefc4903be1d55"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3177.73,
+            "prompt_sha256": "fe4221f50ac35b0c218dd71058bb162e6f96e181d89dd0fd752b91155be52747",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 605,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 262,
+            "load_duration_ns": 128679342
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3563.69,
+            "prompt_sha256": "d31cc8381e382c868c752e296fd552bfa593bb263eb7cae3e1c9952b35ec4a76",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 624,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 319,
+            "load_duration_ns": 126823586
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4227.22,
+            "prompt_sha256": "d31cc8381e382c868c752e296fd552bfa593bb263eb7cae3e1c9952b35ec4a76",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 624,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 319,
+            "load_duration_ns": 128966443
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2503.45,
+            "prompt_sha256": "7f5c7265aecbf6f8b79dc34aa8985c882b8f5889eda857bacf3b669827cc9333",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 675,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 224,
+            "load_duration_ns": 134343829
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_after_conciliation_ends",
+        "meaning": "true means the interested person may apply to the tribunal for an order about the payment of the rental bond",
+        "inputs": [
+          "dispute_resolution_request",
+          "conciliation_ends_without_resolution",
+          "written_notice_from_authority"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dispute_resolution_request",
+              "value": true
+            },
+            {
+              "input": "conciliation_ends_without_resolution",
+              "value": true
+            },
+            {
+              "input": "written_notice_from_authority",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "dispute_resolution_request",
+              "value": true
+            },
+            {
+              "input": "conciliation_ends_without_resolution",
+              "value": true
+            },
+            {
+              "input": "written_notice_from_authority",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "dispute_resolution_request",
+              "value": true
+            },
+            {
+              "input": "conciliation_ends_without_resolution",
+              "value": true
+            },
+            {
+              "input": "written_notice_from_authority",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "application_must_be_within_7_days",
+          "must_notify_authority_of_application"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "dispute_resolution_request"
+              },
+              {
+                "var": "conciliation_ends_without_resolution"
+              },
+              {
+                "var": "written_notice_from_authority"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "dispute_resolution_request"
+              },
+              {
+                "var": "conciliation_ends_without_resolution"
+              },
+              {
+                "var": "written_notice_from_authority"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "dispute_resolution_request"
+              },
+              {
+                "var": "conciliation_ends_without_resolution"
+              },
+              {
+                "var": "written_notice_from_authority"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 57,
+        "sha256": "2b0eb8ce5a28493df94d3940cd07f017fc0de91cdb038e48b694274d9e516dde",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_after_conciliation_ends (arg_dispute_resolution_request arg_conciliation_ends_without_resolution arg_written_notice_from_authority : Bool) : Bool :=\n  ((arg_dispute_resolution_request && arg_conciliation_ends_without_resolution && arg_written_notice_from_authority) || (arg_dispute_resolution_request && arg_conciliation_ends_without_resolution && arg_written_notice_from_authority) || (arg_dispute_resolution_request && arg_conciliation_ends_without_resolution && arg_written_notice_from_authority))\ntheorem candidate_may_apply_after_conciliation_ends_has_true_case : candidate_may_apply_after_conciliation_ends true true true = true := by decide\ntheorem candidate_may_apply_after_conciliation_ends_has_false_case : candidate_may_apply_after_conciliation_ends false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "136C": {
+      "binding": {
+        "section": "136C",
+        "text_sha256": "349a0f37103987d768b46b7290b97332f031061f33337236632bd01fb0983b8b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1790.72,
+            "prompt_sha256": "09d8fdbce77be22e558f2f01c3ad6ed08a5b2cc249ed83f07e01e6dbb2d52295",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 530,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 155,
+            "load_duration_ns": 130037291
+          }
+        }
+      ],
+      "candidate": {
+        "name": "extension_granted",
+        "meaning": "true means the authority has granted the request for an extension of the claim period",
+        "inputs": [
+          "request_made",
+          "reason_sufficient"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_made",
+              "value": true
+            },
+            {
+              "input": "reason_sufficient",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "the specific reasons for sufficiency are not modeled",
+          "the definition of 'claim period' is not modeled",
+          "the process of making a request is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_made"
+          },
+          {
+            "var": "reason_sufficient"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 476,
+        "end": 552,
+        "sha256": "a0436c6ddcb7ad759026bf3c214404a0e80431f3e120a7567a43f12a28f763f5",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_extension_granted (arg_request_made arg_reason_sufficient : Bool) : Bool :=\n  (arg_request_made && arg_reason_sufficient)\ntheorem candidate_extension_granted_has_true_case : candidate_extension_granted true true = true := by decide\ntheorem candidate_extension_granted_has_false_case : candidate_extension_granted false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "136E": {
+      "binding": {
+        "section": "136E",
+        "text_sha256": "6e72a3589faf5a12a517a63a18a25ee6b8cc9f83d793ea675e44632fdb31ebda"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3278.48,
+            "prompt_sha256": "6ef7164e24671dc1ebd691bea442f1cc710590b12705d209e60372f8add538a8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 902,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 297,
+            "load_duration_ns": 128687927
+          },
+          "original_name": "authority_must_pay_as_directed_after_all_dispute_requests_withdrawn",
+          "name_normalized": true,
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2490.89,
+            "prompt_sha256": "761bd86a1798cfcaef63106d61777944cafff80709ebcbeb721b16ccaf323742",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 921,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 126493678
+          },
+          "original_name": "authority_must_pay_as_directed_after_all_dispute_requests_withdrawn",
+          "name_normalized": true
+        }
+      ],
+      "candidate": {
+        "name": "qld_section_136e",
+        "meaning": "true means the authority must pay as directed by the application",
+        "inputs": [
+          "dispute_resolution_requests_made",
+          "conciliation_process_ends_without_resolution",
+          "applications_to_tribunal_withdrawn_or_dismissed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dispute_resolution_requests_made",
+              "value": true
+            },
+            {
+              "input": "conciliation_process_ends_without_resolution",
+              "value": true
+            },
+            {
+              "input": "applications_to_tribunal_withdrawn_or_dismissed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L17",
+        "limitations": [
+          "the exact conditions for when the authority must pay are not fully modeled",
+          "the interaction between the various subsections is not fully captured",
+          "the legal reasoning for the application of the conditions is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "dispute_resolution_requests_made"
+          },
+          {
+            "var": "conciliation_process_ends_without_resolution"
+          },
+          {
+            "var": "applications_to_tribunal_withdrawn_or_dismissed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 984,
+        "end": 1019,
+        "sha256": "d9e281e1f9519efd149bf5c62b167f8d52f882dca8412c682698e1598fe162fd",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_qld_section_136e (arg_dispute_resolution_requests_made arg_conciliation_process_ends_without_resolution arg_applications_to_tribunal_withdrawn_or_dismissed : Bool) : Bool :=\n  (arg_dispute_resolution_requests_made && arg_conciliation_process_ends_without_resolution && arg_applications_to_tribunal_withdrawn_or_dismissed)\ntheorem candidate_qld_section_136e_has_true_case : candidate_qld_section_136e true true true = true := by decide\ntheorem candidate_qld_section_136e_has_false_case : candidate_qld_section_136e false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 63 pinned sections across two Acts. These are separate from the
+rules in 87 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -77,3 +77,19 @@ Twenty-seven local attempts used 19,268 prompt tokens, 6,141 generated tokens
 and 70.34 seconds of model-call time, excluding waiting and compilation.
 Invalid generated identifier names are now replaced with a source-bound name
 and the original is retained in the attempt record.
+
+## Bond payments and disputes
+
+The [payment model](../LeanAuLaw/Queensland/BondPayments.lean) covers selected
+rules in sections 123–136E. It routes payment directions, identifies people
+requiring notice, models dispute deadlines and records the protection against
+penalising an occupier for specified domestic-violence damage. Complex
+affected-applicant cases with multiple contributors remain unresolved.
+
+The [refund comparisons](qld_refund_comparisons.json) record ten checked
+drafts. Sections 125, 128, 132, 135A and 136E differed on restricted
+assignments. The remaining five agreed on the tested domains, which include
+supplied legal findings and assumptions about dates and applicants.
+
+Twenty-one local attempts used 12,763 prompt tokens, 4,594 generated tokens
+and 52.83 seconds of model-call time, excluding waiting and compilation.

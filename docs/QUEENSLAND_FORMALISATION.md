@@ -39,6 +39,12 @@ selected rules from sections 108–122. It covers the maximum bond, contributor
 status, ordinary and instalment payment duties, financial-protection shortfalls,
 acknowledgements and continuation on renewal. Authority findings and calendar
 events are supplied as inputs.
+
+The [bond-payment model](../LeanAuLaw/Queensland/BondPayments.lean) adds
+selected rules from sections 123–136E. It classifies payment directions and
+interested persons, tracks dispute and evidence deadlines, and represents the
+affected-applicant exception. Multiple-contributor applications under the
+affected-applicant subdivision remain unresolved for review.
 The [tenancies pins](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
 identify the exact sections.
 
@@ -55,6 +61,7 @@ python3 -m tools.compare_queensland_drafts --check --verify-lean
 python3 -m tools.compare_queensland_followup --check --verify-lean
 python3 -m tools.compare_queensland_rooming --check --verify-lean
 python3 -m tools.compare_queensland_bonds --check --verify-lean
+python3 -m tools.compare_queensland_refunds --check --verify-lean
 ```
 
 The verifier checks PDF bytes and section fingerprints. Fingerprints use
@@ -76,6 +83,7 @@ Use `--source tenancies --rooming` for the rooming batch. The
 [rooming comparisons](../reports/qld_rooming_comparisons.json) record their
 restricted domains and omitted conditions.
 Use `--source tenancies --bonds` for the rental-bond batch.
+Use `--source tenancies --refunds` for the bond-payment batch.
 
 ## Local usage
 

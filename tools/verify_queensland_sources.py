@@ -68,6 +68,23 @@ PROFILES = {
             "119": "Duty to pay rental bond if financial protection given",
             "120": "Acknowledging receipt of rental bond", "121": "No entitlement to interest",
             "122": "Continuance of rental bond", "123": "Purpose of division",
+            "124": "Making payment", "125": "Application for payment",
+            "126": "Application of sdiv 2", "127": "Joint application by contributor and lessor or",
+            "128": "Application only by lessor or provider", "129": "Application only by contributor",
+            "130": "Application of sdiv 3", "131": "Joint application by every contributor and the lessor or",
+            "132": "Joint application by some contributors and the lessor or",
+            "133": "Application only by lessor or provider", "134": "Application made only by all contributors",
+            "135": "Application only by some contributors", "135A": "Application of subdivision",
+            "135B": "Joint application by contributor and lessor or provider",
+            "135C": "Application only by lessor or provider", "135D": "Application only by contributor",
+            "136": "Notice of application for payment of rental bond",
+            "136A": "Response by interested person to application for",
+            "136AA": "Evidence of claim on rental bond to be given to tenant or",
+            "136B": "Application to tribunal if conciliation process ends",
+            "136C": "Extension of time to apply to tribunal",
+            "136D": "Tribunal order about payment of rental bond",
+            "136E": "Payment of rental bond after dispute resolution process",
+            "137": "Payment under tribunal order",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -78,7 +95,12 @@ PROFILES = {
                   ("105E","106"),("106","107"),("107","107A"),("107A","108"),
                   ("108","109"),("109","110"),("110","111"),("111","112"),("112","113"),
                   ("113","114"),("114","115"),("115","116"),("116","117"),("117","118"),
-                  ("118","119"),("119","120"),("120","121"),("121","122"),("122","123")],
+                  ("118","119"),("119","120"),("120","121"),("121","122"),("122","123"),
+                  ("123","124"),("124","125"),("125","126"),("126","127"),("127","128"),
+                  ("128","129"),("129","130"),("130","131"),("131","132"),("132","133"),
+                  ("133","134"),("134","135"),("135","135A"),("135A","135B"),("135B","135C"),
+                  ("135C","135D"),("135D","136"),("136","136A"),("136A","136AA"),
+                  ("136AA","136B"),("136B","136C"),("136C","136D"),("136D","136E"),("136E","137")],
     },
 }
 
@@ -123,6 +145,9 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
             # The contents use longer first lines than the body headings.
             ending = {"117": "residential", "118": "rooming"}[number]
             matches = [m for m in matches if m.group().rstrip().endswith(ending)]
+        wrapped_endings = {"131": "or", "132": "or", "136A": "for", "136AA": "or", "136B": "ends"}
+        if number in wrapped_endings:
+            matches = [m for m in matches if m.group().rstrip().endswith(wrapped_endings[number])]
         if len(matches) != 1:
             raise ValueError(f"expected one heading for {number}, found {len(matches)}")
         starts[number] = matches[0].start()

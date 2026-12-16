@@ -24,8 +24,15 @@ are included.
 The [tenancies model](../LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean)
 covers selected residential tenancy rules in sections 87–94.
 It separates advance rent, receipt timing, increase conditions, tribunal
-deadlines, evidence requests, record retention and rent decreases. Rooming accommodation, other provisions,
-prescribed exemptions and calendar calculations require further modeling.
+deadlines, evidence requests, record retention and rent decreases. Sections
+96–97 also cover rent misapplication and apportionment.
+
+The [rooming payment model](../LeanAuLaw/Queensland/RoomingAccommodationPayments.lean)
+adds selected rules from sections 97A–107A. It covers payment methods and
+changes, cost disclosures, payment records, rent increases, evidence, and
+decreases during absence. It reuses the residential receipt and record screens
+where the encoded conditions coincide. Other provisions, prescribed exemptions
+and calendar calculations require further modeling.
 The [tenancies pins](../data/qld-residential-tenancies-rooming-accommodation-act-2008_boundaries.json)
 identify the exact sections.
 
@@ -40,6 +47,7 @@ python3 tools/draft_queensland.py --source interpretation --check
 python3 tools/draft_queensland.py --source tenancies --check
 python3 -m tools.compare_queensland_drafts --check --verify-lean
 python3 -m tools.compare_queensland_followup --check --verify-lean
+python3 -m tools.compare_queensland_rooming --check --verify-lean
 ```
 
 The verifier checks PDF bytes and section fingerprints. Fingerprints use
@@ -57,6 +65,9 @@ unapproved.
 Use `--followup` with either source to run the next batch. Its records are
 stored separately from the original batch. The corresponding comparison
 report identifies failed jobs and drafts that cannot be compared directly.
+Use `--source tenancies --rooming` for the rooming batch. The
+[rooming comparisons](../reports/qld_rooming_comparisons.json) record their
+restricted domains and omitted conditions.
 
 ## Local usage
 

@@ -1,0 +1,86 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "usage": {
+    "attempts": 9,
+    "missing_usage": 0,
+    "prompt_tokens": 6413,
+    "generated_tokens": 1837,
+    "model_elapsed_ms": 21155.05
+  },
+  "draft_sha256": "6cf802cae6961fd035886176195e4a871986759585302870acb2b3535a38857c",
+  "lean_sha256": {
+    "RoomingAccommodationPayments": "1b6ad7fee4464c9646bb5912826c3adc6df6badc0da50d4bade08448d5fdb4ca",
+    "ResidentialTenanciesAndRoomingAccommodationAct2008": "c124570803f8169238abb8d8058aa42294f3e2756b7e7f872e37669faca017f1"
+  },
+  "comparisons": [
+    {
+      "section": "96",
+      "status": "unreviewed",
+      "assumptions": "The tenant paid the lessor for rent. Misapplication does not change its character.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "purpose_other_than_rent": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "97A",
+      "status": "unreviewed",
+      "assumptions": "Other exemption routes are absent in this comparison.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "99A",
+      "status": "unreviewed",
+      "assumptions": "A valid unilateral change is in scope and 14 days have elapsed; notice is written.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "99B",
+      "status": "unreviewed",
+      "assumptions": "Unaware means not reasonably aware. The provider cannot otherwise reasonably find out the cost. A disclosure event is in scope.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "102",
+      "status": "unreviewed",
+      "assumptions": "A rent payment record exists. Compare at the seven-day deadline.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "105B",
+      "status": "unreviewed",
+      "limitation": "Boolean date presence does not encode the interval, component or exemptions."
+    },
+    {
+      "section": "105C",
+      "status": "unreviewed",
+      "assumptions": "The request is written and the provider is not exempt. Compare timely provision.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "107",
+      "status": "unreviewed",
+      "assumptions": "Food is not provided because of absence. No personal-care ground is present.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

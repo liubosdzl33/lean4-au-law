@@ -178,4 +178,22 @@ def reversionExcludedFromIncrease (decreasedUnderSectionOrOrder laterReverts : B
 
 theorem reversion_excluded : reversionExcludedFromIncrease true true = true := rfl
 
+-- Section 96 preserves the character of a rent payment even if misapplied.
+def rentMisapplicationProhibited (paidForRentToLessorOrAgent otherPurpose : Bool) : Bool :=
+  paidForRentToLessorOrAgent && otherPurpose
+
+def countsAsRentPayment (paidByTenantForRent : Bool) : Bool := paidByTenantForRent
+
+theorem misapplication_does_not_change_rent_character :
+    rentMisapplicationProhibited true true = true ∧ countsAsRentPayment true = true := by decide
+
+-- Section 97 accrues rent daily and permits either party to apply on a dispute.
+def apportionmentRequired (agreementEnded : Bool) : Bool := agreementEnded
+
+def apportionmentApplication (dispute aboutAmountPayable : Bool) : Bool :=
+  dispute && aboutAmountPayable
+
+theorem no_dispute_no_application (a : Bool) :
+    apportionmentApplication false a = false := rfl
+
 end LeanAuLaw.Queensland.ResidentialTenanciesAndRoomingAccommodationAct2008

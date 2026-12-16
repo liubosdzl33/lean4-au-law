@@ -54,13 +54,25 @@ FOLLOWUP_JOBS = {
         "94": "When is reversion to the former rent excluded from the rent increase rules?",
     },
 }
+ROOMING_JOBS = {
+    "96": "Does misapplication by the lessor change a tenant's payment for rent?",
+    "97A": "When does income-based funding make a rooming provider exempt?",
+    "99A": "When must a resident use a way stated in a valid unilateral notice?",
+    "99B": "When must the provider give written notice of payment costs?",
+    "102": "When must a requested rent payment record copy be given?",
+    "105B": "When does the 12-month interval restrict a rooming rent increase?",
+    "105C": "When must evidence of the last rent increase be given?",
+    "107": "When does absence without food service meet the food-service condition?",
+}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", choices=KEYS, required=True)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--followup", action="store_true", help="use the next source-bound batch")
+    batch = parser.add_mutually_exclusive_group()
+    batch.add_argument("--followup", action="store_true", help="use the next source-bound batch")
+    batch.add_argument("--rooming", action="store_true", help="use the rooming-accommodation batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -73,8 +85,10 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    jobs = (FOLLOWUP_JOBS if args.followup else JOBS)[args.source]
-    suffix = "_followup" if args.followup else ""
+    if args.rooming and args.source != "tenancies":
+        parser.error("--rooming requires --source tenancies")
+    jobs = ROOMING_JOBS if args.rooming else (FOLLOWUP_JOBS if args.followup else JOBS)[args.source]
+    suffix = "_rooming" if args.rooming else ("_followup" if args.followup else "")
     output = args.output or ROOT / f"reports/qld_{args.source}{suffix}_drafts.json"
     config = {"source_key": key, "version_id": source["version_id"],
               "source_sha256": source["sha256"], "model": args.model, "jobs": jobs}

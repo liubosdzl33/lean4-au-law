@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 27 pinned sections across two Acts. These are separate from the
+rules in 48 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -42,3 +42,19 @@ The Lean reference checks and assumptions are recorded in the report.
 The added Lean proofs also cover the default retention period, the omission
 exception, the exempt-agent exclusion and conditions for a rent-decrease
 order. They establish properties of these encodings under supplied findings.
+
+## Rooming accommodation
+
+The [rooming model](../LeanAuLaw/Queensland/RoomingAccommodationPayments.lean)
+adds selected payment, disclosure, increase and decrease rules. It includes
+the 12-month interval, exemption and tribunal-order conditions, evidence privacy,
+and the distinction between food and personal-care services during an absence.
+
+The [rooming comparison report](qld_rooming_comparisons.json) records eight
+checked local drafts. Seven were compared on restricted domains. Section 96
+disagreed when a payment was misapplied. Section 105B could not be compared
+because its draft does not encode the interval or exemptions. Agreement on
+the other restricted domains leaves alternative routes and conditions open.
+
+The nine local attempts used 6,413 prompt tokens, 1,837 generated tokens and
+21.16 seconds of model-call time. This excludes waiting and compilation.

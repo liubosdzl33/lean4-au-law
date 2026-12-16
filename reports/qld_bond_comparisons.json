@@ -1,0 +1,318 @@
+{
+  "limits": "Restricted Boolean comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "58336600e733c33bfc6cfa3cd7d1d4a5c7657151f91e3bf443addee580226327",
+  "lean_sha256": "19ed01cbee2342b4485261c56c1961e374265f051c9b341b0d06172a891352bd",
+  "usage": {
+    "attempts": 27,
+    "missing_usage": 0,
+    "prompt_tokens": 19268,
+    "generated_tokens": 6141,
+    "model_elapsed_ms": 70343.1
+  },
+  "comparisons": [
+    {
+      "section": "111",
+      "status": "unreviewed",
+      "assumptions": "A residential agreement is in scope. Timing, recipient and description do not change classification.",
+      "assignments": 64,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "paid_by_or_for_tenant": true,
+            "intended_for_lessor_protection": true,
+            "not_rent_paid_in_advance": true,
+            "not_affected_by_payment_time": false,
+            "not_affected_by_payment_recipient": false,
+            "not_affected_by_payment_description": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "paid_by_or_for_tenant": true,
+            "intended_for_lessor_protection": true,
+            "not_rent_paid_in_advance": true,
+            "not_affected_by_payment_time": false,
+            "not_affected_by_payment_recipient": false,
+            "not_affected_by_payment_description": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "paid_by_or_for_tenant": true,
+            "intended_for_lessor_protection": true,
+            "not_rent_paid_in_advance": true,
+            "not_affected_by_payment_time": false,
+            "not_affected_by_payment_recipient": true,
+            "not_affected_by_payment_description": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "paid_by_or_for_tenant": true,
+            "intended_for_lessor_protection": true,
+            "not_rent_paid_in_advance": true,
+            "not_affected_by_payment_time": false,
+            "not_affected_by_payment_recipient": true,
+            "not_affected_by_payment_description": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "paid_by_or_for_tenant": true,
+            "intended_for_lessor_protection": true,
+            "not_rent_paid_in_advance": true,
+            "not_affected_by_payment_time": true,
+            "not_affected_by_payment_recipient": false,
+            "not_affected_by_payment_description": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "paid_by_or_for_tenant": true,
+            "intended_for_lessor_protection": true,
+            "not_rent_paid_in_advance": true,
+            "not_affected_by_payment_time": true,
+            "not_affected_by_payment_recipient": false,
+            "not_affected_by_payment_description": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "paid_by_or_for_tenant": true,
+            "intended_for_lessor_protection": true,
+            "not_rent_paid_in_advance": true,
+            "not_affected_by_payment_time": true,
+            "not_affected_by_payment_recipient": true,
+            "not_affected_by_payment_description": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "112",
+      "status": "unreviewed",
+      "assumptions": "The premises are a residential moveable dwelling.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "113",
+      "status": "unreviewed",
+      "assumptions": "Party categories are mutually exclusive. Notice evidence alone does not establish authority satisfaction.",
+      "assignments": 80,
+      "differences": 28,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_single_tenant": false,
+            "is_single_resident": false,
+            "is_tenant_in_multi_tenant": false,
+            "is_resident_in_multi_resident": false,
+            "authority_satisfied_responsible_for_payment": false,
+            "bond_notice_indicates_payment": false,
+            "tenant_or_resident_named_contributor": false,
+            "former_tenant_or_resident_named_contributor": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_single_tenant": false,
+            "is_single_resident": false,
+            "is_tenant_in_multi_tenant": false,
+            "is_resident_in_multi_resident": false,
+            "authority_satisfied_responsible_for_payment": false,
+            "bond_notice_indicates_payment": false,
+            "tenant_or_resident_named_contributor": true,
+            "former_tenant_or_resident_named_contributor": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_single_tenant": false,
+            "is_single_resident": false,
+            "is_tenant_in_multi_tenant": false,
+            "is_resident_in_multi_resident": false,
+            "authority_satisfied_responsible_for_payment": false,
+            "bond_notice_indicates_payment": false,
+            "tenant_or_resident_named_contributor": true,
+            "former_tenant_or_resident_named_contributor": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_single_tenant": false,
+            "is_single_resident": false,
+            "is_tenant_in_multi_tenant": false,
+            "is_resident_in_multi_resident": false,
+            "authority_satisfied_responsible_for_payment": false,
+            "bond_notice_indicates_payment": true,
+            "tenant_or_resident_named_contributor": false,
+            "former_tenant_or_resident_named_contributor": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_single_tenant": false,
+            "is_single_resident": false,
+            "is_tenant_in_multi_tenant": false,
+            "is_resident_in_multi_resident": false,
+            "authority_satisfied_responsible_for_payment": false,
+            "bond_notice_indicates_payment": true,
+            "tenant_or_resident_named_contributor": false,
+            "former_tenant_or_resident_named_contributor": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_single_tenant": false,
+            "is_single_resident": false,
+            "is_tenant_in_multi_tenant": false,
+            "is_resident_in_multi_resident": false,
+            "authority_satisfied_responsible_for_payment": false,
+            "bond_notice_indicates_payment": true,
+            "tenant_or_resident_named_contributor": true,
+            "former_tenant_or_resident_named_contributor": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_single_tenant": false,
+            "is_single_resident": false,
+            "is_tenant_in_multi_tenant": false,
+            "is_resident_in_multi_resident": false,
+            "authority_satisfied_responsible_for_payment": false,
+            "bond_notice_indicates_payment": true,
+            "tenant_or_resident_named_contributor": true,
+            "former_tenant_or_resident_named_contributor": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "is_single_tenant": false,
+            "is_single_resident": false,
+            "is_tenant_in_multi_tenant": false,
+            "is_resident_in_multi_resident": false,
+            "authority_satisfied_responsible_for_payment": true,
+            "bond_notice_indicates_payment": false,
+            "tenant_or_resident_named_contributor": false,
+            "former_tenant_or_resident_named_contributor": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "114",
+      "status": "unreviewed",
+      "assumptions": "The loan is from the department administering the Housing Act.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "115",
+      "status": "unreviewed",
+      "assumptions": "There are multiple contributors. Notification means notice of individual amounts.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "116",
+      "status": "unreviewed",
+      "limitation": "Notice given does not establish whether the ordinary payment duty applies."
+    },
+    {
+      "section": "118",
+      "status": "unreviewed",
+      "assumptions": "Section 118 applies. Received means all instalments received, and the date is the checkpoint day.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "instalments_received": false,
+            "agreement_ended": true,
+            "three_month_period_passed": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "instalments_received": false,
+            "agreement_ended": true,
+            "three_month_period_passed": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "instalments_received": true,
+            "agreement_ended": false,
+            "three_month_period_passed": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "instalments_received": true,
+            "agreement_ended": true,
+            "three_month_period_passed": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "119",
+      "status": "unreviewed",
+      "assumptions": "Protection is for breach under a covered agreement. Any amount below the maximum is a shortfall.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "122",
+      "status": "unreviewed",
+      "assumptions": "The renewal is with the same lessor.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

@@ -59,6 +59,15 @@ PROFILES = {
             "106": "Rent decreases for matters including loss of amenity or",
             "107": "Rent decreases because of resident’s absence",
             "107A": "Rent decreases", "108": "Seizure of resident’s goods for rent etc.",
+            "109": "Apportionment", "110": "Application of part", "111": "Meaning of rental bond",
+            "112": "Meaning of maximum rental bond", "113": "Who is a contributor for a rental bond",
+            "114": "Bond loan contributor", "115": "Share of a rental bond",
+            "116": "Duty to pay rental bond",
+            "117": "Duty to pay rental bond instalments under residential",
+            "118": "Duty to pay rental bond instalments under rooming",
+            "119": "Duty to pay rental bond if financial protection given",
+            "120": "Acknowledging receipt of rental bond", "121": "No entitlement to interest",
+            "122": "Continuance of rental bond", "123": "Purpose of division",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -66,7 +75,10 @@ PROFILES = {
                   ("99A","99B"),("99B","100"),("100","101"),("101","102"),
                   ("102","103"),("103","104"),("104","105"),("105","105A"),
                   ("105A","105B"),("105B","105C"),("105C","105D"),("105D","105E"),
-                  ("105E","106"),("106","107"),("107","107A"),("107A","108")],
+                  ("105E","106"),("106","107"),("107","107A"),("107A","108"),
+                  ("108","109"),("109","110"),("110","111"),("111","112"),("112","113"),
+                  ("113","114"),("114","115"),("115","116"),("116","117"),("117","118"),
+                  ("118","119"),("119","120"),("120","121"),("121","122"),("122","123")],
     },
 }
 
@@ -107,6 +119,10 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
         # The contents entry wraps before its page number for section 13B.
         if number == "13B":
             matches = [m for m in matches if m.group().rstrip().endswith("of")]
+        if number in {"117", "118"}:
+            # The contents use longer first lines than the body headings.
+            ending = {"117": "residential", "118": "rooming"}[number]
+            matches = [m for m in matches if m.group().rstrip().endswith(ending)]
         if len(matches) != 1:
             raise ValueError(f"expected one heading for {number}, found {len(matches)}")
         starts[number] = matches[0].start()

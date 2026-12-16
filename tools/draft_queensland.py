@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
 from tools.plan_source_segments import check_lean  # noqa: E402
-from tools.propose_boolean_rule import lean_candidate, request_candidate, validate_candidate  # noqa: E402
+from tools.propose_boolean_rule import NAME, lean_candidate, request_candidate, validate_candidate  # noqa: E402
 from tools.run_campaign_queue import atomic_write  # noqa: E402
 from tools.verify_queensland_sources import evidence, read_source, section_texts  # noqa: E402
 
@@ -64,6 +64,27 @@ ROOMING_JOBS = {
     "105C": "When must evidence of the last rent increase be given?",
     "107": "When does absence without food service meet the food-service condition?",
 }
+BOND_JOBS = {
+    "111": "When does an amount qualify as a rental bond rather than advance rent?",
+    "112": "When is the maximum bond three weeks for a moveable dwelling?",
+    "113": "When is a party a contributor where there are multiple tenants or residents?",
+    "114": "When is a person a bond loan contributor?",
+    "115": "When may the authority assume equal shares of a bond?",
+    "116": "When does the ordinary bond payment and notice duty apply?",
+    "118": "When does the three-month rooming instalment checkpoint apply?",
+    "119": "When is a shortfall payment required for other financial protection?",
+    "122": "When does a bond continue for a renewal agreement?",
+}
+
+def normalize_candidate_name(candidate: dict | None, section: str) -> tuple[dict | None, dict]:
+    """Repair only an invalid generated identifier and retain its original value."""
+    if (isinstance(candidate, dict) and isinstance(candidate.get("name"), str)
+            and not NAME.fullmatch(candidate["name"])):
+        if not section.isalnum() or not NAME.fullmatch(f"qld_section_{section.lower()}"):
+            raise ValueError("invalid section identifier")
+        return ({**candidate, "name": f"qld_section_{section.lower()}"},
+                {"original_name": candidate["name"], "name_normalized": True})
+    return candidate, {}
 
 
 def main() -> None:
@@ -73,6 +94,7 @@ def main() -> None:
     batch = parser.add_mutually_exclusive_group()
     batch.add_argument("--followup", action="store_true", help="use the next source-bound batch")
     batch.add_argument("--rooming", action="store_true", help="use the rooming-accommodation batch")
+    batch.add_argument("--bonds", action="store_true", help="use the rental-bond batch")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--retry-failed", action="store_true", help="retry failed jobs while retaining prior attempts")
@@ -85,10 +107,11 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if args.rooming and args.source != "tenancies":
-        parser.error("--rooming requires --source tenancies")
-    jobs = ROOMING_JOBS if args.rooming else (FOLLOWUP_JOBS if args.followup else JOBS)[args.source]
-    suffix = "_rooming" if args.rooming else ("_followup" if args.followup else "")
+    if (args.rooming or args.bonds) and args.source != "tenancies":
+        parser.error("--rooming and --bonds require --source tenancies")
+    jobs = BOND_JOBS if args.bonds else (ROOMING_JOBS if args.rooming else
+           (FOLLOWUP_JOBS if args.followup else JOBS)[args.source])
+    suffix = "_bonds" if args.bonds else ("_rooming" if args.rooming else ("_followup" if args.followup else ""))
     output = args.output or ROOT / f"reports/qld_{args.source}{suffix}_drafts.json"
     config = {"source_key": key, "version_id": source["version_id"],
               "source_sha256": source["sha256"], "model": args.model, "jobs": jobs}
@@ -119,8 +142,10 @@ def main() -> None:
         draft = {"binding": binding, "status": "failed", "attempts": attempts}
         lock = acquire_model_workload_lock()
         try:
-            feedback = ("The evidence must be exactly one supplied line ID such as L1. "
-                        "Use only the ID in the evidence field.") if existing else ""
+            last_error = existing["attempts"][-1].get("error", "validation failed") if existing else ""
+            feedback = (f"Previous validation failed: {last_error}. Use short distinct lowercase "
+                        "snake_case inputs that each affect the result. Select exactly one supplied "
+                        "line ID for evidence.") if existing else ""
             for _ in range(3):
                 try:
                     candidate, usage = request_candidate(args.model, source,
@@ -129,6 +154,7 @@ def main() -> None:
                 except Exception as exc:
                     attempts.append({"error": f"{type(exc).__name__}: {exc}"})
                     break
+                candidate, normalization = normalize_candidate_name(candidate, section)
                 try:
                     formula, proof = validate_candidate(candidate, excerpt)
                     lean = lean_candidate(candidate["name"], candidate["inputs"], formula)
@@ -137,9 +163,9 @@ def main() -> None:
                         raise ValueError(check["output"])
                 except (ValueError, TypeError, KeyError) as exc:
                     feedback = str(exc)
-                    attempts.append({"usage": usage, "error": feedback})
+                    attempts.append({"usage": usage, **normalization, "error": feedback})
                     continue
-                attempts.append({"usage": usage})
+                attempts.append({"usage": usage, **normalization})
                 draft.update(status="unreviewed", candidate=candidate, formula=formula,
                              evidence=proof, lean=lean, lean_check=check)
                 break

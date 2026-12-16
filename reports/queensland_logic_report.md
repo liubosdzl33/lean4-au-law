@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 48 pinned sections across two Acts. These are separate from the
+rules in 63 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -58,3 +58,22 @@ the other restricted domains leaves alternative routes and conditions open.
 
 The nine local attempts used 6,413 prompt tokens, 1,837 generated tokens and
 21.16 seconds of model-call time. This excludes waiting and compilation.
+
+## Rental bonds
+
+The [bond model](../LeanAuLaw/Queensland/RentalBonds.lean) adds selected rules
+from sections 108–122. It distinguishes ordinary remittance from instalment
+duties, including the rooming three-month checkpoint, and models shortfalls
+and renewal conditions.
+
+The [bond comparisons](qld_bond_comparisons.json) record nine checked drafts.
+Section 116 could not be compared because notice given does not establish
+whether the duty arose. Sections 111, 113 and 118 differed on restricted
+assignments. The other comparisons concern supplied findings. The section 118
+draft treats the three-month checkpoint as an alternative to the other
+conditions, and can include an ended agreement.
+
+Twenty-seven local attempts used 19,268 prompt tokens, 6,141 generated tokens
+and 70.34 seconds of model-call time, excluding waiting and compilation.
+Invalid generated identifier names are now replaced with a source-bound name
+and the original is retained in the attempt record.

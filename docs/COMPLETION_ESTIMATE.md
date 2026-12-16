@@ -1,5 +1,20 @@
 # Completion estimate and long-run operation
 
+## Segment queue observation — 17 December 2026
+
+The [measured queue report](../reports/segment_campaign_estimate.json) compares
+two observations about 10.94 hours apart. Across 26 pinned source versions,
+8,584 of 28,054 segments had a first-pass outcome, including 1,089 failures.
+The net rate was about 769 segments per hour. At that rate the 19,470 pending
+segments would take about 25.3 more hours, assuming uninterrupted operation.
+The projected first-pass finish was 18 December at 09:42 Melbourne time.
+
+This is a drafting milestone. It excludes retries, legal review, modelling all
+conditions and proof work. The separate [formalization audit](../reports/formalization_gap.json)
+matched rules to 875 of 21,601 extracted headings in 16 pinned sources. A match
+can cover only part of a heading. No national completion date is established.
+See [the estimator instructions](SEGMENT_CAMPAIGN.md) to refresh the measurement.
+
 ## Current measured pace — 17 December 2026
 
 The [administration and homes increment](ADMINISTRATION_AND_HOMES.md) brings the ledger

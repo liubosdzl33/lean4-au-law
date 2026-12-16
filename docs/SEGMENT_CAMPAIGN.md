@@ -45,3 +45,21 @@ investigating failures. Avoid running it against a checkpoint held by the
 service. The existing proposal queue remains separate. State and territory
 sources require their own source adapters. This worker does not establish
 nationwide inventory or legal completeness.
+
+# Estimating the current queue
+
+Run `python3 tools/estimate_segment_campaign.py --output reports/segment_campaign_estimate.json`
+to compare the current checkpoints with `reports/segment_campaign_snapshot.json`.
+The command reads local pinned sources and checkpoints without calling a model.
+It may take a few seconds to extract the source headings.
+
+The estimate measures net first-pass segments per hour, including failed
+segments as attempted. It assumes the measured rate continues. Retries,
+interpretation, reviewed Lean modelling and proof work need separate estimates.
+The queue covers only its pinned Commonwealth sources. A segment is a text
+chunk and can contain multiple legal conditions. A successful draft remains
+unreviewed even when Lean compiles it.
+
+If the source versions change, select a comparable baseline with
+`--baseline`. The tool refuses to compare different source versions. The
+reported finish time applies only to the first drafting pass of that queue.

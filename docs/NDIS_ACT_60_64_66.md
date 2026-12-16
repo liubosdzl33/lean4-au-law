@@ -25,7 +25,8 @@ The current extracted section 60 text begins at subsection (2). The current
 extractor returned no section 61 or 65 provision. This slice does not infer
 their history from that absence. Section 67 is retained as cross-reference
 context for the section 66 Rules duty; its permissive rule-making sentence is
-not represented by a separate predicate.
+not represented by a separate predicate. Sections 67A–67H are now modeled in a
+separate increment; see [`NDIS_ACT_67A_67H.md`](NDIS_ACT_67A_67H.md).
 
 ## Reviewed model
 
@@ -86,9 +87,9 @@ satisfying and one rejecting assignment. Composed witnesses show section 60
 safe-harbour examples do not satisfy the section 62 unauthorized-use or section
 63 contravening-solicitation screens, and section 66's listed disclosure
 routes coexist with section 62. No contradiction appeared in these selected
-routes. Sections 67A–67H, which cover Commission-held information, additional
-disclosure powers, production to courts, and Freedom of Information, remain
-outside this slice.
+routes. The separate sections 67A–67H increment adds Commission-held
+information, disclosure powers, production requirements, and Freedom of
+Information; see [`NDIS_ACT_67A_67H.md`](NDIS_ACT_67A_67H.md).
 
 The generated rules are in
 [`LeanAuLaw/Commonwealth/Generated/ReviewedRules.lean`](../LeanAuLaw/Commonwealth/Generated/ReviewedRules.lean);

@@ -112,6 +112,9 @@ notice safeguards, penalties, and other-law limits are documented in
 Sections 60, 62–64, and 66's protected Agency information routes, offence
 screens, and disclosure powers are documented in
 [`docs/NDIS_ACT_60_64_66.md`](docs/NDIS_ACT_60_64_66.md).
+Sections 67A–67H's Commission-held information rules, offence and civil-penalty
+screens, disclosure permissions, production exception, and FOI preservation
+are documented in [`docs/NDIS_ACT_67A_67H.md`](docs/NDIS_ACT_67A_67H.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)

@@ -1423,6 +1423,56 @@ theorem section_66_disclosure_routes_and_section_62_interaction :
       ndis_act_s63_penalty_units = 120 := by
   decide
 
+/-- Sections 67A–67H: selected Commission-held information safe harbours and
+disclosure routes coexist with the section 67B–D offence screens. The section
+67D offence requires knowledge while its civil-penalty counterpart does not;
+section 67G's listed-purpose exception can displace its ordinary protection. -/
+theorem sections_67a_to_67h_selected_privacy_compatibility :
+    ndis_act_s67a_subsection_1_commission_information_safe_harbours
+      true true true false false false false false false false = true ∧
+      ndis_act_s67b_offence_unauthorised_commission_information
+        true true false = false ∧
+      ndis_act_s67a_subsection_2_deemed_act_purpose true true true false = true ∧
+      ndis_act_s67a_subsection_3_commission_to_agency_disclosure
+        true true true = true ∧
+      ndis_act_s67b_civil_penalty_unauthorised_commission_information
+        true true false = false ∧
+      ndis_act_s67e_subsection_1a_public_interest_disclosure_power
+        true true true true true = true ∧
+      ndis_act_s67e_subsection_1b_listed_recipient_purpose_routes
+        true true = true ∧
+      ndis_act_s67e_subsection_2_compliance_with_applicable_rules
+        true true true = true ∧
+      ndis_act_s67e_subsection_2_compliance_with_applicable_rules
+        true true false = false ∧
+      ndis_act_s67e_subsection_3_participant_nominee_disclosure
+        true true true = true ∧
+      ndis_act_s67e_subsection_4_royal_commission_disclosure_duty
+        true true = true ∧
+      ndis_act_s67c_offence_soliciting_commission_information
+        true false true = false ∧
+      ndis_act_s67c_civil_penalty_soliciting_commission_information
+        true false true = false ∧
+      ndis_act_s67d_subsection_1_offer_offence true false false = false ∧
+      ndis_act_s67d_subsection_1a_offer_civil_penalty true true false = true ∧
+      ndis_act_s67d_subsection_2_holding_out_offence true false false = false ∧
+      ndis_act_s67d_subsection_2a_holding_out_civil_penalty true true false = true ∧
+      ndis_act_s67b_offence_imprisonment_maximum_years = 2 ∧
+      ndis_act_s67b_offence_penalty_units = 120 ∧
+      ndis_act_s67b_civil_penalty_units = 120 ∧
+      ndis_act_s67c_offence_imprisonment_maximum_years = 2 ∧
+      ndis_act_s67c_offence_penalty_units = 120 ∧
+      ndis_act_s67c_civil_penalty_units = 120 ∧
+      ndis_act_s67d_subsections_1_and_2_offence_imprisonment_maximum_years = 2 ∧
+      ndis_act_s67d_subsections_1_and_2_offence_penalty_units = 120 ∧
+      ndis_act_s67d_subsections_1_and_2_civil_penalty_units = 120 ∧
+      ndis_act_s67g_subsection_1_protected_person_information_privilege
+        true true true = true ∧
+      ndis_act_s67g_subsection_4_statutory_purpose_exception
+        true true = true ∧
+      ndis_act_s67h_disclosure_provisions_preserve_foi_act true true = true := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

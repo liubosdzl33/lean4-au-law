@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
 **Snapshot:** 16 December 2026; local source-verification, build, and axiom-audit
-checks after selected NDIS Act sections 60, 62–64, and 66. The ledger covers
-955 Commonwealth rule records across 280 title-section pairs, including Criminal Code sections
+checks after selected NDIS Act sections 67A–67H. The ledger covers 984
+Commonwealth rule records across 287 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,22 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Sections 67A–67H added 20 predicates over 1,188 assignments and nine
+penalty constants. Eight complete Qwen3 8B proposals were reused from the
+resident local campaign results, so no additional model call was needed; their
+recorded run used 5,044 prompt and 1,269 generated tokens in 18.279 seconds.
+Source review restored omitted safe harbours, the separate section 67D
+knowledge elements, section 67E's recipient routes and conditional Rules duty,
+and the distinction between section 67F rule-making and disclosure powers.
+The 38-job Lean build passed. The axiom audit checked 10,700 public theorem
+declarations and found no `sorry`, `native_decide`, or unapproved project
+axiom dependency. The bounded Boolean inventory contains 927 predicates over
+99,028 assignments: 926 Lean tables check 66,260 rows, and the 15-input
+Migration Act section 46 table's 32,768 rows remain enumerated in Python. The
+selected section 67A–H compatibility witness found no conflict among those
+encoded cases. It is not an exhaustive cross-provision search or a national
+consistency result. See [`NDIS_ACT_67A_67H.md`](NDIS_ACT_67A_67H.md).
 
 Sections 60, 62–64, and 66 reused six complete Qwen3 8B proposal results from
 the resident local campaign worker, with no additional model call. The saved

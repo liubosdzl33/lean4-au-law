@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and validation check at 12:58 AEDT
+## Live status: 16 December 2026, latest runtime sample 12:58 and Lean validation 13:15 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,22 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 13:15 AEDT, sections 67A–67H added 20 predicates over 1,188 Boolean
+assignments and nine penalty constants. We reused eight complete Qwen3 8B
+proposals: 5,044 prompt tokens and 1,269 generated tokens in 18.279 seconds
+for the recorded run; this increment made no new model call. Source review
+restored the section 67A safe-harbour conditions, section 67D's different
+offence and civil-penalty elements, section 67E's recipient routes and limited
+Rules duty, and section 67F's role as a Rules-making power. The ledger now has
+984 records across 287 title-section pairs. The Lean build passed in 38 jobs,
+and the axiom audit checked 10,700 public declarations with no unapproved
+axiom dependency, `sorry`, or `native_decide`. The selected inventory contains
+927 predicates over 99,028 assignments: 926 Lean tables cover 66,260 rows,
+and 32,768 Migration Act section 46 rows remain Python-enumerated. A new
+selected witness found no conflict among the represented section 67A–H routes
+and offence screens; it is not a whole-Act or national consistency proof. See
+[`NDIS_ACT_67A_67H.md`](NDIS_ACT_67A_67H.md).
 
 At 12:58 AEDT, sections 60, 62–64, and 66 added 12 predicates over 240
 Boolean assignments and six penalty constants. We reused six valid, complete

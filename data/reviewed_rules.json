@@ -48616,6 +48616,784 @@
       "value": 120,
       "unit": "penalty_units",
       "review_note": "Records the alternative maximum of 120 penalty units stated in section 64(1) and (2). This does not convert units to dollars or determine liability."
+    },
+    {
+      "id": "ndis_act_s67a_subsection_1_commission_information_safe_harbours",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67A",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67A Protection of information held by the Commission etc.",
+      "provision_key": "v3:f60475bfd15fdb658f06e290ff5a33a28d86077d832be6795a2adc19a7e6c571",
+      "extractor_version": 5,
+      "excerpt_sha256": "3347b701bcc95a0e098cfe8c7b89561c6ebe706d7538a0f4ab6618b6132f9c36",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "action_is_record_disclosure_or_use",
+        "information_is_protected_commission_information",
+        "action_is_for_act_s67e_purpose_or_subject_consent",
+        "disclosure_is_to_state_or_territory_for_listed_worker_screening_purpose",
+        "disclosure_or_use_complies_with_aged_care_worker_screening_rules",
+        "disclosure_is_to_rules_prescribed_person_or_body_for_rules_prescribed_purpose",
+        "person_reasonably_believes_action_prevents_or_lessens_threat",
+        "action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat",
+        "person_reasonably_believes_action_reports_past_threat",
+        "action_is_for_reporting_past_life_health_or_safety_threat"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "action_is_record_disclosure_or_use"
+          },
+          {
+            "var": "information_is_protected_commission_information"
+          },
+          {
+            "or": [
+              {
+                "var": "action_is_for_act_s67e_purpose_or_subject_consent"
+              },
+              {
+                "var": "disclosure_is_to_state_or_territory_for_listed_worker_screening_purpose"
+              },
+              {
+                "var": "disclosure_or_use_complies_with_aged_care_worker_screening_rules"
+              },
+              {
+                "var": "disclosure_is_to_rules_prescribed_person_or_body_for_rules_prescribed_purpose"
+              },
+              {
+                "and": [
+                  {
+                    "var": "person_reasonably_believes_action_prevents_or_lessens_threat"
+                  },
+                  {
+                    "var": "action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "person_reasonably_believes_action_reports_past_threat"
+                  },
+                  {
+                    "var": "action_is_for_reporting_past_life_health_or_safety_threat"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models selected s 67A(1) safe harbours for protected Commission information. The grouped inputs retain the Act/section 67E/consent route, the State or Territory worker-screening route, the Aged Care Act 2024 s 152 Rules route (disclosure or use, not recording), and the prescribed-recipient-and-purpose route. Current/future threat prevention and past-threat reporting each retain the reasonable-belief and purpose requirements. External statutory classifications remain inputs."
+    },
+    {
+      "id": "ndis_act_s67a_subsection_2_deemed_act_purpose",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67A",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67A Protection of information held by the Commission etc.",
+      "provision_key": "v3:f60475bfd15fdb658f06e290ff5a33a28d86077d832be6795a2adc19a7e6c571",
+      "extractor_version": 5,
+      "excerpt_sha256": "3347b701bcc95a0e098cfe8c7b89561c6ebe706d7538a0f4ab6618b6132f9c36",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "action_is_recording_disclosure_or_use_of_information",
+        "commissioner_reasonably_believes_action_reasonably_necessary",
+        "purpose_is_scheme_research",
+        "purpose_is_policy_development"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "action_is_recording_disclosure_or_use_of_information"
+          },
+          {
+            "var": "commissioner_reasonably_believes_action_reasonably_necessary"
+          },
+          {
+            "or": [
+              {
+                "var": "purpose_is_scheme_research"
+              },
+              {
+                "var": "purpose_is_policy_development"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 67A(2): research or policy-development use is taken to be for the purposes of the Act if the Commissioner reasonably believes it is reasonably necessary for one or more of those purposes. The subsection does not make these the only s 67A(1) routes."
+    },
+    {
+      "id": "ndis_act_s67a_subsection_3_commission_to_agency_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67A",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67A Protection of information held by the Commission etc.",
+      "provision_key": "v3:f60475bfd15fdb658f06e290ff5a33a28d86077d832be6795a2adc19a7e6c571",
+      "extractor_version": 5,
+      "excerpt_sha256": "3347b701bcc95a0e098cfe8c7b89561c6ebe706d7538a0f4ab6618b6132f9c36",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "discloser_is_commissioner_or_commission_officer",
+        "recipient_is_agency_or_agency_officer",
+        "disclosure_connected_to_agency_or_ceo_functions_or_powers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discloser_is_commissioner_or_commission_officer"
+          },
+          {
+            "var": "recipient_is_agency_or_agency_officer"
+          },
+          {
+            "var": "disclosure_connected_to_agency_or_ceo_functions_or_powers"
+          }
+        ]
+      },
+      "review_note": "Models s 67A(3): the Commissioner or a Commission officer may disclose protected Commission information to the Agency or an Agency officer where the disclosure is for or connected with Agency or CEO functions or powers."
+    },
+    {
+      "id": "ndis_act_s67b_offence_unauthorised_commission_information",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67B",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67B Unauthorised use or disclosure of protected Commission information",
+      "provision_key": "v3:99d3882122dcc870fe76f1d711c562e132a4197977f6063da229910a8f88335d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1614ddc9727bb1f134829f1f2b8095888e751550a2d1d1b7bbe92c9a23d13650",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_makes_record_discloses_or_uses_information",
+        "information_is_protected_commission_information",
+        "person_is_not_authorised_or_required_by_this_act"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_makes_record_discloses_or_uses_information"
+          },
+          {
+            "var": "information_is_protected_commission_information"
+          },
+          {
+            "var": "person_is_not_authorised_or_required_by_this_act"
+          }
+        ]
+      },
+      "review_note": "Models s 67B(1): the offence and civil-penalty elements have the same three conditions—recording, disclosure, or use; protected Commission information; and no authority or requirement under the Act. The separate models preserve their distinct legal outcomes and penalties."
+    },
+    {
+      "id": "ndis_act_s67b_civil_penalty_unauthorised_commission_information",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67B",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67B Unauthorised use or disclosure of protected Commission information",
+      "provision_key": "v3:99d3882122dcc870fe76f1d711c562e132a4197977f6063da229910a8f88335d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1614ddc9727bb1f134829f1f2b8095888e751550a2d1d1b7bbe92c9a23d13650",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_makes_record_discloses_or_uses_information",
+        "information_is_protected_commission_information",
+        "person_is_not_authorised_or_required_by_this_act"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_makes_record_discloses_or_uses_information"
+          },
+          {
+            "var": "information_is_protected_commission_information"
+          },
+          {
+            "var": "person_is_not_authorised_or_required_by_this_act"
+          }
+        ]
+      },
+      "review_note": "Models s 67B(2): the offence and civil-penalty elements have the same three conditions—recording, disclosure, or use; protected Commission information; and no authority or requirement under the Act. The separate models preserve their distinct legal outcomes and penalties."
+    },
+    {
+      "id": "ndis_act_s67c_offence_soliciting_commission_information",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67C",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67C Soliciting disclosure of protected Commission information",
+      "provision_key": "v3:e74c7f7e763f527a7f099f5ae24540c3c5ac16e9416eb9173017dccba862ff79",
+      "extractor_version": 5,
+      "excerpt_sha256": "7059f938e555977708fad7fb25fa43ddbf207469b6661acf10c7c7e6fb31ae78",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_solicits_disclosure_from_commission_officer_or_another_person",
+        "solicited_disclosure_would_contravene_this_part",
+        "information_is_protected_commission_information"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_solicits_disclosure_from_commission_officer_or_another_person"
+          },
+          {
+            "var": "solicited_disclosure_would_contravene_this_part"
+          },
+          {
+            "var": "information_is_protected_commission_information"
+          }
+        ]
+      },
+      "review_note": "Models the s 67C offence conditions. Actual disclosure is not required; the source expressly says the rule applies whether or not protected Commission information is actually disclosed."
+    },
+    {
+      "id": "ndis_act_s67c_civil_penalty_soliciting_commission_information",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67C",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67C Soliciting disclosure of protected Commission information",
+      "provision_key": "v3:e74c7f7e763f527a7f099f5ae24540c3c5ac16e9416eb9173017dccba862ff79",
+      "extractor_version": 5,
+      "excerpt_sha256": "7059f938e555977708fad7fb25fa43ddbf207469b6661acf10c7c7e6fb31ae78",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_solicits_disclosure_from_commission_officer_or_another_person",
+        "solicited_disclosure_would_contravene_this_part",
+        "information_is_protected_commission_information"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_solicits_disclosure_from_commission_officer_or_another_person"
+          },
+          {
+            "var": "solicited_disclosure_would_contravene_this_part"
+          },
+          {
+            "var": "information_is_protected_commission_information"
+          }
+        ]
+      },
+      "review_note": "Models the s 67C civil penalty conditions. Actual disclosure is not required; the source expressly says the rule applies whether or not protected Commission information is actually disclosed."
+    },
+    {
+      "id": "ndis_act_s67d_subsection_1_offer_offence",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67D",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67D Offering to supply protected Commission information etc.",
+      "provision_key": "v3:58c29b29472a108572b263b6088775748f9be60381dbd0713e5f81ea34c45602",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9cef38d674d87a70640920fd0a0826430d9566a97dcf7400251da09a51d8c71",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_offers_to_supply_information_about_another_person",
+        "person_knows_information_is_protected_commission_information",
+        "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_offers_to_supply_information_about_another_person"
+          },
+          {
+            "var": "person_knows_information_is_protected_commission_information"
+          },
+          {
+            "not": {
+              "var": "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 67D(1) and the s 67D(3) exception: the offence requires an offer about another person, knowledge the information is protected Commission information, and no Act-duties exception."
+    },
+    {
+      "id": "ndis_act_s67d_subsection_1a_offer_civil_penalty",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67D",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67D Offering to supply protected Commission information etc.",
+      "provision_key": "v3:58c29b29472a108572b263b6088775748f9be60381dbd0713e5f81ea34c45602",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9cef38d674d87a70640920fd0a0826430d9566a97dcf7400251da09a51d8c71",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_offers_to_supply_information_about_another_person",
+        "information_is_protected_commission_information",
+        "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_offers_to_supply_information_about_another_person"
+          },
+          {
+            "var": "information_is_protected_commission_information"
+          },
+          {
+            "not": {
+              "var": "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 67D(1A) and the s 67D(3) exception. Unlike the offence in subsection (1), the civil-penalty rule has no knowledge element."
+    },
+    {
+      "id": "ndis_act_s67d_subsection_2_holding_out_offence",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67D",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67D Offering to supply protected Commission information etc.",
+      "provision_key": "v3:58c29b29472a108572b263b6088775748f9be60381dbd0713e5f81ea34c45602",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9cef38d674d87a70640920fd0a0826430d9566a97dcf7400251da09a51d8c71",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_holds_out_as_able_to_supply_information_about_another_person",
+        "person_knows_information_is_protected_commission_information",
+        "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_holds_out_as_able_to_supply_information_about_another_person"
+          },
+          {
+            "var": "person_knows_information_is_protected_commission_information"
+          },
+          {
+            "not": {
+              "var": "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 67D(2) and the s 67D(3) exception: the holding-out offence requires knowledge the information is protected Commission information."
+    },
+    {
+      "id": "ndis_act_s67d_subsection_2a_holding_out_civil_penalty",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67D",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67D Offering to supply protected Commission information etc.",
+      "provision_key": "v3:58c29b29472a108572b263b6088775748f9be60381dbd0713e5f81ea34c45602",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9cef38d674d87a70640920fd0a0826430d9566a97dcf7400251da09a51d8c71",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_holds_out_as_able_to_supply_information_about_another_person",
+        "information_is_protected_commission_information",
+        "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_holds_out_as_able_to_supply_information_about_another_person"
+          },
+          {
+            "var": "information_is_protected_commission_information"
+          },
+          {
+            "not": {
+              "var": "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 67D(2A) and the s 67D(3) exception. Unlike the offence in subsection (2), the civil-penalty rule has no knowledge element."
+    },
+    {
+      "id": "ndis_act_s67e_subsection_1a_public_interest_disclosure_power",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67E",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67E Disclosure of information by Commissioner",
+      "provision_key": "v3:d89e7afe7fa6a41e3cd1b0352c433acb9c3151e835c40311f9e6e082147b8722",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc2b18b2ff6dffe28483a04d150092d6f6e1e2f43364ba30651be322261058c",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_has_reasonable_grounds",
+        "commissioner_is_satisfied_disclosure_is_in_public_interest",
+        "disclosure_is_in_particular_case_or_class",
+        "information_acquired_in_performance_or_exercise_under_act",
+        "recipient_and_purpose_are_determined_by_commissioner"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commissioner_has_reasonable_grounds"
+          },
+          {
+            "var": "commissioner_is_satisfied_disclosure_is_in_public_interest"
+          },
+          {
+            "var": "disclosure_is_in_particular_case_or_class"
+          },
+          {
+            "var": "information_acquired_in_performance_or_exercise_under_act"
+          },
+          {
+            "var": "recipient_and_purpose_are_determined_by_commissioner"
+          }
+        ]
+      },
+      "review_note": "Models the s 67E(1)(a) public-interest disclosure power: reasonable grounds for the Commissioner’s satisfaction that disclosure is in the public interest in a particular case or class, information acquired under the Act, and recipients and purposes determined by the Commissioner. The s 67F Rules duty is separate under subsection (2)."
+    },
+    {
+      "id": "ndis_act_s67e_subsection_1b_listed_recipient_purpose_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67E",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67E Disclosure of information by Commissioner",
+      "provision_key": "v3:d89e7afe7fa6a41e3cd1b0352c433acb9c3151e835c40311f9e6e082147b8722",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc2b18b2ff6dffe28483a04d150092d6f6e1e2f43364ba30651be322261058c",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "information_acquired_in_performance_or_exercise_under_act",
+        "disclosure_fits_one_of_four_listed_recipient_and_purpose_routes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_acquired_in_performance_or_exercise_under_act"
+          },
+          {
+            "var": "disclosure_fits_one_of_four_listed_recipient_and_purpose_routes"
+          }
+        ]
+      },
+      "review_note": "Models s 67E(1)(b)(i)–(iv): Commonwealth department or authority purposes; collection with the information subject’s express or implied consent; a State or Territory disability-related department or authority; and State or Territory department or authority purposes. The four routes are grouped as one explicit input."
+    },
+    {
+      "id": "ndis_act_s67e_subsection_2_compliance_with_applicable_rules",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67E",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67E Disclosure of information by Commissioner",
+      "provision_key": "v3:d89e7afe7fa6a41e3cd1b0352c433acb9c3151e835c40311f9e6e082147b8722",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc2b18b2ff6dffe28483a04d150092d6f6e1e2f43364ba30651be322261058c",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "disclosure_is_under_section_67e_subsection_1a_or_1b_i_iii_or_iv",
+        "rules_are_made_for_section_67f_purpose",
+        "commissioner_acts_in_accordance_with_those_rules"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "disclosure_is_under_section_67e_subsection_1a_or_1b_i_iii_or_iv"
+                },
+                {
+                  "var": "rules_are_made_for_section_67f_purpose"
+                }
+              ]
+            }
+          },
+          {
+            "var": "commissioner_acts_in_accordance_with_those_rules"
+          }
+        ]
+      },
+      "review_note": "Models s 67E(2): the Commissioner must comply with applicable s 67F Rules for disclosures under s 67E(1)(a), (b)(i), (iii), or (iv). Subparagraph (b)(ii) is not in this conditional Rules duty."
+    },
+    {
+      "id": "ndis_act_s67e_subsection_3_participant_nominee_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67E",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67E Disclosure of information by Commissioner",
+      "provision_key": "v3:d89e7afe7fa6a41e3cd1b0352c433acb9c3151e835c40311f9e6e082147b8722",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc2b18b2ff6dffe28483a04d150092d6f6e1e2f43364ba30651be322261058c",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "recipient_is_participants_nominee",
+        "protected_commission_information_relates_to_that_participant",
+        "information_is_or_was_held_in_commission_records"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_participants_nominee"
+          },
+          {
+            "var": "protected_commission_information_relates_to_that_participant"
+          },
+          {
+            "var": "information_is_or_was_held_in_commission_records"
+          }
+        ]
+      },
+      "review_note": "Models the separate s 67E(3) nominee disclosure power, requiring a nominee recipient, information relating to that participant, and information held now or previously in Commission records."
+    },
+    {
+      "id": "ndis_act_s67e_subsection_4_royal_commission_disclosure_duty",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67E",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67E Disclosure of information by Commissioner",
+      "provision_key": "v3:d89e7afe7fa6a41e3cd1b0352c433acb9c3151e835c40311f9e6e082147b8722",
+      "extractor_version": 5,
+      "excerpt_sha256": "0fc2b18b2ff6dffe28483a04d150092d6f6e1e2f43364ba30651be322261058c",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_or_commission_officer_is_subject_to_royal_commissions_act_requirement",
+        "compliance_requires_disclosure_of_protected_commission_information"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commissioner_or_commission_officer_is_subject_to_royal_commissions_act_requirement"
+          },
+          {
+            "var": "compliance_requires_disclosure_of_protected_commission_information"
+          }
+        ]
+      },
+      "review_note": "Models the s 67E(4) mandatory disclosure trigger for a Royal Commissions Act 1902 summons, notice, or other requirement where compliance requires disclosure of protected Commission information. The effect of that Act remains external and the duty is expressly subject to it."
+    },
+    {
+      "id": "ndis_act_s67g_subsection_1_protected_person_information_privilege",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67G",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 3 — Information generally / section 67G Production of documents or information to courts etc.",
+      "provision_key": "v3:46005e884d62f1c40cf046fe112cabc1f8aeddcedf19d7a4572001fc7900e6f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "b733e8fcf511e4cbfa506a69e18d60b4ef1ef27c8f036b09c401c86dacf514d5",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "requesting_entity_has_power_to_make_production_or_disclosure_requirement",
+        "person_is_or_was_in_section_67g_subsection_2_class",
+        "information_came_to_person_through_act_duties_or_agency_commission_services"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requesting_entity_has_power_to_make_production_or_disclosure_requirement"
+          },
+          {
+            "var": "person_is_or_was_in_section_67g_subsection_2_class"
+          },
+          {
+            "var": "information_came_to_person_through_act_duties_or_agency_commission_services"
+          }
+        ]
+      },
+      "review_note": "Models the s 67G(1) protection: a qualifying requirement, a person in the enumerated subsection (2) class, and information obtained through Act duties/functions/powers or services for the Agency or Commission. The role list and causal link are grouped in separate explicit inputs."
+    },
+    {
+      "id": "ndis_act_s67g_subsection_3_requirement_methods_in_scope",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67G",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 3 — Information generally / section 67G Production of documents or information to courts etc.",
+      "provision_key": "v3:46005e884d62f1c40cf046fe112cabc1f8aeddcedf19d7a4572001fc7900e6f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "b733e8fcf511e4cbfa506a69e18d60b4ef1ef27c8f036b09c401c86dacf514d5",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "requirement_is_to_produce_document_or_disclose_information_matter_or_thing",
+        "requirement_is_in_writing_answering_questions_giving_evidence_or_other_means"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirement_is_to_produce_document_or_disclose_information_matter_or_thing"
+          },
+          {
+            "var": "requirement_is_in_writing_answering_questions_giving_evidence_or_other_means"
+          }
+        ]
+      },
+      "review_note": "Models s 67G(3): requirements to produce or disclose include writing, answering questions or giving evidence in an appearance, and any other means."
+    },
+    {
+      "id": "ndis_act_s67g_subsection_4_statutory_purpose_exception",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67G",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 3 — Information generally / section 67G Production of documents or information to courts etc.",
+      "provision_key": "v3:46005e884d62f1c40cf046fe112cabc1f8aeddcedf19d7a4572001fc7900e6f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "b733e8fcf511e4cbfa506a69e18d60b4ef1ef27c8f036b09c401c86dacf514d5",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "section_67g_subsection_1_protection_would_otherwise_apply",
+        "production_or_disclosure_is_necessary_for_one_of_four_listed_statutory_purposes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_67g_subsection_1_protection_would_otherwise_apply"
+          },
+          {
+            "var": "production_or_disclosure_is_necessary_for_one_of_four_listed_statutory_purposes"
+          }
+        ]
+      },
+      "review_note": "Models s 67G(4): the subsection (1) protection does not apply to the extent production/disclosure is necessary for the NDIS Act or instrument, Australian Crime Commission Act 2002, National Anti-Corruption Commission Act 2022, or Royal Commissions Act 1902. The four legal-purpose classifications are grouped into one input."
+    },
+    {
+      "id": "ndis_act_s67h_disclosure_provisions_preserve_foi_act",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67H",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 3 — Information generally / section 67H Part does not affect the operation of the Freedom of Information Act 1982",
+      "provision_key": "v3:7ab9d4f9dfd6dd28bbbc97864c6b4283dffa878cfcef9a16e2ea2d32818caabe",
+      "extractor_version": 5,
+      "excerpt_sha256": "37b8156fe35d7595f14142e2877e658c6618f9bc86ca1c1007a2422410a0089e",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "a_disclosure_provision_in_this_part_is_in_issue",
+        "freedom_of_information_act_1982_operation_is_not_affected"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "a_disclosure_provision_in_this_part_is_in_issue"
+            }
+          },
+          {
+            "var": "freedom_of_information_act_1982_operation_is_not_affected"
+          }
+        ]
+      },
+      "review_note": "Models s 67H: where a provision of this Part relating to disclosure is in issue, its application must leave the Freedom of Information Act 1982 operation unaffected."
+    },
+    {
+      "id": "ndis_act_s67b_offence_imprisonment_maximum_years",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67B",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67B Unauthorised use or disclosure of protected Commission information",
+      "provision_key": "v3:99d3882122dcc870fe76f1d711c562e132a4197977f6063da229910a8f88335d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1614ddc9727bb1f134829f1f2b8095888e751550a2d1d1b7bbe92c9a23d13650",
+      "reviewed_on": "2026-12-16",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Records the 2-year imprisonment maximum for the offence route(s) in section 67B; it does not determine guilt or sentence."
+    },
+    {
+      "id": "ndis_act_s67b_offence_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67B",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67B Unauthorised use or disclosure of protected Commission information",
+      "provision_key": "v3:99d3882122dcc870fe76f1d711c562e132a4197977f6063da229910a8f88335d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1614ddc9727bb1f134829f1f2b8095888e751550a2d1d1b7bbe92c9a23d13650",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the 120 penalty-unit alternative for the offence route(s) in section 67B; it does not convert units to dollars or determine liability."
+    },
+    {
+      "id": "ndis_act_s67b_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67B",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67B Unauthorised use or disclosure of protected Commission information",
+      "provision_key": "v3:99d3882122dcc870fe76f1d711c562e132a4197977f6063da229910a8f88335d",
+      "extractor_version": 5,
+      "excerpt_sha256": "1614ddc9727bb1f134829f1f2b8095888e751550a2d1d1b7bbe92c9a23d13650",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the civil penalty of 120 penalty units in section 67B; it does not decide liability or convert units to dollars."
+    },
+    {
+      "id": "ndis_act_s67c_offence_imprisonment_maximum_years",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67C",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67C Soliciting disclosure of protected Commission information",
+      "provision_key": "v3:e74c7f7e763f527a7f099f5ae24540c3c5ac16e9416eb9173017dccba862ff79",
+      "extractor_version": 5,
+      "excerpt_sha256": "7059f938e555977708fad7fb25fa43ddbf207469b6661acf10c7c7e6fb31ae78",
+      "reviewed_on": "2026-12-16",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Records the 2-year imprisonment maximum for the offence route(s) in section 67C; it does not determine guilt or sentence."
+    },
+    {
+      "id": "ndis_act_s67c_offence_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67C",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67C Soliciting disclosure of protected Commission information",
+      "provision_key": "v3:e74c7f7e763f527a7f099f5ae24540c3c5ac16e9416eb9173017dccba862ff79",
+      "extractor_version": 5,
+      "excerpt_sha256": "7059f938e555977708fad7fb25fa43ddbf207469b6661acf10c7c7e6fb31ae78",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the 120 penalty-unit alternative for the offence route(s) in section 67C; it does not convert units to dollars or determine liability."
+    },
+    {
+      "id": "ndis_act_s67c_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67C",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67C Soliciting disclosure of protected Commission information",
+      "provision_key": "v3:e74c7f7e763f527a7f099f5ae24540c3c5ac16e9416eb9173017dccba862ff79",
+      "extractor_version": 5,
+      "excerpt_sha256": "7059f938e555977708fad7fb25fa43ddbf207469b6661acf10c7c7e6fb31ae78",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the civil penalty of 120 penalty units in section 67C; it does not decide liability or convert units to dollars."
+    },
+    {
+      "id": "ndis_act_s67d_subsections_1_and_2_offence_imprisonment_maximum_years",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67D",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67D Offering to supply protected Commission information etc.",
+      "provision_key": "v3:58c29b29472a108572b263b6088775748f9be60381dbd0713e5f81ea34c45602",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9cef38d674d87a70640920fd0a0826430d9566a97dcf7400251da09a51d8c71",
+      "reviewed_on": "2026-12-16",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Records the 2-year imprisonment maximum for the offence route(s) in section 67D; it does not determine guilt or sentence."
+    },
+    {
+      "id": "ndis_act_s67d_subsections_1_and_2_offence_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67D",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67D Offering to supply protected Commission information etc.",
+      "provision_key": "v3:58c29b29472a108572b263b6088775748f9be60381dbd0713e5f81ea34c45602",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9cef38d674d87a70640920fd0a0826430d9566a97dcf7400251da09a51d8c71",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the 120 penalty-unit alternative for the offence route(s) in section 67D; it does not convert units to dollars or determine liability."
+    },
+    {
+      "id": "ndis_act_s67d_subsections_1_and_2_civil_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "67D",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 2 — Information held by the Commission / section 67D Offering to supply protected Commission information etc.",
+      "provision_key": "v3:58c29b29472a108572b263b6088775748f9be60381dbd0713e5f81ea34c45602",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9cef38d674d87a70640920fd0a0826430d9566a97dcf7400251da09a51d8c71",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the civil penalty of 120 penalty units in section 67D; it does not decide liability or convert units to dollars."
     }
   ]
 }

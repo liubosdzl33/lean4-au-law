@@ -3,6 +3,9 @@
 The primary repository is [liubosdzl33/lean4-au-law](https://github.com/liubosdzl33/lean4-au-law).
 The Web3Jenks copy is retained for a possible later migration.
 
+Permanent-blindness qualification is documented in
+[`docs/SOCIAL_SECURITY_S95.md`](docs/SOCIAL_SECURITY_S95.md).
+
 Disability-support qualification and payment screens are documented in
 [`docs/DISABILITY_SUPPORT.md`](docs/DISABILITY_SUPPORT.md).
 

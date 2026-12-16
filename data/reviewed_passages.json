@@ -10866,6 +10866,47 @@
               "sha256": "052bc65e44cd3df01fdd2393085c0cad02f668eb90c6c1bef4d541115bf6d48b"
             }
           }
+        },
+        "95": {
+          "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+          "text_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+          "passages": {
+            "95": {
+              "start": 0,
+              "end": 1793,
+              "sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff"
+            },
+            "95(1)": {
+              "start": 68,
+              "end": 1249,
+              "sha256": "dc0e00c72a6be564874162301f1243e2c9194247c66742d44f0eaa6575736a39"
+            },
+            "95(1)(a)": {
+              "start": 131,
+              "end": 171,
+              "sha256": "94f71d7a8b1fd561d24fd51915a578b934f708f0b168f71d203c20b6a102369b"
+            },
+            "95(1)(b)": {
+              "start": 172,
+              "end": 205,
+              "sha256": "636bd71f2a29e192328e4f787c900b8aec5a08b9b85a45715eed6fbb57b08f86"
+            },
+            "95(1)(c)": {
+              "start": 206,
+              "end": 747,
+              "sha256": "f78651af744d2e72608df48d3aace33c560cc5231f842fc137d8c3e9f5412bc3"
+            },
+            "95(1)(d)": {
+              "start": 748,
+              "end": 1122,
+              "sha256": "b096ae1a7bb935696309814b7ea23d810456fb9dde8934be5511aaf5d700f1b4"
+            },
+            "95(2)": {
+              "start": 1250,
+              "end": 1793,
+              "sha256": "cb72ca281ce71dc37d4b76879bae7330a9215bd15a389e1e489770bafb963d08"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -11018,6 +11059,25 @@
         ],
         "ssa_dsp_mrca_widow_bar": [
           "103(7)"
+        ],
+        "social_security_act_1991_s95_permanent_blindness_qualification": [
+          "95(1)",
+          "95(2)"
+        ],
+        "ssa_blind_min_age": [
+          "95(1)(b)"
+        ],
+        "ssa_blind_residence_years": [
+          "95(1)(c)"
+        ],
+        "ssa_blind_residence_at_onset": [
+          "95(1)(c)"
+        ],
+        "ssa_blind_current_residence": [
+          "95(1)(d)"
+        ],
+        "ssa_blind_purpose_exclusion": [
+          "95(2)"
         ]
       }
     }

@@ -1,0 +1,140 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/permanent_blindness_drafts.json",
+      "sha256": "c8c7d88452dfc0ce243bdb67084a53ba93dc53aa6ef14594eb3250978812d119",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "blind-ssa-95-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 6381.65,
+                "prompt_sha256": "a8ab7b58adc1ab29c7e768371b16e549f82c7635aeb4fb0d54ccac2c480b3c49",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 634,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 518,
+                "load_duration_ns": 129873452
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 6637.64,
+                "prompt_sha256": "231dcb650696ee61ca2615a67e310505db0f1185d2e46c5779d301317e6cfa0a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1116,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 518,
+                "load_duration_ns": 131164499
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 6333.0,
+                "prompt_sha256": "d796e8cd5216330087b4173def17255ed7b79960cc2278414c37683d70812437",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1116,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 518,
+                "load_duration_ns": 140519924
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "blind-ssa-95-1c",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4216.02,
+                "prompt_sha256": "f602bd8b9067d8d32d2307152adc52c1eda8d63ef40cf3bd982d326a3dd233ea",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 637,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 373,
+                "load_duration_ns": 137017426
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2956.98,
+                "prompt_sha256": "058df35e25cbc7935fb0a146de4e7a2eb04693b813991f53c5cbe78079f7cb4e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 984,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 271,
+                "load_duration_ns": 131051662
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "blind-ssa-95-1d",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2721.95,
+                "prompt_sha256": "3c29a738d51ec95d86b01dfc4ad08c89e5aa839a2416c40885c6d10510588529",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 637,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 228,
+                "load_duration_ns": 142103562
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "blind-ssa-95-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5180.73,
+                "prompt_sha256": "fc6752cd355ff0169b4a49cccedd75ef1e51d3aa9b696521882f4e7e8ccd1d55",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 421,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 398,
+                "load_duration_ns": 128516458
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 7,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 5545,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 2824,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 34427.97,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

@@ -1,0 +1,203 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:24:56.975043+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "95",
+  "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness",
+  "extractor_version": 5,
+  "provision_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+  "focus": "2",
+  "focus_span": {
+    "start": 1250,
+    "end": 1793,
+    "sha256": "cb72ca281ce71dc37d4b76879bae7330a9215bd15a389e1e489770bafb963d08"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is qualification on the basis of blindness excluded?",
+  "usage": {
+    "elapsed_ms": 5180.73,
+    "prompt_sha256": "fc6752cd355ff0169b4a49cccedd75ef1e51d3aa9b696521882f4e7e8ccd1d55",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 421,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 398,
+    "load_duration_ns": 128516458
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5180.73,
+        "prompt_sha256": "fc6752cd355ff0169b4a49cccedd75ef1e51d3aa9b696521882f4e7e8ccd1d55",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 421,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 398,
+        "load_duration_ns": 128516458
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "qualification_excluded_blindness",
+    "meaning": "true means the person is not qualified for a disability support pension on the basis of blindness",
+    "inputs": [
+      "intention_to_obtain_pension",
+      "intention_to_obtain_exemption",
+      "austudy_exemption",
+      "full_time_study_exemption",
+      "employment_pathway_exemption"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "intention_to_obtain_pension",
+          "value": true
+        },
+        {
+          "input": "austudy_exemption",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "intention_to_obtain_pension",
+          "value": true
+        },
+        {
+          "input": "full_time_study_exemption",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "intention_to_obtain_pension",
+          "value": true
+        },
+        {
+          "input": "employment_pathway_exemption",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "intention_to_obtain_exemption",
+          "value": true
+        },
+        {
+          "input": "austudy_exemption",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "intention_to_obtain_exemption",
+          "value": true
+        },
+        {
+          "input": "full_time_study_exemption",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "intention_to_obtain_exemption",
+          "value": true
+        },
+        {
+          "input": "employment_pathway_exemption",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature or severity of blindness",
+      "does not model the intent beyond obtaining pension or exemption",
+      "does not model the legal definition of 'blindness' under the Act",
+      "does not model the conditions under which blindness is assessed"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "intention_to_obtain_pension"
+          },
+          {
+            "var": "austudy_exemption"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "intention_to_obtain_pension"
+          },
+          {
+            "var": "full_time_study_exemption"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "intention_to_obtain_pension"
+          },
+          {
+            "var": "employment_pathway_exemption"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "intention_to_obtain_exemption"
+          },
+          {
+            "var": "austudy_exemption"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "intention_to_obtain_exemption"
+          },
+          {
+            "var": "full_time_study_exemption"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "intention_to_obtain_exemption"
+          },
+          {
+            "var": "employment_pathway_exemption"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1250,
+    "end": 1517,
+    "sha256": "2717e5a2310cdc72874f9c146d1d413de950924f729df29d6f4878baf786e37b"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 21,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

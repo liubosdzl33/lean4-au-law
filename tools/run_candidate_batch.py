@@ -17,6 +17,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tools.lean_executable import resolve_lean_executable  # noqa: E402
 from tools.parse_commonwealth import validate_manifest  # noqa: E402
 from tools.propose_boolean_rule import (  # noqa: E402
     source_focused_span, hash_text, lean_candidate, validate_candidate,
@@ -70,6 +71,10 @@ def main() -> int:
     args = parser.parse_args()
     if args.max_new is not None and args.max_new < 1:
         parser.error("--max-new must be positive")
+    try:
+        lean_executable = resolve_lean_executable()
+    except FileNotFoundError as exc:
+        parser.error(str(exc))
     jobs = json.loads(args.jobs.read_text())["jobs"]
     sources = {s["key"]: s for s in validate_manifest(json.loads(args.manifest.read_text()))}
     if not isinstance(jobs, list) or not jobs:
@@ -146,7 +151,7 @@ def main() -> int:
                     expected_lean = verify_record(record, source, provision, job, args.model, payloads[key])
                     if lean_file.read_text() != expected_lean:
                         raise ValueError("saved Lean differs from regenerated candidate")
-                    check = subprocess.run(["lean", str(lean_file.resolve())], cwd=ROOT,
+                    check = subprocess.run([lean_executable, str(lean_file.resolve())], cwd=ROOT,
                                            capture_output=True, text=True)
                     if check.returncode:
                         raise ValueError("saved Lean failed to compile: " + check.stderr[-500:])

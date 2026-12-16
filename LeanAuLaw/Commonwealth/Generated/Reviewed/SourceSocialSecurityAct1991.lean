@@ -22,33 +22,6 @@ theorem social_security_act_1991_s98_dsp_payability_depends_on_nilMerelyBecauseS
 theorem social_security_act_1991_s98_dsp_payability_rejecting_assignment :
     social_security_act_1991_s98_dsp_payability false false = false := rfl
 
-/- Reviewed on 2026-12-15. Models only section 95(1)-(2) qualification on the basis of permanent blindness. `residencePathwayAtOnsetSatisfied` abstracts one of the alternatives in subsection (1)(c), and `currentResidenceStatusSatisfied` abstracts one of the alternatives in (d); the Secretary's determination and statutory residence concepts are not decided here. `blindnessBroughtAboutForListedAvoidancePurpose` abstracts the subsection (2) disqualification involving an intent to obtain disability support pension or one of the listed exemptions. Permanent-blindness classification, age, and all other inputs are supplied facts. The rule does not model the general qualification path in section 94 or any other eligibility provisions.
-   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness.
-   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
-   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
-   Extracted provision SHA-256: 4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff. -/
-def social_security_act_1991_s95_permanent_blindness_qualification (permanentlyBlind turned16 residencePathwayAtOnsetSatisfied currentResidenceStatusSatisfied blindnessBroughtAboutForListedAvoidancePurpose : Bool) : Bool :=
-  (permanentlyBlind && turned16 && residencePathwayAtOnsetSatisfied && currentResidenceStatusSatisfied && (!blindnessBroughtAboutForListedAvoidancePurpose))
-theorem social_security_act_1991_s95_permanent_blindness_qualification_satisfying_assignment :
-    social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := rfl
-theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_permanentlyBlind :
-    (social_security_act_1991_s95_permanent_blindness_qualification false true true true false = false) ∧
-      social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := by constructor <;> rfl
-theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_turned16 :
-    (social_security_act_1991_s95_permanent_blindness_qualification true false true true false = false) ∧
-      social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := by constructor <;> rfl
-theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_residencePathwayAtOnsetSatisfied :
-    (social_security_act_1991_s95_permanent_blindness_qualification true true false true false = false) ∧
-      social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := by constructor <;> rfl
-theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_currentResidenceStatusSatisfied :
-    (social_security_act_1991_s95_permanent_blindness_qualification true true true false false = false) ∧
-      social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := by constructor <;> rfl
-theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_blindnessBroughtAboutForListedAvoidancePurpose :
-    (social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true) ∧
-      social_security_act_1991_s95_permanent_blindness_qualification true true true true true = false := by constructor <;> rfl
-theorem social_security_act_1991_s95_permanent_blindness_qualification_rejecting_assignment :
-    social_security_act_1991_s95_permanent_blindness_qualification false false false false false = false := rfl
-
 /- Reviewed on 2026-12-16. The general route requires pension age and a qualifying residence or specified prior-payment route. The historical route has its own dates and payment list.
    Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1).
    Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
@@ -1015,6 +988,126 @@ theorem ssa_dsp_mrca_widow_bar_depends_on_supplementReceivedOrEligible :
 theorem ssa_dsp_mrca_widow_bar_rejecting_assignment :
     ssa_dsp_mrca_widow_bar false false false = false := rfl
 
+/- Reviewed on 2026-12-16. Models only section 95(1)-(2) qualification on the basis of permanent blindness. `residencePathwayAtOnsetSatisfied` abstracts one of the alternatives in subsection (1)(c), and `currentResidenceStatusSatisfied` abstracts one of the alternatives in (d); the Secretary's determination and statutory residence concepts are not decided here. `blindnessBroughtAboutForListedAvoidancePurpose` abstracts the subsection (2) disqualification involving an intent to obtain disability support pension or one of the listed exemptions. Permanent-blindness classification, age, and all other inputs are supplied facts. The rule does not model the general qualification path in section 94 or any other eligibility provisions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff. -/
+def social_security_act_1991_s95_permanent_blindness_qualification (permanentlyBlind turned16 residencePathwayAtOnsetSatisfied currentResidenceStatusSatisfied blindnessBroughtAboutForListedAvoidancePurpose : Bool) : Bool :=
+  (permanentlyBlind && turned16 && residencePathwayAtOnsetSatisfied && currentResidenceStatusSatisfied && (!blindnessBroughtAboutForListedAvoidancePurpose))
+theorem social_security_act_1991_s95_permanent_blindness_qualification_satisfying_assignment :
+    social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := rfl
+theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_permanentlyBlind :
+    (social_security_act_1991_s95_permanent_blindness_qualification false true true true false = false) ∧
+      social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := by constructor <;> rfl
+theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_turned16 :
+    (social_security_act_1991_s95_permanent_blindness_qualification true false true true false = false) ∧
+      social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := by constructor <;> rfl
+theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_residencePathwayAtOnsetSatisfied :
+    (social_security_act_1991_s95_permanent_blindness_qualification true true false true false = false) ∧
+      social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := by constructor <;> rfl
+theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_currentResidenceStatusSatisfied :
+    (social_security_act_1991_s95_permanent_blindness_qualification true true true false false = false) ∧
+      social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true := by constructor <;> rfl
+theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_on_blindnessBroughtAboutForListedAvoidancePurpose :
+    (social_security_act_1991_s95_permanent_blindness_qualification true true true true false = true) ∧
+      social_security_act_1991_s95_permanent_blindness_qualification true true true true true = false := by constructor <;> rfl
+theorem social_security_act_1991_s95_permanent_blindness_qualification_rejecting_assignment :
+    social_security_act_1991_s95_permanent_blindness_qualification false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The person must have turned 16.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff. -/
+/-- The source amount is expressed in years. -/
+def ssa_blind_min_age : Nat := 16
+theorem ssa_blind_min_age_equals_16 : ssa_blind_min_age = 16 := rfl
+
+/- Reviewed on 2026-12-16. The qualifying Australian residence alternative requires 10 years.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff. -/
+/-- The source amount is expressed in years. -/
+def ssa_blind_residence_years : Nat := 10
+theorem ssa_blind_residence_years_equals_10 : ssa_blind_residence_years = 10 := rfl
+
+/- Reviewed on 2026-12-16. The residence route permits residence when blindness is first established, ten years qualifying residence, or a qualifying exemption. The overseas dependent-child route requires all its conditions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff. -/
+def ssa_blind_residence_at_onset (residentAtFirstBlindness tenYears exemption bornOutside nonresidentAtFirst dependentChildOfResidentAtFirst becameResidentWhileDependentChildOfResident : Bool) : Bool :=
+  (residentAtFirstBlindness || tenYears || exemption || (bornOutside && nonresidentAtFirst && dependentChildOfResidentAtFirst && becameResidentWhileDependentChildOfResident))
+theorem ssa_blind_residence_at_onset_satisfying_assignment :
+    ssa_blind_residence_at_onset false false false true true true true = true := rfl
+theorem ssa_blind_residence_at_onset_depends_on_residentAtFirstBlindness :
+    (ssa_blind_residence_at_onset false false false false false false false = false) ∧
+      ssa_blind_residence_at_onset true false false false false false false = true := by constructor <;> rfl
+theorem ssa_blind_residence_at_onset_depends_on_tenYears :
+    (ssa_blind_residence_at_onset false false false false false false false = false) ∧
+      ssa_blind_residence_at_onset false true false false false false false = true := by constructor <;> rfl
+theorem ssa_blind_residence_at_onset_depends_on_exemption :
+    (ssa_blind_residence_at_onset false false false false false false false = false) ∧
+      ssa_blind_residence_at_onset false false true false false false false = true := by constructor <;> rfl
+theorem ssa_blind_residence_at_onset_depends_on_bornOutside :
+    (ssa_blind_residence_at_onset false false false false true true true = false) ∧
+      ssa_blind_residence_at_onset false false false true true true true = true := by constructor <;> rfl
+theorem ssa_blind_residence_at_onset_depends_on_nonresidentAtFirst :
+    (ssa_blind_residence_at_onset false false false true false true true = false) ∧
+      ssa_blind_residence_at_onset false false false true true true true = true := by constructor <;> rfl
+theorem ssa_blind_residence_at_onset_depends_on_dependentChildOfResidentAtFirst :
+    (ssa_blind_residence_at_onset false false false true true false true = false) ∧
+      ssa_blind_residence_at_onset false false false true true true true = true := by constructor <;> rfl
+theorem ssa_blind_residence_at_onset_depends_on_becameResidentWhileDependentChildOfResident :
+    (ssa_blind_residence_at_onset false false false true true true false = false) ∧
+      ssa_blind_residence_at_onset false false false true true true true = true := by constructor <;> rfl
+theorem ssa_blind_residence_at_onset_rejecting_assignment :
+    ssa_blind_residence_at_onset false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Current residence or one of the specified absence routes is required.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff. -/
+def ssa_blind_current_residence (resident absent determination specifiedAbsenceCircumstances : Bool) : Bool :=
+  (resident || (absent && (determination || specifiedAbsenceCircumstances)))
+theorem ssa_blind_current_residence_satisfying_assignment :
+    ssa_blind_current_residence false true false true = true := rfl
+theorem ssa_blind_current_residence_depends_on_resident :
+    (ssa_blind_current_residence false false false false = false) ∧
+      ssa_blind_current_residence true false false false = true := by constructor <;> rfl
+theorem ssa_blind_current_residence_depends_on_absent :
+    (ssa_blind_current_residence false false false true = false) ∧
+      ssa_blind_current_residence false true false true = true := by constructor <;> rfl
+theorem ssa_blind_current_residence_depends_on_determination :
+    (ssa_blind_current_residence false true false false = false) ∧
+      ssa_blind_current_residence false true true false = true := by constructor <;> rfl
+theorem ssa_blind_current_residence_depends_on_specifiedAbsenceCircumstances :
+    (ssa_blind_current_residence false true false false = false) ∧
+      ssa_blind_current_residence false true false true = true := by constructor <;> rfl
+theorem ssa_blind_current_residence_rejecting_assignment :
+    ssa_blind_current_residence false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The blindness basis is excluded when the person brought about blindness to obtain DSP or an enumerated exemption because of blindness.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff. -/
+def ssa_blind_purpose_exclusion (broughtAboutForPension broughtAboutForListedExemption : Bool) : Bool :=
+  (broughtAboutForPension || broughtAboutForListedExemption)
+theorem ssa_blind_purpose_exclusion_satisfying_assignment :
+    ssa_blind_purpose_exclusion false true = true := rfl
+theorem ssa_blind_purpose_exclusion_depends_on_broughtAboutForPension :
+    (ssa_blind_purpose_exclusion false false = false) ∧
+      ssa_blind_purpose_exclusion true false = true := by constructor <;> rfl
+theorem ssa_blind_purpose_exclusion_depends_on_broughtAboutForListedExemption :
+    (ssa_blind_purpose_exclusion false false = false) ∧
+      ssa_blind_purpose_exclusion false true = true := by constructor <;> rfl
+theorem ssa_blind_purpose_exclusion_rejecting_assignment :
+    ssa_blind_purpose_exclusion false false = false := rfl
+
 def social_security_act_1991_s98_dsp_payability_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -1026,18 +1119,6 @@ theorem social_security_act_1991_s98_dsp_payability_input_assignments_are_distin
 theorem social_security_act_1991_s98_dsp_payability_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem social_security_act_1991_s98_dsp_payability_truth_table_true_count : booleanTrueCount social_security_act_1991_s98_dsp_payability_truth_table = 1 := by decide
 theorem social_security_act_1991_s98_dsp_payability_truth_table_false_count : booleanFalseCount social_security_act_1991_s98_dsp_payability_truth_table = 3 := by decide
-
-def social_security_act_1991_s95_permanent_blindness_qualification_truth_table : List Bool :=
-  (booleanAssignments 5).map (fun inputs =>
-    match inputs with
-    | [permanentlyBlind, turned16, residencePathwayAtOnsetSatisfied, currentResidenceStatusSatisfied, blindnessBroughtAboutForListedAvoidancePurpose] =>
-        social_security_act_1991_s95_permanent_blindness_qualification permanentlyBlind turned16 residencePathwayAtOnsetSatisfied currentResidenceStatusSatisfied blindnessBroughtAboutForListedAvoidancePurpose
-    | _ => false)
-theorem social_security_act_1991_s95_permanent_blindness_qualification_truth_table_row_count : social_security_act_1991_s95_permanent_blindness_qualification_truth_table.length = 32 := by simp [social_security_act_1991_s95_permanent_blindness_qualification_truth_table, booleanAssignments_length]
-theorem social_security_act_1991_s95_permanent_blindness_qualification_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
-theorem social_security_act_1991_s95_permanent_blindness_qualification_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
-theorem social_security_act_1991_s95_permanent_blindness_qualification_truth_table_true_count : booleanTrueCount social_security_act_1991_s95_permanent_blindness_qualification_truth_table = 1 := by decide
-theorem social_security_act_1991_s95_permanent_blindness_qualification_truth_table_false_count : booleanFalseCount social_security_act_1991_s95_permanent_blindness_qualification_truth_table = 31 := by decide
 
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
@@ -1494,5 +1575,53 @@ theorem ssa_dsp_mrca_widow_bar_input_assignments_are_distinct : (booleanAssignme
 theorem ssa_dsp_mrca_widow_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ssa_dsp_mrca_widow_bar_truth_table_true_count : booleanTrueCount ssa_dsp_mrca_widow_bar_truth_table = 1 := by decide
 theorem ssa_dsp_mrca_widow_bar_truth_table_false_count : booleanFalseCount ssa_dsp_mrca_widow_bar_truth_table = 7 := by decide
+
+def social_security_act_1991_s95_permanent_blindness_qualification_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [permanentlyBlind, turned16, residencePathwayAtOnsetSatisfied, currentResidenceStatusSatisfied, blindnessBroughtAboutForListedAvoidancePurpose] =>
+        social_security_act_1991_s95_permanent_blindness_qualification permanentlyBlind turned16 residencePathwayAtOnsetSatisfied currentResidenceStatusSatisfied blindnessBroughtAboutForListedAvoidancePurpose
+    | _ => false)
+theorem social_security_act_1991_s95_permanent_blindness_qualification_truth_table_row_count : social_security_act_1991_s95_permanent_blindness_qualification_truth_table.length = 32 := by simp [social_security_act_1991_s95_permanent_blindness_qualification_truth_table, booleanAssignments_length]
+theorem social_security_act_1991_s95_permanent_blindness_qualification_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem social_security_act_1991_s95_permanent_blindness_qualification_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem social_security_act_1991_s95_permanent_blindness_qualification_truth_table_true_count : booleanTrueCount social_security_act_1991_s95_permanent_blindness_qualification_truth_table = 1 := by decide
+theorem social_security_act_1991_s95_permanent_blindness_qualification_truth_table_false_count : booleanFalseCount social_security_act_1991_s95_permanent_blindness_qualification_truth_table = 31 := by decide
+
+def ssa_blind_residence_at_onset_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [residentAtFirstBlindness, tenYears, exemption, bornOutside, nonresidentAtFirst, dependentChildOfResidentAtFirst, becameResidentWhileDependentChildOfResident] =>
+        ssa_blind_residence_at_onset residentAtFirstBlindness tenYears exemption bornOutside nonresidentAtFirst dependentChildOfResidentAtFirst becameResidentWhileDependentChildOfResident
+    | _ => false)
+theorem ssa_blind_residence_at_onset_truth_table_row_count : ssa_blind_residence_at_onset_truth_table.length = 128 := by simp [ssa_blind_residence_at_onset_truth_table, booleanAssignments_length]
+theorem ssa_blind_residence_at_onset_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_blind_residence_at_onset_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_blind_residence_at_onset_truth_table_true_count : booleanTrueCount ssa_blind_residence_at_onset_truth_table = 113 := by decide
+theorem ssa_blind_residence_at_onset_truth_table_false_count : booleanFalseCount ssa_blind_residence_at_onset_truth_table = 15 := by decide
+
+def ssa_blind_current_residence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [resident, absent, determination, specifiedAbsenceCircumstances] =>
+        ssa_blind_current_residence resident absent determination specifiedAbsenceCircumstances
+    | _ => false)
+theorem ssa_blind_current_residence_truth_table_row_count : ssa_blind_current_residence_truth_table.length = 16 := by simp [ssa_blind_current_residence_truth_table, booleanAssignments_length]
+theorem ssa_blind_current_residence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_blind_current_residence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_blind_current_residence_truth_table_true_count : booleanTrueCount ssa_blind_current_residence_truth_table = 11 := by decide
+theorem ssa_blind_current_residence_truth_table_false_count : booleanFalseCount ssa_blind_current_residence_truth_table = 5 := by decide
+
+def ssa_blind_purpose_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [broughtAboutForPension, broughtAboutForListedExemption] =>
+        ssa_blind_purpose_exclusion broughtAboutForPension broughtAboutForListedExemption
+    | _ => false)
+theorem ssa_blind_purpose_exclusion_truth_table_row_count : ssa_blind_purpose_exclusion_truth_table.length = 4 := by simp [ssa_blind_purpose_exclusion_truth_table, booleanAssignments_length]
+theorem ssa_blind_purpose_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_blind_purpose_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_blind_purpose_exclusion_truth_table_true_count : booleanTrueCount ssa_blind_purpose_exclusion_truth_table = 3 := by decide
+theorem ssa_blind_purpose_exclusion_truth_table_false_count : booleanFalseCount ssa_blind_purpose_exclusion_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

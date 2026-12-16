@@ -1,0 +1,217 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "95",
+  "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+  "provision_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "95": {
+      "start": 0,
+      "end": 1793,
+      "sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff"
+    },
+    "95(1)": {
+      "start": 68,
+      "end": 1249,
+      "sha256": "dc0e00c72a6be564874162301f1243e2c9194247c66742d44f0eaa6575736a39"
+    },
+    "95(1)(a)": {
+      "start": 131,
+      "end": 171,
+      "sha256": "94f71d7a8b1fd561d24fd51915a578b934f708f0b168f71d203c20b6a102369b"
+    },
+    "95(1)(b)": {
+      "start": 172,
+      "end": 205,
+      "sha256": "636bd71f2a29e192328e4f787c900b8aec5a08b9b85a45715eed6fbb57b08f86"
+    },
+    "95(1)(c)": {
+      "start": 206,
+      "end": 747,
+      "sha256": "f78651af744d2e72608df48d3aace33c560cc5231f842fc137d8c3e9f5412bc3"
+    },
+    "95(1)(d)": {
+      "start": 748,
+      "end": 1122,
+      "sha256": "b096ae1a7bb935696309814b7ea23d810456fb9dde8934be5511aaf5d700f1b4"
+    },
+    "95(2)": {
+      "start": 1250,
+      "end": 1793,
+      "sha256": "cb72ca281ce71dc37d4b76879bae7330a9215bd15a389e1e489770bafb963d08"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_security_act_1991_s95_permanent_blindness_qualification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "permanentlyBlind",
+        "turned16",
+        "residencePathwayAtOnsetSatisfied",
+        "currentResidenceStatusSatisfied",
+        "blindnessBroughtAboutForListedAvoidancePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentlyBlind"
+          },
+          {
+            "var": "turned16"
+          },
+          {
+            "var": "residencePathwayAtOnsetSatisfied"
+          },
+          {
+            "var": "currentResidenceStatusSatisfied"
+          },
+          {
+            "not": {
+              "var": "blindnessBroughtAboutForListedAvoidancePurpose"
+            }
+          }
+        ]
+      },
+      "review_note": "Models only section 95(1)-(2) qualification on the basis of permanent blindness. `residencePathwayAtOnsetSatisfied` abstracts one of the alternatives in subsection (1)(c), and `currentResidenceStatusSatisfied` abstracts one of the alternatives in (d); the Secretary's determination and statutory residence concepts are not decided here. `blindnessBroughtAboutForListedAvoidancePurpose` abstracts the subsection (2) disqualification involving an intent to obtain disability support pension or one of the listed exemptions. Permanent-blindness classification, age, and all other inputs are supplied facts. The rule does not model the general qualification path in section 94 or any other eligibility provisions.",
+      "passage_ids": [
+        "95(1)",
+        "95(2)"
+      ]
+    },
+    {
+      "id": "ssa_blind_min_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 16,
+      "unit": "years",
+      "review_note": "The person must have turned 16.",
+      "passage_ids": [
+        "95(1)(b)"
+      ]
+    },
+    {
+      "id": "ssa_blind_residence_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 10,
+      "unit": "years",
+      "review_note": "The qualifying Australian residence alternative requires 10 years.",
+      "passage_ids": [
+        "95(1)(c)"
+      ]
+    },
+    {
+      "id": "ssa_blind_residence_at_onset",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "residentAtFirstBlindness",
+        "tenYears",
+        "exemption",
+        "bornOutside",
+        "nonresidentAtFirst",
+        "dependentChildOfResidentAtFirst",
+        "becameResidentWhileDependentChildOfResident"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "residentAtFirstBlindness"
+          },
+          {
+            "var": "tenYears"
+          },
+          {
+            "var": "exemption"
+          },
+          {
+            "and": [
+              {
+                "var": "bornOutside"
+              },
+              {
+                "var": "nonresidentAtFirst"
+              },
+              {
+                "var": "dependentChildOfResidentAtFirst"
+              },
+              {
+                "var": "becameResidentWhileDependentChildOfResident"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The residence route permits residence when blindness is first established, ten years qualifying residence, or a qualifying exemption. The overseas dependent-child route requires all its conditions.",
+      "passage_ids": [
+        "95(1)(c)"
+      ]
+    },
+    {
+      "id": "ssa_blind_current_residence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "resident",
+        "absent",
+        "determination",
+        "specifiedAbsenceCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "resident"
+          },
+          {
+            "and": [
+              {
+                "var": "absent"
+              },
+              {
+                "or": [
+                  {
+                    "var": "determination"
+                  },
+                  {
+                    "var": "specifiedAbsenceCircumstances"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Current residence or one of the specified absence routes is required.",
+      "passage_ids": [
+        "95(1)(d)"
+      ]
+    },
+    {
+      "id": "ssa_blind_purpose_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "broughtAboutForPension",
+        "broughtAboutForListedExemption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "broughtAboutForPension"
+          },
+          {
+            "var": "broughtAboutForListedExemption"
+          }
+        ]
+      },
+      "review_note": "The blindness basis is excluded when the person brought about blindness to obtain DSP or an enumerated exemption because of blindness.",
+      "passage_ids": [
+        "95(2)"
+      ]
+    }
+  ]
+}

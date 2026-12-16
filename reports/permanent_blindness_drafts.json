@@ -1,0 +1,29 @@
+{
+  "updated_at_utc": "2026-12-16T12:24:56.989534+00:00",
+  "jobs_sha256": "5435400647c6743f51b0cddbb03e52f30e9155191e6ba9e773a48a5f5f57409a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "blind-ssa-95-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 360, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 327, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/permanent_blindness/blind-ssa-95-1.failure.json",
+      "failure_report_sha256": "2a043a8252d04e8e6216937f1415e98f9cc8b502e64d9e68f4537233defbad45"
+    },
+    {
+      "name": "blind-ssa-95-1c",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ec6ec7097693ca059637c0041d927041227a2cad89fc8de1df84a19684b3bca1"
+    },
+    {
+      "name": "blind-ssa-95-1d",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bae484caab7022cebee135b83bd961892e75abace730678a45d44a94d1d217ca"
+    },
+    {
+      "name": "blind-ssa-95-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1000a837456622e0b65d89d1d010b3ba38f3b16dbe8bd6f3ff3b831f172f04c1"
+    }
+  ]
+}

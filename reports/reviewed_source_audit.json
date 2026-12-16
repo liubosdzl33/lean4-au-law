@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-16T12:14:35.196419+00:00",
-  "ledger_sha256": "8eeea4d0c6705800df6e7250c354094bfba103d017364c32a2ddc2164ed12b71",
+  "created_at_utc": "2026-12-16T12:25:57.260609+00:00",
+  "ledger_sha256": "f3162356450fb23384da35c0a2db3e228030bd7cfeeaace636ba8ffbf7dee519",
   "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
   "checked_in_lean_sha256": "95c500b0d8dca1ad26182c4ebecc49ee5e38100a5adda94e9e807fa8a1847ba2",
   "checked_in_module_sha256": {
@@ -20,10 +20,10 @@
     "Reviewed/SourceMigrationRegulations1994.lean": "1810090cc7f62a47259eddc27941b0a6118b98c6af135687c3bb8f45c8677d0b",
     "Reviewed/SourceNationalDisabilityInsuranceSchemeAct2013.lean": "6550e46f2cd4760053c83a4c3775810660297e5f02aacaf1568504793f7501a7",
     "Reviewed/SourceNdisSupportsForParticipantsRules2013.lean": "d1d9fc08365f75252bd462d294f7ff6f625d169a03f6dba5eb7e0b7a8286a88c",
-    "Reviewed/SourceSocialSecurityAct1991.lean": "5933b93415c315ad2eb1d456ee62f9b3d6865624280936b25d32f895be98f000",
+    "Reviewed/SourceSocialSecurityAct1991.lean": "a810e9ed217fc0eb5e9553f1665efaf5bc527c3ac8c9ce5770826057e00603fa",
     "ReviewedRules.lean": "95c500b0d8dca1ad26182c4ebecc49ee5e38100a5adda94e9e807fa8a1847ba2"
   },
-  "rule_count": 2152,
+  "rule_count": 2157,
   "title_section_pairs": 535,
   "sources": [
     {
@@ -109,6 +109,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 38.521,
+  "elapsed_seconds": 38.592,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

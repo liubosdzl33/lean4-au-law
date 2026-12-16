@@ -1,5 +1,11 @@
 # Completion estimate and long-run operation
 
+The [permanent-blindness increment](SOCIAL_SECURITY_S95.md) expands section
+95 residence and purpose rules, adding five net source-bound records. The
+ledger has 2,157 records across 535 title-section pairs. The pinned-source
+audit matches 536 headings, with 21,065 unmatched. National coverage remains
+incomplete.
+
 The [disability-support increment](DISABILITY_SUPPORT.md) adds 31 net
 source-bound records across sections 94, 96 and 103. The ledger has 2,152
 records across 535 title-section pairs. The pinned-source audit matches 536

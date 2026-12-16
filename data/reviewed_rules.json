@@ -1081,46 +1081,6 @@
       "review_note": "Models only the section 98(1)-(2) payability screen. The result means that subsection (1) makes disability support pension not payable where the rate would be nil, except where it would be nil merely because an election under subsection 915A(1) or 1061VA(1) is in force. Both inputs are supplied legal-fact classifications: this model does not calculate the pension rate, determine whether nil status has the specified sole cause, decide pension qualification, or model other payability rules or exceptions elsewhere in the Act."
     },
     {
-      "id": "social_security_act_1991_s95_permanent_blindness_qualification",
-      "kind": "reviewed_boolean_formula",
-      "source_key": "social-security-act-1991",
-      "provision": "95",
-      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness",
-      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
-      "extractor_version": 3,
-      "excerpt_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
-      "reviewed_on": "2026-12-15",
-      "boolean_inputs": [
-        "permanentlyBlind",
-        "turned16",
-        "residencePathwayAtOnsetSatisfied",
-        "currentResidenceStatusSatisfied",
-        "blindnessBroughtAboutForListedAvoidancePurpose"
-      ],
-      "formula": {
-        "and": [
-          {
-            "var": "permanentlyBlind"
-          },
-          {
-            "var": "turned16"
-          },
-          {
-            "var": "residencePathwayAtOnsetSatisfied"
-          },
-          {
-            "var": "currentResidenceStatusSatisfied"
-          },
-          {
-            "not": {
-              "var": "blindnessBroughtAboutForListedAvoidancePurpose"
-            }
-          }
-        ]
-      },
-      "review_note": "Models only section 95(1)-(2) qualification on the basis of permanent blindness. `residencePathwayAtOnsetSatisfied` abstracts one of the alternatives in subsection (1)(c), and `currentResidenceStatusSatisfied` abstracts one of the alternatives in (d); the Secretary's determination and statutory residence concepts are not decided here. `blindnessBroughtAboutForListedAvoidancePurpose` abstracts the subsection (2) disqualification involving an intent to obtain disability support pension or one of the listed exemptions. Permanent-blindness classification, age, and all other inputs are supplied facts. The rule does not model the general qualification path in section 94 or any other eligibility provisions."
-    },
-    {
       "id": "evidence_act_1995_s135_discretionary_refusal_ground",
       "kind": "reviewed_boolean_formula",
       "source_key": "evidence-act-1995",
@@ -82906,6 +82866,192 @@
       "excerpt_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (7)"
+    },
+    {
+      "id": "social_security_act_1991_s95_permanent_blindness_qualification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Models only section 95(1)-(2) qualification on the basis of permanent blindness. `residencePathwayAtOnsetSatisfied` abstracts one of the alternatives in subsection (1)(c), and `currentResidenceStatusSatisfied` abstracts one of the alternatives in (d); the Secretary's determination and statutory residence concepts are not decided here. `blindnessBroughtAboutForListedAvoidancePurpose` abstracts the subsection (2) disqualification involving an intent to obtain disability support pension or one of the listed exemptions. Permanent-blindness classification, age, and all other inputs are supplied facts. The rule does not model the general qualification path in section 94 or any other eligibility provisions.",
+      "boolean_inputs": [
+        "permanentlyBlind",
+        "turned16",
+        "residencePathwayAtOnsetSatisfied",
+        "currentResidenceStatusSatisfied",
+        "blindnessBroughtAboutForListedAvoidancePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentlyBlind"
+          },
+          {
+            "var": "turned16"
+          },
+          {
+            "var": "residencePathwayAtOnsetSatisfied"
+          },
+          {
+            "var": "currentResidenceStatusSatisfied"
+          },
+          {
+            "not": {
+              "var": "blindnessBroughtAboutForListedAvoidancePurpose"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "95",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness"
+    },
+    {
+      "id": "ssa_blind_min_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The person must have turned 16.",
+      "unit": "years",
+      "value": 16,
+      "source_key": "social-security-act-1991",
+      "provision": "95",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (1)"
+    },
+    {
+      "id": "ssa_blind_residence_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The qualifying Australian residence alternative requires 10 years.",
+      "unit": "years",
+      "value": 10,
+      "source_key": "social-security-act-1991",
+      "provision": "95",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (1)"
+    },
+    {
+      "id": "ssa_blind_residence_at_onset",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The residence route permits residence when blindness is first established, ten years qualifying residence, or a qualifying exemption. The overseas dependent-child route requires all its conditions.",
+      "boolean_inputs": [
+        "residentAtFirstBlindness",
+        "tenYears",
+        "exemption",
+        "bornOutside",
+        "nonresidentAtFirst",
+        "dependentChildOfResidentAtFirst",
+        "becameResidentWhileDependentChildOfResident"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "residentAtFirstBlindness"
+          },
+          {
+            "var": "tenYears"
+          },
+          {
+            "var": "exemption"
+          },
+          {
+            "and": [
+              {
+                "var": "bornOutside"
+              },
+              {
+                "var": "nonresidentAtFirst"
+              },
+              {
+                "var": "dependentChildOfResidentAtFirst"
+              },
+              {
+                "var": "becameResidentWhileDependentChildOfResident"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "95",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (1)"
+    },
+    {
+      "id": "ssa_blind_current_residence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Current residence or one of the specified absence routes is required.",
+      "boolean_inputs": [
+        "resident",
+        "absent",
+        "determination",
+        "specifiedAbsenceCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "resident"
+          },
+          {
+            "and": [
+              {
+                "var": "absent"
+              },
+              {
+                "or": [
+                  {
+                    "var": "determination"
+                  },
+                  {
+                    "var": "specifiedAbsenceCircumstances"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "95",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (1)"
+    },
+    {
+      "id": "ssa_blind_purpose_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The blindness basis is excluded when the person brought about blindness to obtain DSP or an enumerated exemption because of blindness.",
+      "boolean_inputs": [
+        "broughtAboutForPension",
+        "broughtAboutForListedExemption"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "broughtAboutForPension"
+          },
+          {
+            "var": "broughtAboutForListedExemption"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "95",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "extractor_version": 5,
+      "excerpt_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness / subsection (2)"
     }
   ]
 }

@@ -1,0 +1,939 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/permanent_blindness/blind-ssa-95-1c.json",
+      "candidate_sha256": "ec6ec7097693ca059637c0041d927041227a2cad89fc8de1df84a19684b3bca1",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "reviewed_rule": "ssa_blind_residence_at_onset",
+      "reviewed_formula_sha256": "45dce90a257286c41edc48449168cede177b7dd240ec6b567e0ff37d67385c28",
+      "assumptions": "Onset means the time permanent blindness is first satisfied. Dependent child and subsequent residence refer to an Australian resident. Ten years and exemption are qualifying findings at assessment.",
+      "assignments": 128,
+      "differences": 90,
+      "counterexamples": [
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": false,
+            "nonresident": false,
+            "dependent": false,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": false,
+            "not_resident_at_onset": false,
+            "dependent_child": false,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": false,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": false,
+            "nonresident": false,
+            "dependent": false,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": false,
+            "not_resident_at_onset": false,
+            "dependent_child": false,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": false,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": false,
+            "nonresident": false,
+            "dependent": true,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": false,
+            "not_resident_at_onset": false,
+            "dependent_child": true,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": false,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": false,
+            "nonresident": false,
+            "dependent": true,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": false,
+            "not_resident_at_onset": false,
+            "dependent_child": true,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": false,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": false,
+            "nonresident": true,
+            "dependent": false,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": false,
+            "not_resident_at_onset": true,
+            "dependent_child": false,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": false,
+            "nonresidentAtFirst": true,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": false,
+            "nonresident": true,
+            "dependent": false,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": false,
+            "not_resident_at_onset": true,
+            "dependent_child": false,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": false,
+            "nonresidentAtFirst": true,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": false,
+            "nonresident": true,
+            "dependent": true,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": false,
+            "not_resident_at_onset": true,
+            "dependent_child": true,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": false,
+            "nonresidentAtFirst": true,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": false,
+            "nonresident": true,
+            "dependent": true,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": false,
+            "not_resident_at_onset": true,
+            "dependent_child": true,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": false,
+            "nonresidentAtFirst": true,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": true,
+            "nonresident": false,
+            "dependent": false,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": true,
+            "not_resident_at_onset": false,
+            "dependent_child": false,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": true,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": true,
+            "nonresident": false,
+            "dependent": false,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": true,
+            "not_resident_at_onset": false,
+            "dependent_child": false,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": true,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": true,
+            "nonresident": false,
+            "dependent": true,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": true,
+            "not_resident_at_onset": false,
+            "dependent_child": true,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": true,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": true,
+            "nonresident": false,
+            "dependent": true,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": true,
+            "not_resident_at_onset": false,
+            "dependent_child": true,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": true,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": true,
+            "nonresident": true,
+            "dependent": false,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": true,
+            "not_resident_at_onset": true,
+            "dependent_child": false,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": true,
+            "nonresidentAtFirst": true,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": true,
+            "nonresident": true,
+            "dependent": false,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": true,
+            "not_resident_at_onset": true,
+            "dependent_child": false,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": true,
+            "nonresidentAtFirst": true,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": false,
+            "exemption": true,
+            "outside": true,
+            "nonresident": true,
+            "dependent": true,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": false,
+            "residence_exemption": true,
+            "born_outside_australia": true,
+            "not_resident_at_onset": true,
+            "dependent_child": true,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": false,
+            "exemption": true,
+            "bornOutside": true,
+            "nonresidentAtFirst": true,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": true,
+            "exemption": false,
+            "outside": false,
+            "nonresident": false,
+            "dependent": false,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": true,
+            "residence_exemption": false,
+            "born_outside_australia": false,
+            "not_resident_at_onset": false,
+            "dependent_child": false,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": true,
+            "exemption": false,
+            "bornOutside": false,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": true,
+            "exemption": false,
+            "outside": false,
+            "nonresident": false,
+            "dependent": false,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": true,
+            "residence_exemption": false,
+            "born_outside_australia": false,
+            "not_resident_at_onset": false,
+            "dependent_child": false,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": true,
+            "exemption": false,
+            "bornOutside": false,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": true,
+            "exemption": false,
+            "outside": false,
+            "nonresident": false,
+            "dependent": true,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": true,
+            "residence_exemption": false,
+            "born_outside_australia": false,
+            "not_resident_at_onset": false,
+            "dependent_child": true,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": true,
+            "exemption": false,
+            "bornOutside": false,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": true,
+            "exemption": false,
+            "outside": false,
+            "nonresident": false,
+            "dependent": true,
+            "became": true
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": true,
+            "residence_exemption": false,
+            "born_outside_australia": false,
+            "not_resident_at_onset": false,
+            "dependent_child": true,
+            "became_resident_as_child": true
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": true,
+            "exemption": false,
+            "bornOutside": false,
+            "nonresidentAtFirst": false,
+            "dependentChildOfResidentAtFirst": true,
+            "becameResidentWhileDependentChildOfResident": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "years": true,
+            "exemption": false,
+            "outside": false,
+            "nonresident": true,
+            "dependent": false,
+            "became": false
+          },
+          "candidate_inputs": {
+            "resident_at_onset": false,
+            "qualifying_residence_10_years": true,
+            "residence_exemption": false,
+            "born_outside_australia": false,
+            "not_resident_at_onset": true,
+            "dependent_child": false,
+            "became_resident_as_child": false
+          },
+          "reviewed_inputs": {
+            "residentAtFirstBlindness": false,
+            "tenYears": true,
+            "exemption": false,
+            "bornOutside": false,
+            "nonresidentAtFirst": true,
+            "dependentChildOfResidentAtFirst": false,
+            "becameResidentWhileDependentChildOfResident": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/permanent_blindness/blind-ssa-95-1d.json",
+      "candidate_sha256": "bae484caab7022cebee135b83bd961892e75abace730678a45d44a94d1d217ca",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "reviewed_rule": "ssa_blind_current_residence",
+      "reviewed_formula_sha256": "680288ad604e8ce76a62f800fe9bbadfd5bf89cedb48053a6441683b8e878653",
+      "assumptions": "Determination means one under subsection 1218AAA(1). Circumstances means all the listed paragraph 1218AA(1) circumstances. Residence and physical absence may coexist.",
+      "assignments": 16,
+      "differences": 10,
+      "counterexamples": [
+        {
+          "assignment": {
+            "resident": false,
+            "absent": true,
+            "determination": false,
+            "circumstances": true
+          },
+          "candidate_inputs": {
+            "resident_australian": false,
+            "absent_from_australia": true,
+            "determination_made": false,
+            "circumstances_exist": true
+          },
+          "reviewed_inputs": {
+            "resident": false,
+            "absent": true,
+            "determination": false,
+            "specifiedAbsenceCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "absent": true,
+            "determination": true,
+            "circumstances": false
+          },
+          "candidate_inputs": {
+            "resident_australian": false,
+            "absent_from_australia": true,
+            "determination_made": true,
+            "circumstances_exist": false
+          },
+          "reviewed_inputs": {
+            "resident": false,
+            "absent": true,
+            "determination": true,
+            "specifiedAbsenceCircumstances": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": false,
+            "absent": true,
+            "determination": true,
+            "circumstances": true
+          },
+          "candidate_inputs": {
+            "resident_australian": false,
+            "absent_from_australia": true,
+            "determination_made": true,
+            "circumstances_exist": true
+          },
+          "reviewed_inputs": {
+            "resident": false,
+            "absent": true,
+            "determination": true,
+            "specifiedAbsenceCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "absent": false,
+            "determination": false,
+            "circumstances": false
+          },
+          "candidate_inputs": {
+            "resident_australian": true,
+            "absent_from_australia": false,
+            "determination_made": false,
+            "circumstances_exist": false
+          },
+          "reviewed_inputs": {
+            "resident": true,
+            "absent": false,
+            "determination": false,
+            "specifiedAbsenceCircumstances": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "absent": false,
+            "determination": false,
+            "circumstances": true
+          },
+          "candidate_inputs": {
+            "resident_australian": true,
+            "absent_from_australia": false,
+            "determination_made": false,
+            "circumstances_exist": true
+          },
+          "reviewed_inputs": {
+            "resident": true,
+            "absent": false,
+            "determination": false,
+            "specifiedAbsenceCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "absent": false,
+            "determination": true,
+            "circumstances": false
+          },
+          "candidate_inputs": {
+            "resident_australian": true,
+            "absent_from_australia": false,
+            "determination_made": true,
+            "circumstances_exist": false
+          },
+          "reviewed_inputs": {
+            "resident": true,
+            "absent": false,
+            "determination": true,
+            "specifiedAbsenceCircumstances": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "absent": false,
+            "determination": true,
+            "circumstances": true
+          },
+          "candidate_inputs": {
+            "resident_australian": true,
+            "absent_from_australia": false,
+            "determination_made": true,
+            "circumstances_exist": true
+          },
+          "reviewed_inputs": {
+            "resident": true,
+            "absent": false,
+            "determination": true,
+            "specifiedAbsenceCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "absent": true,
+            "determination": false,
+            "circumstances": false
+          },
+          "candidate_inputs": {
+            "resident_australian": true,
+            "absent_from_australia": true,
+            "determination_made": false,
+            "circumstances_exist": false
+          },
+          "reviewed_inputs": {
+            "resident": true,
+            "absent": true,
+            "determination": false,
+            "specifiedAbsenceCircumstances": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "absent": true,
+            "determination": false,
+            "circumstances": true
+          },
+          "candidate_inputs": {
+            "resident_australian": true,
+            "absent_from_australia": true,
+            "determination_made": false,
+            "circumstances_exist": true
+          },
+          "reviewed_inputs": {
+            "resident": true,
+            "absent": true,
+            "determination": false,
+            "specifiedAbsenceCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "resident": true,
+            "absent": true,
+            "determination": true,
+            "circumstances": false
+          },
+          "candidate_inputs": {
+            "resident_australian": true,
+            "absent_from_australia": true,
+            "determination_made": true,
+            "circumstances_exist": false
+          },
+          "reviewed_inputs": {
+            "resident": true,
+            "absent": true,
+            "determination": true,
+            "specifiedAbsenceCircumstances": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/permanent_blindness/blind-ssa-95-2.json",
+      "candidate_sha256": "1000a837456622e0b65d89d1d010b3ba38f3b16dbe8bd6f3ff3b831f172f04c1",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "reviewed_rule": "ssa_blind_purpose_exclusion",
+      "reviewed_formula_sha256": "e09ffb57ba34706d77d03d60c18861397290e189d67274773e6b7f4074a65e25",
+      "assumptions": "Intent findings mean the person brought about the blindness for that purpose. Exemption category flags identify the listed requirements. The pension purpose alone can trigger the exclusion.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "pension": true,
+            "exemption": false,
+            "austudy": false,
+            "study": false,
+            "pathway": false
+          },
+          "candidate_inputs": {
+            "intention_to_obtain_pension": true,
+            "intention_to_obtain_exemption": false,
+            "austudy_exemption": false,
+            "full_time_study_exemption": false,
+            "employment_pathway_exemption": false
+          },
+          "reviewed_inputs": {
+            "broughtAboutForPension": true,
+            "broughtAboutForListedExemption": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "pension": true,
+            "exemption": true,
+            "austudy": false,
+            "study": false,
+            "pathway": false
+          },
+          "candidate_inputs": {
+            "intention_to_obtain_pension": true,
+            "intention_to_obtain_exemption": true,
+            "austudy_exemption": false,
+            "full_time_study_exemption": false,
+            "employment_pathway_exemption": false
+          },
+          "reviewed_inputs": {
+            "broughtAboutForPension": true,
+            "broughtAboutForListedExemption": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "777ecaa9636d53c20510c51e8db5c3a227201641271ee4afc736f614406c42a8"
+}

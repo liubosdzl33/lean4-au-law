@@ -1,0 +1,157 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/permanent_blindness/blind-ssa-95-1c.json",
+      "reviewed_rule": "ssa_blind_residence_at_onset",
+      "variables": [
+        "resident",
+        "years",
+        "exemption",
+        "outside",
+        "nonresident",
+        "dependent",
+        "became"
+      ],
+      "candidate_bindings": {
+        "resident_at_onset": {
+          "var": "resident"
+        },
+        "qualifying_residence_10_years": {
+          "var": "years"
+        },
+        "residence_exemption": {
+          "var": "exemption"
+        },
+        "born_outside_australia": {
+          "var": "outside"
+        },
+        "not_resident_at_onset": {
+          "var": "nonresident"
+        },
+        "dependent_child": {
+          "var": "dependent"
+        },
+        "became_resident_as_child": {
+          "var": "became"
+        }
+      },
+      "reviewed_bindings": {
+        "residentAtFirstBlindness": {
+          "var": "resident"
+        },
+        "tenYears": {
+          "var": "years"
+        },
+        "exemption": {
+          "var": "exemption"
+        },
+        "bornOutside": {
+          "var": "outside"
+        },
+        "nonresidentAtFirst": {
+          "var": "nonresident"
+        },
+        "dependentChildOfResidentAtFirst": {
+          "var": "dependent"
+        },
+        "becameResidentWhileDependentChildOfResident": {
+          "var": "became"
+        }
+      },
+      "assumptions": "Onset means the time permanent blindness is first satisfied. Dependent child and subsequent residence refer to an Australian resident. Ten years and exemption are qualifying findings at assessment."
+    },
+    {
+      "candidate": "reports/candidates/permanent_blindness/blind-ssa-95-1d.json",
+      "reviewed_rule": "ssa_blind_current_residence",
+      "variables": [
+        "resident",
+        "absent",
+        "determination",
+        "circumstances"
+      ],
+      "candidate_bindings": {
+        "resident_australian": {
+          "var": "resident"
+        },
+        "absent_from_australia": {
+          "var": "absent"
+        },
+        "determination_made": {
+          "var": "determination"
+        },
+        "circumstances_exist": {
+          "var": "circumstances"
+        }
+      },
+      "reviewed_bindings": {
+        "resident": {
+          "var": "resident"
+        },
+        "absent": {
+          "var": "absent"
+        },
+        "determination": {
+          "var": "determination"
+        },
+        "specifiedAbsenceCircumstances": {
+          "var": "circumstances"
+        }
+      },
+      "assumptions": "Determination means one under subsection 1218AAA(1). Circumstances means all the listed paragraph 1218AA(1) circumstances. Residence and physical absence may coexist."
+    },
+    {
+      "candidate": "reports/candidates/permanent_blindness/blind-ssa-95-2.json",
+      "reviewed_rule": "ssa_blind_purpose_exclusion",
+      "variables": [
+        "pension",
+        "exemption",
+        "austudy",
+        "study",
+        "pathway"
+      ],
+      "candidate_bindings": {
+        "intention_to_obtain_pension": {
+          "var": "pension"
+        },
+        "intention_to_obtain_exemption": {
+          "var": "exemption"
+        },
+        "austudy_exemption": {
+          "var": "austudy"
+        },
+        "full_time_study_exemption": {
+          "var": "study"
+        },
+        "employment_pathway_exemption": {
+          "var": "pathway"
+        }
+      },
+      "reviewed_bindings": {
+        "broughtAboutForPension": {
+          "var": "pension"
+        },
+        "broughtAboutForListedExemption": {
+          "and": [
+            {
+              "var": "exemption"
+            },
+            {
+              "or": [
+                {
+                  "var": "austudy"
+                },
+                {
+                  "var": "study"
+                },
+                {
+                  "var": "pathway"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "Intent findings mean the person brought about the blindness for that purpose. Exemption category flags identify the listed requirements. The pension purpose alone can trigger the exclusion."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:24:43.932277+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "95",
+  "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness",
+  "extractor_version": 5,
+  "provision_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+  "focus": "1",
+  "focus_span": {
+    "start": 68,
+    "end": 1250,
+    "sha256": "609848863a492e3d9386b3a68a1a193ea2e7060d7bc332e86c58c197af2c08c0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What current residence or absence conditions are required by paragraph (1)(d)?",
+  "usage": {
+    "elapsed_ms": 2721.95,
+    "prompt_sha256": "3c29a738d51ec95d86b01dfc4ad08c89e5aa839a2416c40885c6d10510588529",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 637,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 228,
+    "load_duration_ns": 142103562
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2721.95,
+        "prompt_sha256": "3c29a738d51ec95d86b01dfc4ad08c89e5aa839a2416c40885c6d10510588529",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 637,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 142103562
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "current_residence_or_absence_condition",
+    "meaning": "true means the person is an Australian resident or meets the absence condition under subsection 1218AA",
+    "inputs": [
+      "resident_australian",
+      "absent_from_australia",
+      "determination_made",
+      "circumstances_exist"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "resident_australian",
+          "value": true
+        },
+        {
+          "input": "absent_from_australia",
+          "value": true
+        },
+        {
+          "input": "determination_made",
+          "value": true
+        },
+        {
+          "input": "circumstances_exist",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L12",
+    "limitations": [
+      "does not model the definition of 'Australian resident' or 'qualifying Australian residence'",
+      "does not model the exact conditions of subsection 1218AA",
+      "does not model the relationship between residence and disability support pension eligibility beyond the stated condition"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "resident_australian"
+      },
+      {
+        "var": "absent_from_australia"
+      },
+      {
+        "var": "determination_made"
+      },
+      {
+        "var": "circumstances_exist"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 748,
+    "end": 781,
+    "sha256": "967a06b0b8180e70d0dfe1fb5aeea83e4e70c27984fe7aac99d5c80d2be0a08d"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

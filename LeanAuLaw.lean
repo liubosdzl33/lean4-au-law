@@ -68,3 +68,5 @@ import LeanAuLaw.Commonwealth.TerminationRedundancy
 import LeanAuLaw.Commonwealth.AgePension
 
 import LeanAuLaw.Commonwealth.DisabilitySupport
+
+import LeanAuLaw.Commonwealth.PermanentBlindness

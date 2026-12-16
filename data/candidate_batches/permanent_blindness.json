@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "blind-ssa-95-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "focus": "1",
+      "task": "When is the person qualified on the basis of permanent blindness?"
+    },
+    {
+      "name": "blind-ssa-95-1c",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "focus": "1",
+      "task": "What alternative residence conditions at onset are required by paragraph (1)(c)?"
+    },
+    {
+      "name": "blind-ssa-95-1d",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "focus": "1",
+      "task": "What current residence or absence conditions are required by paragraph (1)(d)?"
+    },
+    {
+      "name": "blind-ssa-95-2",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+      "focus": "2",
+      "task": "When is qualification on the basis of blindness excluded?"
+    }
+  ]
+}

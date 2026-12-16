@@ -27,6 +27,7 @@ from tools.benchmark_local import OLLAMA_URL, ollama_models  # noqa: E402
 from tools.generate_reviewed_rules import (  # noqa: E402
     evaluate_boolean_formula, render_boolean_formula, validate_boolean_formula,
 )
+from tools.lean_executable import resolve_lean_executable  # noqa: E402
 from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
 from tools.index_epub_definitions import DefinitionParagraphs, index_definitions  # noqa: E402
 from tools.parse_commonwealth import validate_manifest  # noqa: E402
@@ -279,6 +280,12 @@ def main() -> int:
         parser.error("--output must be a JSON path")
     if args.output.exists() or args.output.with_suffix(".lean").exists():
         parser.error("output already exists")
+    lean_executable = None
+    if args.check_lean:
+        try:
+            lean_executable = resolve_lean_executable()
+        except FileNotFoundError as exc:
+            parser.error(str(exc))
     sources = validate_manifest(json.loads(args.manifest.read_text()))
     source = next((s for s in sources if s["key"] == args.source_key), None)
     if source is None:
@@ -333,7 +340,7 @@ def main() -> int:
         with tempfile.TemporaryDirectory(prefix="lean-au-candidate-") as tmp:
             path = Path(tmp) / "Candidate.lean"
             path.write_text(lean)
-            result = subprocess.run(["lean", str(path)], cwd=ROOT, text=True, capture_output=True)
+            result = subprocess.run([lean_executable, str(path)], cwd=ROOT, text=True, capture_output=True)
         lean_check = {"exit_code": result.returncode, "output": (result.stdout + result.stderr)[-2000:]}
         if result.returncode:
             raise ValueError(f"Lean candidate failed: {lean_check['output']}")

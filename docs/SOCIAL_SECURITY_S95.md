@@ -1,42 +1,56 @@
 # Social Security Act 1991 section 95
 
-## Pinned source
+The [permanent-blindness model](../LeanAuLaw/Commonwealth/PermanentBlindness.lean)
+covers the qualification route in section 95(1) and its purpose exclusion
+in section 95(2). It uses the
+[pinned official compilation](https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub)
+C2026C00519. The source hash, provision key and passage hashes are recorded
+in the [review specification](../data/review_specs/social_security_95.json).
 
-This qualification screen is tied to the Federal Register of Legislation's
-in-force compilation **C2026C00519**, dated 27 November 2026.
+## Scope
 
-- [Official compilation](https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub)
-- Series ID: `C2004A04121`
-- Full-source SHA-256: `062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415`
-- Schedule-aware provision key: `v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6`
-- Full extracted section 95 SHA-256: `4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff`
+The person must be permanently blind, have turned 16, meet a residence
+alternative in paragraph (1)(c), and meet the current status or absence
+alternative in paragraph (1)(d). Residence when blindness is first
+satisfied is one route. Ten years of qualifying residence or a qualifying
+exemption are separate routes. The overseas dependent-child route requires
+all its stated conditions.
 
-The complete extracted section is 1,793 characters. It sets a permanent-
-blindness qualification path with age and residence requirements, then
-excludes qualification on that basis in the specified purpose-driven
-circumstances in subsection (2).
+Subsection (2) excludes qualification on the blindness basis where the
+person brought about the blindness to obtain the pension or an enumerated
+exemption because of blindness. The model accepts causation and purpose
+findings. It does not make medical or residence determinations.
 
-## Encoded screen
+The existing broad qualification rule is retained. The new rules expand
+its residence and purpose inputs and check the age and residence thresholds.
+The [section 94 model](DISABILITY_SUPPORT.md) has a separate qualification
+basis. The Lean interaction check shows that excluding the section 95 basis
+does not by itself exclude the section 94 supported-wage work gate. Other
+qualification and payability requirements still apply.
 
-`social_security_act_1991_s95_permanent_blindness_qualification` requires
-permanent blindness, age 16 or over, a qualifying residence pathway when
-blindness is first satisfied, a current residence-status pathway, and no
-subsection (2) disqualifying purpose. The generated 32-row Lean truth table
-has one satisfying and 31 rejecting assignments.
+## Local drafts
 
-Residence alternatives, statutory definitions, the Secretary's determinations,
-permanent-blindness classification, and the subsection (2) purpose test are
-inputs; Lean does not decide them. This screen models only section 95(1)-(2),
-not the general qualification route in section 94 or all disability support
-pension eligibility rules. A checked theorem establishes properties of this
-Boolean abstraction, with the complete section hash-checked before generation.
+The corrected Qwen3 8B batch produced three checked drafts from four jobs.
+Its [usage record](../reports/permanent_blindness_usage.json) contains
+seven recorded attempts, 5,545 prompt tokens, 2,824 generated tokens and
+34.43 seconds of attempt time. Cached prompt token counts were unavailable.
+An earlier invocation lacked Lean on PATH and is excluded from those figures.
 
-The source pin and reviewed formula are recorded in
-[`data/manifest_reviewed_rules.json`](../data/manifest_reviewed_rules.json)
-and [`data/reviewed_rules.json`](../data/reviewed_rules.json). Regenerate and
-build with:
+The [comparisons](../reports/permanent_blindness_bindings.json) found
+90/128, 10/16 and 2/32 differing assignments under the recorded bindings.
+The remaining job failed validation. These are differences in proposed
+formulas. The comparison does not prove legal fidelity or a statutory
+contradiction.
+
+## Reproduce
 
 ```sh
-python3 tools/generate_reviewed_rules.py --fetch-delay 0
-/home/pandaguo/.elan/bin/lake build LeanAuLaw
+export PATH="$HOME/.elan/bin:$PATH"
+python3 tools/import_reviewed_provision.py --spec data/review_specs/social_security_95.json --check
+python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/permanent_blindness.json --output reports/permanent_blindness_bindings.json --check
+python3 tools/audit_draft_usage.py --batch reports/permanent_blindness_drafts.json,reports/candidates/permanent_blindness --output reports/permanent_blindness_usage.json --check
+python3 tools/verify_reviewed_passages.py
+python3 tools/audit_reviewed_sources.py
+lake build
+python3 tools/audit_lean_axioms.py
 ```

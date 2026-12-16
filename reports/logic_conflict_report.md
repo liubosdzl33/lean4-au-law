@@ -1,9 +1,21 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the disability-support review
+**Prepared:** 16 December 2026, after the permanent-blindness review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Permanent blindness
+
+The [section 95 model](../docs/SOCIAL_SECURITY_S95.md) distinguishes the
+residence alternatives and the two listed-purpose exclusion routes. A Lean
+check separates the section 95 blindness exclusion from the section 94
+supported-wage work gate. Other qualification and payment conditions remain
+separate.
+
+The [local comparisons](permanent_blindness_bindings.json) found 90/128,
+10/16 and 2/32 differences on the recorded synthetic domains. One draft
+failed validation. No statutory contradiction was established by these checks.
 
 ## Disability support
 
@@ -104,7 +116,7 @@ and 6/12 differences under their stated bindings.
 
 ## Current check
 
-The ledger contains 2,152 source-bound records across 535 title-section
+The ledger contains 2,157 source-bound records across 535 title-section
 pairs. The current build and axiom audit are recorded in the
 [ten-source evidence](ten_source_evidence.json). The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.

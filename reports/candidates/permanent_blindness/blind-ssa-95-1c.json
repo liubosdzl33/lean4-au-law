@@ -1,0 +1,157 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:24:35.021211+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "95",
+  "provision_key": "v3:ff3646bfe3c64384166ba494c1d8991904a02e676a0cf5406f4c8771e4f98bc6",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness",
+  "extractor_version": 5,
+  "provision_sha256": "4ae97cc5c4cf33a2273902543d694909fd8beedd15e3289f24dc275f17bb54ff",
+  "focus": "1",
+  "focus_span": {
+    "start": 68,
+    "end": 1250,
+    "sha256": "609848863a492e3d9386b3a68a1a193ea2e7060d7bc332e86c58c197af2c08c0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What alternative residence conditions at onset are required by paragraph (1)(c)?",
+  "usage": {
+    "elapsed_ms": 2956.98,
+    "prompt_sha256": "058df35e25cbc7935fb0a146de4e7a2eb04693b813991f53c5cbe78079f7cb4e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 984,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 271,
+    "load_duration_ns": 131051662
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4216.02,
+        "prompt_sha256": "f602bd8b9067d8d32d2307152adc52c1eda8d63ef40cf3bd982d326a3dd233ea",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 637,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 373,
+        "load_duration_ns": 137017426
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2956.98,
+        "prompt_sha256": "058df35e25cbc7935fb0a146de4e7a2eb04693b813991f53c5cbe78079f7cb4e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 984,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 271,
+        "load_duration_ns": 131051662
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "alternative_residence_conditions_at_onset",
+    "meaning": "true means the person meets the conditions in paragraph (1)(c) of section 95",
+    "inputs": [
+      "resident_at_onset",
+      "qualifying_residence_10_years",
+      "residence_exemption",
+      "born_outside_australia",
+      "not_resident_at_onset",
+      "dependent_child",
+      "became_resident_as_child"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "resident_at_onset",
+          "value": true
+        },
+        {
+          "input": "qualifying_residence_10_years",
+          "value": true
+        },
+        {
+          "input": "residence_exemption",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "born_outside_australia",
+          "value": true
+        },
+        {
+          "input": "not_resident_at_onset",
+          "value": true
+        },
+        {
+          "input": "dependent_child",
+          "value": true
+        },
+        {
+          "input": "became_resident_as_child",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the meaning of 'Australian resident' and 'qualifying Australian residence' are not modeled",
+      "the conditions in subsection 1218AAA and 1218AA are not modeled",
+      "the exact nature of 'qualifying residence exemption' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "resident_at_onset"
+          },
+          {
+            "var": "qualifying_residence_10_years"
+          },
+          {
+            "var": "residence_exemption"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "born_outside_australia"
+          },
+          {
+            "var": "not_resident_at_onset"
+          },
+          {
+            "var": "dependent_child"
+          },
+          {
+            "var": "became_resident_as_child"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 206,
+    "end": 221,
+    "sha256": "36d7ce55d1f56137213702e5dfa6e47b1a58f60752a78c0b2d5cc87eb1b5fcd5"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 23,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

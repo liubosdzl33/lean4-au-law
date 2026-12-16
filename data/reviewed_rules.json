@@ -50026,6 +50026,244 @@
       "value": 120,
       "unit": "penalty_units",
       "review_note": "Records s 73D(b)'s 120-unit civil penalty in any other case."
+    },
+    {
+      "id": "ndis_act_s73e_subsection_1_registration_eligibility_gate",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73E",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider",
+      "provision_key": "v3:1749b7728a4cc19b26fafe11e81afb29d57ef6158da3207be7bf0e2d36b526c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "applicant_applied_under_s73c",
+        "approved_quality_auditor_assessed_practice_standards_requirements_met",
+        "commissioner_satisfied_applicant_suitable_having_regard_to_rules",
+        "commissioner_satisfied_key_personnel_if_any_are_suitable_for_registered_scope",
+        "applicant_satisfies_other_requirements_in_rules"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_applied_under_s73c"
+          },
+          {
+            "var": "approved_quality_auditor_assessed_practice_standards_requirements_met"
+          },
+          {
+            "var": "commissioner_satisfied_applicant_suitable_having_regard_to_rules"
+          },
+          {
+            "var": "commissioner_satisfied_key_personnel_if_any_are_suitable_for_registered_scope"
+          },
+          {
+            "var": "applicant_satisfies_other_requirements_in_rules"
+          }
+        ]
+      },
+      "review_note": "Models the eligibility gate for the Commissioner's discretionary registration power under s 73E(1), using the paragraph conditions present in this compilation: application under s 73C; audit against applicable NDIS Practice Standards; applicant suitability; suitability of key personnel if any; and other Rules requirements. The section says the Commissioner may register if these conditions are met, not that registration is automatic. The extracted subsection moves from paragraph (a) to paragraph (c); this model does not invent an omitted paragraph (b)."
+    },
+    {
+      "id": "ndis_act_s73e_subsection_2_registered_activity_categories",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73E",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider",
+      "provision_key": "v3:1749b7728a4cc19b26fafe11e81afb29d57ef6158da3207be7bf0e2d36b526c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "provider_is_registered_to_manage_participant_plan_funding",
+        "provider_is_registered_to_provide_participant_plan_support_classes",
+        "provider_is_registered_for_chapter2_arrangement_supports_or_services",
+        "provider_is_registered_for_non_scheme_disability_supports_or_services"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "provider_is_registered_to_manage_participant_plan_funding"
+          },
+          {
+            "var": "provider_is_registered_to_provide_participant_plan_support_classes"
+          },
+          {
+            "var": "provider_is_registered_for_chapter2_arrangement_supports_or_services"
+          },
+          {
+            "var": "provider_is_registered_for_non_scheme_disability_supports_or_services"
+          }
+        ]
+      },
+      "review_note": "Models the four registration activity categories in s 73E(2); one or more may apply. The related support and service classes remain externally classified."
+    },
+    {
+      "id": "ndis_act_s73e_subsection_3_banning_order_scope_limit",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73E",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider",
+      "provision_key": "v3:1749b7728a4cc19b26fafe11e81afb29d57ef6158da3207be7bf0e2d36b526c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "banning_order_is_in_force_for_applicant",
+        "proposed_registration_scope_is_inconsistent_with_banning_order"
+      ],
+      "formula": {
+        "not": {
+          "and": [
+            {
+              "var": "banning_order_is_in_force_for_applicant"
+            },
+            {
+              "var": "proposed_registration_scope_is_inconsistent_with_banning_order"
+            }
+          ]
+        }
+      },
+      "review_note": "Models s 73E(3)'s prohibition: the registration scope is barred only when a banning order is in force and the proposed registration would be inconsistent with it."
+    },
+    {
+      "id": "ndis_act_s73e_subsection_4_written_decision_notice_and_reasons",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73E",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider",
+      "provision_key": "v3:1749b7728a4cc19b26fafe11e81afb29d57ef6158da3207be7bf0e2d36b526c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "decision_is_made_by_commissioner",
+        "written_notice_is_given_to_the_person",
+        "notice_includes_reasons_for_the_decision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decision_is_made_by_commissioner"
+          },
+          {
+            "var": "written_notice_is_given_to_the_person"
+          },
+          {
+            "var": "notice_includes_reasons_for_the_decision"
+          }
+        ]
+      },
+      "review_note": "Models s 73E(4)(a)'s written notice and reasons duty for a decision to register or not to register."
+    },
+    {
+      "id": "ndis_act_s73e_subsection_4_certificate_given_if_registered",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73E",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider",
+      "provision_key": "v3:1749b7728a4cc19b26fafe11e81afb29d57ef6158da3207be7bf0e2d36b526c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "decision_is_to_register_the_person",
+        "certificate_of_registration_is_provided_to_the_person"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "decision_is_to_register_the_person"
+            }
+          },
+          {
+            "var": "certificate_of_registration_is_provided_to_the_person"
+          }
+        ]
+      },
+      "review_note": "Models s 73E(4)(b): a certificate must be provided when the decision is to register; the paragraph does not require a certificate for a refusal."
+    },
+    {
+      "id": "ndis_act_s73e_subsection_5_certificate_required_contents",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73E",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider",
+      "provision_key": "v3:1749b7728a4cc19b26fafe11e81afb29d57ef6158da3207be7bf0e2d36b526c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "certificate_is_issued",
+        "certificate_specifies_which_registration_activities_apply",
+        "certificate_specifies_registered_support_or_service_classes",
+        "certificate_specifies_class_of_person_if_applicable",
+        "certificate_specifies_s73g_conditions_if_any",
+        "certificate_specifies_registration_period",
+        "certificate_specifies_any_other_matter_determined_in_writing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "certificate_is_issued"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "certificate_specifies_which_registration_activities_apply"
+              },
+              {
+                "var": "certificate_specifies_registered_support_or_service_classes"
+              },
+              {
+                "var": "certificate_specifies_class_of_person_if_applicable"
+              },
+              {
+                "var": "certificate_specifies_s73g_conditions_if_any"
+              },
+              {
+                "var": "certificate_specifies_registration_period"
+              },
+              {
+                "var": "certificate_specifies_any_other_matter_determined_in_writing"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models all six categories of details under s 73E(5)(a)-(f), with the conditional fields grouped explicitly: any registered person class, any s 73G conditions, and any other matter determined in writing. The duty applies when a certificate is issued."
+    },
+    {
+      "id": "ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73E",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider",
+      "provision_key": "v3:1749b7728a4cc19b26fafe11e81afb29d57ef6158da3207be7bf0e2d36b526c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "determination_is_made_under_s73e_5f",
+        "determination_is_classified_as_a_legislative_instrument"
+      ],
+      "formula": {
+        "not": {
+          "and": [
+            {
+              "var": "determination_is_made_under_s73e_5f"
+            },
+            {
+              "var": "determination_is_classified_as_a_legislative_instrument"
+            }
+          ]
+        }
+      },
+      "review_note": "Models s 73E(6) as an incompatibility check: a determination under paragraph (5)(f) cannot be classified as a legislative instrument."
     }
   ]
 }

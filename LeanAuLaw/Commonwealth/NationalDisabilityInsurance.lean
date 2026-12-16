@@ -1527,6 +1527,44 @@ theorem sections_73b_to_73d_provider_registration_and_penalties :
       ndis_act_s73d_other_civil_penalty_units = 120 := by
   decide
 
+/-- Section 73E: an application can meet the registration gate, but an
+inconsistent active banning order still blocks that registration scope. The
+notice and certificate requirements remain conditional on their statutory
+triggers. -/
+theorem section_73e_registration_gate_banning_order_and_certificate :
+    ndis_act_s73c_subsection_1_core_application_routes true false false = true ∧
+      ndis_act_s73e_subsection_1_registration_eligibility_gate
+        true true true true true = true ∧
+      ndis_act_s73e_subsection_1_registration_eligibility_gate
+        false true true true true = false ∧
+      ndis_act_s73e_subsection_2_registered_activity_categories
+        true false false false = true ∧
+      ndis_act_s73e_subsection_2_registered_activity_categories
+        false false false false = false ∧
+      ndis_act_s73e_subsection_3_banning_order_scope_limit false true = true ∧
+      ndis_act_s73e_subsection_3_banning_order_scope_limit true false = true ∧
+      ndis_act_s73e_subsection_3_banning_order_scope_limit true true = false ∧
+      ndis_act_s73e_subsection_4_written_decision_notice_and_reasons
+        true true true = true ∧
+      ndis_act_s73e_subsection_4_written_decision_notice_and_reasons
+        true false true = false ∧
+      ndis_act_s73e_subsection_4_certificate_given_if_registered true true = true ∧
+      ndis_act_s73e_subsection_4_certificate_given_if_registered false false = true ∧
+      ndis_act_s73e_subsection_4_certificate_given_if_registered true false = false ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents
+        false false false false false false false = true ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents
+        true true true true true true true = true ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents
+        true false true true true true true = false ∧
+      ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument
+        true false = true ∧
+      ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument
+        true true = false ∧
+      ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument
+        false true = true := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

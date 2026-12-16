@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and Lean validation sample at 13:29 AEDT
+## Live status: 16 December 2026, runtime and Lean validation sample at 13:39 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,24 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 13:39 AEDT, section 73E added seven predicates over 196 Boolean
+assignments for the NDIS provider-registration decision gate, four registration
+categories, banning-order scope, written decision notices, registration
+certificates, and the non-legislative-instrument rule. The full 3,504-character
+source was checked against current compilation C2026C00517. The first saved
+Qwen3 8B draft was truncated at 3,000 characters; a complete 5,000-character
+rerun used 1,033 prompt and 162 generated tokens in 1.875 seconds, with
+0.138 seconds of reported model-load time. Source review added suitability,
+category, notice, and certificate details omitted by the draft. The full
+provision-hash generator rebuilt 1,018 records across 291 title-section pairs.
+The 38-job Lean build passed, and the axiom audit checked 10,963 public
+declarations with no `sorry`, `native_decide`, or unapproved project axioms.
+The inventory contains 953 predicates over 99,358 assignments: 952 Lean
+tables cover 66,590 rows, and the 32,768-row Migration Act section 46 table
+remains Python-enumerated. A selected 73C/73E and banning-order witness found
+no contradiction in its encoded case. Luna usage was not measured. See
+[`NDIS_ACT_73E.md`](NDIS_ACT_73E.md).
 
 At 13:29 AEDT, sections 73B–73D added 19 predicates over 134 Boolean
 assignments and eight penalty or time constants. Three saved Qwen3 8B drafts

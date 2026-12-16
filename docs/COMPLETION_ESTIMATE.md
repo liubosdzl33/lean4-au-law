@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
 **Snapshot:** 16 December 2026; local source-verification, build, and axiom-audit
-checks after selected NDIS Act sections 73B–73D. The ledger covers 1,011
-Commonwealth rule records across 290 title-section pairs, including Criminal Code sections
+checks after selected NDIS Act section 73E. The ledger covers 1,018
+Commonwealth rule records across 291 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,23 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 73E added seven predicates over 196 assignments for registration
+eligibility, activity categories, banning-order scope, decision notices,
+certificates, and certificate classification. The full current-source excerpt
+was 3,504 characters. The initial Qwen3 8B proposal was truncated at the
+3,000-character default; a complete rerun with a 5,000-character cap used 1,033
+prompt and 162 generated tokens in 1.875 seconds, including 0.138 seconds of
+reported model-load time. Source review supplied the detailed registration
+categories, suitability conditions, notice duties, and certificate fields the
+proposal omitted. The 38-job Lean build passed, and the axiom audit checked
+10,963 public theorem declarations with no `sorry`, `native_decide`, or
+unapproved project axiom dependency. The bounded inventory contains 953
+predicates over 99,358 assignments: 952 Lean tables check 66,590 rows, and the
+15-input Migration Act section 46 table's 32,768 rows remain Python-enumerated.
+The selected witness found no contradiction for its 73C application, 73E gate,
+and banning-order cases. Luna usage was not measured for this increment. See
+[`NDIS_ACT_73E.md`](NDIS_ACT_73E.md).
 
 Sections 73B–73D added 19 predicates over 134 assignments and eight constants.
 Three complete Qwen3 8B proposals were reused, so no new model call was needed;

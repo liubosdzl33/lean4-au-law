@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 13:29 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73D
+**Prepared:** 16 December 2026 at 13:41 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73E
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,011 source-reviewed
-Commonwealth rule records across 290 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,018 source-reviewed
+Commonwealth rule records across 291 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 946 predicates, Lean's kernel checks 945 exhaustive truth tables over
-66,394 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 953 predicates, Lean's kernel checks 952 exhaustive truth tables over
+66,590 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 99,162 assignments. Each predicate has at least one
+Together the tables cover 99,358 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -206,6 +206,21 @@ rows, and 32,768 rows for Migration Act section 46 are enumerated in Python.
 The witness found no contradiction in its selected assignments; this does not
 establish consistency of the registration Rules or other Australian laws. See
 [`NDIS_ACT_73B_73D.md`](../docs/NDIS_ACT_73B_73D.md).
+
+Section 73E adds seven predicates over 196 assignments for the discretionary
+provider-registration gate, four activity categories, banning-order scope,
+written decision notices, certificates and their required fields, and the
+classification rule in subsection (6). The first Qwen3 8B proposal was
+truncated at the 3,000-character input cap; a complete rerun of the
+3,504-character current provision used 1,033 prompt and 162 generated tokens
+in 1.875 seconds. Source review filled the suitability, category, notice, and
+certificate details omitted by the proposal. Hash-checked generation rebuilt
+1,018 records; the 38-job Lean build passed and the axiom audit checked 10,963
+public declarations. A selected witness composes a section 73C application
+with the 73E gate and checks the independent banning-order block. It found no
+contradiction in those assignments. The review does not verify external
+suitability findings, the NDIS Rules criteria, or national consistency. See
+[`NDIS_ACT_73E.md`](../docs/NDIS_ACT_73E.md).
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel

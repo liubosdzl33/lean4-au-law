@@ -23136,6 +23136,165 @@ theorem ndis_act_s73d_serious_provider_civil_penalty_units_equals_10000 : ndis_a
 def ndis_act_s73d_other_civil_penalty_units : Nat := 120
 theorem ndis_act_s73d_other_civil_penalty_units_equals_120 : ndis_act_s73d_other_civil_penalty_units = 120 := rfl
 
+/- Reviewed on 2026-12-16. Models the eligibility gate for the Commissioner's discretionary registration power under s 73E(1), using the paragraph conditions present in this compilation: application under s 73C; audit against applicable NDIS Practice Standards; applicant suitability; suitability of key personnel if any; and other Rules requirements. The section says the Commissioner may register if these conditions are met, not that registration is automatic. The extracted subsection moves from paragraph (a) to paragraph (c); this model does not invent an omitted paragraph (b).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff. -/
+def ndis_act_s73e_subsection_1_registration_eligibility_gate (applicant_applied_under_s73c approved_quality_auditor_assessed_practice_standards_requirements_met commissioner_satisfied_applicant_suitable_having_regard_to_rules commissioner_satisfied_key_personnel_if_any_are_suitable_for_registered_scope applicant_satisfies_other_requirements_in_rules : Bool) : Bool :=
+  (applicant_applied_under_s73c && approved_quality_auditor_assessed_practice_standards_requirements_met && commissioner_satisfied_applicant_suitable_having_regard_to_rules && commissioner_satisfied_key_personnel_if_any_are_suitable_for_registered_scope && applicant_satisfies_other_requirements_in_rules)
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_satisfying_assignment :
+    ndis_act_s73e_subsection_1_registration_eligibility_gate true true true true true = true := rfl
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_depends_on_applicant_applied_under_s73c :
+    (ndis_act_s73e_subsection_1_registration_eligibility_gate false true true true true = false) ∧
+      ndis_act_s73e_subsection_1_registration_eligibility_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_depends_on_approved_quality_auditor_assessed_practice_standards_requirements_met :
+    (ndis_act_s73e_subsection_1_registration_eligibility_gate true false true true true = false) ∧
+      ndis_act_s73e_subsection_1_registration_eligibility_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_depends_on_commissioner_satisfied_applicant_suitable_having_regard_to_rules :
+    (ndis_act_s73e_subsection_1_registration_eligibility_gate true true false true true = false) ∧
+      ndis_act_s73e_subsection_1_registration_eligibility_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_depends_on_commissioner_satisfied_key_personnel_if_any_are_suitable_for_registered_scope :
+    (ndis_act_s73e_subsection_1_registration_eligibility_gate true true true false true = false) ∧
+      ndis_act_s73e_subsection_1_registration_eligibility_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_depends_on_applicant_satisfies_other_requirements_in_rules :
+    (ndis_act_s73e_subsection_1_registration_eligibility_gate true true true true false = false) ∧
+      ndis_act_s73e_subsection_1_registration_eligibility_gate true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_rejecting_assignment :
+    ndis_act_s73e_subsection_1_registration_eligibility_gate false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the four registration activity categories in s 73E(2); one or more may apply. The related support and service classes remain externally classified.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff. -/
+def ndis_act_s73e_subsection_2_registered_activity_categories (provider_is_registered_to_manage_participant_plan_funding provider_is_registered_to_provide_participant_plan_support_classes provider_is_registered_for_chapter2_arrangement_supports_or_services provider_is_registered_for_non_scheme_disability_supports_or_services : Bool) : Bool :=
+  (provider_is_registered_to_manage_participant_plan_funding || provider_is_registered_to_provide_participant_plan_support_classes || provider_is_registered_for_chapter2_arrangement_supports_or_services || provider_is_registered_for_non_scheme_disability_supports_or_services)
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_satisfying_assignment :
+    ndis_act_s73e_subsection_2_registered_activity_categories false false false true = true := rfl
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_depends_on_provider_is_registered_to_manage_participant_plan_funding :
+    (ndis_act_s73e_subsection_2_registered_activity_categories false false false false = false) ∧
+      ndis_act_s73e_subsection_2_registered_activity_categories true false false false = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_depends_on_provider_is_registered_to_provide_participant_plan_support_classes :
+    (ndis_act_s73e_subsection_2_registered_activity_categories false false false false = false) ∧
+      ndis_act_s73e_subsection_2_registered_activity_categories false true false false = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_depends_on_provider_is_registered_for_chapter2_arrangement_supports_or_services :
+    (ndis_act_s73e_subsection_2_registered_activity_categories false false false false = false) ∧
+      ndis_act_s73e_subsection_2_registered_activity_categories false false true false = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_depends_on_provider_is_registered_for_non_scheme_disability_supports_or_services :
+    (ndis_act_s73e_subsection_2_registered_activity_categories false false false false = false) ∧
+      ndis_act_s73e_subsection_2_registered_activity_categories false false false true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_rejecting_assignment :
+    ndis_act_s73e_subsection_2_registered_activity_categories false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73E(3)'s prohibition: the registration scope is barred only when a banning order is in force and the proposed registration would be inconsistent with it.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff. -/
+def ndis_act_s73e_subsection_3_banning_order_scope_limit (banning_order_is_in_force_for_applicant proposed_registration_scope_is_inconsistent_with_banning_order : Bool) : Bool :=
+  (!(banning_order_is_in_force_for_applicant && proposed_registration_scope_is_inconsistent_with_banning_order))
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_satisfying_assignment :
+    ndis_act_s73e_subsection_3_banning_order_scope_limit false false = true := rfl
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_depends_on_banning_order_is_in_force_for_applicant :
+    (ndis_act_s73e_subsection_3_banning_order_scope_limit false true = true) ∧
+      ndis_act_s73e_subsection_3_banning_order_scope_limit true true = false := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_depends_on_proposed_registration_scope_is_inconsistent_with_banning_order :
+    (ndis_act_s73e_subsection_3_banning_order_scope_limit true false = true) ∧
+      ndis_act_s73e_subsection_3_banning_order_scope_limit true true = false := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_rejecting_assignment :
+    ndis_act_s73e_subsection_3_banning_order_scope_limit true true = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73E(4)(a)'s written notice and reasons duty for a decision to register or not to register.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff. -/
+def ndis_act_s73e_subsection_4_written_decision_notice_and_reasons (decision_is_made_by_commissioner written_notice_is_given_to_the_person notice_includes_reasons_for_the_decision : Bool) : Bool :=
+  (decision_is_made_by_commissioner && written_notice_is_given_to_the_person && notice_includes_reasons_for_the_decision)
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_satisfying_assignment :
+    ndis_act_s73e_subsection_4_written_decision_notice_and_reasons true true true = true := rfl
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_depends_on_decision_is_made_by_commissioner :
+    (ndis_act_s73e_subsection_4_written_decision_notice_and_reasons false true true = false) ∧
+      ndis_act_s73e_subsection_4_written_decision_notice_and_reasons true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_depends_on_written_notice_is_given_to_the_person :
+    (ndis_act_s73e_subsection_4_written_decision_notice_and_reasons true false true = false) ∧
+      ndis_act_s73e_subsection_4_written_decision_notice_and_reasons true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_depends_on_notice_includes_reasons_for_the_decision :
+    (ndis_act_s73e_subsection_4_written_decision_notice_and_reasons true true false = false) ∧
+      ndis_act_s73e_subsection_4_written_decision_notice_and_reasons true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_rejecting_assignment :
+    ndis_act_s73e_subsection_4_written_decision_notice_and_reasons false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73E(4)(b): a certificate must be provided when the decision is to register; the paragraph does not require a certificate for a refusal.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff. -/
+def ndis_act_s73e_subsection_4_certificate_given_if_registered (decision_is_to_register_the_person certificate_of_registration_is_provided_to_the_person : Bool) : Bool :=
+  ((!decision_is_to_register_the_person) || certificate_of_registration_is_provided_to_the_person)
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_satisfying_assignment :
+    ndis_act_s73e_subsection_4_certificate_given_if_registered false false = true := rfl
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_depends_on_decision_is_to_register_the_person :
+    (ndis_act_s73e_subsection_4_certificate_given_if_registered false false = true) ∧
+      ndis_act_s73e_subsection_4_certificate_given_if_registered true false = false := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_depends_on_certificate_of_registration_is_provided_to_the_person :
+    (ndis_act_s73e_subsection_4_certificate_given_if_registered true false = false) ∧
+      ndis_act_s73e_subsection_4_certificate_given_if_registered true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_rejecting_assignment :
+    ndis_act_s73e_subsection_4_certificate_given_if_registered true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models all six categories of details under s 73E(5)(a)-(f), with the conditional fields grouped explicitly: any registered person class, any s 73G conditions, and any other matter determined in writing. The duty applies when a certificate is issued.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff. -/
+def ndis_act_s73e_subsection_5_certificate_required_contents (certificate_is_issued certificate_specifies_which_registration_activities_apply certificate_specifies_registered_support_or_service_classes certificate_specifies_class_of_person_if_applicable certificate_specifies_s73g_conditions_if_any certificate_specifies_registration_period certificate_specifies_any_other_matter_determined_in_writing : Bool) : Bool :=
+  ((!certificate_is_issued) || (certificate_specifies_which_registration_activities_apply && certificate_specifies_registered_support_or_service_classes && certificate_specifies_class_of_person_if_applicable && certificate_specifies_s73g_conditions_if_any && certificate_specifies_registration_period && certificate_specifies_any_other_matter_determined_in_writing))
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_satisfying_assignment :
+    ndis_act_s73e_subsection_5_certificate_required_contents false false false false false false false = true := rfl
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_depends_on_certificate_is_issued :
+    (ndis_act_s73e_subsection_5_certificate_required_contents false false false false false false false = true) ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents true false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_depends_on_certificate_specifies_which_registration_activities_apply :
+    (ndis_act_s73e_subsection_5_certificate_required_contents true false true true true true true = false) ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_depends_on_certificate_specifies_registered_support_or_service_classes :
+    (ndis_act_s73e_subsection_5_certificate_required_contents true true false true true true true = false) ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_depends_on_certificate_specifies_class_of_person_if_applicable :
+    (ndis_act_s73e_subsection_5_certificate_required_contents true true true false true true true = false) ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_depends_on_certificate_specifies_s73g_conditions_if_any :
+    (ndis_act_s73e_subsection_5_certificate_required_contents true true true true false true true = false) ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_depends_on_certificate_specifies_registration_period :
+    (ndis_act_s73e_subsection_5_certificate_required_contents true true true true true false true = false) ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_depends_on_certificate_specifies_any_other_matter_determined_in_writing :
+    (ndis_act_s73e_subsection_5_certificate_required_contents true true true true true true false = false) ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_rejecting_assignment :
+    ndis_act_s73e_subsection_5_certificate_required_contents true false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73E(6) as an incompatibility check: a determination under paragraph (5)(f) cannot be classified as a legislative instrument.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73E Registration as a registered NDIS provider.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 8d217b2e8c25de5030e1d5ee20892b79d956ab4b0b9fc0067095d2bae697b6ff. -/
+def ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument (determination_is_made_under_s73e_5f determination_is_classified_as_a_legislative_instrument : Bool) : Bool :=
+  (!(determination_is_made_under_s73e_5f && determination_is_classified_as_a_legislative_instrument))
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_satisfying_assignment :
+    ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument false false = true := rfl
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_depends_on_determination_is_made_under_s73e_5f :
+    (ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument false true = true) ∧
+      ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument true true = false := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_depends_on_determination_is_classified_as_a_legislative_instrument :
+    (ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument true false = true) ∧
+      ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument true true = false := by constructor <;> rfl
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_rejecting_assignment :
+    ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument true true = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -34483,6 +34642,90 @@ theorem ndis_act_s73d_civil_penalty_other_tier_input_assignments_are_distinct : 
 theorem ndis_act_s73d_civil_penalty_other_tier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s73d_civil_penalty_other_tier_truth_table_true_count : booleanTrueCount ndis_act_s73d_civil_penalty_other_tier_truth_table = 1 := by decide
 theorem ndis_act_s73d_civil_penalty_other_tier_truth_table_false_count : booleanFalseCount ndis_act_s73d_civil_penalty_other_tier_truth_table = 3 := by decide
+
+def ndis_act_s73e_subsection_1_registration_eligibility_gate_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [applicant_applied_under_s73c, approved_quality_auditor_assessed_practice_standards_requirements_met, commissioner_satisfied_applicant_suitable_having_regard_to_rules, commissioner_satisfied_key_personnel_if_any_are_suitable_for_registered_scope, applicant_satisfies_other_requirements_in_rules] =>
+        ndis_act_s73e_subsection_1_registration_eligibility_gate applicant_applied_under_s73c approved_quality_auditor_assessed_practice_standards_requirements_met commissioner_satisfied_applicant_suitable_having_regard_to_rules commissioner_satisfied_key_personnel_if_any_are_suitable_for_registered_scope applicant_satisfies_other_requirements_in_rules
+    | _ => false)
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_truth_table_row_count : ndis_act_s73e_subsection_1_registration_eligibility_gate_truth_table.length = 32 := by simp [ndis_act_s73e_subsection_1_registration_eligibility_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_truth_table_true_count : booleanTrueCount ndis_act_s73e_subsection_1_registration_eligibility_gate_truth_table = 1 := by decide
+theorem ndis_act_s73e_subsection_1_registration_eligibility_gate_truth_table_false_count : booleanFalseCount ndis_act_s73e_subsection_1_registration_eligibility_gate_truth_table = 31 := by decide
+
+def ndis_act_s73e_subsection_2_registered_activity_categories_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [provider_is_registered_to_manage_participant_plan_funding, provider_is_registered_to_provide_participant_plan_support_classes, provider_is_registered_for_chapter2_arrangement_supports_or_services, provider_is_registered_for_non_scheme_disability_supports_or_services] =>
+        ndis_act_s73e_subsection_2_registered_activity_categories provider_is_registered_to_manage_participant_plan_funding provider_is_registered_to_provide_participant_plan_support_classes provider_is_registered_for_chapter2_arrangement_supports_or_services provider_is_registered_for_non_scheme_disability_supports_or_services
+    | _ => false)
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_truth_table_row_count : ndis_act_s73e_subsection_2_registered_activity_categories_truth_table.length = 16 := by simp [ndis_act_s73e_subsection_2_registered_activity_categories_truth_table, booleanAssignments_length]
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_truth_table_true_count : booleanTrueCount ndis_act_s73e_subsection_2_registered_activity_categories_truth_table = 15 := by decide
+theorem ndis_act_s73e_subsection_2_registered_activity_categories_truth_table_false_count : booleanFalseCount ndis_act_s73e_subsection_2_registered_activity_categories_truth_table = 1 := by decide
+
+def ndis_act_s73e_subsection_3_banning_order_scope_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [banning_order_is_in_force_for_applicant, proposed_registration_scope_is_inconsistent_with_banning_order] =>
+        ndis_act_s73e_subsection_3_banning_order_scope_limit banning_order_is_in_force_for_applicant proposed_registration_scope_is_inconsistent_with_banning_order
+    | _ => false)
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_truth_table_row_count : ndis_act_s73e_subsection_3_banning_order_scope_limit_truth_table.length = 4 := by simp [ndis_act_s73e_subsection_3_banning_order_scope_limit_truth_table, booleanAssignments_length]
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_truth_table_true_count : booleanTrueCount ndis_act_s73e_subsection_3_banning_order_scope_limit_truth_table = 3 := by decide
+theorem ndis_act_s73e_subsection_3_banning_order_scope_limit_truth_table_false_count : booleanFalseCount ndis_act_s73e_subsection_3_banning_order_scope_limit_truth_table = 1 := by decide
+
+def ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [decision_is_made_by_commissioner, written_notice_is_given_to_the_person, notice_includes_reasons_for_the_decision] =>
+        ndis_act_s73e_subsection_4_written_decision_notice_and_reasons decision_is_made_by_commissioner written_notice_is_given_to_the_person notice_includes_reasons_for_the_decision
+    | _ => false)
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_truth_table_row_count : ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_truth_table.length = 8 := by simp [ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_truth_table, booleanAssignments_length]
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_truth_table_true_count : booleanTrueCount ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_truth_table = 1 := by decide
+theorem ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_truth_table_false_count : booleanFalseCount ndis_act_s73e_subsection_4_written_decision_notice_and_reasons_truth_table = 7 := by decide
+
+def ndis_act_s73e_subsection_4_certificate_given_if_registered_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [decision_is_to_register_the_person, certificate_of_registration_is_provided_to_the_person] =>
+        ndis_act_s73e_subsection_4_certificate_given_if_registered decision_is_to_register_the_person certificate_of_registration_is_provided_to_the_person
+    | _ => false)
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_truth_table_row_count : ndis_act_s73e_subsection_4_certificate_given_if_registered_truth_table.length = 4 := by simp [ndis_act_s73e_subsection_4_certificate_given_if_registered_truth_table, booleanAssignments_length]
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_truth_table_true_count : booleanTrueCount ndis_act_s73e_subsection_4_certificate_given_if_registered_truth_table = 3 := by decide
+theorem ndis_act_s73e_subsection_4_certificate_given_if_registered_truth_table_false_count : booleanFalseCount ndis_act_s73e_subsection_4_certificate_given_if_registered_truth_table = 1 := by decide
+
+def ndis_act_s73e_subsection_5_certificate_required_contents_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [certificate_is_issued, certificate_specifies_which_registration_activities_apply, certificate_specifies_registered_support_or_service_classes, certificate_specifies_class_of_person_if_applicable, certificate_specifies_s73g_conditions_if_any, certificate_specifies_registration_period, certificate_specifies_any_other_matter_determined_in_writing] =>
+        ndis_act_s73e_subsection_5_certificate_required_contents certificate_is_issued certificate_specifies_which_registration_activities_apply certificate_specifies_registered_support_or_service_classes certificate_specifies_class_of_person_if_applicable certificate_specifies_s73g_conditions_if_any certificate_specifies_registration_period certificate_specifies_any_other_matter_determined_in_writing
+    | _ => false)
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_truth_table_row_count : ndis_act_s73e_subsection_5_certificate_required_contents_truth_table.length = 128 := by simp [ndis_act_s73e_subsection_5_certificate_required_contents_truth_table, booleanAssignments_length]
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_truth_table_true_count : booleanTrueCount ndis_act_s73e_subsection_5_certificate_required_contents_truth_table = 65 := by decide
+theorem ndis_act_s73e_subsection_5_certificate_required_contents_truth_table_false_count : booleanFalseCount ndis_act_s73e_subsection_5_certificate_required_contents_truth_table = 63 := by decide
+
+def ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determination_is_made_under_s73e_5f, determination_is_classified_as_a_legislative_instrument] =>
+        ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument determination_is_made_under_s73e_5f determination_is_classified_as_a_legislative_instrument
+    | _ => false)
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table_row_count : ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table.length = 4 := by simp [ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table, booleanAssignments_length]
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table_true_count : booleanTrueCount ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table = 3 := by decide
+theorem ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table_false_count : booleanFalseCount ndis_act_s73e_subsection_6_paragraph_5f_determination_not_legislative_instrument_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

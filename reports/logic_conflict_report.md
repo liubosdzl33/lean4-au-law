@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 14:47 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73N
+**Prepared:** 16 December 2026 at 15:11 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73P
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,059 source-reviewed
-Commonwealth rule records across 299 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,070 source-reviewed
+Commonwealth rule records across 301 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 988 predicates, Lean's kernel checks 987 exhaustive truth tables over
-68,170 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 996 predicates, Lean's kernel checks 995 exhaustive truth tables over
+69,054 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 100,938 assignments. Each predicate has at least one
+Together the tables cover 101,822 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -288,6 +288,22 @@ checks continuation after the scheduled expiry while a decision is pending.
 It found no contradiction in those cases. This does not decide withdrawal
 effects or disputes over the six-month calendar window. See
 [`NDIS_ACT_73K.md`](../docs/NDIS_ACT_73K.md).
+
+Section 73P adds eight predicates over 884 assignments and three time
+constants: 28 days for the minimum submission period, 7 days before a
+no-submission revocation may take effect, and 28 days for the decision-notice
+deadline. The complete 3,220-character source matches compilation C2026C00517;
+extractor v5 found no section 73O label between 73N and 73P. The full-text
+Qwen3 8B proposal used 959 prompt and 185 generated tokens in 2.087 seconds.
+Source review restored the omitted 7-day effect timing and late-notice deemed
+outcome, and kept the reasonable-belief qualifier scoped to paragraph (1)(a).
+The 38-job build passed, and the axiom audit checked 11,451 public theorem
+declarations. A composed witness checks the distinct subsection (1) and (3)
+routes, ground examples, mandatory factors, notice and submission rules, the
+7-day timing condition, consideration and notice duties, and the late-notice
+deemed decision. The selected cases show no contradiction. This does not
+establish consistency across Australian law. See
+[`NDIS_ACT_73P.md`](../docs/NDIS_ACT_73P.md).
 
 Section 73N adds seven predicates over 632 assignments and a 30-day constant.
 The complete, hash-matched 2,861-character source is pinned to latest in-force

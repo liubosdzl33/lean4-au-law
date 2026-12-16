@@ -24153,6 +24153,246 @@ theorem ndis_act_s73n_subsection_7_suspension_effect_rejecting_assignment :
 def ndis_act_s73n_subsection_2_maximum_period_days : Nat := 30
 theorem ndis_act_s73n_subsection_2_maximum_period_days_equals_30 : ndis_act_s73n_subsection_2_maximum_period_days = 30 := rfl
 
+/- Reviewed on 2026-12-16. Models s 73P(1): the Commissioner may revoke in writing if at least one of paragraphs (a)-(f) applies. Paragraph (a) requires a reasonable belief; paragraphs (b)-(f) retain their distinct statutory conditions. Prescribed matters and factual/legal assessments remain inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+def ndis_act_s73p_subsection_1_ground_based_revocation_gate (commissioner_revokes_under_subsection_1 person_is_registered_ndis_provider revocation_is_made_in_writing commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention registration_application_contained_false_or_misleading_material_particular person_is_insolvent_under_administration commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters a_circumstance_prescribed_by_ndis_rules_exists : Bool) : Bool :=
+  ((!commissioner_revokes_under_subsection_1) || (person_is_registered_ndis_provider && revocation_is_made_in_writing && (commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention || registration_application_contained_false_or_misleading_material_particular || person_is_insolvent_under_administration || commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters || commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters || a_circumstance_prescribed_by_ndis_rules_exists)))
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_satisfying_assignment :
+    ndis_act_s73p_subsection_1_ground_based_revocation_gate false false false false false false false false false = true := rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_commissioner_revokes_under_subsection_1 :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate false false false false false false false false false = true) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true false false false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_person_is_registered_ndis_provider :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate true false true false false false false false true = false) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_revocation_is_made_in_writing :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate true true false false false false false false true = false) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false false = false) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true true false false false false false = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_registration_application_contained_false_or_misleading_material_particular :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false false = false) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false true false false false false = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_person_is_insolvent_under_administration :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false false = false) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false true false false false = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false false = false) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false true false false = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false false = false) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false true false = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_depends_on_a_circumstance_prescribed_by_ndis_rules_exists :
+    (ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false false = false) ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate true true true false false false false false true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_rejecting_assignment :
+    ndis_act_s73p_subsection_1_ground_based_revocation_gate true false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73P(2): in deciding whether to revoke under subsection (1), the Commissioner must have regard to the four enumerated factors and any other matter the Commissioner considers relevant.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+def ndis_act_s73p_subsection_2_mandatory_considerations (commissioner_decides_whether_to_revoke_under_subsection_1 regard_given_to_nature_significance_and_persistence_of_contravention regard_given_to_action_that_can_address_contravention regard_given_to_public_trust_risk_to_the_scheme regard_given_to_health_safety_and_wellbeing_of_receiving_participants all_other_matter_commissioner_considers_relevant_is_taken_into_account : Bool) : Bool :=
+  ((!commissioner_decides_whether_to_revoke_under_subsection_1) || (regard_given_to_nature_significance_and_persistence_of_contravention && regard_given_to_action_that_can_address_contravention && regard_given_to_public_trust_risk_to_the_scheme && regard_given_to_health_safety_and_wellbeing_of_receiving_participants && all_other_matter_commissioner_considers_relevant_is_taken_into_account))
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_satisfying_assignment :
+    ndis_act_s73p_subsection_2_mandatory_considerations false false false false false false = true := rfl
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_depends_on_commissioner_decides_whether_to_revoke_under_subsection_1 :
+    (ndis_act_s73p_subsection_2_mandatory_considerations false false false false false false = true) ∧
+      ndis_act_s73p_subsection_2_mandatory_considerations true false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_depends_on_regard_given_to_nature_significance_and_persistence_of_contravention :
+    (ndis_act_s73p_subsection_2_mandatory_considerations true false true true true true = false) ∧
+      ndis_act_s73p_subsection_2_mandatory_considerations true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_depends_on_regard_given_to_action_that_can_address_contravention :
+    (ndis_act_s73p_subsection_2_mandatory_considerations true true false true true true = false) ∧
+      ndis_act_s73p_subsection_2_mandatory_considerations true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_depends_on_regard_given_to_public_trust_risk_to_the_scheme :
+    (ndis_act_s73p_subsection_2_mandatory_considerations true true true false true true = false) ∧
+      ndis_act_s73p_subsection_2_mandatory_considerations true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_depends_on_regard_given_to_health_safety_and_wellbeing_of_receiving_participants :
+    (ndis_act_s73p_subsection_2_mandatory_considerations true true true true false true = false) ∧
+      ndis_act_s73p_subsection_2_mandatory_considerations true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_depends_on_all_other_matter_commissioner_considers_relevant_is_taken_into_account :
+    (ndis_act_s73p_subsection_2_mandatory_considerations true true true true true false = false) ∧
+      ndis_act_s73p_subsection_2_mandatory_considerations true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_rejecting_assignment :
+    ndis_act_s73p_subsection_2_mandatory_considerations true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73P(3): the registered provider must request revocation in writing, and the Commissioner may revoke the registration in writing on that request.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+def ndis_act_s73p_subsection_3_provider_request_route (commissioner_revokes_under_subsection_3 person_is_registered_ndis_provider person_requests_revocation_in_writing commissioner_makes_revocation_in_writing : Bool) : Bool :=
+  ((!commissioner_revokes_under_subsection_3) || (person_is_registered_ndis_provider && person_requests_revocation_in_writing && commissioner_makes_revocation_in_writing))
+theorem ndis_act_s73p_subsection_3_provider_request_route_satisfying_assignment :
+    ndis_act_s73p_subsection_3_provider_request_route false false false false = true := rfl
+theorem ndis_act_s73p_subsection_3_provider_request_route_depends_on_commissioner_revokes_under_subsection_3 :
+    (ndis_act_s73p_subsection_3_provider_request_route false false false false = true) ∧
+      ndis_act_s73p_subsection_3_provider_request_route true false false false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_3_provider_request_route_depends_on_person_is_registered_ndis_provider :
+    (ndis_act_s73p_subsection_3_provider_request_route true false true true = false) ∧
+      ndis_act_s73p_subsection_3_provider_request_route true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_3_provider_request_route_depends_on_person_requests_revocation_in_writing :
+    (ndis_act_s73p_subsection_3_provider_request_route true true false true = false) ∧
+      ndis_act_s73p_subsection_3_provider_request_route true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_3_provider_request_route_depends_on_commissioner_makes_revocation_in_writing :
+    (ndis_act_s73p_subsection_3_provider_request_route true true true false = false) ∧
+      ndis_act_s73p_subsection_3_provider_request_route true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_3_provider_request_route_rejecting_assignment :
+    ndis_act_s73p_subsection_3_provider_request_route true false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73P(4): before deciding under subsection (1), the person must be told in writing that revocation is being considered, receive the reasons, an invitation to make written submissions within a specified period of at least 28 days, and the paragraph (c) information about possible effect timing if no submissions are made. This process is scoped to subsection (1), not the subsection (3) request route.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+def ndis_act_s73p_subsection_4_prior_notice_and_submission_period (commissioner_decides_whether_to_revoke_under_subsection_1 prior_notice_states_revocation_is_being_considered person_is_notified_before_the_subsection_1_decision prior_notice_is_in_writing prior_notice_includes_reasons_for_considering_revocation prior_notice_invites_written_submissions submission_period_is_specified_and_at_least_28_days prior_notice_explains_no_submission_early_effect_timing : Bool) : Bool :=
+  ((!commissioner_decides_whether_to_revoke_under_subsection_1) || (prior_notice_states_revocation_is_being_considered && person_is_notified_before_the_subsection_1_decision && prior_notice_is_in_writing && prior_notice_includes_reasons_for_considering_revocation && prior_notice_invites_written_submissions && submission_period_is_specified_and_at_least_28_days && prior_notice_explains_no_submission_early_effect_timing))
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_satisfying_assignment :
+    ndis_act_s73p_subsection_4_prior_notice_and_submission_period false false false false false false false false = true := rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on_commissioner_decides_whether_to_revoke_under_subsection_1 :
+    (ndis_act_s73p_subsection_4_prior_notice_and_submission_period false false false false false false false false = true) ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period true false false false false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on_prior_notice_states_revocation_is_being_considered :
+    (ndis_act_s73p_subsection_4_prior_notice_and_submission_period true false true true true true true true = false) ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on_person_is_notified_before_the_subsection_1_decision :
+    (ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true false true true true true true = false) ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on_prior_notice_is_in_writing :
+    (ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true false true true true true = false) ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on_prior_notice_includes_reasons_for_considering_revocation :
+    (ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true false true true true = false) ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on_prior_notice_invites_written_submissions :
+    (ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true false true true = false) ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on_submission_period_is_specified_and_at_least_28_days :
+    (ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true false true = false) ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_depends_on_prior_notice_explains_no_submission_early_effect_timing :
+    (ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true true false = false) ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period true true true true true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_rejecting_assignment :
+    ndis_act_s73p_subsection_4_prior_notice_and_submission_period true false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73P(4)(c): when there are no submissions in the notice period and a subsection (1) revocation takes effect, its effective time is not earlier than 7 days after that period ends. The notice must also tell the person about this timing.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+def ndis_act_s73p_subsection_4c_no_submission_earliest_effect (commissioner_revokes_under_subsection_1 no_submissions_are_made_within_the_notice_period revocation_takes_effect revocation_effect_is_at_least_7_days_after_submission_period_ends : Bool) : Bool :=
+  ((!commissioner_revokes_under_subsection_1) || ((!no_submissions_are_made_within_the_notice_period) || ((!revocation_takes_effect) || revocation_effect_is_at_least_7_days_after_submission_period_ends)))
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_satisfying_assignment :
+    ndis_act_s73p_subsection_4c_no_submission_earliest_effect false false false false = true := rfl
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_depends_on_commissioner_revokes_under_subsection_1 :
+    (ndis_act_s73p_subsection_4c_no_submission_earliest_effect false true true false = true) ∧
+      ndis_act_s73p_subsection_4c_no_submission_earliest_effect true true true false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_depends_on_no_submissions_are_made_within_the_notice_period :
+    (ndis_act_s73p_subsection_4c_no_submission_earliest_effect true false true false = true) ∧
+      ndis_act_s73p_subsection_4c_no_submission_earliest_effect true true true false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_depends_on_revocation_takes_effect :
+    (ndis_act_s73p_subsection_4c_no_submission_earliest_effect true true false false = true) ∧
+      ndis_act_s73p_subsection_4c_no_submission_earliest_effect true true true false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_depends_on_revocation_effect_is_at_least_7_days_after_submission_period_ends :
+    (ndis_act_s73p_subsection_4c_no_submission_earliest_effect true true true false = false) ∧
+      ndis_act_s73p_subsection_4c_no_submission_earliest_effect true true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_rejecting_assignment :
+    ndis_act_s73p_subsection_4c_no_submission_earliest_effect true true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73P(5): when deciding whether to revoke following subsection (1) notice, the Commissioner must consider submissions given within the specified period.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+def ndis_act_s73p_subsection_5_consider_timely_submissions (commissioner_decides_whether_to_revoke_under_subsection_1 submissions_are_given_within_the_notice_period all_timely_submissions_are_considered : Bool) : Bool :=
+  ((!commissioner_decides_whether_to_revoke_under_subsection_1) || ((!submissions_are_given_within_the_notice_period) || all_timely_submissions_are_considered))
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_satisfying_assignment :
+    ndis_act_s73p_subsection_5_consider_timely_submissions false false false = true := rfl
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_depends_on_commissioner_decides_whether_to_revoke_under_subsection_1 :
+    (ndis_act_s73p_subsection_5_consider_timely_submissions false true false = true) ∧
+      ndis_act_s73p_subsection_5_consider_timely_submissions true true false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_depends_on_submissions_are_given_within_the_notice_period :
+    (ndis_act_s73p_subsection_5_consider_timely_submissions true false false = true) ∧
+      ndis_act_s73p_subsection_5_consider_timely_submissions true true false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_depends_on_all_timely_submissions_are_considered :
+    (ndis_act_s73p_subsection_5_consider_timely_submissions true true false = false) ∧
+      ndis_act_s73p_subsection_5_consider_timely_submissions true true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_rejecting_assignment :
+    ndis_act_s73p_subsection_5_consider_timely_submissions true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73P(6): the Commissioner must notify the person in writing of the decision under this section.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+def ndis_act_s73p_subsection_6_written_decision_notice (commissioner_makes_a_decision_under_section_73p person_is_notified_of_the_decision_in_writing : Bool) : Bool :=
+  ((!commissioner_makes_a_decision_under_section_73p) || person_is_notified_of_the_decision_in_writing)
+theorem ndis_act_s73p_subsection_6_written_decision_notice_satisfying_assignment :
+    ndis_act_s73p_subsection_6_written_decision_notice false false = true := rfl
+theorem ndis_act_s73p_subsection_6_written_decision_notice_depends_on_commissioner_makes_a_decision_under_section_73p :
+    (ndis_act_s73p_subsection_6_written_decision_notice false false = true) ∧
+      ndis_act_s73p_subsection_6_written_decision_notice true false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_6_written_decision_notice_depends_on_person_is_notified_of_the_decision_in_writing :
+    (ndis_act_s73p_subsection_6_written_decision_notice true false = false) ∧
+      ndis_act_s73p_subsection_6_written_decision_notice true true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_6_written_decision_notice_rejecting_assignment :
+    ndis_act_s73p_subsection_6_written_decision_notice true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73P(7): for a subsection (1) revocation process, if the subsection (6) decision notice is not given within 28 days after the submission period ends, the Commissioner is taken to have decided not to revoke. The submission-period deadline does not arise on the separate subsection (3) request route.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+def ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke (subsection_1_revocation_process_is_subject_to_final_notice_deadline final_decision_notice_is_given_within_28_days_after_submissions_period commissioner_is_taken_to_have_decided_not_to_revoke : Bool) : Bool :=
+  ((!subsection_1_revocation_process_is_subject_to_final_notice_deadline) || final_decision_notice_is_given_within_28_days_after_submissions_period || commissioner_is_taken_to_have_decided_not_to_revoke)
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_satisfying_assignment :
+    ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke false false false = true := rfl
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_depends_on_subsection_1_revocation_process_is_subject_to_final_notice_deadline :
+    (ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke false false false = true) ∧
+      ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true false false = false := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_depends_on_final_decision_notice_is_given_within_28_days_after_submissions_period :
+    (ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true false false = false) ∧
+      ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true true false = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_depends_on_commissioner_is_taken_to_have_decided_not_to_revoke :
+    (ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true false false = false) ∧
+      ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true false true = true := by constructor <;> rfl
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_rejecting_assignment :
+    ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records the minimum 28-day period for written submissions in s 73P(4)(b).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+/-- The source amount is expressed in days. -/
+def ndis_act_s73p_subsection_4b_minimum_submission_period_days : Nat := 28
+theorem ndis_act_s73p_subsection_4b_minimum_submission_period_days_equals_28 : ndis_act_s73p_subsection_4b_minimum_submission_period_days = 28 := rfl
+
+/- Reviewed on 2026-12-16. Records the earliest effective time described in s 73P(4)(c): 7 days after the submission period ends when no submissions are made.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+/-- The source amount is expressed in days. -/
+def ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days : Nat := 7
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days_equals_7 : ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days = 7 := rfl
+
+/- Reviewed on 2026-12-16. Records the 28-day deadline after the submission period for the s 73P(6) decision notice under s 73P(7).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571. -/
+/-- The source amount is expressed in days. -/
+def ndis_act_s73p_subsection_7_decision_notice_deadline_days : Nat := 28
+theorem ndis_act_s73p_subsection_7_decision_notice_deadline_days_equals_28 : ndis_act_s73p_subsection_7_decision_notice_deadline_days = 28 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -36004,6 +36244,102 @@ theorem ndis_act_s73n_subsection_7_suspension_effect_input_assignments_are_disti
 theorem ndis_act_s73n_subsection_7_suspension_effect_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ndis_act_s73n_subsection_7_suspension_effect_truth_table_true_count : booleanTrueCount ndis_act_s73n_subsection_7_suspension_effect_truth_table = 6 := by decide
 theorem ndis_act_s73n_subsection_7_suspension_effect_truth_table_false_count : booleanFalseCount ndis_act_s73n_subsection_7_suspension_effect_truth_table = 2 := by decide
+
+def ndis_act_s73p_subsection_1_ground_based_revocation_gate_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [commissioner_revokes_under_subsection_1, person_is_registered_ndis_provider, revocation_is_made_in_writing, commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention, registration_application_contained_false_or_misleading_material_particular, person_is_insolvent_under_administration, commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters, commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters, a_circumstance_prescribed_by_ndis_rules_exists] =>
+        ndis_act_s73p_subsection_1_ground_based_revocation_gate commissioner_revokes_under_subsection_1 person_is_registered_ndis_provider revocation_is_made_in_writing commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention registration_application_contained_false_or_misleading_material_particular person_is_insolvent_under_administration commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters a_circumstance_prescribed_by_ndis_rules_exists
+    | _ => false)
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_truth_table_row_count : ndis_act_s73p_subsection_1_ground_based_revocation_gate_truth_table.length = 512 := by simp [ndis_act_s73p_subsection_1_ground_based_revocation_gate_truth_table, booleanAssignments_length]
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_1_ground_based_revocation_gate_truth_table = 319 := by decide
+theorem ndis_act_s73p_subsection_1_ground_based_revocation_gate_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_1_ground_based_revocation_gate_truth_table = 193 := by decide
+
+def ndis_act_s73p_subsection_2_mandatory_considerations_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [commissioner_decides_whether_to_revoke_under_subsection_1, regard_given_to_nature_significance_and_persistence_of_contravention, regard_given_to_action_that_can_address_contravention, regard_given_to_public_trust_risk_to_the_scheme, regard_given_to_health_safety_and_wellbeing_of_receiving_participants, all_other_matter_commissioner_considers_relevant_is_taken_into_account] =>
+        ndis_act_s73p_subsection_2_mandatory_considerations commissioner_decides_whether_to_revoke_under_subsection_1 regard_given_to_nature_significance_and_persistence_of_contravention regard_given_to_action_that_can_address_contravention regard_given_to_public_trust_risk_to_the_scheme regard_given_to_health_safety_and_wellbeing_of_receiving_participants all_other_matter_commissioner_considers_relevant_is_taken_into_account
+    | _ => false)
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_truth_table_row_count : ndis_act_s73p_subsection_2_mandatory_considerations_truth_table.length = 64 := by simp [ndis_act_s73p_subsection_2_mandatory_considerations_truth_table, booleanAssignments_length]
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_2_mandatory_considerations_truth_table = 33 := by decide
+theorem ndis_act_s73p_subsection_2_mandatory_considerations_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_2_mandatory_considerations_truth_table = 31 := by decide
+
+def ndis_act_s73p_subsection_3_provider_request_route_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commissioner_revokes_under_subsection_3, person_is_registered_ndis_provider, person_requests_revocation_in_writing, commissioner_makes_revocation_in_writing] =>
+        ndis_act_s73p_subsection_3_provider_request_route commissioner_revokes_under_subsection_3 person_is_registered_ndis_provider person_requests_revocation_in_writing commissioner_makes_revocation_in_writing
+    | _ => false)
+theorem ndis_act_s73p_subsection_3_provider_request_route_truth_table_row_count : ndis_act_s73p_subsection_3_provider_request_route_truth_table.length = 16 := by simp [ndis_act_s73p_subsection_3_provider_request_route_truth_table, booleanAssignments_length]
+theorem ndis_act_s73p_subsection_3_provider_request_route_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s73p_subsection_3_provider_request_route_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s73p_subsection_3_provider_request_route_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_3_provider_request_route_truth_table = 9 := by decide
+theorem ndis_act_s73p_subsection_3_provider_request_route_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_3_provider_request_route_truth_table = 7 := by decide
+
+def ndis_act_s73p_subsection_4_prior_notice_and_submission_period_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [commissioner_decides_whether_to_revoke_under_subsection_1, prior_notice_states_revocation_is_being_considered, person_is_notified_before_the_subsection_1_decision, prior_notice_is_in_writing, prior_notice_includes_reasons_for_considering_revocation, prior_notice_invites_written_submissions, submission_period_is_specified_and_at_least_28_days, prior_notice_explains_no_submission_early_effect_timing] =>
+        ndis_act_s73p_subsection_4_prior_notice_and_submission_period commissioner_decides_whether_to_revoke_under_subsection_1 prior_notice_states_revocation_is_being_considered person_is_notified_before_the_subsection_1_decision prior_notice_is_in_writing prior_notice_includes_reasons_for_considering_revocation prior_notice_invites_written_submissions submission_period_is_specified_and_at_least_28_days prior_notice_explains_no_submission_early_effect_timing
+    | _ => false)
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_truth_table_row_count : ndis_act_s73p_subsection_4_prior_notice_and_submission_period_truth_table.length = 256 := by simp [ndis_act_s73p_subsection_4_prior_notice_and_submission_period_truth_table, booleanAssignments_length]
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_4_prior_notice_and_submission_period_truth_table = 129 := by decide
+theorem ndis_act_s73p_subsection_4_prior_notice_and_submission_period_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_4_prior_notice_and_submission_period_truth_table = 127 := by decide
+
+def ndis_act_s73p_subsection_4c_no_submission_earliest_effect_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commissioner_revokes_under_subsection_1, no_submissions_are_made_within_the_notice_period, revocation_takes_effect, revocation_effect_is_at_least_7_days_after_submission_period_ends] =>
+        ndis_act_s73p_subsection_4c_no_submission_earliest_effect commissioner_revokes_under_subsection_1 no_submissions_are_made_within_the_notice_period revocation_takes_effect revocation_effect_is_at_least_7_days_after_submission_period_ends
+    | _ => false)
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_truth_table_row_count : ndis_act_s73p_subsection_4c_no_submission_earliest_effect_truth_table.length = 16 := by simp [ndis_act_s73p_subsection_4c_no_submission_earliest_effect_truth_table, booleanAssignments_length]
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_4c_no_submission_earliest_effect_truth_table = 15 := by decide
+theorem ndis_act_s73p_subsection_4c_no_submission_earliest_effect_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_4c_no_submission_earliest_effect_truth_table = 1 := by decide
+
+def ndis_act_s73p_subsection_5_consider_timely_submissions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commissioner_decides_whether_to_revoke_under_subsection_1, submissions_are_given_within_the_notice_period, all_timely_submissions_are_considered] =>
+        ndis_act_s73p_subsection_5_consider_timely_submissions commissioner_decides_whether_to_revoke_under_subsection_1 submissions_are_given_within_the_notice_period all_timely_submissions_are_considered
+    | _ => false)
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_truth_table_row_count : ndis_act_s73p_subsection_5_consider_timely_submissions_truth_table.length = 8 := by simp [ndis_act_s73p_subsection_5_consider_timely_submissions_truth_table, booleanAssignments_length]
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_5_consider_timely_submissions_truth_table = 7 := by decide
+theorem ndis_act_s73p_subsection_5_consider_timely_submissions_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_5_consider_timely_submissions_truth_table = 1 := by decide
+
+def ndis_act_s73p_subsection_6_written_decision_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commissioner_makes_a_decision_under_section_73p, person_is_notified_of_the_decision_in_writing] =>
+        ndis_act_s73p_subsection_6_written_decision_notice commissioner_makes_a_decision_under_section_73p person_is_notified_of_the_decision_in_writing
+    | _ => false)
+theorem ndis_act_s73p_subsection_6_written_decision_notice_truth_table_row_count : ndis_act_s73p_subsection_6_written_decision_notice_truth_table.length = 4 := by simp [ndis_act_s73p_subsection_6_written_decision_notice_truth_table, booleanAssignments_length]
+theorem ndis_act_s73p_subsection_6_written_decision_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73p_subsection_6_written_decision_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73p_subsection_6_written_decision_notice_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_6_written_decision_notice_truth_table = 3 := by decide
+theorem ndis_act_s73p_subsection_6_written_decision_notice_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_6_written_decision_notice_truth_table = 1 := by decide
+
+def ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subsection_1_revocation_process_is_subject_to_final_notice_deadline, final_decision_notice_is_given_within_28_days_after_submissions_period, commissioner_is_taken_to_have_decided_not_to_revoke] =>
+        ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke subsection_1_revocation_process_is_subject_to_final_notice_deadline final_decision_notice_is_given_within_28_days_after_submissions_period commissioner_is_taken_to_have_decided_not_to_revoke
+    | _ => false)
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table_row_count : ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table.length = 8 := by simp [ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table, booleanAssignments_length]
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table_true_count : booleanTrueCount ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table = 7 := by decide
+theorem ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table_false_count : booleanFalseCount ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

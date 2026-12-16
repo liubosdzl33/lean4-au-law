@@ -51738,6 +51738,402 @@
       "value": 30,
       "unit": "days",
       "review_note": "Records the 30-day maximum in s 73N(2), which applies to a period specified under subsection (1)."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_1_ground_based_revocation_gate",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_revokes_under_subsection_1",
+        "person_is_registered_ndis_provider",
+        "revocation_is_made_in_writing",
+        "commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention",
+        "registration_application_contained_false_or_misleading_material_particular",
+        "person_is_insolvent_under_administration",
+        "commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters",
+        "commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters",
+        "a_circumstance_prescribed_by_ndis_rules_exists"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_revokes_under_subsection_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "person_is_registered_ndis_provider"
+              },
+              {
+                "var": "revocation_is_made_in_writing"
+              },
+              {
+                "or": [
+                  {
+                    "var": "commissioner_reasonably_believes_person_contravene_contravenes_or_proposes_contravention"
+                  },
+                  {
+                    "var": "registration_application_contained_false_or_misleading_material_particular"
+                  },
+                  {
+                    "var": "person_is_insolvent_under_administration"
+                  },
+                  {
+                    "var": "commissioner_is_satisfied_person_no_longer_suitable_regarding_prescribed_matters"
+                  },
+                  {
+                    "var": "commissioner_is_no_longer_satisfied_key_personnel_are_suitable_for_registered_supports_regarding_prescribed_matters"
+                  },
+                  {
+                    "var": "a_circumstance_prescribed_by_ndis_rules_exists"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73P(1): the Commissioner may revoke in writing if at least one of paragraphs (a)-(f) applies. Paragraph (a) requires a reasonable belief; paragraphs (b)-(f) retain their distinct statutory conditions. Prescribed matters and factual/legal assessments remain inputs."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_2_mandatory_considerations",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_whether_to_revoke_under_subsection_1",
+        "regard_given_to_nature_significance_and_persistence_of_contravention",
+        "regard_given_to_action_that_can_address_contravention",
+        "regard_given_to_public_trust_risk_to_the_scheme",
+        "regard_given_to_health_safety_and_wellbeing_of_receiving_participants",
+        "all_other_matter_commissioner_considers_relevant_is_taken_into_account"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_whether_to_revoke_under_subsection_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "regard_given_to_nature_significance_and_persistence_of_contravention"
+              },
+              {
+                "var": "regard_given_to_action_that_can_address_contravention"
+              },
+              {
+                "var": "regard_given_to_public_trust_risk_to_the_scheme"
+              },
+              {
+                "var": "regard_given_to_health_safety_and_wellbeing_of_receiving_participants"
+              },
+              {
+                "var": "all_other_matter_commissioner_considers_relevant_is_taken_into_account"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73P(2): in deciding whether to revoke under subsection (1), the Commissioner must have regard to the four enumerated factors and any other matter the Commissioner considers relevant."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_3_provider_request_route",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_revokes_under_subsection_3",
+        "person_is_registered_ndis_provider",
+        "person_requests_revocation_in_writing",
+        "commissioner_makes_revocation_in_writing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_revokes_under_subsection_3"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "person_is_registered_ndis_provider"
+              },
+              {
+                "var": "person_requests_revocation_in_writing"
+              },
+              {
+                "var": "commissioner_makes_revocation_in_writing"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73P(3): the registered provider must request revocation in writing, and the Commissioner may revoke the registration in writing on that request."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_4_prior_notice_and_submission_period",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_whether_to_revoke_under_subsection_1",
+        "prior_notice_states_revocation_is_being_considered",
+        "person_is_notified_before_the_subsection_1_decision",
+        "prior_notice_is_in_writing",
+        "prior_notice_includes_reasons_for_considering_revocation",
+        "prior_notice_invites_written_submissions",
+        "submission_period_is_specified_and_at_least_28_days",
+        "prior_notice_explains_no_submission_early_effect_timing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_whether_to_revoke_under_subsection_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "prior_notice_states_revocation_is_being_considered"
+              },
+              {
+                "var": "person_is_notified_before_the_subsection_1_decision"
+              },
+              {
+                "var": "prior_notice_is_in_writing"
+              },
+              {
+                "var": "prior_notice_includes_reasons_for_considering_revocation"
+              },
+              {
+                "var": "prior_notice_invites_written_submissions"
+              },
+              {
+                "var": "submission_period_is_specified_and_at_least_28_days"
+              },
+              {
+                "var": "prior_notice_explains_no_submission_early_effect_timing"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73P(4): before deciding under subsection (1), the person must be told in writing that revocation is being considered, receive the reasons, an invitation to make written submissions within a specified period of at least 28 days, and the paragraph (c) information about possible effect timing if no submissions are made. This process is scoped to subsection (1), not the subsection (3) request route."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_4c_no_submission_earliest_effect",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_revokes_under_subsection_1",
+        "no_submissions_are_made_within_the_notice_period",
+        "revocation_takes_effect",
+        "revocation_effect_is_at_least_7_days_after_submission_period_ends"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_revokes_under_subsection_1"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "no_submissions_are_made_within_the_notice_period"
+                }
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "revocation_takes_effect"
+                    }
+                  },
+                  {
+                    "var": "revocation_effect_is_at_least_7_days_after_submission_period_ends"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73P(4)(c): when there are no submissions in the notice period and a subsection (1) revocation takes effect, its effective time is not earlier than 7 days after that period ends. The notice must also tell the person about this timing."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_5_consider_timely_submissions",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_whether_to_revoke_under_subsection_1",
+        "submissions_are_given_within_the_notice_period",
+        "all_timely_submissions_are_considered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_whether_to_revoke_under_subsection_1"
+            }
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "submissions_are_given_within_the_notice_period"
+                }
+              },
+              {
+                "var": "all_timely_submissions_are_considered"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73P(5): when deciding whether to revoke following subsection (1) notice, the Commissioner must consider submissions given within the specified period."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_6_written_decision_notice",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_makes_a_decision_under_section_73p",
+        "person_is_notified_of_the_decision_in_writing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_makes_a_decision_under_section_73p"
+            }
+          },
+          {
+            "var": "person_is_notified_of_the_decision_in_writing"
+          }
+        ]
+      },
+      "review_note": "Models s 73P(6): the Commissioner must notify the person in writing of the decision under this section."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "subsection_1_revocation_process_is_subject_to_final_notice_deadline",
+        "final_decision_notice_is_given_within_28_days_after_submissions_period",
+        "commissioner_is_taken_to_have_decided_not_to_revoke"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "subsection_1_revocation_process_is_subject_to_final_notice_deadline"
+            }
+          },
+          {
+            "var": "final_decision_notice_is_given_within_28_days_after_submissions_period"
+          },
+          {
+            "var": "commissioner_is_taken_to_have_decided_not_to_revoke"
+          }
+        ]
+      },
+      "review_note": "Models s 73P(7): for a subsection (1) revocation process, if the subsection (6) decision notice is not given within 28 days after the submission period ends, the Commissioner is taken to have decided not to revoke. The submission-period deadline does not arise on the separate subsection (3) request route."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_4b_minimum_submission_period_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "value": 28,
+      "unit": "days",
+      "review_note": "Records the minimum 28-day period for written submissions in s 73P(4)(b)."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "value": 7,
+      "unit": "days",
+      "review_note": "Records the earliest effective time described in s 73P(4)(c): 7 days after the submission period ends when no submissions are made."
+    },
+    {
+      "id": "ndis_act_s73p_subsection_7_decision_notice_deadline_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73P",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73P Revocation of registration",
+      "provision_key": "v3:0029536d4b9882ece4b2c1b0b27e977ce6e7cfb25c25aafb38fe809e9de124c5",
+      "extractor_version": 5,
+      "excerpt_sha256": "1624c0a8253b000cbcb535c957acc2a7ed3e65001d99a67acab19009ff66c571",
+      "reviewed_on": "2026-12-16",
+      "value": 28,
+      "unit": "days",
+      "review_note": "Records the 28-day deadline after the submission period for the s 73P(6) decision notice under s 73P(7)."
     }
   ]
 }

@@ -137,6 +137,9 @@ consequences, and 14-day response floor are documented in
 Section 73N's own-initiative and provider-request suspension routes, safeguards,
 period limits, and suspension effect are documented in
 [`docs/NDIS_ACT_73N.md`](docs/NDIS_ACT_73N.md).
+Section 73P's revocation grounds, provider-request route, notice windows,
+submissions, and deemed-decision rule are documented in
+[`docs/NDIS_ACT_73P.md`](docs/NDIS_ACT_73P.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)

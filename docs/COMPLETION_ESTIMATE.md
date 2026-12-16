@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 14:47 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73N. The ledger covers 1,059
-Commonwealth rule records across 299 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 15:11 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 73P. The ledger covers 1,070
+Commonwealth rule records across 301 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,24 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 73P adds eight predicates over 884 assignments and three distinct
+time constants for the six subsection (1) revocation grounds, mandatory
+decision factors, the separate subsection (3) provider-request route,
+subsection (1) notice and submission requirements, the 7-day minimum before
+effect without submissions, and the 28-day decision-notice deadline and
+deemed outcome. The full 3,220-character source is pinned to compilation
+C2026C00517; extraction found no section 73O label between 73N and 73P. The
+complete-text Qwen3 8B proposal used 959 prompt and 185 generated tokens in
+2.087 seconds, with about 0.137 seconds of reported model-load time. Source
+review restored the 7-day timing and late-notice consequence and confined the
+reasonable-belief qualifier to paragraph (1)(a). The 38-job Lean build passed;
+the axiom audit checked 11,451 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. The ledger has 1,070 records
+across 301 title-section pairs and 996 predicates over 101,822 assignments:
+995 Lean tables check 69,054 rows, while 32,768 Migration Act section 46 rows
+remain Python-enumerated. Luna usage was not measured. See
+[`NDIS_ACT_73P.md`](NDIS_ACT_73P.md).
 
 Section 73N adds seven predicates over 632 assignments and a 30-day constant
 for own-initiative suspension grounds, the subsection (1) maximum, repeat

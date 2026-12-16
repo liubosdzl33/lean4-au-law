@@ -1,6 +1,6 @@
 # Continuous local proposal queue
 
-**Snapshot:** 16 December 2026, 01:32 AEDT. The persistent queue uses one
+**Snapshot:** 16 December 2026, 15:11 AEDT. The persistent queue uses one
 installed local model, Qwen3 8B, for hash-pinned provision drafts. It is an
 intake and proposal worker; it does not approve legal interpretations or mark
 law as formally verified.
@@ -20,6 +20,13 @@ and watching for new manifests; at 14:15 Qwen3 8B was resident on the RTX 3080
 (5.6 GB, 100% GPU, 8,192-token
 context, keep-alive forever). These are proposal drafts, not source review or
 Lean coverage.
+
+At 15:11 the queue service was active, Qwen3 8B was resident indefinitely at
+100% GPU placement, and the RTX 3080 showed 0% utilization with 7,504 MiB of
+10,240 MiB in use. A separate full-text proposal for NDIS Act section 73P
+used 959 prompt and 185 generated tokens in 2.087 seconds; it was a direct
+source-review run, not a queued job, and the 25 completed queue jobs remain
+unchanged. Luna usage remains unavailable in this environment.
 
 At 23:46 AEDT, a live check confirmed the queue service was active with zero
 restarts and exit status 0. Qwen3 8B remained resident on the RTX 3080 at 100%

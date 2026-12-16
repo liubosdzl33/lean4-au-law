@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime and Lean validation sampled at 14:47 AEDT
+## Live status: 16 December 2026; runtime sampled at 15:11 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,26 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 15:08 AEDT, section 73P added eight predicates over 884 assignments and
+three time constants for revocation grounds, decision factors, the separate
+provider-request route, notice and submission requirements, 7-day and 28-day
+timing rules, and the deemed outcome when a decision notice is late. The
+complete 3,220-character source matches compilation C2026C00517; extraction
+found no section 73O label between 73N and 73P. A full-text Qwen3 8B proposal
+used 959 prompt and 185 generated tokens in 2.087 seconds, including 0.137
+seconds of reported model-load time. Source review restored the omitted
+7-day effect timing and deemed-not-to-revoke outcome and kept the reasonable
+belief qualifier scoped to paragraph (1)(a). The generator rebuilt 1,070
+records across 301 title-section pairs. The 38-job Lean build passed; the
+axiom audit checked 11,451 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. The inventory contains 996
+predicates over 101,822 assignments: 995 Lean tables cover 69,054 rows; the
+32,768-row Migration Act section 46 table remains Python-enumerated. Selected
+witnesses found no contradiction in the modeled section 73P routes and
+safeguards. At 15:11 Qwen3 8B remained resident at 100% GPU placement; the
+RTX 3080 showed 0% utilization and 7,504 MiB of 10,240 MiB in use. No Luna
+usage screen was available. See [`NDIS_ACT_73P.md`](NDIS_ACT_73P.md).
 
 At 14:47 AEDT, section 73N added seven predicates over 632 assignments for
 the six own-initiative suspension grounds, the scoped 30-day maximum, repeat

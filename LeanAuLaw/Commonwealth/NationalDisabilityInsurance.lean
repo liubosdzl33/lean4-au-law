@@ -1857,6 +1857,45 @@ theorem section_73n_suspension_routes_and_safeguards :
       ndis_act_s73n_subsection_7_suspension_effect true false false = true := by
   decide
 
+theorem section_73p_revocation_routes_and_procedural_safeguards :
+    ndis_act_s73p_subsection_1_ground_based_revocation_gate
+      true true true true false false false false false = true ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate
+        true true true false true false false false false = true ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate
+        true true true false false false false false false = false ∧
+      ndis_act_s73p_subsection_1_ground_based_revocation_gate
+        true false true true false false false false false = false ∧
+      ndis_act_s73p_subsection_2_mandatory_considerations
+        true true true true true true = true ∧
+      ndis_act_s73p_subsection_2_mandatory_considerations
+        true true false true true true = false ∧
+      ndis_act_s73p_subsection_3_provider_request_route true true true true = true ∧
+      ndis_act_s73p_subsection_3_provider_request_route true true false true = false ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period
+        true true true true true true true true = true ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period
+        true true true true true true false true = false ∧
+      ndis_act_s73p_subsection_4_prior_notice_and_submission_period
+        false false false false false false false false = true ∧
+      ndis_act_s73p_subsection_4c_no_submission_earliest_effect
+        true true true true = true ∧
+      ndis_act_s73p_subsection_4c_no_submission_earliest_effect
+        true true true false = false ∧
+      ndis_act_s73p_subsection_5_consider_timely_submissions true true true = true ∧
+      ndis_act_s73p_subsection_5_consider_timely_submissions true true false = false ∧
+      ndis_act_s73p_subsection_5_consider_timely_submissions false false false = true ∧
+      ndis_act_s73p_subsection_6_written_decision_notice true true = true ∧
+      ndis_act_s73p_subsection_6_written_decision_notice true false = false ∧
+      ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true true false = true ∧
+      ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true false true = true ∧
+      ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke true false false = false ∧
+      ndis_act_s73p_subsection_7_late_notice_deemed_not_to_revoke false false false = true ∧
+      ndis_act_s73p_subsection_4b_minimum_submission_period_days = 28 ∧
+      ndis_act_s73p_subsection_4c_no_submission_earliest_effect_days = 7 ∧
+      ndis_act_s73p_subsection_7_decision_notice_deadline_days = 28 := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

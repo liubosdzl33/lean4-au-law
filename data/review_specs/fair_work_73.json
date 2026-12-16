@@ -1,0 +1,227 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "73",
+  "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+  "provision_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "73": {
+      "start": 0,
+      "end": 3104,
+      "sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9"
+    },
+    "73(1)": {
+      "start": 158,
+      "end": 1023,
+      "sha256": "d0a4e4f88346a36804a5514d69c012f27458f5bf42ac9161d79a592cd65c68ca"
+    },
+    "73(2)": {
+      "start": 1024,
+      "end": 2263,
+      "sha256": "4596388d97aa3393cb6589922903d29b056d003fd17bc0a74be8aca74dd9bacd"
+    },
+    "73(3)": {
+      "start": 2264,
+      "end": 2630,
+      "sha256": "3f290880a52bb50d0a21d51572f2bb16e6dce5c1f14e1c8edf64bb09fadd0a22"
+    },
+    "73(4)": {
+      "start": 2631,
+      "end": 3009,
+      "sha256": "17948cd6eb452b58ddde26885b8da8f6cc7143986fe9e0ce46362ef85b2e6a75"
+    },
+    "73(5)": {
+      "start": 3010,
+      "end": 3104,
+      "sha256": "d8637888a0400218936d8d6d1ae4eadaf155acf7d6d5c98bade5c9f6bb8827cd"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s73_certificate_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "pregnant",
+        "entitled_unpaid_parental",
+        "continues_working_in_six_week_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pregnant"
+          },
+          {
+            "var": "entitled_unpaid_parental"
+          },
+          {
+            "var": "continues_working_in_six_week_period"
+          }
+        ]
+      },
+      "review_note": "An employer may request a certificate in these circumstances regardless of compliance with section 74.",
+      "passage_ids": [
+        "73(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s73_certificate_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 7,
+      "unit": "days",
+      "review_note": "The employee has seven days after the request for the certificate routes.",
+      "passage_ids": [
+        "73(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s73_inadvisable_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fit_for_work",
+        "inadvisable_present_position",
+        "pregnancy_risk_or_position_hazard"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fit_for_work"
+          },
+          {
+            "var": "inadvisable_present_position"
+          },
+          {
+            "var": "pregnancy_risk_or_position_hazard"
+          }
+        ]
+      },
+      "review_note": "If fit for work, the certificate addresses whether continuing in the present position is inadvisable for the stated period due to pregnancy risks or position hazards.",
+      "passage_ids": [
+        "73(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s73_require_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "request_within_scope",
+        "no_certificate_within_7_days",
+        "timely_unfit_certificate",
+        "timely_fit_inadvisable_certificate",
+        "section_74_not_complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request_within_scope"
+          },
+          {
+            "or": [
+              {
+                "var": "no_certificate_within_7_days"
+              },
+              {
+                "var": "timely_unfit_certificate"
+              },
+              {
+                "and": [
+                  {
+                    "var": "timely_fit_inadvisable_certificate"
+                  },
+                  {
+                    "var": "section_74_not_complied"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Within subsection 1 scope, the employer may require non-flexible leave as soon as practicable on any of the three routes.",
+      "passage_ids": [
+        "73(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s73_fit_inadvisable_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "timely_fit_inadvisable_certificate",
+        "section_74_not_complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "timely_fit_inadvisable_certificate"
+          },
+          {
+            "var": "section_74_not_complied"
+          }
+        ]
+      },
+      "review_note": "The fit but inadvisable certificate route also requires noncompliance with section 74.",
+      "passage_ids": [
+        "73(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s73_end_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "ends_by_end_of_pregnancy",
+        "no_notified_connected_leave_or_ends_by_its_start"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ends_by_end_of_pregnancy"
+          },
+          {
+            "var": "no_notified_connected_leave_or_ends_by_its_start"
+          }
+        ]
+      },
+      "review_note": "The leave must end by the earlier of the end of pregnancy and the start of any notified birth-connected leave.",
+      "passage_ids": [
+        "73(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s73_exception_to_71",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "leave_required_under_73"
+      ],
+      "formula": {
+        "var": "leave_required_under_73"
+      },
+      "review_note": "Required leave is an exception to section 71 continuity and start rules and counts against section 70 leave.",
+      "passage_ids": [
+        "73(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s73_notice_exemption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "leave_required_under_73"
+      ],
+      "formula": {
+        "var": "leave_required_under_73"
+      },
+      "review_note": "Section 74 compliance is not required for the period of leave required under section 73.",
+      "passage_ids": [
+        "73(5)"
+      ]
+    }
+  ]
+}

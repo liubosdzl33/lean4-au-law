@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:37:56.322979+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "71",
+  "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave",
+  "extractor_version": 5,
+  "provision_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+  "focus": "3",
+  "focus_span": {
+    "start": 806,
+    "end": 1928,
+    "sha256": "a6352d9ee8cb5d6cdf6e24af753b29b06d47f4e7883e06f8d29e46d709914ef5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Using line L2, assess only the start route up to six weeks before expected birth.",
+  "usage": {
+    "elapsed_ms": 2321.47,
+    "prompt_tokens": 623,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 228,
+    "load_duration_ns": 133071875
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3215.69,
+        "prompt_tokens": 606,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 310,
+        "load_duration_ns": 147651612
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2321.47,
+        "prompt_tokens": 623,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 133071875
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "start_route_up_to_six_weeks_before_birth",
+    "meaning": "the start of the leave period is up to six weeks before the expected date of birth",
+    "inputs": [
+      "leave_is_birth_related",
+      "expected_date_of_birth",
+      "employer_and_employee_agree_earlier"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "leave_is_birth_related",
+          "value": true
+        },
+        {
+          "input": "expected_date_of_birth",
+          "value": true
+        },
+        {
+          "input": "employer_and_employee_agree_earlier",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the exact date of birth",
+      "does not model the exact duration of the leave period",
+      "does not model the conditions under which the leave may start earlier",
+      "does not model the requirement that the leave must end during the 24-month period"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "leave_is_birth_related"
+      },
+      {
+        "var": "expected_date_of_birth"
+      },
+      {
+        "not": {
+          "var": "employer_and_employee_agree_earlier"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 947,
+    "end": 1015,
+    "sha256": "b6e91b74d8dcde2cb3dd5b7fe5878f93ad3e49c8dd0998595e668a13ebbc3933"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

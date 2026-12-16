@@ -1,0 +1,314 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "72A",
+  "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+  "provision_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "72A": {
+      "start": 0,
+      "end": 4369,
+      "sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5"
+    },
+    "72A(1)": {
+      "start": 111,
+      "end": 879,
+      "sha256": "736ccd5990cda7fac3a13dca0f2bf524ed22bd4410ced10e2dcee05dbbe6182a"
+    },
+    "72A(2)": {
+      "start": 880,
+      "end": 1079,
+      "sha256": "33cc3af76d8ecc450cbec635a861ec8e62865cfa703accc07619fd96ce722dd9"
+    },
+    "72A(2A)": {
+      "start": 1080,
+      "end": 1738,
+      "sha256": "aa5f810b4e6e6865dd1d3923112670fa8777ccbbffc53d6c30eb686e2a970da2"
+    },
+    "72A(2B)": {
+      "start": 1739,
+      "end": 1882,
+      "sha256": "5e6c4bdb98afa04960989c86a9112cde5213c14dad2f09a684afceaa40c676a9"
+    },
+    "72A(2C)": {
+      "start": 1883,
+      "end": 2196,
+      "sha256": "735795d4ac051216598f7b9b02e4a915daee78d835178dabaeaaa82f6f071ed3"
+    },
+    "72A(3)": {
+      "start": 2197,
+      "end": 2426,
+      "sha256": "4ceb8c321ebf94fc965ce717b5599ff605411e634de45eafed1c18964af03370"
+    },
+    "72A(4)": {
+      "start": 2427,
+      "end": 2614,
+      "sha256": "31091fe8d4911bcd26a880dc102f88dcdcc026da5472d74274061ec463b5ee16"
+    },
+    "72A(5)": {
+      "start": 2615,
+      "end": 2972,
+      "sha256": "db6ec39c2e80f2f66baf40a6ac8628749487f200bb577e21f0668f74fa037a21"
+    },
+    "72A(6)": {
+      "start": 2973,
+      "end": 3363,
+      "sha256": "b175f7a0847011c1da696542f1379051547e9e1033cf95f81445cf7d826d8099"
+    },
+    "72A(7)": {
+      "start": 3364,
+      "end": 3567,
+      "sha256": "2e12a522e234e455a29ec3fed74a30661481239f4aceebb948c3747eca739d78"
+    },
+    "72A(10)": {
+      "start": 3568,
+      "end": 3953,
+      "sha256": "231a8692ee253c326bc055d9226fb95387e49154bb568c6f3caf6e611e92b406"
+    },
+    "72A(11)": {
+      "start": 3954,
+      "end": 4211,
+      "sha256": "672679b528ff979af5fa3a9a6b6e60f6a41ce50a0ea9b0a41f3da17a180eaeeb"
+    },
+    "72A(12)": {
+      "start": 4212,
+      "end": 4369,
+      "sha256": "bb3ed3b172c39a26ad0130397fc1bcfff04e9adbcd751f2f1fd9d54b5853df0a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s72a_default_flexible_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 100,
+      "unit": "days",
+      "review_note": "The default maximum is 100 days or a higher number prescribed by regulations.",
+      "passage_ids": [
+        "72A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_postbirth_or_placement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "during_24_month_window",
+        "requirements_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "during_24_month_window"
+          },
+          {
+            "var": "requirements_satisfied"
+          }
+        ]
+      },
+      "review_note": "Flexible leave under subsection 1 is available during the birth or placement window if the section requirements are satisfied. The separate cap applies.",
+      "passage_ids": [
+        "72A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_prebirth_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2A",
+      "value": 6,
+      "unit": "weeks",
+      "review_note": "A pregnant employee may take flexible leave during the period starting six weeks before expected birth if the section requirements are satisfied.",
+      "passage_ids": [
+        "72A(2A)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_prebirth_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "pregnant",
+        "in_period_starting_six_weeks_before_expected",
+        "requirements_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pregnant"
+          },
+          {
+            "var": "in_period_starting_six_weeks_before_expected"
+          },
+          {
+            "var": "requirements_satisfied"
+          }
+        ]
+      },
+      "review_note": "The pre-birth route requires pregnancy, the specified period and satisfaction of the section requirements.",
+      "passage_ids": [
+        "72A(2A)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_flexible_form",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "one_continuous_period_one_or_more_days",
+        "separate_periods_each_one_or_more_days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "one_continuous_period_one_or_more_days"
+          },
+          {
+            "var": "separate_periods_each_one_or_more_days"
+          }
+        ]
+      },
+      "review_note": "Flexible leave may be one continuous period or separate periods, each at least one day.",
+      "passage_ids": [
+        "72A(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_other_leave_allowed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "otherwise_eligible"
+      ],
+      "formula": {
+        "var": "otherwise_eligible"
+      },
+      "review_note": "Taking or not taking other Division leave does not itself bar flexible leave. Subsection 5 limits leave after other leave.",
+      "passage_ids": [
+        "72A(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_after_other_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "other_periods_disregarding_76a_plus_notional_at_most_12_months"
+      ],
+      "formula": {
+        "var": "other_periods_disregarding_76a_plus_notional_at_most_12_months"
+      },
+      "review_note": "After other Division leave, total prior periods disregarding section 76A extensions must be at most 12 months less the notional flexible period.",
+      "passage_ids": [
+        "72A(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_notional_weekday_assumptions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "assume_weekdays_worked",
+        "assume_no_public_holidays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assume_weekdays_worked"
+          },
+          {
+            "var": "assume_no_public_holidays"
+          }
+        ]
+      },
+      "review_note": "The notional continuous period uses notified flexible days subject to agreement, assuming every weekday is worked and no public holidays.",
+      "passage_ids": [
+        "72A(7)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_multiple_child_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "same_multiple_birth_or_same_placement_day",
+        "takes_flexible_leave_for_other_child"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "same_multiple_birth_or_same_placement_day"
+          },
+          {
+            "var": "takes_flexible_leave_for_other_child"
+          }
+        ]
+      },
+      "review_note": "The bar applies for another child of the same multiple birth, or adoption placements with the same placement day, when flexible leave is taken for the other child.",
+      "passage_ids": [
+        "72A(10)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_exception_to_71",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "11",
+      "boolean_inputs": [
+        "flexible_unpaid_parental_leave"
+      ],
+      "formula": {
+        "var": "flexible_unpaid_parental_leave"
+      },
+      "review_note": "Flexible leave is an exception to section 71 continuous-period and start rules, subject to subsection 12.",
+      "passage_ids": [
+        "72A(11)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_cannot_split_71",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "12",
+      "boolean_inputs": [
+        "uses_flexible_leave_to_break_section_71_period"
+      ],
+      "formula": {
+        "var": "uses_flexible_leave_to_break_section_71_period"
+      },
+      "review_note": "Flexible leave cannot be used to break up a section 71 period.",
+      "passage_ids": [
+        "72A(12)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_remaining_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2C",
+      "boolean_inputs": [
+        "postbirth_days_within_reduced_amount"
+      ],
+      "formula": {
+        "var": "postbirth_days_within_reduced_amount"
+      },
+      "review_note": "The subsection 1 amount is reduced by flexible days taken under subsection 2A for the same child. The remaining amount is computed in the composed model.",
+      "passage_ids": [
+        "72A(2C)"
+      ]
+    },
+    {
+      "id": "fair_work_s72a_notional_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "all_notified_days_in_one_continuous_period"
+      ],
+      "formula": {
+        "var": "all_notified_days_in_one_continuous_period"
+      },
+      "review_note": "The notional period is the period for all notified flexible days taken continuously, subject to an agreed change under 74(3D).",
+      "passage_ids": [
+        "72A(6)"
+      ]
+    }
+  ]
+}

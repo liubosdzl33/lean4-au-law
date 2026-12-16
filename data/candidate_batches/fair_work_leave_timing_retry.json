@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-71-3-start",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "focus": "3",
+      "task": "Using line L2, assess only the start route up to six weeks before expected birth."
+    },
+    {
+      "name": "fair-work-72a-10-bar",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "focus": "10",
+      "task": "Assess the multiple-child bar. Use line L1 for the prohibition and lines L3 to L5 for its conditions."
+    },
+    {
+      "name": "fair-work-73-2-no-certificate",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "focus": "2",
+      "task": "Assess only the no-certificate-within-seven-days route in line L2, assuming subsection 1 applies."
+    }
+  ]
+}

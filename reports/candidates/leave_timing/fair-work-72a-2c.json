@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:35:09.467649+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "72A",
+  "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+  "focus": "2C",
+  "focus_span": {
+    "start": 1883,
+    "end": 2197,
+    "sha256": "3f045f6952e2b226b0617ce92079a0e3ba84e2f24398a7ac579cbbf16d9b0081"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the post-birth flexible entitlement remains after pre-birth flexible days.",
+  "usage": {
+    "elapsed_ms": 1988.38,
+    "prompt_tokens": 341,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 132128565
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1988.38,
+        "prompt_tokens": 341,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 132128565
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "post_birth_flexible_entitlement_remains",
+    "meaning": "true means the post-birth flexible entitlement is not reduced by pre-birth flexible days",
+    "inputs": [
+      "pre_birth_flexible_days_taken",
+      "post_birth_flexible_entitlement_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "pre_birth_flexible_days_taken",
+          "value": false
+        },
+        {
+          "input": "post_birth_flexible_entitlement_exists",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exact calculation of entitlement reduction",
+      "does not model the conditions under which pre-birth days are taken",
+      "does not model the interaction with other subsections or parts of the Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "pre_birth_flexible_days_taken"
+        }
+      },
+      {
+        "var": "post_birth_flexible_entitlement_exists"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1883,
+    "end": 2148,
+    "sha256": "d18d9ecf4b0261f77c29d48abc80f4fb6aa295f2237700ca2e042e03dbca8058"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

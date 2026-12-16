@@ -1,12 +1,20 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026. The ledger covers 1,282
-Commonwealth rule records across 338 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,331
+Commonwealth rule records across 342 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Fair Work leave timing
+
+Sections 71, 72A, 73 and 74 add 49 records. Eight saved local drafts were
+compared in 26 cases. Recorded attempts used 7,002 prompt and 3,293 generated
+tokens in 34.893 seconds, excluding failed jobs and legal review. Luna usage
+remains unavailable. See [leave timing](FAIR_WORK_LEAVE_TIMING.md). These
+selected rules do not establish a nationwide completion date.
 
 ## Fair Work parental leave
 

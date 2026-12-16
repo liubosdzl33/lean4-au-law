@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:35:14.147849+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "72A",
+  "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+  "focus": "5",
+  "focus_span": {
+    "start": 2615,
+    "end": 2973,
+    "sha256": "e93e51142193fe01f4d72e1535e4b27112568f72d7b8f2cbd26cb47a6d1c7d49"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether flexible leave after other leave meets the total period limit.",
+  "usage": {
+    "elapsed_ms": 1704.52,
+    "prompt_tokens": 364,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 125244791
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1834.83,
+        "prompt_tokens": 347,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 127902304
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1704.52,
+        "prompt_tokens": 364,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 125244791
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "flexible_leave_after_other_meets_total_limit",
+    "meaning": "true means the total of other unpaid parental leave periods (disregarding any extension under section 76A) is no longer than 12 months, less the employee’s notional flexible period.",
+    "inputs": [
+      "total_other_unpaid_parental_leave_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "total_other_unpaid_parental_leave_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "notional flexible period is not modeled",
+      "section 76A extension is not modeled",
+      "definition of notional flexible period is not included"
+    ]
+  },
+  "formula": {
+    "var": "total_other_unpaid_parental_leave_period"
+  },
+  "evidence_span": {
+    "start": 2615,
+    "end": 2936,
+    "sha256": "467f1b3ebe3d4a77872e1d7b7e641bf0917727b712ec7642242aa3d72df50ce0"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

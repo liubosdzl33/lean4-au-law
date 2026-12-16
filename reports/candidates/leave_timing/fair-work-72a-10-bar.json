@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:38:02.383229+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "72A",
+  "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave",
+  "extractor_version": 5,
+  "provision_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+  "focus": "10",
+  "focus_span": {
+    "start": 3568,
+    "end": 3954,
+    "sha256": "a43d3de77f4092107443efbb037dae7fdf50e3b5d7700ba52cc22bea8d5a4196"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assess the multiple-child bar. Use line L1 for the prohibition and lines L3 to L5 for its conditions.",
+  "usage": {
+    "elapsed_ms": 2448.88,
+    "prompt_tokens": 413,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 241,
+    "load_duration_ns": 132782263
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2440.88,
+        "prompt_tokens": 387,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 232,
+        "load_duration_ns": 132281417
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['leave_taken_for_other_child']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2448.88,
+        "prompt_tokens": 413,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 241,
+        "load_duration_ns": 132782263
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "multiple_child_bar",
+    "meaning": "true means the employee is not entitled to take flexible unpaid parental leave in relation to a child",
+    "inputs": [
+      "child_and_another_child",
+      "same_multiple_birth",
+      "same_placement_day",
+      "leave_taken_for_other_child"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "child_and_another_child",
+          "value": true
+        },
+        {
+          "input": "same_multiple_birth",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "child_and_another_child",
+          "value": true
+        },
+        {
+          "input": "same_placement_day",
+          "value": true
+        },
+        {
+          "input": "leave_taken_for_other_child",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the interaction with section 71",
+      "does not model the full context of 'another child' and its relationship to the child in question"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "child_and_another_child"
+          },
+          {
+            "var": "same_multiple_birth"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "child_and_another_child"
+          },
+          {
+            "var": "same_placement_day"
+          },
+          {
+            "var": "leave_taken_for_other_child"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3568,
+    "end": 3666,
+    "sha256": "8a7b19b31346ed585d0c6dd7eab92ad78567bd264d85310638e96d1ed9d89e34"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

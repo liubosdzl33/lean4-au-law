@@ -2374,6 +2374,230 @@
               "sha256": "f05f33ecb6dd79d0c75bb0372140db6ffbd5cacc2832709fbfb230c223be6a1a"
             }
           }
+        },
+        "71": {
+          "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+          "text_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+          "passages": {
+            "71": {
+              "start": 0,
+              "end": 2817,
+              "sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87"
+            },
+            "71(1)": {
+              "start": 51,
+              "end": 181,
+              "sha256": "246c5bb3fcbceaf7cf3434b3d9a1860a00831142b18781eea63d524b1a0425ff"
+            },
+            "71(2)": {
+              "start": 182,
+              "end": 805,
+              "sha256": "53f294676a4300e629a1d55bc93f6d15c68622d58b49a549f66d1ecf2ae00045"
+            },
+            "71(3)": {
+              "start": 806,
+              "end": 1927,
+              "sha256": "4530834a8c2533e82f0c4818d5bd95baa6195dd405f2377dbcd11171fa663752"
+            },
+            "71(4)": {
+              "start": 1928,
+              "end": 2165,
+              "sha256": "712a5877515ff19063b4f55a30c8cd111ab1519031148c77d5c17700758cbe9c"
+            },
+            "71(5)": {
+              "start": 2166,
+              "end": 2351,
+              "sha256": "2d9ed5cee37728604289121066457670dbb4a764c8f5e90a85fa9d5d0e59fe47"
+            },
+            "71(6)": {
+              "start": 2352,
+              "end": 2817,
+              "sha256": "970b43175488ca069579b8e9cff170a16a7a4b86bc94ed036d8cd49c279e61ce"
+            }
+          }
+        },
+        "72A": {
+          "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+          "text_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+          "passages": {
+            "72A": {
+              "start": 0,
+              "end": 4369,
+              "sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5"
+            },
+            "72A(1)": {
+              "start": 111,
+              "end": 879,
+              "sha256": "736ccd5990cda7fac3a13dca0f2bf524ed22bd4410ced10e2dcee05dbbe6182a"
+            },
+            "72A(2)": {
+              "start": 880,
+              "end": 1079,
+              "sha256": "33cc3af76d8ecc450cbec635a861ec8e62865cfa703accc07619fd96ce722dd9"
+            },
+            "72A(2A)": {
+              "start": 1080,
+              "end": 1738,
+              "sha256": "aa5f810b4e6e6865dd1d3923112670fa8777ccbbffc53d6c30eb686e2a970da2"
+            },
+            "72A(2B)": {
+              "start": 1739,
+              "end": 1882,
+              "sha256": "5e6c4bdb98afa04960989c86a9112cde5213c14dad2f09a684afceaa40c676a9"
+            },
+            "72A(2C)": {
+              "start": 1883,
+              "end": 2196,
+              "sha256": "735795d4ac051216598f7b9b02e4a915daee78d835178dabaeaaa82f6f071ed3"
+            },
+            "72A(3)": {
+              "start": 2197,
+              "end": 2426,
+              "sha256": "4ceb8c321ebf94fc965ce717b5599ff605411e634de45eafed1c18964af03370"
+            },
+            "72A(4)": {
+              "start": 2427,
+              "end": 2614,
+              "sha256": "31091fe8d4911bcd26a880dc102f88dcdcc026da5472d74274061ec463b5ee16"
+            },
+            "72A(5)": {
+              "start": 2615,
+              "end": 2972,
+              "sha256": "db6ec39c2e80f2f66baf40a6ac8628749487f200bb577e21f0668f74fa037a21"
+            },
+            "72A(6)": {
+              "start": 2973,
+              "end": 3363,
+              "sha256": "b175f7a0847011c1da696542f1379051547e9e1033cf95f81445cf7d826d8099"
+            },
+            "72A(7)": {
+              "start": 3364,
+              "end": 3567,
+              "sha256": "2e12a522e234e455a29ec3fed74a30661481239f4aceebb948c3747eca739d78"
+            },
+            "72A(10)": {
+              "start": 3568,
+              "end": 3953,
+              "sha256": "231a8692ee253c326bc055d9226fb95387e49154bb568c6f3caf6e611e92b406"
+            },
+            "72A(11)": {
+              "start": 3954,
+              "end": 4211,
+              "sha256": "672679b528ff979af5fa3a9a6b6e60f6a41ce50a0ea9b0a41f3da17a180eaeeb"
+            },
+            "72A(12)": {
+              "start": 4212,
+              "end": 4369,
+              "sha256": "bb3ed3b172c39a26ad0130397fc1bcfff04e9adbcd751f2f1fd9d54b5853df0a"
+            }
+          }
+        },
+        "73": {
+          "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+          "text_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+          "passages": {
+            "73": {
+              "start": 0,
+              "end": 3104,
+              "sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9"
+            },
+            "73(1)": {
+              "start": 158,
+              "end": 1023,
+              "sha256": "d0a4e4f88346a36804a5514d69c012f27458f5bf42ac9161d79a592cd65c68ca"
+            },
+            "73(2)": {
+              "start": 1024,
+              "end": 2263,
+              "sha256": "4596388d97aa3393cb6589922903d29b056d003fd17bc0a74be8aca74dd9bacd"
+            },
+            "73(3)": {
+              "start": 2264,
+              "end": 2630,
+              "sha256": "3f290880a52bb50d0a21d51572f2bb16e6dce5c1f14e1c8edf64bb09fadd0a22"
+            },
+            "73(4)": {
+              "start": 2631,
+              "end": 3009,
+              "sha256": "17948cd6eb452b58ddde26885b8da8f6cc7143986fe9e0ce46362ef85b2e6a75"
+            },
+            "73(5)": {
+              "start": 3010,
+              "end": 3104,
+              "sha256": "d8637888a0400218936d8d6d1ae4eadaf155acf7d6d5c98bade5c9f6bb8827cd"
+            }
+          }
+        },
+        "74": {
+          "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+          "text_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+          "passages": {
+            "74": {
+              "start": 0,
+              "end": 4576,
+              "sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9"
+            },
+            "74(1)": {
+              "start": 87,
+              "end": 289,
+              "sha256": "4074ba4ffe4ad7e7f51585610e70f60ba5fbab82b0618305c296191e982300a4"
+            },
+            "74(2)": {
+              "start": 290,
+              "end": 778,
+              "sha256": "c15571e04d3d680e148c416d4f880b35bcdd3a2ce7d46de329839c0522c79e5d"
+            },
+            "74(2A)": {
+              "start": 779,
+              "end": 957,
+              "sha256": "005ceff0e93bab22375f52cd37a551ff8e1bed4cd20b2656b058155690eddcee"
+            },
+            "74(3)": {
+              "start": 958,
+              "end": 1136,
+              "sha256": "843b8f0d22b18f3de4c670a98c59b4d4b8b1bbd970a48b22a6a8f5a2640a00af"
+            },
+            "74(3C)": {
+              "start": 1137,
+              "end": 1378,
+              "sha256": "73ecc73af829aa269e0b116a401c9af24185944b764e32e7840868a9dfce5265"
+            },
+            "74(3D)": {
+              "start": 1379,
+              "end": 1841,
+              "sha256": "a3e1df714074debbb2f33d7a32ee52be6ce9c0bb47da5b949a254f2633cb4f32"
+            },
+            "74(4)": {
+              "start": 1842,
+              "end": 2379,
+              "sha256": "92f10daa471ede3b82c1d025954f87745f69b3df62a7b6affa2a74642488c2c9"
+            },
+            "74(4B)": {
+              "start": 2380,
+              "end": 3075,
+              "sha256": "9bb0911bab7dd96cf79142ca1f104202fa3711838f79ab61ef3a9a806123acad"
+            },
+            "74(4C)": {
+              "start": 3076,
+              "end": 3271,
+              "sha256": "7de7fb11e3e92e2198e05b9b9ea791fec76a5344eb4fec86e25e93af6a9d3200"
+            },
+            "74(5)": {
+              "start": 3272,
+              "end": 3967,
+              "sha256": "582c160e7e7b78dd15d10be9f4fcc8dbe637e4d13a9f354aef76ac9926b714b5"
+            },
+            "74(6)": {
+              "start": 3968,
+              "end": 4300,
+              "sha256": "1b37620009020d1dc4efc5c14a95e488260fd56efce28bba4b22a371d3b6bfcf"
+            },
+            "74(7)": {
+              "start": 4301,
+              "end": 4576,
+              "sha256": "929c99d1e0535234eac7c7ee90547ab6c20dcd8f5f635302403ec1a3d83c1dc8"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -2615,6 +2839,153 @@
         ],
         "fair_work_s67_placement_travel_eligible": [
           "67(6)"
+        ],
+        "fair_work_s71_scope": [
+          "71(1)"
+        ],
+        "fair_work_s71_continuous_period": [
+          "71(2)"
+        ],
+        "fair_work_s71_prebirth_weeks": [
+          "71(3)"
+        ],
+        "fair_work_s71_window_months": [
+          "71(3)"
+        ],
+        "fair_work_s71_ordinary_months": [
+          "71(6)"
+        ],
+        "fair_work_s71_pregnant_birth_start": [
+          "71(3)"
+        ],
+        "fair_work_s71_pregnant_birth_timing": [
+          "71(3)"
+        ],
+        "fair_work_s71_other_birth_timing": [
+          "71(4)"
+        ],
+        "fair_work_s71_adoption_timing": [
+          "71(5)"
+        ],
+        "fair_work_s71_duration_limit": [
+          "71(6)"
+        ],
+        "fair_work_s72a_default_flexible_days": [
+          "72A(1)"
+        ],
+        "fair_work_s72a_postbirth_or_placement": [
+          "72A(1)"
+        ],
+        "fair_work_s72a_prebirth_weeks": [
+          "72A(2A)"
+        ],
+        "fair_work_s72a_prebirth_route": [
+          "72A(2A)"
+        ],
+        "fair_work_s72a_flexible_form": [
+          "72A(3)"
+        ],
+        "fair_work_s72a_other_leave_allowed": [
+          "72A(4)"
+        ],
+        "fair_work_s72a_after_other_leave": [
+          "72A(5)"
+        ],
+        "fair_work_s72a_notional_weekday_assumptions": [
+          "72A(7)"
+        ],
+        "fair_work_s72a_multiple_child_bar": [
+          "72A(10)"
+        ],
+        "fair_work_s72a_exception_to_71": [
+          "72A(11)"
+        ],
+        "fair_work_s72a_cannot_split_71": [
+          "72A(12)"
+        ],
+        "fair_work_s73_certificate_request": [
+          "73(1)"
+        ],
+        "fair_work_s73_certificate_days": [
+          "73(2)"
+        ],
+        "fair_work_s73_inadvisable_certificate": [
+          "73(1)"
+        ],
+        "fair_work_s73_require_leave": [
+          "73(2)"
+        ],
+        "fair_work_s73_fit_inadvisable_route": [
+          "73(2)"
+        ],
+        "fair_work_s73_end_limit": [
+          "73(3)"
+        ],
+        "fair_work_s73_exception_to_71": [
+          "73(4)"
+        ],
+        "fair_work_s73_notice_exemption": [
+          "73(5)"
+        ],
+        "fair_work_s74_notice_weeks": [
+          "74(2)"
+        ],
+        "fair_work_s74_confirmation_weeks": [
+          "74(4)"
+        ],
+        "fair_work_s74_flexible_notice_weeks": [
+          "74(4B)"
+        ],
+        "fair_work_s74_written_notice": [
+          "74(1)"
+        ],
+        "fair_work_s74_notice_fallback": [
+          "74(2)"
+        ],
+        "fair_work_s74_later_flexible_notice": [
+          "74(2A)"
+        ],
+        "fair_work_s74_ordinary_dates": [
+          "74(3)"
+        ],
+        "fair_work_s74_flexible_total": [
+          "74(3C)"
+        ],
+        "fair_work_s74_reduce_days": [
+          "74(3D)"
+        ],
+        "fair_work_s74_increase_days": [
+          "74(3D)"
+        ],
+        "fair_work_s74_confirm_dates": [
+          "74(4)"
+        ],
+        "fair_work_s74_flexible_day_notice": [
+          "74(4B)"
+        ],
+        "fair_work_s74_change_flexible_day": [
+          "74(4C)"
+        ],
+        "fair_work_s74_birth_evidence": [
+          "74(5)"
+        ],
+        "fair_work_s74_adoption_evidence": [
+          "74(5)"
+        ],
+        "fair_work_s74_evidence_duty": [
+          "74(5)"
+        ],
+        "fair_work_s74_medical_certificate": [
+          "74(6)"
+        ],
+        "fair_work_s74_compliance_required": [
+          "74(7)"
+        ],
+        "fair_work_s72a_remaining_entitlement": [
+          "72A(2C)"
+        ],
+        "fair_work_s72a_notional_period": [
+          "72A(6)"
         ]
       }
     }

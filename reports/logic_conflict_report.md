@@ -1,24 +1,31 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the Fair Work sections 62–70 review
+**Prepared:** 16 December 2026, after the Fair Work sections 62–74 review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,282 source-reviewed
-Commonwealth rule records across 338 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,331 source-reviewed
+Commonwealth rule records across 342 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,189 Boolean truth tables. Lean's kernel checks 1,188
-exhaustive tables over 71,826 rows. The 15-input Migration Act section 46
+The generator checks 1,229 Boolean truth tables. Lean's kernel checks 1,228
+exhaustive tables over 72,040 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 13,517 public theorem declarations were audited.
-Together the tables cover 104,594 assignments. Each table has at least one
+The build passed and 13,895 public theorem declarations were audited.
+Together the tables cover 104,808 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+Sections 71, 72A, 73 and 74 check selected timing and notice conditions.
+The composed tests cover date boundaries, flexible-day reductions, the
+certificate deadline and notice alternatives. No conflict was found in
+the tested combinations. Calendar comparisons and contextual findings are
+supplied by the caller. The [draft comparisons](leave_timing_candidate_comparisons.json)
+show several incorrect combinations in the local proposals.
+
 Sections 66–70 check selected parental-leave conditions. Boundary tests
 cover the service threshold, age and cohabitation limits, placement date
 and transfer. The ordinary leave screens require care even when the service

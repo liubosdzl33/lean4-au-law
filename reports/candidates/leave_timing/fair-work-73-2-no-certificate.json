@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:38:05.593123+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "73",
+  "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth",
+  "extractor_version": 5,
+  "provision_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+  "focus": "2",
+  "focus_span": {
+    "start": 1024,
+    "end": 2264,
+    "sha256": "3fc02d6907b664abbd5049bfaa30573434c6e666b1347314b204d29230103202"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assess only the no-certificate-within-seven-days route in line L2, assuming subsection 1 applies.",
+  "usage": {
+    "elapsed_ms": 2049.37,
+    "prompt_tokens": 585,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 180,
+    "load_duration_ns": 134754171
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2049.37,
+        "prompt_tokens": 585,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 134754171
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "no_certificate_within_seven_days",
+    "meaning": "true means the employee does not give the employer the requested certificate within 7 days after the request",
+    "inputs": [
+      "certificate_given",
+      "days_passed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "certificate_given",
+          "value": false
+        },
+        {
+          "input": "days_passed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the interaction between subsections 1 and 2",
+      "does not model the conditions in subsection 1 that may affect the applicability of subsection 2",
+      "does not model the timing of the request or the exact period of 7 days"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "certificate_given"
+        }
+      },
+      {
+        "var": "days_passed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1200,
+    "end": 1305,
+    "sha256": "f2d00a29fb811aff3c981ae82b188c9ab3c437cabc846f30d8a66953c8f261e1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

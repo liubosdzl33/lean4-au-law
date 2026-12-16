@@ -1,0 +1,22 @@
+{
+  "updated_at_utc": "2026-12-16T07:38:05.606076+00:00",
+  "jobs_sha256": "e4920a0d8dc57ea7013f18b3889089a2b0464a7582fb1b9d8c7a1be77d7479ee",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-71-3-start",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "085026968efeed78b43d8ad5e15871671706e14c00ff198a3e18d8768fc33934"
+    },
+    {
+      "name": "fair-work-72a-10-bar",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ecb4cfcf39fb96412998bd6fec06a7e819e343b4364e9c4c9732ce8f5fdb8495"
+    },
+    {
+      "name": "fair-work-73-2-no-certificate",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7519f3784e91816c36038d0b0c54a451b4eb5094e1d09c585228851d6a18ddee"
+    }
+  ]
+}

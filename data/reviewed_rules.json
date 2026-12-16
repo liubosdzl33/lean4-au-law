@@ -58815,6 +58815,1146 @@
       "excerpt_sha256": "5eb63ba57173e7a0361beef75d02402f1f49676d4fc4af234d966fe9ca9f5078",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision A — General / section 67 General rule—employee must have completed at least 12 months of service / subsection (6)"
+    },
+    {
+      "id": "fair_work_s71_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 71 applies to an employee intending to take unpaid parental leave.",
+      "boolean_inputs": [
+        "intends_unpaid_parental_leave"
+      ],
+      "formula": {
+        "var": "intends_unpaid_parental_leave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s71_continuous_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The default is one continuous period. Other provisions identified in the notes can affect this rule.",
+      "boolean_inputs": [
+        "single_continuous_period"
+      ],
+      "formula": {
+        "var": "single_continuous_period"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s71_prebirth_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary pre-birth start route permits up to six weeks before expected birth.",
+      "unit": "weeks",
+      "value": 6,
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s71_window_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The birth window starts on birth and lasts 24 months. Subsections 4 and 5 use corresponding birth and placement windows.",
+      "unit": "months",
+      "value": 24,
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s71_ordinary_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary period is limited to 12 months less the notional flexible period, subject to other provisions.",
+      "unit": "months",
+      "value": 12,
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (6)"
+    },
+    {
+      "id": "fair_work_s71_pregnant_birth_start",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For birth-related leave of the pregnant employee or person giving birth, the three start routes are alternatives. The end must be in the birth window.",
+      "boolean_inputs": [
+        "within_six_weeks_before_expected",
+        "earlier_with_agreement",
+        "during_birth_window"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "within_six_weeks_before_expected"
+          },
+          {
+            "var": "earlier_with_agreement"
+          },
+          {
+            "var": "during_birth_window"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s71_pregnant_birth_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsection 3 leave, a permitted start and an end during the birth window are required.",
+      "boolean_inputs": [
+        "start_permitted",
+        "end_in_birth_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "start_permitted"
+          },
+          {
+            "var": "end_in_birth_window"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s71_other_birth_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other birth-related leave must start and end during the 24-month period starting on birth.",
+      "boolean_inputs": [
+        "start_in_birth_window",
+        "end_in_birth_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "start_in_birth_window"
+          },
+          {
+            "var": "end_in_birth_window"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s71_adoption_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Adoption-related leave must start and end during the 24-month period starting on placement.",
+      "boolean_inputs": [
+        "start_in_placement_window",
+        "end_in_placement_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "start_in_placement_window"
+          },
+          {
+            "var": "end_in_placement_window"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s71_duration_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The period must be no longer than 12 months less the notional flexible period. Calendar comparison is supplied by the caller.",
+      "boolean_inputs": [
+        "period_plus_notional_at_most_12_months"
+      ],
+      "formula": {
+        "var": "period_plus_notional_at_most_12_months"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "71",
+      "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 71 The period of leave / subsection (6)"
+    },
+    {
+      "id": "fair_work_s72a_default_flexible_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The default maximum is 100 days or a higher number prescribed by regulations.",
+      "unit": "days",
+      "value": 100,
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s72a_postbirth_or_placement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Flexible leave under subsection 1 is available during the birth or placement window if the section requirements are satisfied. The separate cap applies.",
+      "boolean_inputs": [
+        "during_24_month_window",
+        "requirements_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "during_24_month_window"
+          },
+          {
+            "var": "requirements_satisfied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s72a_prebirth_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A pregnant employee may take flexible leave during the period starting six weeks before expected birth if the section requirements are satisfied.",
+      "unit": "weeks",
+      "value": 6,
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (2A)"
+    },
+    {
+      "id": "fair_work_s72a_prebirth_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The pre-birth route requires pregnancy, the specified period and satisfaction of the section requirements.",
+      "boolean_inputs": [
+        "pregnant",
+        "in_period_starting_six_weeks_before_expected",
+        "requirements_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pregnant"
+          },
+          {
+            "var": "in_period_starting_six_weeks_before_expected"
+          },
+          {
+            "var": "requirements_satisfied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (2A)"
+    },
+    {
+      "id": "fair_work_s72a_flexible_form",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Flexible leave may be one continuous period or separate periods, each at least one day.",
+      "boolean_inputs": [
+        "one_continuous_period_one_or_more_days",
+        "separate_periods_each_one_or_more_days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "one_continuous_period_one_or_more_days"
+          },
+          {
+            "var": "separate_periods_each_one_or_more_days"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s72a_other_leave_allowed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Taking or not taking other Division leave does not itself bar flexible leave. Subsection 5 limits leave after other leave.",
+      "boolean_inputs": [
+        "otherwise_eligible"
+      ],
+      "formula": {
+        "var": "otherwise_eligible"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s72a_after_other_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After other Division leave, total prior periods disregarding section 76A extensions must be at most 12 months less the notional flexible period.",
+      "boolean_inputs": [
+        "other_periods_disregarding_76a_plus_notional_at_most_12_months"
+      ],
+      "formula": {
+        "var": "other_periods_disregarding_76a_plus_notional_at_most_12_months"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s72a_notional_weekday_assumptions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notional continuous period uses notified flexible days subject to agreement, assuming every weekday is worked and no public holidays.",
+      "boolean_inputs": [
+        "assume_weekdays_worked",
+        "assume_no_public_holidays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assume_weekdays_worked"
+          },
+          {
+            "var": "assume_no_public_holidays"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (7)"
+    },
+    {
+      "id": "fair_work_s72a_multiple_child_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The bar applies for another child of the same multiple birth, or adoption placements with the same placement day, when flexible leave is taken for the other child.",
+      "boolean_inputs": [
+        "same_multiple_birth_or_same_placement_day",
+        "takes_flexible_leave_for_other_child"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "same_multiple_birth_or_same_placement_day"
+          },
+          {
+            "var": "takes_flexible_leave_for_other_child"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (10)"
+    },
+    {
+      "id": "fair_work_s72a_exception_to_71",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Flexible leave is an exception to section 71 continuous-period and start rules, subject to subsection 12.",
+      "boolean_inputs": [
+        "flexible_unpaid_parental_leave"
+      ],
+      "formula": {
+        "var": "flexible_unpaid_parental_leave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (11)"
+    },
+    {
+      "id": "fair_work_s72a_cannot_split_71",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Flexible leave cannot be used to break up a section 71 period.",
+      "boolean_inputs": [
+        "uses_flexible_leave_to_break_section_71_period"
+      ],
+      "formula": {
+        "var": "uses_flexible_leave_to_break_section_71_period"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (12)"
+    },
+    {
+      "id": "fair_work_s73_certificate_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employer may request a certificate in these circumstances regardless of compliance with section 74.",
+      "boolean_inputs": [
+        "pregnant",
+        "entitled_unpaid_parental",
+        "continues_working_in_six_week_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pregnant"
+          },
+          {
+            "var": "entitled_unpaid_parental"
+          },
+          {
+            "var": "continues_working_in_six_week_period"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "73",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth / subsection (1)"
+    },
+    {
+      "id": "fair_work_s73_certificate_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The employee has seven days after the request for the certificate routes.",
+      "unit": "days",
+      "value": 7,
+      "source_key": "fair-work-act-2009",
+      "provision": "73",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth / subsection (2)"
+    },
+    {
+      "id": "fair_work_s73_inadvisable_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If fit for work, the certificate addresses whether continuing in the present position is inadvisable for the stated period due to pregnancy risks or position hazards.",
+      "boolean_inputs": [
+        "fit_for_work",
+        "inadvisable_present_position",
+        "pregnancy_risk_or_position_hazard"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fit_for_work"
+          },
+          {
+            "var": "inadvisable_present_position"
+          },
+          {
+            "var": "pregnancy_risk_or_position_hazard"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "73",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth / subsection (1)"
+    },
+    {
+      "id": "fair_work_s73_require_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within subsection 1 scope, the employer may require non-flexible leave as soon as practicable on any of the three routes.",
+      "boolean_inputs": [
+        "request_within_scope",
+        "no_certificate_within_7_days",
+        "timely_unfit_certificate",
+        "timely_fit_inadvisable_certificate",
+        "section_74_not_complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "request_within_scope"
+          },
+          {
+            "or": [
+              {
+                "var": "no_certificate_within_7_days"
+              },
+              {
+                "var": "timely_unfit_certificate"
+              },
+              {
+                "and": [
+                  {
+                    "var": "timely_fit_inadvisable_certificate"
+                  },
+                  {
+                    "var": "section_74_not_complied"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "73",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth / subsection (2)"
+    },
+    {
+      "id": "fair_work_s73_fit_inadvisable_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The fit but inadvisable certificate route also requires noncompliance with section 74.",
+      "boolean_inputs": [
+        "timely_fit_inadvisable_certificate",
+        "section_74_not_complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "timely_fit_inadvisable_certificate"
+          },
+          {
+            "var": "section_74_not_complied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "73",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth / subsection (2)"
+    },
+    {
+      "id": "fair_work_s73_end_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The leave must end by the earlier of the end of pregnancy and the start of any notified birth-connected leave.",
+      "boolean_inputs": [
+        "ends_by_end_of_pregnancy",
+        "no_notified_connected_leave_or_ends_by_its_start"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ends_by_end_of_pregnancy"
+          },
+          {
+            "var": "no_notified_connected_leave_or_ends_by_its_start"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "73",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth / subsection (3)"
+    },
+    {
+      "id": "fair_work_s73_exception_to_71",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Required leave is an exception to section 71 continuity and start rules and counts against section 70 leave.",
+      "boolean_inputs": [
+        "leave_required_under_73"
+      ],
+      "formula": {
+        "var": "leave_required_under_73"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "73",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth / subsection (4)"
+    },
+    {
+      "id": "fair_work_s73_notice_exemption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 74 compliance is not required for the period of leave required under section 73.",
+      "boolean_inputs": [
+        "leave_required_under_73"
+      ],
+      "formula": {
+        "var": "leave_required_under_73"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "73",
+      "provision_key": "v3:f9d916c24aca1cd27fa504414c43817df2072817f4663fd20915a1f36f249b0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e04e01daf7c4d83fb71da284d5d25f708111d8e55787aa87eb5f343fa0dd68a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 73 Pregnant employee may be required to take unpaid parental leave within 6 weeks before the birth / subsection (5)"
+    },
+    {
+      "id": "fair_work_s74_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary initial notice deadline is at least ten weeks before starting any leave covered by the notice.",
+      "unit": "weeks",
+      "value": 10,
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (2)"
+    },
+    {
+      "id": "fair_work_s74_confirmation_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Confirmation or changes to section 71 dates are due at least four weeks before the intended start unless impracticable.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (4)"
+    },
+    {
+      "id": "fair_work_s74_flexible_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Written notice of an individual flexible day is due at least four weeks before that day if practicable.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (4B)"
+    },
+    {
+      "id": "fair_work_s74_written_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Written notice is required for section 71 leave, flexible leave or both.",
+      "boolean_inputs": [
+        "written_notice",
+        "leave_under_71_or_flexible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_notice"
+          },
+          {
+            "var": "leave_under_71_or_flexible"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (1)"
+    },
+    {
+      "id": "fair_work_s74_notice_fallback",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The fallback applies only where ten weeks is impracticable and either the first period is section 71 leave or some leave starts before birth or expected birth. Notice can be after starting.",
+      "boolean_inputs": [
+        "ten_weeks_not_practicable",
+        "first_period_section_71",
+        "any_starts_before_birth_or_expected",
+        "as_soon_as_practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ten_weeks_not_practicable"
+          },
+          {
+            "or": [
+              {
+                "var": "first_period_section_71"
+              },
+              {
+                "var": "any_starts_before_birth_or_expected"
+              }
+            ]
+          },
+          {
+            "var": "as_soon_as_practicable"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (2)"
+    },
+    {
+      "id": "fair_work_s74_later_flexible_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the first or only period is flexible leave, later notice is permitted with employer agreement.",
+      "boolean_inputs": [
+        "first_period_flexible",
+        "employer_agrees",
+        "later_notice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "first_period_flexible"
+          },
+          {
+            "var": "employer_agrees"
+          },
+          {
+            "var": "later_notice"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (2A)"
+    },
+    {
+      "id": "fair_work_s74_ordinary_dates",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice covering section 71 leave must specify its intended start and end dates.",
+      "boolean_inputs": [
+        "section_71_leave_included",
+        "specifies_intended_start_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_71_leave_included"
+          },
+          {
+            "var": "specifies_intended_start_end"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (3)"
+    },
+    {
+      "id": "fair_work_s74_flexible_total",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A notice covering flexible leave must specify total intended flexible days for the child.",
+      "boolean_inputs": [
+        "flexible_leave_included",
+        "specifies_total_flexible_days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "flexible_leave_included"
+          },
+          {
+            "var": "specifies_total_flexible_days"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (3C)"
+    },
+    {
+      "id": "fair_work_s74_reduce_days",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "With employer agreement the employee may reduce the notified flexible days, including to zero.",
+      "boolean_inputs": [
+        "employer_agrees",
+        "reduces_or_zero"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_agrees"
+          },
+          {
+            "var": "reduces_or_zero"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (3D)"
+    },
+    {
+      "id": "fair_work_s74_increase_days",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreed increase cannot exceed 100 days or a higher number prescribed under 72A(1).",
+      "boolean_inputs": [
+        "employer_agrees",
+        "increases_days",
+        "within_prescribed_cap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_agrees"
+          },
+          {
+            "var": "increases_days"
+          },
+          {
+            "var": "within_prescribed_cap"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (3D)"
+    },
+    {
+      "id": "fair_work_s74_confirm_dates",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Confirm intended dates or advise changes at least four weeks before intended start unless not practicable.",
+      "boolean_inputs": [
+        "section_71_leave_included",
+        "confirmation_or_changes_timely_or_impracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_71_leave_included"
+          },
+          {
+            "var": "confirmation_or_changes_timely_or_impracticable"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (4)"
+    },
+    {
+      "id": "fair_work_s74_flexible_day_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each flexible day needs written notice four weeks before, or as soon as practicable if that is not practicable.",
+      "boolean_inputs": [
+        "written_notice",
+        "four_weeks_before_day",
+        "not_practicable",
+        "as_soon_as_practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_notice"
+          },
+          {
+            "or": [
+              {
+                "var": "four_weeks_before_day"
+              },
+              {
+                "and": [
+                  {
+                    "var": "not_practicable"
+                  },
+                  {
+                    "var": "as_soon_as_practicable"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (4B)"
+    },
+    {
+      "id": "fair_work_s74_change_flexible_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employee may change a notified flexible day with employer agreement.",
+      "boolean_inputs": [
+        "employer_agrees"
+      ],
+      "formula": {
+        "var": "employer_agrees"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (4C)"
+    },
+    {
+      "id": "fair_work_s74_birth_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When required for birth-related leave, evidence must satisfy a reasonable person of the date and, if relevant, the stillbirth provision.",
+      "boolean_inputs": [
+        "date_of_birth_or_expected",
+        "stillbirth_evidence_if_relevant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "date_of_birth_or_expected"
+          },
+          {
+            "var": "stillbirth_evidence_if_relevant"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (5)"
+    },
+    {
+      "id": "fair_work_s74_adoption_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When required for adoption-related leave, evidence must satisfy a reasonable person of placement date and age under 16.",
+      "boolean_inputs": [
+        "date_of_placement_or_expected",
+        "child_under_16_at_placement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "date_of_placement_or_expected"
+          },
+          {
+            "var": "child_under_16_at_placement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (5)"
+    },
+    {
+      "id": "fair_work_s74_evidence_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After notice, failure to provide evidence satisfying a reasonable person when required fails the evidence duty.",
+      "boolean_inputs": [
+        "notice_given",
+        "employer_requires_evidence",
+        "evidence_satisfies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "employer_requires_evidence"
+          },
+          {
+            "not": {
+              "var": "evidence_satisfies"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (5)"
+    },
+    {
+      "id": "fair_work_s74_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer may require birth-related evidence under 5(a) to be a medical certificate.",
+      "boolean_inputs": [
+        "birth_related_evidence"
+      ],
+      "formula": {
+        "var": "birth_related_evidence"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (6)"
+    },
+    {
+      "id": "fair_work_s74_compliance_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Entitlement to ordinary or flexible leave requires compliance with section 74, subject to exceptions such as 73(5).",
+      "boolean_inputs": [
+        "section_71_or_flexible",
+        "complies_with_section"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_71_or_flexible"
+          },
+          {
+            "var": "complies_with_section"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "74",
+      "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+      "extractor_version": 5,
+      "excerpt_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements / subsection (7)"
+    },
+    {
+      "id": "fair_work_s72a_remaining_entitlement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection 1 amount is reduced by flexible days taken under subsection 2A for the same child. The remaining amount is computed in the composed model.",
+      "boolean_inputs": [
+        "postbirth_days_within_reduced_amount"
+      ],
+      "formula": {
+        "var": "postbirth_days_within_reduced_amount"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (2C)"
+    },
+    {
+      "id": "fair_work_s72a_notional_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notional period is the period for all notified flexible days taken continuously, subject to an agreed change under 74(3D).",
+      "boolean_inputs": [
+        "all_notified_days_in_one_continuous_period"
+      ],
+      "formula": {
+        "var": "all_notified_days_in_one_continuous_period"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "72A",
+      "provision_key": "v3:49686132c906d22998c2cb90c76c18ffdf7d25c6e10d83825ee4d09fb1587595",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc649e1f87c7bc6f3c168b8096b82183c09647eb400f6c8f3ba05bc9f53147a5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 72A Flexible unpaid parental leave / subsection (6)"
     }
   ]
 }

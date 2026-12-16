@@ -1,0 +1,482 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "74",
+  "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+  "provision_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "74": {
+      "start": 0,
+      "end": 4576,
+      "sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9"
+    },
+    "74(1)": {
+      "start": 87,
+      "end": 289,
+      "sha256": "4074ba4ffe4ad7e7f51585610e70f60ba5fbab82b0618305c296191e982300a4"
+    },
+    "74(2)": {
+      "start": 290,
+      "end": 778,
+      "sha256": "c15571e04d3d680e148c416d4f880b35bcdd3a2ce7d46de329839c0522c79e5d"
+    },
+    "74(2A)": {
+      "start": 779,
+      "end": 957,
+      "sha256": "005ceff0e93bab22375f52cd37a551ff8e1bed4cd20b2656b058155690eddcee"
+    },
+    "74(3)": {
+      "start": 958,
+      "end": 1136,
+      "sha256": "843b8f0d22b18f3de4c670a98c59b4d4b8b1bbd970a48b22a6a8f5a2640a00af"
+    },
+    "74(3C)": {
+      "start": 1137,
+      "end": 1378,
+      "sha256": "73ecc73af829aa269e0b116a401c9af24185944b764e32e7840868a9dfce5265"
+    },
+    "74(3D)": {
+      "start": 1379,
+      "end": 1841,
+      "sha256": "a3e1df714074debbb2f33d7a32ee52be6ce9c0bb47da5b949a254f2633cb4f32"
+    },
+    "74(4)": {
+      "start": 1842,
+      "end": 2379,
+      "sha256": "92f10daa471ede3b82c1d025954f87745f69b3df62a7b6affa2a74642488c2c9"
+    },
+    "74(4B)": {
+      "start": 2380,
+      "end": 3075,
+      "sha256": "9bb0911bab7dd96cf79142ca1f104202fa3711838f79ab61ef3a9a806123acad"
+    },
+    "74(4C)": {
+      "start": 3076,
+      "end": 3271,
+      "sha256": "7de7fb11e3e92e2198e05b9b9ea791fec76a5344eb4fec86e25e93af6a9d3200"
+    },
+    "74(5)": {
+      "start": 3272,
+      "end": 3967,
+      "sha256": "582c160e7e7b78dd15d10be9f4fcc8dbe637e4d13a9f354aef76ac9926b714b5"
+    },
+    "74(6)": {
+      "start": 3968,
+      "end": 4300,
+      "sha256": "1b37620009020d1dc4efc5c14a95e488260fd56efce28bba4b22a371d3b6bfcf"
+    },
+    "74(7)": {
+      "start": 4301,
+      "end": 4576,
+      "sha256": "929c99d1e0535234eac7c7ee90547ab6c20dcd8f5f635302403ec1a3d83c1dc8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s74_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 10,
+      "unit": "weeks",
+      "review_note": "The ordinary initial notice deadline is at least ten weeks before starting any leave covered by the notice.",
+      "passage_ids": [
+        "74(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_confirmation_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "4",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "Confirmation or changes to section 71 dates are due at least four weeks before the intended start unless impracticable.",
+      "passage_ids": [
+        "74(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_flexible_notice_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "4B",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "Written notice of an individual flexible day is due at least four weeks before that day if practicable.",
+      "passage_ids": [
+        "74(4B)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_written_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written_notice",
+        "leave_under_71_or_flexible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_notice"
+          },
+          {
+            "var": "leave_under_71_or_flexible"
+          }
+        ]
+      },
+      "review_note": "Written notice is required for section 71 leave, flexible leave or both.",
+      "passage_ids": [
+        "74(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_notice_fallback",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ten_weeks_not_practicable",
+        "first_period_section_71",
+        "any_starts_before_birth_or_expected",
+        "as_soon_as_practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ten_weeks_not_practicable"
+          },
+          {
+            "or": [
+              {
+                "var": "first_period_section_71"
+              },
+              {
+                "var": "any_starts_before_birth_or_expected"
+              }
+            ]
+          },
+          {
+            "var": "as_soon_as_practicable"
+          }
+        ]
+      },
+      "review_note": "The fallback applies only where ten weeks is impracticable and either the first period is section 71 leave or some leave starts before birth or expected birth. Notice can be after starting.",
+      "passage_ids": [
+        "74(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_later_flexible_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "first_period_flexible",
+        "employer_agrees",
+        "later_notice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "first_period_flexible"
+          },
+          {
+            "var": "employer_agrees"
+          },
+          {
+            "var": "later_notice"
+          }
+        ]
+      },
+      "review_note": "Where the first or only period is flexible leave, later notice is permitted with employer agreement.",
+      "passage_ids": [
+        "74(2A)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_ordinary_dates",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section_71_leave_included",
+        "specifies_intended_start_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_71_leave_included"
+          },
+          {
+            "var": "specifies_intended_start_end"
+          }
+        ]
+      },
+      "review_note": "A notice covering section 71 leave must specify its intended start and end dates.",
+      "passage_ids": [
+        "74(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_flexible_total",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3C",
+      "boolean_inputs": [
+        "flexible_leave_included",
+        "specifies_total_flexible_days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "flexible_leave_included"
+          },
+          {
+            "var": "specifies_total_flexible_days"
+          }
+        ]
+      },
+      "review_note": "A notice covering flexible leave must specify total intended flexible days for the child.",
+      "passage_ids": [
+        "74(3C)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_reduce_days",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3D",
+      "boolean_inputs": [
+        "employer_agrees",
+        "reduces_or_zero"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_agrees"
+          },
+          {
+            "var": "reduces_or_zero"
+          }
+        ]
+      },
+      "review_note": "With employer agreement the employee may reduce the notified flexible days, including to zero.",
+      "passage_ids": [
+        "74(3D)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_increase_days",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3D",
+      "boolean_inputs": [
+        "employer_agrees",
+        "increases_days",
+        "within_prescribed_cap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_agrees"
+          },
+          {
+            "var": "increases_days"
+          },
+          {
+            "var": "within_prescribed_cap"
+          }
+        ]
+      },
+      "review_note": "An agreed increase cannot exceed 100 days or a higher number prescribed under 72A(1).",
+      "passage_ids": [
+        "74(3D)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_confirm_dates",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "section_71_leave_included",
+        "confirmation_or_changes_timely_or_impracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_71_leave_included"
+          },
+          {
+            "var": "confirmation_or_changes_timely_or_impracticable"
+          }
+        ]
+      },
+      "review_note": "Confirm intended dates or advise changes at least four weeks before intended start unless not practicable.",
+      "passage_ids": [
+        "74(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_flexible_day_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4B",
+      "boolean_inputs": [
+        "written_notice",
+        "four_weeks_before_day",
+        "not_practicable",
+        "as_soon_as_practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written_notice"
+          },
+          {
+            "or": [
+              {
+                "var": "four_weeks_before_day"
+              },
+              {
+                "and": [
+                  {
+                    "var": "not_practicable"
+                  },
+                  {
+                    "var": "as_soon_as_practicable"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Each flexible day needs written notice four weeks before, or as soon as practicable if that is not practicable.",
+      "passage_ids": [
+        "74(4B)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_change_flexible_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4C",
+      "boolean_inputs": [
+        "employer_agrees"
+      ],
+      "formula": {
+        "var": "employer_agrees"
+      },
+      "review_note": "An employee may change a notified flexible day with employer agreement.",
+      "passage_ids": [
+        "74(4C)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_birth_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "date_of_birth_or_expected",
+        "stillbirth_evidence_if_relevant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "date_of_birth_or_expected"
+          },
+          {
+            "var": "stillbirth_evidence_if_relevant"
+          }
+        ]
+      },
+      "review_note": "When required for birth-related leave, evidence must satisfy a reasonable person of the date and, if relevant, the stillbirth provision.",
+      "passage_ids": [
+        "74(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_adoption_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "date_of_placement_or_expected",
+        "child_under_16_at_placement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "date_of_placement_or_expected"
+          },
+          {
+            "var": "child_under_16_at_placement"
+          }
+        ]
+      },
+      "review_note": "When required for adoption-related leave, evidence must satisfy a reasonable person of placement date and age under 16.",
+      "passage_ids": [
+        "74(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_evidence_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "notice_given",
+        "employer_requires_evidence",
+        "evidence_satisfies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "employer_requires_evidence"
+          },
+          {
+            "not": {
+              "var": "evidence_satisfies"
+            }
+          }
+        ]
+      },
+      "review_note": "After notice, failure to provide evidence satisfying a reasonable person when required fails the evidence duty.",
+      "passage_ids": [
+        "74(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "birth_related_evidence"
+      ],
+      "formula": {
+        "var": "birth_related_evidence"
+      },
+      "review_note": "The employer may require birth-related evidence under 5(a) to be a medical certificate.",
+      "passage_ids": [
+        "74(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s74_compliance_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "section_71_or_flexible",
+        "complies_with_section"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section_71_or_flexible"
+          },
+          {
+            "var": "complies_with_section"
+          }
+        ]
+      },
+      "review_note": "Entitlement to ordinary or flexible leave requires compliance with section 74, subject to exceptions such as 73(5).",
+      "passage_ids": [
+        "74(7)"
+      ]
+    }
+  ]
+}

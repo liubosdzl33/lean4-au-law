@@ -4,6 +4,14 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Leave timing increment — 16 December 2026
+
+Sections 71, 72A, 73 and 74 add 49 records. The ledger contains 1,331 records
+across 342 title-section pairs. The generator checks 1,229 Boolean tables
+over 104,808 assignments, including 72,040 rows in 1,228 Lean tables and
+32,768 Python rows. Eight saved drafts were compared in 26 cases.
+See [leave timing](FAIR_WORK_LEAVE_TIMING.md).
+
 ## Parental leave increment — 16 December 2026
 
 Sections 66–70 add 21 records across six sections. The ledger contains

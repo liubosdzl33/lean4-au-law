@@ -1,0 +1,222 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "71",
+  "provision_key": "v3:9e14d25c3088de66cb10575d156a728a432295b2de0fa530273c47a4b33f70ba",
+  "provision_sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "71": {
+      "start": 0,
+      "end": 2817,
+      "sha256": "7f738afa3a8e118cf4aa6bcea3aa2747623408961594ad006ed3978520683d87"
+    },
+    "71(1)": {
+      "start": 51,
+      "end": 181,
+      "sha256": "246c5bb3fcbceaf7cf3434b3d9a1860a00831142b18781eea63d524b1a0425ff"
+    },
+    "71(2)": {
+      "start": 182,
+      "end": 805,
+      "sha256": "53f294676a4300e629a1d55bc93f6d15c68622d58b49a549f66d1ecf2ae00045"
+    },
+    "71(3)": {
+      "start": 806,
+      "end": 1927,
+      "sha256": "4530834a8c2533e82f0c4818d5bd95baa6195dd405f2377dbcd11171fa663752"
+    },
+    "71(4)": {
+      "start": 1928,
+      "end": 2165,
+      "sha256": "712a5877515ff19063b4f55a30c8cd111ab1519031148c77d5c17700758cbe9c"
+    },
+    "71(5)": {
+      "start": 2166,
+      "end": 2351,
+      "sha256": "2d9ed5cee37728604289121066457670dbb4a764c8f5e90a85fa9d5d0e59fe47"
+    },
+    "71(6)": {
+      "start": 2352,
+      "end": 2817,
+      "sha256": "970b43175488ca069579b8e9cff170a16a7a4b86bc94ed036d8cd49c279e61ce"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s71_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "intends_unpaid_parental_leave"
+      ],
+      "formula": {
+        "var": "intends_unpaid_parental_leave"
+      },
+      "review_note": "Section 71 applies to an employee intending to take unpaid parental leave.",
+      "passage_ids": [
+        "71(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_continuous_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "single_continuous_period"
+      ],
+      "formula": {
+        "var": "single_continuous_period"
+      },
+      "review_note": "The default is one continuous period. Other provisions identified in the notes can affect this rule.",
+      "passage_ids": [
+        "71(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_prebirth_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 6,
+      "unit": "weeks",
+      "review_note": "The ordinary pre-birth start route permits up to six weeks before expected birth.",
+      "passage_ids": [
+        "71(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_window_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 24,
+      "unit": "months",
+      "review_note": "The birth window starts on birth and lasts 24 months. Subsections 4 and 5 use corresponding birth and placement windows.",
+      "passage_ids": [
+        "71(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_ordinary_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "6",
+      "value": 12,
+      "unit": "months",
+      "review_note": "The ordinary period is limited to 12 months less the notional flexible period, subject to other provisions.",
+      "passage_ids": [
+        "71(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_pregnant_birth_start",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "within_six_weeks_before_expected",
+        "earlier_with_agreement",
+        "during_birth_window"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "within_six_weeks_before_expected"
+          },
+          {
+            "var": "earlier_with_agreement"
+          },
+          {
+            "var": "during_birth_window"
+          }
+        ]
+      },
+      "review_note": "For birth-related leave of the pregnant employee or person giving birth, the three start routes are alternatives. The end must be in the birth window.",
+      "passage_ids": [
+        "71(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_pregnant_birth_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "start_permitted",
+        "end_in_birth_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "start_permitted"
+          },
+          {
+            "var": "end_in_birth_window"
+          }
+        ]
+      },
+      "review_note": "For subsection 3 leave, a permitted start and an end during the birth window are required.",
+      "passage_ids": [
+        "71(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_other_birth_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "start_in_birth_window",
+        "end_in_birth_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "start_in_birth_window"
+          },
+          {
+            "var": "end_in_birth_window"
+          }
+        ]
+      },
+      "review_note": "Other birth-related leave must start and end during the 24-month period starting on birth.",
+      "passage_ids": [
+        "71(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_adoption_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "start_in_placement_window",
+        "end_in_placement_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "start_in_placement_window"
+          },
+          {
+            "var": "end_in_placement_window"
+          }
+        ]
+      },
+      "review_note": "Adoption-related leave must start and end during the 24-month period starting on placement.",
+      "passage_ids": [
+        "71(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s71_duration_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "period_plus_notional_at_most_12_months"
+      ],
+      "formula": {
+        "var": "period_plus_notional_at_most_12_months"
+      },
+      "review_note": "The period must be no longer than 12 months less the notional flexible period. Calendar comparison is supplied by the caller.",
+      "passage_ids": [
+        "71(6)"
+      ]
+    }
+  ]
+}

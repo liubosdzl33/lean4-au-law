@@ -1,0 +1,439 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of ambiguous draft inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/leave_timing/fair-work-71-3-start.json",
+      "candidate_sha256": "085026968efeed78b43d8ad5e15871671706e14c00ff198a3e18d8768fc33934",
+      "reviewed_rules": {
+        "fair_work_s71_pregnant_birth_start": "7f80142cf4b4d3ebbe4547ebe469c427247a61dee69e142d0b20e478f0fbffb4"
+      },
+      "findings": "The draft does not test the six-week interval and negates agreement. It also omits the alternative birth window.",
+      "assumptions": "Pregnant or birth-giving employee with birth-related leave. Expected date is known. The candidate targets the pre-birth start route.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related": true,
+            "expected_date_of_birth": true,
+            "employer_and_employee_agree_earlier": false
+          },
+          "reviewed_inputs": {
+            "within_six_weeks_before_expected": false,
+            "earlier_with_agreement": false,
+            "during_birth_window": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related": true,
+            "expected_date_of_birth": true,
+            "employer_and_employee_agree_earlier": false
+          },
+          "reviewed_inputs": {
+            "within_six_weeks_before_expected": true,
+            "earlier_with_agreement": false,
+            "during_birth_window": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related": true,
+            "expected_date_of_birth": true,
+            "employer_and_employee_agree_earlier": true
+          },
+          "reviewed_inputs": {
+            "within_six_weeks_before_expected": false,
+            "earlier_with_agreement": true,
+            "during_birth_window": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related": true,
+            "expected_date_of_birth": true,
+            "employer_and_employee_agree_earlier": false
+          },
+          "reviewed_inputs": {
+            "within_six_weeks_before_expected": false,
+            "earlier_with_agreement": false,
+            "during_birth_window": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/leave_timing/fair-work-71-6.json",
+      "candidate_sha256": "675dc9a7ca1b23b388fb0a6911d783b727a75a9604f4b7d30dc61dc9b8985761",
+      "reviewed_rules": {
+        "fair_work_s71_duration_limit": "85e3809f45520bb2b2eef1cb9ac6f2bc20ea537b8945b65c5e79e053d9d42571"
+      },
+      "findings": "The draft uses a strict less-than test and does not express the combined duration comparison.",
+      "assumptions": "The draft duration input concerns the ordinary period alone. Subtraction is read as a separate processing step.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "leave_duration_less_than_12_months": false,
+            "notional_flexible_period_subtracted": true
+          },
+          "reviewed_inputs": {
+            "period_plus_notional_at_most_12_months": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "leave_duration_less_than_12_months": true,
+            "notional_flexible_period_subtracted": true
+          },
+          "reviewed_inputs": {
+            "period_plus_notional_at_most_12_months": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "leave_duration_less_than_12_months": true,
+            "notional_flexible_period_subtracted": true
+          },
+          "reviewed_inputs": {
+            "period_plus_notional_at_most_12_months": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/leave_timing/fair-work-72a-2c.json",
+      "candidate_sha256": "5150aaac17e6f9f37189ce954db204bb4e67f5c1a99b6c5ded4e09ee6aba31f8",
+      "reviewed_rules": {
+        "fair_work_s72a_remaining_entitlement": "301d6d2b8e18e50b65ba9a5916c03600041998234173c05cf7237c4bb55bac0f"
+      },
+      "findings": "Pre-birth days reduce the amount; they do not automatically eliminate the remaining entitlement.",
+      "assumptions": "The reference asks whether one proposed post-birth day fits the reduced amount. The candidate post-birth entitlement input is otherwise true.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "pre_birth_flexible_days_taken": false,
+            "post_birth_flexible_entitlement_exists": true
+          },
+          "reviewed_inputs": {
+            "postbirth_days_within_reduced_amount": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "pre_birth_flexible_days_taken": true,
+            "post_birth_flexible_entitlement_exists": true
+          },
+          "reviewed_inputs": {
+            "postbirth_days_within_reduced_amount": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "pre_birth_flexible_days_taken": true,
+            "post_birth_flexible_entitlement_exists": true
+          },
+          "reviewed_inputs": {
+            "postbirth_days_within_reduced_amount": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/leave_timing/fair-work-72a-5.json",
+      "candidate_sha256": "ae78820bc528cf7e3ee2a713dbed90c104e6ec71f1d84446d8685636569e8002",
+      "reviewed_rules": {
+        "fair_work_s72a_after_other_leave": "e5bdce1e5c2a6f3c5881240d7101efc5e7a0706b6768d05472f00214f64d6820"
+      },
+      "findings": "The single draft input does not specify the notional period or the exclusion of section 76A extensions.",
+      "assumptions": "The candidate input is read as an assessment of the other periods alone, before the notional period is included.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "total_other_unpaid_parental_leave_period": true
+          },
+          "reviewed_inputs": {
+            "other_periods_disregarding_76a_plus_notional_at_most_12_months": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "total_other_unpaid_parental_leave_period": true
+          },
+          "reviewed_inputs": {
+            "other_periods_disregarding_76a_plus_notional_at_most_12_months": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "total_other_unpaid_parental_leave_period": false
+          },
+          "reviewed_inputs": {
+            "other_periods_disregarding_76a_plus_notional_at_most_12_months": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/leave_timing/fair-work-72a-10-bar.json",
+      "candidate_sha256": "ecb4cfcf39fb96412998bd6fec06a7e819e343b4364e9c4c9732ce8f5fdb8495",
+      "reviewed_rules": {
+        "fair_work_s72a_multiple_child_bar": "55f056a3de4ddb1fd90ed7e7137626dcedca03f189ea06d8b58ef0b8165844ef"
+      },
+      "findings": "The draft treats a multiple birth as sufficient without flexible leave for the other child.",
+      "assumptions": "There are two children. Same placement day means both are placed with the employee for adoption on that day.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "child_and_another_child": true,
+            "same_multiple_birth": true,
+            "same_placement_day": false,
+            "leave_taken_for_other_child": false
+          },
+          "reviewed_inputs": {
+            "same_multiple_birth_or_same_placement_day": true,
+            "takes_flexible_leave_for_other_child": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "child_and_another_child": true,
+            "same_multiple_birth": true,
+            "same_placement_day": false,
+            "leave_taken_for_other_child": true
+          },
+          "reviewed_inputs": {
+            "same_multiple_birth_or_same_placement_day": true,
+            "takes_flexible_leave_for_other_child": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "child_and_another_child": true,
+            "same_multiple_birth": false,
+            "same_placement_day": true,
+            "leave_taken_for_other_child": false
+          },
+          "reviewed_inputs": {
+            "same_multiple_birth_or_same_placement_day": true,
+            "takes_flexible_leave_for_other_child": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "child_and_another_child": true,
+            "same_multiple_birth": false,
+            "same_placement_day": true,
+            "leave_taken_for_other_child": true
+          },
+          "reviewed_inputs": {
+            "same_multiple_birth_or_same_placement_day": true,
+            "takes_flexible_leave_for_other_child": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/leave_timing/fair-work-73-2-no-certificate.json",
+      "candidate_sha256": "7519f3784e91816c36038d0b0c54a451b4eb5094e1d09c585228851d6a18ddee",
+      "reviewed_rules": {
+        "fair_work_s73_require_leave": "28ac5a040fa0f98ff88f80fd96ac2a6b943fad0e0dc4e2d0a7f608b814f51d3b"
+      },
+      "findings": "The draft covers only the missing-certificate route, and does not explicitly compare elapsed days with seven.",
+      "assumptions": "The request is within subsection 1. days_passed means the seven-day response period expired. The other two certificate routes are absent.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "certificate_given": false,
+            "days_passed": false
+          },
+          "reviewed_inputs": {
+            "request_within_scope": true,
+            "no_certificate_within_7_days": false,
+            "timely_unfit_certificate": false,
+            "timely_fit_inadvisable_certificate": false,
+            "section_74_not_complied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "certificate_given": false,
+            "days_passed": true
+          },
+          "reviewed_inputs": {
+            "request_within_scope": true,
+            "no_certificate_within_7_days": true,
+            "timely_unfit_certificate": false,
+            "timely_fit_inadvisable_certificate": false,
+            "section_74_not_complied": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "certificate_given": true,
+            "days_passed": true
+          },
+          "reviewed_inputs": {
+            "request_within_scope": true,
+            "no_certificate_within_7_days": false,
+            "timely_unfit_certificate": false,
+            "timely_fit_inadvisable_certificate": false,
+            "section_74_not_complied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/leave_timing/fair-work-74-2.json",
+      "candidate_sha256": "a5daa53b526dab9d2b73bbc434440646895a034728d35374eba68472551cdcd5",
+      "reviewed_rules": {
+        "fair_work_s74_notice_fallback": "2a407adf5e41af948b5aa2a5aa954c71dba3195e8dfec796a9a7d9b479321885"
+      },
+      "findings": "The draft negates notice given and does not encode the required impracticability and as-soon-as-practicable findings.",
+      "assumptions": "The date and leave-type inputs are ambiguous Boolean proxies. The reference evaluates the statutory fallback only.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "leave_start_date": true,
+            "child_birth_date": true,
+            "leave_type": true,
+            "notice_timing_met": false
+          },
+          "reviewed_inputs": {
+            "ten_weeks_not_practicable": true,
+            "first_period_section_71": true,
+            "any_starts_before_birth_or_expected": false,
+            "as_soon_as_practicable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": false,
+            "leave_start_date": true,
+            "child_birth_date": true,
+            "leave_type": true,
+            "notice_timing_met": false
+          },
+          "reviewed_inputs": {
+            "ten_weeks_not_practicable": false,
+            "first_period_section_71": true,
+            "any_starts_before_birth_or_expected": false,
+            "as_soon_as_practicable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": false,
+            "leave_start_date": true,
+            "child_birth_date": true,
+            "leave_type": true,
+            "notice_timing_met": false
+          },
+          "reviewed_inputs": {
+            "ten_weeks_not_practicable": true,
+            "first_period_section_71": false,
+            "any_starts_before_birth_or_expected": false,
+            "as_soon_as_practicable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/leave_timing/fair-work-74-4b.json",
+      "candidate_sha256": "5a518ef72848e52ed689a25f100c0f11e7941f131f98fe79f4c96e0c2aac4d5b",
+      "reviewed_rules": {
+        "fair_work_s74_flexible_day_notice": "9cc8a34f5ae3a40277cf17fd90ee2a80cc560bcf97b1e1ee1fff398bab288a74"
+      },
+      "findings": "The draft requires both timely notice and impracticability. The statute provides alternative timing routes.",
+      "assumptions": "Written notice is given. The fallback also requires notice as soon as practicable.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_given_at_least_4_weeks_earlier": true,
+            "evidence_of_not_practicable": false
+          },
+          "reviewed_inputs": {
+            "written_notice": true,
+            "four_weeks_before_day": true,
+            "not_practicable": false,
+            "as_soon_as_practicable": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given_at_least_4_weeks_earlier": false,
+            "evidence_of_not_practicable": true
+          },
+          "reviewed_inputs": {
+            "written_notice": true,
+            "four_weeks_before_day": false,
+            "not_practicable": true,
+            "as_soon_as_practicable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given_at_least_4_weeks_earlier": false,
+            "evidence_of_not_practicable": true
+          },
+          "reviewed_inputs": {
+            "written_notice": true,
+            "four_weeks_before_day": false,
+            "not_practicable": true,
+            "as_soon_as_practicable": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ]
+}

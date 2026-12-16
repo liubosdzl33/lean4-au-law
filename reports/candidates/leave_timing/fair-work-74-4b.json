@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:35:48.493377+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "74",
+  "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements",
+  "extractor_version": 5,
+  "provision_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+  "focus": "4B",
+  "focus_span": {
+    "start": 2380,
+    "end": 3076,
+    "sha256": "4c139300cae0d9821e933f73c7dd19914779f11a36325c5d0877a51deaa4fa1e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the written notice of a flexible day meets the timing requirement.",
+  "usage": {
+    "elapsed_ms": 2036.56,
+    "prompt_tokens": 454,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 168,
+    "load_duration_ns": 128526540
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2470.97,
+        "prompt_tokens": 426,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 228,
+        "load_duration_ns": 127158279
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1881.45,
+        "prompt_tokens": 443,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 180,
+        "load_duration_ns": 125922320
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['evidence_of_not_practicable']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2036.56,
+        "prompt_tokens": 454,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 168,
+        "load_duration_ns": 128526540
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_meets_timing_requirement",
+    "meaning": "true means the written notice of a flexible day meets the timing requirement under subsection 4B of section 74.",
+    "inputs": [
+      "notice_given_at_least_4_weeks_earlier",
+      "evidence_of_not_practicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given_at_least_4_weeks_earlier",
+          "value": true
+        },
+        {
+          "input": "evidence_of_not_practicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the reasonableness of 'not practicable' is not modeled",
+      "the note in L4 is not modeled as a factor in determining 'not practicable'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given_at_least_4_weeks_earlier"
+      },
+      {
+        "var": "evidence_of_not_practicable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2380,
+    "end": 2517,
+    "sha256": "fd8aa574405d37919f7ee90061721f45474fa265850ed99ce3dde3d9f29e6645"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

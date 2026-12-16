@@ -1,0 +1,139 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:35:40.987106+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "74",
+  "provision_key": "v3:6c661142aae3c23d6391fb4469f29e46dbed732aae5b057ee374441874b9bc7a",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 74 Notice and evidence requirements",
+  "extractor_version": 5,
+  "provision_sha256": "5a7f125d5d7882f05d11ec139f2a9b48de61b78011bf78a3e367111099af38a9",
+  "focus": "2",
+  "focus_span": {
+    "start": 290,
+    "end": 779,
+    "sha256": "13f8a66e2b6198878e64ed164a9454c65b9771ade4d3e18d22339160fda3ba45"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the initial notice timing fallback applies.",
+  "usage": {
+    "elapsed_ms": 2194.35,
+    "prompt_tokens": 421,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 210,
+    "load_duration_ns": 127793956
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2158.53,
+        "prompt_tokens": 401,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 131144368
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2433.26,
+        "prompt_tokens": 420,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 239,
+        "load_duration_ns": 128243819
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2194.35,
+        "prompt_tokens": 421,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 210,
+        "load_duration_ns": 127793956
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "initial_notice_timing_fallback_applies",
+    "meaning": "true means the fallback notice timing applies when the initial timing is not practicable",
+    "inputs": [
+      "notice_given",
+      "leave_start_date",
+      "child_birth_date",
+      "leave_type",
+      "notice_timing_met"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "leave_start_date",
+          "value": true
+        },
+        {
+          "input": "child_birth_date",
+          "value": true
+        },
+        {
+          "input": "leave_type",
+          "value": true
+        },
+        {
+          "input": "notice_timing_met",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the specific leave types covered by the notice",
+      "does not model the exact conditions of section 71",
+      "does not model the exact timing of when notice is given"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "notice_given"
+        }
+      },
+      {
+        "var": "leave_start_date"
+      },
+      {
+        "var": "child_birth_date"
+      },
+      {
+        "var": "leave_type"
+      },
+      {
+        "not": {
+          "var": "notice_timing_met"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 426,
+    "end": 462,
+    "sha256": "9064fc85128b2e848821f3e9c1ab25fcd5b6e576ae5ebc825a37a5c9484b3819"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

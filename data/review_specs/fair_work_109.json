@@ -1,0 +1,164 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "109",
+  "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+  "provision_sha256": "2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "109": {
+      "start": 0,
+      "end": 2389,
+      "sha256": "2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0"
+    },
+    "109(1)": {
+      "start": 59,
+      "end": 465,
+      "sha256": "3f60cc7bb326468bdb601419cee831accd55200ff8f1e85145d1896dfb375ee5"
+    },
+    "109(2)": {
+      "start": 466,
+      "end": 1302,
+      "sha256": "02857bda8f9a0a8dbbaa8ba164212a67cf7c75d57cd150e8e18a7662c40bff04"
+    },
+    "109(3)": {
+      "start": 1303,
+      "end": 2262,
+      "sha256": "a1f75a9cd9f4664b1ca3ffb725ba9da96538c1a316d2441f24e5ddea3f46e9c3"
+    },
+    "109(4)": {
+      "start": 2263,
+      "end": 2389,
+      "sha256": "7e797afeffb9d182d4ae72a09907171550e93a4b14d78bcb95e85e32bb667be7"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s109_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "required_jury",
+        "voluntary_emergency",
+        "prescribed_activity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "required_jury"
+          },
+          {
+            "var": "voluntary_emergency"
+          },
+          {
+            "var": "prescribed_activity"
+          }
+        ]
+      },
+      "review_note": "Required jury service, voluntary emergency management or a prescribed activity qualifies.",
+      "passage_ids": [
+        "109(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s109_voluntary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "emergency_or_disaster",
+        "voluntary",
+        "member_association",
+        "recognised_body",
+        "requested",
+        "likely_if_possible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "emergency_or_disaster"
+          },
+          {
+            "var": "voluntary"
+          },
+          {
+            "var": "member_association"
+          },
+          {
+            "var": "recognised_body"
+          },
+          {
+            "or": [
+              {
+                "var": "requested"
+              },
+              {
+                "var": "likely_if_possible"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A voluntary emergency activity needs a recognised body connection and a request, or a likely request if circumstances permitted. Honoraria do not alone defeat voluntariness.",
+      "passage_ids": [
+        "109(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s109_recognised",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "government_plan_role",
+        "fire_civil_rescue",
+        "substantial_emergency_purpose",
+        "prescribed_body",
+        "entitlement_purpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "government_plan_role"
+              },
+              {
+                "var": "fire_civil_rescue"
+              },
+              {
+                "var": "substantial_emergency_purpose"
+              },
+              {
+                "var": "prescribed_body"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "entitlement_purpose"
+            }
+          }
+        ]
+      },
+      "review_note": "Recognised bodies have a qualifying role, purpose or prescription, excluding bodies established or continued for the leave-entitlement purpose.",
+      "passage_ids": [
+        "109(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s109_prescribable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "community_service_nature"
+      ],
+      "formula": {
+        "var": "community_service_nature"
+      },
+      "review_note": "Regulations may prescribe activities of a community service nature.",
+      "passage_ids": [
+        "109(4)"
+      ]
+    }
+  ]
+}

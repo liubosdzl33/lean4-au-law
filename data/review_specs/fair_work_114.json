@@ -1,0 +1,158 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "114",
+  "provision_key": "v3:21e3a39200c0092203a5ce56b03395541f52c614b7a60bfb028c381921a56189",
+  "provision_sha256": "a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "114": {
+      "start": 0,
+      "end": 1701,
+      "sha256": "a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a"
+    },
+    "114(1)": {
+      "start": 112,
+      "end": 334,
+      "sha256": "b398548e65e32b3a5baf087a5eec51cf120c361073823fa6a2f4316a9ffacb7b"
+    },
+    "114(2)": {
+      "start": 335,
+      "end": 441,
+      "sha256": "9bf5b149f6237e0655b3d4deb6df69812615eea891a863760e9b34157e970aff"
+    },
+    "114(3)": {
+      "start": 442,
+      "end": 619,
+      "sha256": "67f8f5e741e8698ddeaf4f9dd7e235c6de18d6349fe629c7b19a9ff9cc3769b6"
+    },
+    "114(4)": {
+      "start": 620,
+      "end": 1701,
+      "sha256": "6906068ea8433930ff5df888a2867d83509ae0d7a34f05c5c4ae764143b54905"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s114_absence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "public_holiday_at_work_base"
+      ],
+      "formula": {
+        "var": "public_holiday_at_work_base"
+      },
+      "review_note": "An employee may be absent on a public holiday at the work base.",
+      "passage_ids": [
+        "114(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s114_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reasonable_request"
+      ],
+      "formula": {
+        "var": "reasonable_request"
+      },
+      "review_note": "An employer may request work on a public holiday if reasonable.",
+      "passage_ids": [
+        "114(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s114_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "requested",
+        "request_reasonable",
+        "refusal_reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requested"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "request_reasonable"
+                }
+              },
+              {
+                "var": "refusal_reasonable"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An employee may refuse an unreasonable request or where refusal is reasonable.",
+      "passage_ids": [
+        "114(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s114_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "workplace_considered",
+        "circumstances_considered",
+        "expectations_considered",
+        "compensation_considered",
+        "employment_type_considered",
+        "employer_notice_considered",
+        "refusal",
+        "employee_notice_considered",
+        "other_relevant_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workplace_considered"
+          },
+          {
+            "var": "circumstances_considered"
+          },
+          {
+            "var": "expectations_considered"
+          },
+          {
+            "var": "compensation_considered"
+          },
+          {
+            "var": "employment_type_considered"
+          },
+          {
+            "var": "employer_notice_considered"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "refusal"
+                }
+              },
+              {
+                "var": "employee_notice_considered"
+              }
+            ]
+          },
+          {
+            "var": "other_relevant_considered"
+          }
+        ]
+      },
+      "review_note": "Reasonableness assessment must consider the listed matters, including employee notice for a refusal and other relevant matters. Consideration alone does not determine reasonableness.",
+      "passage_ids": [
+        "114(4)"
+      ]
+    }
+  ]
+}

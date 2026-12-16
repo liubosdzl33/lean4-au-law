@@ -1,0 +1,74 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "112",
+  "provision_key": "v3:b797600aa96c7b07b1ce7d5e824552f77f68b7e4e730fc8c1ee68e0f1ce4da85",
+  "provision_sha256": "a076be1225adc7f0fc3e1a29eda5d52b3cdbb1b4e3102fc1ba50c91e36cd2fd3",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "112": {
+      "start": 0,
+      "end": 727,
+      "sha256": "a076be1225adc7f0fc3e1a29eda5d52b3cdbb1b4e3102fc1ba50c91e36cd2fd3"
+    },
+    "112(1)": {
+      "start": 51,
+      "end": 502,
+      "sha256": "bcda12bc015f1e4296bf1a1c7d71132a9e51a68066ff237f8ca62f3254fa0ccc"
+    },
+    "112(2)": {
+      "start": 503,
+      "end": 727,
+      "sha256": "ed136caeddf10d8648733788a751120d1ef4521d96dad819ef0036e0690959ac"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s112_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "state_territory_entitlement",
+        "more_beneficial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state_territory_entitlement"
+          },
+          {
+            "var": "more_beneficial"
+          }
+        ]
+      },
+      "review_note": "More beneficial State or Territory entitlements are preserved subject to subsection 2.",
+      "passage_ids": [
+        "112(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s112_contrary_regulations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prescribed_activity",
+        "contrary_provision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribed_activity"
+          },
+          {
+            "var": "contrary_provision"
+          }
+        ]
+      },
+      "review_note": "A contrary regulation can qualify preservation for a prescribed activity.",
+      "passage_ids": [
+        "112(2)"
+      ]
+    }
+  ]
+}

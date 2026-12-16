@@ -441,14 +441,16 @@
       "source_key": "fair-work-act-2009",
       "provision": "345",
       "locator": "345(1)-(2)",
-      "excerpt_sha256": "48560bd2bc8f03baa38a38eb3ccc33b29c94baa224b55bbc5756932581b56d59",
+      "excerpt_sha256": "2468ab106021712fe90306a6b9cc74de34645e718812ebd1ddc4f817256b7aae",
       "boolean_inputs": [
         "knowinglyOrRecklessly",
         "falseOrMisleading",
         "aboutOtherWorkplaceRightOrItsExerciseOrEffect",
         "recipientExpectedToRely"
       ],
-      "review_note": "Models subsection (1)'s representation conditions and subsection (2)'s non-reliance limit; legal meaning of workplace rights and expected reliance remain inputs."
+      "review_note": "Models subsection (1)'s representation conditions and subsection (2)'s non-reliance limit; legal meaning of workplace rights and expected reliance remain inputs.",
+      "extractor_version": 5,
+      "provision_key": "v3:d2fb2ce701b49f559f03d4e6262dd9b6fc08f19e39152932b2ddc562030f5a6f"
     },
     {
       "id": "migration_act_section_46_valid_application",
@@ -64546,6 +64548,1079 @@
       "excerpt_sha256": "3f817c3f682af9c790f78d61c80d84de8724a99a6df8d80cbac638fa86042fc0",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 7 — Personal/carer’s leave, compassionate leave and paid family and domestic violence leave / Subdivision D — Notice and evidence requirements / section 107 Notice and evidence requirements / subsection (5)"
+    },
+    {
+      "id": "fair_work_s108_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Eligible activity time, reasonable associated travel or immediate rest is covered, with reasonable absence required except for jury service.",
+      "boolean_inputs": [
+        "eligible_activity",
+        "activity_time",
+        "reasonable_travel",
+        "reasonable_immediate_rest",
+        "jury_service",
+        "reasonable_absence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligible_activity"
+          },
+          {
+            "or": [
+              {
+                "var": "activity_time"
+              },
+              {
+                "var": "reasonable_travel"
+              },
+              {
+                "var": "reasonable_immediate_rest"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "jury_service"
+              },
+              {
+                "var": "reasonable_absence"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "108",
+      "provision_key": "v3:d8ab7ed0e4ae989868b36aa9a199b7e74b5bc53f9ff97da1a47c2485578cd80d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b80f765202e65bf7cf99cde40cc00529dc0f6cbe3acca210e1430b8140f895a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 108 Entitlement to be absent from employment for engaging in eligible community service activity"
+    },
+    {
+      "id": "fair_work_s109_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Required jury service, voluntary emergency management or a prescribed activity qualifies.",
+      "boolean_inputs": [
+        "required_jury",
+        "voluntary_emergency",
+        "prescribed_activity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "required_jury"
+          },
+          {
+            "var": "voluntary_emergency"
+          },
+          {
+            "var": "prescribed_activity"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "109",
+      "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+      "extractor_version": 5,
+      "excerpt_sha256": "2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity / subsection (1)"
+    },
+    {
+      "id": "fair_work_s109_voluntary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A voluntary emergency activity needs a recognised body connection and a request, or a likely request if circumstances permitted. Honoraria do not alone defeat voluntariness.",
+      "boolean_inputs": [
+        "emergency_or_disaster",
+        "voluntary",
+        "member_association",
+        "recognised_body",
+        "requested",
+        "likely_if_possible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "emergency_or_disaster"
+          },
+          {
+            "var": "voluntary"
+          },
+          {
+            "var": "member_association"
+          },
+          {
+            "var": "recognised_body"
+          },
+          {
+            "or": [
+              {
+                "var": "requested"
+              },
+              {
+                "var": "likely_if_possible"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "109",
+      "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+      "extractor_version": 5,
+      "excerpt_sha256": "2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity / subsection (2)"
+    },
+    {
+      "id": "fair_work_s109_recognised",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recognised bodies have a qualifying role, purpose or prescription, excluding bodies established or continued for the leave-entitlement purpose.",
+      "boolean_inputs": [
+        "government_plan_role",
+        "fire_civil_rescue",
+        "substantial_emergency_purpose",
+        "prescribed_body",
+        "entitlement_purpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "government_plan_role"
+              },
+              {
+                "var": "fire_civil_rescue"
+              },
+              {
+                "var": "substantial_emergency_purpose"
+              },
+              {
+                "var": "prescribed_body"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "entitlement_purpose"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "109",
+      "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+      "extractor_version": 5,
+      "excerpt_sha256": "2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity / subsection (3)"
+    },
+    {
+      "id": "fair_work_s109_prescribable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may prescribe activities of a community service nature.",
+      "boolean_inputs": [
+        "community_service_nature"
+      ],
+      "formula": {
+        "var": "community_service_nature"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "109",
+      "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+      "extractor_version": 5,
+      "excerpt_sha256": "2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity / subsection (4)"
+    },
+    {
+      "id": "fair_work_s110_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice is required for a covered absence.",
+      "boolean_inputs": [
+        "notice_given"
+      ],
+      "formula": {
+        "var": "notice_given"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "110",
+      "provision_key": "v3:0833b0ef7e7cc90a09047878443404dffd64b6f90d162f02167481eeeab1dd84",
+      "extractor_version": 5,
+      "excerpt_sha256": "828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 110 Notice and evidence requirements / subsection (1)"
+    },
+    {
+      "id": "fair_work_s110_notice_contents",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice must be as soon as practicable and specify the period or expected period.",
+      "boolean_inputs": [
+        "as_soon_as_practicable",
+        "period_or_expected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "as_soon_as_practicable"
+          },
+          {
+            "var": "period_or_expected"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "110",
+      "provision_key": "v3:0833b0ef7e7cc90a09047878443404dffd64b6f90d162f02167481eeeab1dd84",
+      "extractor_version": 5,
+      "excerpt_sha256": "828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 110 Notice and evidence requirements / subsection (2)"
+    },
+    {
+      "id": "fair_work_s110_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When required, evidence must satisfy a reasonable person of eligible community service.",
+      "boolean_inputs": [
+        "required",
+        "reasonable_evidence"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "var": "reasonable_evidence"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "110",
+      "provision_key": "v3:0833b0ef7e7cc90a09047878443404dffd64b6f90d162f02167481eeeab1dd84",
+      "extractor_version": 5,
+      "excerpt_sha256": "828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 110 Notice and evidence requirements / subsection (3)"
+    },
+    {
+      "id": "fair_work_s110_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division does not cover the absence unless notice and evidence obligations are met.",
+      "boolean_inputs": [
+        "notice_compliant",
+        "evidence_compliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_compliant"
+          },
+          {
+            "var": "evidence_compliant"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "110",
+      "provision_key": "v3:0833b0ef7e7cc90a09047878443404dffd64b6f90d162f02167481eeeab1dd84",
+      "extractor_version": 5,
+      "excerpt_sha256": "828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 110 Notice and evidence requirements / subsection (4)"
+    },
+    {
+      "id": "fair_work_s111_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Jury-service pay applies to non-casual employees absent in accordance with the Division.",
+      "boolean_inputs": [
+        "covered_absence",
+        "jury_service",
+        "noncasual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered_absence"
+          },
+          {
+            "var": "jury_service"
+          },
+          {
+            "var": "noncasual"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "111",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (1)"
+    },
+    {
+      "id": "fair_work_s111_base_pay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Base rate applies to ordinary hours, subject to the evidence and ten-day limits.",
+      "boolean_inputs": [
+        "scope",
+        "ordinary_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "ordinary_hours"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "111",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (2)"
+    },
+    {
+      "id": "fair_work_s111_evidence_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer may require evidence of necessary steps to obtain jury pay and the amount paid or payable, including nil.",
+      "boolean_inputs": [
+        "steps_to_obtain",
+        "jury_pay_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "steps_to_obtain"
+          },
+          {
+            "var": "jury_pay_amount"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "111",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (3)"
+    },
+    {
+      "id": "fair_work_s111_payment_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If evidence is required, no payment is due until it is provided; disclosed jury pay reduces the amount.",
+      "boolean_inputs": [
+        "required",
+        "provided"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "var": "provided"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "111",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (4)"
+    },
+    {
+      "id": "fair_work_s111_first_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Employer payment is limited to the first ten days of absence for each summons.",
+      "unit": "days",
+      "value": 10,
+      "source_key": "fair-work-act-2009",
+      "provision": "111",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (5)"
+    },
+    {
+      "id": "fair_work_s111_jury_pay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Jury service pay under Australian law excludes expense-related allowances.",
+      "boolean_inputs": [
+        "under_jury_law",
+        "expense_allowance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under_jury_law"
+          },
+          {
+            "not": {
+              "var": "expense_allowance"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "111",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (6)"
+    },
+    {
+      "id": "fair_work_s111_summons",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A summons includes other instructions requiring attendance or jury service.",
+      "boolean_inputs": [
+        "instruction",
+        "requires_jury"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instruction"
+          },
+          {
+            "var": "requires_jury"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "111",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (7)"
+    },
+    {
+      "id": "fair_work_s112_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "More beneficial State or Territory entitlements are preserved subject to subsection 2.",
+      "boolean_inputs": [
+        "state_territory_entitlement",
+        "more_beneficial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state_territory_entitlement"
+          },
+          {
+            "var": "more_beneficial"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "112",
+      "provision_key": "v3:b797600aa96c7b07b1ce7d5e824552f77f68b7e4e730fc8c1ee68e0f1ce4da85",
+      "extractor_version": 5,
+      "excerpt_sha256": "a076be1225adc7f0fc3e1a29eda5d52b3cdbb1b4e3102fc1ba50c91e36cd2fd3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 112 State and Territory laws that are not excluded / subsection (1)"
+    },
+    {
+      "id": "fair_work_s112_contrary_regulations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A contrary regulation can qualify preservation for a prescribed activity.",
+      "boolean_inputs": [
+        "prescribed_activity",
+        "contrary_provision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribed_activity"
+          },
+          {
+            "var": "contrary_provision"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "112",
+      "provision_key": "v3:b797600aa96c7b07b1ce7d5e824552f77f68b7e4e730fc8c1ee68e0f1ce4da85",
+      "extractor_version": 5,
+      "excerpt_sha256": "a076be1225adc7f0fc3e1a29eda5d52b3cdbb1b4e3102fc1ba50c91e36cd2fd3",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 112 State and Territory laws that are not excluded / subsection (2)"
+    },
+    {
+      "id": "fair_work_s113_award_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying pre-commencement workplace agreement or AWA, or listed instrument expressly dealing with leave, displaces subsection 1.",
+      "boolean_inputs": [
+        "precommencement_workplace_or_awa",
+        "precommencement_listed_instrument",
+        "expressly_deals"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "precommencement_workplace_or_awa"
+          },
+          {
+            "and": [
+              {
+                "var": "precommencement_listed_instrument"
+              },
+              {
+                "var": "expressly_deals"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "113",
+      "provision_key": "v3:491b1a5df2758dcc707766e6655ea07d881f0f5b3d018f5e475541841431b44c",
+      "extractor_version": 5,
+      "excerpt_sha256": "c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s113_award_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Applicable award-derived terms are terms that would have applied at the statutory test time in current circumstances and entitled the employee to leave, including ancillary terms.",
+      "boolean_inputs": [
+        "award_or_state_reference",
+        "applies_at_test_time",
+        "current_circumstances",
+        "entitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "award_or_state_reference"
+          },
+          {
+            "var": "applies_at_test_time"
+          },
+          {
+            "var": "current_circumstances"
+          },
+          {
+            "var": "entitled"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "113",
+      "provision_key": "v3:491b1a5df2758dcc707766e6655ea07d881f0f5b3d018f5e475541841431b44c",
+      "extractor_version": 5,
+      "excerpt_sha256": "c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s113_test_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The test time is immediately before commencement of the Part, or before the Division 2B referral commencement for a Division 2B employee.",
+      "boolean_inputs": [
+        "division_2b_employee",
+        "before_part",
+        "before_referral"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "division_2b_employee"
+                }
+              },
+              {
+                "var": "before_part"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "division_2b_employee"
+              },
+              {
+                "var": "before_referral"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "113",
+      "provision_key": "v3:491b1a5df2758dcc707766e6655ea07d881f0f5b3d018f5e475541841431b44c",
+      "extractor_version": 5,
+      "excerpt_sha256": "c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (3A)"
+    },
+    {
+      "id": "fair_work_s113_agreement_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreement-derived terms require an operative order, historical application in current circumstances and no applicable award-derived terms.",
+      "boolean_inputs": [
+        "order_in_operation",
+        "applies_at_test_time",
+        "no_award_terms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_in_operation"
+          },
+          {
+            "var": "applies_at_test_time"
+          },
+          {
+            "var": "no_award_terms"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "113",
+      "provision_key": "v3:491b1a5df2758dcc707766e6655ea07d881f0f5b3d018f5e475541841431b44c",
+      "extractor_version": 5,
+      "excerpt_sha256": "c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s113_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The FWC may order qualifying historical agreement terms on application if the multijurisdiction scheme is overall no less beneficial.",
+      "boolean_inputs": [
+        "eligible_instrument",
+        "multijurisdiction_scheme",
+        "no_less_beneficial",
+        "application",
+        "fwc_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligible_instrument"
+          },
+          {
+            "var": "multijurisdiction_scheme"
+          },
+          {
+            "var": "no_less_beneficial"
+          },
+          {
+            "var": "application"
+          },
+          {
+            "var": "fwc_satisfied"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "113",
+      "provision_key": "v3:491b1a5df2758dcc707766e6655ea07d881f0f5b3d018f5e475541841431b44c",
+      "extractor_version": 5,
+      "excerpt_sha256": "c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (6)"
+    },
+    {
+      "id": "fair_work_s113a_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A listed pre-commencement instrument denying leave ceases and is immediately replaced by an enterprise agreement.",
+      "boolean_inputs": [
+        "precommencement_listed_applies",
+        "denies_leave",
+        "ceased",
+        "immediate_replacement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "precommencement_listed_applies"
+          },
+          {
+            "var": "denies_leave"
+          },
+          {
+            "var": "ceased"
+          },
+          {
+            "var": "immediate_replacement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "113A",
+      "provision_key": "v3:c2921c974779d01a83e9dcf45b8067ba19bffc5982de4ad1dc53310d3a3a5228",
+      "extractor_version": 5,
+      "excerpt_sha256": "6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113A Enterprise agreements may contain terms discounting service under prior agreements etc. in certain circumstances / subsection (1)"
+    },
+    {
+      "id": "fair_work_s113a_discount_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A replacement may exclude some or all service during the first instrument for qualification or amount of long service leave.",
+      "boolean_inputs": [
+        "scope",
+        "specified_period",
+        "within_first_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "specified_period"
+          },
+          {
+            "var": "within_first_instrument"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "113A",
+      "provision_key": "v3:c2921c974779d01a83e9dcf45b8067ba19bffc5982de4ad1dc53310d3a3a5228",
+      "extractor_version": 5,
+      "excerpt_sha256": "6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113A Enterprise agreements may contain terms discounting service under prior agreements etc. in certain circumstances / subsection (2)"
+    },
+    {
+      "id": "fair_work_s113a_excluded_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Excluded service never counts unless a later agreement provides otherwise.",
+      "boolean_inputs": [
+        "permitted_terms",
+        "later_agreement_otherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permitted_terms"
+          },
+          {
+            "not": {
+              "var": "later_agreement_otherwise"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "113A",
+      "provision_key": "v3:c2921c974779d01a83e9dcf45b8067ba19bffc5982de4ad1dc53310d3a3a5228",
+      "extractor_version": 5,
+      "excerpt_sha256": "6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113A Enterprise agreements may contain terms discounting service under prior agreements etc. in certain circumstances / subsection (3)"
+    },
+    {
+      "id": "fair_work_s114_absence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employee may be absent on a public holiday at the work base.",
+      "boolean_inputs": [
+        "public_holiday_at_work_base"
+      ],
+      "formula": {
+        "var": "public_holiday_at_work_base"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "114",
+      "provision_key": "v3:21e3a39200c0092203a5ce56b03395541f52c614b7a60bfb028c381921a56189",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 114 Entitlement to be absent from employment on public holiday / subsection (1)"
+    },
+    {
+      "id": "fair_work_s114_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employer may request work on a public holiday if reasonable.",
+      "boolean_inputs": [
+        "reasonable_request"
+      ],
+      "formula": {
+        "var": "reasonable_request"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "114",
+      "provision_key": "v3:21e3a39200c0092203a5ce56b03395541f52c614b7a60bfb028c381921a56189",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 114 Entitlement to be absent from employment on public holiday / subsection (2)"
+    },
+    {
+      "id": "fair_work_s114_refusal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employee may refuse an unreasonable request or where refusal is reasonable.",
+      "boolean_inputs": [
+        "requested",
+        "request_reasonable",
+        "refusal_reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requested"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "request_reasonable"
+                }
+              },
+              {
+                "var": "refusal_reasonable"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "114",
+      "provision_key": "v3:21e3a39200c0092203a5ce56b03395541f52c614b7a60bfb028c381921a56189",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 114 Entitlement to be absent from employment on public holiday / subsection (3)"
+    },
+    {
+      "id": "fair_work_s114_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reasonableness assessment must consider the listed matters, including employee notice for a refusal and other relevant matters. Consideration alone does not determine reasonableness.",
+      "boolean_inputs": [
+        "workplace_considered",
+        "circumstances_considered",
+        "expectations_considered",
+        "compensation_considered",
+        "employment_type_considered",
+        "employer_notice_considered",
+        "refusal",
+        "employee_notice_considered",
+        "other_relevant_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workplace_considered"
+          },
+          {
+            "var": "circumstances_considered"
+          },
+          {
+            "var": "expectations_considered"
+          },
+          {
+            "var": "compensation_considered"
+          },
+          {
+            "var": "employment_type_considered"
+          },
+          {
+            "var": "employer_notice_considered"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "refusal"
+                }
+              },
+              {
+                "var": "employee_notice_considered"
+              }
+            ]
+          },
+          {
+            "var": "other_relevant_considered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "114",
+      "provision_key": "v3:21e3a39200c0092203a5ce56b03395541f52c614b7a60bfb028c381921a56189",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 114 Entitlement to be absent from employment on public holiday / subsection (4)"
+    },
+    {
+      "id": "fair_work_s115_national_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed national dates and holidays are public holidays subject to substitution.",
+      "boolean_inputs": [
+        "listed_day"
+      ],
+      "formula": {
+        "var": "listed_day"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "115",
+      "provision_key": "v3:5aab33d0fb9cd5c6d0a63598e2785d6a764df3ce97ecf1e0b1081445b11508bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (1)"
+    },
+    {
+      "id": "fair_work_s115_regional_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other days or part-days declared generally for a State, Territory or region qualify unless excluded by regulation.",
+      "boolean_inputs": [
+        "state_territory_declaration",
+        "general_in_region",
+        "excluded_by_regulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state_territory_declaration"
+          },
+          {
+            "var": "general_in_region"
+          },
+          {
+            "not": {
+              "var": "excluded_by_regulations"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "115",
+      "provision_key": "v3:5aab33d0fb9cd5c6d0a63598e2785d6a764df3ce97ecf1e0b1081445b11508bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (1)"
+    },
+    {
+      "id": "fair_work_s115_state_substitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A valid State or Territory substitution makes the substituted day the holiday.",
+      "boolean_inputs": [
+        "valid_state_substitution",
+        "substituted_day"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_state_substitution"
+          },
+          {
+            "var": "substituted_day"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "115",
+      "provision_key": "v3:5aab33d0fb9cd5c6d0a63598e2785d6a764df3ce97ecf1e0b1081445b11508bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (2)"
+    },
+    {
+      "id": "fair_work_s115_instrument_substitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Instrument terms may provide for agreed substitution.",
+      "boolean_inputs": [
+        "instrument_terms",
+        "employer_employee_agree"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrument_terms"
+          },
+          {
+            "var": "employer_employee_agree"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "115",
+      "provision_key": "v3:5aab33d0fb9cd5c6d0a63598e2785d6a764df3ce97ecf1e0b1081445b11508bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (3)"
+    },
+    {
+      "id": "fair_work_s115_free_substitution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An award/agreement-free employee and employer may agree to substitution.",
+      "boolean_inputs": [
+        "award_agreement_free",
+        "employer_employee_agree"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "var": "employer_employee_agree"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "115",
+      "provision_key": "v3:5aab33d0fb9cd5c6d0a63598e2785d6a764df3ce97ecf1e0b1081445b11508bb",
+      "extractor_version": 5,
+      "excerpt_sha256": "cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (4)"
+    },
+    {
+      "id": "fair_work_s116_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Qualifying public-holiday absence is paid at base rate for ordinary hours; no ordinary hours means no payment.",
+      "boolean_inputs": [
+        "absence_in_accordance",
+        "ordinary_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "absence_in_accordance"
+          },
+          {
+            "var": "ordinary_hours"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "116",
+      "provision_key": "v3:079f9432d09f91f86afa90255ccdc86e0342160e13cd3a0a17a3a01c1d7c4d4f",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fdd1fb6b94ac4d14a5677df442b741d0b98bf17c0a9d4d72af695f4a34c71e6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 116 Payment for absence on public holiday"
     }
   ]
 }

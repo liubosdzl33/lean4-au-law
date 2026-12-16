@@ -1,12 +1,28 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026. The ledger covers 1,521
-Commonwealth rule records across 389 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,557
+Commonwealth rule records across 399 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Measured source-heading gap
+
+The [offline gap audit](FORMALIZATION_GAP.md) found 400 of 21,470 extracted
+heading candidates with at least one matching rule across 15 pinned
+Commonwealth sources. The remaining 21,070 have no matching rule. Even the
+400 may be partly modeled. This is a parser-based count and cannot support a
+nationwide completion date.
+
+## Fair Work community service and public holidays
+
+Sections 108–116 add 36 records. Twelve saved drafts were compared in 36
+cases. Recorded attempts used 5,886 prompt and 3,032 generated tokens in
+32.102 seconds, excluding failed jobs and legal review. Luna usage remains
+unavailable. See [community service](FAIR_WORK_COMMUNITY.md). These selected
+rules do not establish a nationwide completion date.
 
 ## Fair Work personal and related leave
 

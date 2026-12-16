@@ -1,0 +1,210 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "111",
+  "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+  "provision_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "111": {
+      "start": 0,
+      "end": 2546,
+      "sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18"
+    },
+    "111(1)": {
+      "start": 90,
+      "end": 327,
+      "sha256": "8a86b46f30440798889080f2e278295fbcf1886d97228fe4c5c260f1b33d7a7b"
+    },
+    "111(2)": {
+      "start": 328,
+      "end": 508,
+      "sha256": "146a26e0977cd5e85965a67391154f83e9bfc87e4063eca9f8a05e11066cd078"
+    },
+    "111(3)": {
+      "start": 509,
+      "end": 1008,
+      "sha256": "581c9223caabadc82ce15d4c0b11641dd772cea811eb1dbe8ed7cdf9bacefb4d"
+    },
+    "111(4)": {
+      "start": 1009,
+      "end": 1546,
+      "sha256": "442c96cc8b94e973657fbb41fc6fcc52e03bff04a55ba74eb3a2a4d057a771fe"
+    },
+    "111(5)": {
+      "start": 1547,
+      "end": 2150,
+      "sha256": "e501421d98b8e3919af904b684be5b98b8ffddbc8d7aa3c2a8daff6330a73c45"
+    },
+    "111(6)": {
+      "start": 2151,
+      "end": 2400,
+      "sha256": "037f32d32512e6f0a9dc8bd82e38140af50e68ce527592bacd393fa3aef4d91f"
+    },
+    "111(7)": {
+      "start": 2401,
+      "end": 2546,
+      "sha256": "567cb260b9e0c43e44117deea0baa49da7a7efd8d4d6102132763fa5e4c7869f"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s111_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "covered_absence",
+        "jury_service",
+        "noncasual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered_absence"
+          },
+          {
+            "var": "jury_service"
+          },
+          {
+            "var": "noncasual"
+          }
+        ]
+      },
+      "review_note": "Jury-service pay applies to non-casual employees absent in accordance with the Division.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s111_base_pay",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "ordinary_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "ordinary_hours"
+          }
+        ]
+      },
+      "review_note": "Base rate applies to ordinary hours, subject to the evidence and ten-day limits.",
+      "passage_ids": [
+        "111(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s111_evidence_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "steps_to_obtain",
+        "jury_pay_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "steps_to_obtain"
+          },
+          {
+            "var": "jury_pay_amount"
+          }
+        ]
+      },
+      "review_note": "The employer may require evidence of necessary steps to obtain jury pay and the amount paid or payable, including nil.",
+      "passage_ids": [
+        "111(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s111_payment_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "required",
+        "provided"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "var": "provided"
+          }
+        ]
+      },
+      "review_note": "If evidence is required, no payment is due until it is provided; disclosed jury pay reduces the amount.",
+      "passage_ids": [
+        "111(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s111_first_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "5",
+      "value": 10,
+      "unit": "days",
+      "review_note": "Employer payment is limited to the first ten days of absence for each summons.",
+      "passage_ids": [
+        "111(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s111_jury_pay",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "under_jury_law",
+        "expense_allowance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under_jury_law"
+          },
+          {
+            "not": {
+              "var": "expense_allowance"
+            }
+          }
+        ]
+      },
+      "review_note": "Jury service pay under Australian law excludes expense-related allowances.",
+      "passage_ids": [
+        "111(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s111_summons",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "instruction",
+        "requires_jury"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instruction"
+          },
+          {
+            "var": "requires_jury"
+          }
+        ]
+      },
+      "review_note": "A summons includes other instructions requiring attendance or jury service.",
+      "passage_ids": [
+        "111(7)"
+      ]
+    }
+  ]
+}

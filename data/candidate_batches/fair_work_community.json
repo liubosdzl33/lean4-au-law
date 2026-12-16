@@ -1,0 +1,88 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-108",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:d8ab7ed0e4ae989868b36aa9a199b7e74b5bc53f9ff97da1a47c2485578cd80d",
+      "focus": "",
+      "task": "Whether a period of community service absence is covered."
+    },
+    {
+      "name": "fair-work-109-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+      "focus": "2",
+      "task": "Whether voluntary emergency management qualifies."
+    },
+    {
+      "name": "fair-work-109-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+      "focus": "3",
+      "task": "Whether a body is recognised."
+    },
+    {
+      "name": "fair-work-110-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:0833b0ef7e7cc90a09047878443404dffd64b6f90d162f02167481eeeab1dd84",
+      "focus": "2",
+      "task": "Whether notice meets the timing and period requirements."
+    },
+    {
+      "name": "fair-work-111-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "focus": "4",
+      "task": "Whether jury service pay is payable when evidence is required."
+    },
+    {
+      "name": "fair-work-111-5",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+      "focus": "5",
+      "task": "Whether the employer must pay for an absence day."
+    },
+    {
+      "name": "fair-work-112-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b797600aa96c7b07b1ce7d5e824552f77f68b7e4e730fc8c1ee68e0f1ce4da85",
+      "focus": "1",
+      "task": "Whether a more beneficial State entitlement is preserved."
+    },
+    {
+      "name": "fair-work-113-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:491b1a5df2758dcc707766e6655ea07d881f0f5b3d018f5e475541841431b44c",
+      "focus": "2",
+      "task": "Whether an instrument displaces the award-derived entitlement."
+    },
+    {
+      "name": "fair-work-113a-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c2921c974779d01a83e9dcf45b8067ba19bffc5982de4ad1dc53310d3a3a5228",
+      "focus": "3",
+      "task": "Whether excluded service counts for long service leave."
+    },
+    {
+      "name": "fair-work-114-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:21e3a39200c0092203a5ce56b03395541f52c614b7a60bfb028c381921a56189",
+      "focus": "3",
+      "task": "Whether an employee may refuse a request to work."
+    },
+    {
+      "name": "fair-work-115-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:5aab33d0fb9cd5c6d0a63598e2785d6a764df3ce97ecf1e0b1081445b11508bb",
+      "focus": "2",
+      "task": "Whether a substituted day is a public holiday."
+    },
+    {
+      "name": "fair-work-116",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:079f9432d09f91f86afa90255ccdc86e0342160e13cd3a0a17a3a01c1d7c4d4f",
+      "focus": "",
+      "task": "Whether public holiday absence is paid."
+    }
+  ]
+}

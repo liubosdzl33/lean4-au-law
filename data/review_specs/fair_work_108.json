@@ -1,0 +1,65 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "108",
+  "provision_key": "v3:d8ab7ed0e4ae989868b36aa9a199b7e74b5bc53f9ff97da1a47c2485578cd80d",
+  "provision_sha256": "9b80f765202e65bf7cf99cde40cc00529dc0f6cbe3acca210e1430b8140f895a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "108": {
+      "start": 0,
+      "end": 572,
+      "sha256": "9b80f765202e65bf7cf99cde40cc00529dc0f6cbe3acca210e1430b8140f895a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s108_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "eligible_activity",
+        "activity_time",
+        "reasonable_travel",
+        "reasonable_immediate_rest",
+        "jury_service",
+        "reasonable_absence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligible_activity"
+          },
+          {
+            "or": [
+              {
+                "var": "activity_time"
+              },
+              {
+                "var": "reasonable_travel"
+              },
+              {
+                "var": "reasonable_immediate_rest"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "jury_service"
+              },
+              {
+                "var": "reasonable_absence"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Eligible activity time, reasonable associated travel or immediate rest is covered, with reasonable absence required except for jury service.",
+      "passage_ids": [
+        "108"
+      ]
+    }
+  ]
+}

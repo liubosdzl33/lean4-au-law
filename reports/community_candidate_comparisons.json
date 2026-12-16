@@ -1,0 +1,764 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of candidate inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/community/fair-work-108.json",
+      "candidate_sha256": "96621948f1ac126efd3047b51d3c2d635787620c0c9f454fa3f41764628ba42a",
+      "reviewed_rules": {
+        "fair_work_s108_period": "8c4e47ccacc1104d55424d7267cc0736377d4c97268c35072f02a01f7e4bd85c"
+      },
+      "reference_formula": {
+        "var": "fair_work_s108_period"
+      },
+      "reference_variables": [
+        "fair_work_s108_period"
+      ],
+      "findings": "The draft requires both travel and rest and excludes jury service, while the law allows alternative time categories and exempts jury service from the reasonableness-of-absence test.",
+      "assumptions": "The entire period consists only of the indicated categories; notice and evidence are satisfied.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "eligible_activity": true,
+            "reasonable_travelling_time": false,
+            "reasonable_rest_time": false,
+            "not_jury_service": false
+          },
+          "reviewed_inputs": {
+            "eligible_activity": true,
+            "activity_time": true,
+            "reasonable_travel": false,
+            "reasonable_immediate_rest": false,
+            "jury_service": true,
+            "reasonable_absence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "eligible_activity": true,
+            "reasonable_travelling_time": true,
+            "reasonable_rest_time": false,
+            "not_jury_service": true
+          },
+          "reviewed_inputs": {
+            "eligible_activity": true,
+            "activity_time": false,
+            "reasonable_travel": true,
+            "reasonable_immediate_rest": false,
+            "jury_service": false,
+            "reasonable_absence": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "eligible_activity": true,
+            "reasonable_travelling_time": false,
+            "reasonable_rest_time": true,
+            "not_jury_service": true
+          },
+          "reviewed_inputs": {
+            "eligible_activity": true,
+            "activity_time": false,
+            "reasonable_travel": false,
+            "reasonable_immediate_rest": true,
+            "jury_service": false,
+            "reasonable_absence": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "eligible_activity": true,
+            "reasonable_travelling_time": true,
+            "reasonable_rest_time": true,
+            "not_jury_service": true
+          },
+          "reviewed_inputs": {
+            "eligible_activity": true,
+            "activity_time": false,
+            "reasonable_travel": true,
+            "reasonable_immediate_rest": true,
+            "jury_service": false,
+            "reasonable_absence": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-109-2.json",
+      "candidate_sha256": "5dd1cff61c62b7368d57468840ace26295d8f7b43479db39d9ab0b72dde6460c",
+      "reviewed_rules": {
+        "fair_work_s109_voluntary": "1cb5762abd0c8c3a06f65dfe0ab59dae923ef001ba0e96849c6aa3a97303ab41"
+      },
+      "reference_formula": {
+        "var": "fair_work_s109_voluntary"
+      },
+      "reference_variables": [
+        "fair_work_s109_voluntary"
+      ],
+      "findings": "The alternatives match when a likely request means a request would have been made if circumstances permitted.",
+      "assumptions": "The member input includes member-like association with a recognised body.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "activity_involves_emergency_or_natural_disaster": true,
+            "voluntary_basis": true,
+            "member_or_member_like_association": true,
+            "requested_by_body": true,
+            "reasonable_to_expect_request": false
+          },
+          "reviewed_inputs": {
+            "emergency_or_disaster": true,
+            "voluntary": true,
+            "member_association": true,
+            "recognised_body": true,
+            "requested": true,
+            "likely_if_possible": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "activity_involves_emergency_or_natural_disaster": true,
+            "voluntary_basis": true,
+            "member_or_member_like_association": true,
+            "requested_by_body": false,
+            "reasonable_to_expect_request": true
+          },
+          "reviewed_inputs": {
+            "emergency_or_disaster": true,
+            "voluntary": true,
+            "member_association": true,
+            "recognised_body": true,
+            "requested": false,
+            "likely_if_possible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "activity_involves_emergency_or_natural_disaster": true,
+            "voluntary_basis": true,
+            "member_or_member_like_association": true,
+            "requested_by_body": false,
+            "reasonable_to_expect_request": false
+          },
+          "reviewed_inputs": {
+            "emergency_or_disaster": true,
+            "voluntary": true,
+            "member_association": true,
+            "recognised_body": true,
+            "requested": false,
+            "likely_if_possible": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "activity_involves_emergency_or_natural_disaster": true,
+            "voluntary_basis": true,
+            "member_or_member_like_association": false,
+            "requested_by_body": true,
+            "reasonable_to_expect_request": false
+          },
+          "reviewed_inputs": {
+            "emergency_or_disaster": true,
+            "voluntary": true,
+            "member_association": false,
+            "recognised_body": true,
+            "requested": true,
+            "likely_if_possible": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-109-3.json",
+      "candidate_sha256": "50715d29bfea702c565d4593d2621fc11bfda2e727ff1cd0a5442a53e123646b",
+      "reviewed_rules": {
+        "fair_work_s109_recognised": "9ea098632d70313bec5fd10bb8a22434fb14d00b123a4127782339d1b759c8a7"
+      },
+      "reference_formula": {
+        "var": "fair_work_s109_recognised"
+      },
+      "reference_variables": [
+        "fair_work_s109_recognised"
+      ],
+      "findings": "The draft disjoins the entitlement-purpose exclusion, allowing an otherwise unqualified body and failing to exclude some bodies.",
+      "assumptions": "The plan flags denote a qualifying government plan role when both are true.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "plan_copied_with_emergency_disaster": false,
+            "commonwealth_state_territory_prepared": false,
+            "fire_civil_defence_rescue_body": false,
+            "substantial_purpose_safety_property_response": false,
+            "regulated_body": false,
+            "not_established_for_employee_absence": true
+          },
+          "reviewed_inputs": {
+            "government_plan_role": false,
+            "fire_civil_rescue": false,
+            "substantial_emergency_purpose": false,
+            "prescribed_body": false,
+            "entitlement_purpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "plan_copied_with_emergency_disaster": true,
+            "commonwealth_state_territory_prepared": true,
+            "fire_civil_defence_rescue_body": false,
+            "substantial_purpose_safety_property_response": false,
+            "regulated_body": false,
+            "not_established_for_employee_absence": false
+          },
+          "reviewed_inputs": {
+            "government_plan_role": true,
+            "fire_civil_rescue": false,
+            "substantial_emergency_purpose": false,
+            "prescribed_body": false,
+            "entitlement_purpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "plan_copied_with_emergency_disaster": false,
+            "commonwealth_state_territory_prepared": false,
+            "fire_civil_defence_rescue_body": true,
+            "substantial_purpose_safety_property_response": false,
+            "regulated_body": false,
+            "not_established_for_employee_absence": true
+          },
+          "reviewed_inputs": {
+            "government_plan_role": false,
+            "fire_civil_rescue": true,
+            "substantial_emergency_purpose": false,
+            "prescribed_body": false,
+            "entitlement_purpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "plan_copied_with_emergency_disaster": false,
+            "commonwealth_state_territory_prepared": false,
+            "fire_civil_defence_rescue_body": false,
+            "substantial_purpose_safety_property_response": false,
+            "regulated_body": false,
+            "not_established_for_employee_absence": false
+          },
+          "reviewed_inputs": {
+            "government_plan_role": false,
+            "fire_civil_rescue": false,
+            "substantial_emergency_purpose": false,
+            "prescribed_body": false,
+            "entitlement_purpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-110-2-retry.json",
+      "candidate_sha256": "44dadea38f8562102f560f0522e6623f58248dd240cd5f784ed2b2303220d490",
+      "reviewed_rules": {
+        "fair_work_s110_notice": "aadb78a3390c27bfc84b1eb6ca3f7406a5f61b1b124474f7250fd1b13b3a09e6",
+        "fair_work_s110_notice_contents": "3dcbc79f902c8d9c21cfd99fe77da8536fadece0fa38056dfdacde7e0bf5aac8"
+      },
+      "reference_formula": {
+        "and": [
+          {
+            "var": "fair_work_s110_notice"
+          },
+          {
+            "var": "fair_work_s110_notice_contents"
+          }
+        ]
+      },
+      "reference_variables": [
+        "fair_work_s110_notice",
+        "fair_work_s110_notice_contents"
+      ],
+      "findings": "The draft omits the requirement to state the period or expected period.",
+      "assumptions": "Notice timing can be after the absence starts if as soon as practicable.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "as_soon_as_practicable": true
+          },
+          "reviewed_inputs": {
+            "notice_given": true,
+            "as_soon_as_practicable": true,
+            "period_or_expected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "as_soon_as_practicable": true
+          },
+          "reviewed_inputs": {
+            "notice_given": true,
+            "as_soon_as_practicable": true,
+            "period_or_expected": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "notice_given": true,
+            "as_soon_as_practicable": false
+          },
+          "reviewed_inputs": {
+            "notice_given": true,
+            "as_soon_as_practicable": false,
+            "period_or_expected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-111-4.json",
+      "candidate_sha256": "da00a62e0a8ac993d823ca95b344c6e3b232f1490c0334673abf2d62377afff8",
+      "reviewed_rules": {
+        "fair_work_s111_payment_evidence": "a7385edca7fa01c0a5b71c13ebad486b8a0372946e8c246efd6df90cf41fdb6b"
+      },
+      "reference_formula": {
+        "var": "fair_work_s111_payment_evidence"
+      },
+      "reference_variables": [
+        "fair_work_s111_payment_evidence"
+      ],
+      "findings": "Evidence is a payment gate only when required.",
+      "assumptions": "The evidence is the evidence requested under subsection 3.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "evidence_provided": false
+          },
+          "reviewed_inputs": {
+            "required": false,
+            "provided": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "evidence_provided": false
+          },
+          "reviewed_inputs": {
+            "required": true,
+            "provided": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "evidence_provided": true
+          },
+          "reviewed_inputs": {
+            "required": true,
+            "provided": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-111-5.json",
+      "candidate_sha256": "27cb3fe76c5a7cad12d50bae914aaead4efebcf92846c78077756f34cb547d00",
+      "reviewed_rules": {
+        "fair_work_s111_scope": "1aa2076e80342f30a9cf672415b565d3c0c3ae74f93431d3a060c101008d77fa"
+      },
+      "reference_formula": {
+        "var": "fair_work_s111_scope"
+      },
+      "reference_variables": [
+        "fair_work_s111_scope"
+      ],
+      "findings": "The draft does not exclude casual employees or check Division coverage.",
+      "assumptions": "The day is within the first ten for the same summons; jury absence is established.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "absence_day_is_first_10_days": true,
+            "jury_service_summons_valid": true,
+            "employee_is_absent_for_jury_service": true
+          },
+          "reviewed_inputs": {
+            "covered_absence": true,
+            "jury_service": true,
+            "noncasual": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "absence_day_is_first_10_days": true,
+            "jury_service_summons_valid": true,
+            "employee_is_absent_for_jury_service": true
+          },
+          "reviewed_inputs": {
+            "covered_absence": true,
+            "jury_service": true,
+            "noncasual": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "absence_day_is_first_10_days": true,
+            "jury_service_summons_valid": true,
+            "employee_is_absent_for_jury_service": true
+          },
+          "reviewed_inputs": {
+            "covered_absence": false,
+            "jury_service": true,
+            "noncasual": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-112-1.json",
+      "candidate_sha256": "904e2d03010d4a21988961f0743c1e885e0719580300b200807c902d335f13bd",
+      "reviewed_rules": {
+        "fair_work_s112_preserved": "f02f48cdc85b0bc42925add3f542778a31c2c22745929251475f05f77b6e2aac",
+        "fair_work_s112_contrary_regulations": "9f7551aa40a82dabe5a96347d3fa0646aba6ba18523cbf616453622b3c0a2f34"
+      },
+      "reference_formula": {
+        "and": [
+          {
+            "var": "fair_work_s112_preserved"
+          },
+          {
+            "not": {
+              "var": "fair_work_s112_contrary_regulations"
+            }
+          }
+        ]
+      },
+      "reference_variables": [
+        "fair_work_s112_preserved",
+        "fair_work_s112_contrary_regulations"
+      ],
+      "findings": "The draft omits contrary regulations for prescribed activities.",
+      "assumptions": "The State law provides employee entitlements.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "state_law_provides_entitlements": true,
+            "entitlements_more_beneficial_to_employees": true
+          },
+          "reviewed_inputs": {
+            "state_territory_entitlement": true,
+            "more_beneficial": true,
+            "prescribed_activity": false,
+            "contrary_provision": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "state_law_provides_entitlements": true,
+            "entitlements_more_beneficial_to_employees": true
+          },
+          "reviewed_inputs": {
+            "state_territory_entitlement": true,
+            "more_beneficial": true,
+            "prescribed_activity": true,
+            "contrary_provision": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "state_law_provides_entitlements": true,
+            "entitlements_more_beneficial_to_employees": false
+          },
+          "reviewed_inputs": {
+            "state_territory_entitlement": true,
+            "more_beneficial": false,
+            "prescribed_activity": false,
+            "contrary_provision": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-113-2.json",
+      "candidate_sha256": "fbcf5c65987162b30db5d5ea87c6095c2d47995ab421c6f2c04b5e00689d7bf4",
+      "reviewed_rules": {
+        "fair_work_s113_award_exception": "ee38ae525cdbb206de9a609611ee1312e0614989a2a9fb7c658d722db306c5f7"
+      },
+      "reference_formula": {
+        "var": "fair_work_s113_award_exception"
+      },
+      "reference_variables": [
+        "fair_work_s113_award_exception"
+      ],
+      "findings": "The draft requires express leave terms even for the workplace agreement or AWA route.",
+      "assumptions": "All instrument flags refer to an applicable pre-commencement instrument.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "instrument_kind": true,
+            "instrument_date": true,
+            "expressly_deals_with_long_service_leave": false
+          },
+          "reviewed_inputs": {
+            "precommencement_workplace_or_awa": true,
+            "precommencement_listed_instrument": false,
+            "expressly_deals": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "instrument_kind": true,
+            "instrument_date": true,
+            "expressly_deals_with_long_service_leave": true
+          },
+          "reviewed_inputs": {
+            "precommencement_workplace_or_awa": false,
+            "precommencement_listed_instrument": true,
+            "expressly_deals": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "instrument_kind": true,
+            "instrument_date": true,
+            "expressly_deals_with_long_service_leave": false
+          },
+          "reviewed_inputs": {
+            "precommencement_workplace_or_awa": false,
+            "precommencement_listed_instrument": true,
+            "expressly_deals": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-113a-3.json",
+      "candidate_sha256": "c980acc6ec13751d3f60d68a08d016e18e451bc40ce9bcf09f263b92ad856333",
+      "reviewed_rules": {
+        "fair_work_s113a_excluded_service": "98243f9f7ce06099e39874f02eb31e6bb803460ac316d1c3bc9bc6dcd094a5b5"
+      },
+      "reference_formula": {
+        "not": {
+          "var": "fair_work_s113a_excluded_service"
+        }
+      },
+      "reference_variables": [
+        "fair_work_s113a_excluded_service"
+      ],
+      "findings": "The draft treats permitted exclusion terms as counting service, reversing the ordinary exclusion.",
+      "assumptions": "The section applies and the replacement contains permitted terms; later agreement overrides are assessed separately.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "replacement_agreement_includes_permitted_terms": true
+          },
+          "reviewed_inputs": {
+            "permitted_terms": true,
+            "later_agreement_otherwise": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "replacement_agreement_includes_permitted_terms": true
+          },
+          "reviewed_inputs": {
+            "permitted_terms": true,
+            "later_agreement_otherwise": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-114-3.json",
+      "candidate_sha256": "18296b2824d78a0100002b6f55c7956706b3e0128085d3dcff38f76b37cc7ca9",
+      "reviewed_rules": {
+        "fair_work_s114_refusal": "439831643d832389db65018ad1f2788b9846931ca3c92ff33d2985b4923057d1"
+      },
+      "reference_formula": {
+        "var": "fair_work_s114_refusal"
+      },
+      "reference_variables": [
+        "fair_work_s114_refusal"
+      ],
+      "findings": "The draft matches the two alternatives for an actual request.",
+      "assumptions": "A request has been made and the reasonableness findings are supplied.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "request_is_not_reasonable": true,
+            "refusal_is_reasonable": false
+          },
+          "reviewed_inputs": {
+            "requested": true,
+            "request_reasonable": false,
+            "refusal_reasonable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "request_is_not_reasonable": false,
+            "refusal_is_reasonable": true
+          },
+          "reviewed_inputs": {
+            "requested": true,
+            "request_reasonable": true,
+            "refusal_reasonable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "request_is_not_reasonable": false,
+            "refusal_is_reasonable": false
+          },
+          "reviewed_inputs": {
+            "requested": true,
+            "request_reasonable": true,
+            "refusal_reasonable": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-115-2.json",
+      "candidate_sha256": "024fc6e9eebb17b5904176cecc2aede51678402113eacdce988d6a09adcdab9d",
+      "reviewed_rules": {
+        "fair_work_s115_state_substitution": "864cc2da78cbca2575f0c742166a001fda34a266cefda427943cb74496c2c74e"
+      },
+      "reference_formula": {
+        "var": "fair_work_s115_state_substitution"
+      },
+      "reference_variables": [
+        "fair_work_s115_state_substitution"
+      ],
+      "findings": "The draft matches a valid State or Territory substitution.",
+      "assumptions": "The original day would otherwise be a public holiday and the substitution is valid under the law.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "substitution_under_state_law": true,
+            "substituted_day_exists": false,
+            "original_day_was_public_holiday": true
+          },
+          "reviewed_inputs": {
+            "valid_state_substitution": true,
+            "substituted_day": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "substitution_under_state_law": true,
+            "substituted_day_exists": true,
+            "original_day_was_public_holiday": true
+          },
+          "reviewed_inputs": {
+            "valid_state_substitution": true,
+            "substituted_day": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/community/fair-work-116.json",
+      "candidate_sha256": "ebedc475bc112d77fb51dca9396a9c02895859c6f13b661e654a1760ee31ec72",
+      "reviewed_rules": {
+        "fair_work_s116_payment": "8b35011a9cca6060eea66d7a2725a1d8dd77656012c683328560d512df36fb2b"
+      },
+      "reference_formula": {
+        "var": "fair_work_s116_payment"
+      },
+      "reference_variables": [
+        "fair_work_s116_payment"
+      ],
+      "findings": "The draft matches the ordinary-hours gate if absence is in accordance with the Division.",
+      "assumptions": "The absence is on a public holiday; the supplied hours are ordinary hours for that day.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "absent_on_public_holiday": true,
+            "has_ordinary_hours_on_holiday": false
+          },
+          "reviewed_inputs": {
+            "absence_in_accordance": true,
+            "ordinary_hours": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "absent_on_public_holiday": true,
+            "has_ordinary_hours_on_holiday": true
+          },
+          "reviewed_inputs": {
+            "absence_in_accordance": true,
+            "ordinary_hours": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "115",
+  "provision_key": "v3:5aab33d0fb9cd5c6d0a63598e2785d6a764df3ce97ecf1e0b1081445b11508bb",
+  "provision_sha256": "cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "115": {
+      "start": 0,
+      "end": 2049,
+      "sha256": "cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c"
+    },
+    "115(1)": {
+      "start": 50,
+      "end": 870,
+      "sha256": "3691d89593b04425d1731bfb8c44b9b8edcf19b49cd07dd921f92b5e2747aa92"
+    },
+    "115(2)": {
+      "start": 871,
+      "end": 1221,
+      "sha256": "e7d4cba7d3ec380960047a54b5150c5991b54d3e812b87b9ac381b4b52e2c87c"
+    },
+    "115(3)": {
+      "start": 1222,
+      "end": 1535,
+      "sha256": "867c8764e9fc5452e9ca0db9c3fe5327ce02cc46371af451c0407b3f2277b336"
+    },
+    "115(4)": {
+      "start": 1536,
+      "end": 2049,
+      "sha256": "a81e1261a3958fae4ef58778d1abbf78f6e402a88c2f51349398e67d7b2fd319"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s115_national_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listed_day"
+      ],
+      "formula": {
+        "var": "listed_day"
+      },
+      "review_note": "The listed national dates and holidays are public holidays subject to substitution.",
+      "passage_ids": [
+        "115(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s115_regional_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "state_territory_declaration",
+        "general_in_region",
+        "excluded_by_regulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state_territory_declaration"
+          },
+          {
+            "var": "general_in_region"
+          },
+          {
+            "not": {
+              "var": "excluded_by_regulations"
+            }
+          }
+        ]
+      },
+      "review_note": "Other days or part-days declared generally for a State, Territory or region qualify unless excluded by regulation.",
+      "passage_ids": [
+        "115(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s115_state_substitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "valid_state_substitution",
+        "substituted_day"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "valid_state_substitution"
+          },
+          {
+            "var": "substituted_day"
+          }
+        ]
+      },
+      "review_note": "A valid State or Territory substitution makes the substituted day the holiday.",
+      "passage_ids": [
+        "115(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s115_instrument_substitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "instrument_terms",
+        "employer_employee_agree"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrument_terms"
+          },
+          {
+            "var": "employer_employee_agree"
+          }
+        ]
+      },
+      "review_note": "Instrument terms may provide for agreed substitution.",
+      "passage_ids": [
+        "115(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s115_free_substitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "award_agreement_free",
+        "employer_employee_agree"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "var": "employer_employee_agree"
+          }
+        ]
+      },
+      "review_note": "An award/agreement-free employee and employer may agree to substitution.",
+      "passage_ids": [
+        "115(4)"
+      ]
+    }
+  ]
+}

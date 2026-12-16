@@ -1,0 +1,100 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:25:09.798889+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "111",
+  "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service",
+  "extractor_version": 5,
+  "provision_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+  "focus": "5",
+  "focus_span": {
+    "start": 1547,
+    "end": 2151,
+    "sha256": "6dbbbe25a79c2901b41853c2cc532ee28ccd98017af021c99e0480c17a971e57"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employer must pay for an absence day.",
+  "usage": {
+    "elapsed_ms": 2331.57,
+    "prompt_tokens": 418,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 225,
+    "load_duration_ns": 127045778
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2331.57,
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 225,
+        "load_duration_ns": 127045778
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_pay_for_absence_day",
+    "meaning": "true means the employer is required to pay the employee for a specific absence day due to jury service",
+    "inputs": [
+      "absence_day_is_first_10_days",
+      "jury_service_summons_valid",
+      "employee_is_absent_for_jury_service"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "absence_day_is_first_10_days",
+          "value": true
+        },
+        {
+          "input": "jury_service_summons_valid",
+          "value": true
+        },
+        {
+          "input": "employee_is_absent_for_jury_service",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the calculation of pay for the first 10 days",
+      "does not model the definition of 'jury service summons'",
+      "does not model the requirement for evidence under subsection (3)",
+      "does not model the reference to total amount of jury service pay in subsection (4)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "absence_day_is_first_10_days"
+      },
+      {
+        "var": "jury_service_summons_valid"
+      },
+      {
+        "var": "employee_is_absent_for_jury_service"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1547,
+    "end": 1717,
+    "sha256": "23386e0eed356d7e1e0414488207d018c1cabbcb48f1bb73b6eac0c3a52b49e7"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,121 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "113A",
+  "provision_key": "v3:c2921c974779d01a83e9dcf45b8067ba19bffc5982de4ad1dc53310d3a3a5228",
+  "provision_sha256": "6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "113A": {
+      "start": 0,
+      "end": 2092,
+      "sha256": "6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9"
+    },
+    "113A(1)": {
+      "start": 118,
+      "end": 920,
+      "sha256": "49647a24fb8e5138d4ef17856b708525e650febd7d0c50a9896758539295b273"
+    },
+    "113A(2)": {
+      "start": 921,
+      "end": 1406,
+      "sha256": "bc4af0af4953fd4d354e51c1a240f6a2cfce5e7113ab0d5f333af7fbcbad381f"
+    },
+    "113A(3)": {
+      "start": 1407,
+      "end": 1877,
+      "sha256": "fad004fe1900276c09ed3f123ef71561586279815d88ceb92a15a34e72f81c12"
+    },
+    "113A(4)": {
+      "start": 1878,
+      "end": 2092,
+      "sha256": "eeef851905e713fd09cd4f2b33a7e1a24443cea188550329e9592520876aecce"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s113a_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "precommencement_listed_applies",
+        "denies_leave",
+        "ceased",
+        "immediate_replacement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "precommencement_listed_applies"
+          },
+          {
+            "var": "denies_leave"
+          },
+          {
+            "var": "ceased"
+          },
+          {
+            "var": "immediate_replacement"
+          }
+        ]
+      },
+      "review_note": "A listed pre-commencement instrument denying leave ceases and is immediately replaced by an enterprise agreement.",
+      "passage_ids": [
+        "113A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s113a_discount_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "specified_period",
+        "within_first_instrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "specified_period"
+          },
+          {
+            "var": "within_first_instrument"
+          }
+        ]
+      },
+      "review_note": "A replacement may exclude some or all service during the first instrument for qualification or amount of long service leave.",
+      "passage_ids": [
+        "113A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s113a_excluded_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "permitted_terms",
+        "later_agreement_otherwise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permitted_terms"
+          },
+          {
+            "not": {
+              "var": "later_agreement_otherwise"
+            }
+          }
+        ]
+      },
+      "review_note": "Excluded service never counts unless a later agreement provides otherwise.",
+      "passage_ids": [
+        "113A(3)"
+      ]
+    }
+  ]
+}

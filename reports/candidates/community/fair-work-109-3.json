@@ -1,0 +1,136 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:24:56.652177+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "109",
+  "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity",
+  "extractor_version": 5,
+  "provision_sha256": "2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0",
+  "focus": "3",
+  "focus_span": {
+    "start": 1303,
+    "end": 2263,
+    "sha256": "f13aad0f6aa76c81f23c1121388444cb85d163c8a2d725924ccffa0781228d93"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a body is recognised.",
+  "usage": {
+    "elapsed_ms": 3385.14,
+    "prompt_tokens": 514,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 315,
+    "load_duration_ns": 137948000
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3385.14,
+        "prompt_tokens": 514,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 315,
+        "load_duration_ns": 137948000
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "body_recognised",
+    "meaning": "true means the body is a recognised emergency management body under subsection 3 of section 109",
+    "inputs": [
+      "plan_copied_with_emergency_disaster",
+      "commonwealth_state_territory_prepared",
+      "fire_civil_defence_rescue_body",
+      "substantial_purpose_safety_property_response",
+      "regulated_body",
+      "not_established_for_employee_absence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "plan_copied_with_emergency_disaster",
+          "value": true
+        },
+        {
+          "input": "commonwealth_state_territory_prepared",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "fire_civil_defence_rescue_body",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "substantial_purpose_safety_property_response",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "regulated_body",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "not_established_for_employee_absence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'emergency' or 'natural disaster'",
+      "does not model the definition of 'substantial purpose'",
+      "does not model the definition of 'regulated body'",
+      "does not model the definition of 'body'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "plan_copied_with_emergency_disaster"
+          },
+          {
+            "var": "commonwealth_state_territory_prepared"
+          }
+        ]
+      },
+      {
+        "var": "fire_civil_defence_rescue_body"
+      },
+      {
+        "var": "substantial_purpose_safety_property_response"
+      },
+      {
+        "var": "regulated_body"
+      },
+      {
+        "var": "not_established_for_employee_absence"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1303,
+    "end": 1349,
+    "sha256": "3917509f65987e3b4057fe33f9f81e0f583bc64d75f4b2c14ac4f3f3b5c400d6"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 61,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

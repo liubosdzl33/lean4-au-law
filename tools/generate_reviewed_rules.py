@@ -284,6 +284,14 @@ def validate_rule(rule: dict, source_by_key: dict[str, dict]) -> None:
         raise ValueError(f"unsupported rule kind: {rule.get('kind')!r}")
     if rule.get("kind") == "reviewed_boolean_formula" and "reviewed_on" in rule:
         expected_keys = expected_keys | {"reviewed_on"}
+    if rule.get("kind") == "fair_work_s345_scope" and (
+        "extractor_version" in rule or "provision_key" in rule
+    ):
+        expected_keys = expected_keys | {"extractor_version", "provision_key"}
+        if rule.get("extractor_version") != 5 or not re.fullmatch(
+            r"v3:[0-9a-f]{64}", str(rule.get("provision_key", ""))
+        ):
+            raise ValueError("Fair Work section 345 requires a v5 extraction and v3 provision key")
     if set(rule) != expected_keys:
         raise ValueError(f"{rule.get('id', '<unknown>')}: fields must be exactly {sorted(expected_keys)}")
     if "reviewed_on" in rule:

@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-110-2-retry",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:0833b0ef7e7cc90a09047878443404dffd64b6f90d162f02167481eeeab1dd84",
+      "focus": "2",
+      "task": "Whether the notice was given as soon as practicable and states the expected absence period."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "116",
+  "provision_key": "v3:079f9432d09f91f86afa90255ccdc86e0342160e13cd3a0a17a3a01c1d7c4d4f",
+  "provision_sha256": "7fdd1fb6b94ac4d14a5677df442b741d0b98bf17c0a9d4d72af695f4a34c71e6",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "116": {
+      "start": 0,
+      "end": 718,
+      "sha256": "7fdd1fb6b94ac4d14a5677df442b741d0b98bf17c0a9d4d72af695f4a34c71e6"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s116_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "absence_in_accordance",
+        "ordinary_hours"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "absence_in_accordance"
+          },
+          {
+            "var": "ordinary_hours"
+          }
+        ]
+      },
+      "review_note": "Qualifying public-holiday absence is paid at base rate for ordinary hours; no ordinary hours means no payment.",
+      "passage_ids": [
+        "116"
+      ]
+    }
+  ]
+}

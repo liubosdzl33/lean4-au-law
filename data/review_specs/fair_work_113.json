@@ -1,0 +1,222 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "113",
+  "provision_key": "v3:491b1a5df2758dcc707766e6655ea07d881f0f5b3d018f5e475541841431b44c",
+  "provision_sha256": "c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "113": {
+      "start": 0,
+      "end": 4351,
+      "sha256": "c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed"
+    },
+    "113(1)": {
+      "start": 121,
+      "end": 572,
+      "sha256": "ee5785a2ae86d34764bdab6713fe2bc514bbd5c5db2fd394eb9a08262dd4bc59"
+    },
+    "113(2)": {
+      "start": 573,
+      "end": 1435,
+      "sha256": "3a6c14c018ac44c4d1b39926a416b5818f6b6ebfb93066661777c3ece561f4c5"
+    },
+    "113(3)": {
+      "start": 1436,
+      "end": 2065,
+      "sha256": "9461571e6ee28c5e7d4eced7cae9e7c7257191ae31a32242f7ec16ad88d50731"
+    },
+    "113(3A)": {
+      "start": 2066,
+      "end": 2476,
+      "sha256": "4748f19153e41d2dc9a7ef136ba56a113d0eabd714eded5878d92db28d5d3ec1"
+    },
+    "113(4)": {
+      "start": 2477,
+      "end": 2677,
+      "sha256": "15ed64020357926fc54cddbde00cd11ce9f75afb8e3af2b2199e53332c52150f"
+    },
+    "113(5)": {
+      "start": 2678,
+      "end": 3184,
+      "sha256": "680aed750b6f42f7a5b285e25656e2ada8600dcac644e56c59e030683faee0f7"
+    },
+    "113(6)": {
+      "start": 3185,
+      "end": 4136,
+      "sha256": "3467f129dff4cb26c93c77c08820cde1607e9bbfcdba6addb52ea0d1823b1011"
+    },
+    "113(7)": {
+      "start": 4137,
+      "end": 4351,
+      "sha256": "61f81d67598feb564300b2056560c65502c52d939a26670b311a8f8d1fb795fe"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s113_award_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "precommencement_workplace_or_awa",
+        "precommencement_listed_instrument",
+        "expressly_deals"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "precommencement_workplace_or_awa"
+          },
+          {
+            "and": [
+              {
+                "var": "precommencement_listed_instrument"
+              },
+              {
+                "var": "expressly_deals"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A qualifying pre-commencement workplace agreement or AWA, or listed instrument expressly dealing with leave, displaces subsection 1.",
+      "passage_ids": [
+        "113(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s113_award_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "award_or_state_reference",
+        "applies_at_test_time",
+        "current_circumstances",
+        "entitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "award_or_state_reference"
+          },
+          {
+            "var": "applies_at_test_time"
+          },
+          {
+            "var": "current_circumstances"
+          },
+          {
+            "var": "entitled"
+          }
+        ]
+      },
+      "review_note": "Applicable award-derived terms are terms that would have applied at the statutory test time in current circumstances and entitled the employee to leave, including ancillary terms.",
+      "passage_ids": [
+        "113(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s113_test_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "division_2b_employee",
+        "before_part",
+        "before_referral"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "division_2b_employee"
+                }
+              },
+              {
+                "var": "before_part"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "division_2b_employee"
+              },
+              {
+                "var": "before_referral"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The test time is immediately before commencement of the Part, or before the Division 2B referral commencement for a Division 2B employee.",
+      "passage_ids": [
+        "113(3A)"
+      ]
+    },
+    {
+      "id": "fair_work_s113_agreement_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "order_in_operation",
+        "applies_at_test_time",
+        "no_award_terms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_in_operation"
+          },
+          {
+            "var": "applies_at_test_time"
+          },
+          {
+            "var": "no_award_terms"
+          }
+        ]
+      },
+      "review_note": "Agreement-derived terms require an operative order, historical application in current circumstances and no applicable award-derived terms.",
+      "passage_ids": [
+        "113(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s113_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "eligible_instrument",
+        "multijurisdiction_scheme",
+        "no_less_beneficial",
+        "application",
+        "fwc_satisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligible_instrument"
+          },
+          {
+            "var": "multijurisdiction_scheme"
+          },
+          {
+            "var": "no_less_beneficial"
+          },
+          {
+            "var": "application"
+          },
+          {
+            "var": "fwc_satisfied"
+          }
+        ]
+      },
+      "review_note": "The FWC may order qualifying historical agreement terms on application if the multijurisdiction scheme is overall no less beneficial.",
+      "passage_ids": [
+        "113(6)"
+      ]
+    }
+  ]
+}

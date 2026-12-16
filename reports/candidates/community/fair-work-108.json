@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:24:47.319673+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "108",
+  "provision_key": "v3:d8ab7ed0e4ae989868b36aa9a199b7e74b5bc53f9ff97da1a47c2485578cd80d",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 108 Entitlement to be absent from employment for engaging in eligible community service activity",
+  "extractor_version": 5,
+  "provision_sha256": "9b80f765202e65bf7cf99cde40cc00529dc0f6cbe3acca210e1430b8140f895a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 572,
+    "sha256": "9b80f765202e65bf7cf99cde40cc00529dc0f6cbe3acca210e1430b8140f895a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a period of community service absence is covered.",
+  "usage": {
+    "elapsed_ms": 2065.8,
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 130832799
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2283.07,
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 137505706
+      },
+      "validation_error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2065.8,
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 130832799
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "community_service_absence_covered",
+    "meaning": "true means the period of community service absence is covered under the entitlement",
+    "inputs": [
+      "eligible_activity",
+      "reasonable_travelling_time",
+      "reasonable_rest_time",
+      "not_jury_service"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "eligible_activity",
+          "value": true
+        },
+        {
+          "input": "reasonable_travelling_time",
+          "value": true
+        },
+        {
+          "input": "reasonable_rest_time",
+          "value": true
+        },
+        {
+          "input": "not_jury_service",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the reasonableness of the absence is not quantified",
+      "the definition of 'eligible community service activity' is not modeled",
+      "the determination of 'reasonable travelling time' and 'reasonable rest time' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "eligible_activity"
+      },
+      {
+        "var": "reasonable_travelling_time"
+      },
+      {
+        "var": "reasonable_rest_time"
+      },
+      {
+        "var": "not_jury_service"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 97,
+    "end": 231,
+    "sha256": "6d57af052c7cdb63083e7651499bb26449959c180dfeb0f8873ef87216912292"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

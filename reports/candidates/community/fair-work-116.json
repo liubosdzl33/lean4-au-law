@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:25:29.971559+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "116",
+  "provision_key": "v3:079f9432d09f91f86afa90255ccdc86e0342160e13cd3a0a17a3a01c1d7c4d4f",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 116 Payment for absence on public holiday",
+  "extractor_version": 5,
+  "provision_sha256": "7fdd1fb6b94ac4d14a5677df442b741d0b98bf17c0a9d4d72af695f4a34c71e6",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 718,
+    "sha256": "7fdd1fb6b94ac4d14a5677df442b741d0b98bf17c0a9d4d72af695f4a34c71e6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether public holiday absence is paid.",
+  "usage": {
+    "elapsed_ms": 1680.15,
+    "prompt_tokens": 419,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 153,
+    "load_duration_ns": 131795918
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1680.15,
+        "prompt_tokens": 419,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 153,
+        "load_duration_ns": 131795918
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "public_holiday_absence_paid",
+    "meaning": "true means the employee is entitled to payment for absence on a public holiday",
+    "inputs": [
+      "absent_on_public_holiday",
+      "has_ordinary_hours_on_holiday"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "absent_on_public_holiday",
+          "value": true
+        },
+        {
+          "input": "has_ordinary_hours_on_holiday",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "casual_employee_not_rostered",
+      "part_time_hours_do_not_include_day"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "absent_on_public_holiday"
+      },
+      {
+        "var": "has_ordinary_hours_on_holiday"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 42,
+    "end": 315,
+    "sha256": "26f1200d130fc586e128d2458324f726a518b4501f9eae9fdb7a51739fd26fc6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

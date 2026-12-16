@@ -1,0 +1,67 @@
+{
+  "updated_at_utc": "2026-12-16T08:25:29.984175+00:00",
+  "jobs_sha256": "77281a50b3f87842497bd1e86cc130db568530f3b0c3f293706d28b5bb1ee882",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-108",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "96621948f1ac126efd3047b51d3c2d635787620c0c9f454fa3f41764628ba42a"
+    },
+    {
+      "name": "fair-work-109-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5dd1cff61c62b7368d57468840ace26295d8f7b43479db39d9ab0b72dde6460c"
+    },
+    {
+      "name": "fair-work-109-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "50715d29bfea702c565d4593d2621fc11bfda2e727ff1cd0a5442a53e123646b"
+    },
+    {
+      "name": "fair-work-110-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n"
+    },
+    {
+      "name": "fair-work-111-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "da00a62e0a8ac993d823ca95b344c6e3b232f1490c0334673abf2d62377afff8"
+    },
+    {
+      "name": "fair-work-111-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "27cb3fe76c5a7cad12d50bae914aaead4efebcf92846c78077756f34cb547d00"
+    },
+    {
+      "name": "fair-work-112-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "904e2d03010d4a21988961f0743c1e885e0719580300b200807c902d335f13bd"
+    },
+    {
+      "name": "fair-work-113-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fbcf5c65987162b30db5d5ea87c6095c2d47995ab421c6f2c04b5e00689d7bf4"
+    },
+    {
+      "name": "fair-work-113a-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c980acc6ec13751d3f60d68a08d016e18e451bc40ce9bcf09f263b92ad856333"
+    },
+    {
+      "name": "fair-work-114-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "18296b2824d78a0100002b6f55c7956706b3e0128085d3dcff38f76b37cc7ca9"
+    },
+    {
+      "name": "fair-work-115-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "024fc6e9eebb17b5904176cecc2aede51678402113eacdce988d6a09adcdab9d"
+    },
+    {
+      "name": "fair-work-116",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ebedc475bc112d77fb51dca9396a9c02895859c6f13b661e654a1760ee31ec72"
+    }
+  ]
+}

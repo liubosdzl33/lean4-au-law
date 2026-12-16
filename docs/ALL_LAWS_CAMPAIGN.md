@@ -4,6 +4,23 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Source-heading gap audit — 16 December 2026
+
+The [gap audit](FORMALIZATION_GAP.md) matches 1,557 rules to 400 extracted
+headings across 15 pinned Commonwealth sources. Another 21,070 headings have
+no matching rule. A source-bound rule does not establish full heading coverage.
+The audit also exposed a legacy section 345 excerpt containing the next
+division heading. Its binding now uses the exact section text and provision key.
+
+## Community service and public holidays increment — 16 December 2026
+
+Sections 108–116, including 113A, add 36 records across ten sections.
+The ledger contains 1,557 records across 399 title-section pairs.
+The generator checks 1,426 Boolean tables over 106,796 assignments,
+including 74,028 rows in 1,425 Lean tables and 32,768 Python rows.
+The passage check verified 538 links across 556 passages. Twelve saved
+drafts were compared in 36 cases. See [community service](FAIR_WORK_COMMUNITY.md).
+
 ## Personal and related leave increment — 16 December 2026
 
 Sections 95–107, including 106A–106E and 106BA, add 48 records across

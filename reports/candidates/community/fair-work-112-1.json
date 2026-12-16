@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:25:12.979520+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "112",
+  "provision_key": "v3:b797600aa96c7b07b1ce7d5e824552f77f68b7e4e730fc8c1ee68e0f1ce4da85",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 112 State and Territory laws that are not excluded",
+  "extractor_version": 5,
+  "provision_sha256": "a076be1225adc7f0fc3e1a29eda5d52b3cdbb1b4e3102fc1ba50c91e36cd2fd3",
+  "focus": "1",
+  "focus_span": {
+    "start": 51,
+    "end": 503,
+    "sha256": "858eb815e5deeaa448056667ed767bccb86f89db8afe0b3e366eb6ed16ec9ec7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a more beneficial State entitlement is preserved.",
+  "usage": {
+    "elapsed_ms": 2014.8,
+    "prompt_tokens": 348,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 128840397
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2014.8,
+        "prompt_tokens": 348,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 128840397
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "more_beneficial_state_entitlement_preserved",
+    "meaning": "true means the State or Territory law provides entitlements more beneficial to employees than those under this Division",
+    "inputs": [
+      "state_law_provides_entitlements",
+      "entitlements_more_beneficial_to_employees"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_law_provides_entitlements",
+          "value": true
+        },
+        {
+          "input": "entitlements_more_beneficial_to_employees",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific nature of the entitlements",
+      "does not model the definition of 'eligible community service activities'",
+      "does not model the exclusions specified in the Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "state_law_provides_entitlements"
+      },
+      {
+        "var": "entitlements_more_beneficial_to_employees"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 51,
+    "end": 352,
+    "sha256": "eb904b06dd5fa832892736eb65ae2474cc036d831b06f031ca5aa17229591ea5"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

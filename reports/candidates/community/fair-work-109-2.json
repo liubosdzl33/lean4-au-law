@@ -1,0 +1,146 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:24:52.080556+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "109",
+  "provision_key": "v3:b7da70145402ef8fe223429aa019d5459877998f519fa7962eec6ed77d536bad",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity",
+  "extractor_version": 5,
+  "provision_sha256": "2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0",
+  "focus": "2",
+  "focus_span": {
+    "start": 466,
+    "end": 1303,
+    "sha256": "65f89e194110f03174560ceb8e552534c6cc426e73dc044b49649886b7f6678e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether voluntary emergency management qualifies.",
+  "usage": {
+    "elapsed_ms": 3593.1,
+    "prompt_tokens": 455,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 348,
+    "load_duration_ns": 129124921
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3593.1,
+        "prompt_tokens": 455,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 348,
+        "load_duration_ns": 129124921
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "voluntary_emergency_management_qualifies",
+    "meaning": "true means the employee meets all conditions in subsection 2 of section 109",
+    "inputs": [
+      "activity_involves_emergency_or_natural_disaster",
+      "voluntary_basis",
+      "member_or_member_like_association",
+      "requested_by_body",
+      "reasonable_to_expect_request"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "activity_involves_emergency_or_natural_disaster",
+          "value": true
+        },
+        {
+          "input": "voluntary_basis",
+          "value": true
+        },
+        {
+          "input": "member_or_member_like_association",
+          "value": true
+        },
+        {
+          "input": "requested_by_body",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "activity_involves_emergency_or_natural_disaster",
+          "value": true
+        },
+        {
+          "input": "voluntary_basis",
+          "value": true
+        },
+        {
+          "input": "member_or_member_like_association",
+          "value": true
+        },
+        {
+          "input": "reasonable_to_expect_request",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the interpretation of 'reasonable to expect' is not modeled",
+      "the definition of 'recognised emergency management body' is not modeled",
+      "the definition of 'honorarium, gratuity or similar payment' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "activity_involves_emergency_or_natural_disaster"
+          },
+          {
+            "var": "voluntary_basis"
+          },
+          {
+            "var": "member_or_member_like_association"
+          },
+          {
+            "var": "requested_by_body"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "activity_involves_emergency_or_natural_disaster"
+          },
+          {
+            "var": "voluntary_basis"
+          },
+          {
+            "var": "member_or_member_like_association"
+          },
+          {
+            "var": "reasonable_to_expect_request"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 466,
+    "end": 551,
+    "sha256": "70861f0646f2dcfb90adf359c56e56953387d8205bb46431ec1b6afeb0d104f8"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

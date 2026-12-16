@@ -1,0 +1,78 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:25:06.299612+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "111",
+  "provision_key": "v3:ab01550074eea2fc809e6e5e232d4db940ce06d3b30f5db6546008d5d4bc4306",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service",
+  "extractor_version": 5,
+  "provision_sha256": "2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18",
+  "focus": "4",
+  "focus_span": {
+    "start": 1009,
+    "end": 1547,
+    "sha256": "9b75fd2656a180aa28002280a6da38bfdf032ba884516bbbea2cfb01dd7f01fc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether jury service pay is payable when evidence is required.",
+  "usage": {
+    "elapsed_ms": 1609.03,
+    "prompt_tokens": 388,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 134424525
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1609.03,
+        "prompt_tokens": 388,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 134424525
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "jury_service_pay_payable_when_evidence_required",
+    "meaning": "true means the employee is entitled to payment under subsection (2) after providing the evidence referred to in subsection (3)",
+    "inputs": [
+      "evidence_provided"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "evidence_provided",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the reduction applies only if the evidence discloses jury service pay that has been paid or is payable",
+      "payment only required for first 10 days of absence"
+    ]
+  },
+  "formula": {
+    "var": "evidence_provided"
+  },
+  "evidence_span": {
+    "start": 1265,
+    "end": 1495,
+    "sha256": "dd57e28affd65e7db2c976e8c6de48378c6139cbcf761aa76807b8d0d9a43ae4"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

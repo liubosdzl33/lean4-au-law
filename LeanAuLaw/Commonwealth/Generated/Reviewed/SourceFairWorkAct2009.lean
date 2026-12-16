@@ -19,10 +19,10 @@ def fair_work_act_section_340_protection_is_civil_remedy_provision : Bool := tru
 theorem fair_work_act_section_340_protection_civil_remedy_status : fair_work_act_section_340_protection_is_civil_remedy_provision = true := rfl
 
 /- Reviewed on 2026-12-16. Models subsection (1)'s representation conditions and subsection (2)'s non-reliance limit; legal meaning of workplace rights and expected reliance remain inputs.
-   Source: Fair Work Act 2009, C2026C00355, section 345(1)-(2).
+   Source: Fair Work Act 2009, C2026C00355, 345(1)-(2).
    Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
    Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
-   Extracted provision SHA-256: 48560bd2bc8f03baa38a38eb3ccc33b29c94baa224b55bbc5756932581b56d59. -/
+   Extracted provision SHA-256: 2468ab106021712fe90306a6b9cc74de34645e718812ebd1ddc4f817256b7aae. -/
 def fair_work_act_section_345_misrepresentation (knowinglyOrRecklessly falseOrMisleading aboutOtherWorkplaceRightOrItsExerciseOrEffect recipientExpectedToRely : Bool) : Bool :=
   if recipientExpectedToRely then knowinglyOrRecklessly && falseOrMisleading && aboutOtherWorkplaceRightOrItsExerciseOrEffect else false
 theorem fair_work_act_section_345_misrepresentation_all_conditions_must_hold :
@@ -5312,6 +5312,729 @@ theorem fair_work_s107_instrument_evidence_depends_on_paid_personal_unpaid_carer
 theorem fair_work_s107_instrument_evidence_rejecting_assignment :
     fair_work_s107_instrument_evidence false false = false := rfl
 
+/- Reviewed on 2026-12-16. Eligible activity time, reasonable associated travel or immediate rest is covered, with reasonable absence required except for jury service.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 108 Entitlement to be absent from employment for engaging in eligible community service activity.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9b80f765202e65bf7cf99cde40cc00529dc0f6cbe3acca210e1430b8140f895a. -/
+def fair_work_s108_period (eligible_activity activity_time reasonable_travel reasonable_immediate_rest jury_service reasonable_absence : Bool) : Bool :=
+  (eligible_activity && (activity_time || reasonable_travel || reasonable_immediate_rest) && (jury_service || reasonable_absence))
+theorem fair_work_s108_period_satisfying_assignment :
+    fair_work_s108_period true false false true false true = true := rfl
+theorem fair_work_s108_period_depends_on_eligible_activity :
+    (fair_work_s108_period false false false true false true = false) ∧
+      fair_work_s108_period true false false true false true = true := by constructor <;> rfl
+theorem fair_work_s108_period_depends_on_activity_time :
+    (fair_work_s108_period true false false false false true = false) ∧
+      fair_work_s108_period true true false false false true = true := by constructor <;> rfl
+theorem fair_work_s108_period_depends_on_reasonable_travel :
+    (fair_work_s108_period true false false false false true = false) ∧
+      fair_work_s108_period true false true false false true = true := by constructor <;> rfl
+theorem fair_work_s108_period_depends_on_reasonable_immediate_rest :
+    (fair_work_s108_period true false false false false true = false) ∧
+      fair_work_s108_period true false false true false true = true := by constructor <;> rfl
+theorem fair_work_s108_period_depends_on_jury_service :
+    (fair_work_s108_period true false false true false false = false) ∧
+      fair_work_s108_period true false false true true false = true := by constructor <;> rfl
+theorem fair_work_s108_period_depends_on_reasonable_absence :
+    (fair_work_s108_period true false false true false false = false) ∧
+      fair_work_s108_period true false false true false true = true := by constructor <;> rfl
+theorem fair_work_s108_period_rejecting_assignment :
+    fair_work_s108_period false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Required jury service, voluntary emergency management or a prescribed activity qualifies.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0. -/
+def fair_work_s109_eligible (required_jury voluntary_emergency prescribed_activity : Bool) : Bool :=
+  (required_jury || voluntary_emergency || prescribed_activity)
+theorem fair_work_s109_eligible_satisfying_assignment :
+    fair_work_s109_eligible false false true = true := rfl
+theorem fair_work_s109_eligible_depends_on_required_jury :
+    (fair_work_s109_eligible false false false = false) ∧
+      fair_work_s109_eligible true false false = true := by constructor <;> rfl
+theorem fair_work_s109_eligible_depends_on_voluntary_emergency :
+    (fair_work_s109_eligible false false false = false) ∧
+      fair_work_s109_eligible false true false = true := by constructor <;> rfl
+theorem fair_work_s109_eligible_depends_on_prescribed_activity :
+    (fair_work_s109_eligible false false false = false) ∧
+      fair_work_s109_eligible false false true = true := by constructor <;> rfl
+theorem fair_work_s109_eligible_rejecting_assignment :
+    fair_work_s109_eligible false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A voluntary emergency activity needs a recognised body connection and a request, or a likely request if circumstances permitted. Honoraria do not alone defeat voluntariness.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0. -/
+def fair_work_s109_voluntary (emergency_or_disaster voluntary member_association recognised_body requested likely_if_possible : Bool) : Bool :=
+  (emergency_or_disaster && voluntary && member_association && recognised_body && (requested || likely_if_possible))
+theorem fair_work_s109_voluntary_satisfying_assignment :
+    fair_work_s109_voluntary true true true true false true = true := rfl
+theorem fair_work_s109_voluntary_depends_on_emergency_or_disaster :
+    (fair_work_s109_voluntary false true true true false true = false) ∧
+      fair_work_s109_voluntary true true true true false true = true := by constructor <;> rfl
+theorem fair_work_s109_voluntary_depends_on_voluntary :
+    (fair_work_s109_voluntary true false true true false true = false) ∧
+      fair_work_s109_voluntary true true true true false true = true := by constructor <;> rfl
+theorem fair_work_s109_voluntary_depends_on_member_association :
+    (fair_work_s109_voluntary true true false true false true = false) ∧
+      fair_work_s109_voluntary true true true true false true = true := by constructor <;> rfl
+theorem fair_work_s109_voluntary_depends_on_recognised_body :
+    (fair_work_s109_voluntary true true true false false true = false) ∧
+      fair_work_s109_voluntary true true true true false true = true := by constructor <;> rfl
+theorem fair_work_s109_voluntary_depends_on_requested :
+    (fair_work_s109_voluntary true true true true false false = false) ∧
+      fair_work_s109_voluntary true true true true true false = true := by constructor <;> rfl
+theorem fair_work_s109_voluntary_depends_on_likely_if_possible :
+    (fair_work_s109_voluntary true true true true false false = false) ∧
+      fair_work_s109_voluntary true true true true false true = true := by constructor <;> rfl
+theorem fair_work_s109_voluntary_rejecting_assignment :
+    fair_work_s109_voluntary false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Recognised bodies have a qualifying role, purpose or prescription, excluding bodies established or continued for the leave-entitlement purpose.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0. -/
+def fair_work_s109_recognised (government_plan_role fire_civil_rescue substantial_emergency_purpose prescribed_body entitlement_purpose : Bool) : Bool :=
+  ((government_plan_role || fire_civil_rescue || substantial_emergency_purpose || prescribed_body) && (!entitlement_purpose))
+theorem fair_work_s109_recognised_satisfying_assignment :
+    fair_work_s109_recognised false false false true false = true := rfl
+theorem fair_work_s109_recognised_depends_on_government_plan_role :
+    (fair_work_s109_recognised false false false false false = false) ∧
+      fair_work_s109_recognised true false false false false = true := by constructor <;> rfl
+theorem fair_work_s109_recognised_depends_on_fire_civil_rescue :
+    (fair_work_s109_recognised false false false false false = false) ∧
+      fair_work_s109_recognised false true false false false = true := by constructor <;> rfl
+theorem fair_work_s109_recognised_depends_on_substantial_emergency_purpose :
+    (fair_work_s109_recognised false false false false false = false) ∧
+      fair_work_s109_recognised false false true false false = true := by constructor <;> rfl
+theorem fair_work_s109_recognised_depends_on_prescribed_body :
+    (fair_work_s109_recognised false false false false false = false) ∧
+      fair_work_s109_recognised false false false true false = true := by constructor <;> rfl
+theorem fair_work_s109_recognised_depends_on_entitlement_purpose :
+    (fair_work_s109_recognised false false false true false = true) ∧
+      fair_work_s109_recognised false false false true true = false := by constructor <;> rfl
+theorem fair_work_s109_recognised_rejecting_assignment :
+    fair_work_s109_recognised false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Regulations may prescribe activities of a community service nature.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 109 Meaning of eligible community service activity / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2ffd338f1d4b7a20a7feb87423500b51cb8ee9ba392663c7c8817a723faa56a0. -/
+def fair_work_s109_prescribable (community_service_nature : Bool) : Bool :=
+  community_service_nature
+theorem fair_work_s109_prescribable_satisfying_assignment :
+    fair_work_s109_prescribable true = true := rfl
+theorem fair_work_s109_prescribable_depends_on_community_service_nature :
+    (fair_work_s109_prescribable false = false) ∧
+      fair_work_s109_prescribable true = true := by constructor <;> rfl
+theorem fair_work_s109_prescribable_rejecting_assignment :
+    fair_work_s109_prescribable false = false := rfl
+
+/- Reviewed on 2026-12-16. Notice is required for a covered absence.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 110 Notice and evidence requirements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996. -/
+def fair_work_s110_notice (notice_given : Bool) : Bool :=
+  notice_given
+theorem fair_work_s110_notice_satisfying_assignment :
+    fair_work_s110_notice true = true := rfl
+theorem fair_work_s110_notice_depends_on_notice_given :
+    (fair_work_s110_notice false = false) ∧
+      fair_work_s110_notice true = true := by constructor <;> rfl
+theorem fair_work_s110_notice_rejecting_assignment :
+    fair_work_s110_notice false = false := rfl
+
+/- Reviewed on 2026-12-16. Notice must be as soon as practicable and specify the period or expected period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 110 Notice and evidence requirements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996. -/
+def fair_work_s110_notice_contents (as_soon_as_practicable period_or_expected : Bool) : Bool :=
+  (as_soon_as_practicable && period_or_expected)
+theorem fair_work_s110_notice_contents_satisfying_assignment :
+    fair_work_s110_notice_contents true true = true := rfl
+theorem fair_work_s110_notice_contents_depends_on_as_soon_as_practicable :
+    (fair_work_s110_notice_contents false true = false) ∧
+      fair_work_s110_notice_contents true true = true := by constructor <;> rfl
+theorem fair_work_s110_notice_contents_depends_on_period_or_expected :
+    (fair_work_s110_notice_contents true false = false) ∧
+      fair_work_s110_notice_contents true true = true := by constructor <;> rfl
+theorem fair_work_s110_notice_contents_rejecting_assignment :
+    fair_work_s110_notice_contents false false = false := rfl
+
+/- Reviewed on 2026-12-16. When required, evidence must satisfy a reasonable person of eligible community service.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 110 Notice and evidence requirements / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996. -/
+def fair_work_s110_evidence (required reasonable_evidence : Bool) : Bool :=
+  ((!required) || reasonable_evidence)
+theorem fair_work_s110_evidence_satisfying_assignment :
+    fair_work_s110_evidence false false = true := rfl
+theorem fair_work_s110_evidence_depends_on_required :
+    (fair_work_s110_evidence false false = true) ∧
+      fair_work_s110_evidence true false = false := by constructor <;> rfl
+theorem fair_work_s110_evidence_depends_on_reasonable_evidence :
+    (fair_work_s110_evidence true false = false) ∧
+      fair_work_s110_evidence true true = true := by constructor <;> rfl
+theorem fair_work_s110_evidence_rejecting_assignment :
+    fair_work_s110_evidence true false = false := rfl
+
+/- Reviewed on 2026-12-16. The Division does not cover the absence unless notice and evidence obligations are met.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 110 Notice and evidence requirements / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996. -/
+def fair_work_s110_compliance (notice_compliant evidence_compliant : Bool) : Bool :=
+  (notice_compliant && evidence_compliant)
+theorem fair_work_s110_compliance_satisfying_assignment :
+    fair_work_s110_compliance true true = true := rfl
+theorem fair_work_s110_compliance_depends_on_notice_compliant :
+    (fair_work_s110_compliance false true = false) ∧
+      fair_work_s110_compliance true true = true := by constructor <;> rfl
+theorem fair_work_s110_compliance_depends_on_evidence_compliant :
+    (fair_work_s110_compliance true false = false) ∧
+      fair_work_s110_compliance true true = true := by constructor <;> rfl
+theorem fair_work_s110_compliance_rejecting_assignment :
+    fair_work_s110_compliance false false = false := rfl
+
+/- Reviewed on 2026-12-16. Jury-service pay applies to non-casual employees absent in accordance with the Division.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18. -/
+def fair_work_s111_scope (covered_absence jury_service noncasual : Bool) : Bool :=
+  (covered_absence && jury_service && noncasual)
+theorem fair_work_s111_scope_satisfying_assignment :
+    fair_work_s111_scope true true true = true := rfl
+theorem fair_work_s111_scope_depends_on_covered_absence :
+    (fair_work_s111_scope false true true = false) ∧
+      fair_work_s111_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s111_scope_depends_on_jury_service :
+    (fair_work_s111_scope true false true = false) ∧
+      fair_work_s111_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s111_scope_depends_on_noncasual :
+    (fair_work_s111_scope true true false = false) ∧
+      fair_work_s111_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s111_scope_rejecting_assignment :
+    fair_work_s111_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Base rate applies to ordinary hours, subject to the evidence and ten-day limits.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18. -/
+def fair_work_s111_base_pay (scope ordinary_hours : Bool) : Bool :=
+  (scope && ordinary_hours)
+theorem fair_work_s111_base_pay_satisfying_assignment :
+    fair_work_s111_base_pay true true = true := rfl
+theorem fair_work_s111_base_pay_depends_on_scope :
+    (fair_work_s111_base_pay false true = false) ∧
+      fair_work_s111_base_pay true true = true := by constructor <;> rfl
+theorem fair_work_s111_base_pay_depends_on_ordinary_hours :
+    (fair_work_s111_base_pay true false = false) ∧
+      fair_work_s111_base_pay true true = true := by constructor <;> rfl
+theorem fair_work_s111_base_pay_rejecting_assignment :
+    fair_work_s111_base_pay false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer may require evidence of necessary steps to obtain jury pay and the amount paid or payable, including nil.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18. -/
+def fair_work_s111_evidence_request (steps_to_obtain jury_pay_amount : Bool) : Bool :=
+  (steps_to_obtain && jury_pay_amount)
+theorem fair_work_s111_evidence_request_satisfying_assignment :
+    fair_work_s111_evidence_request true true = true := rfl
+theorem fair_work_s111_evidence_request_depends_on_steps_to_obtain :
+    (fair_work_s111_evidence_request false true = false) ∧
+      fair_work_s111_evidence_request true true = true := by constructor <;> rfl
+theorem fair_work_s111_evidence_request_depends_on_jury_pay_amount :
+    (fair_work_s111_evidence_request true false = false) ∧
+      fair_work_s111_evidence_request true true = true := by constructor <;> rfl
+theorem fair_work_s111_evidence_request_rejecting_assignment :
+    fair_work_s111_evidence_request false false = false := rfl
+
+/- Reviewed on 2026-12-16. If evidence is required, no payment is due until it is provided; disclosed jury pay reduces the amount.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18. -/
+def fair_work_s111_payment_evidence (required provided : Bool) : Bool :=
+  ((!required) || provided)
+theorem fair_work_s111_payment_evidence_satisfying_assignment :
+    fair_work_s111_payment_evidence false false = true := rfl
+theorem fair_work_s111_payment_evidence_depends_on_required :
+    (fair_work_s111_payment_evidence false false = true) ∧
+      fair_work_s111_payment_evidence true false = false := by constructor <;> rfl
+theorem fair_work_s111_payment_evidence_depends_on_provided :
+    (fair_work_s111_payment_evidence true false = false) ∧
+      fair_work_s111_payment_evidence true true = true := by constructor <;> rfl
+theorem fair_work_s111_payment_evidence_rejecting_assignment :
+    fair_work_s111_payment_evidence true false = false := rfl
+
+/- Reviewed on 2026-12-16. Employer payment is limited to the first ten days of absence for each summons.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18. -/
+/-- The source amount is expressed in days. -/
+def fair_work_s111_first_days : Nat := 10
+theorem fair_work_s111_first_days_equals_10 : fair_work_s111_first_days = 10 := rfl
+
+/- Reviewed on 2026-12-16. Jury service pay under Australian law excludes expense-related allowances.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18. -/
+def fair_work_s111_jury_pay (under_jury_law expense_allowance : Bool) : Bool :=
+  (under_jury_law && (!expense_allowance))
+theorem fair_work_s111_jury_pay_satisfying_assignment :
+    fair_work_s111_jury_pay true false = true := rfl
+theorem fair_work_s111_jury_pay_depends_on_under_jury_law :
+    (fair_work_s111_jury_pay false false = false) ∧
+      fair_work_s111_jury_pay true false = true := by constructor <;> rfl
+theorem fair_work_s111_jury_pay_depends_on_expense_allowance :
+    (fair_work_s111_jury_pay true false = true) ∧
+      fair_work_s111_jury_pay true true = false := by constructor <;> rfl
+theorem fair_work_s111_jury_pay_rejecting_assignment :
+    fair_work_s111_jury_pay false false = false := rfl
+
+/- Reviewed on 2026-12-16. A summons includes other instructions requiring attendance or jury service.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 111 Payment to employees (other than casuals) on jury service / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 2cb5a65a4fca5bea342a0611608fb0dcc7d2577d13c17987126c246b4687ac18. -/
+def fair_work_s111_summons (instruction requires_jury : Bool) : Bool :=
+  (instruction && requires_jury)
+theorem fair_work_s111_summons_satisfying_assignment :
+    fair_work_s111_summons true true = true := rfl
+theorem fair_work_s111_summons_depends_on_instruction :
+    (fair_work_s111_summons false true = false) ∧
+      fair_work_s111_summons true true = true := by constructor <;> rfl
+theorem fair_work_s111_summons_depends_on_requires_jury :
+    (fair_work_s111_summons true false = false) ∧
+      fair_work_s111_summons true true = true := by constructor <;> rfl
+theorem fair_work_s111_summons_rejecting_assignment :
+    fair_work_s111_summons false false = false := rfl
+
+/- Reviewed on 2026-12-16. More beneficial State or Territory entitlements are preserved subject to subsection 2.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 112 State and Territory laws that are not excluded / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a076be1225adc7f0fc3e1a29eda5d52b3cdbb1b4e3102fc1ba50c91e36cd2fd3. -/
+def fair_work_s112_preserved (state_territory_entitlement more_beneficial : Bool) : Bool :=
+  (state_territory_entitlement && more_beneficial)
+theorem fair_work_s112_preserved_satisfying_assignment :
+    fair_work_s112_preserved true true = true := rfl
+theorem fair_work_s112_preserved_depends_on_state_territory_entitlement :
+    (fair_work_s112_preserved false true = false) ∧
+      fair_work_s112_preserved true true = true := by constructor <;> rfl
+theorem fair_work_s112_preserved_depends_on_more_beneficial :
+    (fair_work_s112_preserved true false = false) ∧
+      fair_work_s112_preserved true true = true := by constructor <;> rfl
+theorem fair_work_s112_preserved_rejecting_assignment :
+    fair_work_s112_preserved false false = false := rfl
+
+/- Reviewed on 2026-12-16. A contrary regulation can qualify preservation for a prescribed activity.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 8 — Community service leave / section 112 State and Territory laws that are not excluded / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a076be1225adc7f0fc3e1a29eda5d52b3cdbb1b4e3102fc1ba50c91e36cd2fd3. -/
+def fair_work_s112_contrary_regulations (prescribed_activity contrary_provision : Bool) : Bool :=
+  (prescribed_activity && contrary_provision)
+theorem fair_work_s112_contrary_regulations_satisfying_assignment :
+    fair_work_s112_contrary_regulations true true = true := rfl
+theorem fair_work_s112_contrary_regulations_depends_on_prescribed_activity :
+    (fair_work_s112_contrary_regulations false true = false) ∧
+      fair_work_s112_contrary_regulations true true = true := by constructor <;> rfl
+theorem fair_work_s112_contrary_regulations_depends_on_contrary_provision :
+    (fair_work_s112_contrary_regulations true false = false) ∧
+      fair_work_s112_contrary_regulations true true = true := by constructor <;> rfl
+theorem fair_work_s112_contrary_regulations_rejecting_assignment :
+    fair_work_s112_contrary_regulations false false = false := rfl
+
+/- Reviewed on 2026-12-16. A qualifying pre-commencement workplace agreement or AWA, or listed instrument expressly dealing with leave, displaces subsection 1.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed. -/
+def fair_work_s113_award_exception (precommencement_workplace_or_awa precommencement_listed_instrument expressly_deals : Bool) : Bool :=
+  (precommencement_workplace_or_awa || (precommencement_listed_instrument && expressly_deals))
+theorem fair_work_s113_award_exception_satisfying_assignment :
+    fair_work_s113_award_exception false true true = true := rfl
+theorem fair_work_s113_award_exception_depends_on_precommencement_workplace_or_awa :
+    (fair_work_s113_award_exception false false false = false) ∧
+      fair_work_s113_award_exception true false false = true := by constructor <;> rfl
+theorem fair_work_s113_award_exception_depends_on_precommencement_listed_instrument :
+    (fair_work_s113_award_exception false false true = false) ∧
+      fair_work_s113_award_exception false true true = true := by constructor <;> rfl
+theorem fair_work_s113_award_exception_depends_on_expressly_deals :
+    (fair_work_s113_award_exception false true false = false) ∧
+      fair_work_s113_award_exception false true true = true := by constructor <;> rfl
+theorem fair_work_s113_award_exception_rejecting_assignment :
+    fair_work_s113_award_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Applicable award-derived terms are terms that would have applied at the statutory test time in current circumstances and entitled the employee to leave, including ancillary terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed. -/
+def fair_work_s113_award_terms (award_or_state_reference applies_at_test_time current_circumstances entitled : Bool) : Bool :=
+  (award_or_state_reference && applies_at_test_time && current_circumstances && entitled)
+theorem fair_work_s113_award_terms_satisfying_assignment :
+    fair_work_s113_award_terms true true true true = true := rfl
+theorem fair_work_s113_award_terms_depends_on_award_or_state_reference :
+    (fair_work_s113_award_terms false true true true = false) ∧
+      fair_work_s113_award_terms true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_award_terms_depends_on_applies_at_test_time :
+    (fair_work_s113_award_terms true false true true = false) ∧
+      fair_work_s113_award_terms true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_award_terms_depends_on_current_circumstances :
+    (fair_work_s113_award_terms true true false true = false) ∧
+      fair_work_s113_award_terms true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_award_terms_depends_on_entitled :
+    (fair_work_s113_award_terms true true true false = false) ∧
+      fair_work_s113_award_terms true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_award_terms_rejecting_assignment :
+    fair_work_s113_award_terms false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The test time is immediately before commencement of the Part, or before the Division 2B referral commencement for a Division 2B employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed. -/
+def fair_work_s113_test_time (division_2b_employee before_part before_referral : Bool) : Bool :=
+  (((!division_2b_employee) && before_part) || (division_2b_employee && before_referral))
+theorem fair_work_s113_test_time_satisfying_assignment :
+    fair_work_s113_test_time false true false = true := rfl
+theorem fair_work_s113_test_time_depends_on_division_2b_employee :
+    (fair_work_s113_test_time false false true = false) ∧
+      fair_work_s113_test_time true false true = true := by constructor <;> rfl
+theorem fair_work_s113_test_time_depends_on_before_part :
+    (fair_work_s113_test_time false false false = false) ∧
+      fair_work_s113_test_time false true false = true := by constructor <;> rfl
+theorem fair_work_s113_test_time_depends_on_before_referral :
+    (fair_work_s113_test_time true false false = false) ∧
+      fair_work_s113_test_time true false true = true := by constructor <;> rfl
+theorem fair_work_s113_test_time_rejecting_assignment :
+    fair_work_s113_test_time false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Agreement-derived terms require an operative order, historical application in current circumstances and no applicable award-derived terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed. -/
+def fair_work_s113_agreement_terms (order_in_operation applies_at_test_time no_award_terms : Bool) : Bool :=
+  (order_in_operation && applies_at_test_time && no_award_terms)
+theorem fair_work_s113_agreement_terms_satisfying_assignment :
+    fair_work_s113_agreement_terms true true true = true := rfl
+theorem fair_work_s113_agreement_terms_depends_on_order_in_operation :
+    (fair_work_s113_agreement_terms false true true = false) ∧
+      fair_work_s113_agreement_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s113_agreement_terms_depends_on_applies_at_test_time :
+    (fair_work_s113_agreement_terms true false true = false) ∧
+      fair_work_s113_agreement_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s113_agreement_terms_depends_on_no_award_terms :
+    (fair_work_s113_agreement_terms true true false = false) ∧
+      fair_work_s113_agreement_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s113_agreement_terms_rejecting_assignment :
+    fair_work_s113_agreement_terms false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The FWC may order qualifying historical agreement terms on application if the multijurisdiction scheme is overall no less beneficial.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113 Entitlement to long service leave / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c933e6de093150e2846a883f66af4ce6892f4e832fd4187e8152d69ec5b311ed. -/
+def fair_work_s113_order (eligible_instrument multijurisdiction_scheme no_less_beneficial application fwc_satisfied : Bool) : Bool :=
+  (eligible_instrument && multijurisdiction_scheme && no_less_beneficial && application && fwc_satisfied)
+theorem fair_work_s113_order_satisfying_assignment :
+    fair_work_s113_order true true true true true = true := rfl
+theorem fair_work_s113_order_depends_on_eligible_instrument :
+    (fair_work_s113_order false true true true true = false) ∧
+      fair_work_s113_order true true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_order_depends_on_multijurisdiction_scheme :
+    (fair_work_s113_order true false true true true = false) ∧
+      fair_work_s113_order true true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_order_depends_on_no_less_beneficial :
+    (fair_work_s113_order true true false true true = false) ∧
+      fair_work_s113_order true true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_order_depends_on_application :
+    (fair_work_s113_order true true true false true = false) ∧
+      fair_work_s113_order true true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_order_depends_on_fwc_satisfied :
+    (fair_work_s113_order true true true true false = false) ∧
+      fair_work_s113_order true true true true true = true := by constructor <;> rfl
+theorem fair_work_s113_order_rejecting_assignment :
+    fair_work_s113_order false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A listed pre-commencement instrument denying leave ceases and is immediately replaced by an enterprise agreement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113A Enterprise agreements may contain terms discounting service under prior agreements etc. in certain circumstances / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9. -/
+def fair_work_s113a_scope (precommencement_listed_applies denies_leave ceased immediate_replacement : Bool) : Bool :=
+  (precommencement_listed_applies && denies_leave && ceased && immediate_replacement)
+theorem fair_work_s113a_scope_satisfying_assignment :
+    fair_work_s113a_scope true true true true = true := rfl
+theorem fair_work_s113a_scope_depends_on_precommencement_listed_applies :
+    (fair_work_s113a_scope false true true true = false) ∧
+      fair_work_s113a_scope true true true true = true := by constructor <;> rfl
+theorem fair_work_s113a_scope_depends_on_denies_leave :
+    (fair_work_s113a_scope true false true true = false) ∧
+      fair_work_s113a_scope true true true true = true := by constructor <;> rfl
+theorem fair_work_s113a_scope_depends_on_ceased :
+    (fair_work_s113a_scope true true false true = false) ∧
+      fair_work_s113a_scope true true true true = true := by constructor <;> rfl
+theorem fair_work_s113a_scope_depends_on_immediate_replacement :
+    (fair_work_s113a_scope true true true false = false) ∧
+      fair_work_s113a_scope true true true true = true := by constructor <;> rfl
+theorem fair_work_s113a_scope_rejecting_assignment :
+    fair_work_s113a_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A replacement may exclude some or all service during the first instrument for qualification or amount of long service leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113A Enterprise agreements may contain terms discounting service under prior agreements etc. in certain circumstances / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9. -/
+def fair_work_s113a_discount_terms (scope specified_period within_first_instrument : Bool) : Bool :=
+  (scope && specified_period && within_first_instrument)
+theorem fair_work_s113a_discount_terms_satisfying_assignment :
+    fair_work_s113a_discount_terms true true true = true := rfl
+theorem fair_work_s113a_discount_terms_depends_on_scope :
+    (fair_work_s113a_discount_terms false true true = false) ∧
+      fair_work_s113a_discount_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s113a_discount_terms_depends_on_specified_period :
+    (fair_work_s113a_discount_terms true false true = false) ∧
+      fair_work_s113a_discount_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s113a_discount_terms_depends_on_within_first_instrument :
+    (fair_work_s113a_discount_terms true true false = false) ∧
+      fair_work_s113a_discount_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s113a_discount_terms_rejecting_assignment :
+    fair_work_s113a_discount_terms false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Excluded service never counts unless a later agreement provides otherwise.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113A Enterprise agreements may contain terms discounting service under prior agreements etc. in certain circumstances / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9. -/
+def fair_work_s113a_excluded_service (permitted_terms later_agreement_otherwise : Bool) : Bool :=
+  (permitted_terms && (!later_agreement_otherwise))
+theorem fair_work_s113a_excluded_service_satisfying_assignment :
+    fair_work_s113a_excluded_service true false = true := rfl
+theorem fair_work_s113a_excluded_service_depends_on_permitted_terms :
+    (fair_work_s113a_excluded_service false false = false) ∧
+      fair_work_s113a_excluded_service true false = true := by constructor <;> rfl
+theorem fair_work_s113a_excluded_service_depends_on_later_agreement_otherwise :
+    (fair_work_s113a_excluded_service true false = true) ∧
+      fair_work_s113a_excluded_service true true = false := by constructor <;> rfl
+theorem fair_work_s113a_excluded_service_rejecting_assignment :
+    fair_work_s113a_excluded_service false false = false := rfl
+
+/- Reviewed on 2026-12-16. An employee may be absent on a public holiday at the work base.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 114 Entitlement to be absent from employment on public holiday / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a. -/
+def fair_work_s114_absence (public_holiday_at_work_base : Bool) : Bool :=
+  public_holiday_at_work_base
+theorem fair_work_s114_absence_satisfying_assignment :
+    fair_work_s114_absence true = true := rfl
+theorem fair_work_s114_absence_depends_on_public_holiday_at_work_base :
+    (fair_work_s114_absence false = false) ∧
+      fair_work_s114_absence true = true := by constructor <;> rfl
+theorem fair_work_s114_absence_rejecting_assignment :
+    fair_work_s114_absence false = false := rfl
+
+/- Reviewed on 2026-12-16. An employer may request work on a public holiday if reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 114 Entitlement to be absent from employment on public holiday / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a. -/
+def fair_work_s114_request (reasonable_request : Bool) : Bool :=
+  reasonable_request
+theorem fair_work_s114_request_satisfying_assignment :
+    fair_work_s114_request true = true := rfl
+theorem fair_work_s114_request_depends_on_reasonable_request :
+    (fair_work_s114_request false = false) ∧
+      fair_work_s114_request true = true := by constructor <;> rfl
+theorem fair_work_s114_request_rejecting_assignment :
+    fair_work_s114_request false = false := rfl
+
+/- Reviewed on 2026-12-16. An employee may refuse an unreasonable request or where refusal is reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 114 Entitlement to be absent from employment on public holiday / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a. -/
+def fair_work_s114_refusal (requested request_reasonable refusal_reasonable : Bool) : Bool :=
+  (requested && ((!request_reasonable) || refusal_reasonable))
+theorem fair_work_s114_refusal_satisfying_assignment :
+    fair_work_s114_refusal true false false = true := rfl
+theorem fair_work_s114_refusal_depends_on_requested :
+    (fair_work_s114_refusal false false false = false) ∧
+      fair_work_s114_refusal true false false = true := by constructor <;> rfl
+theorem fair_work_s114_refusal_depends_on_request_reasonable :
+    (fair_work_s114_refusal true false false = true) ∧
+      fair_work_s114_refusal true true false = false := by constructor <;> rfl
+theorem fair_work_s114_refusal_depends_on_refusal_reasonable :
+    (fair_work_s114_refusal true true false = false) ∧
+      fair_work_s114_refusal true true true = true := by constructor <;> rfl
+theorem fair_work_s114_refusal_rejecting_assignment :
+    fair_work_s114_refusal false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Reasonableness assessment must consider the listed matters, including employee notice for a refusal and other relevant matters. Consideration alone does not determine reasonableness.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 114 Entitlement to be absent from employment on public holiday / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a1e06c18f2a704b4133b5954efefa9dfe48debc9594792da0c3d6c861072c32a. -/
+def fair_work_s114_factors (workplace_considered circumstances_considered expectations_considered compensation_considered employment_type_considered employer_notice_considered refusal employee_notice_considered other_relevant_considered : Bool) : Bool :=
+  (workplace_considered && circumstances_considered && expectations_considered && compensation_considered && employment_type_considered && employer_notice_considered && ((!refusal) || employee_notice_considered) && other_relevant_considered)
+theorem fair_work_s114_factors_satisfying_assignment :
+    fair_work_s114_factors true true true true true true false false true = true := rfl
+theorem fair_work_s114_factors_depends_on_workplace_considered :
+    (fair_work_s114_factors false true true true true true false false true = false) ∧
+      fair_work_s114_factors true true true true true true false false true = true := by constructor <;> rfl
+theorem fair_work_s114_factors_depends_on_circumstances_considered :
+    (fair_work_s114_factors true false true true true true false false true = false) ∧
+      fair_work_s114_factors true true true true true true false false true = true := by constructor <;> rfl
+theorem fair_work_s114_factors_depends_on_expectations_considered :
+    (fair_work_s114_factors true true false true true true false false true = false) ∧
+      fair_work_s114_factors true true true true true true false false true = true := by constructor <;> rfl
+theorem fair_work_s114_factors_depends_on_compensation_considered :
+    (fair_work_s114_factors true true true false true true false false true = false) ∧
+      fair_work_s114_factors true true true true true true false false true = true := by constructor <;> rfl
+theorem fair_work_s114_factors_depends_on_employment_type_considered :
+    (fair_work_s114_factors true true true true false true false false true = false) ∧
+      fair_work_s114_factors true true true true true true false false true = true := by constructor <;> rfl
+theorem fair_work_s114_factors_depends_on_employer_notice_considered :
+    (fair_work_s114_factors true true true true true false false false true = false) ∧
+      fair_work_s114_factors true true true true true true false false true = true := by constructor <;> rfl
+theorem fair_work_s114_factors_depends_on_refusal :
+    (fair_work_s114_factors true true true true true true false false true = true) ∧
+      fair_work_s114_factors true true true true true true true false true = false := by constructor <;> rfl
+theorem fair_work_s114_factors_depends_on_employee_notice_considered :
+    (fair_work_s114_factors true true true true true true true false true = false) ∧
+      fair_work_s114_factors true true true true true true true true true = true := by constructor <;> rfl
+theorem fair_work_s114_factors_depends_on_other_relevant_considered :
+    (fair_work_s114_factors true true true true true true false false false = false) ∧
+      fair_work_s114_factors true true true true true true false false true = true := by constructor <;> rfl
+theorem fair_work_s114_factors_rejecting_assignment :
+    fair_work_s114_factors false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The listed national dates and holidays are public holidays subject to substitution.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c. -/
+def fair_work_s115_national_day (listed_day : Bool) : Bool :=
+  listed_day
+theorem fair_work_s115_national_day_satisfying_assignment :
+    fair_work_s115_national_day true = true := rfl
+theorem fair_work_s115_national_day_depends_on_listed_day :
+    (fair_work_s115_national_day false = false) ∧
+      fair_work_s115_national_day true = true := by constructor <;> rfl
+theorem fair_work_s115_national_day_rejecting_assignment :
+    fair_work_s115_national_day false = false := rfl
+
+/- Reviewed on 2026-12-16. Other days or part-days declared generally for a State, Territory or region qualify unless excluded by regulation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c. -/
+def fair_work_s115_regional_day (state_territory_declaration general_in_region excluded_by_regulations : Bool) : Bool :=
+  (state_territory_declaration && general_in_region && (!excluded_by_regulations))
+theorem fair_work_s115_regional_day_satisfying_assignment :
+    fair_work_s115_regional_day true true false = true := rfl
+theorem fair_work_s115_regional_day_depends_on_state_territory_declaration :
+    (fair_work_s115_regional_day false true false = false) ∧
+      fair_work_s115_regional_day true true false = true := by constructor <;> rfl
+theorem fair_work_s115_regional_day_depends_on_general_in_region :
+    (fair_work_s115_regional_day true false false = false) ∧
+      fair_work_s115_regional_day true true false = true := by constructor <;> rfl
+theorem fair_work_s115_regional_day_depends_on_excluded_by_regulations :
+    (fair_work_s115_regional_day true true false = true) ∧
+      fair_work_s115_regional_day true true true = false := by constructor <;> rfl
+theorem fair_work_s115_regional_day_rejecting_assignment :
+    fair_work_s115_regional_day false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A valid State or Territory substitution makes the substituted day the holiday.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c. -/
+def fair_work_s115_state_substitution (valid_state_substitution substituted_day : Bool) : Bool :=
+  (valid_state_substitution && substituted_day)
+theorem fair_work_s115_state_substitution_satisfying_assignment :
+    fair_work_s115_state_substitution true true = true := rfl
+theorem fair_work_s115_state_substitution_depends_on_valid_state_substitution :
+    (fair_work_s115_state_substitution false true = false) ∧
+      fair_work_s115_state_substitution true true = true := by constructor <;> rfl
+theorem fair_work_s115_state_substitution_depends_on_substituted_day :
+    (fair_work_s115_state_substitution true false = false) ∧
+      fair_work_s115_state_substitution true true = true := by constructor <;> rfl
+theorem fair_work_s115_state_substitution_rejecting_assignment :
+    fair_work_s115_state_substitution false false = false := rfl
+
+/- Reviewed on 2026-12-16. Instrument terms may provide for agreed substitution.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c. -/
+def fair_work_s115_instrument_substitution (instrument_terms employer_employee_agree : Bool) : Bool :=
+  (instrument_terms && employer_employee_agree)
+theorem fair_work_s115_instrument_substitution_satisfying_assignment :
+    fair_work_s115_instrument_substitution true true = true := rfl
+theorem fair_work_s115_instrument_substitution_depends_on_instrument_terms :
+    (fair_work_s115_instrument_substitution false true = false) ∧
+      fair_work_s115_instrument_substitution true true = true := by constructor <;> rfl
+theorem fair_work_s115_instrument_substitution_depends_on_employer_employee_agree :
+    (fair_work_s115_instrument_substitution true false = false) ∧
+      fair_work_s115_instrument_substitution true true = true := by constructor <;> rfl
+theorem fair_work_s115_instrument_substitution_rejecting_assignment :
+    fair_work_s115_instrument_substitution false false = false := rfl
+
+/- Reviewed on 2026-12-16. An award/agreement-free employee and employer may agree to substitution.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c. -/
+def fair_work_s115_free_substitution (award_agreement_free employer_employee_agree : Bool) : Bool :=
+  (award_agreement_free && employer_employee_agree)
+theorem fair_work_s115_free_substitution_satisfying_assignment :
+    fair_work_s115_free_substitution true true = true := rfl
+theorem fair_work_s115_free_substitution_depends_on_award_agreement_free :
+    (fair_work_s115_free_substitution false true = false) ∧
+      fair_work_s115_free_substitution true true = true := by constructor <;> rfl
+theorem fair_work_s115_free_substitution_depends_on_employer_employee_agree :
+    (fair_work_s115_free_substitution true false = false) ∧
+      fair_work_s115_free_substitution true true = true := by constructor <;> rfl
+theorem fair_work_s115_free_substitution_rejecting_assignment :
+    fair_work_s115_free_substitution false false = false := rfl
+
+/- Reviewed on 2026-12-16. Qualifying public-holiday absence is paid at base rate for ordinary hours; no ordinary hours means no payment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 116 Payment for absence on public holiday.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7fdd1fb6b94ac4d14a5677df442b741d0b98bf17c0a9d4d72af695f4a34c71e6. -/
+def fair_work_s116_payment (absence_in_accordance ordinary_hours : Bool) : Bool :=
+  (absence_in_accordance && ordinary_hours)
+theorem fair_work_s116_payment_satisfying_assignment :
+    fair_work_s116_payment true true = true := rfl
+theorem fair_work_s116_payment_depends_on_absence_in_accordance :
+    (fair_work_s116_payment false true = false) ∧
+      fair_work_s116_payment true true = true := by constructor <;> rfl
+theorem fair_work_s116_payment_depends_on_ordinary_hours :
+    (fair_work_s116_payment true false = false) ∧
+      fair_work_s116_payment true true = true := by constructor <;> rfl
+theorem fair_work_s116_payment_rejecting_assignment :
+    fair_work_s116_payment false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -8455,5 +9178,425 @@ theorem fair_work_s107_instrument_evidence_input_assignments_are_distinct : (boo
 theorem fair_work_s107_instrument_evidence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fair_work_s107_instrument_evidence_truth_table_true_count : booleanTrueCount fair_work_s107_instrument_evidence_truth_table = 1 := by decide
 theorem fair_work_s107_instrument_evidence_truth_table_false_count : booleanFalseCount fair_work_s107_instrument_evidence_truth_table = 3 := by decide
+
+def fair_work_s108_period_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [eligible_activity, activity_time, reasonable_travel, reasonable_immediate_rest, jury_service, reasonable_absence] =>
+        fair_work_s108_period eligible_activity activity_time reasonable_travel reasonable_immediate_rest jury_service reasonable_absence
+    | _ => false)
+theorem fair_work_s108_period_truth_table_row_count : fair_work_s108_period_truth_table.length = 64 := by simp [fair_work_s108_period_truth_table, booleanAssignments_length]
+theorem fair_work_s108_period_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fair_work_s108_period_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fair_work_s108_period_truth_table_true_count : booleanTrueCount fair_work_s108_period_truth_table = 21 := by decide
+theorem fair_work_s108_period_truth_table_false_count : booleanFalseCount fair_work_s108_period_truth_table = 43 := by decide
+
+def fair_work_s109_eligible_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [required_jury, voluntary_emergency, prescribed_activity] =>
+        fair_work_s109_eligible required_jury voluntary_emergency prescribed_activity
+    | _ => false)
+theorem fair_work_s109_eligible_truth_table_row_count : fair_work_s109_eligible_truth_table.length = 8 := by simp [fair_work_s109_eligible_truth_table, booleanAssignments_length]
+theorem fair_work_s109_eligible_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s109_eligible_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s109_eligible_truth_table_true_count : booleanTrueCount fair_work_s109_eligible_truth_table = 7 := by decide
+theorem fair_work_s109_eligible_truth_table_false_count : booleanFalseCount fair_work_s109_eligible_truth_table = 1 := by decide
+
+def fair_work_s109_voluntary_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [emergency_or_disaster, voluntary, member_association, recognised_body, requested, likely_if_possible] =>
+        fair_work_s109_voluntary emergency_or_disaster voluntary member_association recognised_body requested likely_if_possible
+    | _ => false)
+theorem fair_work_s109_voluntary_truth_table_row_count : fair_work_s109_voluntary_truth_table.length = 64 := by simp [fair_work_s109_voluntary_truth_table, booleanAssignments_length]
+theorem fair_work_s109_voluntary_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fair_work_s109_voluntary_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fair_work_s109_voluntary_truth_table_true_count : booleanTrueCount fair_work_s109_voluntary_truth_table = 3 := by decide
+theorem fair_work_s109_voluntary_truth_table_false_count : booleanFalseCount fair_work_s109_voluntary_truth_table = 61 := by decide
+
+def fair_work_s109_recognised_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [government_plan_role, fire_civil_rescue, substantial_emergency_purpose, prescribed_body, entitlement_purpose] =>
+        fair_work_s109_recognised government_plan_role fire_civil_rescue substantial_emergency_purpose prescribed_body entitlement_purpose
+    | _ => false)
+theorem fair_work_s109_recognised_truth_table_row_count : fair_work_s109_recognised_truth_table.length = 32 := by simp [fair_work_s109_recognised_truth_table, booleanAssignments_length]
+theorem fair_work_s109_recognised_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s109_recognised_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s109_recognised_truth_table_true_count : booleanTrueCount fair_work_s109_recognised_truth_table = 15 := by decide
+theorem fair_work_s109_recognised_truth_table_false_count : booleanFalseCount fair_work_s109_recognised_truth_table = 17 := by decide
+
+def fair_work_s109_prescribable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [community_service_nature] =>
+        fair_work_s109_prescribable community_service_nature
+    | _ => false)
+theorem fair_work_s109_prescribable_truth_table_row_count : fair_work_s109_prescribable_truth_table.length = 2 := by simp [fair_work_s109_prescribable_truth_table, booleanAssignments_length]
+theorem fair_work_s109_prescribable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s109_prescribable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s109_prescribable_truth_table_true_count : booleanTrueCount fair_work_s109_prescribable_truth_table = 1 := by decide
+theorem fair_work_s109_prescribable_truth_table_false_count : booleanFalseCount fair_work_s109_prescribable_truth_table = 1 := by decide
+
+def fair_work_s110_notice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [notice_given] =>
+        fair_work_s110_notice notice_given
+    | _ => false)
+theorem fair_work_s110_notice_truth_table_row_count : fair_work_s110_notice_truth_table.length = 2 := by simp [fair_work_s110_notice_truth_table, booleanAssignments_length]
+theorem fair_work_s110_notice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s110_notice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s110_notice_truth_table_true_count : booleanTrueCount fair_work_s110_notice_truth_table = 1 := by decide
+theorem fair_work_s110_notice_truth_table_false_count : booleanFalseCount fair_work_s110_notice_truth_table = 1 := by decide
+
+def fair_work_s110_notice_contents_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [as_soon_as_practicable, period_or_expected] =>
+        fair_work_s110_notice_contents as_soon_as_practicable period_or_expected
+    | _ => false)
+theorem fair_work_s110_notice_contents_truth_table_row_count : fair_work_s110_notice_contents_truth_table.length = 4 := by simp [fair_work_s110_notice_contents_truth_table, booleanAssignments_length]
+theorem fair_work_s110_notice_contents_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s110_notice_contents_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s110_notice_contents_truth_table_true_count : booleanTrueCount fair_work_s110_notice_contents_truth_table = 1 := by decide
+theorem fair_work_s110_notice_contents_truth_table_false_count : booleanFalseCount fair_work_s110_notice_contents_truth_table = 3 := by decide
+
+def fair_work_s110_evidence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [required, reasonable_evidence] =>
+        fair_work_s110_evidence required reasonable_evidence
+    | _ => false)
+theorem fair_work_s110_evidence_truth_table_row_count : fair_work_s110_evidence_truth_table.length = 4 := by simp [fair_work_s110_evidence_truth_table, booleanAssignments_length]
+theorem fair_work_s110_evidence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s110_evidence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s110_evidence_truth_table_true_count : booleanTrueCount fair_work_s110_evidence_truth_table = 3 := by decide
+theorem fair_work_s110_evidence_truth_table_false_count : booleanFalseCount fair_work_s110_evidence_truth_table = 1 := by decide
+
+def fair_work_s110_compliance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notice_compliant, evidence_compliant] =>
+        fair_work_s110_compliance notice_compliant evidence_compliant
+    | _ => false)
+theorem fair_work_s110_compliance_truth_table_row_count : fair_work_s110_compliance_truth_table.length = 4 := by simp [fair_work_s110_compliance_truth_table, booleanAssignments_length]
+theorem fair_work_s110_compliance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s110_compliance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s110_compliance_truth_table_true_count : booleanTrueCount fair_work_s110_compliance_truth_table = 1 := by decide
+theorem fair_work_s110_compliance_truth_table_false_count : booleanFalseCount fair_work_s110_compliance_truth_table = 3 := by decide
+
+def fair_work_s111_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [covered_absence, jury_service, noncasual] =>
+        fair_work_s111_scope covered_absence jury_service noncasual
+    | _ => false)
+theorem fair_work_s111_scope_truth_table_row_count : fair_work_s111_scope_truth_table.length = 8 := by simp [fair_work_s111_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s111_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s111_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s111_scope_truth_table_true_count : booleanTrueCount fair_work_s111_scope_truth_table = 1 := by decide
+theorem fair_work_s111_scope_truth_table_false_count : booleanFalseCount fair_work_s111_scope_truth_table = 7 := by decide
+
+def fair_work_s111_base_pay_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [scope, ordinary_hours] =>
+        fair_work_s111_base_pay scope ordinary_hours
+    | _ => false)
+theorem fair_work_s111_base_pay_truth_table_row_count : fair_work_s111_base_pay_truth_table.length = 4 := by simp [fair_work_s111_base_pay_truth_table, booleanAssignments_length]
+theorem fair_work_s111_base_pay_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s111_base_pay_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s111_base_pay_truth_table_true_count : booleanTrueCount fair_work_s111_base_pay_truth_table = 1 := by decide
+theorem fair_work_s111_base_pay_truth_table_false_count : booleanFalseCount fair_work_s111_base_pay_truth_table = 3 := by decide
+
+def fair_work_s111_evidence_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [steps_to_obtain, jury_pay_amount] =>
+        fair_work_s111_evidence_request steps_to_obtain jury_pay_amount
+    | _ => false)
+theorem fair_work_s111_evidence_request_truth_table_row_count : fair_work_s111_evidence_request_truth_table.length = 4 := by simp [fair_work_s111_evidence_request_truth_table, booleanAssignments_length]
+theorem fair_work_s111_evidence_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s111_evidence_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s111_evidence_request_truth_table_true_count : booleanTrueCount fair_work_s111_evidence_request_truth_table = 1 := by decide
+theorem fair_work_s111_evidence_request_truth_table_false_count : booleanFalseCount fair_work_s111_evidence_request_truth_table = 3 := by decide
+
+def fair_work_s111_payment_evidence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [required, provided] =>
+        fair_work_s111_payment_evidence required provided
+    | _ => false)
+theorem fair_work_s111_payment_evidence_truth_table_row_count : fair_work_s111_payment_evidence_truth_table.length = 4 := by simp [fair_work_s111_payment_evidence_truth_table, booleanAssignments_length]
+theorem fair_work_s111_payment_evidence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s111_payment_evidence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s111_payment_evidence_truth_table_true_count : booleanTrueCount fair_work_s111_payment_evidence_truth_table = 3 := by decide
+theorem fair_work_s111_payment_evidence_truth_table_false_count : booleanFalseCount fair_work_s111_payment_evidence_truth_table = 1 := by decide
+
+def fair_work_s111_jury_pay_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [under_jury_law, expense_allowance] =>
+        fair_work_s111_jury_pay under_jury_law expense_allowance
+    | _ => false)
+theorem fair_work_s111_jury_pay_truth_table_row_count : fair_work_s111_jury_pay_truth_table.length = 4 := by simp [fair_work_s111_jury_pay_truth_table, booleanAssignments_length]
+theorem fair_work_s111_jury_pay_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s111_jury_pay_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s111_jury_pay_truth_table_true_count : booleanTrueCount fair_work_s111_jury_pay_truth_table = 1 := by decide
+theorem fair_work_s111_jury_pay_truth_table_false_count : booleanFalseCount fair_work_s111_jury_pay_truth_table = 3 := by decide
+
+def fair_work_s111_summons_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [instruction, requires_jury] =>
+        fair_work_s111_summons instruction requires_jury
+    | _ => false)
+theorem fair_work_s111_summons_truth_table_row_count : fair_work_s111_summons_truth_table.length = 4 := by simp [fair_work_s111_summons_truth_table, booleanAssignments_length]
+theorem fair_work_s111_summons_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s111_summons_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s111_summons_truth_table_true_count : booleanTrueCount fair_work_s111_summons_truth_table = 1 := by decide
+theorem fair_work_s111_summons_truth_table_false_count : booleanFalseCount fair_work_s111_summons_truth_table = 3 := by decide
+
+def fair_work_s112_preserved_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [state_territory_entitlement, more_beneficial] =>
+        fair_work_s112_preserved state_territory_entitlement more_beneficial
+    | _ => false)
+theorem fair_work_s112_preserved_truth_table_row_count : fair_work_s112_preserved_truth_table.length = 4 := by simp [fair_work_s112_preserved_truth_table, booleanAssignments_length]
+theorem fair_work_s112_preserved_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s112_preserved_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s112_preserved_truth_table_true_count : booleanTrueCount fair_work_s112_preserved_truth_table = 1 := by decide
+theorem fair_work_s112_preserved_truth_table_false_count : booleanFalseCount fair_work_s112_preserved_truth_table = 3 := by decide
+
+def fair_work_s112_contrary_regulations_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prescribed_activity, contrary_provision] =>
+        fair_work_s112_contrary_regulations prescribed_activity contrary_provision
+    | _ => false)
+theorem fair_work_s112_contrary_regulations_truth_table_row_count : fair_work_s112_contrary_regulations_truth_table.length = 4 := by simp [fair_work_s112_contrary_regulations_truth_table, booleanAssignments_length]
+theorem fair_work_s112_contrary_regulations_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s112_contrary_regulations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s112_contrary_regulations_truth_table_true_count : booleanTrueCount fair_work_s112_contrary_regulations_truth_table = 1 := by decide
+theorem fair_work_s112_contrary_regulations_truth_table_false_count : booleanFalseCount fair_work_s112_contrary_regulations_truth_table = 3 := by decide
+
+def fair_work_s113_award_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [precommencement_workplace_or_awa, precommencement_listed_instrument, expressly_deals] =>
+        fair_work_s113_award_exception precommencement_workplace_or_awa precommencement_listed_instrument expressly_deals
+    | _ => false)
+theorem fair_work_s113_award_exception_truth_table_row_count : fair_work_s113_award_exception_truth_table.length = 8 := by simp [fair_work_s113_award_exception_truth_table, booleanAssignments_length]
+theorem fair_work_s113_award_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s113_award_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s113_award_exception_truth_table_true_count : booleanTrueCount fair_work_s113_award_exception_truth_table = 5 := by decide
+theorem fair_work_s113_award_exception_truth_table_false_count : booleanFalseCount fair_work_s113_award_exception_truth_table = 3 := by decide
+
+def fair_work_s113_award_terms_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [award_or_state_reference, applies_at_test_time, current_circumstances, entitled] =>
+        fair_work_s113_award_terms award_or_state_reference applies_at_test_time current_circumstances entitled
+    | _ => false)
+theorem fair_work_s113_award_terms_truth_table_row_count : fair_work_s113_award_terms_truth_table.length = 16 := by simp [fair_work_s113_award_terms_truth_table, booleanAssignments_length]
+theorem fair_work_s113_award_terms_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s113_award_terms_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s113_award_terms_truth_table_true_count : booleanTrueCount fair_work_s113_award_terms_truth_table = 1 := by decide
+theorem fair_work_s113_award_terms_truth_table_false_count : booleanFalseCount fair_work_s113_award_terms_truth_table = 15 := by decide
+
+def fair_work_s113_test_time_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [division_2b_employee, before_part, before_referral] =>
+        fair_work_s113_test_time division_2b_employee before_part before_referral
+    | _ => false)
+theorem fair_work_s113_test_time_truth_table_row_count : fair_work_s113_test_time_truth_table.length = 8 := by simp [fair_work_s113_test_time_truth_table, booleanAssignments_length]
+theorem fair_work_s113_test_time_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s113_test_time_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s113_test_time_truth_table_true_count : booleanTrueCount fair_work_s113_test_time_truth_table = 4 := by decide
+theorem fair_work_s113_test_time_truth_table_false_count : booleanFalseCount fair_work_s113_test_time_truth_table = 4 := by decide
+
+def fair_work_s113_agreement_terms_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [order_in_operation, applies_at_test_time, no_award_terms] =>
+        fair_work_s113_agreement_terms order_in_operation applies_at_test_time no_award_terms
+    | _ => false)
+theorem fair_work_s113_agreement_terms_truth_table_row_count : fair_work_s113_agreement_terms_truth_table.length = 8 := by simp [fair_work_s113_agreement_terms_truth_table, booleanAssignments_length]
+theorem fair_work_s113_agreement_terms_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s113_agreement_terms_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s113_agreement_terms_truth_table_true_count : booleanTrueCount fair_work_s113_agreement_terms_truth_table = 1 := by decide
+theorem fair_work_s113_agreement_terms_truth_table_false_count : booleanFalseCount fair_work_s113_agreement_terms_truth_table = 7 := by decide
+
+def fair_work_s113_order_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [eligible_instrument, multijurisdiction_scheme, no_less_beneficial, application, fwc_satisfied] =>
+        fair_work_s113_order eligible_instrument multijurisdiction_scheme no_less_beneficial application fwc_satisfied
+    | _ => false)
+theorem fair_work_s113_order_truth_table_row_count : fair_work_s113_order_truth_table.length = 32 := by simp [fair_work_s113_order_truth_table, booleanAssignments_length]
+theorem fair_work_s113_order_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s113_order_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s113_order_truth_table_true_count : booleanTrueCount fair_work_s113_order_truth_table = 1 := by decide
+theorem fair_work_s113_order_truth_table_false_count : booleanFalseCount fair_work_s113_order_truth_table = 31 := by decide
+
+def fair_work_s113a_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [precommencement_listed_applies, denies_leave, ceased, immediate_replacement] =>
+        fair_work_s113a_scope precommencement_listed_applies denies_leave ceased immediate_replacement
+    | _ => false)
+theorem fair_work_s113a_scope_truth_table_row_count : fair_work_s113a_scope_truth_table.length = 16 := by simp [fair_work_s113a_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s113a_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s113a_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s113a_scope_truth_table_true_count : booleanTrueCount fair_work_s113a_scope_truth_table = 1 := by decide
+theorem fair_work_s113a_scope_truth_table_false_count : booleanFalseCount fair_work_s113a_scope_truth_table = 15 := by decide
+
+def fair_work_s113a_discount_terms_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scope, specified_period, within_first_instrument] =>
+        fair_work_s113a_discount_terms scope specified_period within_first_instrument
+    | _ => false)
+theorem fair_work_s113a_discount_terms_truth_table_row_count : fair_work_s113a_discount_terms_truth_table.length = 8 := by simp [fair_work_s113a_discount_terms_truth_table, booleanAssignments_length]
+theorem fair_work_s113a_discount_terms_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s113a_discount_terms_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s113a_discount_terms_truth_table_true_count : booleanTrueCount fair_work_s113a_discount_terms_truth_table = 1 := by decide
+theorem fair_work_s113a_discount_terms_truth_table_false_count : booleanFalseCount fair_work_s113a_discount_terms_truth_table = 7 := by decide
+
+def fair_work_s113a_excluded_service_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [permitted_terms, later_agreement_otherwise] =>
+        fair_work_s113a_excluded_service permitted_terms later_agreement_otherwise
+    | _ => false)
+theorem fair_work_s113a_excluded_service_truth_table_row_count : fair_work_s113a_excluded_service_truth_table.length = 4 := by simp [fair_work_s113a_excluded_service_truth_table, booleanAssignments_length]
+theorem fair_work_s113a_excluded_service_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s113a_excluded_service_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s113a_excluded_service_truth_table_true_count : booleanTrueCount fair_work_s113a_excluded_service_truth_table = 1 := by decide
+theorem fair_work_s113a_excluded_service_truth_table_false_count : booleanFalseCount fair_work_s113a_excluded_service_truth_table = 3 := by decide
+
+def fair_work_s114_absence_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [public_holiday_at_work_base] =>
+        fair_work_s114_absence public_holiday_at_work_base
+    | _ => false)
+theorem fair_work_s114_absence_truth_table_row_count : fair_work_s114_absence_truth_table.length = 2 := by simp [fair_work_s114_absence_truth_table, booleanAssignments_length]
+theorem fair_work_s114_absence_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s114_absence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s114_absence_truth_table_true_count : booleanTrueCount fair_work_s114_absence_truth_table = 1 := by decide
+theorem fair_work_s114_absence_truth_table_false_count : booleanFalseCount fair_work_s114_absence_truth_table = 1 := by decide
+
+def fair_work_s114_request_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonable_request] =>
+        fair_work_s114_request reasonable_request
+    | _ => false)
+theorem fair_work_s114_request_truth_table_row_count : fair_work_s114_request_truth_table.length = 2 := by simp [fair_work_s114_request_truth_table, booleanAssignments_length]
+theorem fair_work_s114_request_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s114_request_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s114_request_truth_table_true_count : booleanTrueCount fair_work_s114_request_truth_table = 1 := by decide
+theorem fair_work_s114_request_truth_table_false_count : booleanFalseCount fair_work_s114_request_truth_table = 1 := by decide
+
+def fair_work_s114_refusal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requested, request_reasonable, refusal_reasonable] =>
+        fair_work_s114_refusal requested request_reasonable refusal_reasonable
+    | _ => false)
+theorem fair_work_s114_refusal_truth_table_row_count : fair_work_s114_refusal_truth_table.length = 8 := by simp [fair_work_s114_refusal_truth_table, booleanAssignments_length]
+theorem fair_work_s114_refusal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s114_refusal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s114_refusal_truth_table_true_count : booleanTrueCount fair_work_s114_refusal_truth_table = 3 := by decide
+theorem fair_work_s114_refusal_truth_table_false_count : booleanFalseCount fair_work_s114_refusal_truth_table = 5 := by decide
+
+def fair_work_s114_factors_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [workplace_considered, circumstances_considered, expectations_considered, compensation_considered, employment_type_considered, employer_notice_considered, refusal, employee_notice_considered, other_relevant_considered] =>
+        fair_work_s114_factors workplace_considered circumstances_considered expectations_considered compensation_considered employment_type_considered employer_notice_considered refusal employee_notice_considered other_relevant_considered
+    | _ => false)
+theorem fair_work_s114_factors_truth_table_row_count : fair_work_s114_factors_truth_table.length = 512 := by simp [fair_work_s114_factors_truth_table, booleanAssignments_length]
+theorem fair_work_s114_factors_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem fair_work_s114_factors_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem fair_work_s114_factors_truth_table_true_count : booleanTrueCount fair_work_s114_factors_truth_table = 3 := by decide
+theorem fair_work_s114_factors_truth_table_false_count : booleanFalseCount fair_work_s114_factors_truth_table = 509 := by decide
+
+def fair_work_s115_national_day_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [listed_day] =>
+        fair_work_s115_national_day listed_day
+    | _ => false)
+theorem fair_work_s115_national_day_truth_table_row_count : fair_work_s115_national_day_truth_table.length = 2 := by simp [fair_work_s115_national_day_truth_table, booleanAssignments_length]
+theorem fair_work_s115_national_day_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s115_national_day_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s115_national_day_truth_table_true_count : booleanTrueCount fair_work_s115_national_day_truth_table = 1 := by decide
+theorem fair_work_s115_national_day_truth_table_false_count : booleanFalseCount fair_work_s115_national_day_truth_table = 1 := by decide
+
+def fair_work_s115_regional_day_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [state_territory_declaration, general_in_region, excluded_by_regulations] =>
+        fair_work_s115_regional_day state_territory_declaration general_in_region excluded_by_regulations
+    | _ => false)
+theorem fair_work_s115_regional_day_truth_table_row_count : fair_work_s115_regional_day_truth_table.length = 8 := by simp [fair_work_s115_regional_day_truth_table, booleanAssignments_length]
+theorem fair_work_s115_regional_day_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s115_regional_day_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s115_regional_day_truth_table_true_count : booleanTrueCount fair_work_s115_regional_day_truth_table = 1 := by decide
+theorem fair_work_s115_regional_day_truth_table_false_count : booleanFalseCount fair_work_s115_regional_day_truth_table = 7 := by decide
+
+def fair_work_s115_state_substitution_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [valid_state_substitution, substituted_day] =>
+        fair_work_s115_state_substitution valid_state_substitution substituted_day
+    | _ => false)
+theorem fair_work_s115_state_substitution_truth_table_row_count : fair_work_s115_state_substitution_truth_table.length = 4 := by simp [fair_work_s115_state_substitution_truth_table, booleanAssignments_length]
+theorem fair_work_s115_state_substitution_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s115_state_substitution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s115_state_substitution_truth_table_true_count : booleanTrueCount fair_work_s115_state_substitution_truth_table = 1 := by decide
+theorem fair_work_s115_state_substitution_truth_table_false_count : booleanFalseCount fair_work_s115_state_substitution_truth_table = 3 := by decide
+
+def fair_work_s115_instrument_substitution_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [instrument_terms, employer_employee_agree] =>
+        fair_work_s115_instrument_substitution instrument_terms employer_employee_agree
+    | _ => false)
+theorem fair_work_s115_instrument_substitution_truth_table_row_count : fair_work_s115_instrument_substitution_truth_table.length = 4 := by simp [fair_work_s115_instrument_substitution_truth_table, booleanAssignments_length]
+theorem fair_work_s115_instrument_substitution_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s115_instrument_substitution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s115_instrument_substitution_truth_table_true_count : booleanTrueCount fair_work_s115_instrument_substitution_truth_table = 1 := by decide
+theorem fair_work_s115_instrument_substitution_truth_table_false_count : booleanFalseCount fair_work_s115_instrument_substitution_truth_table = 3 := by decide
+
+def fair_work_s115_free_substitution_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [award_agreement_free, employer_employee_agree] =>
+        fair_work_s115_free_substitution award_agreement_free employer_employee_agree
+    | _ => false)
+theorem fair_work_s115_free_substitution_truth_table_row_count : fair_work_s115_free_substitution_truth_table.length = 4 := by simp [fair_work_s115_free_substitution_truth_table, booleanAssignments_length]
+theorem fair_work_s115_free_substitution_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s115_free_substitution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s115_free_substitution_truth_table_true_count : booleanTrueCount fair_work_s115_free_substitution_truth_table = 1 := by decide
+theorem fair_work_s115_free_substitution_truth_table_false_count : booleanFalseCount fair_work_s115_free_substitution_truth_table = 3 := by decide
+
+def fair_work_s116_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [absence_in_accordance, ordinary_hours] =>
+        fair_work_s116_payment absence_in_accordance ordinary_hours
+    | _ => false)
+theorem fair_work_s116_payment_truth_table_row_count : fair_work_s116_payment_truth_table.length = 4 := by simp [fair_work_s116_payment_truth_table, booleanAssignments_length]
+theorem fair_work_s116_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s116_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s116_payment_truth_table_true_count : booleanTrueCount fair_work_s116_payment_truth_table = 1 := by decide
+theorem fair_work_s116_payment_truth_table_false_count : booleanFalseCount fair_work_s116_payment_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

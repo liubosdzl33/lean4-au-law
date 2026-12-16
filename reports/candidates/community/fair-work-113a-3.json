@@ -1,0 +1,78 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:25:18.944043+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "113A",
+  "provision_key": "v3:c2921c974779d01a83e9dcf45b8067ba19bffc5982de4ad1dc53310d3a3a5228",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 9 — Long service leave / section 113A Enterprise agreements may contain terms discounting service under prior agreements etc. in certain circumstances",
+  "extractor_version": 5,
+  "provision_sha256": "6ae4153023e03f71d09895a6e7d9cb3b11f89f74711f41c66d6d8d6505e167b9",
+  "focus": "3",
+  "focus_span": {
+    "start": 1407,
+    "end": 1878,
+    "sha256": "182450c7dc3206daedb61369a5ccc6f27d3e40953fc731db88fbf1d94fec2b9f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether excluded service counts for long service leave.",
+  "usage": {
+    "elapsed_ms": 1535.31,
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 131264449
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1535.31,
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 131264449
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excluded_service_does_not_count_for_lsl",
+    "meaning": "true means the excluded period does not count as service for long service leave purposes",
+    "inputs": [
+      "replacement_agreement_includes_permitted_terms"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "replacement_agreement_includes_permitted_terms",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "whether a later agreement provides otherwise is not modeled",
+      "the effect despite sections 27 and 29 is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "replacement_agreement_includes_permitted_terms"
+  },
+  "evidence_span": {
+    "start": 1407,
+    "end": 1877,
+    "sha256": "fad004fe1900276c09ed3f123ef71561586279815d88ceb92a15a34e72f81c12"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

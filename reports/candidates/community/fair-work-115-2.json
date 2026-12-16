@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:25:27.109226+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "115",
+  "provision_key": "v3:5aab33d0fb9cd5c6d0a63598e2785d6a764df3ce97ecf1e0b1081445b11508bb",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 10 — Public holidays / section 115 Meaning of public holiday",
+  "extractor_version": 5,
+  "provision_sha256": "cd414de0de8ddcb895551a9350e964fb2993953d7f906938304e2e11dbd65a9c",
+  "focus": "2",
+  "focus_span": {
+    "start": 871,
+    "end": 1222,
+    "sha256": "f62d951e9d9598b4b1be76068cf41482729b1e69f34797d66d0f4426a6828e0f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a substituted day is a public holiday.",
+  "usage": {
+    "elapsed_ms": 1689.95,
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 157,
+    "load_duration_ns": 134355058
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2330.57,
+        "prompt_tokens": 337,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 130683154
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1689.95,
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 134355058
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "substituted_day_is_public_holiday",
+    "meaning": "true means the substituted day is treated as a public holiday under the conditions of subsection (2)",
+    "inputs": [
+      "substitution_under_state_law",
+      "substituted_day_exists",
+      "original_day_was_public_holiday"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "substitution_under_state_law",
+          "value": true
+        },
+        {
+          "input": "substituted_day_exists",
+          "value": true
+        },
+        {
+          "input": "original_day_was_public_holiday",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the legal effect of substitution is not modeled",
+      "the procedural compliance under state law is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "substitution_under_state_law"
+      },
+      {
+        "var": "substituted_day_exists"
+      },
+      {
+        "var": "original_day_was_public_holiday"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 871,
+    "end": 1147,
+    "sha256": "4a07b4d369fe42cbeb45a17198d4fc00d04b7eb50c68730a8f504504a63cd749"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

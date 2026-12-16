@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T08:26:01.550765+00:00",
+  "jobs_sha256": "f2d2858f8f97d0de023909a2f77c1a9d97189f76cee8956dfe6484a93fdc2373",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-110-2-retry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "44dadea38f8562102f560f0522e6623f58248dd240cd5f784ed2b2303220d490"
+    }
+  ]
+}

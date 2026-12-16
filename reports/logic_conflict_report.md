@@ -1,24 +1,33 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the Fair Work sections 62–107 review
+**Prepared:** 16 December 2026, after the Fair Work sections 62–116 review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,521 source-reviewed
-Commonwealth rule records across 389 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,557 source-reviewed
+Commonwealth rule records across 399 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,391 Boolean truth tables. Lean's kernel checks 1,390
-exhaustive tables over 73,158 rows. The 15-input Migration Act section 46
+The generator checks 1,426 Boolean truth tables. Lean's kernel checks 1,425
+exhaustive tables over 74,028 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 15,440 public theorem declarations were audited.
-Together the tables cover 105,926 assignments. Each table has at least one
+The build passed and 15,791 public theorem declarations were audited.
+Together the tables cover 106,796 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+Sections 108–116 check community service, jury pay, long-service routes
+and public holidays. Cross-division proofs show that work-base holidays
+cannot be charged as annual or personal leave, and Division 8 absence cannot
+be charged as annual leave. Jury-pay tests cover the first ten days, evidence
+and expense allowances. No conflict was found in these tested combinations.
+The [draft comparisons](community_candidate_comparisons.json) identify
+incomplete conditions. Calendar, historical instrument and reasonableness
+findings remain inputs.
+
 Sections 95–107 check personal, carer’s, compassionate and family violence
 leave, including payment, notice, cashout and confidentiality. The composed
 tests reject unpaid carer’s leave when paid leave is available and adverse

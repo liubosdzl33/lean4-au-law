@@ -1,0 +1,124 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "110",
+  "provision_key": "v3:0833b0ef7e7cc90a09047878443404dffd64b6f90d162f02167481eeeab1dd84",
+  "provision_sha256": "828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "110": {
+      "start": 0,
+      "end": 973,
+      "sha256": "828065e5f43338d7cc9e2f88ca5c1ee795411d1e6bc15d256c87a2870fcd5996"
+    },
+    "110(1)": {
+      "start": 44,
+      "end": 191,
+      "sha256": "f88558db60fb3bb0e065c6a1f1e854844ac161d51eb697ae14ed2ebebb8d6eac"
+    },
+    "110(2)": {
+      "start": 192,
+      "end": 410,
+      "sha256": "db01efb08105ad4b994b56bd8567cc78e5410c9f4e462584289f4308d10557a9"
+    },
+    "110(3)": {
+      "start": 411,
+      "end": 727,
+      "sha256": "8bb6732801d406240b89a41ef0099a776d0ad69c915e4f000a191dc810e46e53"
+    },
+    "110(4)": {
+      "start": 728,
+      "end": 973,
+      "sha256": "bda97d96f37d0ba52c80c1cb9f1559aa42ff3505cf453c86a4816b111bce5677"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s110_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "notice_given"
+      ],
+      "formula": {
+        "var": "notice_given"
+      },
+      "review_note": "Notice is required for a covered absence.",
+      "passage_ids": [
+        "110(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s110_notice_contents",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "as_soon_as_practicable",
+        "period_or_expected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "as_soon_as_practicable"
+          },
+          {
+            "var": "period_or_expected"
+          }
+        ]
+      },
+      "review_note": "Notice must be as soon as practicable and specify the period or expected period.",
+      "passage_ids": [
+        "110(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s110_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "required",
+        "reasonable_evidence"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "var": "reasonable_evidence"
+          }
+        ]
+      },
+      "review_note": "When required, evidence must satisfy a reasonable person of eligible community service.",
+      "passage_ids": [
+        "110(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s110_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "notice_compliant",
+        "evidence_compliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notice_compliant"
+          },
+          {
+            "var": "evidence_compliant"
+          }
+        ]
+      },
+      "review_note": "The Division does not cover the absence unless notice and evidence obligations are met.",
+      "passage_ids": [
+        "110(4)"
+      ]
+    }
+  ]
+}

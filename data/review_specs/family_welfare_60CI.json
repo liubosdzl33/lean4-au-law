@@ -1,0 +1,120 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "60CI",
+  "provision_key": "v3:ba78c7eeb7ad1e94e9a7c4dd588a6adc6b58c365e8c15b1a017b79e1e11c3ebf",
+  "provision_sha256": "2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "60CI": {
+      "start": 0,
+      "end": 1258,
+      "sha256": "2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240"
+    },
+    "60CI(1)": {
+      "start": 94,
+      "end": 613,
+      "sha256": "60730096b33affb07becb87a4d2776fdf9e922ac7088c6743b1061d64e1a9f60"
+    },
+    "60CI(2)": {
+      "start": 613,
+      "end": 1152,
+      "sha256": "d24a1b3d45fd63d84eca325272c3fc4fb7f6b821dc7a21b3dd1e979e34390659"
+    },
+    "60CI(3)": {
+      "start": 1152,
+      "end": 1258,
+      "sha256": "e5b3739db659527c58cdf69a2de966a4cb5b8cb204c79f6de91cd51d956dc447"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_agency_notify_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "party",
+        "aware",
+        "subjectChildOrFamilyChild",
+        "agencyNotificationOrInquiry",
+        "abuseRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "subjectChildOrFamilyChild"
+          },
+          {
+            "var": "agencyNotificationOrInquiry"
+          },
+          {
+            "var": "abuseRelated"
+          }
+        ]
+      },
+      "review_note": "A party aware of a current or past agency notification, report, investigation, inquiry or assessment concerning the child or another family child must inform the court if it relates to abuse or an allegation, suspicion or risk of abuse.",
+      "passage_ids": [
+        "60CI(1)"
+      ]
+    },
+    {
+      "id": "family_agency_notify_permitted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "party",
+        "aware",
+        "subjectChildOrFamilyChild",
+        "agencyNotificationOrInquiry",
+        "abuseRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "party"
+            }
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "subjectChildOrFamilyChild"
+          },
+          {
+            "var": "agencyNotificationOrInquiry"
+          },
+          {
+            "var": "abuseRelated"
+          }
+        ]
+      },
+      "review_note": "A non-party with the specified awareness may inform the court.",
+      "passage_ids": [
+        "60CI(2)"
+      ]
+    },
+    {
+      "id": "family_agency_failure_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "failureToInform"
+      ],
+      "formula": {
+        "var": "failureToInform"
+      },
+      "review_note": "Failure to inform under section 60CI does not affect the validity of an order made by the court.",
+      "passage_ids": [
+        "60CI(3)"
+      ]
+    }
+  ]
+}

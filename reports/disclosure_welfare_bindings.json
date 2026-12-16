@@ -1,0 +1,231 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/disclosure_welfare/notice.json",
+      "candidate_sha256": "0b32670ba7f7f11bfe96a5487297dab66c02f173359fb08e7a6e20ab6a5bc636",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:d349d5594f490b6b2b454898072fba6072135c82020ffe47e85048f9d14a1592",
+      "reviewed_rule": "corp_interest_notice_duty",
+      "reviewed_formula_sha256": "86215ff8682eb02714b13cf03d9c74c4452fe74e92ad54ded7013af70f3f2408",
+      "assumptions": "Assume a director of a company other than a single-director proprietary company. Exemption means a subsection 191(2) exception.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/prior.json",
+      "candidate_sha256": "9e5573e202e9e89c46af49e92055d60a061e201b84c1fc7ac6582dd33fe56da5",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:d349d5594f490b6b2b454898072fba6072135c82020ffe47e85048f9d14a1592",
+      "reviewed_rule": "corp_interest_prior_notice",
+      "reviewed_formula_sha256": "a7a00831149e7e2b9a7ad3dae2092dbb831a9425b09c546b2cb95e8805d3ff09",
+      "assumptions": "Prior notice has the required nature, extent and relationship details. The new-director condition is satisfied when no new director exists.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/standing.json",
+      "candidate_sha256": "f1c87f310cc8b447c7fa3e760fc9dd1b67abbd62329410650640792f47cc1c30",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:887c2a99ac726e6a9389aa02295fdc0635badcb082fca08fd158a948273d751c",
+      "reviewed_rule": "corp_standing_notice_effective",
+      "reviewed_formula_sha256": "2a06287a0ba7ffb964cee7df7e49f7a42be4fb66707975c0885aaed2aeaa7136",
+      "assumptions": "Assume a single potential new director. Notice again presupposes a prior notice and appointment. Material increases are considered separately under subsection (6).",
+      "assignments": 5,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/given.json",
+      "candidate_sha256": "bc6be172a5d7ade849325525acc872d740b46f10ea6b721b10d2aa226a64db69",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:887c2a99ac726e6a9389aa02295fdc0635badcb082fca08fd158a948273d751c",
+      "reviewed_rule": "corp_standing_notice_given",
+      "reviewed_formula_sha256": "6c3b3e2b98e39ed581ce6e5d739f8993bc5e5638cc6aefdbaafe60f8a1821c5c",
+      "assumptions": "The candidate treats delivery to every director as sufficient. The source also requires nature and extent and permits a meeting route.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nature": false,
+            "meeting": false,
+            "individual": false,
+            "every": true
+          },
+          "candidate_inputs": {
+            "notice_given_to_every_director": true
+          },
+          "reviewed_inputs": {
+            "natureExtent": false,
+            "atMeeting": false,
+            "individuallyWritten": false,
+            "everyDirectorGiven": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nature": false,
+            "meeting": false,
+            "individual": true,
+            "every": true
+          },
+          "candidate_inputs": {
+            "notice_given_to_every_director": true
+          },
+          "reviewed_inputs": {
+            "natureExtent": false,
+            "atMeeting": false,
+            "individuallyWritten": true,
+            "everyDirectorGiven": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nature": false,
+            "meeting": true,
+            "individual": false,
+            "every": true
+          },
+          "candidate_inputs": {
+            "notice_given_to_every_director": true
+          },
+          "reviewed_inputs": {
+            "natureExtent": false,
+            "atMeeting": true,
+            "individuallyWritten": false,
+            "everyDirectorGiven": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nature": false,
+            "meeting": true,
+            "individual": true,
+            "every": true
+          },
+          "candidate_inputs": {
+            "notice_given_to_every_director": true
+          },
+          "reviewed_inputs": {
+            "natureExtent": false,
+            "atMeeting": true,
+            "individuallyWritten": true,
+            "everyDirectorGiven": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nature": true,
+            "meeting": false,
+            "individual": false,
+            "every": true
+          },
+          "candidate_inputs": {
+            "notice_given_to_every_director": true
+          },
+          "reviewed_inputs": {
+            "natureExtent": true,
+            "atMeeting": false,
+            "individuallyWritten": false,
+            "everyDirectorGiven": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "nature": true,
+            "meeting": true,
+            "individual": false,
+            "every": false
+          },
+          "candidate_inputs": {
+            "notice_given_to_every_director": false
+          },
+          "reviewed_inputs": {
+            "natureExtent": true,
+            "atMeeting": true,
+            "individuallyWritten": false,
+            "everyDirectorGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nature": true,
+            "meeting": true,
+            "individual": true,
+            "every": false
+          },
+          "candidate_inputs": {
+            "notice_given_to_every_director": false
+          },
+          "reviewed_inputs": {
+            "natureExtent": true,
+            "atMeeting": true,
+            "individuallyWritten": true,
+            "everyDirectorGiven": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/welfare.json",
+      "candidate_sha256": "39e68ef180640ce5b01978c9e22bafb52308f8256b8417c848f16c368f464a2a",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:a4abc48e92391a1b1b079ec0d1c6c6cc218be2fe264491e85b456281b536efa3",
+      "reviewed_rule": "family_welfare_notify_required",
+      "reviewed_formula_sha256": "d5ffed63248952f621e6085a7649755edf6c77da7b88fce902055fd32c10a96b",
+      "assumptions": "The child is the child in the proceedings or another child in the family. Care and child welfare law are classified separately.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/agency.json",
+      "candidate_sha256": "fd74fdf08f96da998439531172b4f2cf48eca32ffc0dd9aa36265bc16053054f",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:ba78c7eeb7ad1e94e9a7c4dd588a6adc6b58c365e8c15b1a017b79e1e11c3ebf",
+      "reviewed_rule": "family_agency_notify_required",
+      "reviewed_formula_sha256": "dda555c5ff3468529b349eec4e6f1617408afe42bad1f2c9d91407e406c44660",
+      "assumptions": "Compare one qualifying agency event at a time. Report includes notification and inquiry includes investigation and assessment. Abuse includes allegation, suspicion or risk.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "8d69ceb0b2155017caf23a9f0306fb8dae1a0f648720ec0a4841cdd67f8e53b4"
+}

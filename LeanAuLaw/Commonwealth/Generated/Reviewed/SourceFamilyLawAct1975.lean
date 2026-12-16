@@ -574,6 +574,132 @@ theorem family_order_safety_compliance_depends_on_noUnacceptableRisk :
 theorem family_order_safety_compliance_rejecting_assignment :
     family_order_safety_compliance true true false false = false := rfl
 
+/- Reviewed on 2026-12-17. A party aware that the child or another child in the family is under care under a child welfare law must inform the court.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CH Informing court of care arrangements under child welfare laws / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7afe46d27d2efdcc2da8d98bd7ef14e9d1f89678d9dcf03f3f21884685bf2b00. -/
+def family_welfare_notify_required (party aware childOrFamilyChildUnderWelfareCare : Bool) : Bool :=
+  (party && aware && childOrFamilyChildUnderWelfareCare)
+theorem family_welfare_notify_required_satisfying_assignment :
+    family_welfare_notify_required true true true = true := rfl
+theorem family_welfare_notify_required_depends_on_party :
+    (family_welfare_notify_required false true true = false) ∧
+      family_welfare_notify_required true true true = true := by constructor <;> rfl
+theorem family_welfare_notify_required_depends_on_aware :
+    (family_welfare_notify_required true false true = false) ∧
+      family_welfare_notify_required true true true = true := by constructor <;> rfl
+theorem family_welfare_notify_required_depends_on_childOrFamilyChildUnderWelfareCare :
+    (family_welfare_notify_required true true false = false) ∧
+      family_welfare_notify_required true true true = true := by constructor <;> rfl
+theorem family_welfare_notify_required_rejecting_assignment :
+    family_welfare_notify_required false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A non-party with that awareness may inform the court.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CH Informing court of care arrangements under child welfare laws / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7afe46d27d2efdcc2da8d98bd7ef14e9d1f89678d9dcf03f3f21884685bf2b00. -/
+def family_welfare_notify_permitted (party aware childOrFamilyChildUnderWelfareCare : Bool) : Bool :=
+  ((!party) && aware && childOrFamilyChildUnderWelfareCare)
+theorem family_welfare_notify_permitted_satisfying_assignment :
+    family_welfare_notify_permitted false true true = true := rfl
+theorem family_welfare_notify_permitted_depends_on_party :
+    (family_welfare_notify_permitted false true true = true) ∧
+      family_welfare_notify_permitted true true true = false := by constructor <;> rfl
+theorem family_welfare_notify_permitted_depends_on_aware :
+    (family_welfare_notify_permitted false false true = false) ∧
+      family_welfare_notify_permitted false true true = true := by constructor <;> rfl
+theorem family_welfare_notify_permitted_depends_on_childOrFamilyChildUnderWelfareCare :
+    (family_welfare_notify_permitted false true false = false) ∧
+      family_welfare_notify_permitted false true true = true := by constructor <;> rfl
+theorem family_welfare_notify_permitted_rejecting_assignment :
+    family_welfare_notify_permitted false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to inform does not affect an order’s validity and does not limit section 69ZK.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CH Informing court of care arrangements under child welfare laws / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7afe46d27d2efdcc2da8d98bd7ef14e9d1f89678d9dcf03f3f21884685bf2b00. -/
+def family_welfare_failure_validity (failureToInform : Bool) : Bool :=
+  failureToInform
+theorem family_welfare_failure_validity_satisfying_assignment :
+    family_welfare_failure_validity true = true := rfl
+theorem family_welfare_failure_validity_depends_on_failureToInform :
+    (family_welfare_failure_validity false = false) ∧
+      family_welfare_failure_validity true = true := by constructor <;> rfl
+theorem family_welfare_failure_validity_rejecting_assignment :
+    family_welfare_failure_validity false = false := rfl
+
+/- Reviewed on 2026-12-17. A party aware of a current or past agency notification, report, investigation, inquiry or assessment concerning the child or another family child must inform the court if it relates to abuse or an allegation, suspicion or risk of abuse.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CI Informing court of notifications to, and investigations by, information sharing agencies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240. -/
+def family_agency_notify_required (party aware subjectChildOrFamilyChild agencyNotificationOrInquiry abuseRelated : Bool) : Bool :=
+  (party && aware && subjectChildOrFamilyChild && agencyNotificationOrInquiry && abuseRelated)
+theorem family_agency_notify_required_satisfying_assignment :
+    family_agency_notify_required true true true true true = true := rfl
+theorem family_agency_notify_required_depends_on_party :
+    (family_agency_notify_required false true true true true = false) ∧
+      family_agency_notify_required true true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_required_depends_on_aware :
+    (family_agency_notify_required true false true true true = false) ∧
+      family_agency_notify_required true true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_required_depends_on_subjectChildOrFamilyChild :
+    (family_agency_notify_required true true false true true = false) ∧
+      family_agency_notify_required true true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_required_depends_on_agencyNotificationOrInquiry :
+    (family_agency_notify_required true true true false true = false) ∧
+      family_agency_notify_required true true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_required_depends_on_abuseRelated :
+    (family_agency_notify_required true true true true false = false) ∧
+      family_agency_notify_required true true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_required_rejecting_assignment :
+    family_agency_notify_required false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A non-party with the specified awareness may inform the court.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CI Informing court of notifications to, and investigations by, information sharing agencies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240. -/
+def family_agency_notify_permitted (party aware subjectChildOrFamilyChild agencyNotificationOrInquiry abuseRelated : Bool) : Bool :=
+  ((!party) && aware && subjectChildOrFamilyChild && agencyNotificationOrInquiry && abuseRelated)
+theorem family_agency_notify_permitted_satisfying_assignment :
+    family_agency_notify_permitted false true true true true = true := rfl
+theorem family_agency_notify_permitted_depends_on_party :
+    (family_agency_notify_permitted false true true true true = true) ∧
+      family_agency_notify_permitted true true true true true = false := by constructor <;> rfl
+theorem family_agency_notify_permitted_depends_on_aware :
+    (family_agency_notify_permitted false false true true true = false) ∧
+      family_agency_notify_permitted false true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_permitted_depends_on_subjectChildOrFamilyChild :
+    (family_agency_notify_permitted false true false true true = false) ∧
+      family_agency_notify_permitted false true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_permitted_depends_on_agencyNotificationOrInquiry :
+    (family_agency_notify_permitted false true true false true = false) ∧
+      family_agency_notify_permitted false true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_permitted_depends_on_abuseRelated :
+    (family_agency_notify_permitted false true true true false = false) ∧
+      family_agency_notify_permitted false true true true true = true := by constructor <;> rfl
+theorem family_agency_notify_permitted_rejecting_assignment :
+    family_agency_notify_permitted false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to inform under section 60CI does not affect the validity of an order made by the court.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CI Informing court of notifications to, and investigations by, information sharing agencies / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240. -/
+def family_agency_failure_validity (failureToInform : Bool) : Bool :=
+  failureToInform
+theorem family_agency_failure_validity_satisfying_assignment :
+    family_agency_failure_validity true = true := rfl
+theorem family_agency_failure_validity_depends_on_failureToInform :
+    (family_agency_failure_validity false = false) ∧
+      family_agency_failure_validity true = true := by constructor <;> rfl
+theorem family_agency_failure_validity_rejecting_assignment :
+    family_agency_failure_validity false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -945,5 +1071,77 @@ theorem family_order_safety_compliance_input_assignments_are_distinct : (boolean
 theorem family_order_safety_compliance_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem family_order_safety_compliance_truth_table_true_count : booleanTrueCount family_order_safety_compliance_truth_table = 13 := by decide
 theorem family_order_safety_compliance_truth_table_false_count : booleanFalseCount family_order_safety_compliance_truth_table = 3 := by decide
+
+def family_welfare_notify_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [party, aware, childOrFamilyChildUnderWelfareCare] =>
+        family_welfare_notify_required party aware childOrFamilyChildUnderWelfareCare
+    | _ => false)
+theorem family_welfare_notify_required_truth_table_row_count : family_welfare_notify_required_truth_table.length = 8 := by simp [family_welfare_notify_required_truth_table, booleanAssignments_length]
+theorem family_welfare_notify_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_welfare_notify_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_welfare_notify_required_truth_table_true_count : booleanTrueCount family_welfare_notify_required_truth_table = 1 := by decide
+theorem family_welfare_notify_required_truth_table_false_count : booleanFalseCount family_welfare_notify_required_truth_table = 7 := by decide
+
+def family_welfare_notify_permitted_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [party, aware, childOrFamilyChildUnderWelfareCare] =>
+        family_welfare_notify_permitted party aware childOrFamilyChildUnderWelfareCare
+    | _ => false)
+theorem family_welfare_notify_permitted_truth_table_row_count : family_welfare_notify_permitted_truth_table.length = 8 := by simp [family_welfare_notify_permitted_truth_table, booleanAssignments_length]
+theorem family_welfare_notify_permitted_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_welfare_notify_permitted_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_welfare_notify_permitted_truth_table_true_count : booleanTrueCount family_welfare_notify_permitted_truth_table = 1 := by decide
+theorem family_welfare_notify_permitted_truth_table_false_count : booleanFalseCount family_welfare_notify_permitted_truth_table = 7 := by decide
+
+def family_welfare_failure_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [failureToInform] =>
+        family_welfare_failure_validity failureToInform
+    | _ => false)
+theorem family_welfare_failure_validity_truth_table_row_count : family_welfare_failure_validity_truth_table.length = 2 := by simp [family_welfare_failure_validity_truth_table, booleanAssignments_length]
+theorem family_welfare_failure_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_welfare_failure_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_welfare_failure_validity_truth_table_true_count : booleanTrueCount family_welfare_failure_validity_truth_table = 1 := by decide
+theorem family_welfare_failure_validity_truth_table_false_count : booleanFalseCount family_welfare_failure_validity_truth_table = 1 := by decide
+
+def family_agency_notify_required_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [party, aware, subjectChildOrFamilyChild, agencyNotificationOrInquiry, abuseRelated] =>
+        family_agency_notify_required party aware subjectChildOrFamilyChild agencyNotificationOrInquiry abuseRelated
+    | _ => false)
+theorem family_agency_notify_required_truth_table_row_count : family_agency_notify_required_truth_table.length = 32 := by simp [family_agency_notify_required_truth_table, booleanAssignments_length]
+theorem family_agency_notify_required_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_agency_notify_required_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_agency_notify_required_truth_table_true_count : booleanTrueCount family_agency_notify_required_truth_table = 1 := by decide
+theorem family_agency_notify_required_truth_table_false_count : booleanFalseCount family_agency_notify_required_truth_table = 31 := by decide
+
+def family_agency_notify_permitted_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [party, aware, subjectChildOrFamilyChild, agencyNotificationOrInquiry, abuseRelated] =>
+        family_agency_notify_permitted party aware subjectChildOrFamilyChild agencyNotificationOrInquiry abuseRelated
+    | _ => false)
+theorem family_agency_notify_permitted_truth_table_row_count : family_agency_notify_permitted_truth_table.length = 32 := by simp [family_agency_notify_permitted_truth_table, booleanAssignments_length]
+theorem family_agency_notify_permitted_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_agency_notify_permitted_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_agency_notify_permitted_truth_table_true_count : booleanTrueCount family_agency_notify_permitted_truth_table = 1 := by decide
+theorem family_agency_notify_permitted_truth_table_false_count : booleanFalseCount family_agency_notify_permitted_truth_table = 31 := by decide
+
+def family_agency_failure_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [failureToInform] =>
+        family_agency_failure_validity failureToInform
+    | _ => false)
+theorem family_agency_failure_validity_truth_table_row_count : family_agency_failure_validity_truth_table.length = 2 := by simp [family_agency_failure_validity_truth_table, booleanAssignments_length]
+theorem family_agency_failure_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_agency_failure_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_agency_failure_validity_truth_table_true_count : booleanTrueCount family_agency_failure_validity_truth_table = 1 := by decide
+theorem family_agency_failure_validity_truth_table_false_count : booleanFalseCount family_agency_failure_validity_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

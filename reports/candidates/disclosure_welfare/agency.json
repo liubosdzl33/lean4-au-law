@@ -1,0 +1,184 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T15:07:21.563965+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "60CI",
+  "provision_key": "v3:ba78c7eeb7ad1e94e9a7c4dd588a6adc6b58c365e8c15b1a017b79e1e11c3ebf",
+  "locator": "Part VII — Children / Division 1 — Introductory / Subdivision BA — Best interests of the child: court proceedings / section 60CI Informing court of notifications to, and investigations by, information sharing agencies",
+  "extractor_version": 5,
+  "provision_sha256": "2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240",
+  "focus": "1",
+  "focus_span": {
+    "start": 94,
+    "end": 613,
+    "sha256": "60730096b33affb07becb87a4d2776fdf9e922ac7088c6743b1061d64e1a9f60"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must a party notify the court? Name the rule agency.",
+  "usage": {
+    "elapsed_ms": 4126.43,
+    "prompt_sha256": "58ebf95d7d8aba1d34c95e1610bf7d887ac0f810f8315ac3637444d91d99ae0c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 420,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 349,
+    "load_duration_ns": 132146891
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4126.43,
+        "prompt_sha256": "58ebf95d7d8aba1d34c95e1610bf7d887ac0f810f8315ac3637444d91d99ae0c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 420,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 349,
+        "load_duration_ns": 132146891
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notify_court",
+    "meaning": "true means the party must inform the court",
+    "inputs": [
+      "party_aware_child_notification",
+      "party_aware_child_investigation",
+      "notification_relates_abuse",
+      "report_relates_abuse",
+      "investigation_relates_abuse",
+      "inquiry_relates_abuse",
+      "assessment_relates_abuse"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "party_aware_child_notification",
+          "value": true
+        },
+        {
+          "input": "notification_relates_abuse",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "party_aware_child_investigation",
+          "value": true
+        },
+        {
+          "input": "investigation_relates_abuse",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "party_aware_child_notification",
+          "value": true
+        },
+        {
+          "input": "report_relates_abuse",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "party_aware_child_investigation",
+          "value": true
+        },
+        {
+          "input": "inquiry_relates_abuse",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "party_aware_child_investigation",
+          "value": true
+        },
+        {
+          "input": "assessment_relates_abuse",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L6",
+    "limitations": [
+      "does not model the definition of 'information sharing agency'",
+      "does not model the definition of 'abuse'",
+      "does not model the definition of 'party to the proceedings'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "party_aware_child_notification"
+          },
+          {
+            "var": "notification_relates_abuse"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "party_aware_child_investigation"
+          },
+          {
+            "var": "investigation_relates_abuse"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "party_aware_child_notification"
+          },
+          {
+            "var": "report_relates_abuse"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "party_aware_child_investigation"
+          },
+          {
+            "var": "inquiry_relates_abuse"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "party_aware_child_investigation"
+          },
+          {
+            "var": "assessment_relates_abuse"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 565,
+    "end": 612,
+    "sha256": "110c51cb74838d43ff75181ea4d98c433119dc9e01ac26a7ca9d3053e67583dd"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 83,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

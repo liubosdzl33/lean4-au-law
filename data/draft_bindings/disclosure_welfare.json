@@ -1,0 +1,300 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/disclosure_welfare/notice.json",
+      "reviewed_rule": "corp_interest_notice_duty",
+      "variables": [
+        "interest",
+        "affairs",
+        "exempt"
+      ],
+      "candidate_bindings": {
+        "material_personal_interest": {
+          "var": "interest"
+        },
+        "matter_relates_to_company_affairs": {
+          "var": "affairs"
+        },
+        "subsection_2_applies": {
+          "var": "exempt"
+        }
+      },
+      "reviewed_bindings": {
+        "director": true,
+        "materialInterest": {
+          "var": "interest"
+        },
+        "relatesToCompany": {
+          "var": "affairs"
+        },
+        "singleDirectorProprietary": false,
+        "exemptInterest": {
+          "var": "exempt"
+        }
+      },
+      "assumptions": "Assume a director of a company other than a single-director proprietary company. Exemption means a subsection 191(2) exception."
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/prior.json",
+      "reviewed_rule": "corp_interest_prior_notice",
+      "variables": [
+        "prior",
+        "new",
+        "notified",
+        "increased"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "prior"
+        },
+        "new_director_notified": {
+          "or": [
+            {
+              "not": {
+                "var": "new"
+              }
+            },
+            {
+              "var": "notified"
+            }
+          ]
+        },
+        "interest_not_increased": {
+          "not": {
+            "var": "increased"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "priorNotice": {
+          "var": "prior"
+        },
+        "newDirector": {
+          "var": "new"
+        },
+        "newDirectorGivenNotice": {
+          "var": "notified"
+        },
+        "materiallyIncreased": {
+          "var": "increased"
+        }
+      },
+      "assumptions": "Prior notice has the required nature, extent and relationship details. The new-director condition is satisfied when no new director exists."
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/standing.json",
+      "reviewed_rule": "corp_standing_notice_effective",
+      "variables": [
+        "given",
+        "appointed",
+        "again"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "given"
+        },
+        "person_not_director_at_time": true,
+        "person_appointed_director": {
+          "var": "appointed"
+        },
+        "notice_given_again": {
+          "var": "again"
+        }
+      },
+      "reviewed_bindings": {
+        "noticeGiven": {
+          "var": "given"
+        },
+        "newDirectorAppointed": {
+          "var": "appointed"
+        },
+        "noticeGivenToNewDirector": {
+          "var": "again"
+        }
+      },
+      "assumptions": "Assume a single potential new director. Notice again presupposes a prior notice and appointment. Material increases are considered separately under subsection (6).",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "again"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "given"
+              },
+              {
+                "var": "appointed"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/given.json",
+      "reviewed_rule": "corp_standing_notice_given",
+      "variables": [
+        "nature",
+        "meeting",
+        "individual",
+        "every"
+      ],
+      "candidate_bindings": {
+        "notice_given_to_every_director": {
+          "var": "every"
+        }
+      },
+      "reviewed_bindings": {
+        "natureExtent": {
+          "var": "nature"
+        },
+        "atMeeting": {
+          "var": "meeting"
+        },
+        "individuallyWritten": {
+          "var": "individual"
+        },
+        "everyDirectorGiven": {
+          "var": "every"
+        }
+      },
+      "assumptions": "The candidate treats delivery to every director as sufficient. The source also requires nature and extent and permits a meeting route."
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/welfare.json",
+      "reviewed_rule": "family_welfare_notify_required",
+      "variables": [
+        "aware",
+        "party",
+        "care",
+        "law"
+      ],
+      "candidate_bindings": {
+        "aware_child_care": {
+          "and": [
+            {
+              "var": "aware"
+            },
+            {
+              "var": "care"
+            }
+          ]
+        },
+        "party_to_proceedings": {
+          "var": "party"
+        },
+        "child_welfare_law": {
+          "var": "law"
+        }
+      },
+      "reviewed_bindings": {
+        "party": {
+          "var": "party"
+        },
+        "aware": {
+          "var": "aware"
+        },
+        "childOrFamilyChildUnderWelfareCare": {
+          "and": [
+            {
+              "var": "care"
+            },
+            {
+              "var": "law"
+            }
+          ]
+        }
+      },
+      "assumptions": "The child is the child in the proceedings or another child in the family. Care and child welfare law are classified separately."
+    },
+    {
+      "candidate": "reports/candidates/disclosure_welfare/agency.json",
+      "reviewed_rule": "family_agency_notify_required",
+      "variables": [
+        "party",
+        "aware",
+        "subject",
+        "report",
+        "inquiry",
+        "abuse"
+      ],
+      "candidate_bindings": {
+        "party_aware_child_notification": {
+          "and": [
+            {
+              "var": "party"
+            },
+            {
+              "var": "aware"
+            },
+            {
+              "var": "subject"
+            },
+            {
+              "var": "report"
+            }
+          ]
+        },
+        "party_aware_child_investigation": {
+          "and": [
+            {
+              "var": "party"
+            },
+            {
+              "var": "aware"
+            },
+            {
+              "var": "subject"
+            },
+            {
+              "var": "inquiry"
+            }
+          ]
+        },
+        "notification_relates_abuse": {
+          "var": "abuse"
+        },
+        "report_relates_abuse": {
+          "var": "abuse"
+        },
+        "investigation_relates_abuse": {
+          "var": "abuse"
+        },
+        "inquiry_relates_abuse": {
+          "var": "abuse"
+        },
+        "assessment_relates_abuse": {
+          "var": "abuse"
+        }
+      },
+      "reviewed_bindings": {
+        "party": {
+          "var": "party"
+        },
+        "aware": {
+          "var": "aware"
+        },
+        "subjectChildOrFamilyChild": {
+          "var": "subject"
+        },
+        "agencyNotificationOrInquiry": {
+          "or": [
+            {
+              "var": "report"
+            },
+            {
+              "var": "inquiry"
+            }
+          ]
+        },
+        "abuseRelated": {
+          "var": "abuse"
+        }
+      },
+      "assumptions": "Compare one qualifying agency event at a time. Report includes notification and inquiry includes investigation and assessment. Abuse includes allegation, suspicion or risk."
+    }
+  ]
+}

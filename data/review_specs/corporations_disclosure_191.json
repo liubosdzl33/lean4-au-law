@@ -1,0 +1,295 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "191",
+  "provision_key": "v3:d349d5594f490b6b2b454898072fba6072135c82020ffe47e85048f9d14a1592",
+  "provision_sha256": "ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "191": {
+      "start": 0,
+      "end": 3816,
+      "sha256": "ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea"
+    },
+    "191(1)": {
+      "start": 152,
+      "end": 363,
+      "sha256": "c6a84dc1a987efafd42e1e69db421421f2abc7d946c3cb17151f56f220daacc5"
+    },
+    "191(1A)": {
+      "start": 363,
+      "end": 642,
+      "sha256": "e20249fc0d68da3a95f3dea40c1bf87f78702f7f9acd7d5ed8bda9aeeabc3041"
+    },
+    "191(2)": {
+      "start": 642,
+      "end": 3111,
+      "sha256": "7a1a159bc98108e194eb6515517c45364bd295b2a1e758eef0a0db0dda141843"
+    },
+    "191(3)": {
+      "start": 3111,
+      "end": 3518,
+      "sha256": "23324268484f9bba33e6e16d851abeb3494b93da1b1d720223f6e9ae5ce953d6"
+    },
+    "191(4)": {
+      "start": 3518,
+      "end": 3734,
+      "sha256": "d42195c63d8d20b9e90939dbc810f3631a8bf4ce116803504bc5493e53ccc0b6"
+    },
+    "191(5)": {
+      "start": 3734,
+      "end": 3816,
+      "sha256": "e6494556f7e885d784a38f9630cc3aee5a566f2021db802ac54555734347588b"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_interest_notice_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "director",
+        "materialInterest",
+        "relatesToCompany",
+        "singleDirectorProprietary",
+        "exemptInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director"
+          },
+          {
+            "var": "materialInterest"
+          },
+          {
+            "var": "relatesToCompany"
+          },
+          {
+            "not": {
+              "var": "singleDirectorProprietary"
+            }
+          },
+          {
+            "not": {
+              "var": "exemptInterest"
+            }
+          }
+        ]
+      },
+      "review_note": "A director must notify other directors of a material personal interest relating to company affairs unless an exception applies. Section 191 does not apply to a single-director proprietary company.",
+      "passage_ids": [
+        "191(1)"
+      ]
+    },
+    {
+      "id": "corp_interest_strict_circumstance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "review_note": "For an offence based on subsection (1), strict liability applies to the specified material-personal-interest and company-affairs circumstance only.",
+      "passage_ids": [
+        "191(1A)"
+      ]
+    },
+    {
+      "id": "corp_interest_category_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "memberCommon",
+        "remuneration",
+        "conditionalContract",
+        "guaranteeOrSecurity",
+        "subrogation",
+        "officerInsurance",
+        "permittedIndemnity",
+        "relatedBodyContract"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "memberCommon"
+          },
+          {
+            "var": "remuneration"
+          },
+          {
+            "var": "conditionalContract"
+          },
+          {
+            "var": "guaranteeOrSecurity"
+          },
+          {
+            "var": "subrogation"
+          },
+          {
+            "var": "officerInsurance"
+          },
+          {
+            "var": "permittedIndemnity"
+          },
+          {
+            "var": "relatedBodyContract"
+          }
+        ]
+      },
+      "review_note": "The eight paragraph (2)(a) categories are qualified by their respective statutory conditions. Each input represents a fully classified category.",
+      "passage_ids": [
+        "191(2)"
+      ]
+    },
+    {
+      "id": "corp_interest_proprietary_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proprietary",
+        "otherDirectorsAwareNatureExtentRelation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary"
+          },
+          {
+            "var": "otherDirectorsAwareNatureExtentRelation"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(b) applies when the other directors of a proprietary company know the nature and extent and relation to company affairs.",
+      "passage_ids": [
+        "191(2)"
+      ]
+    },
+    {
+      "id": "corp_interest_prior_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "priorNotice",
+        "newDirector",
+        "newDirectorGivenNotice",
+        "materiallyIncreased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "priorNotice"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "newDirector"
+                }
+              },
+              {
+                "var": "newDirectorGivenNotice"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "materiallyIncreased"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(c) requires prior notice of nature, extent and relation to company affairs, notice to any newly appointed director, and no material increase.",
+      "passage_ids": [
+        "191(2)"
+      ]
+    },
+    {
+      "id": "corp_interest_standing_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "standingNoticeGiven",
+        "stillEffective"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standingNoticeGiven"
+          },
+          {
+            "var": "stillEffective"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(d) applies to a section 192 standing notice that remains effective for the interest.",
+      "passage_ids": [
+        "191(2)"
+      ]
+    },
+    {
+      "id": "corp_interest_notice_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "natureExtent",
+        "relationToAffairs",
+        "meeting",
+        "asSoonAsPracticableAfterAwareness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "natureExtent"
+          },
+          {
+            "var": "relationToAffairs"
+          },
+          {
+            "var": "meeting"
+          },
+          {
+            "var": "asSoonAsPracticableAfterAwareness"
+          }
+        ]
+      },
+      "review_note": "Notice must give the nature and extent and relation to company affairs at a directors\u2019 meeting as soon as practicable after awareness.",
+      "passage_ids": [
+        "191(3)"
+      ]
+    },
+    {
+      "id": "corp_interest_notice_minutes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "noticeRequired"
+      ],
+      "formula": {
+        "var": "noticeRequired"
+      },
+      "review_note": "The details of the required notice must be recorded in the meeting minutes.",
+      "passage_ids": [
+        "191(3)"
+      ]
+    },
+    {
+      "id": "corp_interest_notice_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "contravention"
+      ],
+      "formula": {
+        "var": "contravention"
+      },
+      "review_note": "A contravention does not affect the validity of the listed acts and instruments. Other invalidity grounds are outside this rule.",
+      "passage_ids": [
+        "191(4)"
+      ]
+    }
+  ]
+}

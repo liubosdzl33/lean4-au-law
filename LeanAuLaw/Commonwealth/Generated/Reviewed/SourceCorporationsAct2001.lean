@@ -1881,6 +1881,354 @@ theorem corp_care_delegate_responsible_final_depends_on_exceptionSatisfied :
 theorem corp_care_delegate_responsible_final_rejecting_assignment :
     corp_care_delegate_responsible_final false false = false := rfl
 
+/- Reviewed on 2026-12-17. A director must notify other directors of a material personal interest relating to company affairs unless an exception applies. Section 191 does not apply to a single-director proprietary company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_notice_duty (director materialInterest relatesToCompany singleDirectorProprietary exemptInterest : Bool) : Bool :=
+  (director && materialInterest && relatesToCompany && (!singleDirectorProprietary) && (!exemptInterest))
+theorem corp_interest_notice_duty_satisfying_assignment :
+    corp_interest_notice_duty true true true false false = true := rfl
+theorem corp_interest_notice_duty_depends_on_director :
+    (corp_interest_notice_duty false true true false false = false) ∧
+      corp_interest_notice_duty true true true false false = true := by constructor <;> rfl
+theorem corp_interest_notice_duty_depends_on_materialInterest :
+    (corp_interest_notice_duty true false true false false = false) ∧
+      corp_interest_notice_duty true true true false false = true := by constructor <;> rfl
+theorem corp_interest_notice_duty_depends_on_relatesToCompany :
+    (corp_interest_notice_duty true true false false false = false) ∧
+      corp_interest_notice_duty true true true false false = true := by constructor <;> rfl
+theorem corp_interest_notice_duty_depends_on_singleDirectorProprietary :
+    (corp_interest_notice_duty true true true false false = true) ∧
+      corp_interest_notice_duty true true true true false = false := by constructor <;> rfl
+theorem corp_interest_notice_duty_depends_on_exemptInterest :
+    (corp_interest_notice_duty true true true false false = true) ∧
+      corp_interest_notice_duty true true true false true = false := by constructor <;> rfl
+theorem corp_interest_notice_duty_rejecting_assignment :
+    corp_interest_notice_duty false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For an offence based on subsection (1), strict liability applies to the specified material-personal-interest and company-affairs circumstance only.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_strict_circumstance (offenceBasedOnSubsection1 : Bool) : Bool :=
+  offenceBasedOnSubsection1
+theorem corp_interest_strict_circumstance_satisfying_assignment :
+    corp_interest_strict_circumstance true = true := rfl
+theorem corp_interest_strict_circumstance_depends_on_offenceBasedOnSubsection1 :
+    (corp_interest_strict_circumstance false = false) ∧
+      corp_interest_strict_circumstance true = true := by constructor <;> rfl
+theorem corp_interest_strict_circumstance_rejecting_assignment :
+    corp_interest_strict_circumstance false = false := rfl
+
+/- Reviewed on 2026-12-17. The eight paragraph (2)(a) categories are qualified by their respective statutory conditions. Each input represents a fully classified category.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_category_exception (memberCommon remuneration conditionalContract guaranteeOrSecurity subrogation officerInsurance permittedIndemnity relatedBodyContract : Bool) : Bool :=
+  (memberCommon || remuneration || conditionalContract || guaranteeOrSecurity || subrogation || officerInsurance || permittedIndemnity || relatedBodyContract)
+theorem corp_interest_category_exception_satisfying_assignment :
+    corp_interest_category_exception false false false false false false false true = true := rfl
+theorem corp_interest_category_exception_depends_on_memberCommon :
+    (corp_interest_category_exception false false false false false false false false = false) ∧
+      corp_interest_category_exception true false false false false false false false = true := by constructor <;> rfl
+theorem corp_interest_category_exception_depends_on_remuneration :
+    (corp_interest_category_exception false false false false false false false false = false) ∧
+      corp_interest_category_exception false true false false false false false false = true := by constructor <;> rfl
+theorem corp_interest_category_exception_depends_on_conditionalContract :
+    (corp_interest_category_exception false false false false false false false false = false) ∧
+      corp_interest_category_exception false false true false false false false false = true := by constructor <;> rfl
+theorem corp_interest_category_exception_depends_on_guaranteeOrSecurity :
+    (corp_interest_category_exception false false false false false false false false = false) ∧
+      corp_interest_category_exception false false false true false false false false = true := by constructor <;> rfl
+theorem corp_interest_category_exception_depends_on_subrogation :
+    (corp_interest_category_exception false false false false false false false false = false) ∧
+      corp_interest_category_exception false false false false true false false false = true := by constructor <;> rfl
+theorem corp_interest_category_exception_depends_on_officerInsurance :
+    (corp_interest_category_exception false false false false false false false false = false) ∧
+      corp_interest_category_exception false false false false false true false false = true := by constructor <;> rfl
+theorem corp_interest_category_exception_depends_on_permittedIndemnity :
+    (corp_interest_category_exception false false false false false false false false = false) ∧
+      corp_interest_category_exception false false false false false false true false = true := by constructor <;> rfl
+theorem corp_interest_category_exception_depends_on_relatedBodyContract :
+    (corp_interest_category_exception false false false false false false false false = false) ∧
+      corp_interest_category_exception false false false false false false false true = true := by constructor <;> rfl
+theorem corp_interest_category_exception_rejecting_assignment :
+    corp_interest_category_exception false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(b) applies when the other directors of a proprietary company know the nature and extent and relation to company affairs.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_proprietary_exception (proprietary otherDirectorsAwareNatureExtentRelation : Bool) : Bool :=
+  (proprietary && otherDirectorsAwareNatureExtentRelation)
+theorem corp_interest_proprietary_exception_satisfying_assignment :
+    corp_interest_proprietary_exception true true = true := rfl
+theorem corp_interest_proprietary_exception_depends_on_proprietary :
+    (corp_interest_proprietary_exception false true = false) ∧
+      corp_interest_proprietary_exception true true = true := by constructor <;> rfl
+theorem corp_interest_proprietary_exception_depends_on_otherDirectorsAwareNatureExtentRelation :
+    (corp_interest_proprietary_exception true false = false) ∧
+      corp_interest_proprietary_exception true true = true := by constructor <;> rfl
+theorem corp_interest_proprietary_exception_rejecting_assignment :
+    corp_interest_proprietary_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(c) requires prior notice of nature, extent and relation to company affairs, notice to any newly appointed director, and no material increase.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_prior_notice (priorNotice newDirector newDirectorGivenNotice materiallyIncreased : Bool) : Bool :=
+  (priorNotice && ((!newDirector) || newDirectorGivenNotice) && (!materiallyIncreased))
+theorem corp_interest_prior_notice_satisfying_assignment :
+    corp_interest_prior_notice true false false false = true := rfl
+theorem corp_interest_prior_notice_depends_on_priorNotice :
+    (corp_interest_prior_notice false false false false = false) ∧
+      corp_interest_prior_notice true false false false = true := by constructor <;> rfl
+theorem corp_interest_prior_notice_depends_on_newDirector :
+    (corp_interest_prior_notice true false false false = true) ∧
+      corp_interest_prior_notice true true false false = false := by constructor <;> rfl
+theorem corp_interest_prior_notice_depends_on_newDirectorGivenNotice :
+    (corp_interest_prior_notice true true false false = false) ∧
+      corp_interest_prior_notice true true true false = true := by constructor <;> rfl
+theorem corp_interest_prior_notice_depends_on_materiallyIncreased :
+    (corp_interest_prior_notice true false false false = true) ∧
+      corp_interest_prior_notice true false false true = false := by constructor <;> rfl
+theorem corp_interest_prior_notice_rejecting_assignment :
+    corp_interest_prior_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (2)(d) applies to a section 192 standing notice that remains effective for the interest.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_standing_exception (standingNoticeGiven stillEffective : Bool) : Bool :=
+  (standingNoticeGiven && stillEffective)
+theorem corp_interest_standing_exception_satisfying_assignment :
+    corp_interest_standing_exception true true = true := rfl
+theorem corp_interest_standing_exception_depends_on_standingNoticeGiven :
+    (corp_interest_standing_exception false true = false) ∧
+      corp_interest_standing_exception true true = true := by constructor <;> rfl
+theorem corp_interest_standing_exception_depends_on_stillEffective :
+    (corp_interest_standing_exception true false = false) ∧
+      corp_interest_standing_exception true true = true := by constructor <;> rfl
+theorem corp_interest_standing_exception_rejecting_assignment :
+    corp_interest_standing_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. Notice must give the nature and extent and relation to company affairs at a directors’ meeting as soon as practicable after awareness.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_notice_content (natureExtent relationToAffairs meeting asSoonAsPracticableAfterAwareness : Bool) : Bool :=
+  (natureExtent && relationToAffairs && meeting && asSoonAsPracticableAfterAwareness)
+theorem corp_interest_notice_content_satisfying_assignment :
+    corp_interest_notice_content true true true true = true := rfl
+theorem corp_interest_notice_content_depends_on_natureExtent :
+    (corp_interest_notice_content false true true true = false) ∧
+      corp_interest_notice_content true true true true = true := by constructor <;> rfl
+theorem corp_interest_notice_content_depends_on_relationToAffairs :
+    (corp_interest_notice_content true false true true = false) ∧
+      corp_interest_notice_content true true true true = true := by constructor <;> rfl
+theorem corp_interest_notice_content_depends_on_meeting :
+    (corp_interest_notice_content true true false true = false) ∧
+      corp_interest_notice_content true true true true = true := by constructor <;> rfl
+theorem corp_interest_notice_content_depends_on_asSoonAsPracticableAfterAwareness :
+    (corp_interest_notice_content true true true false = false) ∧
+      corp_interest_notice_content true true true true = true := by constructor <;> rfl
+theorem corp_interest_notice_content_rejecting_assignment :
+    corp_interest_notice_content false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The details of the required notice must be recorded in the meeting minutes.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_notice_minutes (noticeRequired : Bool) : Bool :=
+  noticeRequired
+theorem corp_interest_notice_minutes_satisfying_assignment :
+    corp_interest_notice_minutes true = true := rfl
+theorem corp_interest_notice_minutes_depends_on_noticeRequired :
+    (corp_interest_notice_minutes false = false) ∧
+      corp_interest_notice_minutes true = true := by constructor <;> rfl
+theorem corp_interest_notice_minutes_rejecting_assignment :
+    corp_interest_notice_minutes false = false := rfl
+
+/- Reviewed on 2026-12-17. A contravention does not affect the validity of the listed acts and instruments. Other invalidity grounds are outside this rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 191 Material personal interest—director’s duty to disclose / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea. -/
+def corp_interest_notice_validity (contravention : Bool) : Bool :=
+  contravention
+theorem corp_interest_notice_validity_satisfying_assignment :
+    corp_interest_notice_validity true = true := rfl
+theorem corp_interest_notice_validity_depends_on_contravention :
+    (corp_interest_notice_validity false = false) ∧
+      corp_interest_notice_validity true = true := by constructor <;> rfl
+theorem corp_interest_notice_validity_rejecting_assignment :
+    corp_interest_notice_validity false = false := rfl
+
+/- Reviewed on 2026-12-17. A director with an interest may give standing notice at any time, even before it relates to company affairs or becomes material.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 192 Director may give other directors standing notice about an interest / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0. -/
+def corp_standing_notice_available (director interest : Bool) : Bool :=
+  (director && interest)
+theorem corp_standing_notice_available_satisfying_assignment :
+    corp_standing_notice_available true true = true := rfl
+theorem corp_standing_notice_available_depends_on_director :
+    (corp_standing_notice_available false true = false) ∧
+      corp_standing_notice_available true true = true := by constructor <;> rfl
+theorem corp_standing_notice_available_depends_on_interest :
+    (corp_standing_notice_available true false = false) ∧
+      corp_standing_notice_available true true = true := by constructor <;> rfl
+theorem corp_standing_notice_available_rejecting_assignment :
+    corp_standing_notice_available false false = false := rfl
+
+/- Reviewed on 2026-12-17. Notice states nature and extent and is given at a meeting orally or in writing, or individually in writing to every other director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 192 Director may give other directors standing notice about an interest / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0. -/
+def corp_standing_notice_given (natureExtent atMeeting individuallyWritten everyDirectorGiven : Bool) : Bool :=
+  (natureExtent && (atMeeting || (individuallyWritten && everyDirectorGiven)))
+theorem corp_standing_notice_given_satisfying_assignment :
+    corp_standing_notice_given true false true true = true := rfl
+theorem corp_standing_notice_given_depends_on_natureExtent :
+    (corp_standing_notice_given false false true true = false) ∧
+      corp_standing_notice_given true false true true = true := by constructor <;> rfl
+theorem corp_standing_notice_given_depends_on_atMeeting :
+    (corp_standing_notice_given true false false false = false) ∧
+      corp_standing_notice_given true true false false = true := by constructor <;> rfl
+theorem corp_standing_notice_given_depends_on_individuallyWritten :
+    (corp_standing_notice_given true false false true = false) ∧
+      corp_standing_notice_given true false true true = true := by constructor <;> rfl
+theorem corp_standing_notice_given_depends_on_everyDirectorGiven :
+    (corp_standing_notice_given true false true false = false) ∧
+      corp_standing_notice_given true false true true = true := by constructor <;> rfl
+theorem corp_standing_notice_given_rejecting_assignment :
+    corp_standing_notice_given false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A standing notice given to directors individually in writing must be tabled at the next directors’ meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 192 Director may give other directors standing notice about an interest / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0. -/
+def corp_standing_notice_table (individuallyWritten noticeGiven : Bool) : Bool :=
+  (individuallyWritten && noticeGiven)
+theorem corp_standing_notice_table_satisfying_assignment :
+    corp_standing_notice_table true true = true := rfl
+theorem corp_standing_notice_table_depends_on_individuallyWritten :
+    (corp_standing_notice_table false true = false) ∧
+      corp_standing_notice_table true true = true := by constructor <;> rfl
+theorem corp_standing_notice_table_depends_on_noticeGiven :
+    (corp_standing_notice_table true false = false) ∧
+      corp_standing_notice_table true true = true := by constructor <;> rfl
+theorem corp_standing_notice_table_rejecting_assignment :
+    corp_standing_notice_table false false = false := rfl
+
+/- Reviewed on 2026-12-17. The director must ensure the disclosed nature and extent are recorded in the minutes of the meeting at which notice is given or tabled.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 192 Director may give other directors standing notice about an interest / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0. -/
+def corp_standing_notice_minutes (givenOrTabled : Bool) : Bool :=
+  givenOrTabled
+theorem corp_standing_notice_minutes_satisfying_assignment :
+    corp_standing_notice_minutes true = true := rfl
+theorem corp_standing_notice_minutes_depends_on_givenOrTabled :
+    (corp_standing_notice_minutes false = false) ∧
+      corp_standing_notice_minutes true = true := by constructor <;> rfl
+theorem corp_standing_notice_minutes_rejecting_assignment :
+    corp_standing_notice_minutes false = false := rfl
+
+/- Reviewed on 2026-12-17. A notice takes effect when given, ceases on appointment of a new director and recommences when given to that director, subject to subsection (6).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 192 Director may give other directors standing notice about an interest / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0. -/
+def corp_standing_notice_effective (noticeGiven newDirectorAppointed noticeGivenToNewDirector : Bool) : Bool :=
+  (noticeGiven && ((!newDirectorAppointed) || noticeGivenToNewDirector))
+theorem corp_standing_notice_effective_satisfying_assignment :
+    corp_standing_notice_effective true false false = true := rfl
+theorem corp_standing_notice_effective_depends_on_noticeGiven :
+    (corp_standing_notice_effective false false false = false) ∧
+      corp_standing_notice_effective true false false = true := by constructor <;> rfl
+theorem corp_standing_notice_effective_depends_on_newDirectorAppointed :
+    (corp_standing_notice_effective true false false = true) ∧
+      corp_standing_notice_effective true true false = false := by constructor <;> rfl
+theorem corp_standing_notice_effective_depends_on_noticeGivenToNewDirector :
+    (corp_standing_notice_effective true true false = false) ∧
+      corp_standing_notice_effective true true true = true := by constructor <;> rfl
+theorem corp_standing_notice_effective_rejecting_assignment :
+    corp_standing_notice_effective false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The standing notice ceases to have effect for a particular interest if its nature or extent materially increases above the disclosure.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 192 Director may give other directors standing notice about an interest / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0. -/
+def corp_standing_notice_increased (materialIncrease : Bool) : Bool :=
+  materialIncrease
+theorem corp_standing_notice_increased_satisfying_assignment :
+    corp_standing_notice_increased true = true := rfl
+theorem corp_standing_notice_increased_depends_on_materialIncrease :
+    (corp_standing_notice_increased false = false) ∧
+      corp_standing_notice_increased true = true := by constructor <;> rfl
+theorem corp_standing_notice_increased_rejecting_assignment :
+    corp_standing_notice_increased false = false := rfl
+
+/- Reviewed on 2026-12-17. A contravention of this section does not affect the validity of the listed acts and instruments.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 192 Director may give other directors standing notice about an interest / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0. -/
+def corp_standing_notice_validity (contravention : Bool) : Bool :=
+  contravention
+theorem corp_standing_notice_validity_satisfying_assignment :
+    corp_standing_notice_validity true = true := rfl
+theorem corp_standing_notice_validity_depends_on_contravention :
+    (corp_standing_notice_validity false = false) ∧
+      corp_standing_notice_validity true = true := by constructor <;> rfl
+theorem corp_standing_notice_validity_rejecting_assignment :
+    corp_standing_notice_validity false = false := rfl
+
+/- Reviewed on 2026-12-17. Sections 191 and 192 operate in addition to general law rules about conflicts of interest.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 193 Interaction of sections 191 and 192 with other laws etc..
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 02e313c1a94c3383c1f0a04c1ab195d36c012b8a5590c4c809fd53f597cc89fe. -/
+def corp_interest_general_law (generalLawConflictRule : Bool) : Bool :=
+  generalLawConflictRule
+theorem corp_interest_general_law_satisfying_assignment :
+    corp_interest_general_law true = true := rfl
+theorem corp_interest_general_law_depends_on_generalLawConflictRule :
+    (corp_interest_general_law false = false) ∧
+      corp_interest_general_law true = true := by constructor <;> rfl
+theorem corp_interest_general_law_rejecting_assignment :
+    corp_interest_general_law false = false := rfl
+
+/- Reviewed on 2026-12-17. Sections 191 and 192 preserve constitutional restrictions on relevant interests, offices and property.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 2 — Disclosure of, and voting on matters involving, material personal interests / section 193 Interaction of sections 191 and 192 with other laws etc..
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 02e313c1a94c3383c1f0a04c1ab195d36c012b8a5590c4c809fd53f597cc89fe. -/
+def corp_interest_constitution (constitutionalRestriction : Bool) : Bool :=
+  constitutionalRestriction
+theorem corp_interest_constitution_satisfying_assignment :
+    corp_interest_constitution true = true := rfl
+theorem corp_interest_constitution_depends_on_constitutionalRestriction :
+    (corp_interest_constitution false = false) ∧
+      corp_interest_constitution true = true := by constructor <;> rfl
+theorem corp_interest_constitution_rejecting_assignment :
+    corp_interest_constitution false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -3056,5 +3404,221 @@ theorem corp_care_delegate_responsible_final_input_assignments_are_distinct : (b
 theorem corp_care_delegate_responsible_final_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_care_delegate_responsible_final_truth_table_true_count : booleanTrueCount corp_care_delegate_responsible_final_truth_table = 1 := by decide
 theorem corp_care_delegate_responsible_final_truth_table_false_count : booleanFalseCount corp_care_delegate_responsible_final_truth_table = 3 := by decide
+
+def corp_interest_notice_duty_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [director, materialInterest, relatesToCompany, singleDirectorProprietary, exemptInterest] =>
+        corp_interest_notice_duty director materialInterest relatesToCompany singleDirectorProprietary exemptInterest
+    | _ => false)
+theorem corp_interest_notice_duty_truth_table_row_count : corp_interest_notice_duty_truth_table.length = 32 := by simp [corp_interest_notice_duty_truth_table, booleanAssignments_length]
+theorem corp_interest_notice_duty_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_interest_notice_duty_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_interest_notice_duty_truth_table_true_count : booleanTrueCount corp_interest_notice_duty_truth_table = 1 := by decide
+theorem corp_interest_notice_duty_truth_table_false_count : booleanFalseCount corp_interest_notice_duty_truth_table = 31 := by decide
+
+def corp_interest_strict_circumstance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsection1] =>
+        corp_interest_strict_circumstance offenceBasedOnSubsection1
+    | _ => false)
+theorem corp_interest_strict_circumstance_truth_table_row_count : corp_interest_strict_circumstance_truth_table.length = 2 := by simp [corp_interest_strict_circumstance_truth_table, booleanAssignments_length]
+theorem corp_interest_strict_circumstance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_interest_strict_circumstance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_interest_strict_circumstance_truth_table_true_count : booleanTrueCount corp_interest_strict_circumstance_truth_table = 1 := by decide
+theorem corp_interest_strict_circumstance_truth_table_false_count : booleanFalseCount corp_interest_strict_circumstance_truth_table = 1 := by decide
+
+def corp_interest_category_exception_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [memberCommon, remuneration, conditionalContract, guaranteeOrSecurity, subrogation, officerInsurance, permittedIndemnity, relatedBodyContract] =>
+        corp_interest_category_exception memberCommon remuneration conditionalContract guaranteeOrSecurity subrogation officerInsurance permittedIndemnity relatedBodyContract
+    | _ => false)
+theorem corp_interest_category_exception_truth_table_row_count : corp_interest_category_exception_truth_table.length = 256 := by simp [corp_interest_category_exception_truth_table, booleanAssignments_length]
+theorem corp_interest_category_exception_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem corp_interest_category_exception_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem corp_interest_category_exception_truth_table_true_count : booleanTrueCount corp_interest_category_exception_truth_table = 255 := by decide
+theorem corp_interest_category_exception_truth_table_false_count : booleanFalseCount corp_interest_category_exception_truth_table = 1 := by decide
+
+def corp_interest_proprietary_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proprietary, otherDirectorsAwareNatureExtentRelation] =>
+        corp_interest_proprietary_exception proprietary otherDirectorsAwareNatureExtentRelation
+    | _ => false)
+theorem corp_interest_proprietary_exception_truth_table_row_count : corp_interest_proprietary_exception_truth_table.length = 4 := by simp [corp_interest_proprietary_exception_truth_table, booleanAssignments_length]
+theorem corp_interest_proprietary_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_interest_proprietary_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_interest_proprietary_exception_truth_table_true_count : booleanTrueCount corp_interest_proprietary_exception_truth_table = 1 := by decide
+theorem corp_interest_proprietary_exception_truth_table_false_count : booleanFalseCount corp_interest_proprietary_exception_truth_table = 3 := by decide
+
+def corp_interest_prior_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [priorNotice, newDirector, newDirectorGivenNotice, materiallyIncreased] =>
+        corp_interest_prior_notice priorNotice newDirector newDirectorGivenNotice materiallyIncreased
+    | _ => false)
+theorem corp_interest_prior_notice_truth_table_row_count : corp_interest_prior_notice_truth_table.length = 16 := by simp [corp_interest_prior_notice_truth_table, booleanAssignments_length]
+theorem corp_interest_prior_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_interest_prior_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_interest_prior_notice_truth_table_true_count : booleanTrueCount corp_interest_prior_notice_truth_table = 3 := by decide
+theorem corp_interest_prior_notice_truth_table_false_count : booleanFalseCount corp_interest_prior_notice_truth_table = 13 := by decide
+
+def corp_interest_standing_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [standingNoticeGiven, stillEffective] =>
+        corp_interest_standing_exception standingNoticeGiven stillEffective
+    | _ => false)
+theorem corp_interest_standing_exception_truth_table_row_count : corp_interest_standing_exception_truth_table.length = 4 := by simp [corp_interest_standing_exception_truth_table, booleanAssignments_length]
+theorem corp_interest_standing_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_interest_standing_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_interest_standing_exception_truth_table_true_count : booleanTrueCount corp_interest_standing_exception_truth_table = 1 := by decide
+theorem corp_interest_standing_exception_truth_table_false_count : booleanFalseCount corp_interest_standing_exception_truth_table = 3 := by decide
+
+def corp_interest_notice_content_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [natureExtent, relationToAffairs, meeting, asSoonAsPracticableAfterAwareness] =>
+        corp_interest_notice_content natureExtent relationToAffairs meeting asSoonAsPracticableAfterAwareness
+    | _ => false)
+theorem corp_interest_notice_content_truth_table_row_count : corp_interest_notice_content_truth_table.length = 16 := by simp [corp_interest_notice_content_truth_table, booleanAssignments_length]
+theorem corp_interest_notice_content_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_interest_notice_content_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_interest_notice_content_truth_table_true_count : booleanTrueCount corp_interest_notice_content_truth_table = 1 := by decide
+theorem corp_interest_notice_content_truth_table_false_count : booleanFalseCount corp_interest_notice_content_truth_table = 15 := by decide
+
+def corp_interest_notice_minutes_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeRequired] =>
+        corp_interest_notice_minutes noticeRequired
+    | _ => false)
+theorem corp_interest_notice_minutes_truth_table_row_count : corp_interest_notice_minutes_truth_table.length = 2 := by simp [corp_interest_notice_minutes_truth_table, booleanAssignments_length]
+theorem corp_interest_notice_minutes_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_interest_notice_minutes_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_interest_notice_minutes_truth_table_true_count : booleanTrueCount corp_interest_notice_minutes_truth_table = 1 := by decide
+theorem corp_interest_notice_minutes_truth_table_false_count : booleanFalseCount corp_interest_notice_minutes_truth_table = 1 := by decide
+
+def corp_interest_notice_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contravention] =>
+        corp_interest_notice_validity contravention
+    | _ => false)
+theorem corp_interest_notice_validity_truth_table_row_count : corp_interest_notice_validity_truth_table.length = 2 := by simp [corp_interest_notice_validity_truth_table, booleanAssignments_length]
+theorem corp_interest_notice_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_interest_notice_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_interest_notice_validity_truth_table_true_count : booleanTrueCount corp_interest_notice_validity_truth_table = 1 := by decide
+theorem corp_interest_notice_validity_truth_table_false_count : booleanFalseCount corp_interest_notice_validity_truth_table = 1 := by decide
+
+def corp_standing_notice_available_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [director, interest] =>
+        corp_standing_notice_available director interest
+    | _ => false)
+theorem corp_standing_notice_available_truth_table_row_count : corp_standing_notice_available_truth_table.length = 4 := by simp [corp_standing_notice_available_truth_table, booleanAssignments_length]
+theorem corp_standing_notice_available_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_standing_notice_available_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_standing_notice_available_truth_table_true_count : booleanTrueCount corp_standing_notice_available_truth_table = 1 := by decide
+theorem corp_standing_notice_available_truth_table_false_count : booleanFalseCount corp_standing_notice_available_truth_table = 3 := by decide
+
+def corp_standing_notice_given_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [natureExtent, atMeeting, individuallyWritten, everyDirectorGiven] =>
+        corp_standing_notice_given natureExtent atMeeting individuallyWritten everyDirectorGiven
+    | _ => false)
+theorem corp_standing_notice_given_truth_table_row_count : corp_standing_notice_given_truth_table.length = 16 := by simp [corp_standing_notice_given_truth_table, booleanAssignments_length]
+theorem corp_standing_notice_given_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_standing_notice_given_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_standing_notice_given_truth_table_true_count : booleanTrueCount corp_standing_notice_given_truth_table = 5 := by decide
+theorem corp_standing_notice_given_truth_table_false_count : booleanFalseCount corp_standing_notice_given_truth_table = 11 := by decide
+
+def corp_standing_notice_table_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [individuallyWritten, noticeGiven] =>
+        corp_standing_notice_table individuallyWritten noticeGiven
+    | _ => false)
+theorem corp_standing_notice_table_truth_table_row_count : corp_standing_notice_table_truth_table.length = 4 := by simp [corp_standing_notice_table_truth_table, booleanAssignments_length]
+theorem corp_standing_notice_table_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_standing_notice_table_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_standing_notice_table_truth_table_true_count : booleanTrueCount corp_standing_notice_table_truth_table = 1 := by decide
+theorem corp_standing_notice_table_truth_table_false_count : booleanFalseCount corp_standing_notice_table_truth_table = 3 := by decide
+
+def corp_standing_notice_minutes_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [givenOrTabled] =>
+        corp_standing_notice_minutes givenOrTabled
+    | _ => false)
+theorem corp_standing_notice_minutes_truth_table_row_count : corp_standing_notice_minutes_truth_table.length = 2 := by simp [corp_standing_notice_minutes_truth_table, booleanAssignments_length]
+theorem corp_standing_notice_minutes_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_standing_notice_minutes_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_standing_notice_minutes_truth_table_true_count : booleanTrueCount corp_standing_notice_minutes_truth_table = 1 := by decide
+theorem corp_standing_notice_minutes_truth_table_false_count : booleanFalseCount corp_standing_notice_minutes_truth_table = 1 := by decide
+
+def corp_standing_notice_effective_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeGiven, newDirectorAppointed, noticeGivenToNewDirector] =>
+        corp_standing_notice_effective noticeGiven newDirectorAppointed noticeGivenToNewDirector
+    | _ => false)
+theorem corp_standing_notice_effective_truth_table_row_count : corp_standing_notice_effective_truth_table.length = 8 := by simp [corp_standing_notice_effective_truth_table, booleanAssignments_length]
+theorem corp_standing_notice_effective_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_standing_notice_effective_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_standing_notice_effective_truth_table_true_count : booleanTrueCount corp_standing_notice_effective_truth_table = 3 := by decide
+theorem corp_standing_notice_effective_truth_table_false_count : booleanFalseCount corp_standing_notice_effective_truth_table = 5 := by decide
+
+def corp_standing_notice_increased_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [materialIncrease] =>
+        corp_standing_notice_increased materialIncrease
+    | _ => false)
+theorem corp_standing_notice_increased_truth_table_row_count : corp_standing_notice_increased_truth_table.length = 2 := by simp [corp_standing_notice_increased_truth_table, booleanAssignments_length]
+theorem corp_standing_notice_increased_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_standing_notice_increased_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_standing_notice_increased_truth_table_true_count : booleanTrueCount corp_standing_notice_increased_truth_table = 1 := by decide
+theorem corp_standing_notice_increased_truth_table_false_count : booleanFalseCount corp_standing_notice_increased_truth_table = 1 := by decide
+
+def corp_standing_notice_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contravention] =>
+        corp_standing_notice_validity contravention
+    | _ => false)
+theorem corp_standing_notice_validity_truth_table_row_count : corp_standing_notice_validity_truth_table.length = 2 := by simp [corp_standing_notice_validity_truth_table, booleanAssignments_length]
+theorem corp_standing_notice_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_standing_notice_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_standing_notice_validity_truth_table_true_count : booleanTrueCount corp_standing_notice_validity_truth_table = 1 := by decide
+theorem corp_standing_notice_validity_truth_table_false_count : booleanFalseCount corp_standing_notice_validity_truth_table = 1 := by decide
+
+def corp_interest_general_law_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [generalLawConflictRule] =>
+        corp_interest_general_law generalLawConflictRule
+    | _ => false)
+theorem corp_interest_general_law_truth_table_row_count : corp_interest_general_law_truth_table.length = 2 := by simp [corp_interest_general_law_truth_table, booleanAssignments_length]
+theorem corp_interest_general_law_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_interest_general_law_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_interest_general_law_truth_table_true_count : booleanTrueCount corp_interest_general_law_truth_table = 1 := by decide
+theorem corp_interest_general_law_truth_table_false_count : booleanFalseCount corp_interest_general_law_truth_table = 1 := by decide
+
+def corp_interest_constitution_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [constitutionalRestriction] =>
+        corp_interest_constitution constitutionalRestriction
+    | _ => false)
+theorem corp_interest_constitution_truth_table_row_count : corp_interest_constitution_truth_table.length = 2 := by simp [corp_interest_constitution_truth_table, booleanAssignments_length]
+theorem corp_interest_constitution_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_interest_constitution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_interest_constitution_truth_table_true_count : booleanTrueCount corp_interest_constitution_truth_table = 1 := by decide
+theorem corp_interest_constitution_truth_table_false_count : booleanFalseCount corp_interest_constitution_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

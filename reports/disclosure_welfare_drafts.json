@@ -1,0 +1,37 @@
+{
+  "updated_at_utc": "2026-12-16T15:07:21.578996+00:00",
+  "jobs_sha256": "f65ef2e47bd6e0343c1ec2786b2426d436cba2cd6de70f8e2198e57e9c272a8b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "notice",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0b32670ba7f7f11bfe96a5487297dab66c02f173359fb08e7a6e20ab6a5bc636"
+    },
+    {
+      "name": "prior",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9e5573e202e9e89c46af49e92055d60a061e201b84c1fc7ac6582dd33fe56da5"
+    },
+    {
+      "name": "standing",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f1c87f310cc8b447c7fa3e760fc9dd1b67abbd62329410650640792f47cc1c30"
+    },
+    {
+      "name": "given",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bc6be172a5d7ade849325525acc872d740b46f10ea6b721b10d2aa226a64db69"
+    },
+    {
+      "name": "welfare",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "39e68ef180640ce5b01978c9e22bafb52308f8256b8417c848f16c368f464a2a"
+    },
+    {
+      "name": "agency",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fd74fdf08f96da998439531172b4f2cf48eca32ffc0dd9aa36265bc16053054f"
+    }
+  ]
+}

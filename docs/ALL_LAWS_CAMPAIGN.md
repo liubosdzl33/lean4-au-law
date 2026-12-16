@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [disclosure and welfare increment](DISCLOSURE_AND_WELFARE_NOTICES.md) adds 24 rules across five sections. The ledger has 2,406 rules and the pinned-source audit matches 620 headings, with 20,981 unmatched.
+
 The [parenting increment](FAMILY_PARENTING.md) adds 30 rules across eleven Family Law Act headings. The ledger has 2,382 rules and the pinned-source audit matches 615 headings, with 20,986 unmatched. The [review worklist](REVIEW_WORKLIST.md) plans bounded source-linked batches.
 
 The [corporate care increment](CORPORATIONS_CARE.md) adds 17 rules across sections 180, 185, 189 and 190. The ledger has 2,352 rules and the pinned-source audit matches 604 headings, with 20,997 unmatched.

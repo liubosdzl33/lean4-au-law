@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "notice",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:d349d5594f490b6b2b454898072fba6072135c82020ffe47e85048f9d14a1592",
+      "focus": "1",
+      "task": "When is director interest notice required? Name the rule notice."
+    },
+    {
+      "name": "prior",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:d349d5594f490b6b2b454898072fba6072135c82020ffe47e85048f9d14a1592",
+      "focus": "2(c)",
+      "task": "When does prior notice excuse further notice? Name the rule prior."
+    },
+    {
+      "name": "standing",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:887c2a99ac726e6a9389aa02295fdc0635badcb082fca08fd158a948273d751c",
+      "focus": "5",
+      "task": "When is a standing notice effective? Name the rule standing."
+    },
+    {
+      "name": "given",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:887c2a99ac726e6a9389aa02295fdc0635badcb082fca08fd158a948273d751c",
+      "focus": "2",
+      "task": "When is standing notice given? Name the rule given."
+    },
+    {
+      "name": "welfare",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:a4abc48e92391a1b1b079ec0d1c6c6cc218be2fe264491e85b456281b536efa3",
+      "focus": "1",
+      "task": "When must a party inform the court? Name the rule welfare."
+    },
+    {
+      "name": "agency",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:ba78c7eeb7ad1e94e9a7c4dd588a6adc6b58c365e8c15b1a017b79e1e11c3ebf",
+      "focus": "1",
+      "task": "When must a party notify the court? Name the rule agency."
+    }
+  ]
+}

@@ -2250,6 +2250,104 @@
               "sha256": "1cc8201f388f9cefdd160c6c4301ddab36bf0da442ee5bdb4b4c5f3819b52e9a"
             }
           }
+        },
+        "191": {
+          "provision_key": "v3:d349d5594f490b6b2b454898072fba6072135c82020ffe47e85048f9d14a1592",
+          "text_sha256": "ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea",
+          "passages": {
+            "191": {
+              "start": 0,
+              "end": 3816,
+              "sha256": "ce3f076a5c61de3a09eb6150ca1658c5943030eea68f48c0120d6b39b7d2feea"
+            },
+            "191(1)": {
+              "start": 152,
+              "end": 363,
+              "sha256": "c6a84dc1a987efafd42e1e69db421421f2abc7d946c3cb17151f56f220daacc5"
+            },
+            "191(1A)": {
+              "start": 363,
+              "end": 642,
+              "sha256": "e20249fc0d68da3a95f3dea40c1bf87f78702f7f9acd7d5ed8bda9aeeabc3041"
+            },
+            "191(2)": {
+              "start": 642,
+              "end": 3111,
+              "sha256": "7a1a159bc98108e194eb6515517c45364bd295b2a1e758eef0a0db0dda141843"
+            },
+            "191(3)": {
+              "start": 3111,
+              "end": 3518,
+              "sha256": "23324268484f9bba33e6e16d851abeb3494b93da1b1d720223f6e9ae5ce953d6"
+            },
+            "191(4)": {
+              "start": 3518,
+              "end": 3734,
+              "sha256": "d42195c63d8d20b9e90939dbc810f3631a8bf4ce116803504bc5493e53ccc0b6"
+            },
+            "191(5)": {
+              "start": 3734,
+              "end": 3816,
+              "sha256": "e6494556f7e885d784a38f9630cc3aee5a566f2021db802ac54555734347588b"
+            }
+          }
+        },
+        "192": {
+          "provision_key": "v3:887c2a99ac726e6a9389aa02295fdc0635badcb082fca08fd158a948273d751c",
+          "text_sha256": "d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0",
+          "passages": {
+            "192": {
+              "start": 0,
+              "end": 2389,
+              "sha256": "d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0"
+            },
+            "192(1)": {
+              "start": 93,
+              "end": 545,
+              "sha256": "ec250d1bf32086250d459a1fb9ef47fa286de68e7fd2782d29652cc0f6b90016"
+            },
+            "192(2)": {
+              "start": 545,
+              "end": 954,
+              "sha256": "549e8c4eec0bd6fd2215bcb1dfdddad08293b8a21ec2a586a24f87b2861e47e1"
+            },
+            "192(3)": {
+              "start": 954,
+              "end": 1164,
+              "sha256": "12188b21ce430c650c4e5e7f875840b4ce5c4ccf3c2699f9fbba59585d04d242"
+            },
+            "192(4)": {
+              "start": 1164,
+              "end": 1406,
+              "sha256": "e227bc4ffa4e03c634d31e0f8b76252c64274030d1c98b66d800b754cf517913"
+            },
+            "192(5)": {
+              "start": 1406,
+              "end": 2020,
+              "sha256": "7a16d8f283d11befde52643a64e0d2609cb9a5e397ffdbc1892100bb8609ca3a"
+            },
+            "192(6)": {
+              "start": 2020,
+              "end": 2236,
+              "sha256": "09e2c0e9a7dda1a8e38f40ede98d5e7879584153a89f476da05c599d7489b24e"
+            },
+            "192(7)": {
+              "start": 2236,
+              "end": 2389,
+              "sha256": "70238bacfe3794bdc513f045afafc7853c85717559b66551c1e0499210a865f8"
+            }
+          }
+        },
+        "193": {
+          "provision_key": "v3:4116c091aa13c5ed9be38a253e87767796beef6932bbb87051e559e601fef296",
+          "text_sha256": "02e313c1a94c3383c1f0a04c1ab195d36c012b8a5590c4c809fd53f597cc89fe",
+          "passages": {
+            "193": {
+              "start": 0,
+              "end": 473,
+              "sha256": "02e313c1a94c3383c1f0a04c1ab195d36c012b8a5590c4c809fd53f597cc89fe"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -2519,6 +2617,60 @@
         ],
         "corp_care_delegate_responsible_final": [
           "190(2)"
+        ],
+        "corp_interest_notice_duty": [
+          "191(1)"
+        ],
+        "corp_interest_strict_circumstance": [
+          "191(1A)"
+        ],
+        "corp_interest_category_exception": [
+          "191(2)"
+        ],
+        "corp_interest_proprietary_exception": [
+          "191(2)"
+        ],
+        "corp_interest_prior_notice": [
+          "191(2)"
+        ],
+        "corp_interest_standing_exception": [
+          "191(2)"
+        ],
+        "corp_interest_notice_content": [
+          "191(3)"
+        ],
+        "corp_interest_notice_minutes": [
+          "191(3)"
+        ],
+        "corp_interest_notice_validity": [
+          "191(4)"
+        ],
+        "corp_standing_notice_available": [
+          "192(1)"
+        ],
+        "corp_standing_notice_given": [
+          "192(2)"
+        ],
+        "corp_standing_notice_table": [
+          "192(3)"
+        ],
+        "corp_standing_notice_minutes": [
+          "192(4)"
+        ],
+        "corp_standing_notice_effective": [
+          "192(5)"
+        ],
+        "corp_standing_notice_increased": [
+          "192(6)"
+        ],
+        "corp_standing_notice_validity": [
+          "192(7)"
+        ],
+        "corp_interest_general_law": [
+          "193"
+        ],
+        "corp_interest_constitution": [
+          "193"
         ]
       }
     },
@@ -14188,6 +14340,58 @@
               "sha256": "1fcf9eb9cddf71e064af294271c4842a1e88a1bb0028555866ef48b9d3931cbe"
             }
           }
+        },
+        "60CH": {
+          "provision_key": "v3:a4abc48e92391a1b1b079ec0d1c6c6cc218be2fe264491e85b456281b536efa3",
+          "text_sha256": "7afe46d27d2efdcc2da8d98bd7ef14e9d1f89678d9dcf03f3f21884685bf2b00",
+          "passages": {
+            "60CH": {
+              "start": 0,
+              "end": 778,
+              "sha256": "7afe46d27d2efdcc2da8d98bd7ef14e9d1f89678d9dcf03f3f21884685bf2b00"
+            },
+            "60CH(1)": {
+              "start": 67,
+              "end": 307,
+              "sha256": "bf375a14289ac618d7437cd283f04696c08ea9fb3d3b1959b27292c7ad114906"
+            },
+            "60CH(2)": {
+              "start": 307,
+              "end": 567,
+              "sha256": "5a2009cfae83507dc310a510448c11a087dcf7b9f8753f063203a8c400d0d4ce"
+            },
+            "60CH(3)": {
+              "start": 567,
+              "end": 778,
+              "sha256": "f69c0039e8d2dc4ebe795752ad493712f960e84bc95849f3d87e4e022914e29d"
+            }
+          }
+        },
+        "60CI": {
+          "provision_key": "v3:ba78c7eeb7ad1e94e9a7c4dd588a6adc6b58c365e8c15b1a017b79e1e11c3ebf",
+          "text_sha256": "2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240",
+          "passages": {
+            "60CI": {
+              "start": 0,
+              "end": 1258,
+              "sha256": "2fb9e9c0d627d6a1bbf4d9417d36cf4c4fb1edb41f90b5d96f36587615013240"
+            },
+            "60CI(1)": {
+              "start": 94,
+              "end": 613,
+              "sha256": "60730096b33affb07becb87a4d2776fdf9e922ac7088c6743b1061d64e1a9f60"
+            },
+            "60CI(2)": {
+              "start": 613,
+              "end": 1152,
+              "sha256": "d24a1b3d45fd63d84eca325272c3fc4fb7f6b821dc7a21b3dd1e979e34390659"
+            },
+            "60CI(3)": {
+              "start": 1152,
+              "end": 1258,
+              "sha256": "e5b3739db659527c58cdf69a2de966a4cb5b8cb204c79f6de91cd51d956dc447"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -14280,6 +14484,24 @@
         ],
         "family_order_safety_compliance": [
           "60CG(1)"
+        ],
+        "family_welfare_notify_required": [
+          "60CH(1)"
+        ],
+        "family_welfare_notify_permitted": [
+          "60CH(2)"
+        ],
+        "family_welfare_failure_validity": [
+          "60CH(3)"
+        ],
+        "family_agency_notify_required": [
+          "60CI(1)"
+        ],
+        "family_agency_notify_permitted": [
+          "60CI(2)"
+        ],
+        "family_agency_failure_validity": [
+          "60CI(3)"
         ]
       }
     }

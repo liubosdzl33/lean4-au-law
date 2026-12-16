@@ -3898,6 +3898,446 @@
       },
       "expect": "overlap",
       "interpretation": "The qualified safety objective can apply while the order fails its modeled requirements."
+    },
+    {
+      "id": "interest-exception-duty",
+      "variables": [
+        "director",
+        "materialInterest",
+        "relatesToCompany",
+        "singleDirectorProprietary",
+        "exemptInterest"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_interest_notice_duty",
+          "inputs": {
+            "director": {
+              "var": "director"
+            },
+            "materialInterest": {
+              "var": "materialInterest"
+            },
+            "relatesToCompany": {
+              "var": "relatesToCompany"
+            },
+            "singleDirectorProprietary": {
+              "var": "singleDirectorProprietary"
+            },
+            "exemptInterest": {
+              "var": "exemptInterest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exemptInterest"
+      },
+      "expect": "disjoint",
+      "interpretation": "An applicable section 191(2) exception excludes the notice duty."
+    },
+    {
+      "id": "interest-single-director-duty",
+      "variables": [
+        "director",
+        "materialInterest",
+        "relatesToCompany",
+        "singleDirectorProprietary",
+        "exemptInterest"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_interest_notice_duty",
+          "inputs": {
+            "director": {
+              "var": "director"
+            },
+            "materialInterest": {
+              "var": "materialInterest"
+            },
+            "relatesToCompany": {
+              "var": "relatesToCompany"
+            },
+            "singleDirectorProprietary": {
+              "var": "singleDirectorProprietary"
+            },
+            "exemptInterest": {
+              "var": "exemptInterest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "singleDirectorProprietary"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 191 does not apply to a single-director proprietary company."
+    },
+    {
+      "id": "interest-prior-new-director",
+      "variables": [
+        "priorNotice",
+        "newDirector",
+        "newDirectorGivenNotice",
+        "materiallyIncreased"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_interest_prior_notice",
+          "inputs": {
+            "priorNotice": {
+              "var": "priorNotice"
+            },
+            "newDirector": {
+              "var": "newDirector"
+            },
+            "newDirectorGivenNotice": {
+              "var": "newDirectorGivenNotice"
+            },
+            "materiallyIncreased": {
+              "var": "materiallyIncreased"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "newDirector"
+          },
+          {
+            "not": {
+              "var": "newDirectorGivenNotice"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The prior-notice exception requires notice to a newly appointed director."
+    },
+    {
+      "id": "interest-prior-increase",
+      "variables": [
+        "priorNotice",
+        "newDirector",
+        "newDirectorGivenNotice",
+        "materiallyIncreased"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_interest_prior_notice",
+          "inputs": {
+            "priorNotice": {
+              "var": "priorNotice"
+            },
+            "newDirector": {
+              "var": "newDirector"
+            },
+            "newDirectorGivenNotice": {
+              "var": "newDirectorGivenNotice"
+            },
+            "materiallyIncreased": {
+              "var": "materiallyIncreased"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "materiallyIncreased"
+      },
+      "expect": "disjoint",
+      "interpretation": "A material increase defeats the prior-notice exception."
+    },
+    {
+      "id": "standing-material-increase",
+      "variables": [
+        "noticeGiven",
+        "newDirectorAppointed",
+        "noticeGivenToNewDirector",
+        "materialIncrease"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "corp_standing_notice_effective",
+              "inputs": {
+                "noticeGiven": {
+                  "var": "noticeGiven"
+                },
+                "newDirectorAppointed": {
+                  "var": "newDirectorAppointed"
+                },
+                "noticeGivenToNewDirector": {
+                  "var": "noticeGivenToNewDirector"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "corp_standing_notice_increased",
+                "inputs": {
+                  "materialIncrease": {
+                    "var": "materialIncrease"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "materialIncrease"
+      },
+      "expect": "disjoint",
+      "interpretation": "A material increase ends the standing notice for that interest."
+    },
+    {
+      "id": "standing-new-director",
+      "variables": [
+        "noticeGiven",
+        "newDirectorAppointed",
+        "noticeGivenToNewDirector"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_standing_notice_effective",
+          "inputs": {
+            "noticeGiven": {
+              "var": "noticeGiven"
+            },
+            "newDirectorAppointed": {
+              "var": "newDirectorAppointed"
+            },
+            "noticeGivenToNewDirector": {
+              "var": "noticeGivenToNewDirector"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "newDirectorAppointed"
+          },
+          {
+            "not": {
+              "var": "noticeGivenToNewDirector"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A new director must receive the notice for it to recommence."
+    },
+    {
+      "id": "standing-individual-incomplete",
+      "variables": [
+        "natureExtent",
+        "atMeeting",
+        "individuallyWritten",
+        "everyDirectorGiven"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_standing_notice_given",
+          "inputs": {
+            "natureExtent": {
+              "var": "natureExtent"
+            },
+            "atMeeting": false,
+            "individuallyWritten": {
+              "var": "individuallyWritten"
+            },
+            "everyDirectorGiven": {
+              "var": "everyDirectorGiven"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "everyDirectorGiven"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Individual written notice must reach every other director."
+    },
+    {
+      "id": "welfare-notification-party",
+      "variables": [
+        "party",
+        "aware",
+        "childOrFamilyChildUnderWelfareCare"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_welfare_notify_required",
+          "inputs": {
+            "party": {
+              "var": "party"
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "childOrFamilyChildUnderWelfareCare": {
+              "var": "childOrFamilyChildUnderWelfareCare"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_welfare_notify_permitted",
+          "inputs": {
+            "party": {
+              "var": "party"
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "childOrFamilyChildUnderWelfareCare": {
+              "var": "childOrFamilyChildUnderWelfareCare"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Party duty and non-party permission have distinct scopes."
+    },
+    {
+      "id": "agency-notification-party",
+      "variables": [
+        "party",
+        "aware",
+        "subjectChildOrFamilyChild",
+        "agencyNotificationOrInquiry",
+        "abuseRelated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_agency_notify_required",
+          "inputs": {
+            "party": {
+              "var": "party"
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "subjectChildOrFamilyChild": {
+              "var": "subjectChildOrFamilyChild"
+            },
+            "agencyNotificationOrInquiry": {
+              "var": "agencyNotificationOrInquiry"
+            },
+            "abuseRelated": {
+              "var": "abuseRelated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_agency_notify_permitted",
+          "inputs": {
+            "party": {
+              "var": "party"
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "subjectChildOrFamilyChild": {
+              "var": "subjectChildOrFamilyChild"
+            },
+            "agencyNotificationOrInquiry": {
+              "var": "agencyNotificationOrInquiry"
+            },
+            "abuseRelated": {
+              "var": "abuseRelated"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Party duty and non-party permission have distinct scopes."
+    },
+    {
+      "id": "agency-notification-no-abuse",
+      "variables": [
+        "party",
+        "aware",
+        "subjectChildOrFamilyChild",
+        "agencyNotificationOrInquiry",
+        "abuseRelated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_agency_notify_required",
+          "inputs": {
+            "party": {
+              "var": "party"
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "subjectChildOrFamilyChild": {
+              "var": "subjectChildOrFamilyChild"
+            },
+            "agencyNotificationOrInquiry": {
+              "var": "agencyNotificationOrInquiry"
+            },
+            "abuseRelated": {
+              "var": "abuseRelated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "abuseRelated"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notification duty requires the specified connection to abuse."
+    },
+    {
+      "id": "welfare-failure-validity",
+      "variables": [
+        "party",
+        "aware",
+        "childOrFamilyChildUnderWelfareCare",
+        "failureToInform"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_welfare_notify_required",
+          "inputs": {
+            "party": {
+              "var": "party"
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "childOrFamilyChildUnderWelfareCare": {
+              "var": "childOrFamilyChildUnderWelfareCare"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_welfare_failure_validity",
+          "inputs": {
+            "failureToInform": {
+              "var": "failureToInform"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Failure to inform can coexist with a duty. Section 60CH(3) preserves validity on that ground and leaves section 69ZK intact."
     }
   ]
 }

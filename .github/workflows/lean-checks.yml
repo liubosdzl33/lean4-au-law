@@ -66,3 +66,5 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/corporations_care_drafts.json,reports/candidates/corporations_care --output reports/corporations_care_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/family_parenting.json --output reports/family_parenting_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/family_parenting_drafts.json,reports/candidates/family_parenting --batch reports/family_parenting_retry.json,reports/candidates/family_parenting --output reports/family_parenting_usage.json --include-reused --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/disclosure_welfare.json --output reports/disclosure_welfare_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/disclosure_welfare_drafts.json,reports/candidates/disclosure_welfare --output reports/disclosure_welfare_usage.json --include-reused --check

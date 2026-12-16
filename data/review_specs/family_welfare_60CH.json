@@ -1,0 +1,104 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "60CH",
+  "provision_key": "v3:a4abc48e92391a1b1b079ec0d1c6c6cc218be2fe264491e85b456281b536efa3",
+  "provision_sha256": "7afe46d27d2efdcc2da8d98bd7ef14e9d1f89678d9dcf03f3f21884685bf2b00",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "60CH": {
+      "start": 0,
+      "end": 778,
+      "sha256": "7afe46d27d2efdcc2da8d98bd7ef14e9d1f89678d9dcf03f3f21884685bf2b00"
+    },
+    "60CH(1)": {
+      "start": 67,
+      "end": 307,
+      "sha256": "bf375a14289ac618d7437cd283f04696c08ea9fb3d3b1959b27292c7ad114906"
+    },
+    "60CH(2)": {
+      "start": 307,
+      "end": 567,
+      "sha256": "5a2009cfae83507dc310a510448c11a087dcf7b9f8753f063203a8c400d0d4ce"
+    },
+    "60CH(3)": {
+      "start": 567,
+      "end": 778,
+      "sha256": "f69c0039e8d2dc4ebe795752ad493712f960e84bc95849f3d87e4e022914e29d"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_welfare_notify_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "party",
+        "aware",
+        "childOrFamilyChildUnderWelfareCare"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "party"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "childOrFamilyChildUnderWelfareCare"
+          }
+        ]
+      },
+      "review_note": "A party aware that the child or another child in the family is under care under a child welfare law must inform the court.",
+      "passage_ids": [
+        "60CH(1)"
+      ]
+    },
+    {
+      "id": "family_welfare_notify_permitted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "party",
+        "aware",
+        "childOrFamilyChildUnderWelfareCare"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "party"
+            }
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "childOrFamilyChildUnderWelfareCare"
+          }
+        ]
+      },
+      "review_note": "A non-party with that awareness may inform the court.",
+      "passage_ids": [
+        "60CH(2)"
+      ]
+    },
+    {
+      "id": "family_welfare_failure_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "failureToInform"
+      ],
+      "formula": {
+        "var": "failureToInform"
+      },
+      "review_note": "Failure to inform does not affect an order\u2019s validity and does not limit section 69ZK.",
+      "passage_ids": [
+        "60CH(3)"
+      ]
+    }
+  ]
+}

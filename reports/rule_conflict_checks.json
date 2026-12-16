@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "e06b4ab0f9643e129a1555cdb1d80f5bfbe79671f9a2e70c3794f8b1153d5454",
+  "scenarios_sha256": "5af7eb8b8c9e6ec04a7933bb914ed64f5af91449b1b454aa032eba3ca4081f68",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -2350,6 +2350,246 @@
           "source_key": "family-law-act-1975",
           "provision": "60CG",
           "sha256": "47d1a5eed2a4742b5efa87fe2377f0ffda6d0125c6997b0949c1259a79e2b70d"
+        }
+      ]
+    },
+    {
+      "id": "interest-exception-duty",
+      "interpretation": "An applicable section 191(2) exception excludes the notice duty.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_interest_notice_duty",
+          "source_key": "corporations-act-2001",
+          "provision": "191",
+          "sha256": "9130dbe3b18804b62e6f05f3495a1bd6df7bcb00bc40afa83437521947bb6237"
+        }
+      ]
+    },
+    {
+      "id": "interest-single-director-duty",
+      "interpretation": "Section 191 does not apply to a single-director proprietary company.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_interest_notice_duty",
+          "source_key": "corporations-act-2001",
+          "provision": "191",
+          "sha256": "9130dbe3b18804b62e6f05f3495a1bd6df7bcb00bc40afa83437521947bb6237"
+        }
+      ]
+    },
+    {
+      "id": "interest-prior-new-director",
+      "interpretation": "The prior-notice exception requires notice to a newly appointed director.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_interest_prior_notice",
+          "source_key": "corporations-act-2001",
+          "provision": "191",
+          "sha256": "f8539731197590d8c9be55338da42b8f282867dc76ccbddd06c9421d9031c7c2"
+        }
+      ]
+    },
+    {
+      "id": "interest-prior-increase",
+      "interpretation": "A material increase defeats the prior-notice exception.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_interest_prior_notice",
+          "source_key": "corporations-act-2001",
+          "provision": "191",
+          "sha256": "f8539731197590d8c9be55338da42b8f282867dc76ccbddd06c9421d9031c7c2"
+        }
+      ]
+    },
+    {
+      "id": "standing-material-increase",
+      "interpretation": "A material increase ends the standing notice for that interest.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_standing_notice_effective",
+          "source_key": "corporations-act-2001",
+          "provision": "192",
+          "sha256": "df7545fb74095c03128d68884b2dd67316958eecafca64570d516f23c78d76ed"
+        },
+        {
+          "id": "corp_standing_notice_increased",
+          "source_key": "corporations-act-2001",
+          "provision": "192",
+          "sha256": "890e092fbcabe16eaecbdc95144bc9ed5b3e855c48a0316c72730a5385e16e88"
+        }
+      ]
+    },
+    {
+      "id": "standing-new-director",
+      "interpretation": "A new director must receive the notice for it to recommence.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_standing_notice_effective",
+          "source_key": "corporations-act-2001",
+          "provision": "192",
+          "sha256": "df7545fb74095c03128d68884b2dd67316958eecafca64570d516f23c78d76ed"
+        }
+      ]
+    },
+    {
+      "id": "standing-individual-incomplete",
+      "interpretation": "Individual written notice must reach every other director.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_standing_notice_given",
+          "source_key": "corporations-act-2001",
+          "provision": "192",
+          "sha256": "8f4b06cc3835a8668c8f04656566dc65302a03bc52d32714ff9a471ac37204e8"
+        }
+      ]
+    },
+    {
+      "id": "welfare-notification-party",
+      "interpretation": "Party duty and non-party permission have distinct scopes.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_welfare_notify_permitted",
+          "source_key": "family-law-act-1975",
+          "provision": "60CH",
+          "sha256": "9c42b76211dcc18a14c9d21618eaa1638b0b407f80304711c1909fc343e96bad"
+        },
+        {
+          "id": "family_welfare_notify_required",
+          "source_key": "family-law-act-1975",
+          "provision": "60CH",
+          "sha256": "6eca62651ec280cda228a756c95bc4762b086540f847f43ca7081aaeee6c2a21"
+        }
+      ]
+    },
+    {
+      "id": "agency-notification-party",
+      "interpretation": "Party duty and non-party permission have distinct scopes.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_agency_notify_permitted",
+          "source_key": "family-law-act-1975",
+          "provision": "60CI",
+          "sha256": "392ed34875dd8a37b4ed03097690e293d127debf56943d088101f9b9e043864c"
+        },
+        {
+          "id": "family_agency_notify_required",
+          "source_key": "family-law-act-1975",
+          "provision": "60CI",
+          "sha256": "0df15509e9081ccd19b9f7f0857eff2104d6b0f61dffa9aeef9c86627a30b5c2"
+        }
+      ]
+    },
+    {
+      "id": "agency-notification-no-abuse",
+      "interpretation": "The notification duty requires the specified connection to abuse.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_agency_notify_required",
+          "source_key": "family-law-act-1975",
+          "provision": "60CI",
+          "sha256": "0df15509e9081ccd19b9f7f0857eff2104d6b0f61dffa9aeef9c86627a30b5c2"
+        }
+      ]
+    },
+    {
+      "id": "welfare-failure-validity",
+      "interpretation": "Failure to inform can coexist with a duty. Section 60CH(3) preserves validity on that ground and leaves section 69ZK intact.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "party": true,
+          "aware": true,
+          "childOrFamilyChildUnderWelfareCare": true,
+          "failureToInform": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_welfare_failure_validity",
+          "source_key": "family-law-act-1975",
+          "provision": "60CH",
+          "sha256": "8386ad334999a832df819fa4cec346eedc43dfefcaeb51aa9d138967616e9374"
+        },
+        {
+          "id": "family_welfare_notify_required",
+          "source_key": "family-law-act-1975",
+          "provision": "60CH",
+          "sha256": "6eca62651ec280cda228a756c95bc4762b086540f847f43ca7081aaeee6c2a21"
         }
       ]
     }

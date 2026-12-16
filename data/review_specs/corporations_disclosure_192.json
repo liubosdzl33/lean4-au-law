@@ -1,0 +1,216 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "192",
+  "provision_key": "v3:887c2a99ac726e6a9389aa02295fdc0635badcb082fca08fd158a948273d751c",
+  "provision_sha256": "d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "192": {
+      "start": 0,
+      "end": 2389,
+      "sha256": "d546bfe8e50a394d39b30de6ec57d3ecbbda6c83c61824fdee3599dfd6b217f0"
+    },
+    "192(1)": {
+      "start": 93,
+      "end": 545,
+      "sha256": "ec250d1bf32086250d459a1fb9ef47fa286de68e7fd2782d29652cc0f6b90016"
+    },
+    "192(2)": {
+      "start": 545,
+      "end": 954,
+      "sha256": "549e8c4eec0bd6fd2215bcb1dfdddad08293b8a21ec2a586a24f87b2861e47e1"
+    },
+    "192(3)": {
+      "start": 954,
+      "end": 1164,
+      "sha256": "12188b21ce430c650c4e5e7f875840b4ce5c4ccf3c2699f9fbba59585d04d242"
+    },
+    "192(4)": {
+      "start": 1164,
+      "end": 1406,
+      "sha256": "e227bc4ffa4e03c634d31e0f8b76252c64274030d1c98b66d800b754cf517913"
+    },
+    "192(5)": {
+      "start": 1406,
+      "end": 2020,
+      "sha256": "7a16d8f283d11befde52643a64e0d2609cb9a5e397ffdbc1892100bb8609ca3a"
+    },
+    "192(6)": {
+      "start": 2020,
+      "end": 2236,
+      "sha256": "09e2c0e9a7dda1a8e38f40ede98d5e7879584153a89f476da05c599d7489b24e"
+    },
+    "192(7)": {
+      "start": 2236,
+      "end": 2389,
+      "sha256": "70238bacfe3794bdc513f045afafc7853c85717559b66551c1e0499210a865f8"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_standing_notice_available",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "director",
+        "interest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director"
+          },
+          {
+            "var": "interest"
+          }
+        ]
+      },
+      "review_note": "A director with an interest may give standing notice at any time, even before it relates to company affairs or becomes material.",
+      "passage_ids": [
+        "192(1)"
+      ]
+    },
+    {
+      "id": "corp_standing_notice_given",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "natureExtent",
+        "atMeeting",
+        "individuallyWritten",
+        "everyDirectorGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "natureExtent"
+          },
+          {
+            "or": [
+              {
+                "var": "atMeeting"
+              },
+              {
+                "and": [
+                  {
+                    "var": "individuallyWritten"
+                  },
+                  {
+                    "var": "everyDirectorGiven"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Notice states nature and extent and is given at a meeting orally or in writing, or individually in writing to every other director.",
+      "passage_ids": [
+        "192(2)"
+      ]
+    },
+    {
+      "id": "corp_standing_notice_table",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "individuallyWritten",
+        "noticeGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "individuallyWritten"
+          },
+          {
+            "var": "noticeGiven"
+          }
+        ]
+      },
+      "review_note": "A standing notice given to directors individually in writing must be tabled at the next directors\u2019 meeting.",
+      "passage_ids": [
+        "192(3)"
+      ]
+    },
+    {
+      "id": "corp_standing_notice_minutes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "givenOrTabled"
+      ],
+      "formula": {
+        "var": "givenOrTabled"
+      },
+      "review_note": "The director must ensure the disclosed nature and extent are recorded in the minutes of the meeting at which notice is given or tabled.",
+      "passage_ids": [
+        "192(4)"
+      ]
+    },
+    {
+      "id": "corp_standing_notice_effective",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "noticeGiven",
+        "newDirectorAppointed",
+        "noticeGivenToNewDirector"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeGiven"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "newDirectorAppointed"
+                }
+              },
+              {
+                "var": "noticeGivenToNewDirector"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A notice takes effect when given, ceases on appointment of a new director and recommences when given to that director, subject to subsection (6).",
+      "passage_ids": [
+        "192(5)"
+      ]
+    },
+    {
+      "id": "corp_standing_notice_increased",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "materialIncrease"
+      ],
+      "formula": {
+        "var": "materialIncrease"
+      },
+      "review_note": "The standing notice ceases to have effect for a particular interest if its nature or extent materially increases above the disclosure.",
+      "passage_ids": [
+        "192(6)"
+      ]
+    },
+    {
+      "id": "corp_standing_notice_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "contravention"
+      ],
+      "formula": {
+        "var": "contravention"
+      },
+      "review_note": "A contravention of this section does not affect the validity of the listed acts and instruments.",
+      "passage_ids": [
+        "192(7)"
+      ]
+    }
+  ]
+}

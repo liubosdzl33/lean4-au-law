@@ -1,0 +1,48 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "193",
+  "provision_key": "v3:4116c091aa13c5ed9be38a253e87767796beef6932bbb87051e559e601fef296",
+  "provision_sha256": "02e313c1a94c3383c1f0a04c1ab195d36c012b8a5590c4c809fd53f597cc89fe",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "193": {
+      "start": 0,
+      "end": 473,
+      "sha256": "02e313c1a94c3383c1f0a04c1ab195d36c012b8a5590c4c809fd53f597cc89fe"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_interest_general_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "generalLawConflictRule"
+      ],
+      "formula": {
+        "var": "generalLawConflictRule"
+      },
+      "review_note": "Sections 191 and 192 operate in addition to general law rules about conflicts of interest.",
+      "passage_ids": [
+        "193"
+      ]
+    },
+    {
+      "id": "corp_interest_constitution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "constitutionalRestriction"
+      ],
+      "formula": {
+        "var": "constitutionalRestriction"
+      },
+      "review_note": "Sections 191 and 192 preserve constitutional restrictions on relevant interests, offices and property.",
+      "passage_ids": [
+        "193"
+      ]
+    }
+  ]
+}

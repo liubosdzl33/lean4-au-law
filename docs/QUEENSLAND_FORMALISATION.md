@@ -127,6 +127,7 @@ Use `--source tenancies --deposits` for the deposits and outgoings batch.
 Use `--source tenancies --premiums` for the premiums and guarantees batch.
 Use `--source tenancies --occupation` for the occupation and pets batch.
 Use `--source tenancies --standards` for the property standards batch.
+Use `--source tenancies --entry` for the entry rules batch.
 Draft evidence may identify several source lines. The verifier binds the full
 span between the first and last selected lines to the pinned source.
 
@@ -137,3 +138,16 @@ The [comparison report](../reports/qld_draft_comparisons.json) records
 and 32.55 seconds of model-call time. Nine tenancies attempts used 8,213
 prompt tokens, 2,129 generated tokens and 25.82 seconds. Waiting, parsing and
 compilation are excluded. One interpretation job required a retry after validation failed.
+
+## Entry rules
+
+[EntryRules.lean](../LeanAuLaw/Queensland/EntryRules.lean) models selected
+sections 192–200. Entry grounds, notice, timing, frequency, accompanying
+persons, entry periods and secondary-agent conditions are separate screens.
+The caller supplies findings such as reasonable time and remoteness.
+The [entry comparisons](../reports/qld_entry_comparisons.json) document
+restricted domains and unsuccessful or incomparable drafts. They do not
+establish that the entire Act has been formalised.
+
+To reproduce the comparisons, run
+`python3 -m tools.compare_queensland_entry --check --verify-lean`.

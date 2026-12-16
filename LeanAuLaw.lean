@@ -175,3 +175,4 @@ import LeanAuLaw.Queensland.DepositsAndOutgoings
 import LeanAuLaw.Queensland.PremiumsAndGuarantees
 import LeanAuLaw.Queensland.OccupationAndPets
 import LeanAuLaw.Queensland.PropertyStandards
+import LeanAuLaw.Queensland.EntryRules

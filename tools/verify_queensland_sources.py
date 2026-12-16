@@ -127,6 +127,14 @@ PROFILES = {
             "189": "Tenant’s obligations for facilities in moveable dwelling",
             "190": "Tenant’s obligation for moveable dwelling site",
             "191": "Orders of tribunal", "192": "Grounds for entry",
+            "193": "Notice of entry", "194": "Entry by lessor or lessor’s agent with another person",
+            "195": "When lessor or lessor’s agent may enter",
+            "195A": "When lessor or lessor’s agent may enter—notice to leave",
+            "196": "Period for entry must be stated for entry by lessor and",
+            "197": "Entry to show premises to a prospective tenant",
+            "198": "Entry to show premises to a prospective buyer",
+            "199": "Entry by secondary agents generally", "200": "Rules of entry",
+            "201": "Entry by lessor or lessor’s agent under order of tribunal",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -155,7 +163,9 @@ PROFILES = {
                   ("182","183"),("183","184"),("184","184A"),("184A","184B"),("184B","184C"),
                   ("184C","184D"),("184D","184E"),("184E","184F"),("184F","184G"),("184G","185"),
                   ("185","186"),("186","187"),("187","188"),("188","189"),("189","190"),
-                  ("190","191"),("191","192")],
+                  ("190","191"),("191","192"),("192","193"),("193","194"),("194","195"),
+                  ("195","195A"),("195A","196"),("196","197"),("197","198"),("198","199"),
+                  ("199","200"),("200","201")],
     },
 }
 
@@ -207,8 +217,10 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
             ending = {"165": "other than", "166": "moveable", "166A": "moveable",
                       "167": "premises"}[number]
             matches = [m for m in matches if m.group().rstrip().endswith(ending)]
-        if number == "184G":
-            matches = [m for m in matches if m.group().rstrip().endswith("working dog")]
+        wrapped = {"184G": "working dog", "195A": "notice to leave",
+                   "196": "lessor and"}
+        if number in wrapped:
+            matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:
             matches = [m for m in matches if m.group().rstrip().endswith("moveable dwelling")]
         if len(matches) != 1:

@@ -3298,3 +3298,13 @@ sections 138(1)-(3), and their
 coexistence witnesses, exhaustive Boolean truth-table checks, and the South Australian sections
 15/15C/15D/15E pilot. None is a whole-statute or whole-corpus
 conflict analysis.
+
+
+## Queensland entry rules
+
+The [entry comparison](qld_entry_comparisons.json) found differences in local
+drafts for sections 195, 195A and 197 on restricted assignments. The reference
+screens distinguish inspection spacing, the post-notice entry count and
+the conditions for unaccompanied prospective tenants. Two jobs failed
+validation and one lacked a comparable finding. No contradiction in the
+legislation is established by these draft differences.

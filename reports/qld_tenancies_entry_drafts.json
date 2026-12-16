@@ -1,0 +1,982 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "192": "When is a rectification cost a significant breach?",
+      "193": "When must an inspection entry notice be given at least seven days before entry?",
+      "194": "When may the lessor enter with another person?",
+      "195": "When may an inspection occur within three months of the previous inspection?",
+      "195A": "When does the frequency limit after an exit notice allow an entry?",
+      "196": "When is an initial entry within the stated entry period?",
+      "197": "When may a prospective tenant enter unaccompanied?",
+      "198": "When may a prospective buyer enter unaccompanied?",
+      "199": "When may a secondary agent enter on the basis of tenant agreement or written appointment?"
+    }
+  },
+  "drafts": {
+    "192": {
+      "binding": {
+        "section": "192",
+        "text_sha256": "77f6b82d39fa45d34ce8e2cf1acc7daff833a37c4f1ad3c8d86cfbceea540c0c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2070.92,
+            "prompt_sha256": "02529d0de40e7fe6358911d88341ebbb02abbe3f8b98c95eb2071eba242659e8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1074,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 171,
+            "load_duration_ns": 130912726
+          }
+        }
+      ],
+      "candidate": {
+        "name": "significant_breach",
+        "meaning": "true means the breach relates to a matter where the reasonable cost of rectifying it exceeds 1 week’s rent for the premises",
+        "inputs": [
+          "rectification_cost_exceeds_one_week_rent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rectification_cost_exceeds_one_week_rent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L44",
+        "limitations": [
+          "the definition does not account for the nature of the breach or its impact on the tenant",
+          "it does not specify what constitutes 'reasonable cost' in practice",
+          "it does not consider the tenant's ability to pay or the context of the breach"
+        ]
+      },
+      "formula": {
+        "var": "rectification_cost_exceeds_one_week_rent"
+      },
+      "evidence": {
+        "start": 2776,
+        "end": 2845,
+        "sha256": "70420aa73a432e0b24708167efa1c7b65cfcca09c81ed1bd87fc182bac90c2db",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_significant_breach (arg_rectification_cost_exceeds_one_week_rent : Bool) : Bool :=\n  arg_rectification_cost_exceeds_one_week_rent\ntheorem candidate_significant_breach_has_true_case : candidate_significant_breach true = true := by decide\ntheorem candidate_significant_breach_has_false_case : candidate_significant_breach false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "193": {
+      "binding": {
+        "section": "193",
+        "text_sha256": "5b4349fbcfc76f8a5896b60b72fe2c14c286fa1a220c5b9cb166c269b6ca5763"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2884.07,
+            "prompt_sha256": "58a564ca9674a6470cbf33b3e6e06a799f108237a09617611e475fed42194ea1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1014,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 246,
+            "load_duration_ns": 130793111
+          },
+          "candidate": {
+            "name": "inspection_entry_notice_given_seven_days_before",
+            "meaning": "true means the entry notice is given at least seven days before entry for an entry under section 192(1)(a) when the tenancy is not a short tenancy (moveable dwelling)",
+            "inputs": [
+              "notice_given",
+              "approved_form",
+              "entry_notice_given_seven_days_before"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "entry_notice_given_seven_days_before",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "does not model the definition of 'short tenancy (moveable dwelling)'",
+              "does not model the conditions for 'another entry' under subsection (c)(ii)",
+              "does not model the exceptions in subsections (2), (3), and (4)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3299.01,
+            "prompt_sha256": "51678f6495e34d09feddd9571515412b14f93d7545cd86fd43b4c8cb6e95e84e",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1277,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 266,
+            "load_duration_ns": 138512190
+          },
+          "candidate": {
+            "name": "inspection_entry_notice_given_seven_days_before",
+            "meaning": "true means the entry notice is given at least seven days before entry for an entry under section 192(1)(a) when the tenancy is not a short tenancy (moveable dwelling)",
+            "inputs": [
+              "notice_given",
+              "approved_form",
+              "entry_notice_given_seven_days_before"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "entry_notice_given_seven_days, value: true}]], ",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "entry_notice_given_seven_days_before",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "does not model the definition of 'short tenancy (moveable dwelling)'",
+              "does not model the conditions for 'another entry' under subsection (c)(ii)",
+              "does not model the exceptions in subsections (2), (3), and (4)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4398.56,
+            "prompt_sha256": "6ff3bb4b97cb365928caaa9f4fd3f83accac34d5eeac17639adb96b3f10368d3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1323,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 304,
+            "load_duration_ns": 135644964
+          },
+          "candidate": {
+            "name": "inspection_entry_notice_given_seven_days_before",
+            "meaning": "true means the entry notice is given at least seven days before entry for an entry under section 192(1)(a) when the tenancy is not a short tenancy (moveable dwelling)",
+            "inputs": [
+              "notice_given",
+              "approved_form",
+              "entry_notice_given_seven_days_before"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "entry_notice_given_seven_days_before",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "entry_notice_given_seven, value: true}]], ",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "notice_given",
+                  "value": true
+                },
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "entry_notice_given_seven_days_before",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10",
+            "limitations": [
+              "does not model the definition of 'short tenancy (moveable dwelling)'",
+              "does not model the conditions for 'another entry' under subsection (c)(ii)",
+              "does not model the exceptions in subsections (2), (3), and (4)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        }
+      ]
+    },
+    "194": {
+      "binding": {
+        "section": "194",
+        "text_sha256": "a5435f3f2faa36077430391258dbe4ddaddcebdc1d31e6b25b1d82ce6b2ce89e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2471.16,
+            "prompt_sha256": "2a006dc8e07718e2ea0d8811c082614ab567a16b576110c67ec1f93e83bd1ac4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 237,
+            "load_duration_ns": 128695846
+          }
+        }
+      ],
+      "candidate": {
+        "name": "entry_with_another_person",
+        "meaning": "true means the lessor or lessor’s agent may enter the premises with another person",
+        "inputs": [
+          "purpose_of_entry_reached",
+          "entry_under_section_192",
+          "entry_under_section_192_1_l",
+          "police_officer_present"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purpose_of_entry_reached",
+              "value": true
+            },
+            {
+              "input": "entry_under_section_192",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "entry_under_section_192_1_l",
+              "value": true
+            },
+            {
+              "input": "police_officer_present",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5, L6",
+        "limitations": [
+          "the necessity of entry is not explicitly modeled",
+          "the definition of 'another person' is not specified",
+          "the conditions for 'purpose of entry' are not fully detailed"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "purpose_of_entry_reached"
+              },
+              {
+                "var": "entry_under_section_192"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "entry_under_section_192_1_l"
+              },
+              {
+                "var": "police_officer_present"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 65,
+        "end": 395,
+        "sha256": "1fbab49d3c83fea0c7b733b1061c6ebbb1e29f8634926ec58f1ec0d9445abc24",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_entry_with_another_person (arg_purpose_of_entry_reached arg_entry_under_section_192 arg_entry_under_section_192_1_l arg_police_officer_present : Bool) : Bool :=\n  ((arg_purpose_of_entry_reached && arg_entry_under_section_192) || (arg_entry_under_section_192_1_l && arg_police_officer_present))\ntheorem candidate_entry_with_another_person_has_true_case : candidate_entry_with_another_person false false true true = true := by decide\ntheorem candidate_entry_with_another_person_has_false_case : candidate_entry_with_another_person false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "195": {
+      "binding": {
+        "section": "195",
+        "text_sha256": "8e5547669d84fd55133963b28db86012dc9719c8062c3653b1b9f88f87951fe8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4229.54,
+            "prompt_sha256": "e8f3fa80df93941605d70e14e4bfa46821b7321fd9488fae6cccd839be428518",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 817,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 357,
+            "load_duration_ns": 127735574
+          }
+        }
+      ],
+      "candidate": {
+        "name": "inspection_allowed",
+        "meaning": "true means an inspection may occur within three months of the previous inspection",
+        "inputs": [
+          "tenant_agrees",
+          "not_sunday_or_public_holiday",
+          "not_after_6pm_or_before_8am",
+          "not_remoteness",
+          "not_shortage_of_tradesperson",
+          "not_less_than_3_months"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_agrees",
+              "value": true
+            },
+            {
+              "input": "not_sunday_or_public_holiday",
+              "value": true
+            },
+            {
+              "input": "not_after_6pm_or_before_8am",
+              "value": true
+            },
+            {
+              "input": "not_remoteness",
+              "value": true
+            },
+            {
+              "input": "not_shortage_of_tradesperson",
+              "value": true
+            },
+            {
+              "input": "not_less_than_3_months",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L17",
+        "limitations": [
+          "the condition of 'not_less_than_3_months' is not explicitly defined in the source text",
+          "the condition of 'tenant_agrees' is not explicitly defined in the source text",
+          "the condition of 'not_sunday_or_public_holiday' is not explicitly defined in the source text",
+          "the condition of 'not_after_6pm_or_before_8am' is not explicitly defined in the source text",
+          "the condition of 'not_remoteness' is not explicitly defined in the source text",
+          "the condition of 'not_shortage_of_tradesperson' is not explicitly defined in the source text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tenant_agrees"
+          },
+          {
+            "var": "not_sunday_or_public_holiday"
+          },
+          {
+            "var": "not_after_6pm_or_before_8am"
+          },
+          {
+            "var": "not_remoteness"
+          },
+          {
+            "var": "not_shortage_of_tradesperson"
+          },
+          {
+            "var": "not_less_than_3_months"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1027,
+        "end": 1100,
+        "sha256": "46400f05221ffe8fb89457f2802417ce23c87bff44001f8a74b84474212430cd",
+        "truth_table_rows": 64,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_inspection_allowed (arg_tenant_agrees arg_not_sunday_or_public_holiday arg_not_after_6pm_or_before_8am arg_not_remoteness arg_not_shortage_of_tradesperson arg_not_less_than_3_months : Bool) : Bool :=\n  (arg_tenant_agrees && arg_not_sunday_or_public_holiday && arg_not_after_6pm_or_before_8am && arg_not_remoteness && arg_not_shortage_of_tradesperson && arg_not_less_than_3_months)\ntheorem candidate_inspection_allowed_has_true_case : candidate_inspection_allowed true true true true true true = true := by decide\ntheorem candidate_inspection_allowed_has_false_case : candidate_inspection_allowed false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "195A": {
+      "binding": {
+        "section": "195A",
+        "text_sha256": "56dd4c2ed52ea3c11a37b2ee76c042cc8f4f8d2c0389c876f7a3ddca6d7167ef"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2317.57,
+            "prompt_sha256": "ff6d4c16a9eb3ceda8af15650cb306e8125c290d50b8e6239fb435727e6312b1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 471,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 130502086
+          },
+          "candidate": {
+            "name": "entry_allowed_after_exit_notice",
+            "meaning": "true means the lessor or lessor’s agent is permitted to enter the premises after an exit notice has been given, under the conditions specified in the subsection.",
+            "inputs": [
+              "notice_to_leave_given",
+              "notice_of_intention_to_leave_given"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_to_leave_given",
+                  "value": true
+                },
+                {
+                  "input": "notice_of_intention_to_leave_given",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "frequency_limit_not_modelled",
+              "exception_for_section_192_not_modelled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1985.35,
+            "prompt_sha256": "0066227045c7fbdeb9a0f24f19d60eaf16b01ecc9b187591389bc3ea33cef056",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 681,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 129579578
+          }
+        }
+      ],
+      "candidate": {
+        "name": "entry_allowed_after_exit_notice",
+        "meaning": "true means the lessor or lessor’s agent is permitted to enter the premises after an exit notice has been given, under the conditions specified in the subsection.",
+        "inputs": [
+          "notice_to_leave_given",
+          "notice_of_intention_to_leave_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_leave_given",
+              "value": true
+            },
+            {
+              "input": "notice_of_intention_to_leave_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L5, L6, L7",
+        "limitations": [
+          "frequency_limit_not_modelled",
+          "exception_for_section_192_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_leave_given"
+          },
+          {
+            "var": "notice_of_intention_to_leave_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 390,
+        "sha256": "bafb6002d1d5f0e9972ff6d7848f4e47e7f3a88858c4926f1f74d5eab226ab77",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_entry_allowed_after_exit_notice (arg_notice_to_leave_given arg_notice_of_intention_to_leave_given : Bool) : Bool :=\n  (arg_notice_to_leave_given && arg_notice_of_intention_to_leave_given)\ntheorem candidate_entry_allowed_after_exit_notice_has_true_case : candidate_entry_allowed_after_exit_notice true true = true := by decide\ntheorem candidate_entry_allowed_after_exit_notice_has_false_case : candidate_entry_allowed_after_exit_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "196": {
+      "binding": {
+        "section": "196",
+        "text_sha256": "0a1f90af6b5a2723340ec95f671789b8f67bc35918b5b58aafe43f625248fc66"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1900.03,
+            "prompt_sha256": "63aa4ad40fe860743e4a9e99efb268a8007567b4e982180796421c248a7b2846",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 781,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 129587329
+          }
+        }
+      ],
+      "candidate": {
+        "name": "initial_entry_within_entry_period",
+        "meaning": "true means the entry occurs within the period stated in the entry notice under section 193",
+        "inputs": [
+          "entry_period_stated",
+          "entry_occurs_within_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "entry_period_stated",
+              "value": true
+            },
+            {
+              "input": "entry_occurs_within_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L10",
+        "limitations": [
+          "entry_period_not_stated",
+          "entry_occurs_after_entry_period",
+          "entry_by_another_person",
+          "entry_under_section_192_1_b_d_e"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "entry_period_stated"
+          },
+          {
+            "var": "entry_occurs_within_period"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 358,
+        "end": 612,
+        "sha256": "401467840149499743898f38465619dc684f7b553de586d78fde21e44524d9e3",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_initial_entry_within_entry_period (arg_entry_period_stated arg_entry_occurs_within_period : Bool) : Bool :=\n  (arg_entry_period_stated && arg_entry_occurs_within_period)\ntheorem candidate_initial_entry_within_entry_period_has_true_case : candidate_initial_entry_within_entry_period true true = true := by decide\ntheorem candidate_initial_entry_within_entry_period_has_false_case : candidate_initial_entry_within_entry_period false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "197": {
+      "binding": {
+        "section": "197",
+        "text_sha256": "0b14056852816ae8492b4461c2063204908792c7d071a9702a0d1f0bd148b423"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2983.0,
+            "prompt_sha256": "1915a2a78b53d4eb6aa79de3c30e0397529b6019d2fbebd4b4f1f2aecdcfb745",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 631,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 270,
+            "load_duration_ns": 136014318
+          },
+          "input_renames": {
+            "notice_given_to_tenant_before_or_when_entry_notice_given": "notice_given_to_tenant_before_or_when_e_97a45e88",
+            "tenant_gave_notice_of_intention_to_leave_premises_to_lessor": "tenant_gave_notice_of_intention_to_leav_f8f6cc9a"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prospective_tenant_unaccompanied_entry",
+        "meaning": "true means the prospective tenant is allowed to enter the premises without being accompanied by the lessor or agent",
+        "inputs": [
+          "notice_given_to_tenant_before_or_when_e_97a45e88",
+          "tenant_gave_notice_of_intention_to_leav_f8f6cc9a",
+          "tenant_agrees_to_enter_unaccompanied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given_to_tenant_before_or_when_e_97a45e88",
+              "value": true
+            },
+            {
+              "input": "tenant_gave_notice_of_intention_to_leav_f8f6cc9a",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tenant_agrees_to_enter_unaccompanied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L13, L14",
+        "limitations": [
+          "does not model the requirement for entry notice under section 193(1)",
+          "does not model the conditions under section 192(1)(f)",
+          "does not model the distinction between a tenant and a prospective tenant"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given_to_tenant_before_or_when_e_97a45e88"
+              },
+              {
+                "var": "tenant_gave_notice_of_intention_to_leav_f8f6cc9a"
+              }
+            ]
+          },
+          {
+            "var": "tenant_agrees_to_enter_unaccompanied"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 548,
+        "end": 876,
+        "sha256": "869d38ee7659f2d788d649ff0366b461479c35714012fe626d2b46e5f9e327fd",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L10",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prospective_tenant_unaccompanied_entry (arg_notice_given_to_tenant_before_or_when_e_97a45e88 arg_tenant_gave_notice_of_intention_to_leav_f8f6cc9a arg_tenant_agrees_to_enter_unaccompanied : Bool) : Bool :=\n  ((arg_notice_given_to_tenant_before_or_when_e_97a45e88 && arg_tenant_gave_notice_of_intention_to_leav_f8f6cc9a) || arg_tenant_agrees_to_enter_unaccompanied)\ntheorem candidate_prospective_tenant_unaccompanied_entry_has_true_case : candidate_prospective_tenant_unaccompanied_entry false false true = true := by decide\ntheorem candidate_prospective_tenant_unaccompanied_entry_has_false_case : candidate_prospective_tenant_unaccompanied_entry false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "198": {
+      "binding": {
+        "section": "198",
+        "text_sha256": "cb2a10f8f9124ac9558323a62c46c5075ea5245fbc3e5f5ec3aaf177c740d56d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2040.09,
+            "prompt_sha256": "65fc57e46f12b4abde1a342d1c11d8256a13fc51e3c6e2bbbfc385a97ba57a4f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 720,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 139509971
+          }
+        }
+      ],
+      "candidate": {
+        "name": "buyer_entry_unaccompanied",
+        "meaning": "true means the prospective buyer is allowed to enter the premises without being accompanied by the lessor or agent",
+        "inputs": [
+          "notice_given",
+          "tenant_agrees"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "tenant_agrees",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L23, L24",
+        "limitations": [
+          "entry_notice_given",
+          "agent_secondary",
+          "entry_under_192f"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "tenant_agrees"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1461,
+        "end": 1561,
+        "sha256": "3ca57be280fde4a76e09ac051575da9adc9b143f4a1ab8ec4a658337941afe08",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L23",
+          "L24"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_buyer_entry_unaccompanied (arg_notice_given arg_tenant_agrees : Bool) : Bool :=\n  (arg_notice_given && arg_tenant_agrees)\ntheorem candidate_buyer_entry_unaccompanied_has_true_case : candidate_buyer_entry_unaccompanied true true = true := by decide\ntheorem candidate_buyer_entry_unaccompanied_has_false_case : candidate_buyer_entry_unaccompanied false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "199": {
+      "binding": {
+        "section": "199",
+        "text_sha256": "143c646151e57e62e9da332f0317503ff865412f8e887d13dee41c0f4c490324"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3977.32,
+            "prompt_sha256": "92eb74798b8a81c1a4b419535502c46308633a5d5384858f59bec8a893b71faf",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 626,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 332,
+            "load_duration_ns": 138098118
+          },
+          "candidate": {
+            "name": "entry_by_secondary_agent",
+            "meaning": "true means the secondary agent may enter the premises under the conditions of section 192(1)(a) to (e) and (g) to (i) as permitted by subsection (1) of section 199",
+            "inputs": [
+              "tenant_agrees",
+              "written_evidence_produced",
+              "tenant_does_not_respond_to_entry_notice",
+              "not_practicable_to_comply_with_subsection_1"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_agrees",
+                  "value": true
+                },
+                {
+                  "input": "written_evidence_produced",
+                  "value": true
+                },
+                {
+                  "input": "tenant_does_not_respond_to_entry_notice",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "not_practicable_to_comply_with_subsection_1",
+                  "value": true
+                },
+                {
+                  "input": "entry_under_section_192_1_b_d_e",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4, L5, L6, L12, L14, L15, L16, L17, L18, L19, L20",
+            "limitations": [
+              "the specific conditions of section 192(1)(h) are not modeled",
+              "the definition of 'reasonable time' is not modeled",
+              "the interpretation of 'not practicable' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3512.17,
+            "prompt_sha256": "79f8309c8b016e478509078731a2cee53ef7641430286fa3643c6a8b0a16c6fc",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 968,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 311,
+            "load_duration_ns": 136691943
+          },
+          "candidate": {
+            "name": "entry_by_secondary_agent",
+            "meaning": "true means the secondary agent may enter the premises under the conditions of section 192(1)(a) to (e) and (g) to (i) as permitted by subsection (1) of section 199",
+            "inputs": [
+              "tenant_agrees",
+              "written_evidence_produced",
+              "tenant_does_not_respond_to_entry_notice",
+              "not_practicable_to_comply_with_subsection_1",
+              "entry_under_section_192_1_b_d_e"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_agrees",
+                  "value": true
+                },
+                {
+                  "input": "written_evidence_produced",
+                  "value": true
+                },
+                {
+                  "input": "tenant_does_not_respond_to_entry_notice",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "not_practicable_to_comply_with_subsection_1",
+                  "value": true
+                },
+                {
+                  "input": "entry_under_section_192_1_b_d_e",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4, L5, L6, L12, L14, L15, L16, L17, L18, L19, L20",
+            "limitations": [
+              "the specific conditions of section 192(1)(h) are not modeled",
+              "the definition of 'reasonable time' is not modeled",
+              "the interpretation of 'not practicable' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4694.57,
+            "prompt_sha256": "5282aa4bc29869410e09919ae3712d71e85cbd450345adcac0ac4b28323e9275",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 982,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 347,
+            "load_duration_ns": 131915855
+          },
+          "candidate": {
+            "name": "entry_by_secondary_agent",
+            "meaning": "true means the secondary agent may enter the premises under the conditions of section 192(1)(a) to (e) and (g) to (i) as permitted by subsection (1) of section 199",
+            "inputs": [
+              "tenant_agrees",
+              "written_evidence_produced",
+              "tenant_does_not_respond_to_entry_notice",
+              "not_practicable_to_comply_with_subsection_1",
+              "entry_under_section_192_1_b_d_e"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "tenant_agrees",
+                  "value": true
+                },
+                {
+                  "input": "written_evidence_produced",
+                  "value": true
+                },
+                {
+                  "input": "tenant_does_not_respond_to_entry_notice",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "not_practicable_to_comply_with_subsection_1",
+                  "value": true
+                },
+                {
+                  "input": "entry_under_section_192_1_b_d_e",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4, L5, L6, L12, L14, L15, L16, L17, L18, L19, L20",
+            "limitations": [
+              "the specific conditions of section 192(1)(h) are not modeled",
+              "the definition of 'reasonable time' is not modeled",
+              "the interpretation of 'not practicable' is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        }
+      ]
+    }
+  }
+}

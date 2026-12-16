@@ -1,0 +1,210 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "9601f1eefa7da73008812748550119c845246ad9dae0b865ae3360447bc928d4",
+  "lean_sha256": "31088b975a6fbf1a0316a6e4c48184d5c1214553b1aef983a35410b8d0bc82dd",
+  "usage": {
+    "attempts": 14,
+    "missing_usage": 0,
+    "prompt_tokens": 11733,
+    "generated_tokens": 3512,
+    "model_elapsed_ms": 42763.36
+  },
+  "comparisons": [
+    {
+      "section": "192",
+      "status": "unreviewed",
+      "assumptions": "The matter is outside the three specified categories and weekly rent is 100 cents.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "193",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "194",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "195",
+      "status": "unreviewed",
+      "assumptions": "The previous inspection was less than three months ago. Other entry gates pass. Agreement covers the interval.",
+      "assignments": 32,
+      "differences": 16,
+      "counterexamples": [
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "not_sunday_or_public_holiday": false,
+            "not_after_6pm_or_before_8am": false,
+            "not_remoteness": false,
+            "not_shortage_of_tradesperson": false,
+            "not_less_than_3_months": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "not_sunday_or_public_holiday": false,
+            "not_after_6pm_or_before_8am": false,
+            "not_remoteness": false,
+            "not_shortage_of_tradesperson": true,
+            "not_less_than_3_months": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "not_sunday_or_public_holiday": false,
+            "not_after_6pm_or_before_8am": false,
+            "not_remoteness": true,
+            "not_shortage_of_tradesperson": false,
+            "not_less_than_3_months": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "not_sunday_or_public_holiday": false,
+            "not_after_6pm_or_before_8am": false,
+            "not_remoteness": true,
+            "not_shortage_of_tradesperson": true,
+            "not_less_than_3_months": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "not_sunday_or_public_holiday": false,
+            "not_after_6pm_or_before_8am": true,
+            "not_remoteness": false,
+            "not_shortage_of_tradesperson": false,
+            "not_less_than_3_months": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "not_sunday_or_public_holiday": false,
+            "not_after_6pm_or_before_8am": true,
+            "not_remoteness": false,
+            "not_shortage_of_tradesperson": true,
+            "not_less_than_3_months": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "not_sunday_or_public_holiday": false,
+            "not_after_6pm_or_before_8am": true,
+            "not_remoteness": true,
+            "not_shortage_of_tradesperson": false,
+            "not_less_than_3_months": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "tenant_agrees": true,
+            "not_sunday_or_public_holiday": false,
+            "not_after_6pm_or_before_8am": true,
+            "not_remoteness": true,
+            "not_shortage_of_tradesperson": true,
+            "not_less_than_3_months": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "195A",
+      "status": "unreviewed",
+      "assumptions": "Two prior entries occurred in the relevant seven days. This inspection is outside the exceptions.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_to_leave_given": false,
+            "notice_of_intention_to_leave_given": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_leave_given": true,
+            "notice_of_intention_to_leave_given": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "196",
+      "status": "unreviewed",
+      "assumptions": "Section 196 applies to initial entry. Any stated period is 60 minutes long.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "197",
+      "status": "unreviewed",
+      "assumptions": "The prospective tenant is unaccompanied. Other entry gates pass.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given_to_tenant_before_or_when_e_97a45e88": false,
+            "tenant_gave_notice_of_intention_to_leav_f8f6cc9a": false,
+            "tenant_agrees_to_enter_unaccompanied": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given_to_tenant_before_or_when_e_97a45e88": true,
+            "tenant_gave_notice_of_intention_to_leav_f8f6cc9a": true,
+            "tenant_agrees_to_enter_unaccompanied": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "198",
+      "status": "unreviewed",
+      "assumptions": "Notice means timely approved notice of intention to sell. The buyer is unaccompanied and the agent is not secondary.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "199",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    }
+  ]
+}

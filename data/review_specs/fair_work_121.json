@@ -1,0 +1,207 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "121",
+  "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+  "provision_sha256": "f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "121": {
+      "start": 0,
+      "end": 3167,
+      "sha256": "f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc"
+    },
+    "121(1)": {
+      "start": 53,
+      "end": 523,
+      "sha256": "511ef1a3092d3b31b9f27f29a2d3ad7921ff95ad8ec7bee46fd979612a5eee58"
+    },
+    "121(2)": {
+      "start": 524,
+      "end": 673,
+      "sha256": "cdd82360dedc48be10539161e13e07d0cd050d6ccf07f7842025e761b7e20938"
+    },
+    "121(3)": {
+      "start": 674,
+      "end": 1062,
+      "sha256": "449ad011b92ac3af86426faac5e1ed9d1591ef710511eebbd3e941a67de489a8"
+    },
+    "121(4)": {
+      "start": 1063,
+      "end": 2330,
+      "sha256": "5f8772258218a75e293bb6ce7a6b16c3388face9b8abd37ac40d8971bbad70d2"
+    },
+    "121(5)": {
+      "start": 2331,
+      "end": 2521,
+      "sha256": "860678c19779331af0ca061a53127c54b84b868306a995ee0d256275a5e9f553"
+    },
+    "121(6)": {
+      "start": 2522,
+      "end": 2953,
+      "sha256": "daef2bbf9c58134eabbc923b4b54082946686f4fb44659aa673406f9eb60947d"
+    },
+    "121(7)": {
+      "start": 2954,
+      "end": 3167,
+      "sha256": "71b41754710d1e7f33e24c41379d2fbbe6e1a000a8b9a0fe6833e7d93f4c858a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_redundancy_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "underTwelveMonths",
+        "smallBusiness"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "underTwelveMonths"
+          },
+          {
+            "var": "smallBusiness"
+          }
+        ]
+      },
+      "review_note": "Assess at the earlier of notice and termination, excluding casual periods. Subsection (4) may override.",
+      "passage_ids": [
+        "121(1)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_award_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "awardTermApplies"
+      ],
+      "formula": {
+        "var": "awardTermApplies"
+      },
+      "review_note": "A modern award may specify additional excluded situations. Applicability is supplied.",
+      "passage_ids": [
+        "121(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_incorporation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "awardInOperation",
+        "awardTerm",
+        "agreementIncorporates",
+        "employeeCovered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awardInOperation"
+          },
+          {
+            "var": "awardTerm"
+          },
+          {
+            "var": "agreementIncorporates"
+          },
+          {
+            "var": "employeeCovered"
+          }
+        ]
+      },
+      "review_note": "An agreement may incorporate a qualifying award term for covered employees.",
+      "passage_ids": [
+        "121(3)"
+      ]
+    },
+    {
+      "id": "fwa_small_business_insolvency_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "excludedBecauseSmall",
+        "insolvency",
+        "notOnlyVoluntary",
+        "reducedByTerminations",
+        "withinSixMonthsInsolvency",
+        "withinPractitionerWindow",
+        "continuousPractitionerChain",
+        "dueToInsolvency"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "excludedBecauseSmall"
+          },
+          {
+            "var": "insolvency"
+          },
+          {
+            "var": "notOnlyVoluntary"
+          },
+          {
+            "var": "reducedByTerminations"
+          },
+          {
+            "or": [
+              {
+                "var": "withinSixMonthsInsolvency"
+              },
+              {
+                "var": "withinPractitionerWindow"
+              },
+              {
+                "var": "continuousPractitionerChain"
+              },
+              {
+                "var": "dueToInsolvency"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Despite subsection (1), the specified insolvency and termination conditions restore entitlement. Calendar and practitioner-chain findings are supplied.",
+      "passage_ids": [
+        "121(4)"
+      ]
+    },
+    {
+      "id": "fwa_partnership_insolvent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "partnership",
+        "allPartnersInsolvent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partnership"
+          },
+          {
+            "var": "allPartnersInsolvent"
+          }
+        ]
+      },
+      "review_note": "For subsection (4), a partnership is bankrupt or in liquidation only if each partner is so affected.",
+      "passage_ids": [
+        "121(7)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_min_service_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 12,
+      "unit": "months",
+      "review_note": "The general service exclusion applies below 12 months.",
+      "passage_ids": [
+        "121(1)"
+      ]
+    }
+  ]
+}

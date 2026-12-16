@@ -1,0 +1,150 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/termination_redundancy/termination-fwa-119-1.json",
+      "candidate_sha256": "336d376268089c48ab62f10f75dd48686bd259c2d14593010d287fa86519b46a",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "reviewed_rule": "fwa_redundancy_trigger",
+      "reviewed_formula_sha256": "35773d99c15d753256d224286c3c355cf5ac341a19ba86fa38dd127a33727284",
+      "assumptions": "The draft insolvency input is interpreted as insolvency or bankruptcy. The draft omits the job-no-longer-required condition.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "initiative": true,
+            "jobGone": false,
+            "ordinaryTurnover": false,
+            "insolvencyOrBankruptcy": false
+          },
+          "candidate_inputs": {
+            "termination_at_employer_initiative": true,
+            "not_ordinary_turnover": true,
+            "termination_due_to_insolvency": false
+          },
+          "reviewed_inputs": {
+            "employerInitiative": true,
+            "jobNoLongerRequired": false,
+            "ordinaryTurnover": false,
+            "insolvency": false,
+            "bankruptcy": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/termination_redundancy/termination-fwa-121-1.json",
+      "candidate_sha256": "9d566a7f8dcc7f30297995fb03df9a9638fad3f013f9a30523218ad4660db131",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+      "reviewed_rule": "fwa_redundancy_excluded",
+      "reviewed_formula_sha256": "c968b67c49fd342028f6c81f4c4dc924f0ecc9f36e3dfde22d1a48a6c6ff4f21",
+      "assumptions": "Assess both findings at the earlier statutory time, before the subsection (4) override.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "under12": false,
+            "small": true
+          },
+          "candidate_inputs": {
+            "service_less_than_12_months": false,
+            "small_business_employer": true
+          },
+          "reviewed_inputs": {
+            "underTwelveMonths": false,
+            "smallBusiness": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "under12": true,
+            "small": false
+          },
+          "candidate_inputs": {
+            "service_less_than_12_months": true,
+            "small_business_employer": false
+          },
+          "reviewed_inputs": {
+            "underTwelveMonths": true,
+            "smallBusiness": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/termination_redundancy/termination-fwa-122-3.json",
+      "candidate_sha256": "c13c34783a1fbd9064fe8344a24323e14dbcbd2a102b4b2ba98391ddd8c9598d",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:c93590ebf325f85b13f2e30ce16e0522fdee9a9189c626a6a44625cbc8d6e908",
+      "reviewed_rule": "fwa_redundancy_offer_bar",
+      "reviewed_formula_sha256": "dcf9650a390a355431fb1300f984f8fb6a42467d99ad054094ede8500a4a1223",
+      "assumptions": "The reviewed rejection requires an offer by the second employer. The draft has an offer input but no rejection input.",
+      "assignments": 48,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "offered": true,
+            "rejected": false,
+            "similar": true,
+            "noLess": true,
+            "recognises": true,
+            "transfer": true
+          },
+          "candidate_inputs": {
+            "offer_made_by_second_employer": true,
+            "terms_substantially_similar": true,
+            "terms_no_less_favourable": true,
+            "recognises_service_first_employer": true,
+            "transfer_would_have_occurred": true
+          },
+          "reviewed_inputs": {
+            "rejected": false,
+            "substantiallySimilar": true,
+            "noLessFavourable": true,
+            "recognises": true,
+            "wouldTransfer": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/termination_redundancy/termination-fwa-123-2.json",
+      "candidate_sha256": "4782fdddabfea842d005beb5cdad5fe980b23f6176585ea4a4826d116a511f17",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:9af00fac7c78bce1c8a30dd0d8abd0cad46553cc9829206c2da214a596b877f6",
+      "reviewed_rule": "fwa_termination_fixed_term_exception",
+      "reviewed_formula_sha256": "c243bef4c72557588ccc0f640356732f22864100242d187838a47b20e92e9d4a",
+      "assumptions": "Compare the exception within the specified-period, task or season category.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "ef2d47cbc999d19aa44136e25ebe2d9b0d16fc0eeb87cf72af671b8cf1a3ac80"
+}

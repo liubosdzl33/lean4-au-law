@@ -1,9 +1,23 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the interpretation-time review
+**Prepared:** 16 December 2026, after the Fair Work pay and termination review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Fair Work pay, service and termination
+
+The [models](../docs/FAIR_WORK_PAY_AND_TERMINATION.md) distinguish general
+and special service exclusions, notice and payment, and small-business
+redundancy exclusions and the insolvency override. The 119(2) table decreases
+from 16 weeks to 12 at ten years. This is the table's stated boundary.
+
+The [pay and service comparisons](pay_service_bindings.json) differ on
+0/6, 6/6, 0/32, 185/256 and 2/6 synthetic assignments. The
+[termination comparisons](termination_redundancy_bindings.json) differ on
+1/16, 2/4, 1/48 and 0/2. These comparisons use the recorded bindings and
+domains. Several drafts omit conditions or use the wrong connective.
+No statutory contradiction was established by these checks.
 
 ## Western Australian subsidiary legislation
 

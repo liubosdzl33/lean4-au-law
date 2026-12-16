@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "pay-service-fwa-16-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:09bea3d7d085964a8182205669946779fa58b449994b36185b655f20f44be45a",
+      "focus": "1",
+      "task": "When is a payable component included in the general base rate of pay?"
+    },
+    {
+      "name": "pay-service-fwa-18-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:88377a4d0cf8f54829f37435767ff683d98d9701f95575042c6e21b622d30456",
+      "focus": "1",
+      "task": "When is a payable component included in the general full rate of pay?"
+    },
+    {
+      "name": "pay-service-fwa-20-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a5d5f7196fc5a2e476359eb551c8e813782aba6d741c98bd5565e7345ec08fb2",
+      "focus": "3",
+      "task": "When does subsection (3) replace agreed ordinary hours with a capped usual-hours calculation?"
+    },
+    {
+      "name": "pay-service-fwa-21-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:cdb8f19389d83273383ad9f4728c664c395f9a390a8279160645ddedab7ea89f",
+      "focus": "1",
+      "task": "When is a person a pieceworker under subsection (1)?"
+    },
+    {
+      "name": "pay-service-fwa-22-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+      "focus": "2",
+      "task": "When does a period not count as service under subsection (2)?"
+    },
+    {
+      "name": "pay-service-fwa-23-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7457080b299cd503a41703447ed9a236fd6782e6607a281e49777c9b0ce26933",
+      "focus": "2",
+      "task": "When is an employee counted for the small business employer test?"
+    }
+  ]
+}

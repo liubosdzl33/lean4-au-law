@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:47:42.914475+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "18",
+  "provision_key": "v3:88377a4d0cf8f54829f37435767ff683d98d9701f95575042c6e21b622d30456",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay",
+  "extractor_version": 5,
+  "provision_sha256": "3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9",
+  "focus": "1",
+  "focus_span": {
+    "start": 47,
+    "end": 425,
+    "sha256": "ae06e62b383fff99c742403c2e590fe5d4cd893985e0ead0f3e77ada27f70de8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a payable component included in the general full rate of pay?",
+  "usage": {
+    "elapsed_ms": 2431.2,
+    "prompt_sha256": "1bf10e7da4bd7e3839616260f0d7c44553e4e8d4f538f5c916f53c7fd4e39243",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 377,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 210,
+    "load_duration_ns": 134941498
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2431.2,
+        "prompt_sha256": "1bf10e7da4bd7e3839616260f0d7c44553e4e8d4f538f5c916f53c7fd4e39243",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 377,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 210,
+        "load_duration_ns": 134941498
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_payable_component_included_in_full_rate",
+    "meaning": "true means the component is explicitly listed in subsection (1)(a) to (e) as part of the full rate of pay.",
+    "inputs": [
+      "incentive_based_payments",
+      "loadings",
+      "monetary_allowances",
+      "overtime_or_penalty_rates",
+      "other_separately_identifiable_amounts"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "incentive_based_payments",
+          "value": true
+        },
+        {
+          "input": "loadings",
+          "value": true
+        },
+        {
+          "input": "monetary_allowances",
+          "value": true
+        },
+        {
+          "input": "overtime_or_penalty_rates",
+          "value": true
+        },
+        {
+          "input": "other_separately_identifiable_amounts",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The subsection does not specify how to determine if an amount is 'separately identifiable' or what constitutes an 'incentive-based payment' or 'monetary allowance'."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "incentive_based_payments"
+      },
+      {
+        "var": "loadings"
+      },
+      {
+        "var": "monetary_allowances"
+      },
+      {
+        "var": "overtime_or_penalty_rates"
+      },
+      {
+        "var": "other_separately_identifiable_amounts"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 47,
+    "end": 174,
+    "sha256": "341fb1a16c2a7bc296594e8e22c57e577d5a70b65edc0098c6da19663f57549d"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

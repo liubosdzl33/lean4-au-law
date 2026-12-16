@@ -1,0 +1,105 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "21",
+  "provision_key": "v3:cdb8f19389d83273383ad9f4728c664c395f9a390a8279160645ddedab7ea89f",
+  "provision_sha256": "ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "21": {
+      "start": 0,
+      "end": 1186,
+      "sha256": "ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b"
+    },
+    "21(1)": {
+      "start": 26,
+      "end": 894,
+      "sha256": "ec3a2c6884177c38d2e76352ddb74c74903763f7e40b17e97a51557b4b1be8f3"
+    },
+    "21(2)": {
+      "start": 895,
+      "end": 1186,
+      "sha256": "de4c710144fec800dcd78720c045f895f016cbb46c5bd0f5973bacc40af3d157"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_pieceworker_award",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "national",
+        "awardApplies",
+        "awardDescribes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "national"
+          },
+          {
+            "var": "awardApplies"
+          },
+          {
+            "var": "awardDescribes"
+          }
+        ]
+      },
+      "review_note": "An applicable award must define or describe the national system employee as a pieceworker.",
+      "passage_ids": [
+        "21(1)"
+      ]
+    },
+    {
+      "id": "fwa_pieceworker_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "national",
+        "agreementApplies",
+        "agreementDescribes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "national"
+          },
+          {
+            "var": "agreementApplies"
+          },
+          {
+            "var": "agreementDescribes"
+          }
+        ]
+      },
+      "review_note": "An applicable enterprise agreement must define or describe the national system employee as a pieceworker.",
+      "passage_ids": [
+        "21(1)"
+      ]
+    },
+    {
+      "id": "fwa_pieceworker_free",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "free",
+        "prescribedClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "free"
+          },
+          {
+            "var": "prescribedClass"
+          }
+        ]
+      },
+      "review_note": "Award/agreement free employees qualify by membership of a prescribed class.",
+      "passage_ids": [
+        "21(1)"
+      ]
+    }
+  ]
+}

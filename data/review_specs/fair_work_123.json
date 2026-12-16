@@ -1,0 +1,166 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "123",
+  "provision_key": "v3:9af00fac7c78bce1c8a30dd0d8abd0cad46553cc9829206c2da214a596b877f6",
+  "provision_sha256": "bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "123": {
+      "start": 0,
+      "end": 2288,
+      "sha256": "bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f"
+    },
+    "123(1)": {
+      "start": 76,
+      "end": 678,
+      "sha256": "85fd52fc8b6eb397f22952d69b9b0eb81b64b8be56de0c2582fa093b2eb01534"
+    },
+    "123(2)": {
+      "start": 679,
+      "end": 952,
+      "sha256": "034030a0e94a682164ff917c04e93e93af1a9951248a1b240c8b9afd5d6a9e12"
+    },
+    "123(3)": {
+      "start": 953,
+      "end": 1627,
+      "sha256": "c3e1e2dfd65530b82a799dbaec353d462724b061b8f60d6676bbcd619e336cc6"
+    },
+    "123(4)": {
+      "start": 1628,
+      "end": 2288,
+      "sha256": "ecba0372c30413f781102cdb4b31cc005a0a023ec778448b763224525ce2c291"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_termination_division_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedPeriodOrTaskOrSeason",
+        "seriousMisconduct",
+        "casual",
+        "qualifyingTraining",
+        "prescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specifiedPeriodOrTaskOrSeason"
+          },
+          {
+            "var": "seriousMisconduct"
+          },
+          {
+            "var": "casual"
+          },
+          {
+            "var": "qualifyingTraining"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "review_note": "These categories are excluded, subject to subsection (2) for paragraph (1)(a). Qualifying training excludes apprentices.",
+      "passage_ids": [
+        "123(1)"
+      ]
+    },
+    {
+      "id": "fwa_termination_fixed_term_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specifiedPeriodOrTaskOrSeason",
+        "substantialAvoidance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedPeriodOrTaskOrSeason"
+          },
+          {
+            "var": "substantialAvoidance"
+          }
+        ]
+      },
+      "review_note": "A substantial avoidance reason prevents paragraph (1)(a) from excluding the employee. Other exclusions remain.",
+      "passage_ids": [
+        "123(2)"
+      ]
+    },
+    {
+      "id": "fwa_notice_subdivision_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "dailyConstruction",
+        "dailySlaughter",
+        "weeklyMeatSeasonal",
+        "prescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "dailyConstruction"
+          },
+          {
+            "var": "dailySlaughter"
+          },
+          {
+            "var": "weeklyMeatSeasonal"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "review_note": "These additional categories exclude Subdivision A.",
+      "passage_ids": [
+        "123(3)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_subdivision_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "apprentice",
+        "awardScheme",
+        "agreementIncorporated",
+        "awardCovered",
+        "prescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apprentice"
+          },
+          {
+            "var": "awardScheme"
+          },
+          {
+            "and": [
+              {
+                "var": "agreementIncorporated"
+              },
+              {
+                "var": "awardCovered"
+              }
+            ]
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "review_note": "These additional categories exclude Subdivision B, including qualifying incorporated industry schemes.",
+      "passage_ids": [
+        "123(4)"
+      ]
+    }
+  ]
+}

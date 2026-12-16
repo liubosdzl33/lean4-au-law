@@ -1,0 +1,160 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "18",
+  "provision_key": "v3:88377a4d0cf8f54829f37435767ff683d98d9701f95575042c6e21b622d30456",
+  "provision_sha256": "3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "18": {
+      "start": 0,
+      "end": 1196,
+      "sha256": "3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9"
+    },
+    "18(1)": {
+      "start": 47,
+      "end": 424,
+      "sha256": "7ccac16d84073caefc7f6ba7827c18677cef5b3bc5ac5f39851402a7688ab9b7"
+    },
+    "18(2)": {
+      "start": 425,
+      "end": 1196,
+      "sha256": "c19bb7084a77b1542cb45c7301d7714fd2881c5c2f70a8c63e8459db23b9a309"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_full_pay_component",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ordinary",
+        "inc",
+        "load",
+        "allow",
+        "pen",
+        "other"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "inc"
+          },
+          {
+            "var": "load"
+          },
+          {
+            "var": "allow"
+          },
+          {
+            "var": "pen"
+          },
+          {
+            "var": "other"
+          }
+        ]
+      },
+      "review_note": "The full rate includes the listed components of the payable rate.",
+      "passage_ids": [
+        "18(1)"
+      ]
+    },
+    {
+      "id": "fwa_full_piece_award",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "awardApplies",
+        "awardSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "awardApplies"
+          },
+          {
+            "var": "awardSpecifies"
+          }
+        ]
+      },
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.",
+      "passage_ids": [
+        "18(2)"
+      ]
+    },
+    {
+      "id": "fwa_full_piece_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "agreementApplies",
+        "agreementSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "agreementApplies"
+          },
+          {
+            "var": "agreementSpecifies"
+          }
+        ]
+      },
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.",
+      "passage_ids": [
+        "18(2)"
+      ]
+    },
+    {
+      "id": "fwa_full_piece_free",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "freeEmployee",
+        "regulationsSpecify"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "freeEmployee"
+          },
+          {
+            "var": "regulationsSpecify"
+          }
+        ]
+      },
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.",
+      "passage_ids": [
+        "18(2)"
+      ]
+    }
+  ]
+}

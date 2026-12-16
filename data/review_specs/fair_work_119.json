@@ -1,0 +1,199 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "119",
+  "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+  "provision_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "119": {
+      "start": 0,
+      "end": 1524,
+      "sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811"
+    },
+    "119(1)": {
+      "start": 49,
+      "end": 556,
+      "sha256": "e94d6338a0ce6d1ff341c439e8468fe3203bb3d901e31e629e90335ac2a9f6fe"
+    },
+    "119(2)": {
+      "start": 557,
+      "end": 1375,
+      "sha256": "0259e8e408bd3f70b34e91721ca76895acad1a681951ba538bfabf4b97841323"
+    },
+    "119(3)": {
+      "start": 1376,
+      "end": 1524,
+      "sha256": "fac91266c97f255f6d62f7cdc298b74b5d3e9579f27ce4d5cee699357176217e"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_redundancy_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employerInitiative",
+        "jobNoLongerRequired",
+        "ordinaryTurnover",
+        "insolvency",
+        "bankruptcy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "employerInitiative"
+              },
+              {
+                "var": "jobNoLongerRequired"
+              },
+              {
+                "not": {
+                  "var": "ordinaryTurnover"
+                }
+              }
+            ]
+          },
+          {
+            "var": "insolvency"
+          },
+          {
+            "var": "bankruptcy"
+          }
+        ]
+      },
+      "review_note": "The job-loss route excludes ordinary and customary turnover; insolvency and bankruptcy are separate routes. Other exclusions remain applicable.",
+      "passage_ids": [
+        "119(1)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_service_excludes_casual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "casualPeriod"
+      ],
+      "formula": {
+        "var": "casualPeriod"
+      },
+      "review_note": "Periods of employment as a casual are excluded from continuous service for section 119.",
+      "passage_ids": [
+        "119(3)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_1",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 4 weeks for service starting at 1 completed years and below 2 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_2",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 6,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 6 weeks for service starting at 2 completed years and below 3 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_3",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 7,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 7 weeks for service starting at 3 completed years and below 4 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_4",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 8,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 8 weeks for service starting at 4 completed years and below 5 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_5",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 10,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 10 weeks for service starting at 5 completed years and below 6 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_6",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 11,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 11 weeks for service starting at 6 completed years and below 7 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_7",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 13,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 13 weeks for service starting at 7 completed years and below 8 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_8",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 14,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 14 weeks for service starting at 8 completed years and below 9 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_9",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 16,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 16 weeks for service starting at 9 completed years and below 10 years.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_weeks_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 12,
+      "unit": "weeks",
+      "review_note": "The section 119(2) table gives 12 weeks for service starting at 10 completed years or more.",
+      "passage_ids": [
+        "119(2)"
+      ]
+    }
+  ]
+}

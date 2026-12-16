@@ -1,0 +1,39 @@
+{
+  "jobs": [
+    {
+      "name": "termination-fwa-117-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "focus": "2",
+      "task": "When is the notice period or payment requirement met?"
+    },
+    {
+      "name": "termination-fwa-119-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "focus": "1",
+      "task": "When does termination trigger redundancy pay before exclusions?"
+    },
+    {
+      "name": "termination-fwa-121-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+      "focus": "1",
+      "task": "When does subsection 121(1) exclude section 119?"
+    },
+    {
+      "name": "termination-fwa-122-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c93590ebf325f85b13f2e30ce16e0522fdee9a9189c626a6a44625cbc8d6e908",
+      "focus": "3",
+      "task": "When does rejection of an offer bar redundancy pay?"
+    },
+    {
+      "name": "termination-fwa-123-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9af00fac7c78bce1c8a30dd0d8abd0cad46553cc9829206c2da214a596b877f6",
+      "focus": "2",
+      "task": "When does subsection (2) disapply the specified-term exclusion?"
+    }
+  ]
+}

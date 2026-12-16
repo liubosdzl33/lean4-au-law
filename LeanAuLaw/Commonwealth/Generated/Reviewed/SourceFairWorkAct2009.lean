@@ -6476,6 +6476,1218 @@ theorem fwa_interpretation_amendment_excluded_depends_on_amendmentAfter25June200
 theorem fwa_interpretation_amendment_excluded_rejecting_assignment :
     fwa_interpretation_amendment_excluded false = false := rfl
 
+/- Reviewed on 2026-12-16. For the general rate, count ordinary-hours pay excluding the listed separately identifiable amounts.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9. -/
+def fwa_base_pay_component (ordinary inc load allow pen other : Bool) : Bool :=
+  (ordinary && (!(inc || load || allow || pen || other)))
+theorem fwa_base_pay_component_satisfying_assignment :
+    fwa_base_pay_component true false false false false false = true := rfl
+theorem fwa_base_pay_component_depends_on_ordinary :
+    (fwa_base_pay_component false false false false false false = false) ∧
+      fwa_base_pay_component true false false false false false = true := by constructor <;> rfl
+theorem fwa_base_pay_component_depends_on_inc :
+    (fwa_base_pay_component true false false false false false = true) ∧
+      fwa_base_pay_component true true false false false false = false := by constructor <;> rfl
+theorem fwa_base_pay_component_depends_on_load :
+    (fwa_base_pay_component true false false false false false = true) ∧
+      fwa_base_pay_component true false true false false false = false := by constructor <;> rfl
+theorem fwa_base_pay_component_depends_on_allow :
+    (fwa_base_pay_component true false false false false false = true) ∧
+      fwa_base_pay_component true false false true false false = false := by constructor <;> rfl
+theorem fwa_base_pay_component_depends_on_pen :
+    (fwa_base_pay_component true false false false false false = true) ∧
+      fwa_base_pay_component true false false false true false = false := by constructor <;> rfl
+theorem fwa_base_pay_component_depends_on_other :
+    (fwa_base_pay_component true false false false false false = true) ∧
+      fwa_base_pay_component true false false false false true = false := by constructor <;> rfl
+theorem fwa_base_pay_component_rejecting_assignment :
+    fwa_base_pay_component false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES base rate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9. -/
+def fwa_base_piece_award (piece national awardApplies awardSpecifies : Bool) : Bool :=
+  (piece && national && awardApplies && awardSpecifies)
+theorem fwa_base_piece_award_satisfying_assignment :
+    fwa_base_piece_award true true true true = true := rfl
+theorem fwa_base_piece_award_depends_on_piece :
+    (fwa_base_piece_award false true true true = false) ∧
+      fwa_base_piece_award true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_award_depends_on_national :
+    (fwa_base_piece_award true false true true = false) ∧
+      fwa_base_piece_award true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_award_depends_on_awardApplies :
+    (fwa_base_piece_award true true false true = false) ∧
+      fwa_base_piece_award true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_award_depends_on_awardSpecifies :
+    (fwa_base_piece_award true true true false = false) ∧
+      fwa_base_piece_award true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_award_rejecting_assignment :
+    fwa_base_piece_award false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES base rate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9. -/
+def fwa_base_piece_agreement (piece national agreementApplies agreementSpecifies : Bool) : Bool :=
+  (piece && national && agreementApplies && agreementSpecifies)
+theorem fwa_base_piece_agreement_satisfying_assignment :
+    fwa_base_piece_agreement true true true true = true := rfl
+theorem fwa_base_piece_agreement_depends_on_piece :
+    (fwa_base_piece_agreement false true true true = false) ∧
+      fwa_base_piece_agreement true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_agreement_depends_on_national :
+    (fwa_base_piece_agreement true false true true = false) ∧
+      fwa_base_piece_agreement true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_agreement_depends_on_agreementApplies :
+    (fwa_base_piece_agreement true true false true = false) ∧
+      fwa_base_piece_agreement true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_agreement_depends_on_agreementSpecifies :
+    (fwa_base_piece_agreement true true true false = false) ∧
+      fwa_base_piece_agreement true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_agreement_rejecting_assignment :
+    fwa_base_piece_agreement false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES base rate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9. -/
+def fwa_base_piece_free (piece national freeEmployee regulationsSpecify : Bool) : Bool :=
+  (piece && national && freeEmployee && regulationsSpecify)
+theorem fwa_base_piece_free_satisfying_assignment :
+    fwa_base_piece_free true true true true = true := rfl
+theorem fwa_base_piece_free_depends_on_piece :
+    (fwa_base_piece_free false true true true = false) ∧
+      fwa_base_piece_free true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_free_depends_on_national :
+    (fwa_base_piece_free true false true true = false) ∧
+      fwa_base_piece_free true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_free_depends_on_freeEmployee :
+    (fwa_base_piece_free true true false true = false) ∧
+      fwa_base_piece_free true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_free_depends_on_regulationsSpecify :
+    (fwa_base_piece_free true true true false = false) ∧
+      fwa_base_piece_free true true true true = true := by constructor <;> rfl
+theorem fwa_base_piece_free_rejecting_assignment :
+    fwa_base_piece_free false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For section 206, apply the prescribed rate to a pieceworker if regulations specify or determine it.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9. -/
+def fwa_base_piece_section206 (piece regulationsSpecify : Bool) : Bool :=
+  (piece && regulationsSpecify)
+theorem fwa_base_piece_section206_satisfying_assignment :
+    fwa_base_piece_section206 true true = true := rfl
+theorem fwa_base_piece_section206_depends_on_piece :
+    (fwa_base_piece_section206 false true = false) ∧
+      fwa_base_piece_section206 true true = true := by constructor <;> rfl
+theorem fwa_base_piece_section206_depends_on_regulationsSpecify :
+    (fwa_base_piece_section206 true false = false) ∧
+      fwa_base_piece_section206 true true = true := by constructor <;> rfl
+theorem fwa_base_piece_section206_rejecting_assignment :
+    fwa_base_piece_section206 false false = false := rfl
+
+/- Reviewed on 2026-12-16. The full rate includes the listed components of the payable rate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9. -/
+def fwa_full_pay_component (ordinary inc load allow pen other : Bool) : Bool :=
+  (ordinary || inc || load || allow || pen || other)
+theorem fwa_full_pay_component_satisfying_assignment :
+    fwa_full_pay_component false false false false false true = true := rfl
+theorem fwa_full_pay_component_depends_on_ordinary :
+    (fwa_full_pay_component false false false false false false = false) ∧
+      fwa_full_pay_component true false false false false false = true := by constructor <;> rfl
+theorem fwa_full_pay_component_depends_on_inc :
+    (fwa_full_pay_component false false false false false false = false) ∧
+      fwa_full_pay_component false true false false false false = true := by constructor <;> rfl
+theorem fwa_full_pay_component_depends_on_load :
+    (fwa_full_pay_component false false false false false false = false) ∧
+      fwa_full_pay_component false false true false false false = true := by constructor <;> rfl
+theorem fwa_full_pay_component_depends_on_allow :
+    (fwa_full_pay_component false false false false false false = false) ∧
+      fwa_full_pay_component false false false true false false = true := by constructor <;> rfl
+theorem fwa_full_pay_component_depends_on_pen :
+    (fwa_full_pay_component false false false false false false = false) ∧
+      fwa_full_pay_component false false false false true false = true := by constructor <;> rfl
+theorem fwa_full_pay_component_depends_on_other :
+    (fwa_full_pay_component false false false false false false = false) ∧
+      fwa_full_pay_component false false false false false true = true := by constructor <;> rfl
+theorem fwa_full_pay_component_rejecting_assignment :
+    fwa_full_pay_component false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9. -/
+def fwa_full_piece_award (piece national awardApplies awardSpecifies : Bool) : Bool :=
+  (piece && national && awardApplies && awardSpecifies)
+theorem fwa_full_piece_award_satisfying_assignment :
+    fwa_full_piece_award true true true true = true := rfl
+theorem fwa_full_piece_award_depends_on_piece :
+    (fwa_full_piece_award false true true true = false) ∧
+      fwa_full_piece_award true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_award_depends_on_national :
+    (fwa_full_piece_award true false true true = false) ∧
+      fwa_full_piece_award true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_award_depends_on_awardApplies :
+    (fwa_full_piece_award true true false true = false) ∧
+      fwa_full_piece_award true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_award_depends_on_awardSpecifies :
+    (fwa_full_piece_award true true true false = false) ∧
+      fwa_full_piece_award true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_award_rejecting_assignment :
+    fwa_full_piece_award false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9. -/
+def fwa_full_piece_agreement (piece national agreementApplies agreementSpecifies : Bool) : Bool :=
+  (piece && national && agreementApplies && agreementSpecifies)
+theorem fwa_full_piece_agreement_satisfying_assignment :
+    fwa_full_piece_agreement true true true true = true := rfl
+theorem fwa_full_piece_agreement_depends_on_piece :
+    (fwa_full_piece_agreement false true true true = false) ∧
+      fwa_full_piece_agreement true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_agreement_depends_on_national :
+    (fwa_full_piece_agreement true false true true = false) ∧
+      fwa_full_piece_agreement true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_agreement_depends_on_agreementApplies :
+    (fwa_full_piece_agreement true true false true = false) ∧
+      fwa_full_piece_agreement true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_agreement_depends_on_agreementSpecifies :
+    (fwa_full_piece_agreement true true true false = false) ∧
+      fwa_full_piece_agreement true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_agreement_rejecting_assignment :
+    fwa_full_piece_agreement false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9. -/
+def fwa_full_piece_free (piece national freeEmployee regulationsSpecify : Bool) : Bool :=
+  (piece && national && freeEmployee && regulationsSpecify)
+theorem fwa_full_piece_free_satisfying_assignment :
+    fwa_full_piece_free true true true true = true := rfl
+theorem fwa_full_piece_free_depends_on_piece :
+    (fwa_full_piece_free false true true true = false) ∧
+      fwa_full_piece_free true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_free_depends_on_national :
+    (fwa_full_piece_free true false true true = false) ∧
+      fwa_full_piece_free true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_free_depends_on_freeEmployee :
+    (fwa_full_piece_free true true false true = false) ∧
+      fwa_full_piece_free true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_free_depends_on_regulationsSpecify :
+    (fwa_full_piece_free true true true false = false) ∧
+      fwa_full_piece_free true true true true = true := by constructor <;> rfl
+theorem fwa_full_piece_free_rejecting_assignment :
+    fwa_full_piece_free false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Agreed hours are the general rule for award/agreement free employees, subject to subsection (3).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302. -/
+def fwa_hours_agreement (free agreement : Bool) : Bool :=
+  (free && agreement)
+theorem fwa_hours_agreement_satisfying_assignment :
+    fwa_hours_agreement true true = true := rfl
+theorem fwa_hours_agreement_depends_on_free :
+    (fwa_hours_agreement false true = false) ∧
+      fwa_hours_agreement true true = true := by constructor <;> rfl
+theorem fwa_hours_agreement_depends_on_agreement :
+    (fwa_hours_agreement true false = false) ∧
+      fwa_hours_agreement true true = true := by constructor <;> rfl
+theorem fwa_hours_agreement_rejecting_assignment :
+    fwa_hours_agreement false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (2) applies when there is no agreement about ordinary hours.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302. -/
+def fwa_hours_no_agreement (free agreement : Bool) : Bool :=
+  (free && (!agreement))
+theorem fwa_hours_no_agreement_satisfying_assignment :
+    fwa_hours_no_agreement true false = true := rfl
+theorem fwa_hours_no_agreement_depends_on_free :
+    (fwa_hours_no_agreement false false = false) ∧
+      fwa_hours_no_agreement true false = true := by constructor <;> rfl
+theorem fwa_hours_no_agreement_depends_on_agreement :
+    (fwa_hours_no_agreement true false = true) ∧
+      fwa_hours_no_agreement true true = false := by constructor <;> rfl
+theorem fwa_hours_no_agreement_rejecting_assignment :
+    fwa_hours_no_agreement false false = false := rfl
+
+/- Reviewed on 2026-12-16. For a non-full-time employee with agreed hours below usual hours, use the lesser of 38 and usual hours.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302. -/
+def fwa_hours_lower_agreement (free fullTime agreement agreedBelowUsual : Bool) : Bool :=
+  (free && (!fullTime) && agreement && agreedBelowUsual)
+theorem fwa_hours_lower_agreement_satisfying_assignment :
+    fwa_hours_lower_agreement true false true true = true := rfl
+theorem fwa_hours_lower_agreement_depends_on_free :
+    (fwa_hours_lower_agreement false false true true = false) ∧
+      fwa_hours_lower_agreement true false true true = true := by constructor <;> rfl
+theorem fwa_hours_lower_agreement_depends_on_fullTime :
+    (fwa_hours_lower_agreement true false true true = true) ∧
+      fwa_hours_lower_agreement true true true true = false := by constructor <;> rfl
+theorem fwa_hours_lower_agreement_depends_on_agreement :
+    (fwa_hours_lower_agreement true false false true = false) ∧
+      fwa_hours_lower_agreement true false true true = true := by constructor <;> rfl
+theorem fwa_hours_lower_agreement_depends_on_agreedBelowUsual :
+    (fwa_hours_lower_agreement true false true false = false) ∧
+      fwa_hours_lower_agreement true false true true = true := by constructor <;> rfl
+theorem fwa_hours_lower_agreement_rejecting_assignment :
+    fwa_hours_lower_agreement false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsections (2) and (3) use 38 hours as the full-time default or ceiling.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302. -/
+/-- The source amount is expressed in hours_per_week. -/
+def fwa_hours_week_cap : Nat := 38
+theorem fwa_hours_week_cap_equals_38 : fwa_hours_week_cap = 38 := rfl
+
+/- Reviewed on 2026-12-16. Regulations may supply usual hours for a non-full-time award/agreement free employee without usual hours.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302. -/
+def fwa_hours_prescribed_usual (free fullTime noUsual prescribed : Bool) : Bool :=
+  (free && (!fullTime) && noUsual && prescribed)
+theorem fwa_hours_prescribed_usual_satisfying_assignment :
+    fwa_hours_prescribed_usual true false true true = true := rfl
+theorem fwa_hours_prescribed_usual_depends_on_free :
+    (fwa_hours_prescribed_usual false false true true = false) ∧
+      fwa_hours_prescribed_usual true false true true = true := by constructor <;> rfl
+theorem fwa_hours_prescribed_usual_depends_on_fullTime :
+    (fwa_hours_prescribed_usual true false true true = true) ∧
+      fwa_hours_prescribed_usual true true true true = false := by constructor <;> rfl
+theorem fwa_hours_prescribed_usual_depends_on_noUsual :
+    (fwa_hours_prescribed_usual true false false true = false) ∧
+      fwa_hours_prescribed_usual true false true true = true := by constructor <;> rfl
+theorem fwa_hours_prescribed_usual_depends_on_prescribed :
+    (fwa_hours_prescribed_usual true false true false = false) ∧
+      fwa_hours_prescribed_usual true false true true = true := by constructor <;> rfl
+theorem fwa_hours_prescribed_usual_rejecting_assignment :
+    fwa_hours_prescribed_usual false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An applicable award must define or describe the national system employee as a pieceworker.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 21 Meaning of pieceworker / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b. -/
+def fwa_pieceworker_award (national awardApplies awardDescribes : Bool) : Bool :=
+  (national && awardApplies && awardDescribes)
+theorem fwa_pieceworker_award_satisfying_assignment :
+    fwa_pieceworker_award true true true = true := rfl
+theorem fwa_pieceworker_award_depends_on_national :
+    (fwa_pieceworker_award false true true = false) ∧
+      fwa_pieceworker_award true true true = true := by constructor <;> rfl
+theorem fwa_pieceworker_award_depends_on_awardApplies :
+    (fwa_pieceworker_award true false true = false) ∧
+      fwa_pieceworker_award true true true = true := by constructor <;> rfl
+theorem fwa_pieceworker_award_depends_on_awardDescribes :
+    (fwa_pieceworker_award true true false = false) ∧
+      fwa_pieceworker_award true true true = true := by constructor <;> rfl
+theorem fwa_pieceworker_award_rejecting_assignment :
+    fwa_pieceworker_award false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An applicable enterprise agreement must define or describe the national system employee as a pieceworker.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 21 Meaning of pieceworker / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b. -/
+def fwa_pieceworker_agreement (national agreementApplies agreementDescribes : Bool) : Bool :=
+  (national && agreementApplies && agreementDescribes)
+theorem fwa_pieceworker_agreement_satisfying_assignment :
+    fwa_pieceworker_agreement true true true = true := rfl
+theorem fwa_pieceworker_agreement_depends_on_national :
+    (fwa_pieceworker_agreement false true true = false) ∧
+      fwa_pieceworker_agreement true true true = true := by constructor <;> rfl
+theorem fwa_pieceworker_agreement_depends_on_agreementApplies :
+    (fwa_pieceworker_agreement true false true = false) ∧
+      fwa_pieceworker_agreement true true true = true := by constructor <;> rfl
+theorem fwa_pieceworker_agreement_depends_on_agreementDescribes :
+    (fwa_pieceworker_agreement true true false = false) ∧
+      fwa_pieceworker_agreement true true true = true := by constructor <;> rfl
+theorem fwa_pieceworker_agreement_rejecting_assignment :
+    fwa_pieceworker_agreement false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Award/agreement free employees qualify by membership of a prescribed class.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 21 Meaning of pieceworker / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b. -/
+def fwa_pieceworker_free (free prescribedClass : Bool) : Bool :=
+  (free && prescribedClass)
+theorem fwa_pieceworker_free_satisfying_assignment :
+    fwa_pieceworker_free true true = true := rfl
+theorem fwa_pieceworker_free_depends_on_free :
+    (fwa_pieceworker_free false true = false) ∧
+      fwa_pieceworker_free true true = true := by constructor <;> rfl
+theorem fwa_pieceworker_free_depends_on_prescribedClass :
+    (fwa_pieceworker_free true false = false) ∧
+      fwa_pieceworker_free true true = true := by constructor <;> rfl
+theorem fwa_pieceworker_free_rejecting_assignment :
+    fwa_pieceworker_free false false = false := rfl
+
+/- Reviewed on 2026-12-16. General exclusions include unauthorised absence, non-excepted unpaid absence and other prescribed periods.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475. -/
+def fwa_service_general_excluded (unauthorised unpaid community standDown prescribedLeave otherPrescribed : Bool) : Bool :=
+  (unauthorised || (unpaid && (!(community || standDown || prescribedLeave))) || otherPrescribed)
+theorem fwa_service_general_excluded_satisfying_assignment :
+    fwa_service_general_excluded false false false false false true = true := rfl
+theorem fwa_service_general_excluded_depends_on_unauthorised :
+    (fwa_service_general_excluded false false false false false false = false) ∧
+      fwa_service_general_excluded true false false false false false = true := by constructor <;> rfl
+theorem fwa_service_general_excluded_depends_on_unpaid :
+    (fwa_service_general_excluded false false false false false false = false) ∧
+      fwa_service_general_excluded false true false false false false = true := by constructor <;> rfl
+theorem fwa_service_general_excluded_depends_on_community :
+    (fwa_service_general_excluded false true false false false false = true) ∧
+      fwa_service_general_excluded false true true false false false = false := by constructor <;> rfl
+theorem fwa_service_general_excluded_depends_on_standDown :
+    (fwa_service_general_excluded false true false false false false = true) ∧
+      fwa_service_general_excluded false true false true false false = false := by constructor <;> rfl
+theorem fwa_service_general_excluded_depends_on_prescribedLeave :
+    (fwa_service_general_excluded false true false false false false = true) ∧
+      fwa_service_general_excluded false true false false true false = false := by constructor <;> rfl
+theorem fwa_service_general_excluded_depends_on_otherPrescribed :
+    (fwa_service_general_excluded false false false false false false = false) ∧
+      fwa_service_general_excluded false false false false false true = true := by constructor <;> rfl
+theorem fwa_service_general_excluded_rejecting_assignment :
+    fwa_service_general_excluded false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For the specified divisions and subdivision, only unauthorised or prescribed periods are excluded.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475. -/
+def fwa_service_special_excluded (unauthorised prescribed : Bool) : Bool :=
+  (unauthorised || prescribed)
+theorem fwa_service_special_excluded_satisfying_assignment :
+    fwa_service_special_excluded false true = true := rfl
+theorem fwa_service_special_excluded_depends_on_unauthorised :
+    (fwa_service_special_excluded false false = false) ∧
+      fwa_service_special_excluded true false = true := by constructor <;> rfl
+theorem fwa_service_special_excluded_depends_on_prescribed :
+    (fwa_service_special_excluded false false = false) ∧
+      fwa_service_special_excluded false true = true := by constructor <;> rfl
+theorem fwa_service_special_excluded_rejecting_assignment :
+    fwa_service_special_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-16. Associated entities at commencement of second employment and employment within three months establish this route.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475. -/
+def fwa_service_transfer_associated (withinThreeMonths associated : Bool) : Bool :=
+  (withinThreeMonths && associated)
+theorem fwa_service_transfer_associated_satisfying_assignment :
+    fwa_service_transfer_associated true true = true := rfl
+theorem fwa_service_transfer_associated_depends_on_withinThreeMonths :
+    (fwa_service_transfer_associated false true = false) ∧
+      fwa_service_transfer_associated true true = true := by constructor <;> rfl
+theorem fwa_service_transfer_associated_depends_on_associated :
+    (fwa_service_transfer_associated true false = false) ∧
+      fwa_service_transfer_associated true true = true := by constructor <;> rfl
+theorem fwa_service_transfer_associated_rejecting_assignment :
+    fwa_service_transfer_associated false false = false := rfl
+
+/- Reviewed on 2026-12-16. The non-associated route requires a transferring employee in relation to a transfer of business.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475. -/
+def fwa_service_transfer_nonassociated (transferringEmployee transferOfBusiness notAssociated : Bool) : Bool :=
+  (transferringEmployee && transferOfBusiness && notAssociated)
+theorem fwa_service_transfer_nonassociated_satisfying_assignment :
+    fwa_service_transfer_nonassociated true true true = true := rfl
+theorem fwa_service_transfer_nonassociated_depends_on_transferringEmployee :
+    (fwa_service_transfer_nonassociated false true true = false) ∧
+      fwa_service_transfer_nonassociated true true true = true := by constructor <;> rfl
+theorem fwa_service_transfer_nonassociated_depends_on_transferOfBusiness :
+    (fwa_service_transfer_nonassociated true false true = false) ∧
+      fwa_service_transfer_nonassociated true true true = true := by constructor <;> rfl
+theorem fwa_service_transfer_nonassociated_depends_on_notAssociated :
+    (fwa_service_transfer_nonassociated true true false = false) ∧
+      fwa_service_transfer_nonassociated true true true = true := by constructor <;> rfl
+theorem fwa_service_transfer_nonassociated_rejecting_assignment :
+    fwa_service_transfer_nonassociated false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Prior benefit for the same kind of entitlement prevents counting the same service again.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475. -/
+def fwa_service_no_double_count (transfer priorBenefit sameKind : Bool) : Bool :=
+  (transfer && priorBenefit && sameKind)
+theorem fwa_service_no_double_count_satisfying_assignment :
+    fwa_service_no_double_count true true true = true := rfl
+theorem fwa_service_no_double_count_depends_on_transfer :
+    (fwa_service_no_double_count false true true = false) ∧
+      fwa_service_no_double_count true true true = true := by constructor <;> rfl
+theorem fwa_service_no_double_count_depends_on_priorBenefit :
+    (fwa_service_no_double_count true false true = false) ∧
+      fwa_service_no_double_count true true true = true := by constructor <;> rfl
+theorem fwa_service_no_double_count_depends_on_sameKind :
+    (fwa_service_no_double_count true true false = false) ∧
+      fwa_service_no_double_count true true true = true := by constructor <;> rfl
+theorem fwa_service_no_double_count_rejecting_assignment :
+    fwa_service_no_double_count false false false = false := rfl
+
+/- Reviewed on 2026-12-16. On transfer the intervening gap does not break continuity and is not counted in length.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475. -/
+def fwa_service_gap_continuity (transfer gap : Bool) : Bool :=
+  (transfer && gap)
+theorem fwa_service_gap_continuity_satisfying_assignment :
+    fwa_service_gap_continuity true true = true := rfl
+theorem fwa_service_gap_continuity_depends_on_transfer :
+    (fwa_service_gap_continuity false true = false) ∧
+      fwa_service_gap_continuity true true = true := by constructor <;> rfl
+theorem fwa_service_gap_continuity_depends_on_gap :
+    (fwa_service_gap_continuity true false = false) ∧
+      fwa_service_gap_continuity true true = true := by constructor <;> rfl
+theorem fwa_service_gap_continuity_rejecting_assignment :
+    fwa_service_gap_continuity false false = false := rfl
+
+/- Reviewed on 2026-12-16. A national system employer is small if it employs fewer than 15 employees at the relevant time.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf. -/
+/-- The source amount is expressed in employees. -/
+def fwa_small_business_threshold : Nat := 15
+theorem fwa_small_business_threshold_equals_15 : fwa_small_business_threshold = 15 := rfl
+
+/- Reviewed on 2026-12-16. Count employees at the time, including casuals only if regular casual employees.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf. -/
+def fwa_small_business_count_employee (employed casual regularCasual : Bool) : Bool :=
+  (employed && ((!casual) || regularCasual))
+theorem fwa_small_business_count_employee_satisfying_assignment :
+    fwa_small_business_count_employee true false false = true := rfl
+theorem fwa_small_business_count_employee_depends_on_employed :
+    (fwa_small_business_count_employee false false false = false) ∧
+      fwa_small_business_count_employee true false false = true := by constructor <;> rfl
+theorem fwa_small_business_count_employee_depends_on_casual :
+    (fwa_small_business_count_employee true false false = true) ∧
+      fwa_small_business_count_employee true true false = false := by constructor <;> rfl
+theorem fwa_small_business_count_employee_depends_on_regularCasual :
+    (fwa_small_business_count_employee true true false = false) ∧
+      fwa_small_business_count_employee true true true = true := by constructor <;> rfl
+theorem fwa_small_business_count_employee_rejecting_assignment :
+    fwa_small_business_count_employee false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Associated entities are treated as one entity for the count.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf. -/
+def fwa_small_business_group (associated : Bool) : Bool :=
+  associated
+theorem fwa_small_business_group_satisfying_assignment :
+    fwa_small_business_group true = true := rfl
+theorem fwa_small_business_group_depends_on_associated :
+    (fwa_small_business_group false = false) ∧
+      fwa_small_business_group true = true := by constructor <;> rfl
+theorem fwa_small_business_group_rejecting_assignment :
+    fwa_small_business_group false = false := rfl
+
+/- Reviewed on 2026-12-16. Dismissed or terminated employees are included subject to the casual counting rule.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf. -/
+def fwa_small_business_dismissal_count (employed dismissed casual regularCasual : Bool) : Bool :=
+  (dismissed && employed && ((!casual) || regularCasual))
+theorem fwa_small_business_dismissal_count_satisfying_assignment :
+    fwa_small_business_dismissal_count true true false false = true := rfl
+theorem fwa_small_business_dismissal_count_depends_on_employed :
+    (fwa_small_business_dismissal_count false true false false = false) ∧
+      fwa_small_business_dismissal_count true true false false = true := by constructor <;> rfl
+theorem fwa_small_business_dismissal_count_depends_on_dismissed :
+    (fwa_small_business_dismissal_count true false false false = false) ∧
+      fwa_small_business_dismissal_count true true false false = true := by constructor <;> rfl
+theorem fwa_small_business_dismissal_count_depends_on_casual :
+    (fwa_small_business_dismissal_count true true false false = true) ∧
+      fwa_small_business_dismissal_count true true true false = false := by constructor <;> rfl
+theorem fwa_small_business_dismissal_count_depends_on_regularCasual :
+    (fwa_small_business_dismissal_count true true true false = false) ∧
+      fwa_small_business_dismissal_count true true true true = true := by constructor <;> rfl
+theorem fwa_small_business_dismissal_count_rejecting_assignment :
+    fwa_small_business_dismissal_count false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Written notice must specify a termination day no earlier than the day notice is given.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+def fwa_notice_written_day (written daySpecified terminationNotBeforeNotice : Bool) : Bool :=
+  (written && daySpecified && terminationNotBeforeNotice)
+theorem fwa_notice_written_day_satisfying_assignment :
+    fwa_notice_written_day true true true = true := rfl
+theorem fwa_notice_written_day_depends_on_written :
+    (fwa_notice_written_day false true true = false) ∧
+      fwa_notice_written_day true true true = true := by constructor <;> rfl
+theorem fwa_notice_written_day_depends_on_daySpecified :
+    (fwa_notice_written_day true false true = false) ∧
+      fwa_notice_written_day true true true = true := by constructor <;> rfl
+theorem fwa_notice_written_day_depends_on_terminationNotBeforeNotice :
+    (fwa_notice_written_day true true false = false) ∧
+      fwa_notice_written_day true true true = true := by constructor <;> rfl
+theorem fwa_notice_written_day_rejecting_assignment :
+    fwa_notice_written_day false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The minimum notice period or sufficient full-rate payment in lieu is required in addition to subsection (1).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+def fwa_notice_or_payment (sufficientNotice sufficientPayment : Bool) : Bool :=
+  (sufficientNotice || sufficientPayment)
+theorem fwa_notice_or_payment_satisfying_assignment :
+    fwa_notice_or_payment false true = true := rfl
+theorem fwa_notice_or_payment_depends_on_sufficientNotice :
+    (fwa_notice_or_payment false false = false) ∧
+      fwa_notice_or_payment true false = true := by constructor <;> rfl
+theorem fwa_notice_or_payment_depends_on_sufficientPayment :
+    (fwa_notice_or_payment false false = false) ∧
+      fwa_notice_or_payment false true = true := by constructor <;> rfl
+theorem fwa_notice_or_payment_rejecting_assignment :
+    fwa_notice_or_payment false false = false := rfl
+
+/- Reviewed on 2026-12-16. The first service band requires one week of notice.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_notice_weeks_one : Nat := 1
+theorem fwa_notice_weeks_one_equals_1 : fwa_notice_weeks_one = 1 := rfl
+
+/- Reviewed on 2026-12-16. The second service band requires two weeks of notice.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_notice_weeks_two : Nat := 2
+theorem fwa_notice_weeks_two_equals_2 : fwa_notice_weeks_two = 2 := rfl
+
+/- Reviewed on 2026-12-16. The third service band requires three weeks of notice.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_notice_weeks_three : Nat := 3
+theorem fwa_notice_weeks_three_equals_3 : fwa_notice_weeks_three = 3 := rfl
+
+/- Reviewed on 2026-12-16. The fourth service band requires four weeks of notice.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_notice_weeks_four : Nat := 4
+theorem fwa_notice_weeks_four_equals_4 : fwa_notice_weeks_four = 4 := rfl
+
+/- Reviewed on 2026-12-16. The additional week applies when the employee is over 45 and has at least two years of service.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+/-- The source amount is expressed in years. -/
+def fwa_notice_extra_age : Nat := 45
+theorem fwa_notice_extra_age_equals_45 : fwa_notice_extra_age = 45 := rfl
+
+/- Reviewed on 2026-12-16. The additional week requires at least two years of continuous service.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+/-- The source amount is expressed in years. -/
+def fwa_notice_extra_service : Nat := 2
+theorem fwa_notice_extra_service_equals_2 : fwa_notice_extra_service = 2 := rfl
+
+/- Reviewed on 2026-12-16. Increase the notice period by one week when both additional conditions hold.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_notice_extra_weeks : Nat := 1
+theorem fwa_notice_extra_weeks_equals_1 : fwa_notice_extra_weeks = 1 := rfl
+
+/- Reviewed on 2026-12-16. Both age and service conditions are required for the extra week.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+def fwa_notice_age_extension (over45 atLeastTwoYears : Bool) : Bool :=
+  (over45 && atLeastTwoYears)
+theorem fwa_notice_age_extension_satisfying_assignment :
+    fwa_notice_age_extension true true = true := rfl
+theorem fwa_notice_age_extension_depends_on_over45 :
+    (fwa_notice_age_extension false true = false) ∧
+      fwa_notice_age_extension true true = true := by constructor <;> rfl
+theorem fwa_notice_age_extension_depends_on_atLeastTwoYears :
+    (fwa_notice_age_extension true false = false) ∧
+      fwa_notice_age_extension true true = true := by constructor <;> rfl
+theorem fwa_notice_age_extension_rejecting_assignment :
+    fwa_notice_age_extension false false = false := rfl
+
+/- Reviewed on 2026-12-16. Periods of employment as a casual are excluded from continuous service for this section.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103. -/
+def fwa_notice_service_excludes_casual (casualPeriod : Bool) : Bool :=
+  casualPeriod
+theorem fwa_notice_service_excludes_casual_satisfying_assignment :
+    fwa_notice_service_excludes_casual true = true := rfl
+theorem fwa_notice_service_excludes_casual_depends_on_casualPeriod :
+    (fwa_notice_service_excludes_casual false = false) ∧
+      fwa_notice_service_excludes_casual true = true := by constructor <;> rfl
+theorem fwa_notice_service_excludes_casual_rejecting_assignment :
+    fwa_notice_service_excludes_casual false = false := rfl
+
+/- Reviewed on 2026-12-16. A modern award or enterprise agreement may include a term specifying the employee notice period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 118 Modern awards and enterprise agreements may provide for notice of termination by employees.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6cce44f6b394200f7e21afff280474673fef766fd0d422615b1f0e4b0407c5de. -/
+def fwa_employee_notice_term (modernAward enterpriseAgreement specifiesNotice : Bool) : Bool :=
+  ((modernAward || enterpriseAgreement) && specifiesNotice)
+theorem fwa_employee_notice_term_satisfying_assignment :
+    fwa_employee_notice_term false true true = true := rfl
+theorem fwa_employee_notice_term_depends_on_modernAward :
+    (fwa_employee_notice_term false false true = false) ∧
+      fwa_employee_notice_term true false true = true := by constructor <;> rfl
+theorem fwa_employee_notice_term_depends_on_enterpriseAgreement :
+    (fwa_employee_notice_term false false true = false) ∧
+      fwa_employee_notice_term false true true = true := by constructor <;> rfl
+theorem fwa_employee_notice_term_depends_on_specifiesNotice :
+    (fwa_employee_notice_term false true false = false) ∧
+      fwa_employee_notice_term false true true = true := by constructor <;> rfl
+theorem fwa_employee_notice_term_rejecting_assignment :
+    fwa_employee_notice_term false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The job-loss route excludes ordinary and customary turnover; insolvency and bankruptcy are separate routes. Other exclusions remain applicable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+def fwa_redundancy_trigger (employerInitiative jobNoLongerRequired ordinaryTurnover insolvency bankruptcy : Bool) : Bool :=
+  ((employerInitiative && jobNoLongerRequired && (!ordinaryTurnover)) || insolvency || bankruptcy)
+theorem fwa_redundancy_trigger_satisfying_assignment :
+    fwa_redundancy_trigger false false false false true = true := rfl
+theorem fwa_redundancy_trigger_depends_on_employerInitiative :
+    (fwa_redundancy_trigger false true false false false = false) ∧
+      fwa_redundancy_trigger true true false false false = true := by constructor <;> rfl
+theorem fwa_redundancy_trigger_depends_on_jobNoLongerRequired :
+    (fwa_redundancy_trigger true false false false false = false) ∧
+      fwa_redundancy_trigger true true false false false = true := by constructor <;> rfl
+theorem fwa_redundancy_trigger_depends_on_ordinaryTurnover :
+    (fwa_redundancy_trigger true true false false false = true) ∧
+      fwa_redundancy_trigger true true true false false = false := by constructor <;> rfl
+theorem fwa_redundancy_trigger_depends_on_insolvency :
+    (fwa_redundancy_trigger false false false false false = false) ∧
+      fwa_redundancy_trigger false false false true false = true := by constructor <;> rfl
+theorem fwa_redundancy_trigger_depends_on_bankruptcy :
+    (fwa_redundancy_trigger false false false false false = false) ∧
+      fwa_redundancy_trigger false false false false true = true := by constructor <;> rfl
+theorem fwa_redundancy_trigger_rejecting_assignment :
+    fwa_redundancy_trigger false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Periods of employment as a casual are excluded from continuous service for section 119.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+def fwa_redundancy_service_excludes_casual (casualPeriod : Bool) : Bool :=
+  casualPeriod
+theorem fwa_redundancy_service_excludes_casual_satisfying_assignment :
+    fwa_redundancy_service_excludes_casual true = true := rfl
+theorem fwa_redundancy_service_excludes_casual_depends_on_casualPeriod :
+    (fwa_redundancy_service_excludes_casual false = false) ∧
+      fwa_redundancy_service_excludes_casual true = true := by constructor <;> rfl
+theorem fwa_redundancy_service_excludes_casual_rejecting_assignment :
+    fwa_redundancy_service_excludes_casual false = false := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 4 weeks for service starting at 1 completed years and below 2 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_1 : Nat := 4
+theorem fwa_redundancy_weeks_1_equals_4 : fwa_redundancy_weeks_1 = 4 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 6 weeks for service starting at 2 completed years and below 3 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_2 : Nat := 6
+theorem fwa_redundancy_weeks_2_equals_6 : fwa_redundancy_weeks_2 = 6 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 7 weeks for service starting at 3 completed years and below 4 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_3 : Nat := 7
+theorem fwa_redundancy_weeks_3_equals_7 : fwa_redundancy_weeks_3 = 7 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 8 weeks for service starting at 4 completed years and below 5 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_4 : Nat := 8
+theorem fwa_redundancy_weeks_4_equals_8 : fwa_redundancy_weeks_4 = 8 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 10 weeks for service starting at 5 completed years and below 6 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_5 : Nat := 10
+theorem fwa_redundancy_weeks_5_equals_10 : fwa_redundancy_weeks_5 = 10 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 11 weeks for service starting at 6 completed years and below 7 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_6 : Nat := 11
+theorem fwa_redundancy_weeks_6_equals_11 : fwa_redundancy_weeks_6 = 11 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 13 weeks for service starting at 7 completed years and below 8 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_7 : Nat := 13
+theorem fwa_redundancy_weeks_7_equals_13 : fwa_redundancy_weeks_7 = 13 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 14 weeks for service starting at 8 completed years and below 9 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_8 : Nat := 14
+theorem fwa_redundancy_weeks_8_equals_14 : fwa_redundancy_weeks_8 = 14 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 16 weeks for service starting at 9 completed years and below 10 years.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_9 : Nat := 16
+theorem fwa_redundancy_weeks_9_equals_16 : fwa_redundancy_weeks_9 = 16 := rfl
+
+/- Reviewed on 2026-12-16. The section 119(2) table gives 12 weeks for service starting at 10 completed years or more.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811. -/
+/-- The source amount is expressed in weeks. -/
+def fwa_redundancy_weeks_10 : Nat := 12
+theorem fwa_redundancy_weeks_10_equals_12 : fwa_redundancy_weeks_10 = 12 := rfl
+
+/- Reviewed on 2026-12-16. Section 120 applies to section 119 entitlements where the employer obtains other acceptable employment or cannot pay.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 120 Variation of redundancy pay for other employment or incapacity to pay / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b05115da35914eb4258ec6a6d9cc67c22bfae7041dd7ad23bbf058b8c1b29fd6. -/
+def fwa_redundancy_variation_scope (entitled obtainsAcceptable cannotPay : Bool) : Bool :=
+  (entitled && (obtainsAcceptable || cannotPay))
+theorem fwa_redundancy_variation_scope_satisfying_assignment :
+    fwa_redundancy_variation_scope true false true = true := rfl
+theorem fwa_redundancy_variation_scope_depends_on_entitled :
+    (fwa_redundancy_variation_scope false false true = false) ∧
+      fwa_redundancy_variation_scope true false true = true := by constructor <;> rfl
+theorem fwa_redundancy_variation_scope_depends_on_obtainsAcceptable :
+    (fwa_redundancy_variation_scope true false false = false) ∧
+      fwa_redundancy_variation_scope true true false = true := by constructor <;> rfl
+theorem fwa_redundancy_variation_scope_depends_on_cannotPay :
+    (fwa_redundancy_variation_scope true false false = false) ∧
+      fwa_redundancy_variation_scope true false true = true := by constructor <;> rfl
+theorem fwa_redundancy_variation_scope_rejecting_assignment :
+    fwa_redundancy_variation_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Commission may determine an appropriate reduced amount on employer application, including nil.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 120 Variation of redundancy pay for other employment or incapacity to pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b05115da35914eb4258ec6a6d9cc67c22bfae7041dd7ad23bbf058b8c1b29fd6. -/
+def fwa_redundancy_variation_application (applied commissionDetermined : Bool) : Bool :=
+  (applied && commissionDetermined)
+theorem fwa_redundancy_variation_application_satisfying_assignment :
+    fwa_redundancy_variation_application true true = true := rfl
+theorem fwa_redundancy_variation_application_depends_on_applied :
+    (fwa_redundancy_variation_application false true = false) ∧
+      fwa_redundancy_variation_application true true = true := by constructor <;> rfl
+theorem fwa_redundancy_variation_application_depends_on_commissionDetermined :
+    (fwa_redundancy_variation_application true false = false) ∧
+      fwa_redundancy_variation_application true true = true := by constructor <;> rfl
+theorem fwa_redundancy_variation_application_rejecting_assignment :
+    fwa_redundancy_variation_application false false = false := rfl
+
+/- Reviewed on 2026-12-16. The specified reduced amount applies where the determination takes effect.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 120 Variation of redundancy pay for other employment or incapacity to pay / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b05115da35914eb4258ec6a6d9cc67c22bfae7041dd7ad23bbf058b8c1b29fd6. -/
+def fwa_redundancy_variation_effect (determinationEffective : Bool) : Bool :=
+  determinationEffective
+theorem fwa_redundancy_variation_effect_satisfying_assignment :
+    fwa_redundancy_variation_effect true = true := rfl
+theorem fwa_redundancy_variation_effect_depends_on_determinationEffective :
+    (fwa_redundancy_variation_effect false = false) ∧
+      fwa_redundancy_variation_effect true = true := by constructor <;> rfl
+theorem fwa_redundancy_variation_effect_rejecting_assignment :
+    fwa_redundancy_variation_effect false = false := rfl
+
+/- Reviewed on 2026-12-16. Assess at the earlier of notice and termination, excluding casual periods. Subsection (4) may override.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc. -/
+def fwa_redundancy_excluded (underTwelveMonths smallBusiness : Bool) : Bool :=
+  (underTwelveMonths || smallBusiness)
+theorem fwa_redundancy_excluded_satisfying_assignment :
+    fwa_redundancy_excluded false true = true := rfl
+theorem fwa_redundancy_excluded_depends_on_underTwelveMonths :
+    (fwa_redundancy_excluded false false = false) ∧
+      fwa_redundancy_excluded true false = true := by constructor <;> rfl
+theorem fwa_redundancy_excluded_depends_on_smallBusiness :
+    (fwa_redundancy_excluded false false = false) ∧
+      fwa_redundancy_excluded false true = true := by constructor <;> rfl
+theorem fwa_redundancy_excluded_rejecting_assignment :
+    fwa_redundancy_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-16. A modern award may specify additional excluded situations. Applicability is supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc. -/
+def fwa_redundancy_award_exclusion (awardTermApplies : Bool) : Bool :=
+  awardTermApplies
+theorem fwa_redundancy_award_exclusion_satisfying_assignment :
+    fwa_redundancy_award_exclusion true = true := rfl
+theorem fwa_redundancy_award_exclusion_depends_on_awardTermApplies :
+    (fwa_redundancy_award_exclusion false = false) ∧
+      fwa_redundancy_award_exclusion true = true := by constructor <;> rfl
+theorem fwa_redundancy_award_exclusion_rejecting_assignment :
+    fwa_redundancy_award_exclusion false = false := rfl
+
+/- Reviewed on 2026-12-16. An agreement may incorporate a qualifying award term for covered employees.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc. -/
+def fwa_redundancy_incorporation (awardInOperation awardTerm agreementIncorporates employeeCovered : Bool) : Bool :=
+  (awardInOperation && awardTerm && agreementIncorporates && employeeCovered)
+theorem fwa_redundancy_incorporation_satisfying_assignment :
+    fwa_redundancy_incorporation true true true true = true := rfl
+theorem fwa_redundancy_incorporation_depends_on_awardInOperation :
+    (fwa_redundancy_incorporation false true true true = false) ∧
+      fwa_redundancy_incorporation true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_incorporation_depends_on_awardTerm :
+    (fwa_redundancy_incorporation true false true true = false) ∧
+      fwa_redundancy_incorporation true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_incorporation_depends_on_agreementIncorporates :
+    (fwa_redundancy_incorporation true true false true = false) ∧
+      fwa_redundancy_incorporation true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_incorporation_depends_on_employeeCovered :
+    (fwa_redundancy_incorporation true true true false = false) ∧
+      fwa_redundancy_incorporation true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_incorporation_rejecting_assignment :
+    fwa_redundancy_incorporation false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Despite subsection (1), the specified insolvency and termination conditions restore entitlement. Calendar and practitioner-chain findings are supplied.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc. -/
+def fwa_small_business_insolvency_override (excludedBecauseSmall insolvency notOnlyVoluntary reducedByTerminations withinSixMonthsInsolvency withinPractitionerWindow continuousPractitionerChain dueToInsolvency : Bool) : Bool :=
+  (excludedBecauseSmall && insolvency && notOnlyVoluntary && reducedByTerminations && (withinSixMonthsInsolvency || withinPractitionerWindow || continuousPractitionerChain || dueToInsolvency))
+theorem fwa_small_business_insolvency_override_satisfying_assignment :
+    fwa_small_business_insolvency_override true true true true false false false true = true := rfl
+theorem fwa_small_business_insolvency_override_depends_on_excludedBecauseSmall :
+    (fwa_small_business_insolvency_override false true true true false false false true = false) ∧
+      fwa_small_business_insolvency_override true true true true false false false true = true := by constructor <;> rfl
+theorem fwa_small_business_insolvency_override_depends_on_insolvency :
+    (fwa_small_business_insolvency_override true false true true false false false true = false) ∧
+      fwa_small_business_insolvency_override true true true true false false false true = true := by constructor <;> rfl
+theorem fwa_small_business_insolvency_override_depends_on_notOnlyVoluntary :
+    (fwa_small_business_insolvency_override true true false true false false false true = false) ∧
+      fwa_small_business_insolvency_override true true true true false false false true = true := by constructor <;> rfl
+theorem fwa_small_business_insolvency_override_depends_on_reducedByTerminations :
+    (fwa_small_business_insolvency_override true true true false false false false true = false) ∧
+      fwa_small_business_insolvency_override true true true true false false false true = true := by constructor <;> rfl
+theorem fwa_small_business_insolvency_override_depends_on_withinSixMonthsInsolvency :
+    (fwa_small_business_insolvency_override true true true true false false false false = false) ∧
+      fwa_small_business_insolvency_override true true true true true false false false = true := by constructor <;> rfl
+theorem fwa_small_business_insolvency_override_depends_on_withinPractitionerWindow :
+    (fwa_small_business_insolvency_override true true true true false false false false = false) ∧
+      fwa_small_business_insolvency_override true true true true false true false false = true := by constructor <;> rfl
+theorem fwa_small_business_insolvency_override_depends_on_continuousPractitionerChain :
+    (fwa_small_business_insolvency_override true true true true false false false false = false) ∧
+      fwa_small_business_insolvency_override true true true true false false true false = true := by constructor <;> rfl
+theorem fwa_small_business_insolvency_override_depends_on_dueToInsolvency :
+    (fwa_small_business_insolvency_override true true true true false false false false = false) ∧
+      fwa_small_business_insolvency_override true true true true false false false true = true := by constructor <;> rfl
+theorem fwa_small_business_insolvency_override_rejecting_assignment :
+    fwa_small_business_insolvency_override false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. For subsection (4), a partnership is bankrupt or in liquidation only if each partner is so affected.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc. -/
+def fwa_partnership_insolvent (partnership allPartnersInsolvent : Bool) : Bool :=
+  (partnership && allPartnersInsolvent)
+theorem fwa_partnership_insolvent_satisfying_assignment :
+    fwa_partnership_insolvent true true = true := rfl
+theorem fwa_partnership_insolvent_depends_on_partnership :
+    (fwa_partnership_insolvent false true = false) ∧
+      fwa_partnership_insolvent true true = true := by constructor <;> rfl
+theorem fwa_partnership_insolvent_depends_on_allPartnersInsolvent :
+    (fwa_partnership_insolvent true false = false) ∧
+      fwa_partnership_insolvent true true = true := by constructor <;> rfl
+theorem fwa_partnership_insolvent_rejecting_assignment :
+    fwa_partnership_insolvent false false = false := rfl
+
+/- Reviewed on 2026-12-16. The general service exclusion applies below 12 months.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc. -/
+/-- The source amount is expressed in months. -/
+def fwa_redundancy_min_service_months : Nat := 12
+theorem fwa_redundancy_min_service_months_equals_12 : fwa_redundancy_min_service_months = 12 := rfl
+
+/- Reviewed on 2026-12-16. The second employer may decline recognition for this subdivision on a non-associated transfer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174. -/
+def fwa_redundancy_nonrecognition (transfer nonassociated secondElectsNotRecognise : Bool) : Bool :=
+  (transfer && nonassociated && secondElectsNotRecognise)
+theorem fwa_redundancy_nonrecognition_satisfying_assignment :
+    fwa_redundancy_nonrecognition true true true = true := rfl
+theorem fwa_redundancy_nonrecognition_depends_on_transfer :
+    (fwa_redundancy_nonrecognition false true true = false) ∧
+      fwa_redundancy_nonrecognition true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_nonrecognition_depends_on_nonassociated :
+    (fwa_redundancy_nonrecognition true false true = false) ∧
+      fwa_redundancy_nonrecognition true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_nonrecognition_depends_on_secondElectsNotRecognise :
+    (fwa_redundancy_nonrecognition true true false = false) ∧
+      fwa_redundancy_nonrecognition true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_nonrecognition_rejecting_assignment :
+    fwa_redundancy_nonrecognition false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Where section 22(5) applies for this subdivision, the first termination has no section 119 entitlement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174. -/
+def fwa_redundancy_transfer_bar (section22Applies : Bool) : Bool :=
+  section22Applies
+theorem fwa_redundancy_transfer_bar_satisfying_assignment :
+    fwa_redundancy_transfer_bar true = true := rfl
+theorem fwa_redundancy_transfer_bar_depends_on_section22Applies :
+    (fwa_redundancy_transfer_bar false = false) ∧
+      fwa_redundancy_transfer_bar true = true := by constructor <;> rfl
+theorem fwa_redundancy_transfer_bar_rejecting_assignment :
+    fwa_redundancy_transfer_bar false = false := rfl
+
+/- Reviewed on 2026-12-16. Rejection bars the entitlement only for a qualifying offer that would have resulted in a transfer.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174. -/
+def fwa_redundancy_offer_bar (rejected substantiallySimilar noLessFavourable recognises wouldTransfer : Bool) : Bool :=
+  (rejected && substantiallySimilar && noLessFavourable && recognises && wouldTransfer)
+theorem fwa_redundancy_offer_bar_satisfying_assignment :
+    fwa_redundancy_offer_bar true true true true true = true := rfl
+theorem fwa_redundancy_offer_bar_depends_on_rejected :
+    (fwa_redundancy_offer_bar false true true true true = false) ∧
+      fwa_redundancy_offer_bar true true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_offer_bar_depends_on_substantiallySimilar :
+    (fwa_redundancy_offer_bar true false true true true = false) ∧
+      fwa_redundancy_offer_bar true true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_offer_bar_depends_on_noLessFavourable :
+    (fwa_redundancy_offer_bar true true false true true = false) ∧
+      fwa_redundancy_offer_bar true true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_offer_bar_depends_on_recognises :
+    (fwa_redundancy_offer_bar true true true false true = false) ∧
+      fwa_redundancy_offer_bar true true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_offer_bar_depends_on_wouldTransfer :
+    (fwa_redundancy_offer_bar true true true true false = false) ∧
+      fwa_redundancy_offer_bar true true true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_offer_bar_rejecting_assignment :
+    fwa_redundancy_offer_bar false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The Commission may order payment if the refusal exclusion operates unfairly, capped at the amount otherwise payable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174. -/
+def fwa_redundancy_unfair_order (offerBar unfairFound orderMade : Bool) : Bool :=
+  (offerBar && unfairFound && orderMade)
+theorem fwa_redundancy_unfair_order_satisfying_assignment :
+    fwa_redundancy_unfair_order true true true = true := rfl
+theorem fwa_redundancy_unfair_order_depends_on_offerBar :
+    (fwa_redundancy_unfair_order false true true = false) ∧
+      fwa_redundancy_unfair_order true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_unfair_order_depends_on_unfairFound :
+    (fwa_redundancy_unfair_order true false true = false) ∧
+      fwa_redundancy_unfair_order true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_unfair_order_depends_on_orderMade :
+    (fwa_redundancy_unfair_order true true false = false) ∧
+      fwa_redundancy_unfair_order true true true = true := by constructor <;> rfl
+theorem fwa_redundancy_unfair_order_rejecting_assignment :
+    fwa_redundancy_unfair_order false false false = false := rfl
+
+/- Reviewed on 2026-12-16. These categories are excluded, subject to subsection (2) for paragraph (1)(a). Qualifying training excludes apprentices.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f. -/
+def fwa_termination_division_excluded (specifiedPeriodOrTaskOrSeason seriousMisconduct casual qualifyingTraining prescribed : Bool) : Bool :=
+  (specifiedPeriodOrTaskOrSeason || seriousMisconduct || casual || qualifyingTraining || prescribed)
+theorem fwa_termination_division_excluded_satisfying_assignment :
+    fwa_termination_division_excluded false false false false true = true := rfl
+theorem fwa_termination_division_excluded_depends_on_specifiedPeriodOrTaskOrSeason :
+    (fwa_termination_division_excluded false false false false false = false) ∧
+      fwa_termination_division_excluded true false false false false = true := by constructor <;> rfl
+theorem fwa_termination_division_excluded_depends_on_seriousMisconduct :
+    (fwa_termination_division_excluded false false false false false = false) ∧
+      fwa_termination_division_excluded false true false false false = true := by constructor <;> rfl
+theorem fwa_termination_division_excluded_depends_on_casual :
+    (fwa_termination_division_excluded false false false false false = false) ∧
+      fwa_termination_division_excluded false false true false false = true := by constructor <;> rfl
+theorem fwa_termination_division_excluded_depends_on_qualifyingTraining :
+    (fwa_termination_division_excluded false false false false false = false) ∧
+      fwa_termination_division_excluded false false false true false = true := by constructor <;> rfl
+theorem fwa_termination_division_excluded_depends_on_prescribed :
+    (fwa_termination_division_excluded false false false false false = false) ∧
+      fwa_termination_division_excluded false false false false true = true := by constructor <;> rfl
+theorem fwa_termination_division_excluded_rejecting_assignment :
+    fwa_termination_division_excluded false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A substantial avoidance reason prevents paragraph (1)(a) from excluding the employee. Other exclusions remain.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f. -/
+def fwa_termination_fixed_term_exception (specifiedPeriodOrTaskOrSeason substantialAvoidance : Bool) : Bool :=
+  (specifiedPeriodOrTaskOrSeason && substantialAvoidance)
+theorem fwa_termination_fixed_term_exception_satisfying_assignment :
+    fwa_termination_fixed_term_exception true true = true := rfl
+theorem fwa_termination_fixed_term_exception_depends_on_specifiedPeriodOrTaskOrSeason :
+    (fwa_termination_fixed_term_exception false true = false) ∧
+      fwa_termination_fixed_term_exception true true = true := by constructor <;> rfl
+theorem fwa_termination_fixed_term_exception_depends_on_substantialAvoidance :
+    (fwa_termination_fixed_term_exception true false = false) ∧
+      fwa_termination_fixed_term_exception true true = true := by constructor <;> rfl
+theorem fwa_termination_fixed_term_exception_rejecting_assignment :
+    fwa_termination_fixed_term_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. These additional categories exclude Subdivision A.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f. -/
+def fwa_notice_subdivision_excluded (dailyConstruction dailySlaughter weeklyMeatSeasonal prescribed : Bool) : Bool :=
+  (dailyConstruction || dailySlaughter || weeklyMeatSeasonal || prescribed)
+theorem fwa_notice_subdivision_excluded_satisfying_assignment :
+    fwa_notice_subdivision_excluded false false false true = true := rfl
+theorem fwa_notice_subdivision_excluded_depends_on_dailyConstruction :
+    (fwa_notice_subdivision_excluded false false false false = false) ∧
+      fwa_notice_subdivision_excluded true false false false = true := by constructor <;> rfl
+theorem fwa_notice_subdivision_excluded_depends_on_dailySlaughter :
+    (fwa_notice_subdivision_excluded false false false false = false) ∧
+      fwa_notice_subdivision_excluded false true false false = true := by constructor <;> rfl
+theorem fwa_notice_subdivision_excluded_depends_on_weeklyMeatSeasonal :
+    (fwa_notice_subdivision_excluded false false false false = false) ∧
+      fwa_notice_subdivision_excluded false false true false = true := by constructor <;> rfl
+theorem fwa_notice_subdivision_excluded_depends_on_prescribed :
+    (fwa_notice_subdivision_excluded false false false false = false) ∧
+      fwa_notice_subdivision_excluded false false false true = true := by constructor <;> rfl
+theorem fwa_notice_subdivision_excluded_rejecting_assignment :
+    fwa_notice_subdivision_excluded false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. These additional categories exclude Subdivision B, including qualifying incorporated industry schemes.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f. -/
+def fwa_redundancy_subdivision_excluded (apprentice awardScheme agreementIncorporated awardCovered prescribed : Bool) : Bool :=
+  (apprentice || awardScheme || (agreementIncorporated && awardCovered) || prescribed)
+theorem fwa_redundancy_subdivision_excluded_satisfying_assignment :
+    fwa_redundancy_subdivision_excluded false false false false true = true := rfl
+theorem fwa_redundancy_subdivision_excluded_depends_on_apprentice :
+    (fwa_redundancy_subdivision_excluded false false false false false = false) ∧
+      fwa_redundancy_subdivision_excluded true false false false false = true := by constructor <;> rfl
+theorem fwa_redundancy_subdivision_excluded_depends_on_awardScheme :
+    (fwa_redundancy_subdivision_excluded false false false false false = false) ∧
+      fwa_redundancy_subdivision_excluded false true false false false = true := by constructor <;> rfl
+theorem fwa_redundancy_subdivision_excluded_depends_on_agreementIncorporated :
+    (fwa_redundancy_subdivision_excluded false false false true false = false) ∧
+      fwa_redundancy_subdivision_excluded false false true true false = true := by constructor <;> rfl
+theorem fwa_redundancy_subdivision_excluded_depends_on_awardCovered :
+    (fwa_redundancy_subdivision_excluded false false true false false = false) ∧
+      fwa_redundancy_subdivision_excluded false false true true false = true := by constructor <;> rfl
+theorem fwa_redundancy_subdivision_excluded_depends_on_prescribed :
+    (fwa_redundancy_subdivision_excluded false false false false false = false) ∧
+      fwa_redundancy_subdivision_excluded false false false false true = true := by constructor <;> rfl
+theorem fwa_redundancy_subdivision_excluded_rejecting_assignment :
+    fwa_redundancy_subdivision_excluded false false false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -10291,5 +11503,581 @@ theorem fwa_interpretation_amendment_excluded_input_assignments_are_distinct : (
 theorem fwa_interpretation_amendment_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fwa_interpretation_amendment_excluded_truth_table_true_count : booleanTrueCount fwa_interpretation_amendment_excluded_truth_table = 1 := by decide
 theorem fwa_interpretation_amendment_excluded_truth_table_false_count : booleanFalseCount fwa_interpretation_amendment_excluded_truth_table = 1 := by decide
+
+def fwa_base_pay_component_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [ordinary, inc, load, allow, pen, other] =>
+        fwa_base_pay_component ordinary inc load allow pen other
+    | _ => false)
+theorem fwa_base_pay_component_truth_table_row_count : fwa_base_pay_component_truth_table.length = 64 := by simp [fwa_base_pay_component_truth_table, booleanAssignments_length]
+theorem fwa_base_pay_component_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fwa_base_pay_component_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fwa_base_pay_component_truth_table_true_count : booleanTrueCount fwa_base_pay_component_truth_table = 1 := by decide
+theorem fwa_base_pay_component_truth_table_false_count : booleanFalseCount fwa_base_pay_component_truth_table = 63 := by decide
+
+def fwa_base_piece_award_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [piece, national, awardApplies, awardSpecifies] =>
+        fwa_base_piece_award piece national awardApplies awardSpecifies
+    | _ => false)
+theorem fwa_base_piece_award_truth_table_row_count : fwa_base_piece_award_truth_table.length = 16 := by simp [fwa_base_piece_award_truth_table, booleanAssignments_length]
+theorem fwa_base_piece_award_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_base_piece_award_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_base_piece_award_truth_table_true_count : booleanTrueCount fwa_base_piece_award_truth_table = 1 := by decide
+theorem fwa_base_piece_award_truth_table_false_count : booleanFalseCount fwa_base_piece_award_truth_table = 15 := by decide
+
+def fwa_base_piece_agreement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [piece, national, agreementApplies, agreementSpecifies] =>
+        fwa_base_piece_agreement piece national agreementApplies agreementSpecifies
+    | _ => false)
+theorem fwa_base_piece_agreement_truth_table_row_count : fwa_base_piece_agreement_truth_table.length = 16 := by simp [fwa_base_piece_agreement_truth_table, booleanAssignments_length]
+theorem fwa_base_piece_agreement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_base_piece_agreement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_base_piece_agreement_truth_table_true_count : booleanTrueCount fwa_base_piece_agreement_truth_table = 1 := by decide
+theorem fwa_base_piece_agreement_truth_table_false_count : booleanFalseCount fwa_base_piece_agreement_truth_table = 15 := by decide
+
+def fwa_base_piece_free_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [piece, national, freeEmployee, regulationsSpecify] =>
+        fwa_base_piece_free piece national freeEmployee regulationsSpecify
+    | _ => false)
+theorem fwa_base_piece_free_truth_table_row_count : fwa_base_piece_free_truth_table.length = 16 := by simp [fwa_base_piece_free_truth_table, booleanAssignments_length]
+theorem fwa_base_piece_free_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_base_piece_free_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_base_piece_free_truth_table_true_count : booleanTrueCount fwa_base_piece_free_truth_table = 1 := by decide
+theorem fwa_base_piece_free_truth_table_false_count : booleanFalseCount fwa_base_piece_free_truth_table = 15 := by decide
+
+def fwa_base_piece_section206_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [piece, regulationsSpecify] =>
+        fwa_base_piece_section206 piece regulationsSpecify
+    | _ => false)
+theorem fwa_base_piece_section206_truth_table_row_count : fwa_base_piece_section206_truth_table.length = 4 := by simp [fwa_base_piece_section206_truth_table, booleanAssignments_length]
+theorem fwa_base_piece_section206_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_base_piece_section206_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_base_piece_section206_truth_table_true_count : booleanTrueCount fwa_base_piece_section206_truth_table = 1 := by decide
+theorem fwa_base_piece_section206_truth_table_false_count : booleanFalseCount fwa_base_piece_section206_truth_table = 3 := by decide
+
+def fwa_full_pay_component_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [ordinary, inc, load, allow, pen, other] =>
+        fwa_full_pay_component ordinary inc load allow pen other
+    | _ => false)
+theorem fwa_full_pay_component_truth_table_row_count : fwa_full_pay_component_truth_table.length = 64 := by simp [fwa_full_pay_component_truth_table, booleanAssignments_length]
+theorem fwa_full_pay_component_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fwa_full_pay_component_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fwa_full_pay_component_truth_table_true_count : booleanTrueCount fwa_full_pay_component_truth_table = 63 := by decide
+theorem fwa_full_pay_component_truth_table_false_count : booleanFalseCount fwa_full_pay_component_truth_table = 1 := by decide
+
+def fwa_full_piece_award_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [piece, national, awardApplies, awardSpecifies] =>
+        fwa_full_piece_award piece national awardApplies awardSpecifies
+    | _ => false)
+theorem fwa_full_piece_award_truth_table_row_count : fwa_full_piece_award_truth_table.length = 16 := by simp [fwa_full_piece_award_truth_table, booleanAssignments_length]
+theorem fwa_full_piece_award_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_full_piece_award_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_full_piece_award_truth_table_true_count : booleanTrueCount fwa_full_piece_award_truth_table = 1 := by decide
+theorem fwa_full_piece_award_truth_table_false_count : booleanFalseCount fwa_full_piece_award_truth_table = 15 := by decide
+
+def fwa_full_piece_agreement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [piece, national, agreementApplies, agreementSpecifies] =>
+        fwa_full_piece_agreement piece national agreementApplies agreementSpecifies
+    | _ => false)
+theorem fwa_full_piece_agreement_truth_table_row_count : fwa_full_piece_agreement_truth_table.length = 16 := by simp [fwa_full_piece_agreement_truth_table, booleanAssignments_length]
+theorem fwa_full_piece_agreement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_full_piece_agreement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_full_piece_agreement_truth_table_true_count : booleanTrueCount fwa_full_piece_agreement_truth_table = 1 := by decide
+theorem fwa_full_piece_agreement_truth_table_false_count : booleanFalseCount fwa_full_piece_agreement_truth_table = 15 := by decide
+
+def fwa_full_piece_free_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [piece, national, freeEmployee, regulationsSpecify] =>
+        fwa_full_piece_free piece national freeEmployee regulationsSpecify
+    | _ => false)
+theorem fwa_full_piece_free_truth_table_row_count : fwa_full_piece_free_truth_table.length = 16 := by simp [fwa_full_piece_free_truth_table, booleanAssignments_length]
+theorem fwa_full_piece_free_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_full_piece_free_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_full_piece_free_truth_table_true_count : booleanTrueCount fwa_full_piece_free_truth_table = 1 := by decide
+theorem fwa_full_piece_free_truth_table_false_count : booleanFalseCount fwa_full_piece_free_truth_table = 15 := by decide
+
+def fwa_hours_agreement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [free, agreement] =>
+        fwa_hours_agreement free agreement
+    | _ => false)
+theorem fwa_hours_agreement_truth_table_row_count : fwa_hours_agreement_truth_table.length = 4 := by simp [fwa_hours_agreement_truth_table, booleanAssignments_length]
+theorem fwa_hours_agreement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_hours_agreement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_hours_agreement_truth_table_true_count : booleanTrueCount fwa_hours_agreement_truth_table = 1 := by decide
+theorem fwa_hours_agreement_truth_table_false_count : booleanFalseCount fwa_hours_agreement_truth_table = 3 := by decide
+
+def fwa_hours_no_agreement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [free, agreement] =>
+        fwa_hours_no_agreement free agreement
+    | _ => false)
+theorem fwa_hours_no_agreement_truth_table_row_count : fwa_hours_no_agreement_truth_table.length = 4 := by simp [fwa_hours_no_agreement_truth_table, booleanAssignments_length]
+theorem fwa_hours_no_agreement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_hours_no_agreement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_hours_no_agreement_truth_table_true_count : booleanTrueCount fwa_hours_no_agreement_truth_table = 1 := by decide
+theorem fwa_hours_no_agreement_truth_table_false_count : booleanFalseCount fwa_hours_no_agreement_truth_table = 3 := by decide
+
+def fwa_hours_lower_agreement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [free, fullTime, agreement, agreedBelowUsual] =>
+        fwa_hours_lower_agreement free fullTime agreement agreedBelowUsual
+    | _ => false)
+theorem fwa_hours_lower_agreement_truth_table_row_count : fwa_hours_lower_agreement_truth_table.length = 16 := by simp [fwa_hours_lower_agreement_truth_table, booleanAssignments_length]
+theorem fwa_hours_lower_agreement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_hours_lower_agreement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_hours_lower_agreement_truth_table_true_count : booleanTrueCount fwa_hours_lower_agreement_truth_table = 1 := by decide
+theorem fwa_hours_lower_agreement_truth_table_false_count : booleanFalseCount fwa_hours_lower_agreement_truth_table = 15 := by decide
+
+def fwa_hours_prescribed_usual_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [free, fullTime, noUsual, prescribed] =>
+        fwa_hours_prescribed_usual free fullTime noUsual prescribed
+    | _ => false)
+theorem fwa_hours_prescribed_usual_truth_table_row_count : fwa_hours_prescribed_usual_truth_table.length = 16 := by simp [fwa_hours_prescribed_usual_truth_table, booleanAssignments_length]
+theorem fwa_hours_prescribed_usual_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_hours_prescribed_usual_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_hours_prescribed_usual_truth_table_true_count : booleanTrueCount fwa_hours_prescribed_usual_truth_table = 1 := by decide
+theorem fwa_hours_prescribed_usual_truth_table_false_count : booleanFalseCount fwa_hours_prescribed_usual_truth_table = 15 := by decide
+
+def fwa_pieceworker_award_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [national, awardApplies, awardDescribes] =>
+        fwa_pieceworker_award national awardApplies awardDescribes
+    | _ => false)
+theorem fwa_pieceworker_award_truth_table_row_count : fwa_pieceworker_award_truth_table.length = 8 := by simp [fwa_pieceworker_award_truth_table, booleanAssignments_length]
+theorem fwa_pieceworker_award_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_pieceworker_award_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_pieceworker_award_truth_table_true_count : booleanTrueCount fwa_pieceworker_award_truth_table = 1 := by decide
+theorem fwa_pieceworker_award_truth_table_false_count : booleanFalseCount fwa_pieceworker_award_truth_table = 7 := by decide
+
+def fwa_pieceworker_agreement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [national, agreementApplies, agreementDescribes] =>
+        fwa_pieceworker_agreement national agreementApplies agreementDescribes
+    | _ => false)
+theorem fwa_pieceworker_agreement_truth_table_row_count : fwa_pieceworker_agreement_truth_table.length = 8 := by simp [fwa_pieceworker_agreement_truth_table, booleanAssignments_length]
+theorem fwa_pieceworker_agreement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_pieceworker_agreement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_pieceworker_agreement_truth_table_true_count : booleanTrueCount fwa_pieceworker_agreement_truth_table = 1 := by decide
+theorem fwa_pieceworker_agreement_truth_table_false_count : booleanFalseCount fwa_pieceworker_agreement_truth_table = 7 := by decide
+
+def fwa_pieceworker_free_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [free, prescribedClass] =>
+        fwa_pieceworker_free free prescribedClass
+    | _ => false)
+theorem fwa_pieceworker_free_truth_table_row_count : fwa_pieceworker_free_truth_table.length = 4 := by simp [fwa_pieceworker_free_truth_table, booleanAssignments_length]
+theorem fwa_pieceworker_free_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_pieceworker_free_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_pieceworker_free_truth_table_true_count : booleanTrueCount fwa_pieceworker_free_truth_table = 1 := by decide
+theorem fwa_pieceworker_free_truth_table_false_count : booleanFalseCount fwa_pieceworker_free_truth_table = 3 := by decide
+
+def fwa_service_general_excluded_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [unauthorised, unpaid, community, standDown, prescribedLeave, otherPrescribed] =>
+        fwa_service_general_excluded unauthorised unpaid community standDown prescribedLeave otherPrescribed
+    | _ => false)
+theorem fwa_service_general_excluded_truth_table_row_count : fwa_service_general_excluded_truth_table.length = 64 := by simp [fwa_service_general_excluded_truth_table, booleanAssignments_length]
+theorem fwa_service_general_excluded_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fwa_service_general_excluded_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fwa_service_general_excluded_truth_table_true_count : booleanTrueCount fwa_service_general_excluded_truth_table = 49 := by decide
+theorem fwa_service_general_excluded_truth_table_false_count : booleanFalseCount fwa_service_general_excluded_truth_table = 15 := by decide
+
+def fwa_service_special_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unauthorised, prescribed] =>
+        fwa_service_special_excluded unauthorised prescribed
+    | _ => false)
+theorem fwa_service_special_excluded_truth_table_row_count : fwa_service_special_excluded_truth_table.length = 4 := by simp [fwa_service_special_excluded_truth_table, booleanAssignments_length]
+theorem fwa_service_special_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_service_special_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_service_special_excluded_truth_table_true_count : booleanTrueCount fwa_service_special_excluded_truth_table = 3 := by decide
+theorem fwa_service_special_excluded_truth_table_false_count : booleanFalseCount fwa_service_special_excluded_truth_table = 1 := by decide
+
+def fwa_service_transfer_associated_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinThreeMonths, associated] =>
+        fwa_service_transfer_associated withinThreeMonths associated
+    | _ => false)
+theorem fwa_service_transfer_associated_truth_table_row_count : fwa_service_transfer_associated_truth_table.length = 4 := by simp [fwa_service_transfer_associated_truth_table, booleanAssignments_length]
+theorem fwa_service_transfer_associated_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_service_transfer_associated_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_service_transfer_associated_truth_table_true_count : booleanTrueCount fwa_service_transfer_associated_truth_table = 1 := by decide
+theorem fwa_service_transfer_associated_truth_table_false_count : booleanFalseCount fwa_service_transfer_associated_truth_table = 3 := by decide
+
+def fwa_service_transfer_nonassociated_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [transferringEmployee, transferOfBusiness, notAssociated] =>
+        fwa_service_transfer_nonassociated transferringEmployee transferOfBusiness notAssociated
+    | _ => false)
+theorem fwa_service_transfer_nonassociated_truth_table_row_count : fwa_service_transfer_nonassociated_truth_table.length = 8 := by simp [fwa_service_transfer_nonassociated_truth_table, booleanAssignments_length]
+theorem fwa_service_transfer_nonassociated_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_service_transfer_nonassociated_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_service_transfer_nonassociated_truth_table_true_count : booleanTrueCount fwa_service_transfer_nonassociated_truth_table = 1 := by decide
+theorem fwa_service_transfer_nonassociated_truth_table_false_count : booleanFalseCount fwa_service_transfer_nonassociated_truth_table = 7 := by decide
+
+def fwa_service_no_double_count_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [transfer, priorBenefit, sameKind] =>
+        fwa_service_no_double_count transfer priorBenefit sameKind
+    | _ => false)
+theorem fwa_service_no_double_count_truth_table_row_count : fwa_service_no_double_count_truth_table.length = 8 := by simp [fwa_service_no_double_count_truth_table, booleanAssignments_length]
+theorem fwa_service_no_double_count_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_service_no_double_count_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_service_no_double_count_truth_table_true_count : booleanTrueCount fwa_service_no_double_count_truth_table = 1 := by decide
+theorem fwa_service_no_double_count_truth_table_false_count : booleanFalseCount fwa_service_no_double_count_truth_table = 7 := by decide
+
+def fwa_service_gap_continuity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [transfer, gap] =>
+        fwa_service_gap_continuity transfer gap
+    | _ => false)
+theorem fwa_service_gap_continuity_truth_table_row_count : fwa_service_gap_continuity_truth_table.length = 4 := by simp [fwa_service_gap_continuity_truth_table, booleanAssignments_length]
+theorem fwa_service_gap_continuity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_service_gap_continuity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_service_gap_continuity_truth_table_true_count : booleanTrueCount fwa_service_gap_continuity_truth_table = 1 := by decide
+theorem fwa_service_gap_continuity_truth_table_false_count : booleanFalseCount fwa_service_gap_continuity_truth_table = 3 := by decide
+
+def fwa_small_business_count_employee_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employed, casual, regularCasual] =>
+        fwa_small_business_count_employee employed casual regularCasual
+    | _ => false)
+theorem fwa_small_business_count_employee_truth_table_row_count : fwa_small_business_count_employee_truth_table.length = 8 := by simp [fwa_small_business_count_employee_truth_table, booleanAssignments_length]
+theorem fwa_small_business_count_employee_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_small_business_count_employee_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_small_business_count_employee_truth_table_true_count : booleanTrueCount fwa_small_business_count_employee_truth_table = 3 := by decide
+theorem fwa_small_business_count_employee_truth_table_false_count : booleanFalseCount fwa_small_business_count_employee_truth_table = 5 := by decide
+
+def fwa_small_business_group_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [associated] =>
+        fwa_small_business_group associated
+    | _ => false)
+theorem fwa_small_business_group_truth_table_row_count : fwa_small_business_group_truth_table.length = 2 := by simp [fwa_small_business_group_truth_table, booleanAssignments_length]
+theorem fwa_small_business_group_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_small_business_group_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_small_business_group_truth_table_true_count : booleanTrueCount fwa_small_business_group_truth_table = 1 := by decide
+theorem fwa_small_business_group_truth_table_false_count : booleanFalseCount fwa_small_business_group_truth_table = 1 := by decide
+
+def fwa_small_business_dismissal_count_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [employed, dismissed, casual, regularCasual] =>
+        fwa_small_business_dismissal_count employed dismissed casual regularCasual
+    | _ => false)
+theorem fwa_small_business_dismissal_count_truth_table_row_count : fwa_small_business_dismissal_count_truth_table.length = 16 := by simp [fwa_small_business_dismissal_count_truth_table, booleanAssignments_length]
+theorem fwa_small_business_dismissal_count_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_small_business_dismissal_count_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_small_business_dismissal_count_truth_table_true_count : booleanTrueCount fwa_small_business_dismissal_count_truth_table = 3 := by decide
+theorem fwa_small_business_dismissal_count_truth_table_false_count : booleanFalseCount fwa_small_business_dismissal_count_truth_table = 13 := by decide
+
+def fwa_notice_written_day_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written, daySpecified, terminationNotBeforeNotice] =>
+        fwa_notice_written_day written daySpecified terminationNotBeforeNotice
+    | _ => false)
+theorem fwa_notice_written_day_truth_table_row_count : fwa_notice_written_day_truth_table.length = 8 := by simp [fwa_notice_written_day_truth_table, booleanAssignments_length]
+theorem fwa_notice_written_day_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_notice_written_day_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_notice_written_day_truth_table_true_count : booleanTrueCount fwa_notice_written_day_truth_table = 1 := by decide
+theorem fwa_notice_written_day_truth_table_false_count : booleanFalseCount fwa_notice_written_day_truth_table = 7 := by decide
+
+def fwa_notice_or_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sufficientNotice, sufficientPayment] =>
+        fwa_notice_or_payment sufficientNotice sufficientPayment
+    | _ => false)
+theorem fwa_notice_or_payment_truth_table_row_count : fwa_notice_or_payment_truth_table.length = 4 := by simp [fwa_notice_or_payment_truth_table, booleanAssignments_length]
+theorem fwa_notice_or_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_notice_or_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_notice_or_payment_truth_table_true_count : booleanTrueCount fwa_notice_or_payment_truth_table = 3 := by decide
+theorem fwa_notice_or_payment_truth_table_false_count : booleanFalseCount fwa_notice_or_payment_truth_table = 1 := by decide
+
+def fwa_notice_age_extension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [over45, atLeastTwoYears] =>
+        fwa_notice_age_extension over45 atLeastTwoYears
+    | _ => false)
+theorem fwa_notice_age_extension_truth_table_row_count : fwa_notice_age_extension_truth_table.length = 4 := by simp [fwa_notice_age_extension_truth_table, booleanAssignments_length]
+theorem fwa_notice_age_extension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_notice_age_extension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_notice_age_extension_truth_table_true_count : booleanTrueCount fwa_notice_age_extension_truth_table = 1 := by decide
+theorem fwa_notice_age_extension_truth_table_false_count : booleanFalseCount fwa_notice_age_extension_truth_table = 3 := by decide
+
+def fwa_notice_service_excludes_casual_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [casualPeriod] =>
+        fwa_notice_service_excludes_casual casualPeriod
+    | _ => false)
+theorem fwa_notice_service_excludes_casual_truth_table_row_count : fwa_notice_service_excludes_casual_truth_table.length = 2 := by simp [fwa_notice_service_excludes_casual_truth_table, booleanAssignments_length]
+theorem fwa_notice_service_excludes_casual_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_notice_service_excludes_casual_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_notice_service_excludes_casual_truth_table_true_count : booleanTrueCount fwa_notice_service_excludes_casual_truth_table = 1 := by decide
+theorem fwa_notice_service_excludes_casual_truth_table_false_count : booleanFalseCount fwa_notice_service_excludes_casual_truth_table = 1 := by decide
+
+def fwa_employee_notice_term_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [modernAward, enterpriseAgreement, specifiesNotice] =>
+        fwa_employee_notice_term modernAward enterpriseAgreement specifiesNotice
+    | _ => false)
+theorem fwa_employee_notice_term_truth_table_row_count : fwa_employee_notice_term_truth_table.length = 8 := by simp [fwa_employee_notice_term_truth_table, booleanAssignments_length]
+theorem fwa_employee_notice_term_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_employee_notice_term_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_employee_notice_term_truth_table_true_count : booleanTrueCount fwa_employee_notice_term_truth_table = 3 := by decide
+theorem fwa_employee_notice_term_truth_table_false_count : booleanFalseCount fwa_employee_notice_term_truth_table = 5 := by decide
+
+def fwa_redundancy_trigger_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employerInitiative, jobNoLongerRequired, ordinaryTurnover, insolvency, bankruptcy] =>
+        fwa_redundancy_trigger employerInitiative jobNoLongerRequired ordinaryTurnover insolvency bankruptcy
+    | _ => false)
+theorem fwa_redundancy_trigger_truth_table_row_count : fwa_redundancy_trigger_truth_table.length = 32 := by simp [fwa_redundancy_trigger_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_trigger_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fwa_redundancy_trigger_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fwa_redundancy_trigger_truth_table_true_count : booleanTrueCount fwa_redundancy_trigger_truth_table = 25 := by decide
+theorem fwa_redundancy_trigger_truth_table_false_count : booleanFalseCount fwa_redundancy_trigger_truth_table = 7 := by decide
+
+def fwa_redundancy_service_excludes_casual_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [casualPeriod] =>
+        fwa_redundancy_service_excludes_casual casualPeriod
+    | _ => false)
+theorem fwa_redundancy_service_excludes_casual_truth_table_row_count : fwa_redundancy_service_excludes_casual_truth_table.length = 2 := by simp [fwa_redundancy_service_excludes_casual_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_service_excludes_casual_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_redundancy_service_excludes_casual_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_redundancy_service_excludes_casual_truth_table_true_count : booleanTrueCount fwa_redundancy_service_excludes_casual_truth_table = 1 := by decide
+theorem fwa_redundancy_service_excludes_casual_truth_table_false_count : booleanFalseCount fwa_redundancy_service_excludes_casual_truth_table = 1 := by decide
+
+def fwa_redundancy_variation_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [entitled, obtainsAcceptable, cannotPay] =>
+        fwa_redundancy_variation_scope entitled obtainsAcceptable cannotPay
+    | _ => false)
+theorem fwa_redundancy_variation_scope_truth_table_row_count : fwa_redundancy_variation_scope_truth_table.length = 8 := by simp [fwa_redundancy_variation_scope_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_variation_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_redundancy_variation_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_redundancy_variation_scope_truth_table_true_count : booleanTrueCount fwa_redundancy_variation_scope_truth_table = 3 := by decide
+theorem fwa_redundancy_variation_scope_truth_table_false_count : booleanFalseCount fwa_redundancy_variation_scope_truth_table = 5 := by decide
+
+def fwa_redundancy_variation_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [applied, commissionDetermined] =>
+        fwa_redundancy_variation_application applied commissionDetermined
+    | _ => false)
+theorem fwa_redundancy_variation_application_truth_table_row_count : fwa_redundancy_variation_application_truth_table.length = 4 := by simp [fwa_redundancy_variation_application_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_variation_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_redundancy_variation_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_redundancy_variation_application_truth_table_true_count : booleanTrueCount fwa_redundancy_variation_application_truth_table = 1 := by decide
+theorem fwa_redundancy_variation_application_truth_table_false_count : booleanFalseCount fwa_redundancy_variation_application_truth_table = 3 := by decide
+
+def fwa_redundancy_variation_effect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationEffective] =>
+        fwa_redundancy_variation_effect determinationEffective
+    | _ => false)
+theorem fwa_redundancy_variation_effect_truth_table_row_count : fwa_redundancy_variation_effect_truth_table.length = 2 := by simp [fwa_redundancy_variation_effect_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_variation_effect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_redundancy_variation_effect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_redundancy_variation_effect_truth_table_true_count : booleanTrueCount fwa_redundancy_variation_effect_truth_table = 1 := by decide
+theorem fwa_redundancy_variation_effect_truth_table_false_count : booleanFalseCount fwa_redundancy_variation_effect_truth_table = 1 := by decide
+
+def fwa_redundancy_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [underTwelveMonths, smallBusiness] =>
+        fwa_redundancy_excluded underTwelveMonths smallBusiness
+    | _ => false)
+theorem fwa_redundancy_excluded_truth_table_row_count : fwa_redundancy_excluded_truth_table.length = 4 := by simp [fwa_redundancy_excluded_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_redundancy_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_redundancy_excluded_truth_table_true_count : booleanTrueCount fwa_redundancy_excluded_truth_table = 3 := by decide
+theorem fwa_redundancy_excluded_truth_table_false_count : booleanFalseCount fwa_redundancy_excluded_truth_table = 1 := by decide
+
+def fwa_redundancy_award_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [awardTermApplies] =>
+        fwa_redundancy_award_exclusion awardTermApplies
+    | _ => false)
+theorem fwa_redundancy_award_exclusion_truth_table_row_count : fwa_redundancy_award_exclusion_truth_table.length = 2 := by simp [fwa_redundancy_award_exclusion_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_award_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_redundancy_award_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_redundancy_award_exclusion_truth_table_true_count : booleanTrueCount fwa_redundancy_award_exclusion_truth_table = 1 := by decide
+theorem fwa_redundancy_award_exclusion_truth_table_false_count : booleanFalseCount fwa_redundancy_award_exclusion_truth_table = 1 := by decide
+
+def fwa_redundancy_incorporation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [awardInOperation, awardTerm, agreementIncorporates, employeeCovered] =>
+        fwa_redundancy_incorporation awardInOperation awardTerm agreementIncorporates employeeCovered
+    | _ => false)
+theorem fwa_redundancy_incorporation_truth_table_row_count : fwa_redundancy_incorporation_truth_table.length = 16 := by simp [fwa_redundancy_incorporation_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_incorporation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_redundancy_incorporation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_redundancy_incorporation_truth_table_true_count : booleanTrueCount fwa_redundancy_incorporation_truth_table = 1 := by decide
+theorem fwa_redundancy_incorporation_truth_table_false_count : booleanFalseCount fwa_redundancy_incorporation_truth_table = 15 := by decide
+
+def fwa_small_business_insolvency_override_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [excludedBecauseSmall, insolvency, notOnlyVoluntary, reducedByTerminations, withinSixMonthsInsolvency, withinPractitionerWindow, continuousPractitionerChain, dueToInsolvency] =>
+        fwa_small_business_insolvency_override excludedBecauseSmall insolvency notOnlyVoluntary reducedByTerminations withinSixMonthsInsolvency withinPractitionerWindow continuousPractitionerChain dueToInsolvency
+    | _ => false)
+theorem fwa_small_business_insolvency_override_truth_table_row_count : fwa_small_business_insolvency_override_truth_table.length = 256 := by simp [fwa_small_business_insolvency_override_truth_table, booleanAssignments_length]
+theorem fwa_small_business_insolvency_override_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem fwa_small_business_insolvency_override_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem fwa_small_business_insolvency_override_truth_table_true_count : booleanTrueCount fwa_small_business_insolvency_override_truth_table = 15 := by decide
+theorem fwa_small_business_insolvency_override_truth_table_false_count : booleanFalseCount fwa_small_business_insolvency_override_truth_table = 241 := by decide
+
+def fwa_partnership_insolvent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [partnership, allPartnersInsolvent] =>
+        fwa_partnership_insolvent partnership allPartnersInsolvent
+    | _ => false)
+theorem fwa_partnership_insolvent_truth_table_row_count : fwa_partnership_insolvent_truth_table.length = 4 := by simp [fwa_partnership_insolvent_truth_table, booleanAssignments_length]
+theorem fwa_partnership_insolvent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_partnership_insolvent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_partnership_insolvent_truth_table_true_count : booleanTrueCount fwa_partnership_insolvent_truth_table = 1 := by decide
+theorem fwa_partnership_insolvent_truth_table_false_count : booleanFalseCount fwa_partnership_insolvent_truth_table = 3 := by decide
+
+def fwa_redundancy_nonrecognition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [transfer, nonassociated, secondElectsNotRecognise] =>
+        fwa_redundancy_nonrecognition transfer nonassociated secondElectsNotRecognise
+    | _ => false)
+theorem fwa_redundancy_nonrecognition_truth_table_row_count : fwa_redundancy_nonrecognition_truth_table.length = 8 := by simp [fwa_redundancy_nonrecognition_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_nonrecognition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_redundancy_nonrecognition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_redundancy_nonrecognition_truth_table_true_count : booleanTrueCount fwa_redundancy_nonrecognition_truth_table = 1 := by decide
+theorem fwa_redundancy_nonrecognition_truth_table_false_count : booleanFalseCount fwa_redundancy_nonrecognition_truth_table = 7 := by decide
+
+def fwa_redundancy_transfer_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section22Applies] =>
+        fwa_redundancy_transfer_bar section22Applies
+    | _ => false)
+theorem fwa_redundancy_transfer_bar_truth_table_row_count : fwa_redundancy_transfer_bar_truth_table.length = 2 := by simp [fwa_redundancy_transfer_bar_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_transfer_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_redundancy_transfer_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_redundancy_transfer_bar_truth_table_true_count : booleanTrueCount fwa_redundancy_transfer_bar_truth_table = 1 := by decide
+theorem fwa_redundancy_transfer_bar_truth_table_false_count : booleanFalseCount fwa_redundancy_transfer_bar_truth_table = 1 := by decide
+
+def fwa_redundancy_offer_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [rejected, substantiallySimilar, noLessFavourable, recognises, wouldTransfer] =>
+        fwa_redundancy_offer_bar rejected substantiallySimilar noLessFavourable recognises wouldTransfer
+    | _ => false)
+theorem fwa_redundancy_offer_bar_truth_table_row_count : fwa_redundancy_offer_bar_truth_table.length = 32 := by simp [fwa_redundancy_offer_bar_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_offer_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fwa_redundancy_offer_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fwa_redundancy_offer_bar_truth_table_true_count : booleanTrueCount fwa_redundancy_offer_bar_truth_table = 1 := by decide
+theorem fwa_redundancy_offer_bar_truth_table_false_count : booleanFalseCount fwa_redundancy_offer_bar_truth_table = 31 := by decide
+
+def fwa_redundancy_unfair_order_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [offerBar, unfairFound, orderMade] =>
+        fwa_redundancy_unfair_order offerBar unfairFound orderMade
+    | _ => false)
+theorem fwa_redundancy_unfair_order_truth_table_row_count : fwa_redundancy_unfair_order_truth_table.length = 8 := by simp [fwa_redundancy_unfair_order_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_unfair_order_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fwa_redundancy_unfair_order_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fwa_redundancy_unfair_order_truth_table_true_count : booleanTrueCount fwa_redundancy_unfair_order_truth_table = 1 := by decide
+theorem fwa_redundancy_unfair_order_truth_table_false_count : booleanFalseCount fwa_redundancy_unfair_order_truth_table = 7 := by decide
+
+def fwa_termination_division_excluded_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [specifiedPeriodOrTaskOrSeason, seriousMisconduct, casual, qualifyingTraining, prescribed] =>
+        fwa_termination_division_excluded specifiedPeriodOrTaskOrSeason seriousMisconduct casual qualifyingTraining prescribed
+    | _ => false)
+theorem fwa_termination_division_excluded_truth_table_row_count : fwa_termination_division_excluded_truth_table.length = 32 := by simp [fwa_termination_division_excluded_truth_table, booleanAssignments_length]
+theorem fwa_termination_division_excluded_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fwa_termination_division_excluded_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fwa_termination_division_excluded_truth_table_true_count : booleanTrueCount fwa_termination_division_excluded_truth_table = 31 := by decide
+theorem fwa_termination_division_excluded_truth_table_false_count : booleanFalseCount fwa_termination_division_excluded_truth_table = 1 := by decide
+
+def fwa_termination_fixed_term_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedPeriodOrTaskOrSeason, substantialAvoidance] =>
+        fwa_termination_fixed_term_exception specifiedPeriodOrTaskOrSeason substantialAvoidance
+    | _ => false)
+theorem fwa_termination_fixed_term_exception_truth_table_row_count : fwa_termination_fixed_term_exception_truth_table.length = 4 := by simp [fwa_termination_fixed_term_exception_truth_table, booleanAssignments_length]
+theorem fwa_termination_fixed_term_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fwa_termination_fixed_term_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fwa_termination_fixed_term_exception_truth_table_true_count : booleanTrueCount fwa_termination_fixed_term_exception_truth_table = 1 := by decide
+theorem fwa_termination_fixed_term_exception_truth_table_false_count : booleanFalseCount fwa_termination_fixed_term_exception_truth_table = 3 := by decide
+
+def fwa_notice_subdivision_excluded_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [dailyConstruction, dailySlaughter, weeklyMeatSeasonal, prescribed] =>
+        fwa_notice_subdivision_excluded dailyConstruction dailySlaughter weeklyMeatSeasonal prescribed
+    | _ => false)
+theorem fwa_notice_subdivision_excluded_truth_table_row_count : fwa_notice_subdivision_excluded_truth_table.length = 16 := by simp [fwa_notice_subdivision_excluded_truth_table, booleanAssignments_length]
+theorem fwa_notice_subdivision_excluded_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fwa_notice_subdivision_excluded_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fwa_notice_subdivision_excluded_truth_table_true_count : booleanTrueCount fwa_notice_subdivision_excluded_truth_table = 15 := by decide
+theorem fwa_notice_subdivision_excluded_truth_table_false_count : booleanFalseCount fwa_notice_subdivision_excluded_truth_table = 1 := by decide
+
+def fwa_redundancy_subdivision_excluded_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [apprentice, awardScheme, agreementIncorporated, awardCovered, prescribed] =>
+        fwa_redundancy_subdivision_excluded apprentice awardScheme agreementIncorporated awardCovered prescribed
+    | _ => false)
+theorem fwa_redundancy_subdivision_excluded_truth_table_row_count : fwa_redundancy_subdivision_excluded_truth_table.length = 32 := by simp [fwa_redundancy_subdivision_excluded_truth_table, booleanAssignments_length]
+theorem fwa_redundancy_subdivision_excluded_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fwa_redundancy_subdivision_excluded_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fwa_redundancy_subdivision_excluded_truth_table_true_count : booleanTrueCount fwa_redundancy_subdivision_excluded_truth_table = 29 := by decide
+theorem fwa_redundancy_subdivision_excluded_truth_table_false_count : booleanFalseCount fwa_redundancy_subdivision_excluded_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

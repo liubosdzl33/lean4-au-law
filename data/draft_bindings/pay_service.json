@@ -1,0 +1,693 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-16-1.json",
+      "reviewed_rule": "fwa_base_pay_component",
+      "variables": [
+        "ordinary",
+        "inc",
+        "load",
+        "allow",
+        "pen",
+        "other"
+      ],
+      "candidate_bindings": {
+        "is_ordinary_hours_of_work": {
+          "var": "ordinary"
+        },
+        "is_not_incentive_based_payment": {
+          "not": {
+            "var": "inc"
+          }
+        },
+        "is_not_loading": {
+          "not": {
+            "var": "load"
+          }
+        },
+        "is_not_monetary_allowance": {
+          "not": {
+            "var": "allow"
+          }
+        },
+        "is_not_overtime_or_penalty_rate": {
+          "not": {
+            "var": "pen"
+          }
+        },
+        "is_not_other_separately_identifiable_amount": {
+          "not": {
+            "var": "other"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "ordinary": {
+          "var": "ordinary"
+        },
+        "inc": {
+          "var": "inc"
+        },
+        "load": {
+          "var": "load"
+        },
+        "allow": {
+          "var": "allow"
+        },
+        "pen": {
+          "var": "pen"
+        },
+        "other": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Each payable item has exactly one supplied component classification.",
+      "domain": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "ordinary"
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "var": "inc"
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "var": "load"
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "var": "allow"
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "var": "pen"
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "var": "other"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-18-1.json",
+      "reviewed_rule": "fwa_full_pay_component",
+      "variables": [
+        "ordinary",
+        "inc",
+        "load",
+        "allow",
+        "pen",
+        "other"
+      ],
+      "candidate_bindings": {
+        "incentive_based_payments": {
+          "var": "inc"
+        },
+        "loadings": {
+          "var": "load"
+        },
+        "monetary_allowances": {
+          "var": "allow"
+        },
+        "overtime_or_penalty_rates": {
+          "var": "pen"
+        },
+        "other_separately_identifiable_amounts": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "ordinary": {
+          "var": "ordinary"
+        },
+        "inc": {
+          "var": "inc"
+        },
+        "load": {
+          "var": "load"
+        },
+        "allow": {
+          "var": "allow"
+        },
+        "pen": {
+          "var": "pen"
+        },
+        "other": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Each payable item has exactly one supplied classification. The full rate includes ordinary pay as well as the listed amounts.",
+      "domain": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "ordinary"
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "var": "inc"
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "var": "load"
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "var": "allow"
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "var": "pen"
+              },
+              {
+                "not": {
+                  "var": "other"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              },
+              {
+                "not": {
+                  "var": "inc"
+                }
+              },
+              {
+                "not": {
+                  "var": "load"
+                }
+              },
+              {
+                "not": {
+                  "var": "allow"
+                }
+              },
+              {
+                "not": {
+                  "var": "pen"
+                }
+              },
+              {
+                "var": "other"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-21-1.json",
+      "reviewed_rule": "fwa_pieceworker_award",
+      "variables": [
+        "national",
+        "awardApplies",
+        "awardDescribes",
+        "agreementApplies",
+        "agreementDescribes",
+        "free",
+        "prescribedClass"
+      ],
+      "candidate_bindings": {
+        "is_national_system_employee": {
+          "var": "national"
+        },
+        "modern_award_applies": {
+          "var": "awardApplies"
+        },
+        "defined_as_pieceworker_in_award": {
+          "var": "awardDescribes"
+        },
+        "enterprise_agreement_applies": {
+          "var": "agreementApplies"
+        },
+        "defined_as_pieceworker_in_agreement": {
+          "var": "agreementDescribes"
+        },
+        "award_agreement_free_employee": {
+          "var": "free"
+        },
+        "class_prescribed_as_pieceworker": {
+          "var": "prescribedClass"
+        }
+      },
+      "reviewed_bindings": {
+        "national": {
+          "var": "national"
+        },
+        "awardApplies": {
+          "var": "awardApplies"
+        },
+        "awardDescribes": {
+          "var": "awardDescribes"
+        }
+      },
+      "assumptions": "Compare the award route only. Other candidate routes are disabled in the domain.",
+      "domain": {
+        "and": [
+          {
+            "not": {
+              "var": "agreementApplies"
+            }
+          },
+          {
+            "not": {
+              "var": "free"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-22-2.json",
+      "reviewed_rule": "fwa_service_general_excluded",
+      "variables": [
+        "unauthorised",
+        "unpaid",
+        "community",
+        "standAct",
+        "standAgreement",
+        "standContract",
+        "prescribedLeave",
+        "otherPrescribed"
+      ],
+      "candidate_bindings": {
+        "unauthorised_absence": {
+          "var": "unauthorised"
+        },
+        "unpaid_leave_or_unpaid_authorised_absence": {
+          "var": "unpaid"
+        },
+        "not_division8_community_service_leave": {
+          "not": {
+            "var": "community"
+          }
+        },
+        "not_stand_down_under_enterprise_agreement": {
+          "not": {
+            "var": "standAgreement"
+          }
+        },
+        "not_stand_down_under_contract_of_employment": {
+          "not": {
+            "var": "standContract"
+          }
+        },
+        "not_prescribed_by_regulations": {
+          "not": {
+            "var": "prescribedLeave"
+          }
+        },
+        "not_other_prescribed_period": {
+          "not": {
+            "var": "otherPrescribed"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "unauthorised": {
+          "var": "unauthorised"
+        },
+        "unpaid": {
+          "var": "unpaid"
+        },
+        "community": {
+          "var": "community"
+        },
+        "prescribedLeave": {
+          "var": "prescribedLeave"
+        },
+        "otherPrescribed": {
+          "var": "otherPrescribed"
+        },
+        "standDown": {
+          "or": [
+            {
+              "var": "standAct"
+            },
+            {
+              "var": "standAgreement"
+            },
+            {
+              "var": "standContract"
+            }
+          ]
+        }
+      },
+      "assumptions": "Stand-down under Part 3-5 is an additional statutory route absent from the draft. The other prescribed period is an independent exclusion."
+    },
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-23-2.json",
+      "reviewed_rule": "fwa_small_business_count_employee",
+      "variables": [
+        "employed",
+        "casual",
+        "regularCasual"
+      ],
+      "candidate_bindings": {
+        "employee_employed_by_employer": {
+          "var": "employed"
+        },
+        "casual_employee": {
+          "var": "casual"
+        },
+        "regular_casual_employee": {
+          "var": "regularCasual"
+        }
+      },
+      "reviewed_bindings": {
+        "employed": {
+          "var": "employed"
+        },
+        "casual": {
+          "var": "casual"
+        },
+        "regularCasual": {
+          "var": "regularCasual"
+        }
+      },
+      "assumptions": "Regular casuals are casual employees. Compare the count decision for one employee at the relevant time.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "regularCasual"
+            }
+          },
+          {
+            "var": "casual"
+          }
+        ]
+      }
+    }
+  ]
+}

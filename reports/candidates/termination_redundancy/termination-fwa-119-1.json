@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:53:01.989568+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "119",
+  "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay",
+  "extractor_version": 5,
+  "provision_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+  "focus": "1",
+  "focus_span": {
+    "start": 49,
+    "end": 557,
+    "sha256": "feb40ac4505c3723e2749c96f0cf641ac46171af73ac03b101c200bfb61e6614"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does termination trigger redundancy pay before exclusions?",
+  "usage": {
+    "elapsed_ms": 2040.53,
+    "prompt_sha256": "8b06d1ac60347a3776ce5ec8b638e2880ac2410e3ca75ede3a0380c65e906dd6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 419,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 131,
+    "load_duration_ns": 138642233
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2040.53,
+        "prompt_sha256": "8b06d1ac60347a3776ce5ec8b638e2880ac2410e3ca75ede3a0380c65e906dd6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 419,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 131,
+        "load_duration_ns": 138642233
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "redundancy_pay_eligible",
+    "meaning": "true means the employee is entitled to redundancy pay",
+    "inputs": [
+      "termination_at_employer_initiative",
+      "not_ordinary_turnover",
+      "termination_due_to_insolvency"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "termination_at_employer_initiative",
+          "value": true
+        },
+        {
+          "input": "not_ordinary_turnover",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "termination_due_to_insolvency",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "exclusions_not_modelled",
+      "amount_of_pay_not_modelled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "termination_at_employer_initiative"
+          },
+          {
+            "var": "not_ordinary_turnover"
+          }
+        ]
+      },
+      {
+        "var": "termination_due_to_insolvency"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 162,
+    "sha256": "bf3eb05b1562d702f790b9076a15bcaae92601e18146769e8daba6c61166c44c"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

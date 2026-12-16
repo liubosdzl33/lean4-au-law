@@ -1,0 +1,175 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:48:10.163010+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "22",
+  "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service",
+  "extractor_version": 5,
+  "provision_sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475",
+  "focus": "2",
+  "focus_span": {
+    "start": 336,
+    "end": 897,
+    "sha256": "d4c3a38d23a96924c951e1ec9eb4efa403504f08f10b003ee98b184dfafa7ab2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a period not count as service under subsection (2)?",
+  "usage": {
+    "elapsed_ms": 4793.62,
+    "prompt_sha256": "f0dccea29ccaa83f42a35b4ffc1714f3afc612f40266157368134b0915571bb5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 432,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 389,
+    "load_duration_ns": 141489745
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4793.62,
+        "prompt_sha256": "f0dccea29ccaa83f42a35b4ffc1714f3afc612f40266157368134b0915571bb5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 389,
+        "load_duration_ns": 141489745
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "period_not_count_as_service",
+    "meaning": "true means the period is excluded from service under subsection (2) of section 22",
+    "inputs": [
+      "unauthorised_absence",
+      "unpaid_leave_or_unpaid_authorised_absence",
+      "not_division8_community_service_leave",
+      "not_stand_down_under_enterprise_agreement",
+      "not_stand_down_under_contract_of_employment",
+      "not_prescribed_by_regulations",
+      "not_other_prescribed_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "unauthorised_absence",
+          "value": true
+        },
+        {
+          "input": "not_division8_community_service_leave",
+          "value": true
+        },
+        {
+          "input": "not_stand_down_under_enterprise_agreement",
+          "value": true
+        },
+        {
+          "input": "not_stand_down_under_contract_of_employment",
+          "value": true
+        },
+        {
+          "input": "not_prescribed_by_regulations",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "unpaid_leave_or_unpaid_authorised_absence",
+          "value": true
+        },
+        {
+          "input": "not_division8_community_service_leave",
+          "value": true
+        },
+        {
+          "input": "not_stand_down_under_enterprise_agreement",
+          "value": true
+        },
+        {
+          "input": "not_stand_down_under_contract_of_employment",
+          "value": true
+        },
+        {
+          "input": "not_prescribed_by_regulations",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "not_other_prescribed_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the interaction between different types of leave and absence",
+      "does not model the specific regulatory prescriptions",
+      "does not model the exact conditions of enterprise agreements and contracts"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "unauthorised_absence"
+          },
+          {
+            "var": "not_division8_community_service_leave"
+          },
+          {
+            "var": "not_stand_down_under_enterprise_agreement"
+          },
+          {
+            "var": "not_stand_down_under_contract_of_employment"
+          },
+          {
+            "var": "not_prescribed_by_regulations"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "unpaid_leave_or_unpaid_authorised_absence"
+          },
+          {
+            "var": "not_division8_community_service_leave"
+          },
+          {
+            "var": "not_stand_down_under_enterprise_agreement"
+          },
+          {
+            "var": "not_stand_down_under_contract_of_employment"
+          },
+          {
+            "var": "not_prescribed_by_regulations"
+          }
+        ]
+      },
+      {
+        "var": "not_other_prescribed_period"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 336,
+    "end": 386,
+    "sha256": "c92afa22ea09c42cb3918e56a4a88157accf5b63cf71e9f4d79426decde1a19a"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 67,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

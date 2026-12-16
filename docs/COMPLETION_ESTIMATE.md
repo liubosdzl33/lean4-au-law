@@ -1,5 +1,10 @@
 # Completion estimate and long-run operation
 
+The [Fair Work pay, service and termination increment](FAIR_WORK_PAY_AND_TERMINATION.md)
+adds 68 rules across 13 sections. The ledger has 2,105 records across 530
+title-section pairs. The pinned-source heading audit matches 531 headings,
+with 21,070 unmatched. National coverage remains incomplete.
+
 
 The [interpretation-time increment](INTERPRETATION_TIME.md) adds four rules
 and distinguishes historical Fair Work deadlines from current rules.
@@ -7,10 +12,10 @@ Fair Work sections 15A and 15AA–15AD add 20 rules across five sections.
 See [employment classification](FAIR_WORK_EMPLOYMENT.md).
 
 The latest section 2 increment links 46 of 131 indexed ACL terms to 48 rules and adds one typed model.
-The ledger now has 2,037 records across 517 title-section pairs. See
+The preceding snapshot had 2,037 records across 517 title-section pairs. See
 [the definition review](ACL_DEFINITIONS.md). National coverage remains incomplete.
 
-**Snapshot:** 16 December 2026. The ledger covers 2,037
+**Previous snapshot:** 16 December 2026. The ledger covered 2,037
 Commonwealth rule records across 517 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 The [ten-source benchmark](BENCHMARK.md) now includes measured Luna CLI

@@ -1,0 +1,240 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "22",
+  "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+  "provision_sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "22": {
+      "start": 0,
+      "end": 5857,
+      "sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475"
+    },
+    "22(1)": {
+      "start": 62,
+      "end": 335,
+      "sha256": "69afce0cd9547ac4c5e3e879970e85a02e5c20110452dbf81661efc980e85678"
+    },
+    "22(2)": {
+      "start": 336,
+      "end": 896,
+      "sha256": "3a05f95dc66fefa998e6dd5ab17652edbef4a42d1a34c8dff27a2bc7ded84441"
+    },
+    "22(3)": {
+      "start": 897,
+      "end": 1100,
+      "sha256": "1e5b6a4486eee096d4e43299c5e67e783e61bdd4bd7dd740e251c544efb16b88"
+    },
+    "22(3A)": {
+      "start": 1101,
+      "end": 1440,
+      "sha256": "0e657cb5fe956d0a4c36bc874b727d34ff766068595c81ff03936b824b4d50e0"
+    },
+    "22(4)": {
+      "start": 1441,
+      "end": 2353,
+      "sha256": "fade6c1e621348246896c037e6d23f7153848d1b320f4bed1f99088b7d523bdd"
+    },
+    "22(4A)": {
+      "start": 2354,
+      "end": 2658,
+      "sha256": "63c2ee6ea7c8f9c309fff6e4cf48a1b53d0d3cc89dc657d9ca269c2a889c9a69"
+    },
+    "22(5)": {
+      "start": 2659,
+      "end": 3691,
+      "sha256": "3e8a6c90ea238dd3d60b29262cdd5a023b845ce6b0bd7965a26d9ed633503eff"
+    },
+    "22(6)": {
+      "start": 3692,
+      "end": 4686,
+      "sha256": "3ad0d0a8e525cbbc313ff3cfa95f9e4a2906ecb32b18a697d7878f0efd855ebe"
+    },
+    "22(7)": {
+      "start": 4687,
+      "end": 5639,
+      "sha256": "b70b4c3a82d68a18a13f1a72b54cf59f06e7c83434b54c5899dd2218f1b209f9"
+    },
+    "22(8)": {
+      "start": 5640,
+      "end": 5857,
+      "sha256": "be58ae3d9e5906e13e86ce917fc799d0f03111275aca0981fec6c8886a5f4982"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_service_general_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "unauthorised",
+        "unpaid",
+        "community",
+        "standDown",
+        "prescribedLeave",
+        "otherPrescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unauthorised"
+          },
+          {
+            "and": [
+              {
+                "var": "unpaid"
+              },
+              {
+                "not": {
+                  "or": [
+                    {
+                      "var": "community"
+                    },
+                    {
+                      "var": "standDown"
+                    },
+                    {
+                      "var": "prescribedLeave"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "var": "otherPrescribed"
+          }
+        ]
+      },
+      "review_note": "General exclusions include unauthorised absence, non-excepted unpaid absence and other prescribed periods.",
+      "passage_ids": [
+        "22(2)"
+      ]
+    },
+    {
+      "id": "fwa_service_special_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "unauthorised",
+        "prescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unauthorised"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "review_note": "For the specified divisions and subdivision, only unauthorised or prescribed periods are excluded.",
+      "passage_ids": [
+        "22(4)"
+      ]
+    },
+    {
+      "id": "fwa_service_transfer_associated",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "withinThreeMonths",
+        "associated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinThreeMonths"
+          },
+          {
+            "var": "associated"
+          }
+        ]
+      },
+      "review_note": "Associated entities at commencement of second employment and employment within three months establish this route.",
+      "passage_ids": [
+        "22(7)"
+      ]
+    },
+    {
+      "id": "fwa_service_transfer_nonassociated",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "transferringEmployee",
+        "transferOfBusiness",
+        "notAssociated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferringEmployee"
+          },
+          {
+            "var": "transferOfBusiness"
+          },
+          {
+            "var": "notAssociated"
+          }
+        ]
+      },
+      "review_note": "The non-associated route requires a transferring employee in relation to a transfer of business.",
+      "passage_ids": [
+        "22(7)"
+      ]
+    },
+    {
+      "id": "fwa_service_no_double_count",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "transfer",
+        "priorBenefit",
+        "sameKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "priorBenefit"
+          },
+          {
+            "var": "sameKind"
+          }
+        ]
+      },
+      "review_note": "Prior benefit for the same kind of entitlement prevents counting the same service again.",
+      "passage_ids": [
+        "22(6)"
+      ]
+    },
+    {
+      "id": "fwa_service_gap_continuity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "transfer",
+        "gap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "gap"
+          }
+        ]
+      },
+      "review_note": "On transfer the intervening gap does not break continuity and is not counted in length.",
+      "passage_ids": [
+        "22(5)"
+      ]
+    }
+  ]
+}

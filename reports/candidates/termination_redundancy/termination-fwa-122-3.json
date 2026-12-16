@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:53:22.364627+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "122",
+  "provision_key": "v3:c93590ebf325f85b13f2e30ce16e0522fdee9a9189c626a6a44625cbc8d6e908",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay",
+  "extractor_version": 5,
+  "provision_sha256": "f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174",
+  "focus": "3",
+  "focus_span": {
+    "start": 1137,
+    "end": 1861,
+    "sha256": "69a8b8f6cebfc027c88fb1c1a0bf9b054846a50ab09e1ae391964a61a5e65e84"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does rejection of an offer bar redundancy pay?",
+  "usage": {
+    "elapsed_ms": 3016.71,
+    "prompt_sha256": "48b982e7b63c01cacef84c2d4ce5b02d265eef07f21e3f20bf145732ec766294",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 464,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 253,
+    "load_duration_ns": 273835121
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3016.71,
+        "prompt_sha256": "48b982e7b63c01cacef84c2d4ce5b02d265eef07f21e3f20bf145732ec766294",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 464,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 253,
+        "load_duration_ns": 273835121
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rejection_bars_redundancy_pay",
+    "meaning": "true means the employee is not entitled to redundancy pay because they rejected an offer of employment that met the conditions",
+    "inputs": [
+      "offer_made_by_second_employer",
+      "terms_substantially_similar",
+      "terms_no_less_favourable",
+      "recognises_service_first_employer",
+      "transfer_would_have_occurred"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offer_made_by_second_employer",
+          "value": true
+        },
+        {
+          "input": "terms_substantially_similar",
+          "value": true
+        },
+        {
+          "input": "terms_no_less_favourable",
+          "value": true
+        },
+        {
+          "input": "recognises_service_first_employer",
+          "value": true
+        },
+        {
+          "input": "transfer_would_have_occurred",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the employee's intent to reject",
+      "does not model the timing of the offer relative to termination",
+      "does not model the legal status of the second employer"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "offer_made_by_second_employer"
+      },
+      {
+        "var": "terms_substantially_similar"
+      },
+      {
+        "var": "terms_no_less_favourable"
+      },
+      {
+        "var": "recognises_service_first_employer"
+      },
+      {
+        "var": "transfer_would_have_occurred"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1137,
+    "end": 1303,
+    "sha256": "e7f3679fbd08ac52dc6e708d12fb393fa1094f858fbcbe79eab50a6039f1a7fa"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

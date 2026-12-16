@@ -1,0 +1,152 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/termination_redundancy/termination-fwa-119-1.json",
+      "reviewed_rule": "fwa_redundancy_trigger",
+      "variables": [
+        "initiative",
+        "jobGone",
+        "ordinaryTurnover",
+        "insolvencyOrBankruptcy"
+      ],
+      "candidate_bindings": {
+        "termination_at_employer_initiative": {
+          "var": "initiative"
+        },
+        "not_ordinary_turnover": {
+          "not": {
+            "var": "ordinaryTurnover"
+          }
+        },
+        "termination_due_to_insolvency": {
+          "var": "insolvencyOrBankruptcy"
+        }
+      },
+      "reviewed_bindings": {
+        "employerInitiative": {
+          "var": "initiative"
+        },
+        "jobNoLongerRequired": {
+          "var": "jobGone"
+        },
+        "ordinaryTurnover": {
+          "var": "ordinaryTurnover"
+        },
+        "insolvency": {
+          "var": "insolvencyOrBankruptcy"
+        },
+        "bankruptcy": false
+      },
+      "assumptions": "The draft insolvency input is interpreted as insolvency or bankruptcy. The draft omits the job-no-longer-required condition."
+    },
+    {
+      "candidate": "reports/candidates/termination_redundancy/termination-fwa-121-1.json",
+      "reviewed_rule": "fwa_redundancy_excluded",
+      "variables": [
+        "under12",
+        "small"
+      ],
+      "candidate_bindings": {
+        "service_less_than_12_months": {
+          "var": "under12"
+        },
+        "small_business_employer": {
+          "var": "small"
+        }
+      },
+      "reviewed_bindings": {
+        "underTwelveMonths": {
+          "var": "under12"
+        },
+        "smallBusiness": {
+          "var": "small"
+        }
+      },
+      "assumptions": "Assess both findings at the earlier statutory time, before the subsection (4) override."
+    },
+    {
+      "candidate": "reports/candidates/termination_redundancy/termination-fwa-122-3.json",
+      "reviewed_rule": "fwa_redundancy_offer_bar",
+      "variables": [
+        "offered",
+        "rejected",
+        "similar",
+        "noLess",
+        "recognises",
+        "transfer"
+      ],
+      "candidate_bindings": {
+        "offer_made_by_second_employer": {
+          "var": "offered"
+        },
+        "terms_substantially_similar": {
+          "var": "similar"
+        },
+        "terms_no_less_favourable": {
+          "var": "noLess"
+        },
+        "recognises_service_first_employer": {
+          "var": "recognises"
+        },
+        "transfer_would_have_occurred": {
+          "var": "transfer"
+        }
+      },
+      "reviewed_bindings": {
+        "rejected": {
+          "var": "rejected"
+        },
+        "substantiallySimilar": {
+          "var": "similar"
+        },
+        "noLessFavourable": {
+          "var": "noLess"
+        },
+        "recognises": {
+          "var": "recognises"
+        },
+        "wouldTransfer": {
+          "var": "transfer"
+        }
+      },
+      "assumptions": "The reviewed rejection requires an offer by the second employer. The draft has an offer input but no rejection input.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "rejected"
+            }
+          },
+          {
+            "var": "offered"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/termination_redundancy/termination-fwa-123-2.json",
+      "reviewed_rule": "fwa_termination_fixed_term_exception",
+      "variables": [
+        "specified",
+        "avoidance"
+      ],
+      "candidate_bindings": {
+        "substantial_reason_to_avoid_division": {
+          "var": "avoidance"
+        }
+      },
+      "reviewed_bindings": {
+        "specifiedPeriodOrTaskOrSeason": {
+          "var": "specified"
+        },
+        "substantialAvoidance": {
+          "var": "avoidance"
+        }
+      },
+      "assumptions": "Compare the exception within the specified-period, task or season category.",
+      "domain": {
+        "var": "specified"
+      }
+    }
+  ]
+}

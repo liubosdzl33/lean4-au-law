@@ -1,0 +1,156 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:48:02.032261+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "21",
+  "provision_key": "v3:cdb8f19389d83273383ad9f4728c664c395f9a390a8279160645ddedab7ea89f",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 21 Meaning of pieceworker",
+  "extractor_version": 5,
+  "provision_sha256": "ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b",
+  "focus": "1",
+  "focus_span": {
+    "start": 26,
+    "end": 895,
+    "sha256": "8909cd58b9d41260853db9b6a7934a64e7f6a61257d4d31a3a7c41faf3f6d789"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a person a pieceworker under subsection (1)?",
+  "usage": {
+    "elapsed_ms": 3087.14,
+    "prompt_sha256": "35460e6648979288eaf0778db344fa3996d1712d7168902b39e60726b2dc52e6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 484,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 264,
+    "load_duration_ns": 134096461
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3087.14,
+        "prompt_sha256": "35460e6648979288eaf0778db344fa3996d1712d7168902b39e60726b2dc52e6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 484,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 264,
+        "load_duration_ns": 134096461
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_pieceworker",
+    "meaning": "true means the person is classified as a pieceworker under subsection (1) of section 21.",
+    "inputs": [
+      "is_national_system_employee",
+      "modern_award_applies",
+      "defined_as_pieceworker_in_award",
+      "enterprise_agreement_applies",
+      "defined_as_pieceworker_in_agreement",
+      "award_agreement_free_employee",
+      "class_prescribed_as_pieceworker"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_national_system_employee",
+          "value": true
+        },
+        {
+          "input": "modern_award_applies",
+          "value": true
+        },
+        {
+          "input": "defined_as_pieceworker_in_award",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_national_system_employee",
+          "value": true
+        },
+        {
+          "input": "enterprise_agreement_applies",
+          "value": true
+        },
+        {
+          "input": "defined_as_pieceworker_in_agreement",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "award_agreement_free_employee",
+          "value": true
+        },
+        {
+          "input": "class_prescribed_as_pieceworker",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the note in L5 about FWC approval is not modeled as it relates to conditions outside the direct definition of pieceworker under subsection (1)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "is_national_system_employee"
+          },
+          {
+            "var": "modern_award_applies"
+          },
+          {
+            "var": "defined_as_pieceworker_in_award"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "is_national_system_employee"
+          },
+          {
+            "var": "enterprise_agreement_applies"
+          },
+          {
+            "var": "defined_as_pieceworker_in_agreement"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "award_agreement_free_employee"
+          },
+          {
+            "var": "class_prescribed_as_pieceworker"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 26,
+    "end": 47,
+    "sha256": "99694be94b53ff894031841c2e503459f47057c6c16b20657b54890a9b51087a"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 53,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

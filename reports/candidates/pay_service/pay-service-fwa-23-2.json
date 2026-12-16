@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:48:17.048594+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "23",
+  "provision_key": "v3:7457080b299cd503a41703447ed9a236fd6782e6607a281e49777c9b0ce26933",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer",
+  "extractor_version": 5,
+  "provision_sha256": "d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf",
+  "focus": "2",
+  "focus_span": {
+    "start": 181,
+    "end": 516,
+    "sha256": "e9d9da578caf143ca6c7fd63863c57481e184552176ee169950d6f8b63d254fe"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an employee counted for the small business employer test?",
+  "usage": {
+    "elapsed_ms": 1983.43,
+    "prompt_sha256": "c8df54849ae2c3f67d743096df2cfcdd7c1498b6d10208c2f53e3a60a45c5ae9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 132836535
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1983.43,
+        "prompt_sha256": "c8df54849ae2c3f67d743096df2cfcdd7c1498b6d10208c2f53e3a60a45c5ae9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 132836535
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "small_business_employer_test_employee_count",
+    "meaning": "true means the employee is counted for the small business employer test",
+    "inputs": [
+      "employee_employed_by_employer",
+      "casual_employee",
+      "regular_casual_employee"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employee_employed_by_employer",
+          "value": true
+        },
+        {
+          "input": "casual_employee",
+          "value": false
+        },
+        {
+          "input": "regular_casual_employee",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the definition of 'employer' or 'employee'",
+      "does not model the definition of 'regular casual employee'",
+      "does not model the definition of 'particular time'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employee_employed_by_employer"
+      },
+      {
+        "not": {
+          "var": "casual_employee"
+        }
+      },
+      {
+        "var": "regular_casual_employee"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 392,
+    "end": 515,
+    "sha256": "62ee2d5138e6e2439996d8cccc86b65a6f72f99dbad60ee09fbc0d8af9b34c3d"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,126 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:47:37.796067+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "16",
+  "provision_key": "v3:09bea3d7d085964a8182205669946779fa58b449994b36185b655f20f44be45a",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay",
+  "extractor_version": 5,
+  "provision_sha256": "ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9",
+  "focus": "1",
+  "focus_span": {
+    "start": 47,
+    "end": 474,
+    "sha256": "a04a4027ddbb85fad641d705da7a3c07764121cacb28aa1bb5ee8e916bb8eb69"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a payable component included in the general base rate of pay?",
+  "usage": {
+    "elapsed_ms": 3291.89,
+    "prompt_sha256": "f75cab56dc0ea2b3b8c5efdb94d9e1753715b90a660165ff4d8e334ba0bfdd08",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 388,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 248,
+    "load_duration_ns": 134552038
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3291.89,
+        "prompt_sha256": "f75cab56dc0ea2b3b8c5efdb94d9e1753715b90a660165ff4d8e334ba0bfdd08",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 388,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 248,
+        "load_duration_ns": 134552038
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_payable_component_included_in_base_rate",
+    "meaning": "true means the payable component is part of the base rate of pay as defined.",
+    "inputs": [
+      "is_ordinary_hours_of_work",
+      "is_not_incentive_based_payment",
+      "is_not_loading",
+      "is_not_monetary_allowance",
+      "is_not_overtime_or_penalty_rate",
+      "is_not_other_separately_identifiable_amount"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_ordinary_hours_of_work",
+          "value": true
+        },
+        {
+          "input": "is_not_incentive_based_payment",
+          "value": true
+        },
+        {
+          "input": "is_not_loading",
+          "value": true
+        },
+        {
+          "input": "is_not_monetary_allowance",
+          "value": true
+        },
+        {
+          "input": "is_not_overtime_or_penalty_rate",
+          "value": true
+        },
+        {
+          "input": "is_not_other_separately_identifiable_amount",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The definition does not model the specific calculation of ordinary hours of work.",
+      "It does not model the determination of what constitutes an incentive-based payment, loading, monetary allowance, overtime or penalty rate, or other separately identifiable amount."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_ordinary_hours_of_work"
+      },
+      {
+        "var": "is_not_incentive_based_payment"
+      },
+      {
+        "var": "is_not_loading"
+      },
+      {
+        "var": "is_not_monetary_allowance"
+      },
+      {
+        "var": "is_not_overtime_or_penalty_rate"
+      },
+      {
+        "var": "is_not_other_separately_identifiable_amount"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 47,
+    "end": 223,
+    "sha256": "9c9ea06e56c1187bae68705a0b4c2cf8d26075fe2f06559149f6f7e139782e3f"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

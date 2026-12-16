@@ -1,0 +1,203 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "117",
+  "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+  "provision_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "117": {
+      "start": 0,
+      "end": 2098,
+      "sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103"
+    },
+    "117(1)": {
+      "start": 98,
+      "end": 742,
+      "sha256": "a6522929a051131e8fb9c5b1eae1da4b28d379d4ea031790405df74947c19f77"
+    },
+    "117(2)": {
+      "start": 743,
+      "end": 1364,
+      "sha256": "a3bb7dd68abae380fc57155e230fee55f47e676c6d60442cc415b8e26d695143"
+    },
+    "117(3)": {
+      "start": 1365,
+      "end": 1949,
+      "sha256": "11427fbbd4863e13563729cb6b5c65f99b50d55295c902c6382cab8405effdb4"
+    },
+    "117(4)": {
+      "start": 1950,
+      "end": 2098,
+      "sha256": "41dc8d8b651df1de017ef11661321f8d05b7c3904661b80466a89cd56b53778b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_notice_written_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written",
+        "daySpecified",
+        "terminationNotBeforeNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "daySpecified"
+          },
+          {
+            "var": "terminationNotBeforeNotice"
+          }
+        ]
+      },
+      "review_note": "Written notice must specify a termination day no earlier than the day notice is given.",
+      "passage_ids": [
+        "117(1)"
+      ]
+    },
+    {
+      "id": "fwa_notice_or_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sufficientNotice",
+        "sufficientPayment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sufficientNotice"
+          },
+          {
+            "var": "sufficientPayment"
+          }
+        ]
+      },
+      "review_note": "The minimum notice period or sufficient full-rate payment in lieu is required in addition to subsection (1).",
+      "passage_ids": [
+        "117(2)"
+      ]
+    },
+    {
+      "id": "fwa_notice_weeks_one",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 1,
+      "unit": "weeks",
+      "review_note": "The first service band requires one week of notice.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_weeks_two",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 2,
+      "unit": "weeks",
+      "review_note": "The second service band requires two weeks of notice.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_weeks_three",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 3,
+      "unit": "weeks",
+      "review_note": "The third service band requires three weeks of notice.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_weeks_four",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "The fourth service band requires four weeks of notice.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_extra_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 45,
+      "unit": "years",
+      "review_note": "The additional week applies when the employee is over 45 and has at least two years of service.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_extra_service",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 2,
+      "unit": "years",
+      "review_note": "The additional week requires at least two years of continuous service.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_extra_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 1,
+      "unit": "weeks",
+      "review_note": "Increase the notice period by one week when both additional conditions hold.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_age_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "over45",
+        "atLeastTwoYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "over45"
+          },
+          {
+            "var": "atLeastTwoYears"
+          }
+        ]
+      },
+      "review_note": "Both age and service conditions are required for the extra week.",
+      "passage_ids": [
+        "117(3)"
+      ]
+    },
+    {
+      "id": "fwa_notice_service_excludes_casual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "casualPeriod"
+      ],
+      "formula": {
+        "var": "casualPeriod"
+      },
+      "review_note": "Periods of employment as a casual are excluded from continuous service for this section.",
+      "passage_ids": [
+        "117(4)"
+      ]
+    }
+  ]
+}

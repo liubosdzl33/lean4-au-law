@@ -1,0 +1,34 @@
+{
+  "updated_at_utc": "2026-12-16T11:53:32.342083+00:00",
+  "jobs_sha256": "466a8c7f0760feea682b91bb12f13d51fdeffcdc1a5f8348d9943bd2bdf39510",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "termination-fwa-117-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 360, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 327, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n",
+      "failure_report": "reports/candidates/termination_redundancy/termination-fwa-117-2.failure.json",
+      "failure_report_sha256": "415088a93c98f2f616fc8c335110434e1b90072ec1ee4dff77f8a1840428faed"
+    },
+    {
+      "name": "termination-fwa-119-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "336d376268089c48ab62f10f75dd48686bd259c2d14593010d287fa86519b46a"
+    },
+    {
+      "name": "termination-fwa-121-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9d566a7f8dcc7f30297995fb03df9a9638fad3f013f9a30523218ad4660db131"
+    },
+    {
+      "name": "termination-fwa-122-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c13c34783a1fbd9064fe8344a24323e14dbcbd2a102b4b2ba98391ddd8c9598d"
+    },
+    {
+      "name": "termination-fwa-123-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4782fdddabfea842d005beb5cdad5fe980b23f6176585ea4a4826d116a511f17"
+    }
+  ]
+}

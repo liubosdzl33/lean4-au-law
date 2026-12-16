@@ -1,0 +1,905 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-16-1.json",
+      "candidate_sha256": "0821b174562d2aea803f9cd0d8b9d751b9896feb33ee7bb813829442811ad5d1",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:09bea3d7d085964a8182205669946779fa58b449994b36185b655f20f44be45a",
+      "reviewed_rule": "fwa_base_pay_component",
+      "reviewed_formula_sha256": "8863ec1c9eef5b1f7cdf3393a2fb0daf5753d1c282dd51b50f018d282aa2bd89",
+      "assumptions": "Each payable item has exactly one supplied component classification.",
+      "assignments": 6,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-18-1.json",
+      "candidate_sha256": "c053db409eed33249662265d75da4f0ed7efb761707c103c5db6586a9562c0a3",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:88377a4d0cf8f54829f37435767ff683d98d9701f95575042c6e21b622d30456",
+      "reviewed_rule": "fwa_full_pay_component",
+      "reviewed_formula_sha256": "e346c800352e79d6a7c0b54d58c1a3f223ae757c66c354009d53389d5c722d1d",
+      "assumptions": "Each payable item has exactly one supplied classification. The full rate includes ordinary pay as well as the listed amounts.",
+      "assignments": 6,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "ordinary": false,
+            "inc": false,
+            "load": false,
+            "allow": false,
+            "pen": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "incentive_based_payments": false,
+            "loadings": false,
+            "monetary_allowances": false,
+            "overtime_or_penalty_rates": false,
+            "other_separately_identifiable_amounts": true
+          },
+          "reviewed_inputs": {
+            "ordinary": false,
+            "inc": false,
+            "load": false,
+            "allow": false,
+            "pen": false,
+            "other": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ordinary": false,
+            "inc": false,
+            "load": false,
+            "allow": false,
+            "pen": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "incentive_based_payments": false,
+            "loadings": false,
+            "monetary_allowances": false,
+            "overtime_or_penalty_rates": true,
+            "other_separately_identifiable_amounts": false
+          },
+          "reviewed_inputs": {
+            "ordinary": false,
+            "inc": false,
+            "load": false,
+            "allow": false,
+            "pen": true,
+            "other": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ordinary": false,
+            "inc": false,
+            "load": false,
+            "allow": true,
+            "pen": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "incentive_based_payments": false,
+            "loadings": false,
+            "monetary_allowances": true,
+            "overtime_or_penalty_rates": false,
+            "other_separately_identifiable_amounts": false
+          },
+          "reviewed_inputs": {
+            "ordinary": false,
+            "inc": false,
+            "load": false,
+            "allow": true,
+            "pen": false,
+            "other": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ordinary": false,
+            "inc": false,
+            "load": true,
+            "allow": false,
+            "pen": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "incentive_based_payments": false,
+            "loadings": true,
+            "monetary_allowances": false,
+            "overtime_or_penalty_rates": false,
+            "other_separately_identifiable_amounts": false
+          },
+          "reviewed_inputs": {
+            "ordinary": false,
+            "inc": false,
+            "load": true,
+            "allow": false,
+            "pen": false,
+            "other": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ordinary": false,
+            "inc": true,
+            "load": false,
+            "allow": false,
+            "pen": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "incentive_based_payments": true,
+            "loadings": false,
+            "monetary_allowances": false,
+            "overtime_or_penalty_rates": false,
+            "other_separately_identifiable_amounts": false
+          },
+          "reviewed_inputs": {
+            "ordinary": false,
+            "inc": true,
+            "load": false,
+            "allow": false,
+            "pen": false,
+            "other": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ordinary": true,
+            "inc": false,
+            "load": false,
+            "allow": false,
+            "pen": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "incentive_based_payments": false,
+            "loadings": false,
+            "monetary_allowances": false,
+            "overtime_or_penalty_rates": false,
+            "other_separately_identifiable_amounts": false
+          },
+          "reviewed_inputs": {
+            "ordinary": true,
+            "inc": false,
+            "load": false,
+            "allow": false,
+            "pen": false,
+            "other": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-21-1.json",
+      "candidate_sha256": "6a5794a2c36cb7e56548b567da202ebc5b8cf1ca0990ec02bfb4c8dbcfd3a8f8",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:cdb8f19389d83273383ad9f4728c664c395f9a390a8279160645ddedab7ea89f",
+      "reviewed_rule": "fwa_pieceworker_award",
+      "reviewed_formula_sha256": "9cefcd380530c371a4db39062481c98780b390b7b5fbda15bf02310a0e9bd768",
+      "assumptions": "Compare the award route only. Other candidate routes are disabled in the domain.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-22-2.json",
+      "candidate_sha256": "31649bb9096009ea8e0a88879e317904e65120dc62ba3ce3a2cd86f44f301ec0",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+      "reviewed_rule": "fwa_service_general_excluded",
+      "reviewed_formula_sha256": "99ba904a2c9c3ab35d7ba53554a0b2d89c9e5b07c2710bb1826d90290ccab720",
+      "assumptions": "Stand-down under Part 3-5 is an additional statutory route absent from the draft. The other prescribed period is an independent exclusion.",
+      "assignments": 256,
+      "differences": 185,
+      "counterexamples": [
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": false,
+            "standContract": false,
+            "prescribedLeave": false,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": false,
+            "standDown": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": false,
+            "standContract": false,
+            "prescribedLeave": false,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": true,
+            "standDown": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": false,
+            "standContract": false,
+            "prescribedLeave": true,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": false,
+            "standDown": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": false,
+            "standContract": false,
+            "prescribedLeave": true,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": true,
+            "standDown": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": false,
+            "standContract": true,
+            "prescribedLeave": false,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": false,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": false,
+            "standDown": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": false,
+            "standContract": true,
+            "prescribedLeave": false,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": false,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": true,
+            "standDown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": false,
+            "standContract": true,
+            "prescribedLeave": true,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": false,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": false,
+            "standDown": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": false,
+            "standContract": true,
+            "prescribedLeave": true,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": false,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": true,
+            "standDown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": true,
+            "standContract": false,
+            "prescribedLeave": false,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": false,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": false,
+            "standDown": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": true,
+            "standContract": false,
+            "prescribedLeave": false,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": false,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": true,
+            "standDown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": true,
+            "standContract": false,
+            "prescribedLeave": true,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": false,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": false,
+            "standDown": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": true,
+            "standContract": false,
+            "prescribedLeave": true,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": false,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": true,
+            "standDown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": true,
+            "standContract": true,
+            "prescribedLeave": false,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": false,
+            "not_stand_down_under_contract_of_employment": false,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": false,
+            "standDown": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": true,
+            "standContract": true,
+            "prescribedLeave": false,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": false,
+            "not_stand_down_under_contract_of_employment": false,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": true,
+            "standDown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": true,
+            "standContract": true,
+            "prescribedLeave": true,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": false,
+            "not_stand_down_under_contract_of_employment": false,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": false,
+            "standDown": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": false,
+            "standAgreement": true,
+            "standContract": true,
+            "prescribedLeave": true,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": false,
+            "not_stand_down_under_contract_of_employment": false,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": true,
+            "standDown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": true,
+            "standAgreement": false,
+            "standContract": false,
+            "prescribedLeave": false,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": false,
+            "standDown": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": true,
+            "standAgreement": false,
+            "standContract": false,
+            "prescribedLeave": false,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": true,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": false,
+            "otherPrescribed": true,
+            "standDown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": true,
+            "standAgreement": false,
+            "standContract": false,
+            "prescribedLeave": true,
+            "otherPrescribed": false
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": true
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": false,
+            "standDown": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "standAct": true,
+            "standAgreement": false,
+            "standContract": false,
+            "prescribedLeave": true,
+            "otherPrescribed": true
+          },
+          "candidate_inputs": {
+            "unauthorised_absence": false,
+            "unpaid_leave_or_unpaid_authorised_absence": false,
+            "not_division8_community_service_leave": true,
+            "not_stand_down_under_enterprise_agreement": true,
+            "not_stand_down_under_contract_of_employment": true,
+            "not_prescribed_by_regulations": false,
+            "not_other_prescribed_period": false
+          },
+          "reviewed_inputs": {
+            "unauthorised": false,
+            "unpaid": false,
+            "community": false,
+            "prescribedLeave": true,
+            "otherPrescribed": true,
+            "standDown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/pay_service/pay-service-fwa-23-2.json",
+      "candidate_sha256": "7b0803f2add888c2036dc6c702cf11e3adbe86810ca10323c2fbfb5d7e3cde37",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:7457080b299cd503a41703447ed9a236fd6782e6607a281e49777c9b0ce26933",
+      "reviewed_rule": "fwa_small_business_count_employee",
+      "reviewed_formula_sha256": "2ca679a367cb689b632d98941ad8e30ca5d27a8052ba79d0cc38bfcd84dff382",
+      "assumptions": "Regular casuals are casual employees. Compare the count decision for one employee at the relevant time.",
+      "assignments": 6,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employed": true,
+            "casual": false,
+            "regularCasual": false
+          },
+          "candidate_inputs": {
+            "employee_employed_by_employer": true,
+            "casual_employee": false,
+            "regular_casual_employee": false
+          },
+          "reviewed_inputs": {
+            "employed": true,
+            "casual": false,
+            "regularCasual": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employed": true,
+            "casual": true,
+            "regularCasual": true
+          },
+          "candidate_inputs": {
+            "employee_employed_by_employer": true,
+            "casual_employee": true,
+            "regular_casual_employee": true
+          },
+          "reviewed_inputs": {
+            "employed": true,
+            "casual": true,
+            "regularCasual": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "99ccb69a16035bacc754c74a5d9370ee1fc679cf55bdd725b70949526f5f814b"
+}

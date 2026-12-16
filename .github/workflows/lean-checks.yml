@@ -1,0 +1,31 @@
+name: Lean and Python checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Audit Lean axioms
+        run: python3 tools/audit_lean_axioms.py
+      - name: Run Python tests
+        run: python3 -m unittest discover -s tests
+      - name: Check recorded draft comparisons
+        run: |
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/pay_service.json --output reports/pay_service_bindings.json --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/termination_redundancy.json --output reports/termination_redundancy_bindings.json --check

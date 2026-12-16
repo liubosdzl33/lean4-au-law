@@ -1,5 +1,13 @@
 # Lean4 AU Law
 
+The primary repository is [liubosdzl33/lean4-au-law](https://github.com/liubosdzl33/lean4-au-law).
+The Web3Jenks copy is retained for a possible later migration.
+
+Fair Work pay, service and termination models are documented in
+[`docs/FAIR_WORK_PAY_AND_TERMINATION.md`](docs/FAIR_WORK_PAY_AND_TERMINATION.md).
+GitHub checks run on pushes and pull requests through
+[`lean-checks.yml`](.github/workflows/lean-checks.yml).
+
 A gradual, source-linked formalization of Australian legislation in Lean 4. The project grows by instrument and
 provision, beginning with Commonwealth Acts and legislative instruments. Current work includes a ten-document
 benchmark cohort, a 25-version resumable proposal inbox, and reviewed semantic pilots. Model output remains a

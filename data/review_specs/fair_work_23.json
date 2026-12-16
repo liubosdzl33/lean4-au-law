@@ -1,0 +1,134 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "23",
+  "provision_key": "v3:7457080b299cd503a41703447ed9a236fd6782e6607a281e49777c9b0ce26933",
+  "provision_sha256": "d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "23": {
+      "start": 0,
+      "end": 1152,
+      "sha256": "d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf"
+    },
+    "23(1)": {
+      "start": 38,
+      "end": 180,
+      "sha256": "9691abe288606549cbc25bac5ea50810915daf079855355df10ff389df2bad21"
+    },
+    "23(2)": {
+      "start": 181,
+      "end": 515,
+      "sha256": "a1c3c31089bb6430e19f5eb6ce7eea94ba09a5269dd6e11dda4d575539a75777"
+    },
+    "23(3)": {
+      "start": 516,
+      "end": 669,
+      "sha256": "9223a6ad83c113d5ddcaaf5a79cfeddf53c073c35e5be6aedce1ee457fb58f3e"
+    },
+    "23(4)": {
+      "start": 670,
+      "end": 1152,
+      "sha256": "ecc4bbe2ae2d3776be8e00997305e5bf84cb5e62c089d95200dbb8178570b685"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_small_business_threshold",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 15,
+      "unit": "employees",
+      "review_note": "A national system employer is small if it employs fewer than 15 employees at the relevant time.",
+      "passage_ids": [
+        "23(1)"
+      ]
+    },
+    {
+      "id": "fwa_small_business_count_employee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employed",
+        "casual",
+        "regularCasual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "casual"
+                }
+              },
+              {
+                "var": "regularCasual"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Count employees at the time, including casuals only if regular casual employees.",
+      "passage_ids": [
+        "23(2)"
+      ]
+    },
+    {
+      "id": "fwa_small_business_group",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "associated"
+      ],
+      "formula": {
+        "var": "associated"
+      },
+      "review_note": "Associated entities are treated as one entity for the count.",
+      "passage_ids": [
+        "23(3)"
+      ]
+    },
+    {
+      "id": "fwa_small_business_dismissal_count",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "employed",
+        "dismissed",
+        "casual",
+        "regularCasual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dismissed"
+          },
+          {
+            "var": "employed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "casual"
+                }
+              },
+              {
+                "var": "regularCasual"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Dismissed or terminated employees are included subject to the casual counting rule.",
+      "passage_ids": [
+        "23(4)"
+      ]
+    }
+  ]
+}

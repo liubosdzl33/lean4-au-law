@@ -1,0 +1,49 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "118",
+  "provision_key": "v3:db93636c730dac5aeb65d6000f60d3b9ac8e2d4188ef9ad3b5978d0303596a3f",
+  "provision_sha256": "6cce44f6b394200f7e21afff280474673fef766fd0d422615b1f0e4b0407c5de",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "118": {
+      "start": 0,
+      "end": 250,
+      "sha256": "6cce44f6b394200f7e21afff280474673fef766fd0d422615b1f0e4b0407c5de"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_employee_notice_term",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "modernAward",
+        "enterpriseAgreement",
+        "specifiesNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "modernAward"
+              },
+              {
+                "var": "enterpriseAgreement"
+              }
+            ]
+          },
+          {
+            "var": "specifiesNotice"
+          }
+        ]
+      },
+      "review_note": "A modern award or enterprise agreement may include a term specifying the employee notice period.",
+      "passage_ids": [
+        "118"
+      ]
+    }
+  ]
+}

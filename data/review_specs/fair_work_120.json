@@ -1,0 +1,102 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "120",
+  "provision_key": "v3:458ac1a49952e419e8b2c09b5e2afbee52c70e1e669f24412acc1afcdc9661b2",
+  "provision_sha256": "b05115da35914eb4258ec6a6d9cc67c22bfae7041dd7ad23bbf058b8c1b29fd6",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "120": {
+      "start": 0,
+      "end": 639,
+      "sha256": "b05115da35914eb4258ec6a6d9cc67c22bfae7041dd7ad23bbf058b8c1b29fd6"
+    },
+    "120(1)": {
+      "start": 74,
+      "end": 320,
+      "sha256": "52c12f620c7c1b285987552ec3f4034a4151da517feb641e0f4de81950a511f4"
+    },
+    "120(2)": {
+      "start": 321,
+      "end": 500,
+      "sha256": "cebd2e139a45011dfcf66f688386e95943789e690f7c3f631da9fcb00039cc62"
+    },
+    "120(3)": {
+      "start": 501,
+      "end": 639,
+      "sha256": "d00d962f1402de0529d9d4ab185522cb8ad18395c817d6385826ace149a6f00d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_redundancy_variation_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "entitled",
+        "obtainsAcceptable",
+        "cannotPay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entitled"
+          },
+          {
+            "or": [
+              {
+                "var": "obtainsAcceptable"
+              },
+              {
+                "var": "cannotPay"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 120 applies to section 119 entitlements where the employer obtains other acceptable employment or cannot pay.",
+      "passage_ids": [
+        "120(1)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_variation_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "applied",
+        "commissionDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applied"
+          },
+          {
+            "var": "commissionDetermined"
+          }
+        ]
+      },
+      "review_note": "The Commission may determine an appropriate reduced amount on employer application, including nil.",
+      "passage_ids": [
+        "120(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_variation_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "determinationEffective"
+      ],
+      "formula": {
+        "var": "determinationEffective"
+      },
+      "review_note": "The specified reduced amount applies where the determination takes effect.",
+      "passage_ids": [
+        "120(3)"
+      ]
+    }
+  ]
+}

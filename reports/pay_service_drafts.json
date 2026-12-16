@@ -1,0 +1,39 @@
+{
+  "updated_at_utc": "2026-12-16T11:48:17.062001+00:00",
+  "jobs_sha256": "893e2b29d1b158adaf76a98183f275977ec6230e408c1f4fa5caebcd78850c6f",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "pay-service-fwa-16-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0821b174562d2aea803f9cd0d8b9d751b9896feb33ee7bb813829442811ad5d1"
+    },
+    {
+      "name": "pay-service-fwa-18-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c053db409eed33249662265d75da4f0ed7efb761707c103c5db6586a9562c0a3"
+    },
+    {
+      "name": "pay-service-fwa-20-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 360, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 327, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/pay_service/pay-service-fwa-20-3.failure.json",
+      "failure_report_sha256": "391db2c2b3acf986abf6d8f0f717ff9051af5126b713944137a7bb6b7058bac7"
+    },
+    {
+      "name": "pay-service-fwa-21-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6a5794a2c36cb7e56548b567da202ebc5b8cf1ca0990ec02bfb4c8dbcfd3a8f8"
+    },
+    {
+      "name": "pay-service-fwa-22-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "31649bb9096009ea8e0a88879e317904e65120dc62ba3ce3a2cd86f44f301ec0"
+    },
+    {
+      "name": "pay-service-fwa-23-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7b0803f2add888c2036dc6c702cf11e3adbe86810ca10323c2fbfb5d7e3cde37"
+    }
+  ]
+}

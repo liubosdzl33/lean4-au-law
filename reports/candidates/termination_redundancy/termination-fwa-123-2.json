@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:53:32.326373+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "123",
+  "provision_key": "v3:9af00fac7c78bce1c8a30dd0d8abd0cad46553cc9829206c2da214a596b877f6",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division",
+  "extractor_version": 5,
+  "provision_sha256": "bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f",
+  "focus": "2",
+  "focus_span": {
+    "start": 679,
+    "end": 953,
+    "sha256": "ed0c45d9f4d21bb719648f9a88ce8b760de1146dd3b9740dec6095b0c2cdda05"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection (2) disapply the specified-term exclusion?",
+  "usage": {
+    "elapsed_ms": 1173.23,
+    "prompt_sha256": "a686d71b9b5b44868a12f0648a6e76abfd12379a6d3ad93d4194a33a46396e22",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 355,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 93,
+    "load_duration_ns": 137219052
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1173.23,
+        "prompt_sha256": "a686d71b9b5b44868a12f0648a6e76abfd12379a6d3ad93d4194a33a46396e22",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 355,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 93,
+        "load_duration_ns": 137219052
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "disapply_specified_term_exclusion",
+    "meaning": "true means the specified-term exclusion does not apply",
+    "inputs": [
+      "substantial_reason_to_avoid_division"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "substantial_reason_to_avoid_division",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the absence of other relevant provisions",
+      "the presence of other exclusions not modeled"
+    ]
+  },
+  "formula": {
+    "var": "substantial_reason_to_avoid_division"
+  },
+  "evidence_span": {
+    "start": 679,
+    "end": 888,
+    "sha256": "b00166e46667d08138c0ba0c3af1b114503c760bc1ea212dc7edef00dd026545"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

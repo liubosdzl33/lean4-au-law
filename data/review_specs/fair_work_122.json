@@ -1,0 +1,142 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "122",
+  "provision_key": "v3:c93590ebf325f85b13f2e30ce16e0522fdee9a9189c626a6a44625cbc8d6e908",
+  "provision_sha256": "f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "122": {
+      "start": 0,
+      "end": 2217,
+      "sha256": "f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174"
+    },
+    "122(1)": {
+      "start": 205,
+      "end": 614,
+      "sha256": "764f3b31d6fdd64f378961770010e3bef6745467fdac6b5fab38562eceb527e6"
+    },
+    "122(2)": {
+      "start": 615,
+      "end": 1136,
+      "sha256": "9df344ba040ac757b547bb91d9deeb0a7e70a0c15b7fb81da18fe132a0e40910"
+    },
+    "122(3)": {
+      "start": 1137,
+      "end": 1860,
+      "sha256": "9ebf1784c9abcbb213c905a0ca864766456848de4700f9f0c83979452f3ffc6f"
+    },
+    "122(4)": {
+      "start": 1861,
+      "end": 2217,
+      "sha256": "04f04dc225a157b49c8a9cf4f128d30a616d2f70be9886651ded88b06e65333a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_redundancy_nonrecognition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "transfer",
+        "nonassociated",
+        "secondElectsNotRecognise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "nonassociated"
+          },
+          {
+            "var": "secondElectsNotRecognise"
+          }
+        ]
+      },
+      "review_note": "The second employer may decline recognition for this subdivision on a non-associated transfer.",
+      "passage_ids": [
+        "122(1)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_transfer_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section22Applies"
+      ],
+      "formula": {
+        "var": "section22Applies"
+      },
+      "review_note": "Where section 22(5) applies for this subdivision, the first termination has no section 119 entitlement.",
+      "passage_ids": [
+        "122(2)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_offer_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "rejected",
+        "substantiallySimilar",
+        "noLessFavourable",
+        "recognises",
+        "wouldTransfer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rejected"
+          },
+          {
+            "var": "substantiallySimilar"
+          },
+          {
+            "var": "noLessFavourable"
+          },
+          {
+            "var": "recognises"
+          },
+          {
+            "var": "wouldTransfer"
+          }
+        ]
+      },
+      "review_note": "Rejection bars the entitlement only for a qualifying offer that would have resulted in a transfer.",
+      "passage_ids": [
+        "122(3)"
+      ]
+    },
+    {
+      "id": "fwa_redundancy_unfair_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "offerBar",
+        "unfairFound",
+        "orderMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offerBar"
+          },
+          {
+            "var": "unfairFound"
+          },
+          {
+            "var": "orderMade"
+          }
+        ]
+      },
+      "review_note": "The Commission may order payment if the refusal exclusion operates unfairly, capped at the amount otherwise payable.",
+      "passage_ids": [
+        "122(4)"
+      ]
+    }
+  ]
+}

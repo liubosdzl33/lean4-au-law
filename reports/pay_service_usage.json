@@ -1,0 +1,166 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/pay_service_drafts.json",
+      "sha256": "18e37e2187bfa09dc021d06c556a46b139db600ed928f6458a9511bc4898a928",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "pay-service-fwa-16-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3291.89,
+                "prompt_sha256": "f75cab56dc0ea2b3b8c5efdb94d9e1753715b90a660165ff4d8e334ba0bfdd08",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 388,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 248,
+                "load_duration_ns": 134552038
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "pay-service-fwa-18-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2431.2,
+                "prompt_sha256": "1bf10e7da4bd7e3839616260f0d7c44553e4e8d4f538f5c916f53c7fd4e39243",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 377,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 210,
+                "load_duration_ns": 134941498
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "pay-service-fwa-20-3",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2075.24,
+                "prompt_sha256": "bb8eb9ecbd35d435457b5e93e5011c4b28825cf947447749f8d48c053bfc38ee",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 401,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 193,
+                "load_duration_ns": 130771523
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2458.55,
+                "prompt_sha256": "8142f2506bd0c6c417cde9479d4a45b5ee4396e140aced6b848c30419efebe80",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 587,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 193,
+                "load_duration_ns": 133000028
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1932.14,
+                "prompt_sha256": "8142f2506bd0c6c417cde9479d4a45b5ee4396e140aced6b848c30419efebe80",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 587,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 193,
+                "load_duration_ns": 127585337
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "pay-service-fwa-21-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3087.14,
+                "prompt_sha256": "35460e6648979288eaf0778db344fa3996d1712d7168902b39e60726b2dc52e6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 484,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 264,
+                "load_duration_ns": 134096461
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "pay-service-fwa-22-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4793.62,
+                "prompt_sha256": "f0dccea29ccaa83f42a35b4ffc1714f3afc612f40266157368134b0915571bb5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 432,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 389,
+                "load_duration_ns": 141489745
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "pay-service-fwa-23-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1983.43,
+                "prompt_sha256": "c8df54849ae2c3f67d743096df2cfcdd7c1498b6d10208c2f53e3a60a45c5ae9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 354,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 183,
+                "load_duration_ns": 132836535
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 8,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 3610,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 1873,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 22053.21,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

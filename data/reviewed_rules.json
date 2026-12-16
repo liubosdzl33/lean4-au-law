@@ -79732,6 +79732,1790 @@
       "excerpt_sha256": "94c7eee6d95478f0658ad95bc3b1e4d9326d5119dc57fdce50f84c24adb6f19c",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 4 — Miscellaneous / section 40A Application of the Acts Interpretation Act 1901 / subsection (2)"
+    },
+    {
+      "id": "fwa_base_pay_component",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the general rate, count ordinary-hours pay excluding the listed separately identifiable amounts.",
+      "boolean_inputs": [
+        "ordinary",
+        "inc",
+        "load",
+        "allow",
+        "pen",
+        "other"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "inc"
+                },
+                {
+                  "var": "load"
+                },
+                {
+                  "var": "allow"
+                },
+                {
+                  "var": "pen"
+                },
+                {
+                  "var": "other"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "16",
+      "provision_key": "v3:09bea3d7d085964a8182205669946779fa58b449994b36185b655f20f44be45a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (1)"
+    },
+    {
+      "id": "fwa_base_piece_award",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES base rate.",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "awardApplies",
+        "awardSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "awardApplies"
+          },
+          {
+            "var": "awardSpecifies"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "16",
+      "provision_key": "v3:09bea3d7d085964a8182205669946779fa58b449994b36185b655f20f44be45a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (2)"
+    },
+    {
+      "id": "fwa_base_piece_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES base rate.",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "agreementApplies",
+        "agreementSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "agreementApplies"
+          },
+          {
+            "var": "agreementSpecifies"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "16",
+      "provision_key": "v3:09bea3d7d085964a8182205669946779fa58b449994b36185b655f20f44be45a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (2)"
+    },
+    {
+      "id": "fwa_base_piece_free",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES base rate.",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "freeEmployee",
+        "regulationsSpecify"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "freeEmployee"
+          },
+          {
+            "var": "regulationsSpecify"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "16",
+      "provision_key": "v3:09bea3d7d085964a8182205669946779fa58b449994b36185b655f20f44be45a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (2)"
+    },
+    {
+      "id": "fwa_base_piece_section206",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For section 206, apply the prescribed rate to a pieceworker if regulations specify or determine it.",
+      "boolean_inputs": [
+        "piece",
+        "regulationsSpecify"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "regulationsSpecify"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "16",
+      "provision_key": "v3:09bea3d7d085964a8182205669946779fa58b449994b36185b655f20f44be45a",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca234219f8c438a213a1d39fba4b65f1056c312a07398ba9524156faaabd63c9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 16 Meaning of base rate of pay / subsection (3)"
+    },
+    {
+      "id": "fwa_full_pay_component",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The full rate includes the listed components of the payable rate.",
+      "boolean_inputs": [
+        "ordinary",
+        "inc",
+        "load",
+        "allow",
+        "pen",
+        "other"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinary"
+          },
+          {
+            "var": "inc"
+          },
+          {
+            "var": "load"
+          },
+          {
+            "var": "allow"
+          },
+          {
+            "var": "pen"
+          },
+          {
+            "var": "other"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "18",
+      "provision_key": "v3:88377a4d0cf8f54829f37435767ff683d98d9701f95575042c6e21b622d30456",
+      "extractor_version": 5,
+      "excerpt_sha256": "3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay / subsection (1)"
+    },
+    {
+      "id": "fwa_full_piece_award",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "awardApplies",
+        "awardSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "awardApplies"
+          },
+          {
+            "var": "awardSpecifies"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "18",
+      "provision_key": "v3:88377a4d0cf8f54829f37435767ff683d98d9701f95575042c6e21b622d30456",
+      "extractor_version": 5,
+      "excerpt_sha256": "3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay / subsection (2)"
+    },
+    {
+      "id": "fwa_full_piece_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "agreementApplies",
+        "agreementSpecifies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "agreementApplies"
+          },
+          {
+            "var": "agreementSpecifies"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "18",
+      "provision_key": "v3:88377a4d0cf8f54829f37435767ff683d98d9701f95575042c6e21b622d30456",
+      "extractor_version": 5,
+      "excerpt_sha256": "3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay / subsection (2)"
+    },
+    {
+      "id": "fwa_full_piece_free",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified instrument route requires a national system pieceworker and an applicable instrument specifying the NES full rate.",
+      "boolean_inputs": [
+        "piece",
+        "national",
+        "freeEmployee",
+        "regulationsSpecify"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "piece"
+          },
+          {
+            "var": "national"
+          },
+          {
+            "var": "freeEmployee"
+          },
+          {
+            "var": "regulationsSpecify"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "18",
+      "provision_key": "v3:88377a4d0cf8f54829f37435767ff683d98d9701f95575042c6e21b622d30456",
+      "extractor_version": 5,
+      "excerpt_sha256": "3960bd2f00b0a092982a64e36574b7cb6ca4339ea3f2e71f529d8fc58bff12e9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 18 Meaning of full rate of pay / subsection (2)"
+    },
+    {
+      "id": "fwa_hours_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreed hours are the general rule for award/agreement free employees, subject to subsection (3).",
+      "boolean_inputs": [
+        "free",
+        "agreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "free"
+          },
+          {
+            "var": "agreement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "20",
+      "provision_key": "v3:a5d5f7196fc5a2e476359eb551c8e813782aba6d741c98bd5565e7345ec08fb2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (1)"
+    },
+    {
+      "id": "fwa_hours_no_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) applies when there is no agreement about ordinary hours.",
+      "boolean_inputs": [
+        "free",
+        "agreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "free"
+          },
+          {
+            "not": {
+              "var": "agreement"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "20",
+      "provision_key": "v3:a5d5f7196fc5a2e476359eb551c8e813782aba6d741c98bd5565e7345ec08fb2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (2)"
+    },
+    {
+      "id": "fwa_hours_lower_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a non-full-time employee with agreed hours below usual hours, use the lesser of 38 and usual hours.",
+      "boolean_inputs": [
+        "free",
+        "fullTime",
+        "agreement",
+        "agreedBelowUsual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "free"
+          },
+          {
+            "not": {
+              "var": "fullTime"
+            }
+          },
+          {
+            "var": "agreement"
+          },
+          {
+            "var": "agreedBelowUsual"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "20",
+      "provision_key": "v3:a5d5f7196fc5a2e476359eb551c8e813782aba6d741c98bd5565e7345ec08fb2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (3)"
+    },
+    {
+      "id": "fwa_hours_week_cap",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsections (2) and (3) use 38 hours as the full-time default or ceiling.",
+      "unit": "hours_per_week",
+      "value": 38,
+      "source_key": "fair-work-act-2009",
+      "provision": "20",
+      "provision_key": "v3:a5d5f7196fc5a2e476359eb551c8e813782aba6d741c98bd5565e7345ec08fb2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (2)"
+    },
+    {
+      "id": "fwa_hours_prescribed_usual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may supply usual hours for a non-full-time award/agreement free employee without usual hours.",
+      "boolean_inputs": [
+        "free",
+        "fullTime",
+        "noUsual",
+        "prescribed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "free"
+          },
+          {
+            "not": {
+              "var": "fullTime"
+            }
+          },
+          {
+            "var": "noUsual"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "20",
+      "provision_key": "v3:a5d5f7196fc5a2e476359eb551c8e813782aba6d741c98bd5565e7345ec08fb2",
+      "extractor_version": 5,
+      "excerpt_sha256": "7bb3681c08b6321b4b7e3879c4d7a6e4c1f28e9c067d271ac043a3e66818c302",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 20 Meaning of ordinary hours of work for award/agreement free employees / subsection (4)"
+    },
+    {
+      "id": "fwa_pieceworker_award",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An applicable award must define or describe the national system employee as a pieceworker.",
+      "boolean_inputs": [
+        "national",
+        "awardApplies",
+        "awardDescribes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "national"
+          },
+          {
+            "var": "awardApplies"
+          },
+          {
+            "var": "awardDescribes"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "21",
+      "provision_key": "v3:cdb8f19389d83273383ad9f4728c664c395f9a390a8279160645ddedab7ea89f",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 21 Meaning of pieceworker / subsection (1)"
+    },
+    {
+      "id": "fwa_pieceworker_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An applicable enterprise agreement must define or describe the national system employee as a pieceworker.",
+      "boolean_inputs": [
+        "national",
+        "agreementApplies",
+        "agreementDescribes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "national"
+          },
+          {
+            "var": "agreementApplies"
+          },
+          {
+            "var": "agreementDescribes"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "21",
+      "provision_key": "v3:cdb8f19389d83273383ad9f4728c664c395f9a390a8279160645ddedab7ea89f",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 21 Meaning of pieceworker / subsection (1)"
+    },
+    {
+      "id": "fwa_pieceworker_free",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Award/agreement free employees qualify by membership of a prescribed class.",
+      "boolean_inputs": [
+        "free",
+        "prescribedClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "free"
+          },
+          {
+            "var": "prescribedClass"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "21",
+      "provision_key": "v3:cdb8f19389d83273383ad9f4728c664c395f9a390a8279160645ddedab7ea89f",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef1dcd53d2cf675afce1c8eb32ed7b0d02345df25bf5c48cf53e3b547ff1697b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 21 Meaning of pieceworker / subsection (1)"
+    },
+    {
+      "id": "fwa_service_general_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "General exclusions include unauthorised absence, non-excepted unpaid absence and other prescribed periods.",
+      "boolean_inputs": [
+        "unauthorised",
+        "unpaid",
+        "community",
+        "standDown",
+        "prescribedLeave",
+        "otherPrescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unauthorised"
+          },
+          {
+            "and": [
+              {
+                "var": "unpaid"
+              },
+              {
+                "not": {
+                  "or": [
+                    {
+                      "var": "community"
+                    },
+                    {
+                      "var": "standDown"
+                    },
+                    {
+                      "var": "prescribedLeave"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "var": "otherPrescribed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "22",
+      "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+      "extractor_version": 5,
+      "excerpt_sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (2)"
+    },
+    {
+      "id": "fwa_service_special_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified divisions and subdivision, only unauthorised or prescribed periods are excluded.",
+      "boolean_inputs": [
+        "unauthorised",
+        "prescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unauthorised"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "22",
+      "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+      "extractor_version": 5,
+      "excerpt_sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (4)"
+    },
+    {
+      "id": "fwa_service_transfer_associated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Associated entities at commencement of second employment and employment within three months establish this route.",
+      "boolean_inputs": [
+        "withinThreeMonths",
+        "associated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinThreeMonths"
+          },
+          {
+            "var": "associated"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "22",
+      "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+      "extractor_version": 5,
+      "excerpt_sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (7)"
+    },
+    {
+      "id": "fwa_service_transfer_nonassociated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The non-associated route requires a transferring employee in relation to a transfer of business.",
+      "boolean_inputs": [
+        "transferringEmployee",
+        "transferOfBusiness",
+        "notAssociated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferringEmployee"
+          },
+          {
+            "var": "transferOfBusiness"
+          },
+          {
+            "var": "notAssociated"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "22",
+      "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+      "extractor_version": 5,
+      "excerpt_sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (7)"
+    },
+    {
+      "id": "fwa_service_no_double_count",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prior benefit for the same kind of entitlement prevents counting the same service again.",
+      "boolean_inputs": [
+        "transfer",
+        "priorBenefit",
+        "sameKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "priorBenefit"
+          },
+          {
+            "var": "sameKind"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "22",
+      "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+      "extractor_version": 5,
+      "excerpt_sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (6)"
+    },
+    {
+      "id": "fwa_service_gap_continuity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On transfer the intervening gap does not break continuity and is not counted in length.",
+      "boolean_inputs": [
+        "transfer",
+        "gap"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "gap"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "22",
+      "provision_key": "v3:69596cc26a4daacbdefb53b18cbfa8df72ee1ed1e06316d113d8538242f24087",
+      "extractor_version": 5,
+      "excerpt_sha256": "54191dde593afb7e80789046f876601968ae8b64c1d7e70c24eb39e861b49475",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 22 Meanings of service and continuous service / subsection (5)"
+    },
+    {
+      "id": "fwa_small_business_threshold",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A national system employer is small if it employs fewer than 15 employees at the relevant time.",
+      "unit": "employees",
+      "value": 15,
+      "source_key": "fair-work-act-2009",
+      "provision": "23",
+      "provision_key": "v3:7457080b299cd503a41703447ed9a236fd6782e6607a281e49777c9b0ce26933",
+      "extractor_version": 5,
+      "excerpt_sha256": "d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer / subsection (1)"
+    },
+    {
+      "id": "fwa_small_business_count_employee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Count employees at the time, including casuals only if regular casual employees.",
+      "boolean_inputs": [
+        "employed",
+        "casual",
+        "regularCasual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "casual"
+                }
+              },
+              {
+                "var": "regularCasual"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "23",
+      "provision_key": "v3:7457080b299cd503a41703447ed9a236fd6782e6607a281e49777c9b0ce26933",
+      "extractor_version": 5,
+      "excerpt_sha256": "d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer / subsection (2)"
+    },
+    {
+      "id": "fwa_small_business_group",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Associated entities are treated as one entity for the count.",
+      "boolean_inputs": [
+        "associated"
+      ],
+      "formula": {
+        "var": "associated"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "23",
+      "provision_key": "v3:7457080b299cd503a41703447ed9a236fd6782e6607a281e49777c9b0ce26933",
+      "extractor_version": 5,
+      "excerpt_sha256": "d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer / subsection (3)"
+    },
+    {
+      "id": "fwa_small_business_dismissal_count",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Dismissed or terminated employees are included subject to the casual counting rule.",
+      "boolean_inputs": [
+        "employed",
+        "dismissed",
+        "casual",
+        "regularCasual"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dismissed"
+          },
+          {
+            "var": "employed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "casual"
+                }
+              },
+              {
+                "var": "regularCasual"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "23",
+      "provision_key": "v3:7457080b299cd503a41703447ed9a236fd6782e6607a281e49777c9b0ce26933",
+      "extractor_version": 5,
+      "excerpt_sha256": "d39fbc5d6ecd686cb5fc01a81c8d885dff7567687e896059c7f70ce7881dc9cf",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 4 — Other definitions / section 23 Meaning of small business employer / subsection (4)"
+    },
+    {
+      "id": "fwa_notice_written_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Written notice must specify a termination day no earlier than the day notice is given.",
+      "boolean_inputs": [
+        "written",
+        "daySpecified",
+        "terminationNotBeforeNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "daySpecified"
+          },
+          {
+            "var": "terminationNotBeforeNotice"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (1)"
+    },
+    {
+      "id": "fwa_notice_or_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The minimum notice period or sufficient full-rate payment in lieu is required in addition to subsection (1).",
+      "boolean_inputs": [
+        "sufficientNotice",
+        "sufficientPayment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sufficientNotice"
+          },
+          {
+            "var": "sufficientPayment"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (2)"
+    },
+    {
+      "id": "fwa_notice_weeks_one",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The first service band requires one week of notice.",
+      "unit": "weeks",
+      "value": 1,
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_weeks_two",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The second service band requires two weeks of notice.",
+      "unit": "weeks",
+      "value": 2,
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_weeks_three",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The third service band requires three weeks of notice.",
+      "unit": "weeks",
+      "value": 3,
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_weeks_four",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The fourth service band requires four weeks of notice.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_extra_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The additional week applies when the employee is over 45 and has at least two years of service.",
+      "unit": "years",
+      "value": 45,
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_extra_service",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The additional week requires at least two years of continuous service.",
+      "unit": "years",
+      "value": 2,
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_extra_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Increase the notice period by one week when both additional conditions hold.",
+      "unit": "weeks",
+      "value": 1,
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_age_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both age and service conditions are required for the extra week.",
+      "boolean_inputs": [
+        "over45",
+        "atLeastTwoYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "over45"
+          },
+          {
+            "var": "atLeastTwoYears"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (3)"
+    },
+    {
+      "id": "fwa_notice_service_excludes_casual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Periods of employment as a casual are excluded from continuous service for this section.",
+      "boolean_inputs": [
+        "casualPeriod"
+      ],
+      "formula": {
+        "var": "casualPeriod"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "117",
+      "provision_key": "v3:7dd0f32eba8b649af7f7c522c36da375ccb5c0dc66cfb998f46b4f78d26af13e",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e0651a889e1a42c9ef74f20963588d75f4238ed640201f79c9d2462e911103",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 117 Requirement for notice of termination or payment in lieu / subsection (4)"
+    },
+    {
+      "id": "fwa_employee_notice_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A modern award or enterprise agreement may include a term specifying the employee notice period.",
+      "boolean_inputs": [
+        "modernAward",
+        "enterpriseAgreement",
+        "specifiesNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "modernAward"
+              },
+              {
+                "var": "enterpriseAgreement"
+              }
+            ]
+          },
+          {
+            "var": "specifiesNotice"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "118",
+      "provision_key": "v3:db93636c730dac5aeb65d6000f60d3b9ac8e2d4188ef9ad3b5978d0303596a3f",
+      "extractor_version": 5,
+      "excerpt_sha256": "6cce44f6b394200f7e21afff280474673fef766fd0d422615b1f0e4b0407c5de",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision A — Notice of termination or payment in lieu of notice / section 118 Modern awards and enterprise agreements may provide for notice of termination by employees"
+    },
+    {
+      "id": "fwa_redundancy_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The job-loss route excludes ordinary and customary turnover; insolvency and bankruptcy are separate routes. Other exclusions remain applicable.",
+      "boolean_inputs": [
+        "employerInitiative",
+        "jobNoLongerRequired",
+        "ordinaryTurnover",
+        "insolvency",
+        "bankruptcy"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "employerInitiative"
+              },
+              {
+                "var": "jobNoLongerRequired"
+              },
+              {
+                "not": {
+                  "var": "ordinaryTurnover"
+                }
+              }
+            ]
+          },
+          {
+            "var": "insolvency"
+          },
+          {
+            "var": "bankruptcy"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (1)"
+    },
+    {
+      "id": "fwa_redundancy_service_excludes_casual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Periods of employment as a casual are excluded from continuous service for section 119.",
+      "boolean_inputs": [
+        "casualPeriod"
+      ],
+      "formula": {
+        "var": "casualPeriod"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (3)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_1",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 4 weeks for service starting at 1 completed years and below 2 years.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_2",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 6 weeks for service starting at 2 completed years and below 3 years.",
+      "unit": "weeks",
+      "value": 6,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_3",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 7 weeks for service starting at 3 completed years and below 4 years.",
+      "unit": "weeks",
+      "value": 7,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_4",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 8 weeks for service starting at 4 completed years and below 5 years.",
+      "unit": "weeks",
+      "value": 8,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_5",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 10 weeks for service starting at 5 completed years and below 6 years.",
+      "unit": "weeks",
+      "value": 10,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_6",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 11 weeks for service starting at 6 completed years and below 7 years.",
+      "unit": "weeks",
+      "value": 11,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_7",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 13 weeks for service starting at 7 completed years and below 8 years.",
+      "unit": "weeks",
+      "value": 13,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_8",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 14 weeks for service starting at 8 completed years and below 9 years.",
+      "unit": "weeks",
+      "value": 14,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_9",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 16 weeks for service starting at 9 completed years and below 10 years.",
+      "unit": "weeks",
+      "value": 16,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_weeks_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The section 119(2) table gives 12 weeks for service starting at 10 completed years or more.",
+      "unit": "weeks",
+      "value": 12,
+      "source_key": "fair-work-act-2009",
+      "provision": "119",
+      "provision_key": "v3:f59df7746e76b8bd061d482b852e871da96f7ca5a6a855539119cf9154f35199",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3883d08433a45082e27ed485ab7eb52822e6a5c71012b95c037ba98445b811",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 119 Redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_variation_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 120 applies to section 119 entitlements where the employer obtains other acceptable employment or cannot pay.",
+      "boolean_inputs": [
+        "entitled",
+        "obtainsAcceptable",
+        "cannotPay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entitled"
+          },
+          {
+            "or": [
+              {
+                "var": "obtainsAcceptable"
+              },
+              {
+                "var": "cannotPay"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "120",
+      "provision_key": "v3:458ac1a49952e419e8b2c09b5e2afbee52c70e1e669f24412acc1afcdc9661b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "b05115da35914eb4258ec6a6d9cc67c22bfae7041dd7ad23bbf058b8c1b29fd6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 120 Variation of redundancy pay for other employment or incapacity to pay / subsection (1)"
+    },
+    {
+      "id": "fwa_redundancy_variation_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commission may determine an appropriate reduced amount on employer application, including nil.",
+      "boolean_inputs": [
+        "applied",
+        "commissionDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applied"
+          },
+          {
+            "var": "commissionDetermined"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "120",
+      "provision_key": "v3:458ac1a49952e419e8b2c09b5e2afbee52c70e1e669f24412acc1afcdc9661b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "b05115da35914eb4258ec6a6d9cc67c22bfae7041dd7ad23bbf058b8c1b29fd6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 120 Variation of redundancy pay for other employment or incapacity to pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_variation_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified reduced amount applies where the determination takes effect.",
+      "boolean_inputs": [
+        "determinationEffective"
+      ],
+      "formula": {
+        "var": "determinationEffective"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "120",
+      "provision_key": "v3:458ac1a49952e419e8b2c09b5e2afbee52c70e1e669f24412acc1afcdc9661b2",
+      "extractor_version": 5,
+      "excerpt_sha256": "b05115da35914eb4258ec6a6d9cc67c22bfae7041dd7ad23bbf058b8c1b29fd6",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 120 Variation of redundancy pay for other employment or incapacity to pay / subsection (3)"
+    },
+    {
+      "id": "fwa_redundancy_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Assess at the earlier of notice and termination, excluding casual periods. Subsection (4) may override.",
+      "boolean_inputs": [
+        "underTwelveMonths",
+        "smallBusiness"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "underTwelveMonths"
+          },
+          {
+            "var": "smallBusiness"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "121",
+      "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (1)"
+    },
+    {
+      "id": "fwa_redundancy_award_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A modern award may specify additional excluded situations. Applicability is supplied.",
+      "boolean_inputs": [
+        "awardTermApplies"
+      ],
+      "formula": {
+        "var": "awardTermApplies"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "121",
+      "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_incorporation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreement may incorporate a qualifying award term for covered employees.",
+      "boolean_inputs": [
+        "awardInOperation",
+        "awardTerm",
+        "agreementIncorporates",
+        "employeeCovered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "awardInOperation"
+          },
+          {
+            "var": "awardTerm"
+          },
+          {
+            "var": "agreementIncorporates"
+          },
+          {
+            "var": "employeeCovered"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "121",
+      "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (3)"
+    },
+    {
+      "id": "fwa_small_business_insolvency_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Despite subsection (1), the specified insolvency and termination conditions restore entitlement. Calendar and practitioner-chain findings are supplied.",
+      "boolean_inputs": [
+        "excludedBecauseSmall",
+        "insolvency",
+        "notOnlyVoluntary",
+        "reducedByTerminations",
+        "withinSixMonthsInsolvency",
+        "withinPractitionerWindow",
+        "continuousPractitionerChain",
+        "dueToInsolvency"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "excludedBecauseSmall"
+          },
+          {
+            "var": "insolvency"
+          },
+          {
+            "var": "notOnlyVoluntary"
+          },
+          {
+            "var": "reducedByTerminations"
+          },
+          {
+            "or": [
+              {
+                "var": "withinSixMonthsInsolvency"
+              },
+              {
+                "var": "withinPractitionerWindow"
+              },
+              {
+                "var": "continuousPractitionerChain"
+              },
+              {
+                "var": "dueToInsolvency"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "121",
+      "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (4)"
+    },
+    {
+      "id": "fwa_partnership_insolvent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsection (4), a partnership is bankrupt or in liquidation only if each partner is so affected.",
+      "boolean_inputs": [
+        "partnership",
+        "allPartnersInsolvent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partnership"
+          },
+          {
+            "var": "allPartnersInsolvent"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "121",
+      "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (7)"
+    },
+    {
+      "id": "fwa_redundancy_min_service_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The general service exclusion applies below 12 months.",
+      "unit": "months",
+      "value": 12,
+      "source_key": "fair-work-act-2009",
+      "provision": "121",
+      "provision_key": "v3:e3d18dd3db1da511d1e51e3c08f041c6fe5533436a8785dc9d1c3b5d7f9de5a2",
+      "extractor_version": 5,
+      "excerpt_sha256": "f983df4ff48d4a99b065cc1d101016a6fe4923b601ff8104a5909af7363bbccc",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 121 Exclusions from obligation to pay redundancy pay / subsection (1)"
+    },
+    {
+      "id": "fwa_redundancy_nonrecognition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The second employer may decline recognition for this subdivision on a non-associated transfer.",
+      "boolean_inputs": [
+        "transfer",
+        "nonassociated",
+        "secondElectsNotRecognise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "nonassociated"
+          },
+          {
+            "var": "secondElectsNotRecognise"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "122",
+      "provision_key": "v3:c93590ebf325f85b13f2e30ce16e0522fdee9a9189c626a6a44625cbc8d6e908",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay / subsection (1)"
+    },
+    {
+      "id": "fwa_redundancy_transfer_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where section 22(5) applies for this subdivision, the first termination has no section 119 entitlement.",
+      "boolean_inputs": [
+        "section22Applies"
+      ],
+      "formula": {
+        "var": "section22Applies"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "122",
+      "provision_key": "v3:c93590ebf325f85b13f2e30ce16e0522fdee9a9189c626a6a44625cbc8d6e908",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay / subsection (2)"
+    },
+    {
+      "id": "fwa_redundancy_offer_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Rejection bars the entitlement only for a qualifying offer that would have resulted in a transfer.",
+      "boolean_inputs": [
+        "rejected",
+        "substantiallySimilar",
+        "noLessFavourable",
+        "recognises",
+        "wouldTransfer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rejected"
+          },
+          {
+            "var": "substantiallySimilar"
+          },
+          {
+            "var": "noLessFavourable"
+          },
+          {
+            "var": "recognises"
+          },
+          {
+            "var": "wouldTransfer"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "122",
+      "provision_key": "v3:c93590ebf325f85b13f2e30ce16e0522fdee9a9189c626a6a44625cbc8d6e908",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay / subsection (3)"
+    },
+    {
+      "id": "fwa_redundancy_unfair_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commission may order payment if the refusal exclusion operates unfairly, capped at the amount otherwise payable.",
+      "boolean_inputs": [
+        "offerBar",
+        "unfairFound",
+        "orderMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offerBar"
+          },
+          {
+            "var": "unfairFound"
+          },
+          {
+            "var": "orderMade"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "122",
+      "provision_key": "v3:c93590ebf325f85b13f2e30ce16e0522fdee9a9189c626a6a44625cbc8d6e908",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5f61c6fe699b41d5a1f207703dcf3d2f0c71e8a2478815259a274d03a418174",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision B — Redundancy pay / section 122 Transfer of employment situations that affect the obligation to pay redundancy pay / subsection (4)"
+    },
+    {
+      "id": "fwa_termination_division_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These categories are excluded, subject to subsection (2) for paragraph (1)(a). Qualifying training excludes apprentices.",
+      "boolean_inputs": [
+        "specifiedPeriodOrTaskOrSeason",
+        "seriousMisconduct",
+        "casual",
+        "qualifyingTraining",
+        "prescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specifiedPeriodOrTaskOrSeason"
+          },
+          {
+            "var": "seriousMisconduct"
+          },
+          {
+            "var": "casual"
+          },
+          {
+            "var": "qualifyingTraining"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "123",
+      "provision_key": "v3:9af00fac7c78bce1c8a30dd0d8abd0cad46553cc9829206c2da214a596b877f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (1)"
+    },
+    {
+      "id": "fwa_termination_fixed_term_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A substantial avoidance reason prevents paragraph (1)(a) from excluding the employee. Other exclusions remain.",
+      "boolean_inputs": [
+        "specifiedPeriodOrTaskOrSeason",
+        "substantialAvoidance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedPeriodOrTaskOrSeason"
+          },
+          {
+            "var": "substantialAvoidance"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "123",
+      "provision_key": "v3:9af00fac7c78bce1c8a30dd0d8abd0cad46553cc9829206c2da214a596b877f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (2)"
+    },
+    {
+      "id": "fwa_notice_subdivision_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These additional categories exclude Subdivision A.",
+      "boolean_inputs": [
+        "dailyConstruction",
+        "dailySlaughter",
+        "weeklyMeatSeasonal",
+        "prescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "dailyConstruction"
+          },
+          {
+            "var": "dailySlaughter"
+          },
+          {
+            "var": "weeklyMeatSeasonal"
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "123",
+      "provision_key": "v3:9af00fac7c78bce1c8a30dd0d8abd0cad46553cc9829206c2da214a596b877f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (3)"
+    },
+    {
+      "id": "fwa_redundancy_subdivision_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These additional categories exclude Subdivision B, including qualifying incorporated industry schemes.",
+      "boolean_inputs": [
+        "apprentice",
+        "awardScheme",
+        "agreementIncorporated",
+        "awardCovered",
+        "prescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "apprentice"
+          },
+          {
+            "var": "awardScheme"
+          },
+          {
+            "and": [
+              {
+                "var": "agreementIncorporated"
+              },
+              {
+                "var": "awardCovered"
+              }
+            ]
+          },
+          {
+            "var": "prescribed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "123",
+      "provision_key": "v3:9af00fac7c78bce1c8a30dd0d8abd0cad46553cc9829206c2da214a596b877f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf50b37a78b337ac5f701fa0cafe0b11da19bbae8d9d0fcb1da87583eb6d041f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 11 — Notice of termination and redundancy pay / Subdivision C — Limits on scope of this Division / section 123 Limits on scope of this Division / subsection (4)"
     }
   ]
 }

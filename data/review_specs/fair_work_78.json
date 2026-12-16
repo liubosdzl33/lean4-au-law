@@ -1,0 +1,158 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "78",
+  "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+  "provision_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "78": {
+      "start": 0,
+      "end": 871,
+      "sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8"
+    },
+    "78(1)": {
+      "start": 64,
+      "end": 379,
+      "sha256": "bcd722c6b7e60064187c6a96ee2d44831c0fe3e8840e96be01d8e07d07f0aec1"
+    },
+    "78(2)": {
+      "start": 380,
+      "end": 494,
+      "sha256": "c7ac8d5104aec91a4bf1886a52721f9c87f5f2e14c7d3cf3587e852f9736255c"
+    },
+    "78(3)": {
+      "start": 495,
+      "end": 747,
+      "sha256": "5b73720544ba59860f73bffd8914c27faaf358db3c84159af7c8c3de0b213168"
+    },
+    "78(4)": {
+      "start": 748,
+      "end": 871,
+      "sha256": "65f08ffa941336dad6d827ec745a64d005dbb6f7dc26012e14bbff3b445a743a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s78_return_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "The specified return day must be at least four weeks after notice is given.",
+      "passage_ids": [
+        "78(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s78_birth_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 6,
+      "unit": "weeks",
+      "review_note": "For birth-related leave taken by the employee who gave birth, the return day cannot precede six weeks after birth.",
+      "passage_ids": [
+        "78(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s78_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "took_unpaid_parental",
+        "no_remaining_care",
+        "not_stillbirth_or_death_in_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "took_unpaid_parental"
+          },
+          {
+            "var": "no_remaining_care"
+          },
+          {
+            "var": "not_stillbirth_or_death_in_window"
+          }
+        ]
+      },
+      "review_note": "The section applies when all care responsibility ceases for a reason other than stillbirth or death within the 24-month window.",
+      "passage_ids": [
+        "78(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s78_return_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "within_scope",
+        "written_notice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "within_scope"
+          },
+          {
+            "var": "written_notice"
+          }
+        ]
+      },
+      "review_note": "The employer may give written notice requiring return on a specified day, subject to subsection 3.",
+      "passage_ids": [
+        "78(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s78_return_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "four_weeks_after_notice",
+        "birth_related_by_person_who_gave_birth",
+        "six_weeks_after_birth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "four_weeks_after_notice"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "birth_related_by_person_who_gave_birth"
+                }
+              },
+              {
+                "var": "six_weeks_after_birth"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The return day must be at least four weeks after notice and, where applicable, at least six weeks after birth.",
+      "passage_ids": [
+        "78(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s78_entitlement_ends",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "valid_return_notice"
+      ],
+      "formula": {
+        "var": "valid_return_notice"
+      },
+      "review_note": "Entitlement ends immediately before the specified return day.",
+      "passage_ids": [
+        "78(4)"
+      ]
+    }
+  ]
+}

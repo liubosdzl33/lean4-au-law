@@ -44,6 +44,8 @@ The next three samples, clause catalogues and source verification repair are
 documented in [`docs/BENCHMARK_ROUND2.md`](docs/BENCHMARK_ROUND2.md).
 The local Boolean drafting, batch checks and Fair Work section 62 model are
 documented in [`docs/BOOLEAN_DRAFT_WORKFLOW.md`](docs/BOOLEAN_DRAFT_WORKFLOW.md).
+Fair Work hospitalisation and keeping-in-touch rules are documented in
+[`docs/FAIR_WORK_HOSPITAL.md`](docs/FAIR_WORK_HOSPITAL.md).
 Fair Work parental-leave extensions are documented in
 [`docs/FAIR_WORK_EXTENSIONS.md`](docs/FAIR_WORK_EXTENSIONS.md).
 Fair Work leave timing and notice are documented in

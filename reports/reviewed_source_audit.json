@@ -1,10 +1,10 @@
 {
-  "created_at_utc": "2026-12-16T07:45:14.059783+00:00",
-  "ledger_sha256": "8ee96e3f071312868af079cf3bf86bace32756d44bf8f82564e0b1d24d11f73c",
+  "created_at_utc": "2026-12-16T07:51:03.790063+00:00",
+  "ledger_sha256": "b6447944c0a4b9e841415ebdead8652cd450acb5eefc24f369a7cc7c474a2195",
   "manifest_sha256": "4161be49fe79f89d829b6931ce1c6d29aaafec426817383a3d156dfc08f025bc",
-  "checked_in_lean_sha256": "c5dbcba4e33ab6d4f5c54863f0b43399b73e335c1f618e018b6d49019ea6afb1",
-  "rule_count": 1382,
-  "title_section_pairs": 349,
+  "checked_in_lean_sha256": "84a50401b3126356af818c33e47f841cb1838807ffd0a530e31b773d18e78748",
+  "rule_count": 1411,
+  "title_section_pairs": 353,
   "sources": [
     {
       "key": "competition-consumer-act-2010",
@@ -79,6 +79,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 31.205,
+  "elapsed_seconds": 31.507,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

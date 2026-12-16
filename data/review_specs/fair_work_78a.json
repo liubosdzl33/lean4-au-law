@@ -1,0 +1,208 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "78A",
+  "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+  "provision_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "78A": {
+      "start": 0,
+      "end": 2953,
+      "sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8"
+    },
+    "78A(1)": {
+      "start": 114,
+      "end": 1083,
+      "sha256": "96df3211a4eaa7778437e4c7258271081a7452f25ecb3ec5746cedab507d97a4"
+    },
+    "78A(2)": {
+      "start": 1084,
+      "end": 1878,
+      "sha256": "6cd491a0cf3c1258cd3bf45555adf84c6d4e0c184c756acb490e93f6713b614b"
+    },
+    "78A(3)": {
+      "start": 1879,
+      "end": 1981,
+      "sha256": "fa72d9296e212c98009358eea079866be139bd34e5e34c5544daa80b654eb89d"
+    },
+    "78A(4)": {
+      "start": 1982,
+      "end": 2301,
+      "sha256": "e67b8a4f01d0843eef54e353e9a9c8f775c7cc3c7bc3fdc8a32335bf75c873cc"
+    },
+    "78A(5)": {
+      "start": 2302,
+      "end": 2453,
+      "sha256": "f807b391af4c0819d6213c81402d2e4ed1e936b5416465accc84906f7e3feafe"
+    },
+    "78A(6)": {
+      "start": 2454,
+      "end": 2706,
+      "sha256": "fc6a07405940e82d31e8b7c65838d6011214ed8247efe2790ecdc70a50f67095"
+    },
+    "78A(7)": {
+      "start": 2707,
+      "end": 2953,
+      "sha256": "dda6f61f1b0c01e75581de62562d06a8465d3c9757b6097179b48bd67dc2e533"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s78a_agreement_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "hospital_after_birth_or_immediate_admission",
+        "notice_under_74",
+        "employer_and_employee_agree"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hospital_after_birth_or_immediate_admission"
+          },
+          {
+            "var": "notice_under_74"
+          },
+          {
+            "var": "employer_and_employee_agree"
+          }
+        ]
+      },
+      "review_note": "The child remains in hospital after birth or is hospitalised immediately after birth, and the employee gave notice under 74. The parties may agree on a period while the child remains in hospital.",
+      "passage_ids": [
+        "78A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s78a_not_on_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "valid_agreement"
+      ],
+      "formula": {
+        "var": "valid_agreement"
+      },
+      "review_note": "During the permitted work period the employee is taken not to be on unpaid parental leave.",
+      "passage_ids": [
+        "78A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s78a_continuity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "valid_agreement"
+      ],
+      "formula": {
+        "var": "valid_agreement"
+      },
+      "review_note": "The permitted work period does not break continuity of the original leave period.",
+      "passage_ids": [
+        "78A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s78a_deemed_end_advice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "valid_agreement"
+      ],
+      "formula": {
+        "var": "valid_agreement"
+      },
+      "review_note": "For 74(4) the employee is taken to have advised the end date extended by the permitted work period.",
+      "passage_ids": [
+        "78A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s78a_start_after_birth",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "starts_after_birth"
+      ],
+      "formula": {
+        "var": "starts_after_birth"
+      },
+      "review_note": "The permitted work period must start after birth.",
+      "passage_ids": [
+        "78A(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s78a_one_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "no_prior_permitted_period"
+      ],
+      "formula": {
+        "var": "no_prior_permitted_period"
+      },
+      "review_note": "Only one permitted work period may be agreed for the child.",
+      "passage_ids": [
+        "78A(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s78a_evidence_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "employer_requires",
+        "evidence_unsatisfactory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_requires"
+          },
+          {
+            "var": "evidence_unsatisfactory"
+          }
+        ]
+      },
+      "review_note": "If required, the employee must give evidence satisfying a reasonable person of hospital qualification, fitness for work or both as required.",
+      "passage_ids": [
+        "78A(6)"
+      ]
+    },
+    {
+      "id": "fair_work_s78a_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "employer_requires_evidence"
+      ],
+      "formula": {
+        "var": "employer_requires_evidence"
+      },
+      "review_note": "The employer may require the evidence under subsection 6 to be a medical certificate.",
+      "passage_ids": [
+        "78A(7)"
+      ]
+    },
+    {
+      "id": "fair_work_s78a_earliest_end",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "end_at_earliest_agreed_discharge_or_death"
+      ],
+      "formula": {
+        "var": "end_at_earliest_agreed_discharge_or_death"
+      },
+      "review_note": "The work period ends at the earliest agreed time, end of first discharge day, or end of death day if death precedes discharge.",
+      "passage_ids": [
+        "78A(4)"
+      ]
+    }
+  ]
+}

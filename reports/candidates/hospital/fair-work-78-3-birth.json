@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:51:19.899148+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "78",
+  "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child",
+  "extractor_version": 5,
+  "provision_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+  "focus": "3",
+  "focus_span": {
+    "start": 495,
+    "end": 748,
+    "sha256": "d10086068891763643fc391dbd282cf2d1fb34d07ea311385b7dfc7eef08802b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assess the six-week birth-date restriction for the employee who gave birth. Cite L3.",
+  "usage": {
+    "elapsed_ms": 1828.67,
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 166,
+    "load_duration_ns": 142666444
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1828.67,
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 166,
+        "load_duration_ns": 142666444
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "birth_date_restriction",
+    "meaning": "true means the specified day is not earlier than 6 weeks after the date of birth of the child",
+    "inputs": [
+      "leave_is_birth_related",
+      "employee_gave_birth"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "leave_is_birth_related",
+          "value": true
+        },
+        {
+          "input": "employee_gave_birth",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the exact date calculation",
+      "does not model the interaction with other subsections",
+      "does not model the requirement of 4 weeks from notice given"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "leave_is_birth_related"
+      },
+      {
+        "var": "employee_gave_birth"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 594,
+    "end": 747,
+    "sha256": "2c1d633b2a3beba125edd4bcd6c781872106d979dce3f4c5c7cc33c5519288bd"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

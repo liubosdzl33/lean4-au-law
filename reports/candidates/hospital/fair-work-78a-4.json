@@ -1,0 +1,114 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:49:34.089615+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "78A",
+  "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children",
+  "extractor_version": 5,
+  "provision_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+  "focus": "4",
+  "focus_span": {
+    "start": 1982,
+    "end": 2302,
+    "sha256": "90e0e703ac527b1d0045224188ee9ac9314f6a143f94fcf48e06af9b5b9fd188"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When the permitted work period ends.",
+  "usage": {
+    "elapsed_ms": 1423.58,
+    "prompt_tokens": 365,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 130,
+    "load_duration_ns": 129353835
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2131.14,
+        "prompt_tokens": 348,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 127545539
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1423.58,
+        "prompt_tokens": 365,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 130,
+        "load_duration_ns": 129353835
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "permitted_work_period_ends",
+    "meaning": "the permitted work period ends when the earliest of the specified conditions is met",
+    "inputs": [
+      "agreement_reached",
+      "child_discharged",
+      "child_deceased"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "agreement_reached",
+          "value": true
+        },
+        {
+          "input": "child_discharged",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "child_deceased",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact timing of discharge or death is not modeled",
+      "the condition of agreement is not modeled in detail"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "agreement_reached"
+          },
+          {
+            "var": "child_discharged"
+          }
+        ]
+      },
+      {
+        "var": "child_deceased"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1982,
+    "end": 2050,
+    "sha256": "313241cd62337b69a4613bf2291048bef803805a029f3bce798f7d168895e133"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

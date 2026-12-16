@@ -1,0 +1,238 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "79A",
+  "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+  "provision_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "79A": {
+      "start": 0,
+      "end": 2271,
+      "sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486"
+    },
+    "79A(1)": {
+      "start": 26,
+      "end": 326,
+      "sha256": "f1b1b4236049b6b0bd47d9d5311276b0443a0aa1879ceae1b25b9a28f1451385"
+    },
+    "79A(2)": {
+      "start": 327,
+      "end": 1527,
+      "sha256": "e1125057dce9a79a75256629417545e6a612aaa762d34fbd24dcdb5680853041"
+    },
+    "79A(3)": {
+      "start": 1528,
+      "end": 1798,
+      "sha256": "46de7fbf5f25997960fb6423bb7d974017b2c3a1d32d0cf9ac6ff2fb744112bd"
+    },
+    "79A(4)": {
+      "start": 1799,
+      "end": 2190,
+      "sha256": "e1d547d2ae9519fd7641784115e1e96ba345a3448857b1725850c62dd7ea9bc9"
+    },
+    "79A(5)": {
+      "start": 2191,
+      "end": 2271,
+      "sha256": "e1a12bef1f5a88a983e57fdacd1c022a747199f3a8af08b494c86e99cffa7e20"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s79a_employee_wait_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 14,
+      "unit": "days",
+      "review_note": "Employee-suggested work cannot be within 14 days after birth or placement.",
+      "passage_ids": [
+        "79A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_employer_wait_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 42,
+      "unit": "days",
+      "review_note": "Otherwise work cannot be within 42 days after birth or placement.",
+      "passage_ids": [
+        "79A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_maximum_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 10,
+      "unit": "days",
+      "review_note": "No more than 10 keeping-in-touch days in the relevant period, counting work for the employer or another entity.",
+      "passage_ids": [
+        "79A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_purpose_and_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "during_leave",
+        "return_facilitating_purpose",
+        "employee_consents",
+        "employer_consents"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "during_leave"
+          },
+          {
+            "var": "return_facilitating_purpose"
+          },
+          {
+            "var": "employee_consents"
+          },
+          {
+            "var": "employer_consents"
+          }
+        ]
+      },
+      "review_note": "Work must facilitate return to employment and both parties must consent to work on that day.",
+      "passage_ids": [
+        "79A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_waiting_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employee_suggested",
+        "after_14_days",
+        "after_42_days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "employee_suggested"
+              },
+              {
+                "var": "after_14_days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "employee_suggested"
+                }
+              },
+              {
+                "var": "after_42_days"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The waiting period is 14 days for employee-suggested work and 42 days otherwise.",
+      "passage_ids": [
+        "79A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_day_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prior_keeping_days_under_10"
+      ],
+      "formula": {
+        "var": "prior_keeping_days_under_10"
+      },
+      "review_note": "Count prior keeping-in-touch days for the employer or another entity in the relevant period. Work duration on the day is irrelevant.",
+      "passage_ids": [
+        "79A(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_consent_decision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "decision_to_consent_or_not"
+      ],
+      "formula": {
+        "var": "decision_to_consent_or_not"
+      },
+      "review_note": "The employee’s consent decision is an NES arrangement decision for section 344.",
+      "passage_ids": [
+        "79A(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_separate_periods",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "available_period",
+        "extension_immediately_after_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "available_period"
+          },
+          {
+            "var": "extension_immediately_after_available"
+          }
+        ]
+      },
+      "review_note": "Count the available period and its immediately following extension separately for the ten-day limit.",
+      "passage_ids": [
+        "79A(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_continuity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "keeping_in_touch_day",
+        "not_flexible_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "keeping_in_touch_day"
+          },
+          {
+            "var": "not_flexible_leave"
+          }
+        ]
+      },
+      "review_note": "Work on a keeping-in-touch day does not break continuity under subsection 1. Subsection 5 excludes flexible leave from that rule.",
+      "passage_ids": [
+        "79A(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s79a_flexible_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "flexible_unpaid_parental_leave"
+      ],
+      "formula": {
+        "var": "flexible_unpaid_parental_leave"
+      },
+      "review_note": "Subsection 1 does not apply in relation to flexible unpaid parental leave.",
+      "passage_ids": [
+        "79A(5)"
+      ]
+    }
+  ]
+}

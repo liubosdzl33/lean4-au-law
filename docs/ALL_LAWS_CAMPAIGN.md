@@ -4,6 +4,15 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Hospital and keeping-in-touch increment — 16 December 2026
+
+Sections 78–79A add 29 records across four sections. The ledger contains
+1,411 records across 353 title-section pairs. The generator checks 1,294
+Boolean tables over 105,244 assignments, including 72,476 rows in 1,293
+Lean tables and 32,768 Python rows. The passage check verified 392 links
+across 385 passages. Eight saved drafts were compared in 20 cases.
+See [hospital leave](FAIR_WORK_HOSPITAL.md).
+
 ## Leave extension increment — 16 December 2026
 
 Sections 75–77A add 51 records across seven sections. The ledger contains

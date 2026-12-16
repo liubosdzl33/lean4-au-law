@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-78-3-birth",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "focus": "3",
+      "task": "Assess the six-week birth-date restriction for the employee who gave birth. Cite L3."
+    }
+  ]
+}

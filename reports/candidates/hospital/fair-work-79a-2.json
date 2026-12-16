@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:49:47.590345+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "79A",
+  "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days",
+  "extractor_version": 5,
+  "provision_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+  "focus": "2",
+  "focus_span": {
+    "start": 327,
+    "end": 1528,
+    "sha256": "6245ed9e2f1110d35d2f65b7dfb6cc341050ffbc0d24d2bda363a91e82ce8b63"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a work day is a keeping-in-touch day.",
+  "usage": {
+    "elapsed_ms": 2639.87,
+    "prompt_tokens": 555,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 249,
+    "load_duration_ns": 126885046
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2639.87,
+        "prompt_tokens": 555,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 249,
+        "load_duration_ns": 126885046
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_keeping_in_touch_day",
+    "meaning": "true means the day is a keeping-in-touch day as defined by subsection 2 of section 79A of the Fair Work Act 2009.",
+    "inputs": [
+      "purpose_enables_return_to_work",
+      "consent_of_employee_and_employer",
+      "day_not_within_exclusion_period",
+      "not_already_performed_10_days"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "purpose_enables_return_to_work",
+          "value": true
+        },
+        {
+          "input": "consent_of_employee_and_employer",
+          "value": true
+        },
+        {
+          "input": "day_not_within_exclusion_period",
+          "value": true
+        },
+        {
+          "input": "not_already_performed_10_days",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "exclusion_period_calculations_not_modeled",
+      "definition_of_work_not_modeled",
+      "payment_obligations_not_modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "purpose_enables_return_to_work"
+      },
+      {
+        "var": "consent_of_employee_and_employer"
+      },
+      {
+        "var": "day_not_within_exclusion_period"
+      },
+      {
+        "var": "not_already_performed_10_days"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 327,
+    "end": 446,
+    "sha256": "6326a895196c4e7ef6b476a04583ab9a5363068755e1f364bed56be16a0c8bb3"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

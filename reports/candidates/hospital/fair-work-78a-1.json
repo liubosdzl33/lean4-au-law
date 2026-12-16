@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:49:29.415747+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "78A",
+  "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children",
+  "extractor_version": 5,
+  "provision_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+  "focus": "1",
+  "focus_span": {
+    "start": 114,
+    "end": 1084,
+    "sha256": "5d0e54f08f2bc8bb14fa139f3996ddbce1b66e2c22639c3b91889f103d677152"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the parties may agree to a permitted work period.",
+  "usage": {
+    "elapsed_ms": 1480.54,
+    "prompt_tokens": 496,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 120,
+    "load_duration_ns": 127367779
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1480.54,
+        "prompt_tokens": 496,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 120,
+        "load_duration_ns": 127367779
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_agree_permitted_work_period",
+    "meaning": "true means the employee may agree with the employer not to take unpaid parental leave while the child remains in hospital",
+    "inputs": [
+      "child_in_hospital",
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "child_in_hospital",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "undue_influence_prohibited",
+      "child_health_condition_unmodeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "child_in_hospital"
+      },
+      {
+        "var": "notice_given"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 740,
+    "end": 929,
+    "sha256": "6f06d53fdb92e6beae2d4c2582f0df48d8967a3e7c2a7f86e27459444ed98461"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

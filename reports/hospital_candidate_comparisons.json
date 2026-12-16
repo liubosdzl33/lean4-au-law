@@ -1,0 +1,434 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of draft inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/hospital/fair-work-78-1.json",
+      "candidate_sha256": "199a1d6ceef2a84d02a6444ea0f882cc3580a090642269ee72495c53b044d75c",
+      "reviewed_rules": {
+        "fair_work_s78_scope": "a53d59872d3531f640f8cab4a69ecfd6057b349a30aa417a3f1899bf61636ffe"
+      },
+      "reference_formula": {
+        "var": "fair_work_s78_scope"
+      },
+      "reference_variables": [
+        "fair_work_s78_scope"
+      ],
+      "findings": "The draft omits that the employee has taken unpaid parental leave.",
+      "assumptions": "Responsibility ceased for the child. The two negative inputs exclude the statutory exceptions.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "child_responsibility_ceased": true,
+            "child_not_stillborn": true,
+            "child_not_died_within_24_months": true
+          },
+          "reviewed_inputs": {
+            "took_unpaid_parental": false,
+            "no_remaining_care": true,
+            "not_stillbirth_or_death_in_window": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "child_responsibility_ceased": true,
+            "child_not_stillborn": true,
+            "child_not_died_within_24_months": true
+          },
+          "reviewed_inputs": {
+            "took_unpaid_parental": true,
+            "no_remaining_care": true,
+            "not_stillbirth_or_death_in_window": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/hospital/fair-work-78-3-birth.json",
+      "candidate_sha256": "bfe54d7323f4454d5a50d2025b9799ef54b0a01f93c9d03743e073d2f7bf5171",
+      "reviewed_rules": {
+        "fair_work_s78_return_timing": "3953e7197fce5bf3ae70da0eb8688857ef692b7bffabe3c985b63dc369ac2ccc"
+      },
+      "reference_formula": {
+        "var": "fair_work_s78_return_timing"
+      },
+      "reference_variables": [
+        "fair_work_s78_return_timing"
+      ],
+      "findings": "The draft classifies birth-related leave and the employee but does not compare the return day with six weeks after birth.",
+      "assumptions": "The four-week notice limit is met. The birth-related and employee inputs jointly identify the special route.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related": true,
+            "employee_gave_birth": true
+          },
+          "reviewed_inputs": {
+            "four_weeks_after_notice": true,
+            "birth_related_by_person_who_gave_birth": true,
+            "six_weeks_after_birth": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "leave_is_birth_related": true,
+            "employee_gave_birth": true
+          },
+          "reviewed_inputs": {
+            "four_weeks_after_notice": true,
+            "birth_related_by_person_who_gave_birth": true,
+            "six_weeks_after_birth": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/hospital/fair-work-78a-1.json",
+      "candidate_sha256": "b34b29f56aa9492be2d0f14d0a6bd5a8a794c57de38f2403c18645b5f72bebcb",
+      "reviewed_rules": {
+        "fair_work_s78a_agreement_scope": "c514c7bab541134520482dc863d77a193dccc72ed90627731eb33c16f5fcd49c"
+      },
+      "reference_formula": {
+        "var": "fair_work_s78a_agreement_scope"
+      },
+      "reference_variables": [
+        "fair_work_s78a_agreement_scope"
+      ],
+      "findings": "The draft omits mutual agreement and does not distinguish qualifying hospitalisation from any hospital stay.",
+      "assumptions": "Child in hospital is read as an actual stay, which need not have begun immediately after birth.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "child_in_hospital": true,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "hospital_after_birth_or_immediate_admission": false,
+            "notice_under_74": true,
+            "employer_and_employee_agree": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "child_in_hospital": true,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "hospital_after_birth_or_immediate_admission": true,
+            "notice_under_74": true,
+            "employer_and_employee_agree": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "child_in_hospital": true,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "hospital_after_birth_or_immediate_admission": true,
+            "notice_under_74": true,
+            "employer_and_employee_agree": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/hospital/fair-work-78a-4.json",
+      "candidate_sha256": "0a624b9e70176f09262bf03a18cece2eac600d8cbb5c5268a06a0dfb8b8c0b42",
+      "reviewed_rules": {
+        "fair_work_s78a_earliest_end": "c17607fd98f016f6f414e411ebcdfee7011b5f071a47ac4f932fc18ad8e3318e"
+      },
+      "reference_formula": {
+        "var": "fair_work_s78a_earliest_end"
+      },
+      "reference_variables": [
+        "fair_work_s78a_earliest_end"
+      ],
+      "findings": "The draft combines agreement and discharge and does not compare the event times.",
+      "assumptions": "Agreement has been reached. The reference checks whether the proposed end is the earliest applicable boundary. The draft has no time inputs.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "agreement_reached": true,
+            "child_discharged": false,
+            "child_deceased": false
+          },
+          "reviewed_inputs": {
+            "end_at_earliest_agreed_discharge_or_death": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "agreement_reached": true,
+            "child_discharged": true,
+            "child_deceased": false
+          },
+          "reviewed_inputs": {
+            "end_at_earliest_agreed_discharge_or_death": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/hospital/fair-work-78a-5.json",
+      "candidate_sha256": "ab41a207a85de32cf0d28d0bc8ed9b3db04c62457d53588f8e233ddb46bf3321",
+      "reviewed_rules": {
+        "fair_work_s78a_one_period": "1db89eed297f7ea2f7e5a367ad8344b121938de7289c88673b87436927a8022a"
+      },
+      "reference_formula": {
+        "var": "fair_work_s78a_one_period"
+      },
+      "reference_variables": [
+        "fair_work_s78a_one_period"
+      ],
+      "findings": "The draft names a subsection as evidence but does not express whether a period was already agreed.",
+      "assumptions": "The candidate input is an unspecified evidence flag and has no established mapping to the prior-period condition.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "evidence_subsection_78a_5": true
+          },
+          "reviewed_inputs": {
+            "no_prior_permitted_period": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "evidence_subsection_78a_5": true
+          },
+          "reviewed_inputs": {
+            "no_prior_permitted_period": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/hospital/fair-work-79-2-compassionate.json",
+      "candidate_sha256": "d4a5c1b7ef04e45055610b298c16a5c5c8c8efa4ced0d6a5c1d61352e312ef12",
+      "reviewed_rules": {
+        "fair_work_s79_compassionate_bar": "39a027e78958450e8cfb6c330a71e6487086a7fcf42079ac8d893ba727a26939"
+      },
+      "reference_formula": {
+        "not": {
+          "var": "fair_work_s79_compassionate_bar"
+        }
+      },
+      "reference_variables": [
+        "fair_work_s79_compassionate_bar"
+      ],
+      "findings": "The draft identifies the exception only. It does not screen the general compassionate-leave bar.",
+      "assumptions": "The employee is on unpaid parental leave and seeks compassionate leave. The permissible occasion is assessed for the same child.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "permissible_occasion": false
+          },
+          "reviewed_inputs": {
+            "on_unpaid_parental": true,
+            "compassionate_leave": true,
+            "same_child_stillbirth_or_death": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "permissible_occasion": true
+          },
+          "reviewed_inputs": {
+            "on_unpaid_parental": true,
+            "compassionate_leave": true,
+            "same_child_stillbirth_or_death": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/hospital/fair-work-79a-2.json",
+      "candidate_sha256": "692a1a2bf2a7a0509d0c1a2d7ca1f9619dffb1162642caa20f291fefd92902cd",
+      "reviewed_rules": {
+        "fair_work_s79a_purpose_and_consent": "6662d2a93b8d84f7b44f7310cfbabbdfc18968732999d84b6d48bec33f453f91",
+        "fair_work_s79a_waiting_period": "e59db5f662fe1f9ee8da6a3c44e1bbd08828b74e7b4c9d129df00ee6fb8cb13b",
+        "fair_work_s79a_day_limit": "8a5d1e864712298508d21505bf3fdd73fa9dc0d6244cb30711caec0bed4f4735"
+      },
+      "reference_formula": {
+        "and": [
+          {
+            "var": "fair_work_s79a_purpose_and_consent"
+          },
+          {
+            "var": "fair_work_s79a_waiting_period"
+          },
+          {
+            "var": "fair_work_s79a_day_limit"
+          }
+        ]
+      },
+      "reference_variables": [
+        "fair_work_s79a_purpose_and_consent",
+        "fair_work_s79a_waiting_period",
+        "fair_work_s79a_day_limit"
+      ],
+      "findings": "The draft matches if the aggregate timing and consent inputs carry all statutory conditions.",
+      "assumptions": "Purpose includes facilitating return. Consent means both parties consent on the day. The waiting test uses the applicable suggestion route.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "purpose_enables_return_to_work": true,
+            "consent_of_employee_and_employer": true,
+            "day_not_within_exclusion_period": true,
+            "not_already_performed_10_days": true
+          },
+          "reviewed_inputs": {
+            "during_leave": true,
+            "return_facilitating_purpose": true,
+            "employee_consents": true,
+            "employer_consents": true,
+            "employee_suggested": true,
+            "after_14_days": true,
+            "after_42_days": false,
+            "prior_keeping_days_under_10": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "purpose_enables_return_to_work": true,
+            "consent_of_employee_and_employer": false,
+            "day_not_within_exclusion_period": true,
+            "not_already_performed_10_days": true
+          },
+          "reviewed_inputs": {
+            "during_leave": true,
+            "return_facilitating_purpose": true,
+            "employee_consents": false,
+            "employer_consents": true,
+            "employee_suggested": true,
+            "after_14_days": true,
+            "after_42_days": false,
+            "prior_keeping_days_under_10": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "purpose_enables_return_to_work": true,
+            "consent_of_employee_and_employer": true,
+            "day_not_within_exclusion_period": false,
+            "not_already_performed_10_days": true
+          },
+          "reviewed_inputs": {
+            "during_leave": true,
+            "return_facilitating_purpose": true,
+            "employee_consents": true,
+            "employer_consents": true,
+            "employee_suggested": true,
+            "after_14_days": false,
+            "after_42_days": false,
+            "prior_keeping_days_under_10": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "purpose_enables_return_to_work": true,
+            "consent_of_employee_and_employer": true,
+            "day_not_within_exclusion_period": true,
+            "not_already_performed_10_days": false
+          },
+          "reviewed_inputs": {
+            "during_leave": true,
+            "return_facilitating_purpose": true,
+            "employee_consents": true,
+            "employer_consents": true,
+            "employee_suggested": true,
+            "after_14_days": true,
+            "after_42_days": false,
+            "prior_keeping_days_under_10": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/hospital/fair-work-79a-4-periods.json",
+      "candidate_sha256": "7a65d2074472b33e314c0077fa1e7974d9c2f94e57b1971bf624ec389c5cf56a",
+      "reviewed_rules": {
+        "fair_work_s79a_separate_periods": "27df560476b4b12e994b35bfc3dc92e35a31fe5c3dcb41320d10c09beb0a172f"
+      },
+      "reference_formula": {
+        "var": "fair_work_s79a_separate_periods"
+      },
+      "reference_variables": [
+        "fair_work_s79a_separate_periods"
+      ],
+      "findings": "The draft covers the extension route but does not describe the separate counting of the available period.",
+      "assumptions": "An available period exists. The extension must immediately follow it for the separate count.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "leave_taken_as_extension": true,
+            "immediately_following_end": true
+          },
+          "reviewed_inputs": {
+            "available_period": true,
+            "extension_immediately_after_available": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "leave_taken_as_extension": true,
+            "immediately_following_end": false
+          },
+          "reviewed_inputs": {
+            "available_period": true,
+            "extension_immediately_after_available": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "leave_taken_as_extension": false,
+            "immediately_following_end": false
+          },
+          "reviewed_inputs": {
+            "available_period": true,
+            "extension_immediately_after_available": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    }
+  ]
+}

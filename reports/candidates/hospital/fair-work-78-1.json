@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:49:18.845143+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "78",
+  "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child",
+  "extractor_version": 5,
+  "provision_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+  "focus": "1",
+  "focus_span": {
+    "start": 64,
+    "end": 380,
+    "sha256": "e49264b964cda6be743f9bf31ca713b4bfc7c363a8eea58d3f92d2fb53102608"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employer return-notice section applies.",
+  "usage": {
+    "elapsed_ms": 2503.85,
+    "prompt_tokens": 353,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 241,
+    "load_duration_ns": 139978598
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2503.85,
+        "prompt_tokens": 353,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 241,
+        "load_duration_ns": 139978598
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "return_notice_applies",
+    "meaning": "true means the employer return-notice section applies when the employee ceases to have responsibility for care of the child for a reason other than the child being stillborn or dying within 24 months of birth",
+    "inputs": [
+      "child_responsibility_ceased",
+      "child_not_stillborn",
+      "child_not_died_within_24_months"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "child_responsibility_ceased",
+          "value": true
+        },
+        {
+          "input": "child_not_stillborn",
+          "value": true
+        },
+        {
+          "input": "child_not_died_within_24_months",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exact nature of the reason for ceasing responsibility",
+      "does not model the timing or circumstances of the child's stillbirth or death",
+      "does not model the definition of 'unpaid parental leave'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "child_responsibility_ceased"
+      },
+      {
+        "var": "child_not_stillborn"
+      },
+      {
+        "var": "child_not_died_within_24_months"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 64,
+    "end": 281,
+    "sha256": "56b322ebf58c01a3ba69b67a4d784ea2b3d0ea34dd65833aae8bc4d35cff6779"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

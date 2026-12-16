@@ -1,0 +1,22 @@
+{
+  "updated_at_utc": "2026-12-16T07:50:55.050799+00:00",
+  "jobs_sha256": "53182ce542397c1711f0c3b4329ffd307c4871aa4334ddcfed2adf7b5b3cadfa",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-78-3-notice",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: unknown or repeated input, or non-Boolean literal\n"
+    },
+    {
+      "name": "fair-work-79-2-compassionate",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d4a5c1b7ef04e45055610b298c16a5c5c8c8efa4ced0d6a5c1d61352e312ef12"
+    },
+    {
+      "name": "fair-work-79a-4-periods",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7a65d2074472b33e314c0077fa1e7974d9c2f94e57b1971bf624ec389c5cf56a"
+    }
+  ]
+}

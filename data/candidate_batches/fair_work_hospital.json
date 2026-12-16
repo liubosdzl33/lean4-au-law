@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-78-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "focus": "1",
+      "task": "Whether the employer return-notice section applies."
+    },
+    {
+      "name": "fair-work-78-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "focus": "3",
+      "task": "Whether the specified return day meets the timing limits."
+    },
+    {
+      "name": "fair-work-78a-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "focus": "1",
+      "task": "Whether the parties may agree to a permitted work period."
+    },
+    {
+      "name": "fair-work-78a-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "focus": "4",
+      "task": "When the permitted work period ends."
+    },
+    {
+      "name": "fair-work-78a-5",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "focus": "5",
+      "task": "Whether another permitted work period may be agreed."
+    },
+    {
+      "name": "fair-work-79-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bce68c7cfb6fe6be947e89f07acf62400d76850b53afff7aaba3613799bf7fee",
+      "focus": "2",
+      "task": "Whether compassionate leave is excluded during unpaid parental leave."
+    },
+    {
+      "name": "fair-work-79a-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "focus": "2",
+      "task": "Whether a work day is a keeping-in-touch day."
+    },
+    {
+      "name": "fair-work-79a-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "focus": "4",
+      "task": "How the ten-day limit treats the available period and extension."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T07:51:19.915944+00:00",
+  "jobs_sha256": "beb8c1552fb1e88d0f6441fb45cd0680ace3b0075038fc5d98d83dafd053e535",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-78-3-birth",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bfe54d7323f4454d5a50d2025b9799ef54b0a01f93c9d03743e073d2f7bf5171"
+    }
+  ]
+}

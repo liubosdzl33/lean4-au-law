@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:50:51.860434+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "79",
+  "provision_key": "v3:bce68c7cfb6fe6be947e89f07acf62400d76850b53afff7aaba3613799bf7fee",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave",
+  "extractor_version": 5,
+  "provision_sha256": "31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d",
+  "focus": "2",
+  "focus_span": {
+    "start": 549,
+    "end": 841,
+    "sha256": "7a2ed238f46b823d5747b44280a1cabec94c2b001acc3211e8d1691b751e43f1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Using line L3, assess the compassionate leave exception for the same child.",
+  "usage": {
+    "elapsed_ms": 1702.7,
+    "prompt_tokens": 340,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 131532000
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1702.7,
+        "prompt_tokens": 340,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 131532000
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "compassionate_leave_exception",
+    "meaning": "true means the permissible occasion is the stillbirth or death of the child in relation to whom the employee is taking unpaid parental leave",
+    "inputs": [
+      "permissible_occasion"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "permissible_occasion",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the conditions under which compassionate leave is otherwise available",
+      "does not model the definition of 'permissible occasion'",
+      "does not model the relationship between unpaid parental leave and the entitlement to compassionate leave"
+    ]
+  },
+  "formula": {
+    "var": "permissible_occasion"
+  },
+  "evidence_span": {
+    "start": 678,
+    "end": 840,
+    "sha256": "26c385be352755c62f8d20e9072fb053d40241eb8c23dca09050cc35ee9b755e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

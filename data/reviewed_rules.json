@@ -61151,6 +61151,661 @@
       "excerpt_sha256": "2a2164171bb4ed2d45f90bbcf68bef27569cf6aa946471625bbeef619ed78bea",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 77A Effect of stillbirth or death of child on unpaid parental leave / subsection (7)"
+    },
+    {
+      "id": "fair_work_s78_return_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The specified return day must be at least four weeks after notice is given.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "78",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (3)"
+    },
+    {
+      "id": "fair_work_s78_birth_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "For birth-related leave taken by the employee who gave birth, the return day cannot precede six weeks after birth.",
+      "unit": "weeks",
+      "value": 6,
+      "source_key": "fair-work-act-2009",
+      "provision": "78",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (3)"
+    },
+    {
+      "id": "fair_work_s78_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies when all care responsibility ceases for a reason other than stillbirth or death within the 24-month window.",
+      "boolean_inputs": [
+        "took_unpaid_parental",
+        "no_remaining_care",
+        "not_stillbirth_or_death_in_window"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "took_unpaid_parental"
+          },
+          {
+            "var": "no_remaining_care"
+          },
+          {
+            "var": "not_stillbirth_or_death_in_window"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (1)"
+    },
+    {
+      "id": "fair_work_s78_return_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer may give written notice requiring return on a specified day, subject to subsection 3.",
+      "boolean_inputs": [
+        "within_scope",
+        "written_notice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "within_scope"
+          },
+          {
+            "var": "written_notice"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (2)"
+    },
+    {
+      "id": "fair_work_s78_return_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The return day must be at least four weeks after notice and, where applicable, at least six weeks after birth.",
+      "boolean_inputs": [
+        "four_weeks_after_notice",
+        "birth_related_by_person_who_gave_birth",
+        "six_weeks_after_birth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "four_weeks_after_notice"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "birth_related_by_person_who_gave_birth"
+                }
+              },
+              {
+                "var": "six_weeks_after_birth"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (3)"
+    },
+    {
+      "id": "fair_work_s78_entitlement_ends",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Entitlement ends immediately before the specified return day.",
+      "boolean_inputs": [
+        "valid_return_notice"
+      ],
+      "formula": {
+        "var": "valid_return_notice"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (4)"
+    },
+    {
+      "id": "fair_work_s78a_agreement_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The child remains in hospital after birth or is hospitalised immediately after birth, and the employee gave notice under 74. The parties may agree on a period while the child remains in hospital.",
+      "boolean_inputs": [
+        "hospital_after_birth_or_immediate_admission",
+        "notice_under_74",
+        "employer_and_employee_agree"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hospital_after_birth_or_immediate_admission"
+          },
+          {
+            "var": "notice_under_74"
+          },
+          {
+            "var": "employer_and_employee_agree"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (1)"
+    },
+    {
+      "id": "fair_work_s78a_not_on_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "During the permitted work period the employee is taken not to be on unpaid parental leave.",
+      "boolean_inputs": [
+        "valid_agreement"
+      ],
+      "formula": {
+        "var": "valid_agreement"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (2)"
+    },
+    {
+      "id": "fair_work_s78a_continuity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The permitted work period does not break continuity of the original leave period.",
+      "boolean_inputs": [
+        "valid_agreement"
+      ],
+      "formula": {
+        "var": "valid_agreement"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (2)"
+    },
+    {
+      "id": "fair_work_s78a_deemed_end_advice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For 74(4) the employee is taken to have advised the end date extended by the permitted work period.",
+      "boolean_inputs": [
+        "valid_agreement"
+      ],
+      "formula": {
+        "var": "valid_agreement"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (2)"
+    },
+    {
+      "id": "fair_work_s78a_start_after_birth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The permitted work period must start after birth.",
+      "boolean_inputs": [
+        "starts_after_birth"
+      ],
+      "formula": {
+        "var": "starts_after_birth"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (3)"
+    },
+    {
+      "id": "fair_work_s78a_one_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only one permitted work period may be agreed for the child.",
+      "boolean_inputs": [
+        "no_prior_permitted_period"
+      ],
+      "formula": {
+        "var": "no_prior_permitted_period"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (5)"
+    },
+    {
+      "id": "fair_work_s78a_evidence_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If required, the employee must give evidence satisfying a reasonable person of hospital qualification, fitness for work or both as required.",
+      "boolean_inputs": [
+        "employer_requires",
+        "evidence_unsatisfactory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_requires"
+          },
+          {
+            "var": "evidence_unsatisfactory"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (6)"
+    },
+    {
+      "id": "fair_work_s78a_medical_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer may require the evidence under subsection 6 to be a medical certificate.",
+      "boolean_inputs": [
+        "employer_requires_evidence"
+      ],
+      "formula": {
+        "var": "employer_requires_evidence"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (7)"
+    },
+    {
+      "id": "fair_work_s79_paid_leave_continuity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other permitted paid leave taken concurrently does not break unpaid parental leave continuity, subject to subsections 2 and 3.",
+      "boolean_inputs": [
+        "other_paid_leave_permitted",
+        "taken_concurrently"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "other_paid_leave_permitted"
+          },
+          {
+            "var": "taken_concurrently"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79",
+      "provision_key": "v3:bce68c7cfb6fe6be947e89f07acf62400d76850b53afff7aaba3613799bf7fee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s79_personal_carer_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paid personal/carer leave is not an entitlement while on unpaid parental leave.",
+      "boolean_inputs": [
+        "on_unpaid_parental",
+        "paid_personal_carer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "on_unpaid_parental"
+          },
+          {
+            "var": "paid_personal_carer"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79",
+      "provision_key": "v3:bce68c7cfb6fe6be947e89f07acf62400d76850b53afff7aaba3613799bf7fee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s79_compassionate_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compassionate leave is excluded unless the permissible occasion is stillbirth or death of the child concerned.",
+      "boolean_inputs": [
+        "on_unpaid_parental",
+        "compassionate_leave",
+        "same_child_stillbirth_or_death"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "on_unpaid_parental"
+          },
+          {
+            "var": "compassionate_leave"
+          },
+          {
+            "not": {
+              "var": "same_child_stillbirth_or_death"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79",
+      "provision_key": "v3:bce68c7cfb6fe6be947e89f07acf62400d76850b53afff7aaba3613799bf7fee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s79_community_payment_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "No Division 8 payment is due for activities undertaken while on unpaid parental leave.",
+      "boolean_inputs": [
+        "on_unpaid_parental",
+        "division_8_activity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "on_unpaid_parental"
+          },
+          {
+            "var": "division_8_activity"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79",
+      "provision_key": "v3:bce68c7cfb6fe6be947e89f07acf62400d76850b53afff7aaba3613799bf7fee",
+      "extractor_version": 5,
+      "excerpt_sha256": "31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s79a_employee_wait_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Employee-suggested work cannot be within 14 days after birth or placement.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2)"
+    },
+    {
+      "id": "fair_work_s79a_employer_wait_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Otherwise work cannot be within 42 days after birth or placement.",
+      "unit": "days",
+      "value": 42,
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2)"
+    },
+    {
+      "id": "fair_work_s79a_maximum_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "No more than 10 keeping-in-touch days in the relevant period, counting work for the employer or another entity.",
+      "unit": "days",
+      "value": 10,
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2)"
+    },
+    {
+      "id": "fair_work_s79a_purpose_and_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Work must facilitate return to employment and both parties must consent to work on that day.",
+      "boolean_inputs": [
+        "during_leave",
+        "return_facilitating_purpose",
+        "employee_consents",
+        "employer_consents"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "during_leave"
+          },
+          {
+            "var": "return_facilitating_purpose"
+          },
+          {
+            "var": "employee_consents"
+          },
+          {
+            "var": "employer_consents"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2)"
+    },
+    {
+      "id": "fair_work_s79a_waiting_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The waiting period is 14 days for employee-suggested work and 42 days otherwise.",
+      "boolean_inputs": [
+        "employee_suggested",
+        "after_14_days",
+        "after_42_days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "employee_suggested"
+              },
+              {
+                "var": "after_14_days"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "employee_suggested"
+                }
+              },
+              {
+                "var": "after_42_days"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2)"
+    },
+    {
+      "id": "fair_work_s79a_day_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Count prior keeping-in-touch days for the employer or another entity in the relevant period. Work duration on the day is irrelevant.",
+      "boolean_inputs": [
+        "prior_keeping_days_under_10"
+      ],
+      "formula": {
+        "var": "prior_keeping_days_under_10"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2)"
+    },
+    {
+      "id": "fair_work_s79a_consent_decision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employee’s consent decision is an NES arrangement decision for section 344.",
+      "boolean_inputs": [
+        "decision_to_consent_or_not"
+      ],
+      "formula": {
+        "var": "decision_to_consent_or_not"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (3)"
+    },
+    {
+      "id": "fair_work_s79a_separate_periods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Count the available period and its immediately following extension separately for the ten-day limit.",
+      "boolean_inputs": [
+        "available_period",
+        "extension_immediately_after_available"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "available_period"
+          },
+          {
+            "var": "extension_immediately_after_available"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (4)"
+    },
+    {
+      "id": "fair_work_s79a_continuity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Work on a keeping-in-touch day does not break continuity under subsection 1. Subsection 5 excludes flexible leave from that rule.",
+      "boolean_inputs": [
+        "keeping_in_touch_day",
+        "not_flexible_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "keeping_in_touch_day"
+          },
+          {
+            "var": "not_flexible_leave"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (1)"
+    },
+    {
+      "id": "fair_work_s78a_earliest_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The work period ends at the earliest agreed time, end of first discharge day, or end of death day if death precedes discharge.",
+      "boolean_inputs": [
+        "end_at_earliest_agreed_discharge_or_death"
+      ],
+      "formula": {
+        "var": "end_at_earliest_agreed_discharge_or_death"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "78A",
+      "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+      "extractor_version": 5,
+      "excerpt_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (4)"
+    },
+    {
+      "id": "fair_work_s79a_flexible_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 1 does not apply in relation to flexible unpaid parental leave.",
+      "boolean_inputs": [
+        "flexible_unpaid_parental_leave"
+      ],
+      "formula": {
+        "var": "flexible_unpaid_parental_leave"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "79A",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "extractor_version": 5,
+      "excerpt_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (5)"
     }
   ]
 }

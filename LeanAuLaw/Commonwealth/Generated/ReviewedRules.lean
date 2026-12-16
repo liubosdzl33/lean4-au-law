@@ -30360,6 +30360,471 @@ theorem fair_work_s77a_agreement_unlimited_depends_on_section_77_reduction :
 theorem fair_work_s77a_agreement_unlimited_rejecting_assignment :
     fair_work_s77a_agreement_unlimited false = false := rfl
 
+/- Reviewed on 2026-12-16. The specified return day must be at least four weeks after notice is given.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s78_return_weeks : Nat := 4
+theorem fair_work_s78_return_weeks_equals_4 : fair_work_s78_return_weeks = 4 := rfl
+
+/- Reviewed on 2026-12-16. For birth-related leave taken by the employee who gave birth, the return day cannot precede six weeks after birth.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s78_birth_weeks : Nat := 6
+theorem fair_work_s78_birth_weeks_equals_6 : fair_work_s78_birth_weeks = 6 := rfl
+
+/- Reviewed on 2026-12-16. The section applies when all care responsibility ceases for a reason other than stillbirth or death within the 24-month window.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8. -/
+def fair_work_s78_scope (took_unpaid_parental no_remaining_care not_stillbirth_or_death_in_window : Bool) : Bool :=
+  (took_unpaid_parental && no_remaining_care && not_stillbirth_or_death_in_window)
+theorem fair_work_s78_scope_satisfying_assignment :
+    fair_work_s78_scope true true true = true := rfl
+theorem fair_work_s78_scope_depends_on_took_unpaid_parental :
+    (fair_work_s78_scope false true true = false) ∧
+      fair_work_s78_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s78_scope_depends_on_no_remaining_care :
+    (fair_work_s78_scope true false true = false) ∧
+      fair_work_s78_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s78_scope_depends_on_not_stillbirth_or_death_in_window :
+    (fair_work_s78_scope true true false = false) ∧
+      fair_work_s78_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s78_scope_rejecting_assignment :
+    fair_work_s78_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer may give written notice requiring return on a specified day, subject to subsection 3.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8. -/
+def fair_work_s78_return_notice (within_scope written_notice : Bool) : Bool :=
+  (within_scope && written_notice)
+theorem fair_work_s78_return_notice_satisfying_assignment :
+    fair_work_s78_return_notice true true = true := rfl
+theorem fair_work_s78_return_notice_depends_on_within_scope :
+    (fair_work_s78_return_notice false true = false) ∧
+      fair_work_s78_return_notice true true = true := by constructor <;> rfl
+theorem fair_work_s78_return_notice_depends_on_written_notice :
+    (fair_work_s78_return_notice true false = false) ∧
+      fair_work_s78_return_notice true true = true := by constructor <;> rfl
+theorem fair_work_s78_return_notice_rejecting_assignment :
+    fair_work_s78_return_notice false false = false := rfl
+
+/- Reviewed on 2026-12-16. The return day must be at least four weeks after notice and, where applicable, at least six weeks after birth.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8. -/
+def fair_work_s78_return_timing (four_weeks_after_notice birth_related_by_person_who_gave_birth six_weeks_after_birth : Bool) : Bool :=
+  (four_weeks_after_notice && ((!birth_related_by_person_who_gave_birth) || six_weeks_after_birth))
+theorem fair_work_s78_return_timing_satisfying_assignment :
+    fair_work_s78_return_timing true false false = true := rfl
+theorem fair_work_s78_return_timing_depends_on_four_weeks_after_notice :
+    (fair_work_s78_return_timing false false false = false) ∧
+      fair_work_s78_return_timing true false false = true := by constructor <;> rfl
+theorem fair_work_s78_return_timing_depends_on_birth_related_by_person_who_gave_birth :
+    (fair_work_s78_return_timing true false false = true) ∧
+      fair_work_s78_return_timing true true false = false := by constructor <;> rfl
+theorem fair_work_s78_return_timing_depends_on_six_weeks_after_birth :
+    (fair_work_s78_return_timing true true false = false) ∧
+      fair_work_s78_return_timing true true true = true := by constructor <;> rfl
+theorem fair_work_s78_return_timing_rejecting_assignment :
+    fair_work_s78_return_timing false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Entitlement ends immediately before the specified return day.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78 Employee who ceases to have responsibility for care of child / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 8b8c8193c2831c1d9de1eda82caa017c5e2c410480d95a0326b2c55725da52f8. -/
+def fair_work_s78_entitlement_ends (valid_return_notice : Bool) : Bool :=
+  valid_return_notice
+theorem fair_work_s78_entitlement_ends_satisfying_assignment :
+    fair_work_s78_entitlement_ends true = true := rfl
+theorem fair_work_s78_entitlement_ends_depends_on_valid_return_notice :
+    (fair_work_s78_entitlement_ends false = false) ∧
+      fair_work_s78_entitlement_ends true = true := by constructor <;> rfl
+theorem fair_work_s78_entitlement_ends_rejecting_assignment :
+    fair_work_s78_entitlement_ends false = false := rfl
+
+/- Reviewed on 2026-12-16. The child remains in hospital after birth or is hospitalised immediately after birth, and the employee gave notice under 74. The parties may agree on a period while the child remains in hospital.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_agreement_scope (hospital_after_birth_or_immediate_admission notice_under_74 employer_and_employee_agree : Bool) : Bool :=
+  (hospital_after_birth_or_immediate_admission && notice_under_74 && employer_and_employee_agree)
+theorem fair_work_s78a_agreement_scope_satisfying_assignment :
+    fair_work_s78a_agreement_scope true true true = true := rfl
+theorem fair_work_s78a_agreement_scope_depends_on_hospital_after_birth_or_immediate_admission :
+    (fair_work_s78a_agreement_scope false true true = false) ∧
+      fair_work_s78a_agreement_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s78a_agreement_scope_depends_on_notice_under_74 :
+    (fair_work_s78a_agreement_scope true false true = false) ∧
+      fair_work_s78a_agreement_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s78a_agreement_scope_depends_on_employer_and_employee_agree :
+    (fair_work_s78a_agreement_scope true true false = false) ∧
+      fair_work_s78a_agreement_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s78a_agreement_scope_rejecting_assignment :
+    fair_work_s78a_agreement_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. During the permitted work period the employee is taken not to be on unpaid parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_not_on_leave (valid_agreement : Bool) : Bool :=
+  valid_agreement
+theorem fair_work_s78a_not_on_leave_satisfying_assignment :
+    fair_work_s78a_not_on_leave true = true := rfl
+theorem fair_work_s78a_not_on_leave_depends_on_valid_agreement :
+    (fair_work_s78a_not_on_leave false = false) ∧
+      fair_work_s78a_not_on_leave true = true := by constructor <;> rfl
+theorem fair_work_s78a_not_on_leave_rejecting_assignment :
+    fair_work_s78a_not_on_leave false = false := rfl
+
+/- Reviewed on 2026-12-16. The permitted work period does not break continuity of the original leave period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_continuity (valid_agreement : Bool) : Bool :=
+  valid_agreement
+theorem fair_work_s78a_continuity_satisfying_assignment :
+    fair_work_s78a_continuity true = true := rfl
+theorem fair_work_s78a_continuity_depends_on_valid_agreement :
+    (fair_work_s78a_continuity false = false) ∧
+      fair_work_s78a_continuity true = true := by constructor <;> rfl
+theorem fair_work_s78a_continuity_rejecting_assignment :
+    fair_work_s78a_continuity false = false := rfl
+
+/- Reviewed on 2026-12-16. For 74(4) the employee is taken to have advised the end date extended by the permitted work period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_deemed_end_advice (valid_agreement : Bool) : Bool :=
+  valid_agreement
+theorem fair_work_s78a_deemed_end_advice_satisfying_assignment :
+    fair_work_s78a_deemed_end_advice true = true := rfl
+theorem fair_work_s78a_deemed_end_advice_depends_on_valid_agreement :
+    (fair_work_s78a_deemed_end_advice false = false) ∧
+      fair_work_s78a_deemed_end_advice true = true := by constructor <;> rfl
+theorem fair_work_s78a_deemed_end_advice_rejecting_assignment :
+    fair_work_s78a_deemed_end_advice false = false := rfl
+
+/- Reviewed on 2026-12-16. The permitted work period must start after birth.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_start_after_birth (starts_after_birth : Bool) : Bool :=
+  starts_after_birth
+theorem fair_work_s78a_start_after_birth_satisfying_assignment :
+    fair_work_s78a_start_after_birth true = true := rfl
+theorem fair_work_s78a_start_after_birth_depends_on_starts_after_birth :
+    (fair_work_s78a_start_after_birth false = false) ∧
+      fair_work_s78a_start_after_birth true = true := by constructor <;> rfl
+theorem fair_work_s78a_start_after_birth_rejecting_assignment :
+    fair_work_s78a_start_after_birth false = false := rfl
+
+/- Reviewed on 2026-12-16. Only one permitted work period may be agreed for the child.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_one_period (no_prior_permitted_period : Bool) : Bool :=
+  no_prior_permitted_period
+theorem fair_work_s78a_one_period_satisfying_assignment :
+    fair_work_s78a_one_period true = true := rfl
+theorem fair_work_s78a_one_period_depends_on_no_prior_permitted_period :
+    (fair_work_s78a_one_period false = false) ∧
+      fair_work_s78a_one_period true = true := by constructor <;> rfl
+theorem fair_work_s78a_one_period_rejecting_assignment :
+    fair_work_s78a_one_period false = false := rfl
+
+/- Reviewed on 2026-12-16. If required, the employee must give evidence satisfying a reasonable person of hospital qualification, fitness for work or both as required.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_evidence_failure (employer_requires evidence_unsatisfactory : Bool) : Bool :=
+  (employer_requires && evidence_unsatisfactory)
+theorem fair_work_s78a_evidence_failure_satisfying_assignment :
+    fair_work_s78a_evidence_failure true true = true := rfl
+theorem fair_work_s78a_evidence_failure_depends_on_employer_requires :
+    (fair_work_s78a_evidence_failure false true = false) ∧
+      fair_work_s78a_evidence_failure true true = true := by constructor <;> rfl
+theorem fair_work_s78a_evidence_failure_depends_on_evidence_unsatisfactory :
+    (fair_work_s78a_evidence_failure true false = false) ∧
+      fair_work_s78a_evidence_failure true true = true := by constructor <;> rfl
+theorem fair_work_s78a_evidence_failure_rejecting_assignment :
+    fair_work_s78a_evidence_failure false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer may require the evidence under subsection 6 to be a medical certificate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_medical_certificate (employer_requires_evidence : Bool) : Bool :=
+  employer_requires_evidence
+theorem fair_work_s78a_medical_certificate_satisfying_assignment :
+    fair_work_s78a_medical_certificate true = true := rfl
+theorem fair_work_s78a_medical_certificate_depends_on_employer_requires_evidence :
+    (fair_work_s78a_medical_certificate false = false) ∧
+      fair_work_s78a_medical_certificate true = true := by constructor <;> rfl
+theorem fair_work_s78a_medical_certificate_rejecting_assignment :
+    fair_work_s78a_medical_certificate false = false := rfl
+
+/- Reviewed on 2026-12-16. Other permitted paid leave taken concurrently does not break unpaid parental leave continuity, subject to subsections 2 and 3.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d. -/
+def fair_work_s79_paid_leave_continuity (other_paid_leave_permitted taken_concurrently : Bool) : Bool :=
+  (other_paid_leave_permitted && taken_concurrently)
+theorem fair_work_s79_paid_leave_continuity_satisfying_assignment :
+    fair_work_s79_paid_leave_continuity true true = true := rfl
+theorem fair_work_s79_paid_leave_continuity_depends_on_other_paid_leave_permitted :
+    (fair_work_s79_paid_leave_continuity false true = false) ∧
+      fair_work_s79_paid_leave_continuity true true = true := by constructor <;> rfl
+theorem fair_work_s79_paid_leave_continuity_depends_on_taken_concurrently :
+    (fair_work_s79_paid_leave_continuity true false = false) ∧
+      fair_work_s79_paid_leave_continuity true true = true := by constructor <;> rfl
+theorem fair_work_s79_paid_leave_continuity_rejecting_assignment :
+    fair_work_s79_paid_leave_continuity false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paid personal/carer leave is not an entitlement while on unpaid parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d. -/
+def fair_work_s79_personal_carer_bar (on_unpaid_parental paid_personal_carer : Bool) : Bool :=
+  (on_unpaid_parental && paid_personal_carer)
+theorem fair_work_s79_personal_carer_bar_satisfying_assignment :
+    fair_work_s79_personal_carer_bar true true = true := rfl
+theorem fair_work_s79_personal_carer_bar_depends_on_on_unpaid_parental :
+    (fair_work_s79_personal_carer_bar false true = false) ∧
+      fair_work_s79_personal_carer_bar true true = true := by constructor <;> rfl
+theorem fair_work_s79_personal_carer_bar_depends_on_paid_personal_carer :
+    (fair_work_s79_personal_carer_bar true false = false) ∧
+      fair_work_s79_personal_carer_bar true true = true := by constructor <;> rfl
+theorem fair_work_s79_personal_carer_bar_rejecting_assignment :
+    fair_work_s79_personal_carer_bar false false = false := rfl
+
+/- Reviewed on 2026-12-16. Compassionate leave is excluded unless the permissible occasion is stillbirth or death of the child concerned.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d. -/
+def fair_work_s79_compassionate_bar (on_unpaid_parental compassionate_leave same_child_stillbirth_or_death : Bool) : Bool :=
+  (on_unpaid_parental && compassionate_leave && (!same_child_stillbirth_or_death))
+theorem fair_work_s79_compassionate_bar_satisfying_assignment :
+    fair_work_s79_compassionate_bar true true false = true := rfl
+theorem fair_work_s79_compassionate_bar_depends_on_on_unpaid_parental :
+    (fair_work_s79_compassionate_bar false true false = false) ∧
+      fair_work_s79_compassionate_bar true true false = true := by constructor <;> rfl
+theorem fair_work_s79_compassionate_bar_depends_on_compassionate_leave :
+    (fair_work_s79_compassionate_bar true false false = false) ∧
+      fair_work_s79_compassionate_bar true true false = true := by constructor <;> rfl
+theorem fair_work_s79_compassionate_bar_depends_on_same_child_stillbirth_or_death :
+    (fair_work_s79_compassionate_bar true true false = true) ∧
+      fair_work_s79_compassionate_bar true true true = false := by constructor <;> rfl
+theorem fair_work_s79_compassionate_bar_rejecting_assignment :
+    fair_work_s79_compassionate_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-16. No Division 8 payment is due for activities undertaken while on unpaid parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79 Interaction with paid leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 31324afe02f4dbc207b41d5d9a8da3d04666c9634319a760d350d49572bca44d. -/
+def fair_work_s79_community_payment_bar (on_unpaid_parental division_8_activity : Bool) : Bool :=
+  (on_unpaid_parental && division_8_activity)
+theorem fair_work_s79_community_payment_bar_satisfying_assignment :
+    fair_work_s79_community_payment_bar true true = true := rfl
+theorem fair_work_s79_community_payment_bar_depends_on_on_unpaid_parental :
+    (fair_work_s79_community_payment_bar false true = false) ∧
+      fair_work_s79_community_payment_bar true true = true := by constructor <;> rfl
+theorem fair_work_s79_community_payment_bar_depends_on_division_8_activity :
+    (fair_work_s79_community_payment_bar true false = false) ∧
+      fair_work_s79_community_payment_bar true true = true := by constructor <;> rfl
+theorem fair_work_s79_community_payment_bar_rejecting_assignment :
+    fair_work_s79_community_payment_bar false false = false := rfl
+
+/- Reviewed on 2026-12-16. Employee-suggested work cannot be within 14 days after birth or placement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+/-- The source amount is expressed in days. -/
+def fair_work_s79a_employee_wait_days : Nat := 14
+theorem fair_work_s79a_employee_wait_days_equals_14 : fair_work_s79a_employee_wait_days = 14 := rfl
+
+/- Reviewed on 2026-12-16. Otherwise work cannot be within 42 days after birth or placement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+/-- The source amount is expressed in days. -/
+def fair_work_s79a_employer_wait_days : Nat := 42
+theorem fair_work_s79a_employer_wait_days_equals_42 : fair_work_s79a_employer_wait_days = 42 := rfl
+
+/- Reviewed on 2026-12-16. No more than 10 keeping-in-touch days in the relevant period, counting work for the employer or another entity.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+/-- The source amount is expressed in days. -/
+def fair_work_s79a_maximum_days : Nat := 10
+theorem fair_work_s79a_maximum_days_equals_10 : fair_work_s79a_maximum_days = 10 := rfl
+
+/- Reviewed on 2026-12-16. Work must facilitate return to employment and both parties must consent to work on that day.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+def fair_work_s79a_purpose_and_consent (during_leave return_facilitating_purpose employee_consents employer_consents : Bool) : Bool :=
+  (during_leave && return_facilitating_purpose && employee_consents && employer_consents)
+theorem fair_work_s79a_purpose_and_consent_satisfying_assignment :
+    fair_work_s79a_purpose_and_consent true true true true = true := rfl
+theorem fair_work_s79a_purpose_and_consent_depends_on_during_leave :
+    (fair_work_s79a_purpose_and_consent false true true true = false) ∧
+      fair_work_s79a_purpose_and_consent true true true true = true := by constructor <;> rfl
+theorem fair_work_s79a_purpose_and_consent_depends_on_return_facilitating_purpose :
+    (fair_work_s79a_purpose_and_consent true false true true = false) ∧
+      fair_work_s79a_purpose_and_consent true true true true = true := by constructor <;> rfl
+theorem fair_work_s79a_purpose_and_consent_depends_on_employee_consents :
+    (fair_work_s79a_purpose_and_consent true true false true = false) ∧
+      fair_work_s79a_purpose_and_consent true true true true = true := by constructor <;> rfl
+theorem fair_work_s79a_purpose_and_consent_depends_on_employer_consents :
+    (fair_work_s79a_purpose_and_consent true true true false = false) ∧
+      fair_work_s79a_purpose_and_consent true true true true = true := by constructor <;> rfl
+theorem fair_work_s79a_purpose_and_consent_rejecting_assignment :
+    fair_work_s79a_purpose_and_consent false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The waiting period is 14 days for employee-suggested work and 42 days otherwise.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+def fair_work_s79a_waiting_period (employee_suggested after_14_days after_42_days : Bool) : Bool :=
+  ((employee_suggested && after_14_days) || ((!employee_suggested) && after_42_days))
+theorem fair_work_s79a_waiting_period_satisfying_assignment :
+    fair_work_s79a_waiting_period false false true = true := rfl
+theorem fair_work_s79a_waiting_period_depends_on_employee_suggested :
+    (fair_work_s79a_waiting_period false false true = true) ∧
+      fair_work_s79a_waiting_period true false true = false := by constructor <;> rfl
+theorem fair_work_s79a_waiting_period_depends_on_after_14_days :
+    (fair_work_s79a_waiting_period true false false = false) ∧
+      fair_work_s79a_waiting_period true true false = true := by constructor <;> rfl
+theorem fair_work_s79a_waiting_period_depends_on_after_42_days :
+    (fair_work_s79a_waiting_period false false false = false) ∧
+      fair_work_s79a_waiting_period false false true = true := by constructor <;> rfl
+theorem fair_work_s79a_waiting_period_rejecting_assignment :
+    fair_work_s79a_waiting_period false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Count prior keeping-in-touch days for the employer or another entity in the relevant period. Work duration on the day is irrelevant.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+def fair_work_s79a_day_limit (prior_keeping_days_under_10 : Bool) : Bool :=
+  prior_keeping_days_under_10
+theorem fair_work_s79a_day_limit_satisfying_assignment :
+    fair_work_s79a_day_limit true = true := rfl
+theorem fair_work_s79a_day_limit_depends_on_prior_keeping_days_under_10 :
+    (fair_work_s79a_day_limit false = false) ∧
+      fair_work_s79a_day_limit true = true := by constructor <;> rfl
+theorem fair_work_s79a_day_limit_rejecting_assignment :
+    fair_work_s79a_day_limit false = false := rfl
+
+/- Reviewed on 2026-12-16. The employee’s consent decision is an NES arrangement decision for section 344.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+def fair_work_s79a_consent_decision (decision_to_consent_or_not : Bool) : Bool :=
+  decision_to_consent_or_not
+theorem fair_work_s79a_consent_decision_satisfying_assignment :
+    fair_work_s79a_consent_decision true = true := rfl
+theorem fair_work_s79a_consent_decision_depends_on_decision_to_consent_or_not :
+    (fair_work_s79a_consent_decision false = false) ∧
+      fair_work_s79a_consent_decision true = true := by constructor <;> rfl
+theorem fair_work_s79a_consent_decision_rejecting_assignment :
+    fair_work_s79a_consent_decision false = false := rfl
+
+/- Reviewed on 2026-12-16. Count the available period and its immediately following extension separately for the ten-day limit.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+def fair_work_s79a_separate_periods (available_period extension_immediately_after_available : Bool) : Bool :=
+  (available_period && extension_immediately_after_available)
+theorem fair_work_s79a_separate_periods_satisfying_assignment :
+    fair_work_s79a_separate_periods true true = true := rfl
+theorem fair_work_s79a_separate_periods_depends_on_available_period :
+    (fair_work_s79a_separate_periods false true = false) ∧
+      fair_work_s79a_separate_periods true true = true := by constructor <;> rfl
+theorem fair_work_s79a_separate_periods_depends_on_extension_immediately_after_available :
+    (fair_work_s79a_separate_periods true false = false) ∧
+      fair_work_s79a_separate_periods true true = true := by constructor <;> rfl
+theorem fair_work_s79a_separate_periods_rejecting_assignment :
+    fair_work_s79a_separate_periods false false = false := rfl
+
+/- Reviewed on 2026-12-16. Work on a keeping-in-touch day does not break continuity under subsection 1. Subsection 5 excludes flexible leave from that rule.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+def fair_work_s79a_continuity (keeping_in_touch_day not_flexible_leave : Bool) : Bool :=
+  (keeping_in_touch_day && not_flexible_leave)
+theorem fair_work_s79a_continuity_satisfying_assignment :
+    fair_work_s79a_continuity true true = true := rfl
+theorem fair_work_s79a_continuity_depends_on_keeping_in_touch_day :
+    (fair_work_s79a_continuity false true = false) ∧
+      fair_work_s79a_continuity true true = true := by constructor <;> rfl
+theorem fair_work_s79a_continuity_depends_on_not_flexible_leave :
+    (fair_work_s79a_continuity true false = false) ∧
+      fair_work_s79a_continuity true true = true := by constructor <;> rfl
+theorem fair_work_s79a_continuity_rejecting_assignment :
+    fair_work_s79a_continuity false false = false := rfl
+
+/- Reviewed on 2026-12-16. The work period ends at the earliest agreed time, end of first discharge day, or end of death day if death precedes discharge.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8. -/
+def fair_work_s78a_earliest_end (end_at_earliest_agreed_discharge_or_death : Bool) : Bool :=
+  end_at_earliest_agreed_discharge_or_death
+theorem fair_work_s78a_earliest_end_satisfying_assignment :
+    fair_work_s78a_earliest_end true = true := rfl
+theorem fair_work_s78a_earliest_end_depends_on_end_at_earliest_agreed_discharge_or_death :
+    (fair_work_s78a_earliest_end false = false) ∧
+      fair_work_s78a_earliest_end true = true := by constructor <;> rfl
+theorem fair_work_s78a_earliest_end_rejecting_assignment :
+    fair_work_s78a_earliest_end false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection 1 does not apply in relation to flexible unpaid parental leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486. -/
+def fair_work_s79a_flexible_excluded (flexible_unpaid_parental_leave : Bool) : Bool :=
+  flexible_unpaid_parental_leave
+theorem fair_work_s79a_flexible_excluded_satisfying_assignment :
+    fair_work_s79a_flexible_excluded true = true := rfl
+theorem fair_work_s79a_flexible_excluded_depends_on_flexible_unpaid_parental_leave :
+    (fair_work_s79a_flexible_excluded false = false) ∧
+      fair_work_s79a_flexible_excluded true = true := by constructor <;> rfl
+theorem fair_work_s79a_flexible_excluded_rejecting_assignment :
+    fair_work_s79a_flexible_excluded false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -45595,6 +46060,294 @@ theorem fair_work_s77a_agreement_unlimited_input_assignments_are_distinct : (boo
 theorem fair_work_s77a_agreement_unlimited_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fair_work_s77a_agreement_unlimited_truth_table_true_count : booleanTrueCount fair_work_s77a_agreement_unlimited_truth_table = 1 := by decide
 theorem fair_work_s77a_agreement_unlimited_truth_table_false_count : booleanFalseCount fair_work_s77a_agreement_unlimited_truth_table = 1 := by decide
+
+def fair_work_s78_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [took_unpaid_parental, no_remaining_care, not_stillbirth_or_death_in_window] =>
+        fair_work_s78_scope took_unpaid_parental no_remaining_care not_stillbirth_or_death_in_window
+    | _ => false)
+theorem fair_work_s78_scope_truth_table_row_count : fair_work_s78_scope_truth_table.length = 8 := by simp [fair_work_s78_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s78_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s78_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s78_scope_truth_table_true_count : booleanTrueCount fair_work_s78_scope_truth_table = 1 := by decide
+theorem fair_work_s78_scope_truth_table_false_count : booleanFalseCount fair_work_s78_scope_truth_table = 7 := by decide
+
+def fair_work_s78_return_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [within_scope, written_notice] =>
+        fair_work_s78_return_notice within_scope written_notice
+    | _ => false)
+theorem fair_work_s78_return_notice_truth_table_row_count : fair_work_s78_return_notice_truth_table.length = 4 := by simp [fair_work_s78_return_notice_truth_table, booleanAssignments_length]
+theorem fair_work_s78_return_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s78_return_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s78_return_notice_truth_table_true_count : booleanTrueCount fair_work_s78_return_notice_truth_table = 1 := by decide
+theorem fair_work_s78_return_notice_truth_table_false_count : booleanFalseCount fair_work_s78_return_notice_truth_table = 3 := by decide
+
+def fair_work_s78_return_timing_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [four_weeks_after_notice, birth_related_by_person_who_gave_birth, six_weeks_after_birth] =>
+        fair_work_s78_return_timing four_weeks_after_notice birth_related_by_person_who_gave_birth six_weeks_after_birth
+    | _ => false)
+theorem fair_work_s78_return_timing_truth_table_row_count : fair_work_s78_return_timing_truth_table.length = 8 := by simp [fair_work_s78_return_timing_truth_table, booleanAssignments_length]
+theorem fair_work_s78_return_timing_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s78_return_timing_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s78_return_timing_truth_table_true_count : booleanTrueCount fair_work_s78_return_timing_truth_table = 3 := by decide
+theorem fair_work_s78_return_timing_truth_table_false_count : booleanFalseCount fair_work_s78_return_timing_truth_table = 5 := by decide
+
+def fair_work_s78_entitlement_ends_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [valid_return_notice] =>
+        fair_work_s78_entitlement_ends valid_return_notice
+    | _ => false)
+theorem fair_work_s78_entitlement_ends_truth_table_row_count : fair_work_s78_entitlement_ends_truth_table.length = 2 := by simp [fair_work_s78_entitlement_ends_truth_table, booleanAssignments_length]
+theorem fair_work_s78_entitlement_ends_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s78_entitlement_ends_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s78_entitlement_ends_truth_table_true_count : booleanTrueCount fair_work_s78_entitlement_ends_truth_table = 1 := by decide
+theorem fair_work_s78_entitlement_ends_truth_table_false_count : booleanFalseCount fair_work_s78_entitlement_ends_truth_table = 1 := by decide
+
+def fair_work_s78a_agreement_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [hospital_after_birth_or_immediate_admission, notice_under_74, employer_and_employee_agree] =>
+        fair_work_s78a_agreement_scope hospital_after_birth_or_immediate_admission notice_under_74 employer_and_employee_agree
+    | _ => false)
+theorem fair_work_s78a_agreement_scope_truth_table_row_count : fair_work_s78a_agreement_scope_truth_table.length = 8 := by simp [fair_work_s78a_agreement_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_agreement_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s78a_agreement_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s78a_agreement_scope_truth_table_true_count : booleanTrueCount fair_work_s78a_agreement_scope_truth_table = 1 := by decide
+theorem fair_work_s78a_agreement_scope_truth_table_false_count : booleanFalseCount fair_work_s78a_agreement_scope_truth_table = 7 := by decide
+
+def fair_work_s78a_not_on_leave_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [valid_agreement] =>
+        fair_work_s78a_not_on_leave valid_agreement
+    | _ => false)
+theorem fair_work_s78a_not_on_leave_truth_table_row_count : fair_work_s78a_not_on_leave_truth_table.length = 2 := by simp [fair_work_s78a_not_on_leave_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_not_on_leave_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s78a_not_on_leave_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s78a_not_on_leave_truth_table_true_count : booleanTrueCount fair_work_s78a_not_on_leave_truth_table = 1 := by decide
+theorem fair_work_s78a_not_on_leave_truth_table_false_count : booleanFalseCount fair_work_s78a_not_on_leave_truth_table = 1 := by decide
+
+def fair_work_s78a_continuity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [valid_agreement] =>
+        fair_work_s78a_continuity valid_agreement
+    | _ => false)
+theorem fair_work_s78a_continuity_truth_table_row_count : fair_work_s78a_continuity_truth_table.length = 2 := by simp [fair_work_s78a_continuity_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_continuity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s78a_continuity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s78a_continuity_truth_table_true_count : booleanTrueCount fair_work_s78a_continuity_truth_table = 1 := by decide
+theorem fair_work_s78a_continuity_truth_table_false_count : booleanFalseCount fair_work_s78a_continuity_truth_table = 1 := by decide
+
+def fair_work_s78a_deemed_end_advice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [valid_agreement] =>
+        fair_work_s78a_deemed_end_advice valid_agreement
+    | _ => false)
+theorem fair_work_s78a_deemed_end_advice_truth_table_row_count : fair_work_s78a_deemed_end_advice_truth_table.length = 2 := by simp [fair_work_s78a_deemed_end_advice_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_deemed_end_advice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s78a_deemed_end_advice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s78a_deemed_end_advice_truth_table_true_count : booleanTrueCount fair_work_s78a_deemed_end_advice_truth_table = 1 := by decide
+theorem fair_work_s78a_deemed_end_advice_truth_table_false_count : booleanFalseCount fair_work_s78a_deemed_end_advice_truth_table = 1 := by decide
+
+def fair_work_s78a_start_after_birth_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [starts_after_birth] =>
+        fair_work_s78a_start_after_birth starts_after_birth
+    | _ => false)
+theorem fair_work_s78a_start_after_birth_truth_table_row_count : fair_work_s78a_start_after_birth_truth_table.length = 2 := by simp [fair_work_s78a_start_after_birth_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_start_after_birth_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s78a_start_after_birth_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s78a_start_after_birth_truth_table_true_count : booleanTrueCount fair_work_s78a_start_after_birth_truth_table = 1 := by decide
+theorem fair_work_s78a_start_after_birth_truth_table_false_count : booleanFalseCount fair_work_s78a_start_after_birth_truth_table = 1 := by decide
+
+def fair_work_s78a_one_period_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [no_prior_permitted_period] =>
+        fair_work_s78a_one_period no_prior_permitted_period
+    | _ => false)
+theorem fair_work_s78a_one_period_truth_table_row_count : fair_work_s78a_one_period_truth_table.length = 2 := by simp [fair_work_s78a_one_period_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_one_period_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s78a_one_period_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s78a_one_period_truth_table_true_count : booleanTrueCount fair_work_s78a_one_period_truth_table = 1 := by decide
+theorem fair_work_s78a_one_period_truth_table_false_count : booleanFalseCount fair_work_s78a_one_period_truth_table = 1 := by decide
+
+def fair_work_s78a_evidence_failure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employer_requires, evidence_unsatisfactory] =>
+        fair_work_s78a_evidence_failure employer_requires evidence_unsatisfactory
+    | _ => false)
+theorem fair_work_s78a_evidence_failure_truth_table_row_count : fair_work_s78a_evidence_failure_truth_table.length = 4 := by simp [fair_work_s78a_evidence_failure_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_evidence_failure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s78a_evidence_failure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s78a_evidence_failure_truth_table_true_count : booleanTrueCount fair_work_s78a_evidence_failure_truth_table = 1 := by decide
+theorem fair_work_s78a_evidence_failure_truth_table_false_count : booleanFalseCount fair_work_s78a_evidence_failure_truth_table = 3 := by decide
+
+def fair_work_s78a_medical_certificate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employer_requires_evidence] =>
+        fair_work_s78a_medical_certificate employer_requires_evidence
+    | _ => false)
+theorem fair_work_s78a_medical_certificate_truth_table_row_count : fair_work_s78a_medical_certificate_truth_table.length = 2 := by simp [fair_work_s78a_medical_certificate_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_medical_certificate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s78a_medical_certificate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s78a_medical_certificate_truth_table_true_count : booleanTrueCount fair_work_s78a_medical_certificate_truth_table = 1 := by decide
+theorem fair_work_s78a_medical_certificate_truth_table_false_count : booleanFalseCount fair_work_s78a_medical_certificate_truth_table = 1 := by decide
+
+def fair_work_s79_paid_leave_continuity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [other_paid_leave_permitted, taken_concurrently] =>
+        fair_work_s79_paid_leave_continuity other_paid_leave_permitted taken_concurrently
+    | _ => false)
+theorem fair_work_s79_paid_leave_continuity_truth_table_row_count : fair_work_s79_paid_leave_continuity_truth_table.length = 4 := by simp [fair_work_s79_paid_leave_continuity_truth_table, booleanAssignments_length]
+theorem fair_work_s79_paid_leave_continuity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s79_paid_leave_continuity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s79_paid_leave_continuity_truth_table_true_count : booleanTrueCount fair_work_s79_paid_leave_continuity_truth_table = 1 := by decide
+theorem fair_work_s79_paid_leave_continuity_truth_table_false_count : booleanFalseCount fair_work_s79_paid_leave_continuity_truth_table = 3 := by decide
+
+def fair_work_s79_personal_carer_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [on_unpaid_parental, paid_personal_carer] =>
+        fair_work_s79_personal_carer_bar on_unpaid_parental paid_personal_carer
+    | _ => false)
+theorem fair_work_s79_personal_carer_bar_truth_table_row_count : fair_work_s79_personal_carer_bar_truth_table.length = 4 := by simp [fair_work_s79_personal_carer_bar_truth_table, booleanAssignments_length]
+theorem fair_work_s79_personal_carer_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s79_personal_carer_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s79_personal_carer_bar_truth_table_true_count : booleanTrueCount fair_work_s79_personal_carer_bar_truth_table = 1 := by decide
+theorem fair_work_s79_personal_carer_bar_truth_table_false_count : booleanFalseCount fair_work_s79_personal_carer_bar_truth_table = 3 := by decide
+
+def fair_work_s79_compassionate_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [on_unpaid_parental, compassionate_leave, same_child_stillbirth_or_death] =>
+        fair_work_s79_compassionate_bar on_unpaid_parental compassionate_leave same_child_stillbirth_or_death
+    | _ => false)
+theorem fair_work_s79_compassionate_bar_truth_table_row_count : fair_work_s79_compassionate_bar_truth_table.length = 8 := by simp [fair_work_s79_compassionate_bar_truth_table, booleanAssignments_length]
+theorem fair_work_s79_compassionate_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s79_compassionate_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s79_compassionate_bar_truth_table_true_count : booleanTrueCount fair_work_s79_compassionate_bar_truth_table = 1 := by decide
+theorem fair_work_s79_compassionate_bar_truth_table_false_count : booleanFalseCount fair_work_s79_compassionate_bar_truth_table = 7 := by decide
+
+def fair_work_s79_community_payment_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [on_unpaid_parental, division_8_activity] =>
+        fair_work_s79_community_payment_bar on_unpaid_parental division_8_activity
+    | _ => false)
+theorem fair_work_s79_community_payment_bar_truth_table_row_count : fair_work_s79_community_payment_bar_truth_table.length = 4 := by simp [fair_work_s79_community_payment_bar_truth_table, booleanAssignments_length]
+theorem fair_work_s79_community_payment_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s79_community_payment_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s79_community_payment_bar_truth_table_true_count : booleanTrueCount fair_work_s79_community_payment_bar_truth_table = 1 := by decide
+theorem fair_work_s79_community_payment_bar_truth_table_false_count : booleanFalseCount fair_work_s79_community_payment_bar_truth_table = 3 := by decide
+
+def fair_work_s79a_purpose_and_consent_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [during_leave, return_facilitating_purpose, employee_consents, employer_consents] =>
+        fair_work_s79a_purpose_and_consent during_leave return_facilitating_purpose employee_consents employer_consents
+    | _ => false)
+theorem fair_work_s79a_purpose_and_consent_truth_table_row_count : fair_work_s79a_purpose_and_consent_truth_table.length = 16 := by simp [fair_work_s79a_purpose_and_consent_truth_table, booleanAssignments_length]
+theorem fair_work_s79a_purpose_and_consent_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_s79a_purpose_and_consent_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_s79a_purpose_and_consent_truth_table_true_count : booleanTrueCount fair_work_s79a_purpose_and_consent_truth_table = 1 := by decide
+theorem fair_work_s79a_purpose_and_consent_truth_table_false_count : booleanFalseCount fair_work_s79a_purpose_and_consent_truth_table = 15 := by decide
+
+def fair_work_s79a_waiting_period_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employee_suggested, after_14_days, after_42_days] =>
+        fair_work_s79a_waiting_period employee_suggested after_14_days after_42_days
+    | _ => false)
+theorem fair_work_s79a_waiting_period_truth_table_row_count : fair_work_s79a_waiting_period_truth_table.length = 8 := by simp [fair_work_s79a_waiting_period_truth_table, booleanAssignments_length]
+theorem fair_work_s79a_waiting_period_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s79a_waiting_period_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s79a_waiting_period_truth_table_true_count : booleanTrueCount fair_work_s79a_waiting_period_truth_table = 4 := by decide
+theorem fair_work_s79a_waiting_period_truth_table_false_count : booleanFalseCount fair_work_s79a_waiting_period_truth_table = 4 := by decide
+
+def fair_work_s79a_day_limit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prior_keeping_days_under_10] =>
+        fair_work_s79a_day_limit prior_keeping_days_under_10
+    | _ => false)
+theorem fair_work_s79a_day_limit_truth_table_row_count : fair_work_s79a_day_limit_truth_table.length = 2 := by simp [fair_work_s79a_day_limit_truth_table, booleanAssignments_length]
+theorem fair_work_s79a_day_limit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s79a_day_limit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s79a_day_limit_truth_table_true_count : booleanTrueCount fair_work_s79a_day_limit_truth_table = 1 := by decide
+theorem fair_work_s79a_day_limit_truth_table_false_count : booleanFalseCount fair_work_s79a_day_limit_truth_table = 1 := by decide
+
+def fair_work_s79a_consent_decision_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decision_to_consent_or_not] =>
+        fair_work_s79a_consent_decision decision_to_consent_or_not
+    | _ => false)
+theorem fair_work_s79a_consent_decision_truth_table_row_count : fair_work_s79a_consent_decision_truth_table.length = 2 := by simp [fair_work_s79a_consent_decision_truth_table, booleanAssignments_length]
+theorem fair_work_s79a_consent_decision_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s79a_consent_decision_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s79a_consent_decision_truth_table_true_count : booleanTrueCount fair_work_s79a_consent_decision_truth_table = 1 := by decide
+theorem fair_work_s79a_consent_decision_truth_table_false_count : booleanFalseCount fair_work_s79a_consent_decision_truth_table = 1 := by decide
+
+def fair_work_s79a_separate_periods_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [available_period, extension_immediately_after_available] =>
+        fair_work_s79a_separate_periods available_period extension_immediately_after_available
+    | _ => false)
+theorem fair_work_s79a_separate_periods_truth_table_row_count : fair_work_s79a_separate_periods_truth_table.length = 4 := by simp [fair_work_s79a_separate_periods_truth_table, booleanAssignments_length]
+theorem fair_work_s79a_separate_periods_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s79a_separate_periods_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s79a_separate_periods_truth_table_true_count : booleanTrueCount fair_work_s79a_separate_periods_truth_table = 1 := by decide
+theorem fair_work_s79a_separate_periods_truth_table_false_count : booleanFalseCount fair_work_s79a_separate_periods_truth_table = 3 := by decide
+
+def fair_work_s79a_continuity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [keeping_in_touch_day, not_flexible_leave] =>
+        fair_work_s79a_continuity keeping_in_touch_day not_flexible_leave
+    | _ => false)
+theorem fair_work_s79a_continuity_truth_table_row_count : fair_work_s79a_continuity_truth_table.length = 4 := by simp [fair_work_s79a_continuity_truth_table, booleanAssignments_length]
+theorem fair_work_s79a_continuity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s79a_continuity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s79a_continuity_truth_table_true_count : booleanTrueCount fair_work_s79a_continuity_truth_table = 1 := by decide
+theorem fair_work_s79a_continuity_truth_table_false_count : booleanFalseCount fair_work_s79a_continuity_truth_table = 3 := by decide
+
+def fair_work_s78a_earliest_end_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [end_at_earliest_agreed_discharge_or_death] =>
+        fair_work_s78a_earliest_end end_at_earliest_agreed_discharge_or_death
+    | _ => false)
+theorem fair_work_s78a_earliest_end_truth_table_row_count : fair_work_s78a_earliest_end_truth_table.length = 2 := by simp [fair_work_s78a_earliest_end_truth_table, booleanAssignments_length]
+theorem fair_work_s78a_earliest_end_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s78a_earliest_end_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s78a_earliest_end_truth_table_true_count : booleanTrueCount fair_work_s78a_earliest_end_truth_table = 1 := by decide
+theorem fair_work_s78a_earliest_end_truth_table_false_count : booleanFalseCount fair_work_s78a_earliest_end_truth_table = 1 := by decide
+
+def fair_work_s79a_flexible_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [flexible_unpaid_parental_leave] =>
+        fair_work_s79a_flexible_excluded flexible_unpaid_parental_leave
+    | _ => false)
+theorem fair_work_s79a_flexible_excluded_truth_table_row_count : fair_work_s79a_flexible_excluded_truth_table.length = 2 := by simp [fair_work_s79a_flexible_excluded_truth_table, booleanAssignments_length]
+theorem fair_work_s79a_flexible_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s79a_flexible_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s79a_flexible_excluded_truth_table_true_count : booleanTrueCount fair_work_s79a_flexible_excluded_truth_table = 1 := by decide
+theorem fair_work_s79a_flexible_excluded_truth_table_false_count : booleanFalseCount fair_work_s79a_flexible_excluded_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

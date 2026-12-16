@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:50:55.034853+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "79A",
+  "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 79A Keeping in touch days",
+  "extractor_version": 5,
+  "provision_sha256": "521f9a615ad5d7ffa4cde610d20f5ad1e9f6937ad03904f43ef6c9ffd5854486",
+  "focus": "4",
+  "focus_span": {
+    "start": 1799,
+    "end": 2191,
+    "sha256": "cc14d952addfa500eedfd337fb74f72d695bfae36bfeffd19288545a748188f3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Using lines L2 and L3, assess whether the available period and extension count separately.",
+  "usage": {
+    "elapsed_ms": 1989.86,
+    "prompt_tokens": 365,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 131024050
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1989.86,
+        "prompt_tokens": 365,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 131024050
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "extension_of_available_period",
+    "meaning": "true means the unpaid parental leave period is an extension of the available parental leave period immediately following its end",
+    "inputs": [
+      "leave_taken_as_extension",
+      "immediately_following_end"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "leave_taken_as_extension",
+          "value": true
+        },
+        {
+          "input": "immediately_following_end",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the relationship between the available period and the extension in terms of duration",
+      "does not model the legal definition of 'immediately following' in the context of leave periods",
+      "does not model the reference to paragraph (a) in subsection (4)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "leave_taken_as_extension"
+      },
+      {
+        "var": "immediately_following_end"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1998,
+    "end": 2190,
+    "sha256": "2ec69fde003ee1a59350fb477675caa80359c8f3b29e5ef6e35ac244c81c71e6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,25 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-78-3-notice",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:920c8c528ce796045a45ba8c088030d1408e67da28c16e005b55e55675b5b0ab",
+      "focus": "3",
+      "task": "Using line L2, assess only the four-week minimum after notice."
+    },
+    {
+      "name": "fair-work-79-2-compassionate",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bce68c7cfb6fe6be947e89f07acf62400d76850b53afff7aaba3613799bf7fee",
+      "focus": "2",
+      "task": "Using line L3, assess the compassionate leave exception for the same child."
+    },
+    {
+      "name": "fair-work-79a-4-periods",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c3155699bf098dfb0be7fceb1cbce579fc623a8b30270a3ec1c1045c7ff21cd9",
+      "focus": "4",
+      "task": "Using lines L2 and L3, assess whether the available period and extension count separately."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:49:37.214130+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "78A",
+  "provision_key": "v3:4ca937c6de17102f31d1957d9ac348f004af228b23f1d56863f7871eadb4cf2f",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision B — Parental leave / section 78A Hospitalised children",
+  "extractor_version": 5,
+  "provision_sha256": "386616123887b8e28d98485d4aace48e6eecf82ab96e7fa635be231c95f65cf8",
+  "focus": "5",
+  "focus_span": {
+    "start": 2302,
+    "end": 2454,
+    "sha256": "fddcf61f2072fff5892e3cbe90612536bcc8add0769c3b7feb86a873621ba6cf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether another permitted work period may be agreed.",
+  "usage": {
+    "elapsed_ms": 1988.64,
+    "prompt_tokens": 302,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 123989049
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1988.64,
+        "prompt_tokens": 302,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 123989049
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "another_permitted_work_period_may_be_agreed",
+    "meaning": "true means that it is permissible to agree to an additional work period under subsection (1) for which the employee will not take unpaid parental leave in relation to the child.",
+    "inputs": [
+      "evidence_subsection_78a_5"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "evidence_subsection_78a_5",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition does not model the specific circumstances under which the additional work period may be agreed",
+      "the condition does not model the definition of 'permitted work period' under subsection (1)",
+      "the condition does not model the relationship between the additional work period and the unpaid parental leave entitlement"
+    ]
+  },
+  "formula": {
+    "var": "evidence_subsection_78a_5"
+  },
+  "evidence_span": {
+    "start": 2302,
+    "end": 2444,
+    "sha256": "6a000ec7bdf7dd608f7ed3bdf7e76328d17f98384ebb484d2a4279577cb38540"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

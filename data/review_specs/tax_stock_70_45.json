@@ -1,0 +1,151 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-45",
+  "provision_key": "v3:17e49861e486071b223eb24690b7d7ce72c75c8ad637103cef89530edf713675",
+  "provision_sha256": "ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-45(2)": {
+      "start": 841,
+      "end": 2038,
+      "sha256": "f88d37c5cccecca370369ee557ed7833ab473838e67be4be77a3a2b35ec450dd"
+    },
+    "70-45(1A)": {
+      "start": 329,
+      "end": 841,
+      "sha256": "70d86f2881f8c88203f2f7444e30ee201b40e67a6e22c43ce7456fb33a47ac19"
+    },
+    "70-45(1)": {
+      "start": 53,
+      "end": 329,
+      "sha256": "088f4460e677e5927035c902b85d951673b16725b550a1b946b288c7cf35f35c"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_valuation_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "item_is_trading_stock_on_hand_at_year_end",
+        "elect_cost",
+        "elect_market_selling_value",
+        "elect_replacement_value"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "item_is_trading_stock_on_hand_at_year_end"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "elect_cost"
+                  },
+                  {
+                    "var": "elect_market_selling_value"
+                  },
+                  {
+                    "var": "elect_replacement_value"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "elect_cost"
+                    },
+                    {
+                      "var": "elect_market_selling_value"
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "elect_cost"
+                    },
+                    {
+                      "var": "elect_replacement_value"
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "elect_market_selling_value"
+                    },
+                    {
+                      "var": "elect_replacement_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires an election for each item at one of the listed values, subject to modifications.",
+      "passage_ids": [
+        "70-45(1)"
+      ]
+    },
+    {
+      "id": "tax_stock_gst_adjustment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "item_is_trading_stock",
+        "supply_cannot_be_taxable",
+        "hypothetical_acquisition_at_year_end",
+        "solely_creditable_purpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "item_is_trading_stock"
+          },
+          {
+            "not": {
+              "var": "supply_cannot_be_taxable"
+            }
+          },
+          {
+            "var": "hypothetical_acquisition_at_year_end"
+          },
+          {
+            "var": "solely_creditable_purpose"
+          }
+        ]
+      },
+      "review_note": "Subsection (1A) disregards the input tax credit to which the taxpayer would be entitled on the stated hypothetical acquisition.",
+      "passage_ids": [
+        "70-45(1A)"
+      ]
+    },
+    {
+      "id": "tax_stock_other_rules",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "other_valuation_rule_applies"
+      ],
+      "formula": {
+        "var": "other_valuation_rule_applies"
+      },
+      "review_note": "Subsection (2) identifies modifications and alternative valuations, including the table of other provisions.",
+      "passage_ids": [
+        "70-45(2)"
+      ]
+    }
+  ]
+}

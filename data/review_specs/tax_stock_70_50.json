@@ -1,0 +1,57 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-50",
+  "provision_key": "v3:61d92e439a202a31c228141a4ee4d583e6e793d7aad088f20cca37c92a52b00d",
+  "provision_sha256": "a169457050a35032236e766ef16a310347eabc866674e0fa771d0f60fd08786b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-50": {
+      "start": 0,
+      "end": 294,
+      "sha256": "a169457050a35032236e766ef16a310347eabc866674e0fa771d0f60fd08786b"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_below_values_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "item_is_trading_stock",
+        "obsolescence_warrants_reduction",
+        "other_special_circumstances_warrant_reduction",
+        "elected_value_reasonable",
+        "below_all_70_45_values"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "item_is_trading_stock"
+          },
+          {
+            "or": [
+              {
+                "var": "obsolescence_warrants_reduction"
+              },
+              {
+                "var": "other_special_circumstances_warrant_reduction"
+              }
+            ]
+          },
+          {
+            "var": "elected_value_reasonable"
+          },
+          {
+            "var": "below_all_70_45_values"
+          }
+        ]
+      },
+      "review_note": "Section 70-50 permits a value below all standard values when warranted and reasonable.",
+      "passage_ids": [
+        "70-50"
+      ]
+    }
+  ]
+}

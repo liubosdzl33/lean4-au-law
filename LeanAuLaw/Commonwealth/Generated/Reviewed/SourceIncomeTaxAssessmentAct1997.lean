@@ -5152,6 +5152,609 @@ theorem tax_employment_included_depends_on_excludedUnder3 :
 theorem tax_employment_included_rejecting_assignment :
     tax_employment_included false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) includes market value at death in income up to death.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61. -/
+def tax_stock_death_market_value (owner_dies stock_of_business_at_death : Bool) : Bool :=
+  (owner_dies && stock_of_business_at_death)
+theorem tax_stock_death_market_value_satisfying_assignment :
+    tax_stock_death_market_value true true = true := rfl
+theorem tax_stock_death_market_value_depends_on_owner_dies :
+    (tax_stock_death_market_value false true = false) ∧
+      tax_stock_death_market_value true true = true := by constructor <;> rfl
+theorem tax_stock_death_market_value_depends_on_stock_of_business_at_death :
+    (tax_stock_death_market_value true false = false) ∧
+      tax_stock_death_market_value true true = true := by constructor <;> rfl
+theorem tax_stock_death_market_value_rejecting_assignment :
+    tax_stock_death_market_value false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) treats the recipient as buying at market value at death, subject to election.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61. -/
+def tax_stock_death_devolution (entity_on_which_stock_devolves : Bool) : Bool :=
+  entity_on_which_stock_devolves
+theorem tax_stock_death_devolution_satisfying_assignment :
+    tax_stock_death_devolution true = true := rfl
+theorem tax_stock_death_devolution_depends_on_entity_on_which_stock_devolves :
+    (tax_stock_death_devolution false = false) ∧
+      tax_stock_death_devolution true = true := by constructor <;> rfl
+theorem tax_stock_death_devolution_rejecting_assignment :
+    tax_stock_death_devolution false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) permits the representative to elect closing value, subject to subsections (5) and (7).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61. -/
+def tax_stock_death_closing_election (legal_personal_representative_elects_closing_value : Bool) : Bool :=
+  legal_personal_representative_elects_closing_value
+theorem tax_stock_death_closing_election_satisfying_assignment :
+    tax_stock_death_closing_election true = true := rfl
+theorem tax_stock_death_closing_election_depends_on_legal_personal_representative_elects_closing_value :
+    (tax_stock_death_closing_election false = false) ∧
+      tax_stock_death_closing_election true = true := by constructor <;> rfl
+theorem tax_stock_death_closing_election_rejecting_assignment :
+    tax_stock_death_closing_election false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) permits a nil election for the specified other assets, subject to (5) and (7).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61. -/
+def tax_stock_death_nil_election (asset_covered_by_70_85 legal_personal_representative_elects_nil : Bool) : Bool :=
+  (asset_covered_by_70_85 && legal_personal_representative_elects_nil)
+theorem tax_stock_death_nil_election_satisfying_assignment :
+    tax_stock_death_nil_election true true = true := rfl
+theorem tax_stock_death_nil_election_depends_on_asset_covered_by_70_85 :
+    (tax_stock_death_nil_election false true = false) ∧
+      tax_stock_death_nil_election true true = true := by constructor <;> rfl
+theorem tax_stock_death_nil_election_depends_on_legal_personal_representative_elects_nil :
+    (tax_stock_death_nil_election true false = false) ∧
+      tax_stock_death_nil_election true true = true := by constructor <;> rfl
+theorem tax_stock_death_nil_election_rejecting_assignment :
+    tax_stock_death_nil_election false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (5) requires continuing business and continued holding as stock or business asset as appropriate.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61. -/
+def tax_stock_death_election_scope (business_carried_on_after_death stock_or_asset_continues_as_required : Bool) : Bool :=
+  (business_carried_on_after_death && stock_or_asset_continues_as_required)
+theorem tax_stock_death_election_scope_satisfying_assignment :
+    tax_stock_death_election_scope true true = true := rfl
+theorem tax_stock_death_election_scope_depends_on_business_carried_on_after_death :
+    (tax_stock_death_election_scope false true = false) ∧
+      tax_stock_death_election_scope true true = true := by constructor <;> rfl
+theorem tax_stock_death_election_scope_depends_on_stock_or_asset_continues_as_required :
+    (tax_stock_death_election_scope true false = false) ∧
+      tax_stock_death_election_scope true true = true := by constructor <;> rfl
+theorem tax_stock_death_election_scope_rejecting_assignment :
+    tax_stock_death_election_scope false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (6) substitutes the elected value for the recipient’s deemed purchase amount.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61. -/
+def tax_stock_death_transferee_election (valid_election_under_3_or_4 : Bool) : Bool :=
+  valid_election_under_3_or_4
+theorem tax_stock_death_transferee_election_satisfying_assignment :
+    tax_stock_death_transferee_election true = true := rfl
+theorem tax_stock_death_transferee_election_depends_on_valid_election_under_3_or_4 :
+    (tax_stock_death_transferee_election false = false) ∧
+      tax_stock_death_transferee_election true = true := by constructor <;> rfl
+theorem tax_stock_death_transferee_election_rejecting_assignment :
+    tax_stock_death_transferee_election false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (7) permits election by the return lodgment day or a later day allowed by the Commissioner.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61. -/
+def tax_stock_death_election_time (by_lodgment_of_return_for_period_to_death commissioner_allows_later : Bool) : Bool :=
+  (by_lodgment_of_return_for_period_to_death || commissioner_allows_later)
+theorem tax_stock_death_election_time_satisfying_assignment :
+    tax_stock_death_election_time false true = true := rfl
+theorem tax_stock_death_election_time_depends_on_by_lodgment_of_return_for_period_to_death :
+    (tax_stock_death_election_time false false = false) ∧
+      tax_stock_death_election_time true false = true := by constructor <;> rfl
+theorem tax_stock_death_election_time_depends_on_commissioner_allows_later :
+    (tax_stock_death_election_time false false = false) ∧
+      tax_stock_death_election_time false true = true := by constructor <;> rfl
+theorem tax_stock_death_election_time_rejecting_assignment :
+    tax_stock_death_election_time false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (1) and (2) deem a sale at cost and immediate repurchase, except for the specified emissions-unit case.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-110 You stop holding an item as trading stock but still own it / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a54f3579f01c82f91a9d1f20776eddd0e45a1eba0e7271eecc1e93220589fca1. -/
+def tax_stock_withdrawal (stops_holding_as_trading_stock still_owns_item immediately_held_as_registered_emissions_unit : Bool) : Bool :=
+  (stops_holding_as_trading_stock && still_owns_item && (!immediately_held_as_registered_emissions_unit))
+theorem tax_stock_withdrawal_satisfying_assignment :
+    tax_stock_withdrawal true true false = true := rfl
+theorem tax_stock_withdrawal_depends_on_stops_holding_as_trading_stock :
+    (tax_stock_withdrawal false true false = false) ∧
+      tax_stock_withdrawal true true false = true := by constructor <;> rfl
+theorem tax_stock_withdrawal_depends_on_still_owns_item :
+    (tax_stock_withdrawal true false false = false) ∧
+      tax_stock_withdrawal true true false = true := by constructor <;> rfl
+theorem tax_stock_withdrawal_depends_on_immediately_held_as_registered_emissions_unit :
+    (tax_stock_withdrawal true true false = true) ∧
+      tax_stock_withdrawal true true true = false := by constructor <;> rfl
+theorem tax_stock_withdrawal_rejecting_assignment :
+    tax_stock_withdrawal false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) excludes the immediate transition to a registered emissions unit.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-110 You stop holding an item as trading stock but still own it / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a54f3579f01c82f91a9d1f20776eddd0e45a1eba0e7271eecc1e93220589fca1. -/
+def tax_stock_emissions_exception (stops_holding_as_trading_stock immediately_held_as_registered_emissions_unit : Bool) : Bool :=
+  (stops_holding_as_trading_stock && immediately_held_as_registered_emissions_unit)
+theorem tax_stock_emissions_exception_satisfying_assignment :
+    tax_stock_emissions_exception true true = true := rfl
+theorem tax_stock_emissions_exception_depends_on_stops_holding_as_trading_stock :
+    (tax_stock_emissions_exception false true = false) ∧
+      tax_stock_emissions_exception true true = true := by constructor <;> rfl
+theorem tax_stock_emissions_exception_depends_on_immediately_held_as_registered_emissions_unit :
+    (tax_stock_emissions_exception true false = false) ∧
+      tax_stock_emissions_exception true true = true := by constructor <;> rfl
+theorem tax_stock_emissions_exception_rejecting_assignment :
+    tax_stock_emissions_exception false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 70-115 includes insurance or indemnity for lost trading stock when not assessable under section 6-5.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-115 Compensation for lost trading stock.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: cc4f6f7864d0a91b85dbe7be6ff37a397ff0ac4ef5ca1c149d3d9fcb33664e2e. -/
+def tax_stock_lost_stock_compensation (received_insurance_or_indemnity_for_lost_trading_stock assessable_as_ordinary_income_under_6_5 : Bool) : Bool :=
+  (received_insurance_or_indemnity_for_lost_trading_stock && (!assessable_as_ordinary_income_under_6_5))
+theorem tax_stock_lost_stock_compensation_satisfying_assignment :
+    tax_stock_lost_stock_compensation true false = true := rfl
+theorem tax_stock_lost_stock_compensation_depends_on_received_insurance_or_indemnity_for_lost_trading_stock :
+    (tax_stock_lost_stock_compensation false false = false) ∧
+      tax_stock_lost_stock_compensation true false = true := by constructor <;> rfl
+theorem tax_stock_lost_stock_compensation_depends_on_assessable_as_ordinary_income_under_6_5 :
+    (tax_stock_lost_stock_compensation true false = true) ∧
+      tax_stock_lost_stock_compensation true true = false := by constructor <;> rfl
+theorem tax_stock_lost_stock_compensation_rejecting_assignment :
+    tax_stock_lost_stock_compensation false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires a business to compare opening and closing stock values. Division 328 may modify this.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-35 You include the value of your trading stock in working out your assessable income and deductions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c. -/
+def tax_stock_compare (carries_on_business : Bool) : Bool :=
+  carries_on_business
+theorem tax_stock_compare_satisfying_assignment :
+    tax_stock_compare true = true := rfl
+theorem tax_stock_compare_depends_on_carries_on_business :
+    (tax_stock_compare false = false) ∧
+      tax_stock_compare true = true := by constructor <;> rfl
+theorem tax_stock_compare_rejecting_assignment :
+    tax_stock_compare false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) includes any excess of closing over opening value in assessable income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-35 You include the value of your trading stock in working out your assessable income and deductions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c. -/
+def tax_stock_income (business_stock_comparison_applies closing_value_exceeds_opening : Bool) : Bool :=
+  (business_stock_comparison_applies && closing_value_exceeds_opening)
+theorem tax_stock_income_satisfying_assignment :
+    tax_stock_income true true = true := rfl
+theorem tax_stock_income_depends_on_business_stock_comparison_applies :
+    (tax_stock_income false true = false) ∧
+      tax_stock_income true true = true := by constructor <;> rfl
+theorem tax_stock_income_depends_on_closing_value_exceeds_opening :
+    (tax_stock_income true false = false) ∧
+      tax_stock_income true true = true := by constructor <;> rfl
+theorem tax_stock_income_rejecting_assignment :
+    tax_stock_income false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) permits a deduction for any excess of opening over closing value.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-35 You include the value of your trading stock in working out your assessable income and deductions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c. -/
+def tax_stock_deduction (business_stock_comparison_applies opening_value_exceeds_closing : Bool) : Bool :=
+  (business_stock_comparison_applies && opening_value_exceeds_closing)
+theorem tax_stock_deduction_satisfying_assignment :
+    tax_stock_deduction true true = true := rfl
+theorem tax_stock_deduction_depends_on_business_stock_comparison_applies :
+    (tax_stock_deduction false true = false) ∧
+      tax_stock_deduction true true = true := by constructor <;> rfl
+theorem tax_stock_deduction_depends_on_opening_value_exceeds_closing :
+    (tax_stock_deduction true false = false) ∧
+      tax_stock_deduction true true = true := by constructor <;> rfl
+theorem tax_stock_deduction_rejecting_assignment :
+    tax_stock_deduction false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) uses the amount taken into account under Division 70 or Subdivision 328-E at the previous year end.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-40 Value of trading stock at start of income year / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 475e81f290df5eb31e837b500a5369f8e3f212e3222bba51b164f657a0867745. -/
+def tax_stock_opening_value (taken_into_account_at_previous_year_end : Bool) : Bool :=
+  taken_into_account_at_previous_year_end
+theorem tax_stock_opening_value_satisfying_assignment :
+    tax_stock_opening_value true = true := rfl
+theorem tax_stock_opening_value_depends_on_taken_into_account_at_previous_year_end :
+    (tax_stock_opening_value false = false) ∧
+      tax_stock_opening_value true = true := by constructor <;> rfl
+theorem tax_stock_opening_value_rejecting_assignment :
+    tax_stock_opening_value false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) sets the opening value to nil if the item was not taken into account.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-40 Value of trading stock at start of income year / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 475e81f290df5eb31e837b500a5369f8e3f212e3222bba51b164f657a0867745. -/
+def tax_stock_opening_nil (taken_into_account_at_previous_year_end : Bool) : Bool :=
+  (!taken_into_account_at_previous_year_end)
+theorem tax_stock_opening_nil_satisfying_assignment :
+    tax_stock_opening_nil false = true := rfl
+theorem tax_stock_opening_nil_depends_on_taken_into_account_at_previous_year_end :
+    (tax_stock_opening_nil false = true) ∧
+      tax_stock_opening_nil true = false := by constructor <;> rfl
+theorem tax_stock_opening_nil_rejecting_assignment :
+    tax_stock_opening_nil true = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires an election for each item at one of the listed values, subject to modifications.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-45 Value of trading stock at end of income year / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7. -/
+def tax_stock_valuation_election (item_is_trading_stock_on_hand_at_year_end elect_cost elect_market_selling_value elect_replacement_value : Bool) : Bool :=
+  (item_is_trading_stock_on_hand_at_year_end && ((elect_cost || elect_market_selling_value || elect_replacement_value) && (!(elect_cost && elect_market_selling_value)) && (!(elect_cost && elect_replacement_value)) && (!(elect_market_selling_value && elect_replacement_value))))
+theorem tax_stock_valuation_election_satisfying_assignment :
+    tax_stock_valuation_election true false false true = true := rfl
+theorem tax_stock_valuation_election_depends_on_item_is_trading_stock_on_hand_at_year_end :
+    (tax_stock_valuation_election false false false true = false) ∧
+      tax_stock_valuation_election true false false true = true := by constructor <;> rfl
+theorem tax_stock_valuation_election_depends_on_elect_cost :
+    (tax_stock_valuation_election true false false false = false) ∧
+      tax_stock_valuation_election true true false false = true := by constructor <;> rfl
+theorem tax_stock_valuation_election_depends_on_elect_market_selling_value :
+    (tax_stock_valuation_election true false false false = false) ∧
+      tax_stock_valuation_election true false true false = true := by constructor <;> rfl
+theorem tax_stock_valuation_election_depends_on_elect_replacement_value :
+    (tax_stock_valuation_election true false false false = false) ∧
+      tax_stock_valuation_election true false false true = true := by constructor <;> rfl
+theorem tax_stock_valuation_election_rejecting_assignment :
+    tax_stock_valuation_election false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1A) disregards the input tax credit to which the taxpayer would be entitled on the stated hypothetical acquisition.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-45 Value of trading stock at end of income year / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7. -/
+def tax_stock_gst_adjustment (item_is_trading_stock supply_cannot_be_taxable hypothetical_acquisition_at_year_end solely_creditable_purpose : Bool) : Bool :=
+  (item_is_trading_stock && (!supply_cannot_be_taxable) && hypothetical_acquisition_at_year_end && solely_creditable_purpose)
+theorem tax_stock_gst_adjustment_satisfying_assignment :
+    tax_stock_gst_adjustment true false true true = true := rfl
+theorem tax_stock_gst_adjustment_depends_on_item_is_trading_stock :
+    (tax_stock_gst_adjustment false false true true = false) ∧
+      tax_stock_gst_adjustment true false true true = true := by constructor <;> rfl
+theorem tax_stock_gst_adjustment_depends_on_supply_cannot_be_taxable :
+    (tax_stock_gst_adjustment true false true true = true) ∧
+      tax_stock_gst_adjustment true true true true = false := by constructor <;> rfl
+theorem tax_stock_gst_adjustment_depends_on_hypothetical_acquisition_at_year_end :
+    (tax_stock_gst_adjustment true false false true = false) ∧
+      tax_stock_gst_adjustment true false true true = true := by constructor <;> rfl
+theorem tax_stock_gst_adjustment_depends_on_solely_creditable_purpose :
+    (tax_stock_gst_adjustment true false true false = false) ∧
+      tax_stock_gst_adjustment true false true true = true := by constructor <;> rfl
+theorem tax_stock_gst_adjustment_rejecting_assignment :
+    tax_stock_gst_adjustment false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) identifies modifications and alternative valuations, including the table of other provisions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-45 Value of trading stock at end of income year / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7. -/
+def tax_stock_other_rules (other_valuation_rule_applies : Bool) : Bool :=
+  other_valuation_rule_applies
+theorem tax_stock_other_rules_satisfying_assignment :
+    tax_stock_other_rules true = true := rfl
+theorem tax_stock_other_rules_depends_on_other_valuation_rule_applies :
+    (tax_stock_other_rules false = false) ∧
+      tax_stock_other_rules true = true := by constructor <;> rfl
+theorem tax_stock_other_rules_rejecting_assignment :
+    tax_stock_other_rules false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 70-50 permits a value below all standard values when warranted and reasonable.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Special valuation rules / section 70-50 Valuation if trading stock obsolete etc..
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a169457050a35032236e766ef16a310347eabc866674e0fa771d0f60fd08786b. -/
+def tax_stock_below_values_election (item_is_trading_stock obsolescence_warrants_reduction other_special_circumstances_warrant_reduction elected_value_reasonable below_all_70_45_values : Bool) : Bool :=
+  (item_is_trading_stock && (obsolescence_warrants_reduction || other_special_circumstances_warrant_reduction) && elected_value_reasonable && below_all_70_45_values)
+theorem tax_stock_below_values_election_satisfying_assignment :
+    tax_stock_below_values_election true false true true true = true := rfl
+theorem tax_stock_below_values_election_depends_on_item_is_trading_stock :
+    (tax_stock_below_values_election false false true true true = false) ∧
+      tax_stock_below_values_election true false true true true = true := by constructor <;> rfl
+theorem tax_stock_below_values_election_depends_on_obsolescence_warrants_reduction :
+    (tax_stock_below_values_election true false false true true = false) ∧
+      tax_stock_below_values_election true true false true true = true := by constructor <;> rfl
+theorem tax_stock_below_values_election_depends_on_other_special_circumstances_warrant_reduction :
+    (tax_stock_below_values_election true false false true true = false) ∧
+      tax_stock_below_values_election true false true true true = true := by constructor <;> rfl
+theorem tax_stock_below_values_election_depends_on_elected_value_reasonable :
+    (tax_stock_below_values_election true false true false true = false) ∧
+      tax_stock_below_values_election true false true true true = true := by constructor <;> rfl
+theorem tax_stock_below_values_election_depends_on_below_all_70_45_values :
+    (tax_stock_below_values_election true false true true false = false) ∧
+      tax_stock_below_values_election true false true true true = true := by constructor <;> rfl
+theorem tax_stock_below_values_election_rejecting_assignment :
+    tax_stock_below_values_election false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) includes market value on the disposal day for a qualifying disposal outside the ordinary course.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-90 Assessable income on disposal of trading stock outside the ordinary course of business / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227. -/
+def tax_stock_disposal_scope (disposes_of_own_trading_stock outside_ordinary_course business_carried_on_by_disposer item_asset_of_business : Bool) : Bool :=
+  (disposes_of_own_trading_stock && outside_ordinary_course && business_carried_on_by_disposer && item_asset_of_business)
+theorem tax_stock_disposal_scope_satisfying_assignment :
+    tax_stock_disposal_scope true true true true = true := rfl
+theorem tax_stock_disposal_scope_depends_on_disposes_of_own_trading_stock :
+    (tax_stock_disposal_scope false true true true = false) ∧
+      tax_stock_disposal_scope true true true true = true := by constructor <;> rfl
+theorem tax_stock_disposal_scope_depends_on_outside_ordinary_course :
+    (tax_stock_disposal_scope true false true true = false) ∧
+      tax_stock_disposal_scope true true true true = true := by constructor <;> rfl
+theorem tax_stock_disposal_scope_depends_on_business_carried_on_by_disposer :
+    (tax_stock_disposal_scope true true false true = false) ∧
+      tax_stock_disposal_scope true true true true = true := by constructor <;> rfl
+theorem tax_stock_disposal_scope_depends_on_item_asset_of_business :
+    (tax_stock_disposal_scope true true true false = false) ∧
+      tax_stock_disposal_scope true true true true = true := by constructor <;> rfl
+theorem tax_stock_disposal_scope_rejecting_assignment :
+    tax_stock_disposal_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1A) allows choice of the qualifying gift valuation in place of market value.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-90 Assessable income on disposal of trading stock outside the ordinary course of business / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227. -/
+def tax_stock_gift_valuation (disposal_is_gift_of_property valuation_under_30_212 valuation_within_90_days_before_or_after_disposal : Bool) : Bool :=
+  (disposal_is_gift_of_property && valuation_under_30_212 && valuation_within_90_days_before_or_after_disposal)
+theorem tax_stock_gift_valuation_satisfying_assignment :
+    tax_stock_gift_valuation true true true = true := rfl
+theorem tax_stock_gift_valuation_depends_on_disposal_is_gift_of_property :
+    (tax_stock_gift_valuation false true true = false) ∧
+      tax_stock_gift_valuation true true true = true := by constructor <;> rfl
+theorem tax_stock_gift_valuation_depends_on_valuation_under_30_212 :
+    (tax_stock_gift_valuation true false true = false) ∧
+      tax_stock_gift_valuation true true true = true := by constructor <;> rfl
+theorem tax_stock_gift_valuation_depends_on_valuation_within_90_days_before_or_after_disposal :
+    (tax_stock_gift_valuation true true false = false) ∧
+      tax_stock_gift_valuation true true true = true := by constructor <;> rfl
+theorem tax_stock_gift_valuation_rejecting_assignment :
+    tax_stock_gift_valuation false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) excludes actual proceeds from both assessable and exempt income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-90 Assessable income on disposal of trading stock outside the ordinary course of business / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227. -/
+def tax_stock_actual_proceeds_excluded (amount_actually_received_for_disposal_under_70_90 : Bool) : Bool :=
+  amount_actually_received_for_disposal_under_70_90
+theorem tax_stock_actual_proceeds_excluded_satisfying_assignment :
+    tax_stock_actual_proceeds_excluded true = true := rfl
+theorem tax_stock_actual_proceeds_excluded_depends_on_amount_actually_received_for_disposal_under_70_90 :
+    (tax_stock_actual_proceeds_excluded false = false) ∧
+      tax_stock_actual_proceeds_excluded true = true := by constructor <;> rfl
+theorem tax_stock_actual_proceeds_excluded_rejecting_assignment :
+    tax_stock_actual_proceeds_excluded false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 70-95 treats the acquirer as buying for the amount included under 70-90.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-95 Purchase price is taken to be market value.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: dc73c91cbba845355e40129e8aad8748d33953e2bbb17ce5b548652c2f13db01. -/
+def tax_stock_acquirer_price (disposes_of_own_trading_stock outside_ordinary_course acquirer_of_item : Bool) : Bool :=
+  (disposes_of_own_trading_stock && outside_ordinary_course && acquirer_of_item)
+theorem tax_stock_acquirer_price_satisfying_assignment :
+    tax_stock_acquirer_price true true true = true := rfl
+theorem tax_stock_acquirer_price_depends_on_disposes_of_own_trading_stock :
+    (tax_stock_acquirer_price false true true = false) ∧
+      tax_stock_acquirer_price true true true = true := by constructor <;> rfl
+theorem tax_stock_acquirer_price_depends_on_outside_ordinary_course :
+    (tax_stock_acquirer_price true false true = false) ∧
+      tax_stock_acquirer_price true true true = true := by constructor <;> rfl
+theorem tax_stock_acquirer_price_depends_on_acquirer_of_item :
+    (tax_stock_acquirer_price true true false = false) ∧
+      tax_stock_acquirer_price true true true = true := by constructor <;> rfl
+theorem tax_stock_acquirer_price_rejecting_assignment :
+    tax_stock_acquirer_price false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) deems disposal outside the ordinary course when ownership changes in the specified way.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_notional_disposal (stops_being_transferor_stock transferor_sole_owner_immediately_after prior_owner_retains_interest : Bool) : Bool :=
+  (stops_being_transferor_stock && (!transferor_sole_owner_immediately_after) && prior_owner_retains_interest)
+theorem tax_stock_notional_disposal_satisfying_assignment :
+    tax_stock_notional_disposal true false true = true := rfl
+theorem tax_stock_notional_disposal_depends_on_stops_being_transferor_stock :
+    (tax_stock_notional_disposal false false true = false) ∧
+      tax_stock_notional_disposal true false true = true := by constructor <;> rfl
+theorem tax_stock_notional_disposal_depends_on_transferor_sole_owner_immediately_after :
+    (tax_stock_notional_disposal true false true = true) ∧
+      tax_stock_notional_disposal true true true = false := by constructor <;> rfl
+theorem tax_stock_notional_disposal_depends_on_prior_owner_retains_interest :
+    (tax_stock_notional_disposal true false false = false) ∧
+      tax_stock_notional_disposal true false true = true := by constructor <;> rfl
+theorem tax_stock_notional_disposal_rejecting_assignment :
+    tax_stock_notional_disposal false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) includes market value on the day stock ceases to be on hand, subject to the election.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_market_value (notional_disposal_under_70_100_1 : Bool) : Bool :=
+  notional_disposal_under_70_100_1
+theorem tax_stock_market_value_satisfying_assignment :
+    tax_stock_market_value true = true := rfl
+theorem tax_stock_market_value_depends_on_notional_disposal_under_70_100_1 :
+    (tax_stock_market_value false = false) ∧
+      tax_stock_market_value true = true := by constructor <;> rfl
+theorem tax_stock_market_value_rejecting_assignment :
+    tax_stock_market_value false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) treats the subsequent owners as buying for the same value on that day, subject to election.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_transferee_price (notional_disposal_under_70_100_1 : Bool) : Bool :=
+  notional_disposal_under_70_100_1
+theorem tax_stock_transferee_price_satisfying_assignment :
+    tax_stock_transferee_price true = true := rfl
+theorem tax_stock_transferee_price_depends_on_notional_disposal_under_70_100_1 :
+    (tax_stock_transferee_price false = false) ∧
+      tax_stock_transferee_price true = true := by constructor <;> rfl
+theorem tax_stock_transferee_price_rejecting_assignment :
+    tax_stock_transferee_price false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) permits an election to use the value as if the income year ended on the disposal day, subject to (6)–(10).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_closing_value_choice (election_made_to_use_end_of_day_closing_value : Bool) : Bool :=
+  election_made_to_use_end_of_day_closing_value
+theorem tax_stock_closing_value_choice_satisfying_assignment :
+    tax_stock_closing_value_choice true = true := rfl
+theorem tax_stock_closing_value_choice_depends_on_election_made_to_use_end_of_day_closing_value :
+    (tax_stock_closing_value_choice false = false) ∧
+      tax_stock_closing_value_choice true = true := by constructor <;> rfl
+theorem tax_stock_closing_value_choice_rejecting_assignment :
+    tax_stock_closing_value_choice false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (5) includes the elected value in the transferor’s income and deems the transferee to buy at that value.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_elected_inclusion (valid_closing_value_election : Bool) : Bool :=
+  valid_closing_value_election
+theorem tax_stock_elected_inclusion_satisfying_assignment :
+    tax_stock_elected_inclusion true = true := rfl
+theorem tax_stock_elected_inclusion_depends_on_valid_closing_value_election :
+    (tax_stock_elected_inclusion false = false) ∧
+      tax_stock_elected_inclusion true = true := by constructor <;> rfl
+theorem tax_stock_elected_inclusion_rejecting_assignment :
+    tax_stock_elected_inclusion false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (6) states the substantive conditions for the closing-value election. The timing rule in (7) also applies.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_closing_election (transferee_business_asset_immediately_after prior_owners_interests_at_least_25_percent_market_value elected_value_below_market item_is_thing_in_action : Bool) : Bool :=
+  (transferee_business_asset_immediately_after && prior_owners_interests_at_least_25_percent_market_value && elected_value_below_market && (!item_is_thing_in_action))
+theorem tax_stock_closing_election_satisfying_assignment :
+    tax_stock_closing_election true true true false = true := rfl
+theorem tax_stock_closing_election_depends_on_transferee_business_asset_immediately_after :
+    (tax_stock_closing_election false true true false = false) ∧
+      tax_stock_closing_election true true true false = true := by constructor <;> rfl
+theorem tax_stock_closing_election_depends_on_prior_owners_interests_at_least_25_percent_market_value :
+    (tax_stock_closing_election true false true false = false) ∧
+      tax_stock_closing_election true true true false = true := by constructor <;> rfl
+theorem tax_stock_closing_election_depends_on_elected_value_below_market :
+    (tax_stock_closing_election true true false false = false) ∧
+      tax_stock_closing_election true true true false = true := by constructor <;> rfl
+theorem tax_stock_closing_election_depends_on_item_is_thing_in_action :
+    (tax_stock_closing_election true true true false = true) ∧
+      tax_stock_closing_election true true true true = false := by constructor <;> rfl
+theorem tax_stock_closing_election_rejecting_assignment :
+    tax_stock_closing_election false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (7) sets the election deadline and permits the Commissioner to allow later.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_election_time (before_september_1_after_financial_year commissioner_allows_later : Bool) : Bool :=
+  (before_september_1_after_financial_year || commissioner_allows_later)
+theorem tax_stock_election_time_satisfying_assignment :
+    tax_stock_election_time false true = true := rfl
+theorem tax_stock_election_time_depends_on_before_september_1_after_financial_year :
+    (tax_stock_election_time false false = false) ∧
+      tax_stock_election_time true false = true := by constructor <;> rfl
+theorem tax_stock_election_time_depends_on_commissioner_allows_later :
+    (tax_stock_election_time false false = false) ∧
+      tax_stock_election_time false true = true := by constructor <;> rfl
+theorem tax_stock_election_time_rejecting_assignment :
+    tax_stock_election_time false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (8) requires writing and signatures by or for each owner immediately before and after.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_election_written (election_in_writing all_prior_and_subsequent_owners_signed_or_represented : Bool) : Bool :=
+  (election_in_writing && all_prior_and_subsequent_owners_signed_or_represented)
+theorem tax_stock_election_written_satisfying_assignment :
+    tax_stock_election_written true true = true := rfl
+theorem tax_stock_election_written_depends_on_election_in_writing :
+    (tax_stock_election_written false true = false) ∧
+      tax_stock_election_written true true = true := by constructor <;> rfl
+theorem tax_stock_election_written_depends_on_all_prior_and_subsequent_owners_signed_or_represented :
+    (tax_stock_election_written true false = false) ∧
+      tax_stock_election_written true true = true := by constructor <;> rfl
+theorem tax_stock_election_written_rejecting_assignment :
+    tax_stock_election_written false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (9) permits the legal personal representative to sign for a deceased signatory.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_deceased_signatory (required_signatory_died legal_personal_representative_of_estate_signs : Bool) : Bool :=
+  (required_signatory_died && legal_personal_representative_of_estate_signs)
+theorem tax_stock_deceased_signatory_satisfying_assignment :
+    tax_stock_deceased_signatory true true = true := rfl
+theorem tax_stock_deceased_signatory_depends_on_required_signatory_died :
+    (tax_stock_deceased_signatory false true = false) ∧
+      tax_stock_deceased_signatory true true = true := by constructor <;> rfl
+theorem tax_stock_deceased_signatory_depends_on_legal_personal_representative_of_estate_signs :
+    (tax_stock_deceased_signatory true false = false) ∧
+      tax_stock_deceased_signatory true true = true := by constructor <;> rfl
+theorem tax_stock_deceased_signatory_rejecting_assignment :
+    tax_stock_deceased_signatory false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (10) denies effect when both the dealing and excess-consideration conditions apply.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad. -/
+def tax_stock_election_ineffective (outside_ordinary_family_or_commercial_dealing consideration_substantially_exceeds_expected_at_elected_value : Bool) : Bool :=
+  (outside_ordinary_family_or_commercial_dealing && consideration_substantially_exceeds_expected_at_elected_value)
+theorem tax_stock_election_ineffective_satisfying_assignment :
+    tax_stock_election_ineffective true true = true := rfl
+theorem tax_stock_election_ineffective_depends_on_outside_ordinary_family_or_commercial_dealing :
+    (tax_stock_election_ineffective false true = false) ∧
+      tax_stock_election_ineffective true true = true := by constructor <;> rfl
+theorem tax_stock_election_ineffective_depends_on_consideration_substantially_exceeds_expected_at_elected_value :
+    (tax_stock_election_ineffective true false = false) ∧
+      tax_stock_election_ineffective true true = true := by constructor <;> rfl
+theorem tax_stock_election_ineffective_rejecting_assignment :
+    tax_stock_election_ineffective false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -8131,5 +8734,401 @@ theorem tax_employment_included_input_assignments_are_distinct : (booleanAssignm
 theorem tax_employment_included_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem tax_employment_included_truth_table_true_count : booleanTrueCount tax_employment_included_truth_table = 1 := by decide
 theorem tax_employment_included_truth_table_false_count : booleanFalseCount tax_employment_included_truth_table = 7 := by decide
+
+def tax_stock_death_market_value_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [owner_dies, stock_of_business_at_death] =>
+        tax_stock_death_market_value owner_dies stock_of_business_at_death
+    | _ => false)
+theorem tax_stock_death_market_value_truth_table_row_count : tax_stock_death_market_value_truth_table.length = 4 := by simp [tax_stock_death_market_value_truth_table, booleanAssignments_length]
+theorem tax_stock_death_market_value_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_death_market_value_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_death_market_value_truth_table_true_count : booleanTrueCount tax_stock_death_market_value_truth_table = 1 := by decide
+theorem tax_stock_death_market_value_truth_table_false_count : booleanFalseCount tax_stock_death_market_value_truth_table = 3 := by decide
+
+def tax_stock_death_devolution_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [entity_on_which_stock_devolves] =>
+        tax_stock_death_devolution entity_on_which_stock_devolves
+    | _ => false)
+theorem tax_stock_death_devolution_truth_table_row_count : tax_stock_death_devolution_truth_table.length = 2 := by simp [tax_stock_death_devolution_truth_table, booleanAssignments_length]
+theorem tax_stock_death_devolution_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_death_devolution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_death_devolution_truth_table_true_count : booleanTrueCount tax_stock_death_devolution_truth_table = 1 := by decide
+theorem tax_stock_death_devolution_truth_table_false_count : booleanFalseCount tax_stock_death_devolution_truth_table = 1 := by decide
+
+def tax_stock_death_closing_election_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [legal_personal_representative_elects_closing_value] =>
+        tax_stock_death_closing_election legal_personal_representative_elects_closing_value
+    | _ => false)
+theorem tax_stock_death_closing_election_truth_table_row_count : tax_stock_death_closing_election_truth_table.length = 2 := by simp [tax_stock_death_closing_election_truth_table, booleanAssignments_length]
+theorem tax_stock_death_closing_election_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_death_closing_election_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_death_closing_election_truth_table_true_count : booleanTrueCount tax_stock_death_closing_election_truth_table = 1 := by decide
+theorem tax_stock_death_closing_election_truth_table_false_count : booleanFalseCount tax_stock_death_closing_election_truth_table = 1 := by decide
+
+def tax_stock_death_nil_election_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asset_covered_by_70_85, legal_personal_representative_elects_nil] =>
+        tax_stock_death_nil_election asset_covered_by_70_85 legal_personal_representative_elects_nil
+    | _ => false)
+theorem tax_stock_death_nil_election_truth_table_row_count : tax_stock_death_nil_election_truth_table.length = 4 := by simp [tax_stock_death_nil_election_truth_table, booleanAssignments_length]
+theorem tax_stock_death_nil_election_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_death_nil_election_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_death_nil_election_truth_table_true_count : booleanTrueCount tax_stock_death_nil_election_truth_table = 1 := by decide
+theorem tax_stock_death_nil_election_truth_table_false_count : booleanFalseCount tax_stock_death_nil_election_truth_table = 3 := by decide
+
+def tax_stock_death_election_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [business_carried_on_after_death, stock_or_asset_continues_as_required] =>
+        tax_stock_death_election_scope business_carried_on_after_death stock_or_asset_continues_as_required
+    | _ => false)
+theorem tax_stock_death_election_scope_truth_table_row_count : tax_stock_death_election_scope_truth_table.length = 4 := by simp [tax_stock_death_election_scope_truth_table, booleanAssignments_length]
+theorem tax_stock_death_election_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_death_election_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_death_election_scope_truth_table_true_count : booleanTrueCount tax_stock_death_election_scope_truth_table = 1 := by decide
+theorem tax_stock_death_election_scope_truth_table_false_count : booleanFalseCount tax_stock_death_election_scope_truth_table = 3 := by decide
+
+def tax_stock_death_transferee_election_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [valid_election_under_3_or_4] =>
+        tax_stock_death_transferee_election valid_election_under_3_or_4
+    | _ => false)
+theorem tax_stock_death_transferee_election_truth_table_row_count : tax_stock_death_transferee_election_truth_table.length = 2 := by simp [tax_stock_death_transferee_election_truth_table, booleanAssignments_length]
+theorem tax_stock_death_transferee_election_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_death_transferee_election_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_death_transferee_election_truth_table_true_count : booleanTrueCount tax_stock_death_transferee_election_truth_table = 1 := by decide
+theorem tax_stock_death_transferee_election_truth_table_false_count : booleanFalseCount tax_stock_death_transferee_election_truth_table = 1 := by decide
+
+def tax_stock_death_election_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [by_lodgment_of_return_for_period_to_death, commissioner_allows_later] =>
+        tax_stock_death_election_time by_lodgment_of_return_for_period_to_death commissioner_allows_later
+    | _ => false)
+theorem tax_stock_death_election_time_truth_table_row_count : tax_stock_death_election_time_truth_table.length = 4 := by simp [tax_stock_death_election_time_truth_table, booleanAssignments_length]
+theorem tax_stock_death_election_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_death_election_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_death_election_time_truth_table_true_count : booleanTrueCount tax_stock_death_election_time_truth_table = 3 := by decide
+theorem tax_stock_death_election_time_truth_table_false_count : booleanFalseCount tax_stock_death_election_time_truth_table = 1 := by decide
+
+def tax_stock_withdrawal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stops_holding_as_trading_stock, still_owns_item, immediately_held_as_registered_emissions_unit] =>
+        tax_stock_withdrawal stops_holding_as_trading_stock still_owns_item immediately_held_as_registered_emissions_unit
+    | _ => false)
+theorem tax_stock_withdrawal_truth_table_row_count : tax_stock_withdrawal_truth_table.length = 8 := by simp [tax_stock_withdrawal_truth_table, booleanAssignments_length]
+theorem tax_stock_withdrawal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_stock_withdrawal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_stock_withdrawal_truth_table_true_count : booleanTrueCount tax_stock_withdrawal_truth_table = 1 := by decide
+theorem tax_stock_withdrawal_truth_table_false_count : booleanFalseCount tax_stock_withdrawal_truth_table = 7 := by decide
+
+def tax_stock_emissions_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stops_holding_as_trading_stock, immediately_held_as_registered_emissions_unit] =>
+        tax_stock_emissions_exception stops_holding_as_trading_stock immediately_held_as_registered_emissions_unit
+    | _ => false)
+theorem tax_stock_emissions_exception_truth_table_row_count : tax_stock_emissions_exception_truth_table.length = 4 := by simp [tax_stock_emissions_exception_truth_table, booleanAssignments_length]
+theorem tax_stock_emissions_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_emissions_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_emissions_exception_truth_table_true_count : booleanTrueCount tax_stock_emissions_exception_truth_table = 1 := by decide
+theorem tax_stock_emissions_exception_truth_table_false_count : booleanFalseCount tax_stock_emissions_exception_truth_table = 3 := by decide
+
+def tax_stock_lost_stock_compensation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [received_insurance_or_indemnity_for_lost_trading_stock, assessable_as_ordinary_income_under_6_5] =>
+        tax_stock_lost_stock_compensation received_insurance_or_indemnity_for_lost_trading_stock assessable_as_ordinary_income_under_6_5
+    | _ => false)
+theorem tax_stock_lost_stock_compensation_truth_table_row_count : tax_stock_lost_stock_compensation_truth_table.length = 4 := by simp [tax_stock_lost_stock_compensation_truth_table, booleanAssignments_length]
+theorem tax_stock_lost_stock_compensation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_lost_stock_compensation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_lost_stock_compensation_truth_table_true_count : booleanTrueCount tax_stock_lost_stock_compensation_truth_table = 1 := by decide
+theorem tax_stock_lost_stock_compensation_truth_table_false_count : booleanFalseCount tax_stock_lost_stock_compensation_truth_table = 3 := by decide
+
+def tax_stock_compare_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [carries_on_business] =>
+        tax_stock_compare carries_on_business
+    | _ => false)
+theorem tax_stock_compare_truth_table_row_count : tax_stock_compare_truth_table.length = 2 := by simp [tax_stock_compare_truth_table, booleanAssignments_length]
+theorem tax_stock_compare_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_compare_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_compare_truth_table_true_count : booleanTrueCount tax_stock_compare_truth_table = 1 := by decide
+theorem tax_stock_compare_truth_table_false_count : booleanFalseCount tax_stock_compare_truth_table = 1 := by decide
+
+def tax_stock_income_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [business_stock_comparison_applies, closing_value_exceeds_opening] =>
+        tax_stock_income business_stock_comparison_applies closing_value_exceeds_opening
+    | _ => false)
+theorem tax_stock_income_truth_table_row_count : tax_stock_income_truth_table.length = 4 := by simp [tax_stock_income_truth_table, booleanAssignments_length]
+theorem tax_stock_income_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_income_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_income_truth_table_true_count : booleanTrueCount tax_stock_income_truth_table = 1 := by decide
+theorem tax_stock_income_truth_table_false_count : booleanFalseCount tax_stock_income_truth_table = 3 := by decide
+
+def tax_stock_deduction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [business_stock_comparison_applies, opening_value_exceeds_closing] =>
+        tax_stock_deduction business_stock_comparison_applies opening_value_exceeds_closing
+    | _ => false)
+theorem tax_stock_deduction_truth_table_row_count : tax_stock_deduction_truth_table.length = 4 := by simp [tax_stock_deduction_truth_table, booleanAssignments_length]
+theorem tax_stock_deduction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_deduction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_deduction_truth_table_true_count : booleanTrueCount tax_stock_deduction_truth_table = 1 := by decide
+theorem tax_stock_deduction_truth_table_false_count : booleanFalseCount tax_stock_deduction_truth_table = 3 := by decide
+
+def tax_stock_opening_value_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [taken_into_account_at_previous_year_end] =>
+        tax_stock_opening_value taken_into_account_at_previous_year_end
+    | _ => false)
+theorem tax_stock_opening_value_truth_table_row_count : tax_stock_opening_value_truth_table.length = 2 := by simp [tax_stock_opening_value_truth_table, booleanAssignments_length]
+theorem tax_stock_opening_value_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_opening_value_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_opening_value_truth_table_true_count : booleanTrueCount tax_stock_opening_value_truth_table = 1 := by decide
+theorem tax_stock_opening_value_truth_table_false_count : booleanFalseCount tax_stock_opening_value_truth_table = 1 := by decide
+
+def tax_stock_opening_nil_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [taken_into_account_at_previous_year_end] =>
+        tax_stock_opening_nil taken_into_account_at_previous_year_end
+    | _ => false)
+theorem tax_stock_opening_nil_truth_table_row_count : tax_stock_opening_nil_truth_table.length = 2 := by simp [tax_stock_opening_nil_truth_table, booleanAssignments_length]
+theorem tax_stock_opening_nil_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_opening_nil_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_opening_nil_truth_table_true_count : booleanTrueCount tax_stock_opening_nil_truth_table = 1 := by decide
+theorem tax_stock_opening_nil_truth_table_false_count : booleanFalseCount tax_stock_opening_nil_truth_table = 1 := by decide
+
+def tax_stock_valuation_election_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [item_is_trading_stock_on_hand_at_year_end, elect_cost, elect_market_selling_value, elect_replacement_value] =>
+        tax_stock_valuation_election item_is_trading_stock_on_hand_at_year_end elect_cost elect_market_selling_value elect_replacement_value
+    | _ => false)
+theorem tax_stock_valuation_election_truth_table_row_count : tax_stock_valuation_election_truth_table.length = 16 := by simp [tax_stock_valuation_election_truth_table, booleanAssignments_length]
+theorem tax_stock_valuation_election_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_stock_valuation_election_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_stock_valuation_election_truth_table_true_count : booleanTrueCount tax_stock_valuation_election_truth_table = 3 := by decide
+theorem tax_stock_valuation_election_truth_table_false_count : booleanFalseCount tax_stock_valuation_election_truth_table = 13 := by decide
+
+def tax_stock_gst_adjustment_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [item_is_trading_stock, supply_cannot_be_taxable, hypothetical_acquisition_at_year_end, solely_creditable_purpose] =>
+        tax_stock_gst_adjustment item_is_trading_stock supply_cannot_be_taxable hypothetical_acquisition_at_year_end solely_creditable_purpose
+    | _ => false)
+theorem tax_stock_gst_adjustment_truth_table_row_count : tax_stock_gst_adjustment_truth_table.length = 16 := by simp [tax_stock_gst_adjustment_truth_table, booleanAssignments_length]
+theorem tax_stock_gst_adjustment_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_stock_gst_adjustment_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_stock_gst_adjustment_truth_table_true_count : booleanTrueCount tax_stock_gst_adjustment_truth_table = 1 := by decide
+theorem tax_stock_gst_adjustment_truth_table_false_count : booleanFalseCount tax_stock_gst_adjustment_truth_table = 15 := by decide
+
+def tax_stock_other_rules_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [other_valuation_rule_applies] =>
+        tax_stock_other_rules other_valuation_rule_applies
+    | _ => false)
+theorem tax_stock_other_rules_truth_table_row_count : tax_stock_other_rules_truth_table.length = 2 := by simp [tax_stock_other_rules_truth_table, booleanAssignments_length]
+theorem tax_stock_other_rules_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_other_rules_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_other_rules_truth_table_true_count : booleanTrueCount tax_stock_other_rules_truth_table = 1 := by decide
+theorem tax_stock_other_rules_truth_table_false_count : booleanFalseCount tax_stock_other_rules_truth_table = 1 := by decide
+
+def tax_stock_below_values_election_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [item_is_trading_stock, obsolescence_warrants_reduction, other_special_circumstances_warrant_reduction, elected_value_reasonable, below_all_70_45_values] =>
+        tax_stock_below_values_election item_is_trading_stock obsolescence_warrants_reduction other_special_circumstances_warrant_reduction elected_value_reasonable below_all_70_45_values
+    | _ => false)
+theorem tax_stock_below_values_election_truth_table_row_count : tax_stock_below_values_election_truth_table.length = 32 := by simp [tax_stock_below_values_election_truth_table, booleanAssignments_length]
+theorem tax_stock_below_values_election_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_stock_below_values_election_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_stock_below_values_election_truth_table_true_count : booleanTrueCount tax_stock_below_values_election_truth_table = 3 := by decide
+theorem tax_stock_below_values_election_truth_table_false_count : booleanFalseCount tax_stock_below_values_election_truth_table = 29 := by decide
+
+def tax_stock_disposal_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [disposes_of_own_trading_stock, outside_ordinary_course, business_carried_on_by_disposer, item_asset_of_business] =>
+        tax_stock_disposal_scope disposes_of_own_trading_stock outside_ordinary_course business_carried_on_by_disposer item_asset_of_business
+    | _ => false)
+theorem tax_stock_disposal_scope_truth_table_row_count : tax_stock_disposal_scope_truth_table.length = 16 := by simp [tax_stock_disposal_scope_truth_table, booleanAssignments_length]
+theorem tax_stock_disposal_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_stock_disposal_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_stock_disposal_scope_truth_table_true_count : booleanTrueCount tax_stock_disposal_scope_truth_table = 1 := by decide
+theorem tax_stock_disposal_scope_truth_table_false_count : booleanFalseCount tax_stock_disposal_scope_truth_table = 15 := by decide
+
+def tax_stock_gift_valuation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disposal_is_gift_of_property, valuation_under_30_212, valuation_within_90_days_before_or_after_disposal] =>
+        tax_stock_gift_valuation disposal_is_gift_of_property valuation_under_30_212 valuation_within_90_days_before_or_after_disposal
+    | _ => false)
+theorem tax_stock_gift_valuation_truth_table_row_count : tax_stock_gift_valuation_truth_table.length = 8 := by simp [tax_stock_gift_valuation_truth_table, booleanAssignments_length]
+theorem tax_stock_gift_valuation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_stock_gift_valuation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_stock_gift_valuation_truth_table_true_count : booleanTrueCount tax_stock_gift_valuation_truth_table = 1 := by decide
+theorem tax_stock_gift_valuation_truth_table_false_count : booleanFalseCount tax_stock_gift_valuation_truth_table = 7 := by decide
+
+def tax_stock_actual_proceeds_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [amount_actually_received_for_disposal_under_70_90] =>
+        tax_stock_actual_proceeds_excluded amount_actually_received_for_disposal_under_70_90
+    | _ => false)
+theorem tax_stock_actual_proceeds_excluded_truth_table_row_count : tax_stock_actual_proceeds_excluded_truth_table.length = 2 := by simp [tax_stock_actual_proceeds_excluded_truth_table, booleanAssignments_length]
+theorem tax_stock_actual_proceeds_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_actual_proceeds_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_actual_proceeds_excluded_truth_table_true_count : booleanTrueCount tax_stock_actual_proceeds_excluded_truth_table = 1 := by decide
+theorem tax_stock_actual_proceeds_excluded_truth_table_false_count : booleanFalseCount tax_stock_actual_proceeds_excluded_truth_table = 1 := by decide
+
+def tax_stock_acquirer_price_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disposes_of_own_trading_stock, outside_ordinary_course, acquirer_of_item] =>
+        tax_stock_acquirer_price disposes_of_own_trading_stock outside_ordinary_course acquirer_of_item
+    | _ => false)
+theorem tax_stock_acquirer_price_truth_table_row_count : tax_stock_acquirer_price_truth_table.length = 8 := by simp [tax_stock_acquirer_price_truth_table, booleanAssignments_length]
+theorem tax_stock_acquirer_price_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_stock_acquirer_price_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_stock_acquirer_price_truth_table_true_count : booleanTrueCount tax_stock_acquirer_price_truth_table = 1 := by decide
+theorem tax_stock_acquirer_price_truth_table_false_count : booleanFalseCount tax_stock_acquirer_price_truth_table = 7 := by decide
+
+def tax_stock_notional_disposal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stops_being_transferor_stock, transferor_sole_owner_immediately_after, prior_owner_retains_interest] =>
+        tax_stock_notional_disposal stops_being_transferor_stock transferor_sole_owner_immediately_after prior_owner_retains_interest
+    | _ => false)
+theorem tax_stock_notional_disposal_truth_table_row_count : tax_stock_notional_disposal_truth_table.length = 8 := by simp [tax_stock_notional_disposal_truth_table, booleanAssignments_length]
+theorem tax_stock_notional_disposal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_stock_notional_disposal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_stock_notional_disposal_truth_table_true_count : booleanTrueCount tax_stock_notional_disposal_truth_table = 1 := by decide
+theorem tax_stock_notional_disposal_truth_table_false_count : booleanFalseCount tax_stock_notional_disposal_truth_table = 7 := by decide
+
+def tax_stock_market_value_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [notional_disposal_under_70_100_1] =>
+        tax_stock_market_value notional_disposal_under_70_100_1
+    | _ => false)
+theorem tax_stock_market_value_truth_table_row_count : tax_stock_market_value_truth_table.length = 2 := by simp [tax_stock_market_value_truth_table, booleanAssignments_length]
+theorem tax_stock_market_value_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_market_value_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_market_value_truth_table_true_count : booleanTrueCount tax_stock_market_value_truth_table = 1 := by decide
+theorem tax_stock_market_value_truth_table_false_count : booleanFalseCount tax_stock_market_value_truth_table = 1 := by decide
+
+def tax_stock_transferee_price_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [notional_disposal_under_70_100_1] =>
+        tax_stock_transferee_price notional_disposal_under_70_100_1
+    | _ => false)
+theorem tax_stock_transferee_price_truth_table_row_count : tax_stock_transferee_price_truth_table.length = 2 := by simp [tax_stock_transferee_price_truth_table, booleanAssignments_length]
+theorem tax_stock_transferee_price_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_transferee_price_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_transferee_price_truth_table_true_count : booleanTrueCount tax_stock_transferee_price_truth_table = 1 := by decide
+theorem tax_stock_transferee_price_truth_table_false_count : booleanFalseCount tax_stock_transferee_price_truth_table = 1 := by decide
+
+def tax_stock_closing_value_choice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [election_made_to_use_end_of_day_closing_value] =>
+        tax_stock_closing_value_choice election_made_to_use_end_of_day_closing_value
+    | _ => false)
+theorem tax_stock_closing_value_choice_truth_table_row_count : tax_stock_closing_value_choice_truth_table.length = 2 := by simp [tax_stock_closing_value_choice_truth_table, booleanAssignments_length]
+theorem tax_stock_closing_value_choice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_closing_value_choice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_closing_value_choice_truth_table_true_count : booleanTrueCount tax_stock_closing_value_choice_truth_table = 1 := by decide
+theorem tax_stock_closing_value_choice_truth_table_false_count : booleanFalseCount tax_stock_closing_value_choice_truth_table = 1 := by decide
+
+def tax_stock_elected_inclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [valid_closing_value_election] =>
+        tax_stock_elected_inclusion valid_closing_value_election
+    | _ => false)
+theorem tax_stock_elected_inclusion_truth_table_row_count : tax_stock_elected_inclusion_truth_table.length = 2 := by simp [tax_stock_elected_inclusion_truth_table, booleanAssignments_length]
+theorem tax_stock_elected_inclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_stock_elected_inclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_stock_elected_inclusion_truth_table_true_count : booleanTrueCount tax_stock_elected_inclusion_truth_table = 1 := by decide
+theorem tax_stock_elected_inclusion_truth_table_false_count : booleanFalseCount tax_stock_elected_inclusion_truth_table = 1 := by decide
+
+def tax_stock_closing_election_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [transferee_business_asset_immediately_after, prior_owners_interests_at_least_25_percent_market_value, elected_value_below_market, item_is_thing_in_action] =>
+        tax_stock_closing_election transferee_business_asset_immediately_after prior_owners_interests_at_least_25_percent_market_value elected_value_below_market item_is_thing_in_action
+    | _ => false)
+theorem tax_stock_closing_election_truth_table_row_count : tax_stock_closing_election_truth_table.length = 16 := by simp [tax_stock_closing_election_truth_table, booleanAssignments_length]
+theorem tax_stock_closing_election_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_stock_closing_election_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_stock_closing_election_truth_table_true_count : booleanTrueCount tax_stock_closing_election_truth_table = 1 := by decide
+theorem tax_stock_closing_election_truth_table_false_count : booleanFalseCount tax_stock_closing_election_truth_table = 15 := by decide
+
+def tax_stock_election_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [before_september_1_after_financial_year, commissioner_allows_later] =>
+        tax_stock_election_time before_september_1_after_financial_year commissioner_allows_later
+    | _ => false)
+theorem tax_stock_election_time_truth_table_row_count : tax_stock_election_time_truth_table.length = 4 := by simp [tax_stock_election_time_truth_table, booleanAssignments_length]
+theorem tax_stock_election_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_election_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_election_time_truth_table_true_count : booleanTrueCount tax_stock_election_time_truth_table = 3 := by decide
+theorem tax_stock_election_time_truth_table_false_count : booleanFalseCount tax_stock_election_time_truth_table = 1 := by decide
+
+def tax_stock_election_written_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [election_in_writing, all_prior_and_subsequent_owners_signed_or_represented] =>
+        tax_stock_election_written election_in_writing all_prior_and_subsequent_owners_signed_or_represented
+    | _ => false)
+theorem tax_stock_election_written_truth_table_row_count : tax_stock_election_written_truth_table.length = 4 := by simp [tax_stock_election_written_truth_table, booleanAssignments_length]
+theorem tax_stock_election_written_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_election_written_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_election_written_truth_table_true_count : booleanTrueCount tax_stock_election_written_truth_table = 1 := by decide
+theorem tax_stock_election_written_truth_table_false_count : booleanFalseCount tax_stock_election_written_truth_table = 3 := by decide
+
+def tax_stock_deceased_signatory_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [required_signatory_died, legal_personal_representative_of_estate_signs] =>
+        tax_stock_deceased_signatory required_signatory_died legal_personal_representative_of_estate_signs
+    | _ => false)
+theorem tax_stock_deceased_signatory_truth_table_row_count : tax_stock_deceased_signatory_truth_table.length = 4 := by simp [tax_stock_deceased_signatory_truth_table, booleanAssignments_length]
+theorem tax_stock_deceased_signatory_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_deceased_signatory_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_deceased_signatory_truth_table_true_count : booleanTrueCount tax_stock_deceased_signatory_truth_table = 1 := by decide
+theorem tax_stock_deceased_signatory_truth_table_false_count : booleanFalseCount tax_stock_deceased_signatory_truth_table = 3 := by decide
+
+def tax_stock_election_ineffective_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [outside_ordinary_family_or_commercial_dealing, consideration_substantially_exceeds_expected_at_elected_value] =>
+        tax_stock_election_ineffective outside_ordinary_family_or_commercial_dealing consideration_substantially_exceeds_expected_at_elected_value
+    | _ => false)
+theorem tax_stock_election_ineffective_truth_table_row_count : tax_stock_election_ineffective_truth_table.length = 4 := by simp [tax_stock_election_ineffective_truth_table, booleanAssignments_length]
+theorem tax_stock_election_ineffective_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_stock_election_ineffective_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_stock_election_ineffective_truth_table_true_count : booleanTrueCount tax_stock_election_ineffective_truth_table = 1 := by decide
+theorem tax_stock_election_ineffective_truth_table_false_count : booleanFalseCount tax_stock_election_ineffective_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

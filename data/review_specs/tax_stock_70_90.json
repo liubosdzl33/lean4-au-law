@@ -1,0 +1,101 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-90",
+  "provision_key": "v3:745d2d83baf3cb8d2a9645847e76cf377c72d43438ef68d68a1706c9ea940d4d",
+  "provision_sha256": "e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-90(2)": {
+      "start": 700,
+      "end": 1739,
+      "sha256": "e138356c44f93785119b12b18b9b9f991ad3aa90e2b35dce294ab247a404fe97"
+    },
+    "70-90(1A)": {
+      "start": 354,
+      "end": 700,
+      "sha256": "141e76088fb5af2aafb6247fa20708d74722039066497276727f36fbf17688f1"
+    },
+    "70-90(1)": {
+      "start": 95,
+      "end": 354,
+      "sha256": "f32b8ece90b7a2ac42ce61e8fded8b9d29ba9d1a6b5e990d692fcec81ff4c0be"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_disposal_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "disposes_of_own_trading_stock",
+        "outside_ordinary_course",
+        "business_carried_on_by_disposer",
+        "item_asset_of_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposes_of_own_trading_stock"
+          },
+          {
+            "var": "outside_ordinary_course"
+          },
+          {
+            "var": "business_carried_on_by_disposer"
+          },
+          {
+            "var": "item_asset_of_business"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) includes market value on the disposal day for a qualifying disposal outside the ordinary course.",
+      "passage_ids": [
+        "70-90(1)"
+      ]
+    },
+    {
+      "id": "tax_stock_gift_valuation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "disposal_is_gift_of_property",
+        "valuation_under_30_212",
+        "valuation_within_90_days_before_or_after_disposal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposal_is_gift_of_property"
+          },
+          {
+            "var": "valuation_under_30_212"
+          },
+          {
+            "var": "valuation_within_90_days_before_or_after_disposal"
+          }
+        ]
+      },
+      "review_note": "Subsection (1A) allows choice of the qualifying gift valuation in place of market value.",
+      "passage_ids": [
+        "70-90(1A)"
+      ]
+    },
+    {
+      "id": "tax_stock_actual_proceeds_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "amount_actually_received_for_disposal_under_70_90"
+      ],
+      "formula": {
+        "var": "amount_actually_received_for_disposal_under_70_90"
+      },
+      "review_note": "Subsection (2) excludes actual proceeds from both assessable and exempt income.",
+      "passage_ids": [
+        "70-90(2)"
+      ]
+    }
+  ]
+}

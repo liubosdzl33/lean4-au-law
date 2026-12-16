@@ -1,0 +1,43 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-115",
+  "provision_key": "v3:496bc3990e45e1fa27ef61cbb6c5205a2f032df02ade2640a6c6f3354a704e47",
+  "provision_sha256": "cc4f6f7864d0a91b85dbe7be6ff37a397ff0ac4ef5ca1c149d3d9fcb33664e2e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-115": {
+      "start": 0,
+      "end": 240,
+      "sha256": "cc4f6f7864d0a91b85dbe7be6ff37a397ff0ac4ef5ca1c149d3d9fcb33664e2e"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_lost_stock_compensation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "received_insurance_or_indemnity_for_lost_trading_stock",
+        "assessable_as_ordinary_income_under_6_5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received_insurance_or_indemnity_for_lost_trading_stock"
+          },
+          {
+            "not": {
+              "var": "assessable_as_ordinary_income_under_6_5"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 70-115 includes insurance or indemnity for lost trading stock when not assessable under section 6-5.",
+      "passage_ids": [
+        "70-115"
+      ]
+    }
+  ]
+}

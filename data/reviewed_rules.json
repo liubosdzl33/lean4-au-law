@@ -116699,6 +116699,888 @@
       "excerpt_sha256": "f235004b09df4ca5d6eba9403d85cac97abe997539cdafc76edfee15bacec48b",
       "reviewed_on": "2026-12-17",
       "locator": "Part II — Provisions relating to the carrying on of banking business / Division 2B — Removal of auditors of ADIs / section 18 Referring matters to professional associations for auditors / subsection (3)"
+    },
+    {
+      "id": "tax_stock_death_market_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) includes market value at death in income up to death.",
+      "boolean_inputs": [
+        "owner_dies",
+        "stock_of_business_at_death"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "owner_dies"
+          },
+          {
+            "var": "stock_of_business_at_death"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-105",
+      "provision_key": "v3:e9493b96d435e70a962b5a9650e5c46c5654b69ee04772fe361671a018b0650b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (1)"
+    },
+    {
+      "id": "tax_stock_death_devolution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) treats the recipient as buying at market value at death, subject to election.",
+      "boolean_inputs": [
+        "entity_on_which_stock_devolves"
+      ],
+      "formula": {
+        "var": "entity_on_which_stock_devolves"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-105",
+      "provision_key": "v3:e9493b96d435e70a962b5a9650e5c46c5654b69ee04772fe361671a018b0650b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (2)"
+    },
+    {
+      "id": "tax_stock_death_closing_election",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) permits the representative to elect closing value, subject to subsections (5) and (7).",
+      "boolean_inputs": [
+        "legal_personal_representative_elects_closing_value"
+      ],
+      "formula": {
+        "var": "legal_personal_representative_elects_closing_value"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-105",
+      "provision_key": "v3:e9493b96d435e70a962b5a9650e5c46c5654b69ee04772fe361671a018b0650b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (3)"
+    },
+    {
+      "id": "tax_stock_death_nil_election",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) permits a nil election for the specified other assets, subject to (5) and (7).",
+      "boolean_inputs": [
+        "asset_covered_by_70_85",
+        "legal_personal_representative_elects_nil"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asset_covered_by_70_85"
+          },
+          {
+            "var": "legal_personal_representative_elects_nil"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-105",
+      "provision_key": "v3:e9493b96d435e70a962b5a9650e5c46c5654b69ee04772fe361671a018b0650b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (4)"
+    },
+    {
+      "id": "tax_stock_death_election_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) requires continuing business and continued holding as stock or business asset as appropriate.",
+      "boolean_inputs": [
+        "business_carried_on_after_death",
+        "stock_or_asset_continues_as_required"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "business_carried_on_after_death"
+          },
+          {
+            "var": "stock_or_asset_continues_as_required"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-105",
+      "provision_key": "v3:e9493b96d435e70a962b5a9650e5c46c5654b69ee04772fe361671a018b0650b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (5)"
+    },
+    {
+      "id": "tax_stock_death_transferee_election",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) substitutes the elected value for the recipient’s deemed purchase amount.",
+      "boolean_inputs": [
+        "valid_election_under_3_or_4"
+      ],
+      "formula": {
+        "var": "valid_election_under_3_or_4"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-105",
+      "provision_key": "v3:e9493b96d435e70a962b5a9650e5c46c5654b69ee04772fe361671a018b0650b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (6)"
+    },
+    {
+      "id": "tax_stock_death_election_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) permits election by the return lodgment day or a later day allowed by the Commissioner.",
+      "boolean_inputs": [
+        "by_lodgment_of_return_for_period_to_death",
+        "commissioner_allows_later"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "by_lodgment_of_return_for_period_to_death"
+          },
+          {
+            "var": "commissioner_allows_later"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-105",
+      "provision_key": "v3:e9493b96d435e70a962b5a9650e5c46c5654b69ee04772fe361671a018b0650b",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-105 Death of owner / subsection (7)"
+    },
+    {
+      "id": "tax_stock_withdrawal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) and (2) deem a sale at cost and immediate repurchase, except for the specified emissions-unit case.",
+      "boolean_inputs": [
+        "stops_holding_as_trading_stock",
+        "still_owns_item",
+        "immediately_held_as_registered_emissions_unit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stops_holding_as_trading_stock"
+          },
+          {
+            "var": "still_owns_item"
+          },
+          {
+            "not": {
+              "var": "immediately_held_as_registered_emissions_unit"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-110",
+      "provision_key": "v3:3e686ff56033370f7dc47020b9373ef5d0b90d9729144460e8a8e14308112609",
+      "extractor_version": 5,
+      "excerpt_sha256": "a54f3579f01c82f91a9d1f20776eddd0e45a1eba0e7271eecc1e93220589fca1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-110 You stop holding an item as trading stock but still own it / subsection (1)"
+    },
+    {
+      "id": "tax_stock_emissions_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes the immediate transition to a registered emissions unit.",
+      "boolean_inputs": [
+        "stops_holding_as_trading_stock",
+        "immediately_held_as_registered_emissions_unit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stops_holding_as_trading_stock"
+          },
+          {
+            "var": "immediately_held_as_registered_emissions_unit"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-110",
+      "provision_key": "v3:3e686ff56033370f7dc47020b9373ef5d0b90d9729144460e8a8e14308112609",
+      "extractor_version": 5,
+      "excerpt_sha256": "a54f3579f01c82f91a9d1f20776eddd0e45a1eba0e7271eecc1e93220589fca1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-110 You stop holding an item as trading stock but still own it / subsection (2)"
+    },
+    {
+      "id": "tax_stock_lost_stock_compensation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 70-115 includes insurance or indemnity for lost trading stock when not assessable under section 6-5.",
+      "boolean_inputs": [
+        "received_insurance_or_indemnity_for_lost_trading_stock",
+        "assessable_as_ordinary_income_under_6_5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received_insurance_or_indemnity_for_lost_trading_stock"
+          },
+          {
+            "not": {
+              "var": "assessable_as_ordinary_income_under_6_5"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-115",
+      "provision_key": "v3:496bc3990e45e1fa27ef61cbb6c5205a2f032df02ade2640a6c6f3354a704e47",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc4f6f7864d0a91b85dbe7be6ff37a397ff0ac4ef5ca1c149d3d9fcb33664e2e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-115 Compensation for lost trading stock"
+    },
+    {
+      "id": "tax_stock_compare",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires a business to compare opening and closing stock values. Division 328 may modify this.",
+      "boolean_inputs": [
+        "carries_on_business"
+      ],
+      "formula": {
+        "var": "carries_on_business"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-35",
+      "provision_key": "v3:997b71f40836bf51f075af643fb7554131ec7326965f21e1249f887938ee8498",
+      "extractor_version": 5,
+      "excerpt_sha256": "57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-35 You include the value of your trading stock in working out your assessable income and deductions / subsection (1)"
+    },
+    {
+      "id": "tax_stock_income",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) includes any excess of closing over opening value in assessable income.",
+      "boolean_inputs": [
+        "business_stock_comparison_applies",
+        "closing_value_exceeds_opening"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "business_stock_comparison_applies"
+          },
+          {
+            "var": "closing_value_exceeds_opening"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-35",
+      "provision_key": "v3:997b71f40836bf51f075af643fb7554131ec7326965f21e1249f887938ee8498",
+      "extractor_version": 5,
+      "excerpt_sha256": "57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-35 You include the value of your trading stock in working out your assessable income and deductions / subsection (2)"
+    },
+    {
+      "id": "tax_stock_deduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) permits a deduction for any excess of opening over closing value.",
+      "boolean_inputs": [
+        "business_stock_comparison_applies",
+        "opening_value_exceeds_closing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "business_stock_comparison_applies"
+          },
+          {
+            "var": "opening_value_exceeds_closing"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-35",
+      "provision_key": "v3:997b71f40836bf51f075af643fb7554131ec7326965f21e1249f887938ee8498",
+      "extractor_version": 5,
+      "excerpt_sha256": "57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-35 You include the value of your trading stock in working out your assessable income and deductions / subsection (3)"
+    },
+    {
+      "id": "tax_stock_opening_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) uses the amount taken into account under Division 70 or Subdivision 328-E at the previous year end.",
+      "boolean_inputs": [
+        "taken_into_account_at_previous_year_end"
+      ],
+      "formula": {
+        "var": "taken_into_account_at_previous_year_end"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-40",
+      "provision_key": "v3:dde04703f38c91ccc09372cd5676b2e22d21567c14d0a46c7d77418c4473e9dd",
+      "extractor_version": 5,
+      "excerpt_sha256": "475e81f290df5eb31e837b500a5369f8e3f212e3222bba51b164f657a0867745",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-40 Value of trading stock at start of income year / subsection (1)"
+    },
+    {
+      "id": "tax_stock_opening_nil",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) sets the opening value to nil if the item was not taken into account.",
+      "boolean_inputs": [
+        "taken_into_account_at_previous_year_end"
+      ],
+      "formula": {
+        "not": {
+          "var": "taken_into_account_at_previous_year_end"
+        }
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-40",
+      "provision_key": "v3:dde04703f38c91ccc09372cd5676b2e22d21567c14d0a46c7d77418c4473e9dd",
+      "extractor_version": 5,
+      "excerpt_sha256": "475e81f290df5eb31e837b500a5369f8e3f212e3222bba51b164f657a0867745",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-40 Value of trading stock at start of income year / subsection (2)"
+    },
+    {
+      "id": "tax_stock_valuation_election",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires an election for each item at one of the listed values, subject to modifications.",
+      "boolean_inputs": [
+        "item_is_trading_stock_on_hand_at_year_end",
+        "elect_cost",
+        "elect_market_selling_value",
+        "elect_replacement_value"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "item_is_trading_stock_on_hand_at_year_end"
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "elect_cost"
+                  },
+                  {
+                    "var": "elect_market_selling_value"
+                  },
+                  {
+                    "var": "elect_replacement_value"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "elect_cost"
+                    },
+                    {
+                      "var": "elect_market_selling_value"
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "elect_cost"
+                    },
+                    {
+                      "var": "elect_replacement_value"
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "elect_market_selling_value"
+                    },
+                    {
+                      "var": "elect_replacement_value"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-45",
+      "provision_key": "v3:17e49861e486071b223eb24690b7d7ce72c75c8ad637103cef89530edf713675",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-45 Value of trading stock at end of income year / subsection (1)"
+    },
+    {
+      "id": "tax_stock_gst_adjustment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1A) disregards the input tax credit to which the taxpayer would be entitled on the stated hypothetical acquisition.",
+      "boolean_inputs": [
+        "item_is_trading_stock",
+        "supply_cannot_be_taxable",
+        "hypothetical_acquisition_at_year_end",
+        "solely_creditable_purpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "item_is_trading_stock"
+          },
+          {
+            "not": {
+              "var": "supply_cannot_be_taxable"
+            }
+          },
+          {
+            "var": "hypothetical_acquisition_at_year_end"
+          },
+          {
+            "var": "solely_creditable_purpose"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-45",
+      "provision_key": "v3:17e49861e486071b223eb24690b7d7ce72c75c8ad637103cef89530edf713675",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-45 Value of trading stock at end of income year / subsection (1A)"
+    },
+    {
+      "id": "tax_stock_other_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) identifies modifications and alternative valuations, including the table of other provisions.",
+      "boolean_inputs": [
+        "other_valuation_rule_applies"
+      ],
+      "formula": {
+        "var": "other_valuation_rule_applies"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-45",
+      "provision_key": "v3:17e49861e486071b223eb24690b7d7ce72c75c8ad637103cef89530edf713675",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba50cb9e02979e70952f7c1e4ed63e0ffdc4ec23942781f340a9b062bf7be9a7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / General rules / section 70-45 Value of trading stock at end of income year / subsection (2)"
+    },
+    {
+      "id": "tax_stock_below_values_election",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 70-50 permits a value below all standard values when warranted and reasonable.",
+      "boolean_inputs": [
+        "item_is_trading_stock",
+        "obsolescence_warrants_reduction",
+        "other_special_circumstances_warrant_reduction",
+        "elected_value_reasonable",
+        "below_all_70_45_values"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "item_is_trading_stock"
+          },
+          {
+            "or": [
+              {
+                "var": "obsolescence_warrants_reduction"
+              },
+              {
+                "var": "other_special_circumstances_warrant_reduction"
+              }
+            ]
+          },
+          {
+            "var": "elected_value_reasonable"
+          },
+          {
+            "var": "below_all_70_45_values"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-50",
+      "provision_key": "v3:61d92e439a202a31c228141a4ee4d583e6e793d7aad088f20cca37c92a52b00d",
+      "extractor_version": 5,
+      "excerpt_sha256": "a169457050a35032236e766ef16a310347eabc866674e0fa771d0f60fd08786b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Special valuation rules / section 70-50 Valuation if trading stock obsolete etc."
+    },
+    {
+      "id": "tax_stock_disposal_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) includes market value on the disposal day for a qualifying disposal outside the ordinary course.",
+      "boolean_inputs": [
+        "disposes_of_own_trading_stock",
+        "outside_ordinary_course",
+        "business_carried_on_by_disposer",
+        "item_asset_of_business"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposes_of_own_trading_stock"
+          },
+          {
+            "var": "outside_ordinary_course"
+          },
+          {
+            "var": "business_carried_on_by_disposer"
+          },
+          {
+            "var": "item_asset_of_business"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-90",
+      "provision_key": "v3:745d2d83baf3cb8d2a9645847e76cf377c72d43438ef68d68a1706c9ea940d4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-90 Assessable income on disposal of trading stock outside the ordinary course of business / subsection (1)"
+    },
+    {
+      "id": "tax_stock_gift_valuation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1A) allows choice of the qualifying gift valuation in place of market value.",
+      "boolean_inputs": [
+        "disposal_is_gift_of_property",
+        "valuation_under_30_212",
+        "valuation_within_90_days_before_or_after_disposal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposal_is_gift_of_property"
+          },
+          {
+            "var": "valuation_under_30_212"
+          },
+          {
+            "var": "valuation_within_90_days_before_or_after_disposal"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-90",
+      "provision_key": "v3:745d2d83baf3cb8d2a9645847e76cf377c72d43438ef68d68a1706c9ea940d4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-90 Assessable income on disposal of trading stock outside the ordinary course of business / subsection (1A)"
+    },
+    {
+      "id": "tax_stock_actual_proceeds_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes actual proceeds from both assessable and exempt income.",
+      "boolean_inputs": [
+        "amount_actually_received_for_disposal_under_70_90"
+      ],
+      "formula": {
+        "var": "amount_actually_received_for_disposal_under_70_90"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-90",
+      "provision_key": "v3:745d2d83baf3cb8d2a9645847e76cf377c72d43438ef68d68a1706c9ea940d4d",
+      "extractor_version": 5,
+      "excerpt_sha256": "e71a49cf7c1ccb2aa3122f27643bfc833125c3652bf9c87fbeb11304474aa227",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-90 Assessable income on disposal of trading stock outside the ordinary course of business / subsection (2)"
+    },
+    {
+      "id": "tax_stock_acquirer_price",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 70-95 treats the acquirer as buying for the amount included under 70-90.",
+      "boolean_inputs": [
+        "disposes_of_own_trading_stock",
+        "outside_ordinary_course",
+        "acquirer_of_item"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposes_of_own_trading_stock"
+          },
+          {
+            "var": "outside_ordinary_course"
+          },
+          {
+            "var": "acquirer_of_item"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-95",
+      "provision_key": "v3:18d1118367d559d0763f0faef6b1ed6fe208ed5087f67f90bbd7974d5a30148d",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc73c91cbba845355e40129e8aad8748d33953e2bbb17ce5b548652c2f13db01",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-95 Purchase price is taken to be market value"
+    },
+    {
+      "id": "tax_stock_notional_disposal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) deems disposal outside the ordinary course when ownership changes in the specified way.",
+      "boolean_inputs": [
+        "stops_being_transferor_stock",
+        "transferor_sole_owner_immediately_after",
+        "prior_owner_retains_interest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stops_being_transferor_stock"
+          },
+          {
+            "not": {
+              "var": "transferor_sole_owner_immediately_after"
+            }
+          },
+          {
+            "var": "prior_owner_retains_interest"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (1)"
+    },
+    {
+      "id": "tax_stock_market_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) includes market value on the day stock ceases to be on hand, subject to the election.",
+      "boolean_inputs": [
+        "notional_disposal_under_70_100_1"
+      ],
+      "formula": {
+        "var": "notional_disposal_under_70_100_1"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (2)"
+    },
+    {
+      "id": "tax_stock_transferee_price",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) treats the subsequent owners as buying for the same value on that day, subject to election.",
+      "boolean_inputs": [
+        "notional_disposal_under_70_100_1"
+      ],
+      "formula": {
+        "var": "notional_disposal_under_70_100_1"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (3)"
+    },
+    {
+      "id": "tax_stock_closing_value_choice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) permits an election to use the value as if the income year ended on the disposal day, subject to (6)–(10).",
+      "boolean_inputs": [
+        "election_made_to_use_end_of_day_closing_value"
+      ],
+      "formula": {
+        "var": "election_made_to_use_end_of_day_closing_value"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (4)"
+    },
+    {
+      "id": "tax_stock_elected_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) includes the elected value in the transferor’s income and deems the transferee to buy at that value.",
+      "boolean_inputs": [
+        "valid_closing_value_election"
+      ],
+      "formula": {
+        "var": "valid_closing_value_election"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (5)"
+    },
+    {
+      "id": "tax_stock_closing_election",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) states the substantive conditions for the closing-value election. The timing rule in (7) also applies.",
+      "boolean_inputs": [
+        "transferee_business_asset_immediately_after",
+        "prior_owners_interests_at_least_25_percent_market_value",
+        "elected_value_below_market",
+        "item_is_thing_in_action"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferee_business_asset_immediately_after"
+          },
+          {
+            "var": "prior_owners_interests_at_least_25_percent_market_value"
+          },
+          {
+            "var": "elected_value_below_market"
+          },
+          {
+            "not": {
+              "var": "item_is_thing_in_action"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (6)"
+    },
+    {
+      "id": "tax_stock_election_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) sets the election deadline and permits the Commissioner to allow later.",
+      "boolean_inputs": [
+        "before_september_1_after_financial_year",
+        "commissioner_allows_later"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "before_september_1_after_financial_year"
+          },
+          {
+            "var": "commissioner_allows_later"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (7)"
+    },
+    {
+      "id": "tax_stock_election_written",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (8) requires writing and signatures by or for each owner immediately before and after.",
+      "boolean_inputs": [
+        "election_in_writing",
+        "all_prior_and_subsequent_owners_signed_or_represented"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "election_in_writing"
+          },
+          {
+            "var": "all_prior_and_subsequent_owners_signed_or_represented"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (8)"
+    },
+    {
+      "id": "tax_stock_deceased_signatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (9) permits the legal personal representative to sign for a deceased signatory.",
+      "boolean_inputs": [
+        "required_signatory_died",
+        "legal_personal_representative_of_estate_signs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "required_signatory_died"
+          },
+          {
+            "var": "legal_personal_representative_of_estate_signs"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (9)"
+    },
+    {
+      "id": "tax_stock_election_ineffective",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (10) denies effect when both the dealing and excess-consideration conditions apply.",
+      "boolean_inputs": [
+        "outside_ordinary_family_or_commercial_dealing",
+        "consideration_substantially_exceeds_expected_at_elected_value"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outside_ordinary_family_or_commercial_dealing"
+          },
+          {
+            "var": "consideration_substantially_exceeds_expected_at_elected_value"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "70-100",
+      "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+      "extractor_version": 5,
+      "excerpt_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 25 — Trading stock / Division 70 — Trading stock / Operative provisions / section 70-100 Notional disposal when you stop holding an item as trading stock / subsection (10)"
     }
   ]
 }

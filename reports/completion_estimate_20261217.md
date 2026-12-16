@@ -16,9 +16,9 @@ sensitive to model availability, retries and segment complexity.
 
 ## Formalisation coverage
 
-The [coverage audit](formalization_gap.json) matches 3,359 source-bound rules
-to 928 of 23,111 extracted headings across 18 pinned sources, about 4%.
-The remaining 22,183 headings have no matching rule in this audit. A matching
+The [coverage audit](formalization_gap.json) matches 3,392 source-bound rules
+to 938 of 23,111 extracted headings across 18 pinned sources, about 4%.
+The remaining 22,173 headings have no matching rule in this audit. A matching
 rule may cover only part of a heading. The heading audit and the segment queue
 use different units and source sets.
 

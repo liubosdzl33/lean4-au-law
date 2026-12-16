@@ -1,0 +1,75 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-110",
+  "provision_key": "v3:3e686ff56033370f7dc47020b9373ef5d0b90d9729144460e8a8e14308112609",
+  "provision_sha256": "a54f3579f01c82f91a9d1f20776eddd0e45a1eba0e7271eecc1e93220589fca1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-110(2)": {
+      "start": 1310,
+      "end": 1864,
+      "sha256": "17063f4bf72208b64b0e59c594266387b270ee3d8111bab99758bf8c336a897a"
+    },
+    "70-110(1)": {
+      "start": 68,
+      "end": 1310,
+      "sha256": "480b8f237aa39b541bf7463530f3c1c532c6d37f629fbd8442cddfad717405fc"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_withdrawal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "stops_holding_as_trading_stock",
+        "still_owns_item",
+        "immediately_held_as_registered_emissions_unit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stops_holding_as_trading_stock"
+          },
+          {
+            "var": "still_owns_item"
+          },
+          {
+            "not": {
+              "var": "immediately_held_as_registered_emissions_unit"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (1) and (2) deem a sale at cost and immediate repurchase, except for the specified emissions-unit case.",
+      "passage_ids": [
+        "70-110(1)"
+      ]
+    },
+    {
+      "id": "tax_stock_emissions_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "stops_holding_as_trading_stock",
+        "immediately_held_as_registered_emissions_unit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stops_holding_as_trading_stock"
+          },
+          {
+            "var": "immediately_held_as_registered_emissions_unit"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes the immediate transition to a registered emissions unit.",
+      "passage_ids": [
+        "70-110(2)"
+      ]
+    }
+  ]
+}

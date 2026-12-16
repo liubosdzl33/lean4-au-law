@@ -1,0 +1,185 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-105",
+  "provision_key": "v3:e9493b96d435e70a962b5a9650e5c46c5654b69ee04772fe361671a018b0650b",
+  "provision_sha256": "9e5162c2a4ea0e631b9adbe705ae8e89fb3999c368d30695829594bbfef0cc61",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-105(3)": {
+      "start": 500,
+      "end": 764,
+      "sha256": "2ab45267cd7a4fb4488805b50ce86e2abc0d7aec00519afee8d8d776760dd8b1"
+    },
+    "70-105(7)": {
+      "start": 1460,
+      "end": 1677,
+      "sha256": "1ba46ddeb29d58a55e1569c4f4c4520ad9f7001b5779a4d26dfae3102fa2251c"
+    },
+    "70-105(6)": {
+      "start": 1299,
+      "end": 1460,
+      "sha256": "7ee270bc576c0d8913ed2982fb45224f55b2712aaaf42a535606acbf15faca5d"
+    },
+    "70-105(4)": {
+      "start": 764,
+      "end": 1013,
+      "sha256": "21fe4e9bcdb51403734e3faa3e128cfabc7fcfd55129a116eecd6fc9121a5c2c"
+    },
+    "70-105(5)": {
+      "start": 1013,
+      "end": 1299,
+      "sha256": "bc3d1649340754cc21cedb534d5310ab4247969f5c67f672f5a106de95c51ad1"
+    },
+    "70-105(1)": {
+      "start": 24,
+      "end": 379,
+      "sha256": "a52099890d71045674bc390c94c52c90b768d63db8cd5b20b02593c23c76182a"
+    },
+    "70-105(2)": {
+      "start": 379,
+      "end": 500,
+      "sha256": "eed74f7cf2b492df7cb688849147cd14ce282239cff759f6f403b4743944e4c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_death_market_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "owner_dies",
+        "stock_of_business_at_death"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "owner_dies"
+          },
+          {
+            "var": "stock_of_business_at_death"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) includes market value at death in income up to death.",
+      "passage_ids": [
+        "70-105(1)"
+      ]
+    },
+    {
+      "id": "tax_stock_death_devolution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "entity_on_which_stock_devolves"
+      ],
+      "formula": {
+        "var": "entity_on_which_stock_devolves"
+      },
+      "review_note": "Subsection (2) treats the recipient as buying at market value at death, subject to election.",
+      "passage_ids": [
+        "70-105(2)"
+      ]
+    },
+    {
+      "id": "tax_stock_death_closing_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "legal_personal_representative_elects_closing_value"
+      ],
+      "formula": {
+        "var": "legal_personal_representative_elects_closing_value"
+      },
+      "review_note": "Subsection (3) permits the representative to elect closing value, subject to subsections (5) and (7).",
+      "passage_ids": [
+        "70-105(3)"
+      ]
+    },
+    {
+      "id": "tax_stock_death_nil_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "asset_covered_by_70_85",
+        "legal_personal_representative_elects_nil"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asset_covered_by_70_85"
+          },
+          {
+            "var": "legal_personal_representative_elects_nil"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) permits a nil election for the specified other assets, subject to (5) and (7).",
+      "passage_ids": [
+        "70-105(4)"
+      ]
+    },
+    {
+      "id": "tax_stock_death_election_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "business_carried_on_after_death",
+        "stock_or_asset_continues_as_required"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "business_carried_on_after_death"
+          },
+          {
+            "var": "stock_or_asset_continues_as_required"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) requires continuing business and continued holding as stock or business asset as appropriate.",
+      "passage_ids": [
+        "70-105(5)"
+      ]
+    },
+    {
+      "id": "tax_stock_death_transferee_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "valid_election_under_3_or_4"
+      ],
+      "formula": {
+        "var": "valid_election_under_3_or_4"
+      },
+      "review_note": "Subsection (6) substitutes the elected value for the recipient’s deemed purchase amount.",
+      "passage_ids": [
+        "70-105(6)"
+      ]
+    },
+    {
+      "id": "tax_stock_death_election_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "by_lodgment_of_return_for_period_to_death",
+        "commissioner_allows_later"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "by_lodgment_of_return_for_period_to_death"
+          },
+          {
+            "var": "commissioner_allows_later"
+          }
+        ]
+      },
+      "review_note": "Subsection (7) permits election by the return lodgment day or a later day allowed by the Commissioner.",
+      "passage_ids": [
+        "70-105(7)"
+      ]
+    }
+  ]
+}

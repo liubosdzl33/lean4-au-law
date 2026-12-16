@@ -14866,6 +14866,172 @@
       "expect": "disjoint",
       "interpretation": "The prior-notice screen requires written notice to the ADI as well as the auditor and opportunity to submit.",
       "domain": true
+    },
+    {
+      "id": "stock-increase-decrease",
+      "variables": [
+        "business_stock_comparison_applies",
+        "closing_value_exceeds_opening",
+        "opening_value_exceeds_closing"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_stock_income",
+          "inputs": {
+            "business_stock_comparison_applies": {
+              "var": "business_stock_comparison_applies"
+            },
+            "closing_value_exceeds_opening": {
+              "var": "closing_value_exceeds_opening"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_stock_deduction",
+          "inputs": {
+            "business_stock_comparison_applies": {
+              "var": "business_stock_comparison_applies"
+            },
+            "opening_value_exceeds_closing": {
+              "var": "opening_value_exceeds_closing"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Opening and closing values are compared in the same unit and cannot both exceed each other.",
+      "domain": {
+        "not": {
+          "and": [
+            {
+              "var": "closing_value_exceeds_opening"
+            },
+            {
+              "var": "opening_value_exceeds_closing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stock-withdrawal-emissions",
+      "variables": [
+        "stops_holding_as_trading_stock",
+        "still_owns_item",
+        "immediately_held_as_registered_emissions_unit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_stock_withdrawal",
+          "inputs": {
+            "stops_holding_as_trading_stock": {
+              "var": "stops_holding_as_trading_stock"
+            },
+            "still_owns_item": {
+              "var": "still_owns_item"
+            },
+            "immediately_held_as_registered_emissions_unit": {
+              "var": "immediately_held_as_registered_emissions_unit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "immediately_held_as_registered_emissions_unit"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 70-110 excludes immediate holding as a registered emissions unit.",
+      "domain": true
+    },
+    {
+      "id": "stock-election-no-effect",
+      "variables": [
+        "outside_ordinary_family_or_commercial_dealing",
+        "consideration_substantially_exceeds_expected_at_elected_value",
+        "otherwise_valid"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "var": "otherwise_valid"
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_stock_election_ineffective",
+                "inputs": {
+                  "outside_ordinary_family_or_commercial_dealing": {
+                    "var": "outside_ordinary_family_or_commercial_dealing"
+                  },
+                  "consideration_substantially_exceeds_expected_at_elected_value": {
+                    "var": "consideration_substantially_exceeds_expected_at_elected_value"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_stock_election_ineffective",
+          "inputs": {
+            "outside_ordinary_family_or_commercial_dealing": {
+              "var": "outside_ordinary_family_or_commercial_dealing"
+            },
+            "consideration_substantially_exceeds_expected_at_elected_value": {
+              "var": "consideration_substantially_exceeds_expected_at_elected_value"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The 70-100(10) condition defeats an otherwise valid election.",
+      "domain": true
+    },
+    {
+      "id": "stock-market-value-and-proceeds",
+      "variables": [
+        "disposes_of_own_trading_stock",
+        "outside_ordinary_course",
+        "business_carried_on_by_disposer",
+        "item_asset_of_business",
+        "amount_actually_received_for_disposal_under_70_90"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_stock_disposal_scope",
+          "inputs": {
+            "disposes_of_own_trading_stock": {
+              "var": "disposes_of_own_trading_stock"
+            },
+            "outside_ordinary_course": {
+              "var": "outside_ordinary_course"
+            },
+            "business_carried_on_by_disposer": {
+              "var": "business_carried_on_by_disposer"
+            },
+            "item_asset_of_business": {
+              "var": "item_asset_of_business"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_stock_actual_proceeds_excluded",
+          "inputs": {
+            "amount_actually_received_for_disposal_under_70_90": {
+              "var": "amount_actually_received_for_disposal_under_70_90"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A qualifying disposal can include market value while excluding actual proceeds under 70-90(2).",
+      "domain": true
     }
   ]
 }

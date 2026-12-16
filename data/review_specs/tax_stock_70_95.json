@@ -1,0 +1,45 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-95",
+  "provision_key": "v3:18d1118367d559d0763f0faef6b1ed6fe208ed5087f67f90bbd7974d5a30148d",
+  "provision_sha256": "dc73c91cbba845355e40129e8aad8748d33953e2bbb17ce5b548652c2f13db01",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-95": {
+      "start": 0,
+      "end": 310,
+      "sha256": "dc73c91cbba845355e40129e8aad8748d33953e2bbb17ce5b548652c2f13db01"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_acquirer_price",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "disposes_of_own_trading_stock",
+        "outside_ordinary_course",
+        "acquirer_of_item"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disposes_of_own_trading_stock"
+          },
+          {
+            "var": "outside_ordinary_course"
+          },
+          {
+            "var": "acquirer_of_item"
+          }
+        ]
+      },
+      "review_note": "Section 70-95 treats the acquirer as buying for the amount included under 70-90.",
+      "passage_ids": [
+        "70-95"
+      ]
+    }
+  ]
+}

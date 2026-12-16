@@ -1,0 +1,277 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-100",
+  "provision_key": "v3:ef30025daf2750ca36a75b2f974bda76b22438a05404b2832641f60c22374841",
+  "provision_sha256": "98c3740ccf1a40dbc6c80b2e211deea6f77a34da38b9bff9afbb3f1da85699ad",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-100(8)": {
+      "start": 2645,
+      "end": 2888,
+      "sha256": "0a5e0f5160ed9340fa2511dd52da009fe88836d3419e648a4d87e95912a53b71"
+    },
+    "70-100(9)": {
+      "start": 2888,
+      "end": 3065,
+      "sha256": "b38c8532cab77827e9bd4dec6f5fd769e22ec3187c4d66a86b36675ea1b30a92"
+    },
+    "70-100(3)": {
+      "start": 1162,
+      "end": 1425,
+      "sha256": "00ab0251f75307d30112f25cc6fdd7491ca32bce4bb87eb5ac8b656202dbc262"
+    },
+    "70-100(7)": {
+      "start": 2404,
+      "end": 2645,
+      "sha256": "cff995d5a317613f4987fe5aefe4a6ca1f7922f95dd50ec55b0c5577a40459c8"
+    },
+    "70-100(6)": {
+      "start": 1859,
+      "end": 2404,
+      "sha256": "99b273c602adc22b0b1324c52ecf091c3d3dfcea1109ef9c8d95de438d3bf526"
+    },
+    "70-100(4)": {
+      "start": 1425,
+      "end": 1638,
+      "sha256": "2d21c0a86cd20eda5be1b16c69000f97d3710a63e6bb77276854ad6086dcb10f"
+    },
+    "70-100(5)": {
+      "start": 1638,
+      "end": 1859,
+      "sha256": "b7cacf3487b19bcc4a771db60ee33da88181020d5d948c9d8a0847c57389b25d"
+    },
+    "70-100(1)": {
+      "start": 74,
+      "end": 1001,
+      "sha256": "f784fd868038f3368f9fa5f1944ff8f8d31d173f2459ba3fac89c357b0f3d716"
+    },
+    "70-100(10)": {
+      "start": 3065,
+      "end": 3726,
+      "sha256": "8ccba005ab3c2c0aa5047c4e10afc61847ac1b5aae21c6c153457d3d54d64172"
+    },
+    "70-100(2)": {
+      "start": 1001,
+      "end": 1162,
+      "sha256": "d1cc387edfa354e2f9fc9fca0cd8ee6b0cc1c48896d4728f4d0e8ff742b113d4"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_notional_disposal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "stops_being_transferor_stock",
+        "transferor_sole_owner_immediately_after",
+        "prior_owner_retains_interest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stops_being_transferor_stock"
+          },
+          {
+            "not": {
+              "var": "transferor_sole_owner_immediately_after"
+            }
+          },
+          {
+            "var": "prior_owner_retains_interest"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) deems disposal outside the ordinary course when ownership changes in the specified way.",
+      "passage_ids": [
+        "70-100(1)"
+      ]
+    },
+    {
+      "id": "tax_stock_market_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "notional_disposal_under_70_100_1"
+      ],
+      "formula": {
+        "var": "notional_disposal_under_70_100_1"
+      },
+      "review_note": "Subsection (2) includes market value on the day stock ceases to be on hand, subject to the election.",
+      "passage_ids": [
+        "70-100(2)"
+      ]
+    },
+    {
+      "id": "tax_stock_transferee_price",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notional_disposal_under_70_100_1"
+      ],
+      "formula": {
+        "var": "notional_disposal_under_70_100_1"
+      },
+      "review_note": "Subsection (3) treats the subsequent owners as buying for the same value on that day, subject to election.",
+      "passage_ids": [
+        "70-100(3)"
+      ]
+    },
+    {
+      "id": "tax_stock_closing_value_choice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "election_made_to_use_end_of_day_closing_value"
+      ],
+      "formula": {
+        "var": "election_made_to_use_end_of_day_closing_value"
+      },
+      "review_note": "Subsection (4) permits an election to use the value as if the income year ended on the disposal day, subject to (6)–(10).",
+      "passage_ids": [
+        "70-100(4)"
+      ]
+    },
+    {
+      "id": "tax_stock_elected_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "valid_closing_value_election"
+      ],
+      "formula": {
+        "var": "valid_closing_value_election"
+      },
+      "review_note": "Subsection (5) includes the elected value in the transferor’s income and deems the transferee to buy at that value.",
+      "passage_ids": [
+        "70-100(5)"
+      ]
+    },
+    {
+      "id": "tax_stock_closing_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "transferee_business_asset_immediately_after",
+        "prior_owners_interests_at_least_25_percent_market_value",
+        "elected_value_below_market",
+        "item_is_thing_in_action"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferee_business_asset_immediately_after"
+          },
+          {
+            "var": "prior_owners_interests_at_least_25_percent_market_value"
+          },
+          {
+            "var": "elected_value_below_market"
+          },
+          {
+            "not": {
+              "var": "item_is_thing_in_action"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (6) states the substantive conditions for the closing-value election. The timing rule in (7) also applies.",
+      "passage_ids": [
+        "70-100(6)"
+      ]
+    },
+    {
+      "id": "tax_stock_election_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "before_september_1_after_financial_year",
+        "commissioner_allows_later"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "before_september_1_after_financial_year"
+          },
+          {
+            "var": "commissioner_allows_later"
+          }
+        ]
+      },
+      "review_note": "Subsection (7) sets the election deadline and permits the Commissioner to allow later.",
+      "passage_ids": [
+        "70-100(7)"
+      ]
+    },
+    {
+      "id": "tax_stock_election_written",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "election_in_writing",
+        "all_prior_and_subsequent_owners_signed_or_represented"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "election_in_writing"
+          },
+          {
+            "var": "all_prior_and_subsequent_owners_signed_or_represented"
+          }
+        ]
+      },
+      "review_note": "Subsection (8) requires writing and signatures by or for each owner immediately before and after.",
+      "passage_ids": [
+        "70-100(8)"
+      ]
+    },
+    {
+      "id": "tax_stock_deceased_signatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "required_signatory_died",
+        "legal_personal_representative_of_estate_signs"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "required_signatory_died"
+          },
+          {
+            "var": "legal_personal_representative_of_estate_signs"
+          }
+        ]
+      },
+      "review_note": "Subsection (9) permits the legal personal representative to sign for a deceased signatory.",
+      "passage_ids": [
+        "70-100(9)"
+      ]
+    },
+    {
+      "id": "tax_stock_election_ineffective",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "outside_ordinary_family_or_commercial_dealing",
+        "consideration_substantially_exceeds_expected_at_elected_value"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "outside_ordinary_family_or_commercial_dealing"
+          },
+          {
+            "var": "consideration_substantially_exceeds_expected_at_elected_value"
+          }
+        ]
+      },
+      "review_note": "Subsection (10) denies effect when both the dealing and excess-consideration conditions apply.",
+      "passage_ids": [
+        "70-100(10)"
+      ]
+    }
+  ]
+}

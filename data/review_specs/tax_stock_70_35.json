@@ -1,0 +1,89 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-35",
+  "provision_key": "v3:997b71f40836bf51f075af643fb7554131ec7326965f21e1249f887938ee8498",
+  "provision_sha256": "57fef2285d24ed8bb5893c1a9bf985e5d7c575f33d0fadfb0b306099fdf26d7c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-35(2)": {
+      "start": 422,
+      "end": 562,
+      "sha256": "d6f2a497629262a277cf314b15edd4843b57af426d75a7983a3f9a40953664d9"
+    },
+    "70-35(3)": {
+      "start": 562,
+      "end": 703,
+      "sha256": "0cdbcf62f0bb275ee3a047259432cf3f13ba2bb18237356071744dc439ddd5a6"
+    },
+    "70-35(1)": {
+      "start": 105,
+      "end": 422,
+      "sha256": "c6a2a2a3a60335517fd23f102a9c15e6763d41d41f294afa885f50cad7d86a83"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_compare",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "carries_on_business"
+      ],
+      "formula": {
+        "var": "carries_on_business"
+      },
+      "review_note": "Subsection (1) requires a business to compare opening and closing stock values. Division 328 may modify this.",
+      "passage_ids": [
+        "70-35(1)"
+      ]
+    },
+    {
+      "id": "tax_stock_income",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "business_stock_comparison_applies",
+        "closing_value_exceeds_opening"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "business_stock_comparison_applies"
+          },
+          {
+            "var": "closing_value_exceeds_opening"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) includes any excess of closing over opening value in assessable income.",
+      "passage_ids": [
+        "70-35(2)"
+      ]
+    },
+    {
+      "id": "tax_stock_deduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "business_stock_comparison_applies",
+        "opening_value_exceeds_closing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "business_stock_comparison_applies"
+          },
+          {
+            "var": "opening_value_exceeds_closing"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) permits a deduction for any excess of opening over closing value.",
+      "passage_ids": [
+        "70-35(3)"
+      ]
+    }
+  ]
+}

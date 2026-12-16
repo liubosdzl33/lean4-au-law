@@ -1,0 +1,55 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "70-40",
+  "provision_key": "v3:dde04703f38c91ccc09372cd5676b2e22d21567c14d0a46c7d77418c4473e9dd",
+  "provision_sha256": "475e81f290df5eb31e837b500a5369f8e3f212e3222bba51b164f657a0867745",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "70-40(2)": {
+      "start": 321,
+      "end": 530,
+      "sha256": "e80cef7da7af7f6d681d2eee3b907b20e75da71b6f909884582f4e69e9f709ca"
+    },
+    "70-40(1)": {
+      "start": 55,
+      "end": 321,
+      "sha256": "52d56d5241169a7730f11acdeff687fed01f22bfb84c370648e5d0cef8822dd3"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_stock_opening_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "taken_into_account_at_previous_year_end"
+      ],
+      "formula": {
+        "var": "taken_into_account_at_previous_year_end"
+      },
+      "review_note": "Subsection (1) uses the amount taken into account under Division 70 or Subdivision 328-E at the previous year end.",
+      "passage_ids": [
+        "70-40(1)"
+      ]
+    },
+    {
+      "id": "tax_stock_opening_nil",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "taken_into_account_at_previous_year_end"
+      ],
+      "formula": {
+        "not": {
+          "var": "taken_into_account_at_previous_year_end"
+        }
+      },
+      "review_note": "Subsection (2) sets the opening value to nil if the item was not taken into account.",
+      "passage_ids": [
+        "70-40(2)"
+      ]
+    }
+  ]
+}

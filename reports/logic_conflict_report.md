@@ -3418,3 +3418,12 @@ ADIs, the 13A(3) priority qualification and notice to the ADI before auditor
 removal. All 360 configured checks meet their expectations. The
 [section 18 draft comparison](banking_management_bindings.json) concerns
 candidate encoding differences, not a demonstrated conflict in the Act.
+
+
+## Trading stock
+
+Four [trading-stock checks](../docs/TRADING_STOCK.md) test opposite annual
+adjustments, the registered-emissions-unit exception, and ineffective
+elections. Market-value inclusion and exclusion of actual proceeds can
+coexist. These checks use supplied facts and do not establish nationwide
+consistency.

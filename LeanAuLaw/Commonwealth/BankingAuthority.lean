@@ -113,7 +113,7 @@ theorem early_direction_excluded (a b c d e f g h i j : Bool) (days : Nat)
   simp [auditorDirectionScreen, Nat.not_le.mpr early]
 
 theorem unconsidered_submission_excludes_direction
-    (a b c d e f g i j : Bool) (days : Nat) :
+    (a b c d e f g j : Bool) (days : Nat) :
     auditorDirectionScreen a b c d e f g true false j days = false := by
   simp [auditorDirectionScreen]
 

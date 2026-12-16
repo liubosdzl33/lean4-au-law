@@ -22,30 +22,6 @@ theorem social_security_act_1991_s98_dsp_payability_depends_on_nilMerelyBecauseS
 theorem social_security_act_1991_s98_dsp_payability_rejecting_assignment :
     social_security_act_1991_s98_dsp_payability false false = false := rfl
 
-/- Reviewed on 2026-12-15. Models only the disability-support-pension non-payability screen in section 103(1)-(2): subsection (1) for a person already receiving a service pension or veteran payment, and subsection (2) for a person receiving disability support pension when another listed payment becomes payable. `anotherListedPaymentBecomesPayable` abstracts the payment categories listed in subsection (2); the note that another payment will generally not become payable until claimed is not modeled. Inputs are supplied legal-fact classifications. Subsections (3)-(7), incorporated definitions, timing, and other payability rules are outside this rule; true means only that the subsection (1) or (2) screen applies.
-   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion.
-   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
-   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
-   Extracted provision SHA-256: d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928. -/
-def social_security_act_1991_s103_multiple_entitlement_screen (alreadyReceivingServicePension alreadyReceivingVeteranPayment receivingDisabilitySupportPension anotherListedPaymentBecomesPayable : Bool) : Bool :=
-  (alreadyReceivingServicePension || alreadyReceivingVeteranPayment || (receivingDisabilitySupportPension && anotherListedPaymentBecomesPayable))
-theorem social_security_act_1991_s103_multiple_entitlement_screen_satisfying_assignment :
-    social_security_act_1991_s103_multiple_entitlement_screen false false true true = true := rfl
-theorem social_security_act_1991_s103_multiple_entitlement_screen_depends_on_alreadyReceivingServicePension :
-    (social_security_act_1991_s103_multiple_entitlement_screen false false false false = false) ∧
-      social_security_act_1991_s103_multiple_entitlement_screen true false false false = true := by constructor <;> rfl
-theorem social_security_act_1991_s103_multiple_entitlement_screen_depends_on_alreadyReceivingVeteranPayment :
-    (social_security_act_1991_s103_multiple_entitlement_screen false false false false = false) ∧
-      social_security_act_1991_s103_multiple_entitlement_screen false true false false = true := by constructor <;> rfl
-theorem social_security_act_1991_s103_multiple_entitlement_screen_depends_on_receivingDisabilitySupportPension :
-    (social_security_act_1991_s103_multiple_entitlement_screen false false false true = false) ∧
-      social_security_act_1991_s103_multiple_entitlement_screen false false true true = true := by constructor <;> rfl
-theorem social_security_act_1991_s103_multiple_entitlement_screen_depends_on_anotherListedPaymentBecomesPayable :
-    (social_security_act_1991_s103_multiple_entitlement_screen false false true false = false) ∧
-      social_security_act_1991_s103_multiple_entitlement_screen false false true true = true := by constructor <;> rfl
-theorem social_security_act_1991_s103_multiple_entitlement_screen_rejecting_assignment :
-    social_security_act_1991_s103_multiple_entitlement_screen false false false false = false := rfl
-
 /- Reviewed on 2026-12-15. Models only section 95(1)-(2) qualification on the basis of permanent blindness. `residencePathwayAtOnsetSatisfied` abstracts one of the alternatives in subsection (1)(c), and `currentResidenceStatusSatisfied` abstracts one of the alternatives in (d); the Secretary's determination and statutory residence concepts are not decided here. `blindnessBroughtAboutForListedAvoidancePurpose` abstracts the subsection (2) disqualification involving an intent to obtain disability support pension or one of the listed exemptions. Permanent-blindness classification, age, and all other inputs are supplied facts. The rule does not model the general qualification path in section 94 or any other eligibility provisions.
    Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 95 Qualification for disability support pension—permanent blindness.
    Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
@@ -72,27 +48,6 @@ theorem social_security_act_1991_s95_permanent_blindness_qualification_depends_o
       social_security_act_1991_s95_permanent_blindness_qualification true true true true true = false := by constructor <;> rfl
 theorem social_security_act_1991_s95_permanent_blindness_qualification_rejecting_assignment :
     social_security_act_1991_s95_permanent_blindness_qualification false false false false false = false := rfl
-
-/- Reviewed on 2026-12-15. Models the section 96(1)-(3) continuation screen. If a person is receiving disability support pension and would otherwise cease to qualify because they obtained paid work of at least 15 but less than 30 hours per week, subsection (2) continues qualification except during the subsection (3) period for a reviewed 2008-2011 DSP starter before the Secretary's review. The second input abstracts both the hours band and the counterfactual cessation condition; the third abstracts the precise subsection (3) period and conditions. Lean does not classify the work, determine the counterfactual, establish starter status, or decide when review occurs. Other qualification, payment-rate, and Act-wide rules are outside this model.
-   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension.
-   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
-   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
-   Extracted provision SHA-256: 8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346. -/
-def social_security_act_1991_s96_work_continuation (receivingDisabilitySupportPension wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours inReviewedStarterReviewPeriod : Bool) : Bool :=
-  (receivingDisabilitySupportPension && wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours && (!inReviewedStarterReviewPeriod))
-theorem social_security_act_1991_s96_work_continuation_satisfying_assignment :
-    social_security_act_1991_s96_work_continuation true true false = true := rfl
-theorem social_security_act_1991_s96_work_continuation_depends_on_receivingDisabilitySupportPension :
-    (social_security_act_1991_s96_work_continuation false true false = false) ∧
-      social_security_act_1991_s96_work_continuation true true false = true := by constructor <;> rfl
-theorem social_security_act_1991_s96_work_continuation_depends_on_wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours :
-    (social_security_act_1991_s96_work_continuation true false false = false) ∧
-      social_security_act_1991_s96_work_continuation true true false = true := by constructor <;> rfl
-theorem social_security_act_1991_s96_work_continuation_depends_on_inReviewedStarterReviewPeriod :
-    (social_security_act_1991_s96_work_continuation true true false = true) ∧
-      social_security_act_1991_s96_work_continuation true true true = false := by constructor <;> rfl
-theorem social_security_act_1991_s96_work_continuation_rejecting_assignment :
-    social_security_act_1991_s96_work_continuation false false false = false := rfl
 
 /- Reviewed on 2026-12-16. The general route requires pension age and a qualifying residence or specified prior-payment route. The historical route has its own dates and payment list.
    Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 1 — Qualification for and payability of age pension / Subdivision A — Qualification / section 43 Qualification for age pension / subsection (1).
@@ -439,6 +394,627 @@ theorem ssa_age_rate_calculator_b_depends_on_permanentlyBlind :
 theorem ssa_age_rate_calculator_b_rejecting_assignment :
     ssa_age_rate_calculator_b false = false := rfl
 
+/- Reviewed on 2026-12-16. The general route requires a physical, intellectual or psychiatric impairment, at least 20 points and age 16.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_impairment_age (impairment sufficientPoints turned16 : Bool) : Bool :=
+  (impairment && sufficientPoints && turned16)
+theorem ssa_dsp_impairment_age_satisfying_assignment :
+    ssa_dsp_impairment_age true true true = true := rfl
+theorem ssa_dsp_impairment_age_depends_on_impairment :
+    (ssa_dsp_impairment_age false true true = false) ∧
+      ssa_dsp_impairment_age true true true = true := by constructor <;> rfl
+theorem ssa_dsp_impairment_age_depends_on_sufficientPoints :
+    (ssa_dsp_impairment_age true false true = false) ∧
+      ssa_dsp_impairment_age true true true = true := by constructor <;> rfl
+theorem ssa_dsp_impairment_age_depends_on_turned16 :
+    (ssa_dsp_impairment_age true true false = false) ∧
+      ssa_dsp_impairment_age true true true = true := by constructor <;> rfl
+theorem ssa_dsp_impairment_age_rejecting_assignment :
+    ssa_dsp_impairment_age false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The impairment threshold is 20 points under the Impairment Tables.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+/-- The source amount is expressed in points. -/
+def ssa_dsp_points : Nat := 20
+theorem ssa_dsp_points_equals_20 : ssa_dsp_points = 20 := rfl
+
+/- Reviewed on 2026-12-16. The person must have turned 16.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+/-- The source amount is expressed in years. -/
+def ssa_dsp_min_age : Nat := 16
+theorem ssa_dsp_min_age_equals_16 : ssa_dsp_min_age = 16 := rfl
+
+/- Reviewed on 2026-12-16. Subsection 6 bars the continuing-inability basis where the listed purpose is established. The supported wage route remains separate.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_work_route (continuingInability inducedForListedPurpose supportedWage : Bool) : Bool :=
+  ((continuingInability && (!inducedForListedPurpose)) || supportedWage)
+theorem ssa_dsp_work_route_satisfying_assignment :
+    ssa_dsp_work_route false false true = true := rfl
+theorem ssa_dsp_work_route_depends_on_continuingInability :
+    (ssa_dsp_work_route false false false = false) ∧
+      ssa_dsp_work_route true false false = true := by constructor <;> rfl
+theorem ssa_dsp_work_route_depends_on_inducedForListedPurpose :
+    (ssa_dsp_work_route true false false = true) ∧
+      ssa_dsp_work_route true true false = false := by constructor <;> rfl
+theorem ssa_dsp_work_route_depends_on_supportedWage :
+    (ssa_dsp_work_route false false false = false) ∧
+      ssa_dsp_work_route false false true = true := by constructor <;> rfl
+theorem ssa_dsp_work_route_rejecting_assignment :
+    ssa_dsp_work_route false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraph 1(da) applies only when all its conditions hold.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_participation_applies (under35OrReviewed ableEight noChildren youngestAtLeastSix : Bool) : Bool :=
+  (under35OrReviewed && ableEight && (noChildren || youngestAtLeastSix))
+theorem ssa_dsp_participation_applies_satisfying_assignment :
+    ssa_dsp_participation_applies true true false true = true := rfl
+theorem ssa_dsp_participation_applies_depends_on_under35OrReviewed :
+    (ssa_dsp_participation_applies false true false true = false) ∧
+      ssa_dsp_participation_applies true true false true = true := by constructor <;> rfl
+theorem ssa_dsp_participation_applies_depends_on_ableEight :
+    (ssa_dsp_participation_applies true false false true = false) ∧
+      ssa_dsp_participation_applies true true false true = true := by constructor <;> rfl
+theorem ssa_dsp_participation_applies_depends_on_noChildren :
+    (ssa_dsp_participation_applies true true false false = false) ∧
+      ssa_dsp_participation_applies true true true false = true := by constructor <;> rfl
+theorem ssa_dsp_participation_applies_depends_on_youngestAtLeastSix :
+    (ssa_dsp_participation_applies true true false false = false) ∧
+      ssa_dsp_participation_applies true true false true = true := by constructor <;> rfl
+theorem ssa_dsp_participation_applies_rejecting_assignment :
+    ssa_dsp_participation_applies false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The under-35 or reviewed-starter condition is one limb of paragraph 1(da).
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+/-- The source amount is expressed in years. -/
+def ssa_dsp_participation_age : Nat := 35
+theorem ssa_dsp_participation_age_equals_35 : ssa_dsp_participation_age = 35 := rfl
+
+/- Reviewed on 2026-12-16. The Secretary must be satisfied about work of at least eight hours at or above minimum wage in Australia.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+/-- The source amount is expressed in hours_per_week. -/
+def ssa_dsp_participation_hours : Nat := 8
+theorem ssa_dsp_participation_hours_equals_8 : ssa_dsp_participation_hours = 8 := rfl
+
+/- Reviewed on 2026-12-16. Where there are dependent children, the youngest must be at least six for paragraph 1(da).
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+/-- The source amount is expressed in years. -/
+def ssa_dsp_child_age : Nat := 6
+theorem ssa_dsp_child_age_equals_6 : ssa_dsp_child_age = 6 := rfl
+
+/- Reviewed on 2026-12-16. Residence is assessed when paragraph 1(c) is first satisfied; the dependent-child route has additional conditions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_residence_at_onset (residentAtFirst tenYears exemption bornOutside nonresidentAtFirst dependentAtFirst becameResidentWhileDependent : Bool) : Bool :=
+  (residentAtFirst || tenYears || exemption || (bornOutside && nonresidentAtFirst && dependentAtFirst && becameResidentWhileDependent))
+theorem ssa_dsp_residence_at_onset_satisfying_assignment :
+    ssa_dsp_residence_at_onset false false false true true true true = true := rfl
+theorem ssa_dsp_residence_at_onset_depends_on_residentAtFirst :
+    (ssa_dsp_residence_at_onset false false false false false false false = false) ∧
+      ssa_dsp_residence_at_onset true false false false false false false = true := by constructor <;> rfl
+theorem ssa_dsp_residence_at_onset_depends_on_tenYears :
+    (ssa_dsp_residence_at_onset false false false false false false false = false) ∧
+      ssa_dsp_residence_at_onset false true false false false false false = true := by constructor <;> rfl
+theorem ssa_dsp_residence_at_onset_depends_on_exemption :
+    (ssa_dsp_residence_at_onset false false false false false false false = false) ∧
+      ssa_dsp_residence_at_onset false false true false false false false = true := by constructor <;> rfl
+theorem ssa_dsp_residence_at_onset_depends_on_bornOutside :
+    (ssa_dsp_residence_at_onset false false false false true true true = false) ∧
+      ssa_dsp_residence_at_onset false false false true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_residence_at_onset_depends_on_nonresidentAtFirst :
+    (ssa_dsp_residence_at_onset false false false true false true true = false) ∧
+      ssa_dsp_residence_at_onset false false false true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_residence_at_onset_depends_on_dependentAtFirst :
+    (ssa_dsp_residence_at_onset false false false true true false true = false) ∧
+      ssa_dsp_residence_at_onset false false false true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_residence_at_onset_depends_on_becameResidentWhileDependent :
+    (ssa_dsp_residence_at_onset false false false true true true false = false) ∧
+      ssa_dsp_residence_at_onset false false false true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_residence_at_onset_rejecting_assignment :
+    ssa_dsp_residence_at_onset false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Current residence or one of the specified absence routes is required.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_current_residence (resident absent determination allSpecifiedAbsenceCircumstances : Bool) : Bool :=
+  (resident || (absent && (determination || allSpecifiedAbsenceCircumstances)))
+theorem ssa_dsp_current_residence_satisfying_assignment :
+    ssa_dsp_current_residence false true false true = true := rfl
+theorem ssa_dsp_current_residence_depends_on_resident :
+    (ssa_dsp_current_residence false false false false = false) ∧
+      ssa_dsp_current_residence true false false false = true := by constructor <;> rfl
+theorem ssa_dsp_current_residence_depends_on_absent :
+    (ssa_dsp_current_residence false false false true = false) ∧
+      ssa_dsp_current_residence false true false true = true := by constructor <;> rfl
+theorem ssa_dsp_current_residence_depends_on_determination :
+    (ssa_dsp_current_residence false true false false = false) ∧
+      ssa_dsp_current_residence false true true false = true := by constructor <;> rfl
+theorem ssa_dsp_current_residence_depends_on_allSpecifiedAbsenceCircumstances :
+    (ssa_dsp_current_residence false true false false = false) ∧
+      ssa_dsp_current_residence false true false true = true := by constructor <;> rfl
+theorem ssa_dsp_current_residence_rejecting_assignment :
+    ssa_dsp_current_residence false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraph 2(aa) requires active funded support in the stated cases, subject to subsection 3A.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_ciw_support_required (severe reviewed opportunity receiving noticeUnder63 : Bool) : Bool :=
+  (((!severe) || (reviewed && opportunity)) && (!(receiving && noticeUnder63 && (!reviewed))))
+theorem ssa_dsp_ciw_support_required_satisfying_assignment :
+    ssa_dsp_ciw_support_required false false false false false = true := rfl
+theorem ssa_dsp_ciw_support_required_depends_on_severe :
+    (ssa_dsp_ciw_support_required false false false false false = true) ∧
+      ssa_dsp_ciw_support_required true false false false false = false := by constructor <;> rfl
+theorem ssa_dsp_ciw_support_required_depends_on_reviewed :
+    (ssa_dsp_ciw_support_required false false false true true = false) ∧
+      ssa_dsp_ciw_support_required false true false true true = true := by constructor <;> rfl
+theorem ssa_dsp_ciw_support_required_depends_on_opportunity :
+    (ssa_dsp_ciw_support_required true true false false false = false) ∧
+      ssa_dsp_ciw_support_required true true true false false = true := by constructor <;> rfl
+theorem ssa_dsp_ciw_support_required_depends_on_receiving :
+    (ssa_dsp_ciw_support_required false false false false true = true) ∧
+      ssa_dsp_ciw_support_required false false false true true = false := by constructor <;> rfl
+theorem ssa_dsp_ciw_support_required_depends_on_noticeUnder63 :
+    (ssa_dsp_ciw_support_required false false false true false = true) ∧
+      ssa_dsp_ciw_support_required false false false true true = false := by constructor <;> rfl
+theorem ssa_dsp_ciw_support_required_rejecting_assignment :
+    ssa_dsp_ciw_support_required false false false true true = false := rfl
+
+/- Reviewed on 2026-12-16. Where required, active participation and at least partial Commonwealth funding are both necessary.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_ciw_support_satisfied (required activelyParticipated commonwealthFunded : Bool) : Bool :=
+  ((!required) || (activelyParticipated && commonwealthFunded))
+theorem ssa_dsp_ciw_support_satisfied_satisfying_assignment :
+    ssa_dsp_ciw_support_satisfied false false false = true := rfl
+theorem ssa_dsp_ciw_support_satisfied_depends_on_required :
+    (ssa_dsp_ciw_support_satisfied false false false = true) ∧
+      ssa_dsp_ciw_support_satisfied true false false = false := by constructor <;> rfl
+theorem ssa_dsp_ciw_support_satisfied_depends_on_activelyParticipated :
+    (ssa_dsp_ciw_support_satisfied true false true = false) ∧
+      ssa_dsp_ciw_support_satisfied true true true = true := by constructor <;> rfl
+theorem ssa_dsp_ciw_support_satisfied_depends_on_commonwealthFunded :
+    (ssa_dsp_ciw_support_satisfied true true false = false) ∧
+      ssa_dsp_ciw_support_satisfied true true true = true := by constructor <;> rfl
+theorem ssa_dsp_ciw_support_satisfied_rejecting_assignment :
+    ssa_dsp_ciw_support_satisfied true false false = false := rfl
+
+/- Reviewed on 2026-12-16. The impairment must itself prevent independent work within two years and prevent training or make training unlikely to enable independent work within two years.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_ciw_work_training (preventsIndependentWork preventsTraining trainingUnlikelyToEnableWork : Bool) : Bool :=
+  (preventsIndependentWork && (preventsTraining || ((!preventsTraining) && trainingUnlikelyToEnableWork)))
+theorem ssa_dsp_ciw_work_training_satisfying_assignment :
+    ssa_dsp_ciw_work_training true false true = true := rfl
+theorem ssa_dsp_ciw_work_training_depends_on_preventsIndependentWork :
+    (ssa_dsp_ciw_work_training false false true = false) ∧
+      ssa_dsp_ciw_work_training true false true = true := by constructor <;> rfl
+theorem ssa_dsp_ciw_work_training_depends_on_preventsTraining :
+    (ssa_dsp_ciw_work_training true false false = false) ∧
+      ssa_dsp_ciw_work_training true true false = true := by constructor <;> rfl
+theorem ssa_dsp_ciw_work_training_depends_on_trainingUnlikelyToEnableWork :
+    (ssa_dsp_ciw_work_training true false false = false) ∧
+      ssa_dsp_ciw_work_training true false true = true := by constructor <;> rfl
+theorem ssa_dsp_ciw_work_training_rejecting_assignment :
+    ssa_dsp_ciw_work_training false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The work and training assessments use the next two years.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+/-- The source amount is expressed in years. -/
+def ssa_dsp_ciw_years : Nat := 2
+theorem ssa_dsp_ciw_years_equals_2 : ssa_dsp_ciw_years = 2 := rfl
+
+/- Reviewed on 2026-12-16. A severe impairment has at least 20 points under a single Impairment Table.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+/-- The source amount is expressed in points. -/
+def ssa_dsp_severe_points : Nat := 20
+theorem ssa_dsp_severe_points_equals_20 : ssa_dsp_severe_points = 20 := rfl
+
+/- Reviewed on 2026-12-16. The decision about continuing inability must disregard availability of training and work in the local labour market.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_assessment_disregards (consideredTrainingAvailability consideredLocalWorkAvailability : Bool) : Bool :=
+  ((!consideredTrainingAvailability) && (!consideredLocalWorkAvailability))
+theorem ssa_dsp_assessment_disregards_satisfying_assignment :
+    ssa_dsp_assessment_disregards false false = true := rfl
+theorem ssa_dsp_assessment_disregards_depends_on_consideredTrainingAvailability :
+    (ssa_dsp_assessment_disregards false false = true) ∧
+      ssa_dsp_assessment_disregards true false = false := by constructor <;> rfl
+theorem ssa_dsp_assessment_disregards_depends_on_consideredLocalWorkAvailability :
+    (ssa_dsp_assessment_disregards false false = true) ∧
+      ssa_dsp_assessment_disregards false true = false := by constructor <;> rfl
+theorem ssa_dsp_assessment_disregards_rejecting_assignment :
+    ssa_dsp_assessment_disregards false true = false := rfl
+
+/- Reviewed on 2026-12-16. Active participation means satisfying the requirements specified by the Minister’s legislative instrument.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (3C).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_active_support_requirements (instrumentRequirementsMet : Bool) : Bool :=
+  instrumentRequirementsMet
+theorem ssa_dsp_active_support_requirements_satisfying_assignment :
+    ssa_dsp_active_support_requirements true = true := rfl
+theorem ssa_dsp_active_support_requirements_depends_on_instrumentRequirementsMet :
+    (ssa_dsp_active_support_requirements false = false) ∧
+      ssa_dsp_active_support_requirements true = true := by constructor <;> rfl
+theorem ssa_dsp_active_support_requirements_rejecting_assignment :
+    ssa_dsp_active_support_requirements false = false := rfl
+
+/- Reviewed on 2026-12-16. The Secretary must comply with guidelines in force when deciding the paragraph 2(aa) satisfaction question.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (3D).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_support_guidelines (guidelinesInForce complied : Bool) : Bool :=
+  ((!guidelinesInForce) || complied)
+theorem ssa_dsp_support_guidelines_satisfying_assignment :
+    ssa_dsp_support_guidelines false false = true := rfl
+theorem ssa_dsp_support_guidelines_depends_on_guidelinesInForce :
+    (ssa_dsp_support_guidelines false false = true) ∧
+      ssa_dsp_support_guidelines true false = false := by constructor <;> rfl
+theorem ssa_dsp_support_guidelines_depends_on_complied :
+    (ssa_dsp_support_guidelines true false = false) ∧
+      ssa_dsp_support_guidelines true true = true := by constructor <;> rfl
+theorem ssa_dsp_support_guidelines_rejecting_assignment :
+    ssa_dsp_support_guidelines true false = false := rfl
+
+/- Reviewed on 2026-12-16. Work is treated as independent of a program of support for any of the three stated support patterns.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_independent_work (unlikelySupport occasionalSupport nonongoingSupport : Bool) : Bool :=
+  (unlikelySupport || occasionalSupport || nonongoingSupport)
+theorem ssa_dsp_independent_work_satisfying_assignment :
+    ssa_dsp_independent_work false false true = true := rfl
+theorem ssa_dsp_independent_work_depends_on_unlikelySupport :
+    (ssa_dsp_independent_work false false false = false) ∧
+      ssa_dsp_independent_work true false false = true := by constructor <;> rfl
+theorem ssa_dsp_independent_work_depends_on_occasionalSupport :
+    (ssa_dsp_independent_work false false false = false) ∧
+      ssa_dsp_independent_work false true false = true := by constructor <;> rfl
+theorem ssa_dsp_independent_work_depends_on_nonongoingSupport :
+    (ssa_dsp_independent_work false false false = false) ∧
+      ssa_dsp_independent_work false false true = true := by constructor <;> rfl
+theorem ssa_dsp_independent_work_rejecting_assignment :
+    ssa_dsp_independent_work false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A program of support assists preparation for, finding or maintaining work and is Commonwealth-funded or of a qualifying similar type.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_program_definition (workPurpose funded similarType : Bool) : Bool :=
+  (workPurpose && (funded || similarType))
+theorem ssa_dsp_program_definition_satisfying_assignment :
+    ssa_dsp_program_definition true false true = true := rfl
+theorem ssa_dsp_program_definition_depends_on_workPurpose :
+    (ssa_dsp_program_definition false false true = false) ∧
+      ssa_dsp_program_definition true false true = true := by constructor <;> rfl
+theorem ssa_dsp_program_definition_depends_on_funded :
+    (ssa_dsp_program_definition true false false = false) ∧
+      ssa_dsp_program_definition true true false = true := by constructor <;> rfl
+theorem ssa_dsp_program_definition_depends_on_similarType :
+    (ssa_dsp_program_definition true false false = false) ∧
+      ssa_dsp_program_definition true false true = true := by constructor <;> rfl
+theorem ssa_dsp_program_definition_rejecting_assignment :
+    ssa_dsp_program_definition false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Work is at least 15 hours a week at or above the relevant minimum wage and exists in Australia.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_work_definition (hoursAtLeast15 minimumWage existsInAustralia : Bool) : Bool :=
+  (hoursAtLeast15 && minimumWage && existsInAustralia)
+theorem ssa_dsp_work_definition_satisfying_assignment :
+    ssa_dsp_work_definition true true true = true := rfl
+theorem ssa_dsp_work_definition_depends_on_hoursAtLeast15 :
+    (ssa_dsp_work_definition false true true = false) ∧
+      ssa_dsp_work_definition true true true = true := by constructor <;> rfl
+theorem ssa_dsp_work_definition_depends_on_minimumWage :
+    (ssa_dsp_work_definition true false true = false) ∧
+      ssa_dsp_work_definition true true true = true := by constructor <;> rfl
+theorem ssa_dsp_work_definition_depends_on_existsInAustralia :
+    (ssa_dsp_work_definition true true false = false) ∧
+      ssa_dsp_work_definition true true true = true := by constructor <;> rfl
+theorem ssa_dsp_work_definition_rejecting_assignment :
+    ssa_dsp_work_definition false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The work definition requires at least 15 hours per week.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+/-- The source amount is expressed in hours_per_week. -/
+def ssa_dsp_work_hours : Nat := 15
+theorem ssa_dsp_work_hours_equals_15 : ssa_dsp_work_hours = 15 := rfl
+
+/- Reviewed on 2026-12-16. The reviewed-starter definition requires all historical claim, grant, notice, assessment and child conditions.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_reviewed_starter (claimBeforeSeptember2011 grantAfter2007 noticeFromJuly2014 under35AtNotice priorRecordOrNoConsideration decisionNotToCancelAfterNotice nonsevere ableEight noChildUnderSix : Bool) : Bool :=
+  (claimBeforeSeptember2011 && grantAfter2007 && noticeFromJuly2014 && under35AtNotice && priorRecordOrNoConsideration && decisionNotToCancelAfterNotice && nonsevere && ableEight && noChildUnderSix)
+theorem ssa_dsp_reviewed_starter_satisfying_assignment :
+    ssa_dsp_reviewed_starter true true true true true true true true true = true := rfl
+theorem ssa_dsp_reviewed_starter_depends_on_claimBeforeSeptember2011 :
+    (ssa_dsp_reviewed_starter false true true true true true true true true = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_depends_on_grantAfter2007 :
+    (ssa_dsp_reviewed_starter true false true true true true true true true = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_depends_on_noticeFromJuly2014 :
+    (ssa_dsp_reviewed_starter true true false true true true true true true = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_depends_on_under35AtNotice :
+    (ssa_dsp_reviewed_starter true true true false true true true true true = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_depends_on_priorRecordOrNoConsideration :
+    (ssa_dsp_reviewed_starter true true true true false true true true true = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_depends_on_decisionNotToCancelAfterNotice :
+    (ssa_dsp_reviewed_starter true true true true true false true true true = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_depends_on_nonsevere :
+    (ssa_dsp_reviewed_starter true true true true true true false true true = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_depends_on_ableEight :
+    (ssa_dsp_reviewed_starter true true true true true true true false true = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_depends_on_noChildUnderSix :
+    (ssa_dsp_reviewed_starter true true true true true true true true false = false) ∧
+      ssa_dsp_reviewed_starter true true true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_reviewed_starter_rejecting_assignment :
+    ssa_dsp_reviewed_starter false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The exclusion applies to qualification on the continuing-inability basis for the listed purposes.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5. -/
+def ssa_dsp_inability_exclusion (broughtAboutForListedPurpose : Bool) : Bool :=
+  broughtAboutForListedPurpose
+theorem ssa_dsp_inability_exclusion_satisfying_assignment :
+    ssa_dsp_inability_exclusion true = true := rfl
+theorem ssa_dsp_inability_exclusion_depends_on_broughtAboutForListedPurpose :
+    (ssa_dsp_inability_exclusion false = false) ∧
+      ssa_dsp_inability_exclusion true = true := by constructor <;> rfl
+theorem ssa_dsp_inability_exclusion_rejecting_assignment :
+    ssa_dsp_inability_exclusion false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 96 preserves qualification for the specified paid-work route outside the reviewed-starter period.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346. -/
+def social_security_act_1991_s96_work_continuation (receivingDisabilitySupportPension wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours inReviewedStarterReviewPeriod : Bool) : Bool :=
+  (receivingDisabilitySupportPension && wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours && (!inReviewedStarterReviewPeriod))
+theorem social_security_act_1991_s96_work_continuation_satisfying_assignment :
+    social_security_act_1991_s96_work_continuation true true false = true := rfl
+theorem social_security_act_1991_s96_work_continuation_depends_on_receivingDisabilitySupportPension :
+    (social_security_act_1991_s96_work_continuation false true false = false) ∧
+      social_security_act_1991_s96_work_continuation true true false = true := by constructor <;> rfl
+theorem social_security_act_1991_s96_work_continuation_depends_on_wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours :
+    (social_security_act_1991_s96_work_continuation true false false = false) ∧
+      social_security_act_1991_s96_work_continuation true true false = true := by constructor <;> rfl
+theorem social_security_act_1991_s96_work_continuation_depends_on_inReviewedStarterReviewPeriod :
+    (social_security_act_1991_s96_work_continuation true true false = true) ∧
+      social_security_act_1991_s96_work_continuation true true true = false := by constructor <;> rfl
+theorem social_security_act_1991_s96_work_continuation_rejecting_assignment :
+    social_security_act_1991_s96_work_continuation false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 96 applies from 15 hours of paid work per week.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346. -/
+/-- The source amount is expressed in hours_per_week. -/
+def ssa_dsp_continuation_min_hours : Nat := 15
+theorem ssa_dsp_continuation_min_hours_equals_15 : ssa_dsp_continuation_min_hours = 15 := rfl
+
+/- Reviewed on 2026-12-16. Section 96 applies below 30 hours of paid work per week.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346. -/
+/-- The source amount is expressed in hours_per_week. -/
+def ssa_dsp_continuation_max_hours : Nat := 30
+theorem ssa_dsp_continuation_max_hours_equals_30 : ssa_dsp_continuation_max_hours = 30 := rfl
+
+/- Reviewed on 2026-12-16. The subsection 1–2 bars apply to existing service or veteran receipt and to another listed payment becoming payable to a DSP recipient. Subsections 3–7 are separate.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928. -/
+def social_security_act_1991_s103_multiple_entitlement_screen (alreadyReceivingServicePension alreadyReceivingVeteranPayment receivingDisabilitySupportPension anotherListedPaymentBecomesPayable : Bool) : Bool :=
+  (alreadyReceivingServicePension || alreadyReceivingVeteranPayment || (receivingDisabilitySupportPension && anotherListedPaymentBecomesPayable))
+theorem social_security_act_1991_s103_multiple_entitlement_screen_satisfying_assignment :
+    social_security_act_1991_s103_multiple_entitlement_screen false false true true = true := rfl
+theorem social_security_act_1991_s103_multiple_entitlement_screen_depends_on_alreadyReceivingServicePension :
+    (social_security_act_1991_s103_multiple_entitlement_screen false false false false = false) ∧
+      social_security_act_1991_s103_multiple_entitlement_screen true false false false = true := by constructor <;> rfl
+theorem social_security_act_1991_s103_multiple_entitlement_screen_depends_on_alreadyReceivingVeteranPayment :
+    (social_security_act_1991_s103_multiple_entitlement_screen false false false false = false) ∧
+      social_security_act_1991_s103_multiple_entitlement_screen false true false false = true := by constructor <;> rfl
+theorem social_security_act_1991_s103_multiple_entitlement_screen_depends_on_receivingDisabilitySupportPension :
+    (social_security_act_1991_s103_multiple_entitlement_screen false false false true = false) ∧
+      social_security_act_1991_s103_multiple_entitlement_screen false false true true = true := by constructor <;> rfl
+theorem social_security_act_1991_s103_multiple_entitlement_screen_depends_on_anotherListedPaymentBecomesPayable :
+    (social_security_act_1991_s103_multiple_entitlement_screen false false true false = false) ∧
+      social_security_act_1991_s103_multiple_entitlement_screen false false true true = true := by constructor <;> rfl
+theorem social_security_act_1991_s103_multiple_entitlement_screen_rejecting_assignment :
+    social_security_act_1991_s103_multiple_entitlement_screen false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The VEA widow or widower bar applies subject to subsections 4–6.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928. -/
+def ssa_dsp_vea_widow_bar (armedWidow veaRate30 supplementReceivedOrEligible : Bool) : Bool :=
+  (armedWidow && veaRate30 && supplementReceivedOrEligible)
+theorem ssa_dsp_vea_widow_bar_satisfying_assignment :
+    ssa_dsp_vea_widow_bar true true true = true := rfl
+theorem ssa_dsp_vea_widow_bar_depends_on_armedWidow :
+    (ssa_dsp_vea_widow_bar false true true = false) ∧
+      ssa_dsp_vea_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_widow_bar_depends_on_veaRate30 :
+    (ssa_dsp_vea_widow_bar true false true = false) ∧
+      ssa_dsp_vea_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_widow_bar_depends_on_supplementReceivedOrEligible :
+    (ssa_dsp_vea_widow_bar true true false = false) ∧
+      ssa_dsp_vea_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_widow_bar_rejecting_assignment :
+    ssa_dsp_vea_widow_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The section 45E election or deemed election exception requires receipt on 20 March 1995 and continuous current receipt.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928. -/
+def ssa_dsp_vea_existing_exception (receivingOnDate continuousSince receivingNow electedOrDeemed : Bool) : Bool :=
+  (receivingOnDate && continuousSince && receivingNow && electedOrDeemed)
+theorem ssa_dsp_vea_existing_exception_satisfying_assignment :
+    ssa_dsp_vea_existing_exception true true true true = true := rfl
+theorem ssa_dsp_vea_existing_exception_depends_on_receivingOnDate :
+    (ssa_dsp_vea_existing_exception false true true true = false) ∧
+      ssa_dsp_vea_existing_exception true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_existing_exception_depends_on_continuousSince :
+    (ssa_dsp_vea_existing_exception true false true true = false) ∧
+      ssa_dsp_vea_existing_exception true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_existing_exception_depends_on_receivingNow :
+    (ssa_dsp_vea_existing_exception true true false true = false) ∧
+      ssa_dsp_vea_existing_exception true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_existing_exception_depends_on_electedOrDeemed :
+    (ssa_dsp_vea_existing_exception true true true false = false) ∧
+      ssa_dsp_vea_existing_exception true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_existing_exception_rejecting_assignment :
+    ssa_dsp_vea_existing_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The section 45F route requires a pre-20 March 1995 claim, election, subsequent grant and continuous current receipt.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928. -/
+def ssa_dsp_vea_claim_exception (claimedBefore electedOrDeemed grantedAfter continuousSince receivingNow : Bool) : Bool :=
+  (claimedBefore && electedOrDeemed && grantedAfter && continuousSince && receivingNow)
+theorem ssa_dsp_vea_claim_exception_satisfying_assignment :
+    ssa_dsp_vea_claim_exception true true true true true = true := rfl
+theorem ssa_dsp_vea_claim_exception_depends_on_claimedBefore :
+    (ssa_dsp_vea_claim_exception false true true true true = false) ∧
+      ssa_dsp_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_claim_exception_depends_on_electedOrDeemed :
+    (ssa_dsp_vea_claim_exception true false true true true = false) ∧
+      ssa_dsp_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_claim_exception_depends_on_grantedAfter :
+    (ssa_dsp_vea_claim_exception true true false true true = false) ∧
+      ssa_dsp_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_claim_exception_depends_on_continuousSince :
+    (ssa_dsp_vea_claim_exception true true true false true = false) ∧
+      ssa_dsp_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_claim_exception_depends_on_receivingNow :
+    (ssa_dsp_vea_claim_exception true true true true false = false) ∧
+      ssa_dsp_vea_claim_exception true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_claim_exception_rejecting_assignment :
+    ssa_dsp_vea_claim_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The section 45G review route requires claim, rejection and review before 20 March 1995, election, later grant and continuous current receipt.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928. -/
+def ssa_dsp_vea_review_exception (claimedBefore rejectedBefore reviewAppliedBefore electedOrDeemed setAsideAndGrantedAfter continuousSince receivingNow : Bool) : Bool :=
+  (claimedBefore && rejectedBefore && reviewAppliedBefore && electedOrDeemed && setAsideAndGrantedAfter && continuousSince && receivingNow)
+theorem ssa_dsp_vea_review_exception_satisfying_assignment :
+    ssa_dsp_vea_review_exception true true true true true true true = true := rfl
+theorem ssa_dsp_vea_review_exception_depends_on_claimedBefore :
+    (ssa_dsp_vea_review_exception false true true true true true true = false) ∧
+      ssa_dsp_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_review_exception_depends_on_rejectedBefore :
+    (ssa_dsp_vea_review_exception true false true true true true true = false) ∧
+      ssa_dsp_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_review_exception_depends_on_reviewAppliedBefore :
+    (ssa_dsp_vea_review_exception true true false true true true true = false) ∧
+      ssa_dsp_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_review_exception_depends_on_electedOrDeemed :
+    (ssa_dsp_vea_review_exception true true true false true true true = false) ∧
+      ssa_dsp_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_review_exception_depends_on_setAsideAndGrantedAfter :
+    (ssa_dsp_vea_review_exception true true true true false true true = false) ∧
+      ssa_dsp_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_review_exception_depends_on_continuousSince :
+    (ssa_dsp_vea_review_exception true true true true true false true = false) ∧
+      ssa_dsp_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_review_exception_depends_on_receivingNow :
+    (ssa_dsp_vea_review_exception true true true true true true false = false) ∧
+      ssa_dsp_vea_review_exception true true true true true true true = true := by constructor <;> rfl
+theorem ssa_dsp_vea_review_exception_rejecting_assignment :
+    ssa_dsp_vea_review_exception false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The independent MRCA payment and supplement bar is not removed by subsections 4–6.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928. -/
+def ssa_dsp_mrca_widow_bar (armedWidow mrcaPayment supplementReceivedOrEligible : Bool) : Bool :=
+  (armedWidow && mrcaPayment && supplementReceivedOrEligible)
+theorem ssa_dsp_mrca_widow_bar_satisfying_assignment :
+    ssa_dsp_mrca_widow_bar true true true = true := rfl
+theorem ssa_dsp_mrca_widow_bar_depends_on_armedWidow :
+    (ssa_dsp_mrca_widow_bar false true true = false) ∧
+      ssa_dsp_mrca_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_dsp_mrca_widow_bar_depends_on_mrcaPayment :
+    (ssa_dsp_mrca_widow_bar true false true = false) ∧
+      ssa_dsp_mrca_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_dsp_mrca_widow_bar_depends_on_supplementReceivedOrEligible :
+    (ssa_dsp_mrca_widow_bar true true false = false) ∧
+      ssa_dsp_mrca_widow_bar true true true = true := by constructor <;> rfl
+theorem ssa_dsp_mrca_widow_bar_rejecting_assignment :
+    ssa_dsp_mrca_widow_bar false false false = false := rfl
+
 def social_security_act_1991_s98_dsp_payability_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -451,18 +1027,6 @@ theorem social_security_act_1991_s98_dsp_payability_input_rows_have_expected_wid
 theorem social_security_act_1991_s98_dsp_payability_truth_table_true_count : booleanTrueCount social_security_act_1991_s98_dsp_payability_truth_table = 1 := by decide
 theorem social_security_act_1991_s98_dsp_payability_truth_table_false_count : booleanFalseCount social_security_act_1991_s98_dsp_payability_truth_table = 3 := by decide
 
-def social_security_act_1991_s103_multiple_entitlement_screen_truth_table : List Bool :=
-  (booleanAssignments 4).map (fun inputs =>
-    match inputs with
-    | [alreadyReceivingServicePension, alreadyReceivingVeteranPayment, receivingDisabilitySupportPension, anotherListedPaymentBecomesPayable] =>
-        social_security_act_1991_s103_multiple_entitlement_screen alreadyReceivingServicePension alreadyReceivingVeteranPayment receivingDisabilitySupportPension anotherListedPaymentBecomesPayable
-    | _ => false)
-theorem social_security_act_1991_s103_multiple_entitlement_screen_truth_table_row_count : social_security_act_1991_s103_multiple_entitlement_screen_truth_table.length = 16 := by simp [social_security_act_1991_s103_multiple_entitlement_screen_truth_table, booleanAssignments_length]
-theorem social_security_act_1991_s103_multiple_entitlement_screen_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
-theorem social_security_act_1991_s103_multiple_entitlement_screen_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
-theorem social_security_act_1991_s103_multiple_entitlement_screen_truth_table_true_count : booleanTrueCount social_security_act_1991_s103_multiple_entitlement_screen_truth_table = 13 := by decide
-theorem social_security_act_1991_s103_multiple_entitlement_screen_truth_table_false_count : booleanFalseCount social_security_act_1991_s103_multiple_entitlement_screen_truth_table = 3 := by decide
-
 def social_security_act_1991_s95_permanent_blindness_qualification_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -474,18 +1038,6 @@ theorem social_security_act_1991_s95_permanent_blindness_qualification_input_ass
 theorem social_security_act_1991_s95_permanent_blindness_qualification_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem social_security_act_1991_s95_permanent_blindness_qualification_truth_table_true_count : booleanTrueCount social_security_act_1991_s95_permanent_blindness_qualification_truth_table = 1 := by decide
 theorem social_security_act_1991_s95_permanent_blindness_qualification_truth_table_false_count : booleanFalseCount social_security_act_1991_s95_permanent_blindness_qualification_truth_table = 31 := by decide
-
-def social_security_act_1991_s96_work_continuation_truth_table : List Bool :=
-  (booleanAssignments 3).map (fun inputs =>
-    match inputs with
-    | [receivingDisabilitySupportPension, wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours, inReviewedStarterReviewPeriod] =>
-        social_security_act_1991_s96_work_continuation receivingDisabilitySupportPension wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours inReviewedStarterReviewPeriod
-    | _ => false)
-theorem social_security_act_1991_s96_work_continuation_truth_table_row_count : social_security_act_1991_s96_work_continuation_truth_table.length = 8 := by simp [social_security_act_1991_s96_work_continuation_truth_table, booleanAssignments_length]
-theorem social_security_act_1991_s96_work_continuation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
-theorem social_security_act_1991_s96_work_continuation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
-theorem social_security_act_1991_s96_work_continuation_truth_table_true_count : booleanTrueCount social_security_act_1991_s96_work_continuation_truth_table = 1 := by decide
-theorem social_security_act_1991_s96_work_continuation_truth_table_false_count : booleanFalseCount social_security_act_1991_s96_work_continuation_truth_table = 7 := by decide
 
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
@@ -666,5 +1218,281 @@ theorem ssa_age_rate_calculator_b_input_assignments_are_distinct : (booleanAssig
 theorem ssa_age_rate_calculator_b_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem ssa_age_rate_calculator_b_truth_table_true_count : booleanTrueCount ssa_age_rate_calculator_b_truth_table = 1 := by decide
 theorem ssa_age_rate_calculator_b_truth_table_false_count : booleanFalseCount ssa_age_rate_calculator_b_truth_table = 1 := by decide
+
+def ssa_dsp_impairment_age_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [impairment, sufficientPoints, turned16] =>
+        ssa_dsp_impairment_age impairment sufficientPoints turned16
+    | _ => false)
+theorem ssa_dsp_impairment_age_truth_table_row_count : ssa_dsp_impairment_age_truth_table.length = 8 := by simp [ssa_dsp_impairment_age_truth_table, booleanAssignments_length]
+theorem ssa_dsp_impairment_age_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_impairment_age_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_impairment_age_truth_table_true_count : booleanTrueCount ssa_dsp_impairment_age_truth_table = 1 := by decide
+theorem ssa_dsp_impairment_age_truth_table_false_count : booleanFalseCount ssa_dsp_impairment_age_truth_table = 7 := by decide
+
+def ssa_dsp_work_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [continuingInability, inducedForListedPurpose, supportedWage] =>
+        ssa_dsp_work_route continuingInability inducedForListedPurpose supportedWage
+    | _ => false)
+theorem ssa_dsp_work_route_truth_table_row_count : ssa_dsp_work_route_truth_table.length = 8 := by simp [ssa_dsp_work_route_truth_table, booleanAssignments_length]
+theorem ssa_dsp_work_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_work_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_work_route_truth_table_true_count : booleanTrueCount ssa_dsp_work_route_truth_table = 5 := by decide
+theorem ssa_dsp_work_route_truth_table_false_count : booleanFalseCount ssa_dsp_work_route_truth_table = 3 := by decide
+
+def ssa_dsp_participation_applies_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [under35OrReviewed, ableEight, noChildren, youngestAtLeastSix] =>
+        ssa_dsp_participation_applies under35OrReviewed ableEight noChildren youngestAtLeastSix
+    | _ => false)
+theorem ssa_dsp_participation_applies_truth_table_row_count : ssa_dsp_participation_applies_truth_table.length = 16 := by simp [ssa_dsp_participation_applies_truth_table, booleanAssignments_length]
+theorem ssa_dsp_participation_applies_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_dsp_participation_applies_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_dsp_participation_applies_truth_table_true_count : booleanTrueCount ssa_dsp_participation_applies_truth_table = 3 := by decide
+theorem ssa_dsp_participation_applies_truth_table_false_count : booleanFalseCount ssa_dsp_participation_applies_truth_table = 13 := by decide
+
+def ssa_dsp_residence_at_onset_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [residentAtFirst, tenYears, exemption, bornOutside, nonresidentAtFirst, dependentAtFirst, becameResidentWhileDependent] =>
+        ssa_dsp_residence_at_onset residentAtFirst tenYears exemption bornOutside nonresidentAtFirst dependentAtFirst becameResidentWhileDependent
+    | _ => false)
+theorem ssa_dsp_residence_at_onset_truth_table_row_count : ssa_dsp_residence_at_onset_truth_table.length = 128 := by simp [ssa_dsp_residence_at_onset_truth_table, booleanAssignments_length]
+theorem ssa_dsp_residence_at_onset_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_dsp_residence_at_onset_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_dsp_residence_at_onset_truth_table_true_count : booleanTrueCount ssa_dsp_residence_at_onset_truth_table = 113 := by decide
+theorem ssa_dsp_residence_at_onset_truth_table_false_count : booleanFalseCount ssa_dsp_residence_at_onset_truth_table = 15 := by decide
+
+def ssa_dsp_current_residence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [resident, absent, determination, allSpecifiedAbsenceCircumstances] =>
+        ssa_dsp_current_residence resident absent determination allSpecifiedAbsenceCircumstances
+    | _ => false)
+theorem ssa_dsp_current_residence_truth_table_row_count : ssa_dsp_current_residence_truth_table.length = 16 := by simp [ssa_dsp_current_residence_truth_table, booleanAssignments_length]
+theorem ssa_dsp_current_residence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_dsp_current_residence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_dsp_current_residence_truth_table_true_count : booleanTrueCount ssa_dsp_current_residence_truth_table = 11 := by decide
+theorem ssa_dsp_current_residence_truth_table_false_count : booleanFalseCount ssa_dsp_current_residence_truth_table = 5 := by decide
+
+def ssa_dsp_ciw_support_required_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [severe, reviewed, opportunity, receiving, noticeUnder63] =>
+        ssa_dsp_ciw_support_required severe reviewed opportunity receiving noticeUnder63
+    | _ => false)
+theorem ssa_dsp_ciw_support_required_truth_table_row_count : ssa_dsp_ciw_support_required_truth_table.length = 32 := by simp [ssa_dsp_ciw_support_required_truth_table, booleanAssignments_length]
+theorem ssa_dsp_ciw_support_required_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_dsp_ciw_support_required_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_dsp_ciw_support_required_truth_table_true_count : booleanTrueCount ssa_dsp_ciw_support_required_truth_table = 18 := by decide
+theorem ssa_dsp_ciw_support_required_truth_table_false_count : booleanFalseCount ssa_dsp_ciw_support_required_truth_table = 14 := by decide
+
+def ssa_dsp_ciw_support_satisfied_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [required, activelyParticipated, commonwealthFunded] =>
+        ssa_dsp_ciw_support_satisfied required activelyParticipated commonwealthFunded
+    | _ => false)
+theorem ssa_dsp_ciw_support_satisfied_truth_table_row_count : ssa_dsp_ciw_support_satisfied_truth_table.length = 8 := by simp [ssa_dsp_ciw_support_satisfied_truth_table, booleanAssignments_length]
+theorem ssa_dsp_ciw_support_satisfied_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_ciw_support_satisfied_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_ciw_support_satisfied_truth_table_true_count : booleanTrueCount ssa_dsp_ciw_support_satisfied_truth_table = 5 := by decide
+theorem ssa_dsp_ciw_support_satisfied_truth_table_false_count : booleanFalseCount ssa_dsp_ciw_support_satisfied_truth_table = 3 := by decide
+
+def ssa_dsp_ciw_work_training_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [preventsIndependentWork, preventsTraining, trainingUnlikelyToEnableWork] =>
+        ssa_dsp_ciw_work_training preventsIndependentWork preventsTraining trainingUnlikelyToEnableWork
+    | _ => false)
+theorem ssa_dsp_ciw_work_training_truth_table_row_count : ssa_dsp_ciw_work_training_truth_table.length = 8 := by simp [ssa_dsp_ciw_work_training_truth_table, booleanAssignments_length]
+theorem ssa_dsp_ciw_work_training_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_ciw_work_training_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_ciw_work_training_truth_table_true_count : booleanTrueCount ssa_dsp_ciw_work_training_truth_table = 3 := by decide
+theorem ssa_dsp_ciw_work_training_truth_table_false_count : booleanFalseCount ssa_dsp_ciw_work_training_truth_table = 5 := by decide
+
+def ssa_dsp_assessment_disregards_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consideredTrainingAvailability, consideredLocalWorkAvailability] =>
+        ssa_dsp_assessment_disregards consideredTrainingAvailability consideredLocalWorkAvailability
+    | _ => false)
+theorem ssa_dsp_assessment_disregards_truth_table_row_count : ssa_dsp_assessment_disregards_truth_table.length = 4 := by simp [ssa_dsp_assessment_disregards_truth_table, booleanAssignments_length]
+theorem ssa_dsp_assessment_disregards_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_dsp_assessment_disregards_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_dsp_assessment_disregards_truth_table_true_count : booleanTrueCount ssa_dsp_assessment_disregards_truth_table = 1 := by decide
+theorem ssa_dsp_assessment_disregards_truth_table_false_count : booleanFalseCount ssa_dsp_assessment_disregards_truth_table = 3 := by decide
+
+def ssa_dsp_active_support_requirements_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [instrumentRequirementsMet] =>
+        ssa_dsp_active_support_requirements instrumentRequirementsMet
+    | _ => false)
+theorem ssa_dsp_active_support_requirements_truth_table_row_count : ssa_dsp_active_support_requirements_truth_table.length = 2 := by simp [ssa_dsp_active_support_requirements_truth_table, booleanAssignments_length]
+theorem ssa_dsp_active_support_requirements_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_dsp_active_support_requirements_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_dsp_active_support_requirements_truth_table_true_count : booleanTrueCount ssa_dsp_active_support_requirements_truth_table = 1 := by decide
+theorem ssa_dsp_active_support_requirements_truth_table_false_count : booleanFalseCount ssa_dsp_active_support_requirements_truth_table = 1 := by decide
+
+def ssa_dsp_support_guidelines_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [guidelinesInForce, complied] =>
+        ssa_dsp_support_guidelines guidelinesInForce complied
+    | _ => false)
+theorem ssa_dsp_support_guidelines_truth_table_row_count : ssa_dsp_support_guidelines_truth_table.length = 4 := by simp [ssa_dsp_support_guidelines_truth_table, booleanAssignments_length]
+theorem ssa_dsp_support_guidelines_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_dsp_support_guidelines_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_dsp_support_guidelines_truth_table_true_count : booleanTrueCount ssa_dsp_support_guidelines_truth_table = 3 := by decide
+theorem ssa_dsp_support_guidelines_truth_table_false_count : booleanFalseCount ssa_dsp_support_guidelines_truth_table = 1 := by decide
+
+def ssa_dsp_independent_work_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [unlikelySupport, occasionalSupport, nonongoingSupport] =>
+        ssa_dsp_independent_work unlikelySupport occasionalSupport nonongoingSupport
+    | _ => false)
+theorem ssa_dsp_independent_work_truth_table_row_count : ssa_dsp_independent_work_truth_table.length = 8 := by simp [ssa_dsp_independent_work_truth_table, booleanAssignments_length]
+theorem ssa_dsp_independent_work_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_independent_work_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_independent_work_truth_table_true_count : booleanTrueCount ssa_dsp_independent_work_truth_table = 7 := by decide
+theorem ssa_dsp_independent_work_truth_table_false_count : booleanFalseCount ssa_dsp_independent_work_truth_table = 1 := by decide
+
+def ssa_dsp_program_definition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [workPurpose, funded, similarType] =>
+        ssa_dsp_program_definition workPurpose funded similarType
+    | _ => false)
+theorem ssa_dsp_program_definition_truth_table_row_count : ssa_dsp_program_definition_truth_table.length = 8 := by simp [ssa_dsp_program_definition_truth_table, booleanAssignments_length]
+theorem ssa_dsp_program_definition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_program_definition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_program_definition_truth_table_true_count : booleanTrueCount ssa_dsp_program_definition_truth_table = 3 := by decide
+theorem ssa_dsp_program_definition_truth_table_false_count : booleanFalseCount ssa_dsp_program_definition_truth_table = 5 := by decide
+
+def ssa_dsp_work_definition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [hoursAtLeast15, minimumWage, existsInAustralia] =>
+        ssa_dsp_work_definition hoursAtLeast15 minimumWage existsInAustralia
+    | _ => false)
+theorem ssa_dsp_work_definition_truth_table_row_count : ssa_dsp_work_definition_truth_table.length = 8 := by simp [ssa_dsp_work_definition_truth_table, booleanAssignments_length]
+theorem ssa_dsp_work_definition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_work_definition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_work_definition_truth_table_true_count : booleanTrueCount ssa_dsp_work_definition_truth_table = 1 := by decide
+theorem ssa_dsp_work_definition_truth_table_false_count : booleanFalseCount ssa_dsp_work_definition_truth_table = 7 := by decide
+
+def ssa_dsp_reviewed_starter_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [claimBeforeSeptember2011, grantAfter2007, noticeFromJuly2014, under35AtNotice, priorRecordOrNoConsideration, decisionNotToCancelAfterNotice, nonsevere, ableEight, noChildUnderSix] =>
+        ssa_dsp_reviewed_starter claimBeforeSeptember2011 grantAfter2007 noticeFromJuly2014 under35AtNotice priorRecordOrNoConsideration decisionNotToCancelAfterNotice nonsevere ableEight noChildUnderSix
+    | _ => false)
+theorem ssa_dsp_reviewed_starter_truth_table_row_count : ssa_dsp_reviewed_starter_truth_table.length = 512 := by simp [ssa_dsp_reviewed_starter_truth_table, booleanAssignments_length]
+theorem ssa_dsp_reviewed_starter_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem ssa_dsp_reviewed_starter_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem ssa_dsp_reviewed_starter_truth_table_true_count : booleanTrueCount ssa_dsp_reviewed_starter_truth_table = 1 := by decide
+theorem ssa_dsp_reviewed_starter_truth_table_false_count : booleanFalseCount ssa_dsp_reviewed_starter_truth_table = 511 := by decide
+
+def ssa_dsp_inability_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [broughtAboutForListedPurpose] =>
+        ssa_dsp_inability_exclusion broughtAboutForListedPurpose
+    | _ => false)
+theorem ssa_dsp_inability_exclusion_truth_table_row_count : ssa_dsp_inability_exclusion_truth_table.length = 2 := by simp [ssa_dsp_inability_exclusion_truth_table, booleanAssignments_length]
+theorem ssa_dsp_inability_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_dsp_inability_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_dsp_inability_exclusion_truth_table_true_count : booleanTrueCount ssa_dsp_inability_exclusion_truth_table = 1 := by decide
+theorem ssa_dsp_inability_exclusion_truth_table_false_count : booleanFalseCount ssa_dsp_inability_exclusion_truth_table = 1 := by decide
+
+def social_security_act_1991_s96_work_continuation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [receivingDisabilitySupportPension, wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours, inReviewedStarterReviewPeriod] =>
+        social_security_act_1991_s96_work_continuation receivingDisabilitySupportPension wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours inReviewedStarterReviewPeriod
+    | _ => false)
+theorem social_security_act_1991_s96_work_continuation_truth_table_row_count : social_security_act_1991_s96_work_continuation_truth_table.length = 8 := by simp [social_security_act_1991_s96_work_continuation_truth_table, booleanAssignments_length]
+theorem social_security_act_1991_s96_work_continuation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_security_act_1991_s96_work_continuation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_security_act_1991_s96_work_continuation_truth_table_true_count : booleanTrueCount social_security_act_1991_s96_work_continuation_truth_table = 1 := by decide
+theorem social_security_act_1991_s96_work_continuation_truth_table_false_count : booleanFalseCount social_security_act_1991_s96_work_continuation_truth_table = 7 := by decide
+
+def social_security_act_1991_s103_multiple_entitlement_screen_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [alreadyReceivingServicePension, alreadyReceivingVeteranPayment, receivingDisabilitySupportPension, anotherListedPaymentBecomesPayable] =>
+        social_security_act_1991_s103_multiple_entitlement_screen alreadyReceivingServicePension alreadyReceivingVeteranPayment receivingDisabilitySupportPension anotherListedPaymentBecomesPayable
+    | _ => false)
+theorem social_security_act_1991_s103_multiple_entitlement_screen_truth_table_row_count : social_security_act_1991_s103_multiple_entitlement_screen_truth_table.length = 16 := by simp [social_security_act_1991_s103_multiple_entitlement_screen_truth_table, booleanAssignments_length]
+theorem social_security_act_1991_s103_multiple_entitlement_screen_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_security_act_1991_s103_multiple_entitlement_screen_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_security_act_1991_s103_multiple_entitlement_screen_truth_table_true_count : booleanTrueCount social_security_act_1991_s103_multiple_entitlement_screen_truth_table = 13 := by decide
+theorem social_security_act_1991_s103_multiple_entitlement_screen_truth_table_false_count : booleanFalseCount social_security_act_1991_s103_multiple_entitlement_screen_truth_table = 3 := by decide
+
+def ssa_dsp_vea_widow_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [armedWidow, veaRate30, supplementReceivedOrEligible] =>
+        ssa_dsp_vea_widow_bar armedWidow veaRate30 supplementReceivedOrEligible
+    | _ => false)
+theorem ssa_dsp_vea_widow_bar_truth_table_row_count : ssa_dsp_vea_widow_bar_truth_table.length = 8 := by simp [ssa_dsp_vea_widow_bar_truth_table, booleanAssignments_length]
+theorem ssa_dsp_vea_widow_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_vea_widow_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_vea_widow_bar_truth_table_true_count : booleanTrueCount ssa_dsp_vea_widow_bar_truth_table = 1 := by decide
+theorem ssa_dsp_vea_widow_bar_truth_table_false_count : booleanFalseCount ssa_dsp_vea_widow_bar_truth_table = 7 := by decide
+
+def ssa_dsp_vea_existing_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [receivingOnDate, continuousSince, receivingNow, electedOrDeemed] =>
+        ssa_dsp_vea_existing_exception receivingOnDate continuousSince receivingNow electedOrDeemed
+    | _ => false)
+theorem ssa_dsp_vea_existing_exception_truth_table_row_count : ssa_dsp_vea_existing_exception_truth_table.length = 16 := by simp [ssa_dsp_vea_existing_exception_truth_table, booleanAssignments_length]
+theorem ssa_dsp_vea_existing_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ssa_dsp_vea_existing_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ssa_dsp_vea_existing_exception_truth_table_true_count : booleanTrueCount ssa_dsp_vea_existing_exception_truth_table = 1 := by decide
+theorem ssa_dsp_vea_existing_exception_truth_table_false_count : booleanFalseCount ssa_dsp_vea_existing_exception_truth_table = 15 := by decide
+
+def ssa_dsp_vea_claim_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [claimedBefore, electedOrDeemed, grantedAfter, continuousSince, receivingNow] =>
+        ssa_dsp_vea_claim_exception claimedBefore electedOrDeemed grantedAfter continuousSince receivingNow
+    | _ => false)
+theorem ssa_dsp_vea_claim_exception_truth_table_row_count : ssa_dsp_vea_claim_exception_truth_table.length = 32 := by simp [ssa_dsp_vea_claim_exception_truth_table, booleanAssignments_length]
+theorem ssa_dsp_vea_claim_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ssa_dsp_vea_claim_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ssa_dsp_vea_claim_exception_truth_table_true_count : booleanTrueCount ssa_dsp_vea_claim_exception_truth_table = 1 := by decide
+theorem ssa_dsp_vea_claim_exception_truth_table_false_count : booleanFalseCount ssa_dsp_vea_claim_exception_truth_table = 31 := by decide
+
+def ssa_dsp_vea_review_exception_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [claimedBefore, rejectedBefore, reviewAppliedBefore, electedOrDeemed, setAsideAndGrantedAfter, continuousSince, receivingNow] =>
+        ssa_dsp_vea_review_exception claimedBefore rejectedBefore reviewAppliedBefore electedOrDeemed setAsideAndGrantedAfter continuousSince receivingNow
+    | _ => false)
+theorem ssa_dsp_vea_review_exception_truth_table_row_count : ssa_dsp_vea_review_exception_truth_table.length = 128 := by simp [ssa_dsp_vea_review_exception_truth_table, booleanAssignments_length]
+theorem ssa_dsp_vea_review_exception_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_dsp_vea_review_exception_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_dsp_vea_review_exception_truth_table_true_count : booleanTrueCount ssa_dsp_vea_review_exception_truth_table = 1 := by decide
+theorem ssa_dsp_vea_review_exception_truth_table_false_count : booleanFalseCount ssa_dsp_vea_review_exception_truth_table = 127 := by decide
+
+def ssa_dsp_mrca_widow_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [armedWidow, mrcaPayment, supplementReceivedOrEligible] =>
+        ssa_dsp_mrca_widow_bar armedWidow mrcaPayment supplementReceivedOrEligible
+    | _ => false)
+theorem ssa_dsp_mrca_widow_bar_truth_table_row_count : ssa_dsp_mrca_widow_bar_truth_table.length = 8 := by simp [ssa_dsp_mrca_widow_bar_truth_table, booleanAssignments_length]
+theorem ssa_dsp_mrca_widow_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_dsp_mrca_widow_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_dsp_mrca_widow_bar_truth_table_true_count : booleanTrueCount ssa_dsp_mrca_widow_bar_truth_table = 1 := by decide
+theorem ssa_dsp_mrca_widow_bar_truth_table_false_count : booleanFalseCount ssa_dsp_mrca_widow_bar_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:14:06.280890+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "94",
+  "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension",
+  "extractor_version": 5,
+  "provision_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+  "focus": "3B",
+  "focus_span": {
+    "start": 4278,
+    "end": 5119,
+    "sha256": "c350a9a6238fae7281acf388ce2a15b0590f6ff512e49754daf0b9e78c36656f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an impairment severe under subsection (3B)?",
+  "usage": {
+    "elapsed_ms": 1960.79,
+    "prompt_sha256": "6fc46fd539140b0ed975671348ab185f0a89bc5be629a4ce680f371ffc259392",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 517,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 173,
+    "load_duration_ns": 140790059
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1960.79,
+        "prompt_sha256": "6fc46fd539140b0ed975671348ab185f0a89bc5be629a4ce680f371ffc259392",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 517,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 140790059
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "severe_impairment",
+    "meaning": "true means the person’s impairment is of 20 points or more under the Impairment Tables, of which 20 points or more are under a single Impairment Table",
+    "inputs": [
+      "points_total",
+      "points_single_table"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "points_total",
+          "value": true
+        },
+        {
+          "input": "points_single_table",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific Impairment Tables are not modeled",
+      "the method of calculating points is not modeled",
+      "the definition of 'severe impairment' may depend on other factors not listed"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "points_total"
+      },
+      {
+        "var": "points_single_table"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4278,
+    "end": 4471,
+    "sha256": "0ab462d415ca501e1b346070081d939e8d4454188343a3f0538a905b953f97b9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

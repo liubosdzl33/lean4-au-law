@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:14:18.038742+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "96",
+  "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension",
+  "extractor_version": 5,
+  "provision_sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346",
+  "focus": "1",
+  "focus_span": {
+    "start": 46,
+    "end": 367,
+    "sha256": "3c23795359cee1eb64f564801639d2d7c731d80c299f8bd933ebf69ee6e66835"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 96 apply to a person?",
+  "usage": {
+    "elapsed_ms": 1877.77,
+    "prompt_sha256": "cb78aba8c606ab6cc8cf86fd9990915c66edd5a7d27971afc5b83c6f33fc533b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 386,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 162,
+    "load_duration_ns": 130037470
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1877.77,
+        "prompt_sha256": "cb78aba8c606ab6cc8cf86fd9990915c66edd5a7d27971afc5b83c6f33fc533b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 386,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 162,
+        "load_duration_ns": 130037470
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "applies_to_person",
+    "meaning": "true means the person is receiving disability support pension and would cease to be qualified due to obtaining paid work of at least 15 but less than 30 hours per week",
+    "inputs": [
+      "receiving_disability_support_pension",
+      "cease_due_to_paid_work_15_to_30_hours"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "receiving_disability_support_pension",
+          "value": true
+        },
+        {
+          "input": "cease_due_to_paid_work_15_to_30_hours",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact hours and conditions of paid work are not modeled",
+      "the interaction with other subsections is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "receiving_disability_support_pension"
+      },
+      {
+        "var": "cease_due_to_paid_work_15_to_30_hours"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 46,
+    "end": 86,
+    "sha256": "415a16eda7a4b2bc032f2fe3bc0157f1d00b709dd4df6e7d13d2e8d77dd20f44"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

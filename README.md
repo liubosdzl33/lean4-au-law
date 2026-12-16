@@ -3,6 +3,9 @@
 The primary repository is [liubosdzl33/lean4-au-law](https://github.com/liubosdzl33/lean4-au-law).
 The Web3Jenks copy is retained for a possible later migration.
 
+Disability-support qualification and payment screens are documented in
+[`docs/DISABILITY_SUPPORT.md`](docs/DISABILITY_SUPPORT.md).
+
 Age-pension qualification and payability are documented in
 [`docs/AGE_PENSION.md`](docs/AGE_PENSION.md).
 

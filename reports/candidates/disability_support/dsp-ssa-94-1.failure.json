@@ -1,0 +1,47 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "social-security-act-1991",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+  "focus": "1",
+  "focus_sha256": "dcc210962b471f9d5a0f04b32e3fbc5c1125b377d9044174996b5d17095ae04b",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 11795.67,
+        "prompt_sha256": "d71cc5c6e02cbf298c77af851b6c2cac53ea5beb14a3d556f05cb8985a72b4c6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 955,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 129499938
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 11179.25,
+        "prompt_sha256": "146e5970dfbe748773829536441a0a9f2e6430d2dcd0cfa49ddd2a0a69e4e287",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 972,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 148855373
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 10652.91,
+        "prompt_sha256": "146e5970dfbe748773829536441a0a9f2e6430d2dcd0cfa49ddd2a0a69e4e287",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 972,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 135391186
+      },
+      "validation_error": "candidate fields do not match the schema"
+    }
+  ]
+}

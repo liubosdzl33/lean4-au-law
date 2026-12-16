@@ -1,0 +1,217 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/disability_support/dsp-ssa-94-2.json",
+      "reviewed_rule": "ssa_dsp_ciw_work_training",
+      "variables": [
+        "work",
+        "training",
+        "unlikely"
+      ],
+      "candidate_bindings": {
+        "impairment_severe": true,
+        "reviewed_2008_2011_dsp_starter": false,
+        "participated_in_support_program": false,
+        "support_program_funded_by_commonwealth": false,
+        "impairment_prevents_work_without_support": {
+          "var": "work"
+        },
+        "impairment_prevents_training": {
+          "var": "training"
+        },
+        "training_unlikely_to_enable_work": {
+          "var": "unlikely"
+        }
+      },
+      "reviewed_bindings": {
+        "preventsIndependentWork": {
+          "var": "work"
+        },
+        "preventsTraining": {
+          "var": "training"
+        },
+        "trainingUnlikelyToEnableWork": {
+          "var": "unlikely"
+        }
+      },
+      "assumptions": "Severe impairment is assumed and the support requirement is inapplicable. The Secretary is satisfied. Work and training findings concern the next two years and work independently of a program of support. Unlikely means unlikely because of the impairment."
+    },
+    {
+      "candidate": "reports/candidates/disability_support/dsp-ssa-94-6.json",
+      "reviewed_rule": "ssa_dsp_inability_exclusion",
+      "variables": [
+        "pension",
+        "exemption"
+      ],
+      "candidate_bindings": {
+        "intention_to_obtain_pension": {
+          "var": "pension"
+        },
+        "intention_to_obtain_exemption": {
+          "var": "exemption"
+        }
+      },
+      "reviewed_bindings": {
+        "broughtAboutForListedPurpose": {
+          "or": [
+            {
+              "var": "pension"
+            },
+            {
+              "var": "exemption"
+            }
+          ]
+        }
+      },
+      "assumptions": "The inability was brought about for the stated purpose. Exemption means one of the exemptions enumerated in subsection 94(6)."
+    },
+    {
+      "candidate": "reports/candidates/disability_support/dsp-ssa-96-1.json",
+      "reviewed_rule": "social_security_act_1991_s96_work_continuation",
+      "variables": [
+        "receiving",
+        "cause",
+        "review"
+      ],
+      "candidate_bindings": {
+        "receiving_disability_support_pension": {
+          "var": "receiving"
+        },
+        "cease_due_to_paid_work_15_to_30_hours": {
+          "var": "cause"
+        }
+      },
+      "reviewed_bindings": {
+        "receivingDisabilitySupportPension": {
+          "var": "receiving"
+        },
+        "wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours": {
+          "var": "cause"
+        },
+        "inReviewedStarterReviewPeriod": {
+          "var": "review"
+        }
+      },
+      "assumptions": "The paid-work finding means at least 15 and less than 30 hours per week and loss of qualification because of that work. The reviewed rule separately excludes the reviewed-starter review period."
+    },
+    {
+      "candidate": "reports/candidates/disability_support/dsp-ssa-103-6.json",
+      "reviewed_rule": "ssa_dsp_vea_review_exception",
+      "variables": [
+        "claimed",
+        "rejected",
+        "rejectedBefore",
+        "review",
+        "reviewBefore",
+        "elected",
+        "setAside",
+        "granted",
+        "continuous",
+        "receiving"
+      ],
+      "candidate_bindings": {
+        "claim_made_before_1995": {
+          "var": "claimed"
+        },
+        "claim_rejected": {
+          "var": "rejected"
+        },
+        "review_applied_under_chapter_6": {
+          "var": "review"
+        },
+        "election_under_veterans_act": {
+          "var": "elected"
+        },
+        "decision_set_aside_after_1995": {
+          "var": "setAside"
+        },
+        "pension_granted_after_review": {
+          "var": "granted"
+        },
+        "pension_continued_and_received": {
+          "and": [
+            {
+              "var": "continuous"
+            },
+            {
+              "var": "receiving"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "claimedBefore": {
+          "var": "claimed"
+        },
+        "rejectedBefore": {
+          "and": [
+            {
+              "var": "rejected"
+            },
+            {
+              "var": "rejectedBefore"
+            }
+          ]
+        },
+        "reviewAppliedBefore": {
+          "and": [
+            {
+              "var": "review"
+            },
+            {
+              "var": "reviewBefore"
+            }
+          ]
+        },
+        "electedOrDeemed": {
+          "var": "elected"
+        },
+        "setAsideAndGrantedAfter": {
+          "and": [
+            {
+              "var": "setAside"
+            },
+            {
+              "var": "granted"
+            }
+          ]
+        },
+        "continuousSince": {
+          "var": "continuous"
+        },
+        "receivingNow": {
+          "var": "receiving"
+        }
+      },
+      "assumptions": "Dates refer to 20 March 1995. The election is under section 45G or deemed. Continuity is since the grant. The candidate does not separately date the rejection or review application.",
+      "domain": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "rejectedBefore"
+                }
+              },
+              {
+                "var": "rejected"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reviewBefore"
+                }
+              },
+              {
+                "var": "review"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "updated_at_utc": "2026-12-16T12:14:52.790388+00:00",
+  "jobs_sha256": "3996c6b91f17cd2ccb15d1e1d38e6cffe474e2b5358cf6141476b212687cdc70",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "dsp-ssa-94-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 360, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 327, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: candidate fields do not match the schema\n",
+      "failure_report": "reports/candidates/disability_support/dsp-ssa-94-1.failure.json",
+      "failure_report_sha256": "a565db293ae3cdd1b644c23861da019e328c778ff3ba6a5aa307e43b37f0c315"
+    },
+    {
+      "name": "dsp-ssa-94-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0a063bcaeb0db630c26b47165fb1e01049491f44ab57bfe628e09e7d146e5dbd"
+    },
+    {
+      "name": "dsp-ssa-94-3b",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7593b10c8b2d6909d1a06611e8f4ac262dec7186561893155400d78e40f01fbf"
+    },
+    {
+      "name": "dsp-ssa-94-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a68fd9371f81f1e8c54de9eea9f3dead783602121681e5aa5434b9e078cb5788"
+    },
+    {
+      "name": "dsp-ssa-96-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f519b15dd83b3953f59a9d02663e9517f23c0b46b86d12604875ec2f62a3e688"
+    },
+    {
+      "name": "dsp-ssa-103-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 360, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 327, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/disability_support/dsp-ssa-103-3.failure.json",
+      "failure_report_sha256": "2b0494f64006c4147eb29b7cebccb21fd825a1270711de1534715ecd8a5d985d"
+    },
+    {
+      "name": "dsp-ssa-103-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2c55198799d7d21dbfb6197c8496628c048f83acc003be5654fa4ef5c162c4be"
+    }
+  ]
+}

@@ -1,9 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the age-pension review
+**Prepared:** 16 December 2026, after the disability-support review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Disability support
+
+The [model](../docs/DISABILITY_SUPPORT.md) separates qualification,
+continuing inability, the paid-work continuation period and payment bars.
+The 15-to-under-30-hour screen excludes the reviewed-starter review period.
+The historical VEA exceptions do not remove the independent MRCA bar.
+
+The [local comparisons](disability_support_bindings.json) found 2/8,
+2/4, 1/8 and 3/576 differences under recorded assumptions. One compiled
+single-table draft was not mapped to a Boolean rule and two jobs failed
+validation. The differences concern draft interpretations. No contradiction
+in the legislation was established by these checks.
 
 ## Age pension
 
@@ -91,7 +104,7 @@ and 6/12 differences under their stated bindings.
 
 ## Current check
 
-The ledger contains 2,121 source-bound records across 534 title-section
+The ledger contains 2,152 source-bound records across 535 title-section
 pairs. The current build and axiom audit are recorded in the
 [ten-source evidence](ten_source_evidence.json). The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.

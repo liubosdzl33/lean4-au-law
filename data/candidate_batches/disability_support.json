@@ -1,0 +1,53 @@
+{
+  "jobs": [
+    {
+      "name": "dsp-ssa-94-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "focus": "1",
+      "task": "When does the general disability support pension qualification route apply?"
+    },
+    {
+      "name": "dsp-ssa-94-2",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "focus": "2",
+      "task": "When is there a continuing inability to work under subsection (2)?"
+    },
+    {
+      "name": "dsp-ssa-94-3b",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "focus": "3B",
+      "task": "When is an impairment severe under subsection (3B)?"
+    },
+    {
+      "name": "dsp-ssa-94-6",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "focus": "6",
+      "task": "When is the continuing inability basis excluded?"
+    },
+    {
+      "name": "dsp-ssa-96-1",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
+      "focus": "1",
+      "task": "When does section 96 apply to a person?"
+    },
+    {
+      "name": "dsp-ssa-103-3",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "focus": "3",
+      "task": "When does the VEA widow exclusion apply before exceptions?"
+    },
+    {
+      "name": "dsp-ssa-103-6",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "focus": "6",
+      "task": "When does the review exception apply?"
+    }
+  ]
+}

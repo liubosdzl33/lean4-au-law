@@ -1,0 +1,267 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/disability_support/dsp-ssa-94-2.json",
+      "candidate_sha256": "0a063bcaeb0db630c26b47165fb1e01049491f44ab57bfe628e09e7d146e5dbd",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "reviewed_rule": "ssa_dsp_ciw_work_training",
+      "reviewed_formula_sha256": "28bbc7429fcbc4afd83acf889a412ba9d8fe7fbfe492b13fa267a973f2233492",
+      "assumptions": "Severe impairment is assumed and the support requirement is inapplicable. The Secretary is satisfied. Work and training findings concern the next two years and work independently of a program of support. Unlikely means unlikely because of the impairment.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "work": true,
+            "training": false,
+            "unlikely": true
+          },
+          "candidate_inputs": {
+            "impairment_severe": true,
+            "reviewed_2008_2011_dsp_starter": false,
+            "participated_in_support_program": false,
+            "support_program_funded_by_commonwealth": false,
+            "impairment_prevents_work_without_support": true,
+            "impairment_prevents_training": false,
+            "training_unlikely_to_enable_work": true
+          },
+          "reviewed_inputs": {
+            "preventsIndependentWork": true,
+            "preventsTraining": false,
+            "trainingUnlikelyToEnableWork": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "work": true,
+            "training": true,
+            "unlikely": false
+          },
+          "candidate_inputs": {
+            "impairment_severe": true,
+            "reviewed_2008_2011_dsp_starter": false,
+            "participated_in_support_program": false,
+            "support_program_funded_by_commonwealth": false,
+            "impairment_prevents_work_without_support": true,
+            "impairment_prevents_training": true,
+            "training_unlikely_to_enable_work": false
+          },
+          "reviewed_inputs": {
+            "preventsIndependentWork": true,
+            "preventsTraining": true,
+            "trainingUnlikelyToEnableWork": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/disability_support/dsp-ssa-94-6.json",
+      "candidate_sha256": "a68fd9371f81f1e8c54de9eea9f3dead783602121681e5aa5434b9e078cb5788",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "reviewed_rule": "ssa_dsp_inability_exclusion",
+      "reviewed_formula_sha256": "fcef3d859d30dc5c0ad690ebd8187b254d08204a893ec4ca2a4222084faa5416",
+      "assumptions": "The inability was brought about for the stated purpose. Exemption means one of the exemptions enumerated in subsection 94(6).",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "pension": false,
+            "exemption": true
+          },
+          "candidate_inputs": {
+            "intention_to_obtain_pension": false,
+            "intention_to_obtain_exemption": true
+          },
+          "reviewed_inputs": {
+            "broughtAboutForListedPurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "pension": true,
+            "exemption": false
+          },
+          "candidate_inputs": {
+            "intention_to_obtain_pension": true,
+            "intention_to_obtain_exemption": false
+          },
+          "reviewed_inputs": {
+            "broughtAboutForListedPurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/disability_support/dsp-ssa-96-1.json",
+      "candidate_sha256": "f519b15dd83b3953f59a9d02663e9517f23c0b46b86d12604875ec2f62a3e688",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
+      "reviewed_rule": "social_security_act_1991_s96_work_continuation",
+      "reviewed_formula_sha256": "cbc3271df4ee3690b4d30d0e5dd0c8f1e32c0106e38c5f18c60f267441741c80",
+      "assumptions": "The paid-work finding means at least 15 and less than 30 hours per week and loss of qualification because of that work. The reviewed rule separately excludes the reviewed-starter review period.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "receiving": true,
+            "cause": true,
+            "review": true
+          },
+          "candidate_inputs": {
+            "receiving_disability_support_pension": true,
+            "cease_due_to_paid_work_15_to_30_hours": true
+          },
+          "reviewed_inputs": {
+            "receivingDisabilitySupportPension": true,
+            "wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours": true,
+            "inReviewedStarterReviewPeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/disability_support/dsp-ssa-103-6.json",
+      "candidate_sha256": "2c55198799d7d21dbfb6197c8496628c048f83acc003be5654fa4ef5c162c4be",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "reviewed_rule": "ssa_dsp_vea_review_exception",
+      "reviewed_formula_sha256": "0ece3b2ee1b508ea3ed8ad198c975d4c23195846e5faef0b6d3b9dfd60cfe148",
+      "assumptions": "Dates refer to 20 March 1995. The election is under section 45G or deemed. Continuity is since the grant. The candidate does not separately date the rejection or review application.",
+      "assignments": 576,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "claimed": true,
+            "rejected": true,
+            "rejectedBefore": false,
+            "review": true,
+            "reviewBefore": false,
+            "elected": true,
+            "setAside": true,
+            "granted": true,
+            "continuous": true,
+            "receiving": true
+          },
+          "candidate_inputs": {
+            "claim_made_before_1995": true,
+            "claim_rejected": true,
+            "review_applied_under_chapter_6": true,
+            "election_under_veterans_act": true,
+            "decision_set_aside_after_1995": true,
+            "pension_granted_after_review": true,
+            "pension_continued_and_received": true
+          },
+          "reviewed_inputs": {
+            "claimedBefore": true,
+            "rejectedBefore": false,
+            "reviewAppliedBefore": false,
+            "electedOrDeemed": true,
+            "setAsideAndGrantedAfter": true,
+            "continuousSince": true,
+            "receivingNow": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "claimed": true,
+            "rejected": true,
+            "rejectedBefore": false,
+            "review": true,
+            "reviewBefore": true,
+            "elected": true,
+            "setAside": true,
+            "granted": true,
+            "continuous": true,
+            "receiving": true
+          },
+          "candidate_inputs": {
+            "claim_made_before_1995": true,
+            "claim_rejected": true,
+            "review_applied_under_chapter_6": true,
+            "election_under_veterans_act": true,
+            "decision_set_aside_after_1995": true,
+            "pension_granted_after_review": true,
+            "pension_continued_and_received": true
+          },
+          "reviewed_inputs": {
+            "claimedBefore": true,
+            "rejectedBefore": false,
+            "reviewAppliedBefore": true,
+            "electedOrDeemed": true,
+            "setAsideAndGrantedAfter": true,
+            "continuousSince": true,
+            "receivingNow": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "claimed": true,
+            "rejected": true,
+            "rejectedBefore": true,
+            "review": true,
+            "reviewBefore": false,
+            "elected": true,
+            "setAside": true,
+            "granted": true,
+            "continuous": true,
+            "receiving": true
+          },
+          "candidate_inputs": {
+            "claim_made_before_1995": true,
+            "claim_rejected": true,
+            "review_applied_under_chapter_6": true,
+            "election_under_veterans_act": true,
+            "decision_set_aside_after_1995": true,
+            "pension_granted_after_review": true,
+            "pension_continued_and_received": true
+          },
+          "reviewed_inputs": {
+            "claimedBefore": true,
+            "rejectedBefore": true,
+            "reviewAppliedBefore": false,
+            "electedOrDeemed": true,
+            "setAsideAndGrantedAfter": true,
+            "continuousSince": true,
+            "receivingNow": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "c7c96ae6251393c4202553722b2d2bb56d06f8ec5e12e7d6b394a8c98241a45c"
+}

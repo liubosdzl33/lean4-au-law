@@ -1,0 +1,86 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "96",
+  "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
+  "provision_sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "96": {
+      "start": 0,
+      "end": 970,
+      "sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346"
+    },
+    "96(1)": {
+      "start": 46,
+      "end": 366,
+      "sha256": "2deffa4871f2786c979536e6e678220d4907d72208882d642d119a8335641ded"
+    },
+    "96(2)": {
+      "start": 367,
+      "end": 466,
+      "sha256": "5036e4c692c93d2e53546d1d26d2053bc3bdaec4cb270d06210b626a33c6fdc9"
+    },
+    "96(3)": {
+      "start": 467,
+      "end": 970,
+      "sha256": "07382c277c889f96dc265fd85d7bffb4553e2b922a4a5ecec9bbaf41799a2a69"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_security_act_1991_s96_work_continuation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "receivingDisabilitySupportPension",
+        "wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours",
+        "inReviewedStarterReviewPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivingDisabilitySupportPension"
+          },
+          {
+            "var": "wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours"
+          },
+          {
+            "not": {
+              "var": "inReviewedStarterReviewPeriod"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 96 preserves qualification for the specified paid-work route outside the reviewed-starter period.",
+      "passage_ids": [
+        "96(1)",
+        "96(2)",
+        "96(3)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_continuation_min_hours",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 15,
+      "unit": "hours_per_week",
+      "review_note": "Section 96 applies from 15 hours of paid work per week.",
+      "passage_ids": [
+        "96(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_continuation_max_hours",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 30,
+      "unit": "hours_per_week",
+      "review_note": "Section 96 applies below 30 hours of paid work per week.",
+      "passage_ids": [
+        "96(1)"
+      ]
+    }
+  ]
+}

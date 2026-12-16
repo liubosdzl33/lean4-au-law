@@ -1081,44 +1081,6 @@
       "review_note": "Models only the section 98(1)-(2) payability screen. The result means that subsection (1) makes disability support pension not payable where the rate would be nil, except where it would be nil merely because an election under subsection 915A(1) or 1061VA(1) is in force. Both inputs are supplied legal-fact classifications: this model does not calculate the pension rate, determine whether nil status has the specified sole cause, decide pension qualification, or model other payability rules or exceptions elsewhere in the Act."
     },
     {
-      "id": "social_security_act_1991_s103_multiple_entitlement_screen",
-      "kind": "reviewed_boolean_formula",
-      "source_key": "social-security-act-1991",
-      "provision": "103",
-      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion",
-      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
-      "extractor_version": 3,
-      "excerpt_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
-      "reviewed_on": "2026-12-15",
-      "boolean_inputs": [
-        "alreadyReceivingServicePension",
-        "alreadyReceivingVeteranPayment",
-        "receivingDisabilitySupportPension",
-        "anotherListedPaymentBecomesPayable"
-      ],
-      "formula": {
-        "or": [
-          {
-            "var": "alreadyReceivingServicePension"
-          },
-          {
-            "var": "alreadyReceivingVeteranPayment"
-          },
-          {
-            "and": [
-              {
-                "var": "receivingDisabilitySupportPension"
-              },
-              {
-                "var": "anotherListedPaymentBecomesPayable"
-              }
-            ]
-          }
-        ]
-      },
-      "review_note": "Models only the disability-support-pension non-payability screen in section 103(1)-(2): subsection (1) for a person already receiving a service pension or veteran payment, and subsection (2) for a person receiving disability support pension when another listed payment becomes payable. `anotherListedPaymentBecomesPayable` abstracts the payment categories listed in subsection (2); the note that another payment will generally not become payable until claimed is not modeled. Inputs are supplied legal-fact classifications. Subsections (3)-(7), incorporated definitions, timing, and other payability rules are outside this rule; true means only that the subsection (1) or (2) screen applies."
-    },
-    {
       "id": "social_security_act_1991_s95_permanent_blindness_qualification",
       "kind": "reviewed_boolean_formula",
       "source_key": "social-security-act-1991",
@@ -1157,38 +1119,6 @@
         ]
       },
       "review_note": "Models only section 95(1)-(2) qualification on the basis of permanent blindness. `residencePathwayAtOnsetSatisfied` abstracts one of the alternatives in subsection (1)(c), and `currentResidenceStatusSatisfied` abstracts one of the alternatives in (d); the Secretary's determination and statutory residence concepts are not decided here. `blindnessBroughtAboutForListedAvoidancePurpose` abstracts the subsection (2) disqualification involving an intent to obtain disability support pension or one of the listed exemptions. Permanent-blindness classification, age, and all other inputs are supplied facts. The rule does not model the general qualification path in section 94 or any other eligibility provisions."
-    },
-    {
-      "id": "social_security_act_1991_s96_work_continuation",
-      "kind": "reviewed_boolean_formula",
-      "source_key": "social-security-act-1991",
-      "provision": "96",
-      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension",
-      "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
-      "extractor_version": 3,
-      "excerpt_sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346",
-      "reviewed_on": "2026-12-15",
-      "boolean_inputs": [
-        "receivingDisabilitySupportPension",
-        "wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours",
-        "inReviewedStarterReviewPeriod"
-      ],
-      "formula": {
-        "and": [
-          {
-            "var": "receivingDisabilitySupportPension"
-          },
-          {
-            "var": "wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours"
-          },
-          {
-            "not": {
-              "var": "inReviewedStarterReviewPeriod"
-            }
-          }
-        ]
-      },
-      "review_note": "Models the section 96(1)-(3) continuation screen. If a person is receiving disability support pension and would otherwise cease to qualify because they obtained paid work of at least 15 but less than 30 hours per week, subsection (2) continues qualification except during the subsection (3) period for a reviewed 2008-2011 DSP starter before the Secretary's review. The second input abstracts both the hours band and the counterfactual cessation condition; the third abstracts the precise subsection (3) period and conditions. Lean does not classify the work, determine the counterfactual, establish starter status, or decide when review occurs. Other qualification, payment-rate, and Act-wide rules are outside this model."
     },
     {
       "id": "evidence_act_1995_s135_discretionary_refusal_ground",
@@ -82012,6 +81942,970 @@
       "excerpt_sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.2 — Age pension / Division 4 — Rate of age pension / section 55 How to work out a person’s age pension rate"
+    },
+    {
+      "id": "ssa_dsp_impairment_age",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The general route requires a physical, intellectual or psychiatric impairment, at least 20 points and age 16.",
+      "boolean_inputs": [
+        "impairment",
+        "sufficientPoints",
+        "turned16"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "impairment"
+          },
+          {
+            "var": "sufficientPoints"
+          },
+          {
+            "var": "turned16"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_points",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The impairment threshold is 20 points under the Impairment Tables.",
+      "unit": "points",
+      "value": 20,
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_min_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The person must have turned 16.",
+      "unit": "years",
+      "value": 16,
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_work_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 6 bars the continuing-inability basis where the listed purpose is established. The supported wage route remains separate.",
+      "boolean_inputs": [
+        "continuingInability",
+        "inducedForListedPurpose",
+        "supportedWage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "continuingInability"
+              },
+              {
+                "not": {
+                  "var": "inducedForListedPurpose"
+                }
+              }
+            ]
+          },
+          {
+            "var": "supportedWage"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_participation_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 1(da) applies only when all its conditions hold.",
+      "boolean_inputs": [
+        "under35OrReviewed",
+        "ableEight",
+        "noChildren",
+        "youngestAtLeastSix"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under35OrReviewed"
+          },
+          {
+            "var": "ableEight"
+          },
+          {
+            "or": [
+              {
+                "var": "noChildren"
+              },
+              {
+                "var": "youngestAtLeastSix"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_participation_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The under-35 or reviewed-starter condition is one limb of paragraph 1(da).",
+      "unit": "years",
+      "value": 35,
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_participation_hours",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The Secretary must be satisfied about work of at least eight hours at or above minimum wage in Australia.",
+      "unit": "hours_per_week",
+      "value": 8,
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_child_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Where there are dependent children, the youngest must be at least six for paragraph 1(da).",
+      "unit": "years",
+      "value": 6,
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_residence_at_onset",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Residence is assessed when paragraph 1(c) is first satisfied; the dependent-child route has additional conditions.",
+      "boolean_inputs": [
+        "residentAtFirst",
+        "tenYears",
+        "exemption",
+        "bornOutside",
+        "nonresidentAtFirst",
+        "dependentAtFirst",
+        "becameResidentWhileDependent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "residentAtFirst"
+          },
+          {
+            "var": "tenYears"
+          },
+          {
+            "var": "exemption"
+          },
+          {
+            "and": [
+              {
+                "var": "bornOutside"
+              },
+              {
+                "var": "nonresidentAtFirst"
+              },
+              {
+                "var": "dependentAtFirst"
+              },
+              {
+                "var": "becameResidentWhileDependent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_current_residence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Current residence or one of the specified absence routes is required.",
+      "boolean_inputs": [
+        "resident",
+        "absent",
+        "determination",
+        "allSpecifiedAbsenceCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "resident"
+          },
+          {
+            "and": [
+              {
+                "var": "absent"
+              },
+              {
+                "or": [
+                  {
+                    "var": "determination"
+                  },
+                  {
+                    "var": "allSpecifiedAbsenceCircumstances"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_ciw_support_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 2(aa) requires active funded support in the stated cases, subject to subsection 3A.",
+      "boolean_inputs": [
+        "severe",
+        "reviewed",
+        "opportunity",
+        "receiving",
+        "noticeUnder63"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "severe"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "reviewed"
+                  },
+                  {
+                    "var": "opportunity"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "receiving"
+                },
+                {
+                  "var": "noticeUnder63"
+                },
+                {
+                  "not": {
+                    "var": "reviewed"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (2)"
+    },
+    {
+      "id": "ssa_dsp_ciw_support_satisfied",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where required, active participation and at least partial Commonwealth funding are both necessary.",
+      "boolean_inputs": [
+        "required",
+        "activelyParticipated",
+        "commonwealthFunded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "activelyParticipated"
+              },
+              {
+                "var": "commonwealthFunded"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (2)"
+    },
+    {
+      "id": "ssa_dsp_ciw_work_training",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The impairment must itself prevent independent work within two years and prevent training or make training unlikely to enable independent work within two years.",
+      "boolean_inputs": [
+        "preventsIndependentWork",
+        "preventsTraining",
+        "trainingUnlikelyToEnableWork"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preventsIndependentWork"
+          },
+          {
+            "or": [
+              {
+                "var": "preventsTraining"
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "preventsTraining"
+                    }
+                  },
+                  {
+                    "var": "trainingUnlikelyToEnableWork"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (2)"
+    },
+    {
+      "id": "ssa_dsp_ciw_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The work and training assessments use the next two years.",
+      "unit": "years",
+      "value": 2,
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (2)"
+    },
+    {
+      "id": "ssa_dsp_severe_points",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A severe impairment has at least 20 points under a single Impairment Table.",
+      "unit": "points",
+      "value": 20,
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (3B)"
+    },
+    {
+      "id": "ssa_dsp_assessment_disregards",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The decision about continuing inability must disregard availability of training and work in the local labour market.",
+      "boolean_inputs": [
+        "consideredTrainingAvailability",
+        "consideredLocalWorkAvailability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "consideredTrainingAvailability"
+            }
+          },
+          {
+            "not": {
+              "var": "consideredLocalWorkAvailability"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (3)"
+    },
+    {
+      "id": "ssa_dsp_active_support_requirements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Active participation means satisfying the requirements specified by the Minister’s legislative instrument.",
+      "boolean_inputs": [
+        "instrumentRequirementsMet"
+      ],
+      "formula": {
+        "var": "instrumentRequirementsMet"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (3C)"
+    },
+    {
+      "id": "ssa_dsp_support_guidelines",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary must comply with guidelines in force when deciding the paragraph 2(aa) satisfaction question.",
+      "boolean_inputs": [
+        "guidelinesInForce",
+        "complied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "guidelinesInForce"
+            }
+          },
+          {
+            "var": "complied"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (3D)"
+    },
+    {
+      "id": "ssa_dsp_independent_work",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Work is treated as independent of a program of support for any of the three stated support patterns.",
+      "boolean_inputs": [
+        "unlikelySupport",
+        "occasionalSupport",
+        "nonongoingSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unlikelySupport"
+          },
+          {
+            "var": "occasionalSupport"
+          },
+          {
+            "var": "nonongoingSupport"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (4)"
+    },
+    {
+      "id": "ssa_dsp_program_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A program of support assists preparation for, finding or maintaining work and is Commonwealth-funded or of a qualifying similar type.",
+      "boolean_inputs": [
+        "workPurpose",
+        "funded",
+        "similarType"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workPurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "funded"
+              },
+              {
+                "var": "similarType"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (5)"
+    },
+    {
+      "id": "ssa_dsp_work_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Work is at least 15 hours a week at or above the relevant minimum wage and exists in Australia.",
+      "boolean_inputs": [
+        "hoursAtLeast15",
+        "minimumWage",
+        "existsInAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hoursAtLeast15"
+          },
+          {
+            "var": "minimumWage"
+          },
+          {
+            "var": "existsInAustralia"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (5)"
+    },
+    {
+      "id": "ssa_dsp_work_hours",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The work definition requires at least 15 hours per week.",
+      "unit": "hours_per_week",
+      "value": 15,
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (5)"
+    },
+    {
+      "id": "ssa_dsp_reviewed_starter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The reviewed-starter definition requires all historical claim, grant, notice, assessment and child conditions.",
+      "boolean_inputs": [
+        "claimBeforeSeptember2011",
+        "grantAfter2007",
+        "noticeFromJuly2014",
+        "under35AtNotice",
+        "priorRecordOrNoConsideration",
+        "decisionNotToCancelAfterNotice",
+        "nonsevere",
+        "ableEight",
+        "noChildUnderSix"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimBeforeSeptember2011"
+          },
+          {
+            "var": "grantAfter2007"
+          },
+          {
+            "var": "noticeFromJuly2014"
+          },
+          {
+            "var": "under35AtNotice"
+          },
+          {
+            "var": "priorRecordOrNoConsideration"
+          },
+          {
+            "var": "decisionNotToCancelAfterNotice"
+          },
+          {
+            "var": "nonsevere"
+          },
+          {
+            "var": "ableEight"
+          },
+          {
+            "var": "noChildUnderSix"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (5)"
+    },
+    {
+      "id": "ssa_dsp_inability_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exclusion applies to qualification on the continuing-inability basis for the listed purposes.",
+      "boolean_inputs": [
+        "broughtAboutForListedPurpose"
+      ],
+      "formula": {
+        "var": "broughtAboutForListedPurpose"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "94",
+      "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+      "extractor_version": 5,
+      "excerpt_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension / subsection (6)"
+    },
+    {
+      "id": "social_security_act_1991_s96_work_continuation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 96 preserves qualification for the specified paid-work route outside the reviewed-starter period.",
+      "boolean_inputs": [
+        "receivingDisabilitySupportPension",
+        "wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours",
+        "inReviewedStarterReviewPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivingDisabilitySupportPension"
+          },
+          {
+            "var": "wouldOtherwiseCeaseBecauseOfPaidWork15ToUnder30Hours"
+          },
+          {
+            "not": {
+              "var": "inReviewedStarterReviewPeriod"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "96",
+      "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
+      "extractor_version": 5,
+      "excerpt_sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension"
+    },
+    {
+      "id": "ssa_dsp_continuation_min_hours",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Section 96 applies from 15 hours of paid work per week.",
+      "unit": "hours_per_week",
+      "value": 15,
+      "source_key": "social-security-act-1991",
+      "provision": "96",
+      "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
+      "extractor_version": 5,
+      "excerpt_sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension / subsection (1)"
+    },
+    {
+      "id": "ssa_dsp_continuation_max_hours",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Section 96 applies below 30 hours of paid work per week.",
+      "unit": "hours_per_week",
+      "value": 30,
+      "source_key": "social-security-act-1991",
+      "provision": "96",
+      "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
+      "extractor_version": 5,
+      "excerpt_sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 96 Continuation of disability support pension / subsection (1)"
+    },
+    {
+      "id": "social_security_act_1991_s103_multiple_entitlement_screen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection 1–2 bars apply to existing service or veteran receipt and to another listed payment becoming payable to a DSP recipient. Subsections 3–7 are separate.",
+      "boolean_inputs": [
+        "alreadyReceivingServicePension",
+        "alreadyReceivingVeteranPayment",
+        "receivingDisabilitySupportPension",
+        "anotherListedPaymentBecomesPayable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "alreadyReceivingServicePension"
+          },
+          {
+            "var": "alreadyReceivingVeteranPayment"
+          },
+          {
+            "and": [
+              {
+                "var": "receivingDisabilitySupportPension"
+              },
+              {
+                "var": "anotherListedPaymentBecomesPayable"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "103",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion"
+    },
+    {
+      "id": "ssa_dsp_vea_widow_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The VEA widow or widower bar applies subject to subsections 4–6.",
+      "boolean_inputs": [
+        "armedWidow",
+        "veaRate30",
+        "supplementReceivedOrEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "armedWidow"
+          },
+          {
+            "var": "veaRate30"
+          },
+          {
+            "var": "supplementReceivedOrEligible"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "103",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (3)"
+    },
+    {
+      "id": "ssa_dsp_vea_existing_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section 45E election or deemed election exception requires receipt on 20 March 1995 and continuous current receipt.",
+      "boolean_inputs": [
+        "receivingOnDate",
+        "continuousSince",
+        "receivingNow",
+        "electedOrDeemed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivingOnDate"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          },
+          {
+            "var": "electedOrDeemed"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "103",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (4)"
+    },
+    {
+      "id": "ssa_dsp_vea_claim_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section 45F route requires a pre-20 March 1995 claim, election, subsequent grant and continuous current receipt.",
+      "boolean_inputs": [
+        "claimedBefore",
+        "electedOrDeemed",
+        "grantedAfter",
+        "continuousSince",
+        "receivingNow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimedBefore"
+          },
+          {
+            "var": "electedOrDeemed"
+          },
+          {
+            "var": "grantedAfter"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "103",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (5)"
+    },
+    {
+      "id": "ssa_dsp_vea_review_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section 45G review route requires claim, rejection and review before 20 March 1995, election, later grant and continuous current receipt.",
+      "boolean_inputs": [
+        "claimedBefore",
+        "rejectedBefore",
+        "reviewAppliedBefore",
+        "electedOrDeemed",
+        "setAsideAndGrantedAfter",
+        "continuousSince",
+        "receivingNow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimedBefore"
+          },
+          {
+            "var": "rejectedBefore"
+          },
+          {
+            "var": "reviewAppliedBefore"
+          },
+          {
+            "var": "electedOrDeemed"
+          },
+          {
+            "var": "setAsideAndGrantedAfter"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "103",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (6)"
+    },
+    {
+      "id": "ssa_dsp_mrca_widow_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The independent MRCA payment and supplement bar is not removed by subsections 4–6.",
+      "boolean_inputs": [
+        "armedWidow",
+        "mrcaPayment",
+        "supplementReceivedOrEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "armedWidow"
+          },
+          {
+            "var": "mrcaPayment"
+          },
+          {
+            "var": "supplementReceivedOrEligible"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "103",
+      "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision B — Payability / section 103 Multiple entitlement exclusion / subsection (7)"
     }
   ]
 }

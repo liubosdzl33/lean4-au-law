@@ -1,0 +1,252 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "103",
+  "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+  "provision_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "103": {
+      "start": 0,
+      "end": 3407,
+      "sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928"
+    },
+    "103(1)": {
+      "start": 35,
+      "end": 169,
+      "sha256": "2a8b7950f73657bfa6a17c1dad813c8811d9f335c325b7c103bef219de1083b7"
+    },
+    "103(2)": {
+      "start": 170,
+      "end": 597,
+      "sha256": "78f91b182bd10403ce2637b7f5380490dfd3b03fe8d53ff3650b352cb0a423cb"
+    },
+    "103(3)": {
+      "start": 598,
+      "end": 1083,
+      "sha256": "51ccc5009b5eedbe67e81bd0f09538058d45480ff3a2a2c90fed85967c633aea"
+    },
+    "103(4)": {
+      "start": 1084,
+      "end": 1485,
+      "sha256": "c0117354756e55b9934b39aad3a6c0fe5686d96c1395e021af00cc1aff06dab8"
+    },
+    "103(5)": {
+      "start": 1486,
+      "end": 2010,
+      "sha256": "685fec0ed76cab07ed7ad569e827a0f1f519aff4f3b41e3c3ae75775a3016d92"
+    },
+    "103(6)": {
+      "start": 2011,
+      "end": 2758,
+      "sha256": "e607285948ba0d31669ce6b5a971574913ca3b3d80ac1eddd4e29d272a622f72"
+    },
+    "103(7)": {
+      "start": 2759,
+      "end": 3407,
+      "sha256": "052bc65e44cd3df01fdd2393085c0cad02f668eb90c6c1bef4d541115bf6d48b"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_security_act_1991_s103_multiple_entitlement_screen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "alreadyReceivingServicePension",
+        "alreadyReceivingVeteranPayment",
+        "receivingDisabilitySupportPension",
+        "anotherListedPaymentBecomesPayable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "alreadyReceivingServicePension"
+          },
+          {
+            "var": "alreadyReceivingVeteranPayment"
+          },
+          {
+            "and": [
+              {
+                "var": "receivingDisabilitySupportPension"
+              },
+              {
+                "var": "anotherListedPaymentBecomesPayable"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The subsection 1–2 bars apply to existing service or veteran receipt and to another listed payment becoming payable to a DSP recipient. Subsections 3–7 are separate.",
+      "passage_ids": [
+        "103(1)",
+        "103(2)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_vea_widow_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "armedWidow",
+        "veaRate30",
+        "supplementReceivedOrEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "armedWidow"
+          },
+          {
+            "var": "veaRate30"
+          },
+          {
+            "var": "supplementReceivedOrEligible"
+          }
+        ]
+      },
+      "review_note": "The VEA widow or widower bar applies subject to subsections 4–6.",
+      "passage_ids": [
+        "103(3)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_vea_existing_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "receivingOnDate",
+        "continuousSince",
+        "receivingNow",
+        "electedOrDeemed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivingOnDate"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          },
+          {
+            "var": "electedOrDeemed"
+          }
+        ]
+      },
+      "review_note": "The section 45E election or deemed election exception requires receipt on 20 March 1995 and continuous current receipt.",
+      "passage_ids": [
+        "103(4)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_vea_claim_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "claimedBefore",
+        "electedOrDeemed",
+        "grantedAfter",
+        "continuousSince",
+        "receivingNow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimedBefore"
+          },
+          {
+            "var": "electedOrDeemed"
+          },
+          {
+            "var": "grantedAfter"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          }
+        ]
+      },
+      "review_note": "The section 45F route requires a pre-20 March 1995 claim, election, subsequent grant and continuous current receipt.",
+      "passage_ids": [
+        "103(5)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_vea_review_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "claimedBefore",
+        "rejectedBefore",
+        "reviewAppliedBefore",
+        "electedOrDeemed",
+        "setAsideAndGrantedAfter",
+        "continuousSince",
+        "receivingNow"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimedBefore"
+          },
+          {
+            "var": "rejectedBefore"
+          },
+          {
+            "var": "reviewAppliedBefore"
+          },
+          {
+            "var": "electedOrDeemed"
+          },
+          {
+            "var": "setAsideAndGrantedAfter"
+          },
+          {
+            "var": "continuousSince"
+          },
+          {
+            "var": "receivingNow"
+          }
+        ]
+      },
+      "review_note": "The section 45G review route requires claim, rejection and review before 20 March 1995, election, later grant and continuous current receipt.",
+      "passage_ids": [
+        "103(6)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_mrca_widow_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "armedWidow",
+        "mrcaPayment",
+        "supplementReceivedOrEligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "armedWidow"
+          },
+          {
+            "var": "mrcaPayment"
+          },
+          {
+            "var": "supplementReceivedOrEligible"
+          }
+        ]
+      },
+      "review_note": "The independent MRCA payment and supplement bar is not removed by subsections 4–6.",
+      "passage_ids": [
+        "103(7)"
+      ]
+    }
+  ]
+}

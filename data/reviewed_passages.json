@@ -10728,6 +10728,144 @@
               "sha256": "601bc0c48b139acf4e203563fce69ef6765ecb22f5c7886597a339ffbdfe852c"
             }
           }
+        },
+        "94": {
+          "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+          "text_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+          "passages": {
+            "94": {
+              "start": 0,
+              "end": 9786,
+              "sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5"
+            },
+            "94(1)": {
+              "start": 48,
+              "end": 2465,
+              "sha256": "55d556019ab8151df69d8480528d01f11db7736eefbd148b68377d0e9f4ea959"
+            },
+            "94(2)": {
+              "start": 2466,
+              "end": 3578,
+              "sha256": "1647d21a3a208cd5baa6c5206551d60c6ff6f56054050ba5ef6f521d223803c9"
+            },
+            "94(3)": {
+              "start": 3579,
+              "end": 3874,
+              "sha256": "563c3267cd19e1a4748e37750e51b0f303e1c0546a2f2741cb49e7f21ab0cb79"
+            },
+            "94(3A)": {
+              "start": 3875,
+              "end": 4277,
+              "sha256": "dad26bc2d64b032dcd7811a6269ceb814ed8646269c239caa1547020ea286a3d"
+            },
+            "94(3B)": {
+              "start": 4278,
+              "end": 5118,
+              "sha256": "23401e3ff587139ea868f930762efe5fa40b55cd4a974c427d6170b7748369cb"
+            },
+            "94(3C)": {
+              "start": 5119,
+              "end": 5323,
+              "sha256": "49b660619e351263a6474f61e160623ee5ffcabe14d557d9a3c2675fb1fa5284"
+            },
+            "94(3D)": {
+              "start": 5324,
+              "end": 5487,
+              "sha256": "65b8c22e5a3608f8218a1982268a73529c6440e58cb90cc9556b3adff1351658"
+            },
+            "94(3E)": {
+              "start": 5488,
+              "end": 5639,
+              "sha256": "c953a3dce579c36c540c181fb438d79a6af5a085ad3498bd7c7299465059b724"
+            },
+            "94(4)": {
+              "start": 5640,
+              "end": 5977,
+              "sha256": "7e6915e78609dd14b25c4cfa5efbdea3d96da17de79fee2d8bf10c092ba3ed9f"
+            },
+            "94(5)": {
+              "start": 5978,
+              "end": 9220,
+              "sha256": "f56fb4ee44aab8a7b60282270daff08bf71e80c713b798f1aebe72a21e12c73a"
+            },
+            "94(6)": {
+              "start": 9221,
+              "end": 9786,
+              "sha256": "dffdc05064449623f7355fed2d3eb0cbad6766b7714b033b97bdbc0fd10ba30d"
+            }
+          }
+        },
+        "96": {
+          "provision_key": "v3:6a0cbff9d21d91ff9a10bf097a9654633819ac569d45726ca36e80c3b3d65062",
+          "text_sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346",
+          "passages": {
+            "96": {
+              "start": 0,
+              "end": 970,
+              "sha256": "8409ac4a0270062b78e464eabed5d44d6ab54a5d68ea43df7c768db8fc88f346"
+            },
+            "96(1)": {
+              "start": 46,
+              "end": 366,
+              "sha256": "2deffa4871f2786c979536e6e678220d4907d72208882d642d119a8335641ded"
+            },
+            "96(2)": {
+              "start": 367,
+              "end": 466,
+              "sha256": "5036e4c692c93d2e53546d1d26d2053bc3bdaec4cb270d06210b626a33c6fdc9"
+            },
+            "96(3)": {
+              "start": 467,
+              "end": 970,
+              "sha256": "07382c277c889f96dc265fd85d7bffb4553e2b922a4a5ecec9bbaf41799a2a69"
+            }
+          }
+        },
+        "103": {
+          "provision_key": "v3:6716dd581cf64aa1315fa76ff8934ad8b8d3fb5d36f24c7c2059958bd1a9c0ff",
+          "text_sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928",
+          "passages": {
+            "103": {
+              "start": 0,
+              "end": 3407,
+              "sha256": "d056cad7ba44c39e62c136bc6fa4dea0deab4a517533e1eb31243ad79f3cf928"
+            },
+            "103(1)": {
+              "start": 35,
+              "end": 169,
+              "sha256": "2a8b7950f73657bfa6a17c1dad813c8811d9f335c325b7c103bef219de1083b7"
+            },
+            "103(2)": {
+              "start": 170,
+              "end": 597,
+              "sha256": "78f91b182bd10403ce2637b7f5380490dfd3b03fe8d53ff3650b352cb0a423cb"
+            },
+            "103(3)": {
+              "start": 598,
+              "end": 1083,
+              "sha256": "51ccc5009b5eedbe67e81bd0f09538058d45480ff3a2a2c90fed85967c633aea"
+            },
+            "103(4)": {
+              "start": 1084,
+              "end": 1485,
+              "sha256": "c0117354756e55b9934b39aad3a6c0fe5686d96c1395e021af00cc1aff06dab8"
+            },
+            "103(5)": {
+              "start": 1486,
+              "end": 2010,
+              "sha256": "685fec0ed76cab07ed7ad569e827a0f1f519aff4f3b41e3c3ae75775a3016d92"
+            },
+            "103(6)": {
+              "start": 2011,
+              "end": 2758,
+              "sha256": "e607285948ba0d31669ce6b5a971574913ca3b3d80ac1eddd4e29d272a622f72"
+            },
+            "103(7)": {
+              "start": 2759,
+              "end": 3407,
+              "sha256": "052bc65e44cd3df01fdd2393085c0cad02f668eb90c6c1bef4d541115bf6d48b"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -10778,6 +10916,108 @@
         ],
         "ssa_age_rate_calculator_b": [
           "55"
+        ],
+        "ssa_dsp_impairment_age": [
+          "94(1)"
+        ],
+        "ssa_dsp_points": [
+          "94(1)"
+        ],
+        "ssa_dsp_min_age": [
+          "94(1)"
+        ],
+        "ssa_dsp_work_route": [
+          "94(1)"
+        ],
+        "ssa_dsp_participation_applies": [
+          "94(1)"
+        ],
+        "ssa_dsp_participation_age": [
+          "94(1)"
+        ],
+        "ssa_dsp_participation_hours": [
+          "94(1)"
+        ],
+        "ssa_dsp_child_age": [
+          "94(1)"
+        ],
+        "ssa_dsp_residence_at_onset": [
+          "94(1)"
+        ],
+        "ssa_dsp_current_residence": [
+          "94(1)"
+        ],
+        "ssa_dsp_ciw_support_required": [
+          "94(2)"
+        ],
+        "ssa_dsp_ciw_support_satisfied": [
+          "94(2)"
+        ],
+        "ssa_dsp_ciw_work_training": [
+          "94(2)"
+        ],
+        "ssa_dsp_ciw_years": [
+          "94(2)"
+        ],
+        "ssa_dsp_severe_points": [
+          "94(3B)"
+        ],
+        "ssa_dsp_assessment_disregards": [
+          "94(3)"
+        ],
+        "ssa_dsp_active_support_requirements": [
+          "94(3C)"
+        ],
+        "ssa_dsp_support_guidelines": [
+          "94(3D)"
+        ],
+        "ssa_dsp_independent_work": [
+          "94(4)"
+        ],
+        "ssa_dsp_program_definition": [
+          "94(5)"
+        ],
+        "ssa_dsp_work_definition": [
+          "94(5)"
+        ],
+        "ssa_dsp_work_hours": [
+          "94(5)"
+        ],
+        "ssa_dsp_reviewed_starter": [
+          "94(5)"
+        ],
+        "ssa_dsp_inability_exclusion": [
+          "94(6)"
+        ],
+        "social_security_act_1991_s96_work_continuation": [
+          "96(1)",
+          "96(2)",
+          "96(3)"
+        ],
+        "ssa_dsp_continuation_min_hours": [
+          "96(1)"
+        ],
+        "ssa_dsp_continuation_max_hours": [
+          "96(1)"
+        ],
+        "social_security_act_1991_s103_multiple_entitlement_screen": [
+          "103(1)",
+          "103(2)"
+        ],
+        "ssa_dsp_vea_widow_bar": [
+          "103(3)"
+        ],
+        "ssa_dsp_vea_existing_exception": [
+          "103(4)"
+        ],
+        "ssa_dsp_vea_claim_exception": [
+          "103(5)"
+        ],
+        "ssa_dsp_vea_review_exception": [
+          "103(6)"
+        ],
+        "ssa_dsp_mrca_widow_bar": [
+          "103(7)"
         ]
       }
     }

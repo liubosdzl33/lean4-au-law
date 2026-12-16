@@ -1,5 +1,10 @@
 # Australia-wide legislation campaign
 
+The [disability-support increment](DISABILITY_SUPPORT.md) adds 31 net
+source-bound records across sections 94, 96 and 103. The ledger has 2,152
+records across 535 title-section pairs. The pinned-source audit matches 536
+headings, with 21,065 unmatched. National coverage remains incomplete.
+
 The [age-pension increment](AGE_PENSION.md) adds 16 rules across four
 Social Security Act sections. The ledger has 2,121 records across 534
 title-section pairs. The pinned-source heading audit matches 535 headings,

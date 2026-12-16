@@ -1,0 +1,689 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "94",
+  "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+  "provision_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "94": {
+      "start": 0,
+      "end": 9786,
+      "sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5"
+    },
+    "94(1)": {
+      "start": 48,
+      "end": 2465,
+      "sha256": "55d556019ab8151df69d8480528d01f11db7736eefbd148b68377d0e9f4ea959"
+    },
+    "94(2)": {
+      "start": 2466,
+      "end": 3578,
+      "sha256": "1647d21a3a208cd5baa6c5206551d60c6ff6f56054050ba5ef6f521d223803c9"
+    },
+    "94(3)": {
+      "start": 3579,
+      "end": 3874,
+      "sha256": "563c3267cd19e1a4748e37750e51b0f303e1c0546a2f2741cb49e7f21ab0cb79"
+    },
+    "94(3A)": {
+      "start": 3875,
+      "end": 4277,
+      "sha256": "dad26bc2d64b032dcd7811a6269ceb814ed8646269c239caa1547020ea286a3d"
+    },
+    "94(3B)": {
+      "start": 4278,
+      "end": 5118,
+      "sha256": "23401e3ff587139ea868f930762efe5fa40b55cd4a974c427d6170b7748369cb"
+    },
+    "94(3C)": {
+      "start": 5119,
+      "end": 5323,
+      "sha256": "49b660619e351263a6474f61e160623ee5ffcabe14d557d9a3c2675fb1fa5284"
+    },
+    "94(3D)": {
+      "start": 5324,
+      "end": 5487,
+      "sha256": "65b8c22e5a3608f8218a1982268a73529c6440e58cb90cc9556b3adff1351658"
+    },
+    "94(3E)": {
+      "start": 5488,
+      "end": 5639,
+      "sha256": "c953a3dce579c36c540c181fb438d79a6af5a085ad3498bd7c7299465059b724"
+    },
+    "94(4)": {
+      "start": 5640,
+      "end": 5977,
+      "sha256": "7e6915e78609dd14b25c4cfa5efbdea3d96da17de79fee2d8bf10c092ba3ed9f"
+    },
+    "94(5)": {
+      "start": 5978,
+      "end": 9220,
+      "sha256": "f56fb4ee44aab8a7b60282270daff08bf71e80c713b798f1aebe72a21e12c73a"
+    },
+    "94(6)": {
+      "start": 9221,
+      "end": 9786,
+      "sha256": "dffdc05064449623f7355fed2d3eb0cbad6766b7714b033b97bdbc0fd10ba30d"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_dsp_impairment_age",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "impairment",
+        "sufficientPoints",
+        "turned16"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "impairment"
+          },
+          {
+            "var": "sufficientPoints"
+          },
+          {
+            "var": "turned16"
+          }
+        ]
+      },
+      "review_note": "The general route requires a physical, intellectual or psychiatric impairment, at least 20 points and age 16.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_points",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 20,
+      "unit": "points",
+      "review_note": "The impairment threshold is 20 points under the Impairment Tables.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_min_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 16,
+      "unit": "years",
+      "review_note": "The person must have turned 16.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_work_route",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "continuingInability",
+        "inducedForListedPurpose",
+        "supportedWage"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "continuingInability"
+              },
+              {
+                "not": {
+                  "var": "inducedForListedPurpose"
+                }
+              }
+            ]
+          },
+          {
+            "var": "supportedWage"
+          }
+        ]
+      },
+      "review_note": "Subsection 6 bars the continuing-inability basis where the listed purpose is established. The supported wage route remains separate.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_participation_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "under35OrReviewed",
+        "ableEight",
+        "noChildren",
+        "youngestAtLeastSix"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under35OrReviewed"
+          },
+          {
+            "var": "ableEight"
+          },
+          {
+            "or": [
+              {
+                "var": "noChildren"
+              },
+              {
+                "var": "youngestAtLeastSix"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph 1(da) applies only when all its conditions hold.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_participation_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 35,
+      "unit": "years",
+      "review_note": "The under-35 or reviewed-starter condition is one limb of paragraph 1(da).",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_participation_hours",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 8,
+      "unit": "hours_per_week",
+      "review_note": "The Secretary must be satisfied about work of at least eight hours at or above minimum wage in Australia.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_child_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 6,
+      "unit": "years",
+      "review_note": "Where there are dependent children, the youngest must be at least six for paragraph 1(da).",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_residence_at_onset",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "residentAtFirst",
+        "tenYears",
+        "exemption",
+        "bornOutside",
+        "nonresidentAtFirst",
+        "dependentAtFirst",
+        "becameResidentWhileDependent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "residentAtFirst"
+          },
+          {
+            "var": "tenYears"
+          },
+          {
+            "var": "exemption"
+          },
+          {
+            "and": [
+              {
+                "var": "bornOutside"
+              },
+              {
+                "var": "nonresidentAtFirst"
+              },
+              {
+                "var": "dependentAtFirst"
+              },
+              {
+                "var": "becameResidentWhileDependent"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Residence is assessed when paragraph 1(c) is first satisfied; the dependent-child route has additional conditions.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_current_residence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "resident",
+        "absent",
+        "determination",
+        "allSpecifiedAbsenceCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "resident"
+          },
+          {
+            "and": [
+              {
+                "var": "absent"
+              },
+              {
+                "or": [
+                  {
+                    "var": "determination"
+                  },
+                  {
+                    "var": "allSpecifiedAbsenceCircumstances"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Current residence or one of the specified absence routes is required.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_ciw_support_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "severe",
+        "reviewed",
+        "opportunity",
+        "receiving",
+        "noticeUnder63"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "severe"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "reviewed"
+                  },
+                  {
+                    "var": "opportunity"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "receiving"
+                },
+                {
+                  "var": "noticeUnder63"
+                },
+                {
+                  "not": {
+                    "var": "reviewed"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph 2(aa) requires active funded support in the stated cases, subject to subsection 3A.",
+      "passage_ids": [
+        "94(2)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_ciw_support_satisfied",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "required",
+        "activelyParticipated",
+        "commonwealthFunded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "required"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "activelyParticipated"
+              },
+              {
+                "var": "commonwealthFunded"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Where required, active participation and at least partial Commonwealth funding are both necessary.",
+      "passage_ids": [
+        "94(2)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_ciw_work_training",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "preventsIndependentWork",
+        "preventsTraining",
+        "trainingUnlikelyToEnableWork"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preventsIndependentWork"
+          },
+          {
+            "or": [
+              {
+                "var": "preventsTraining"
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "preventsTraining"
+                    }
+                  },
+                  {
+                    "var": "trainingUnlikelyToEnableWork"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The impairment must itself prevent independent work within two years and prevent training or make training unlikely to enable independent work within two years.",
+      "passage_ids": [
+        "94(2)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_ciw_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 2,
+      "unit": "years",
+      "review_note": "The work and training assessments use the next two years.",
+      "passage_ids": [
+        "94(2)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_severe_points",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3B",
+      "value": 20,
+      "unit": "points",
+      "review_note": "A severe impairment has at least 20 points under a single Impairment Table.",
+      "passage_ids": [
+        "94(3B)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_assessment_disregards",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "consideredTrainingAvailability",
+        "consideredLocalWorkAvailability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "consideredTrainingAvailability"
+            }
+          },
+          {
+            "not": {
+              "var": "consideredLocalWorkAvailability"
+            }
+          }
+        ]
+      },
+      "review_note": "The decision about continuing inability must disregard availability of training and work in the local labour market.",
+      "passage_ids": [
+        "94(3)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_active_support_requirements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3C",
+      "boolean_inputs": [
+        "instrumentRequirementsMet"
+      ],
+      "formula": {
+        "var": "instrumentRequirementsMet"
+      },
+      "review_note": "Active participation means satisfying the requirements specified by the Minister’s legislative instrument.",
+      "passage_ids": [
+        "94(3C)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_support_guidelines",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3D",
+      "boolean_inputs": [
+        "guidelinesInForce",
+        "complied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "guidelinesInForce"
+            }
+          },
+          {
+            "var": "complied"
+          }
+        ]
+      },
+      "review_note": "The Secretary must comply with guidelines in force when deciding the paragraph 2(aa) satisfaction question.",
+      "passage_ids": [
+        "94(3D)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_independent_work",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "unlikelySupport",
+        "occasionalSupport",
+        "nonongoingSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unlikelySupport"
+          },
+          {
+            "var": "occasionalSupport"
+          },
+          {
+            "var": "nonongoingSupport"
+          }
+        ]
+      },
+      "review_note": "Work is treated as independent of a program of support for any of the three stated support patterns.",
+      "passage_ids": [
+        "94(4)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_program_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "workPurpose",
+        "funded",
+        "similarType"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "workPurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "funded"
+              },
+              {
+                "var": "similarType"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A program of support assists preparation for, finding or maintaining work and is Commonwealth-funded or of a qualifying similar type.",
+      "passage_ids": [
+        "94(5)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_work_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "hoursAtLeast15",
+        "minimumWage",
+        "existsInAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hoursAtLeast15"
+          },
+          {
+            "var": "minimumWage"
+          },
+          {
+            "var": "existsInAustralia"
+          }
+        ]
+      },
+      "review_note": "Work is at least 15 hours a week at or above the relevant minimum wage and exists in Australia.",
+      "passage_ids": [
+        "94(5)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_work_hours",
+      "kind": "reviewed_natural_constant",
+      "subsection": "5",
+      "value": 15,
+      "unit": "hours_per_week",
+      "review_note": "The work definition requires at least 15 hours per week.",
+      "passage_ids": [
+        "94(5)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_reviewed_starter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "claimBeforeSeptember2011",
+        "grantAfter2007",
+        "noticeFromJuly2014",
+        "under35AtNotice",
+        "priorRecordOrNoConsideration",
+        "decisionNotToCancelAfterNotice",
+        "nonsevere",
+        "ableEight",
+        "noChildUnderSix"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimBeforeSeptember2011"
+          },
+          {
+            "var": "grantAfter2007"
+          },
+          {
+            "var": "noticeFromJuly2014"
+          },
+          {
+            "var": "under35AtNotice"
+          },
+          {
+            "var": "priorRecordOrNoConsideration"
+          },
+          {
+            "var": "decisionNotToCancelAfterNotice"
+          },
+          {
+            "var": "nonsevere"
+          },
+          {
+            "var": "ableEight"
+          },
+          {
+            "var": "noChildUnderSix"
+          }
+        ]
+      },
+      "review_note": "The reviewed-starter definition requires all historical claim, grant, notice, assessment and child conditions.",
+      "passage_ids": [
+        "94(5)"
+      ]
+    },
+    {
+      "id": "ssa_dsp_inability_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "broughtAboutForListedPurpose"
+      ],
+      "formula": {
+        "var": "broughtAboutForListedPurpose"
+      },
+      "review_note": "The exclusion applies to qualification on the continuing-inability basis for the listed purposes.",
+      "passage_ids": [
+        "94(6)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T12:13:59.622072+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "94",
+  "provision_key": "v3:b8c5b130eb2d135d645699371fa5c7a93ccb16f9dedd56eb44e037bd8bd15f09",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.3 — Disability support pension / Division 1 — Qualification for and payability of disability support pension / Subdivision A — Qualification / section 94 Qualification for disability support pension",
+  "extractor_version": 5,
+  "provision_sha256": "8987c68f4c6634d0a960d3a80878ceef29d82e006217fd6b87dffaba3244f4e5",
+  "focus": "2",
+  "focus_span": {
+    "start": 2466,
+    "end": 3579,
+    "sha256": "f12396b193028df105542aefea0ebd90aeb41049baa0d65dc9363561410dfcdc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is there a continuing inability to work under subsection (2)?",
+  "usage": {
+    "elapsed_ms": 3248.27,
+    "prompt_sha256": "5607767939cceed4b5e853d6621fbed2469c5c22d2c1e2a89f2f78202d886039",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 556,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 295,
+    "load_duration_ns": 129329671
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3248.27,
+        "prompt_sha256": "5607767939cceed4b5e853d6621fbed2469c5c22d2c1e2a89f2f78202d886039",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 556,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 295,
+        "load_duration_ns": 129329671
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "continuing_inability_to_work",
+    "meaning": "true means the person has an impairment that prevents them from working independently of a program of support for the next 2 years, and has participated in a program of support funded by the Commonwealth.",
+    "inputs": [
+      "impairment_severe",
+      "reviewed_2008_2011_dsp_starter",
+      "participated_in_support_program",
+      "support_program_funded_by_commonwealth",
+      "impairment_prevents_work_without_support",
+      "impairment_prevents_training",
+      "training_unlikely_to_enable_work"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "impairment_severe",
+          "value": false
+        },
+        {
+          "input": "reviewed_2008_2011_dsp_starter",
+          "value": true
+        },
+        {
+          "input": "participated_in_support_program",
+          "value": true
+        },
+        {
+          "input": "support_program_funded_by_commonwealth",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "impairment_prevents_work_without_support",
+          "value": true
+        },
+        {
+          "input": "impairment_prevents_training",
+          "value": true
+        },
+        {
+          "input": "training_unlikely_to_enable_work",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "The text does not model the Secretary's satisfaction or the definition of 'severe impairment' or 'program of support'."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "impairment_severe"
+            }
+          },
+          {
+            "var": "reviewed_2008_2011_dsp_starter"
+          },
+          {
+            "var": "participated_in_support_program"
+          },
+          {
+            "var": "support_program_funded_by_commonwealth"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "impairment_prevents_work_without_support"
+          },
+          {
+            "var": "impairment_prevents_training"
+          },
+          {
+            "var": "training_unlikely_to_enable_work"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2466,
+    "end": 2574,
+    "sha256": "d119be2ea7459be42e7d94a9696b8d1df50b00212b26e2e5173713613cd1fa34"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 23,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

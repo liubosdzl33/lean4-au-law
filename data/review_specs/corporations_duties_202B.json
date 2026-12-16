@@ -1,0 +1,92 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "202B",
+  "provision_key": "v3:dfe5bb2726a3e142dc7b2ebe9af43379b02743df56bcaab07f896bbdc6c9e811",
+  "provision_sha256": "529576686a0878c25acd2db70d101d757e5387ecbfac4bb1c618f54e4c506c2b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "202B(1)": {
+      "start": 66,
+      "end": 652,
+      "sha256": "32ae974aba43302ac4d04fc7cc42546a2591c480d405a6a46520bd0cc9bfcdb0"
+    },
+    "202B(2)": {
+      "start": 795,
+      "end": 1184,
+      "sha256": "3a9137c67e99cba936a4d0eaf1f681db397cb3cf03892b30b400ddfc50fd2e43"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporations_202b_direction_threshold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "members_hold_at_least_five_percent_votes",
+        "at_least_hundred_voting_members"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "members_hold_at_least_five_percent_votes"
+          },
+          {
+            "var": "at_least_hundred_voting_members"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) allows a direction by members with at least 5% of votes at a general meeting or at least 100 members entitled to vote at one.",
+      "passage_ids": [
+        "202B(1)"
+      ]
+    },
+    {
+      "id": "corporations_202b_disclosure_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "direction_meets_member_threshold"
+      ],
+      "formula": {
+        "var": "direction_meets_member_threshold"
+      },
+      "review_note": "Subsection (1) requires disclosure following a qualifying direction. Disclosure covers all remuneration paid by the company or its controlled entities to each director of the company or a subsidiary, in any capacity.",
+      "passage_ids": [
+        "202B(1)"
+      ]
+    },
+    {
+      "id": "corporations_202b_compliance_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "statement_covers_required_directors_and_year",
+        "statement_audited",
+        "copy_sent_to_all_notice_recipients",
+        "as_soon_as_practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statement_covers_required_directors_and_year"
+          },
+          {
+            "var": "statement_audited"
+          },
+          {
+            "var": "copy_sent_to_all_notice_recipients"
+          },
+          {
+            "var": "as_soon_as_practicable"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires preparation for the last financial year before direction, audit, and sending to each person entitled to notice of general meetings, as soon as practicable.",
+      "passage_ids": [
+        "202B(2)"
+      ]
+    }
+  ]
+}

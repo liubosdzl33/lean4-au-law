@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "187",
+  "provision_key": "v3:75afde7285f97ac5ab200247286f926165d31b0e2cb3b06fbd3d2eff747e21c4",
+  "provision_sha256": "84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7",
+  "extractor_version": 5,
+  "segment": {
+    "id": "69213a3860ecdccc051869267eb01ac6f97e5b001db5278ca2ec07b820900e1b",
+    "provision": "187",
+    "provision_key": "v3:75afde7285f97ac5ab200247286f926165d31b0e2cb3b06fbd3d2eff747e21c4",
+    "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 187 Directors of wholly ‑ owned subsidiaries",
+    "provision_sha256": "84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7",
+    "start": 0,
+    "end": 545,
+    "sha256": "84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "director_act_in_good_faith_for_holding_company",
+    "meaning": "the director acts in good faith in the best interests of the holding company",
+    "inputs": [
+      "director_act_in_good_faith_for_holding_company"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "director_act_in_good_faith_for_holding_company",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the condition is part of a compound condition in section 187",
+      "the full condition requires three parts to be true",
+      "the text does not define 'good faith' or 'best interests'"
+    ]
+  },
+  "formula": {
+    "var": "director_act_in_good_faith_for_holding_company"
+  },
+  "evidence_span": {
+    "start": 333,
+    "end": 418,
+    "sha256": "378bee082fc0b7bfd9192104ae9f14e247cb5fd6432bb4d6bc589ecc1e534320"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2297.63,
+        "prompt_sha256": "d8e285c77751ad9c0aa742f5dc61cdb0506b499106dd864bde857579ee8c65e1",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 222,
+        "load_duration_ns": 129056902
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2842.79,
+        "prompt_sha256": "ce2dc3be6e5f98ba9bce4795c5eee531ee6a81610626d28364367314466f7492",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 422,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 236,
+        "load_duration_ns": 126436116
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1767.69,
+        "prompt_sha256": "ce2dc3be6e5f98ba9bce4795c5eee531ee6a81610626d28364367314466f7492",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 422,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 134,
+        "load_duration_ns": 131438088
+      }
+    }
+  ]
+}

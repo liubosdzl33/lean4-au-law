@@ -6174,6 +6174,327 @@ theorem corp_market_strict_s205g_depends_on_contravenesSubsectionOne :
 theorem corp_market_strict_s205g_rejecting_assignment :
     corp_market_strict_s205g false = false := rfl
 
+/- Reviewed on 2026-12-17. Subsection (1) combines recklessness or dishonesty with failure to exercise powers and discharge duties in good faith in the corporation’s best interests or for a proper purpose. Inputs are legal findings.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f. -/
+def corporations_184_good_faith_offence (director_or_officer reckless dishonest fails_good_faith_best_interests fails_proper_purpose : Bool) : Bool :=
+  (director_or_officer && (reckless || dishonest) && (fails_good_faith_best_interests || fails_proper_purpose))
+theorem corporations_184_good_faith_offence_satisfying_assignment :
+    corporations_184_good_faith_offence true false true false true = true := rfl
+theorem corporations_184_good_faith_offence_depends_on_director_or_officer :
+    (corporations_184_good_faith_offence false false true false true = false) ∧
+      corporations_184_good_faith_offence true false true false true = true := by constructor <;> rfl
+theorem corporations_184_good_faith_offence_depends_on_reckless :
+    (corporations_184_good_faith_offence true false false false true = false) ∧
+      corporations_184_good_faith_offence true true false false true = true := by constructor <;> rfl
+theorem corporations_184_good_faith_offence_depends_on_dishonest :
+    (corporations_184_good_faith_offence true false false false true = false) ∧
+      corporations_184_good_faith_offence true false true false true = true := by constructor <;> rfl
+theorem corporations_184_good_faith_offence_depends_on_fails_good_faith_best_interests :
+    (corporations_184_good_faith_offence true false true false false = false) ∧
+      corporations_184_good_faith_offence true false true true false = true := by constructor <;> rfl
+theorem corporations_184_good_faith_offence_depends_on_fails_proper_purpose :
+    (corporations_184_good_faith_offence true false true false false = false) ∧
+      corporations_184_good_faith_offence true false true false true = true := by constructor <;> rfl
+theorem corporations_184_good_faith_offence_rejecting_assignment :
+    corporations_184_good_faith_offence false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires dishonest use of position and the stated intention or recklessness about advantage or detriment. Actual gain is not a separate requirement.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f. -/
+def corporations_184_position_offence (director_officer_or_employee dishonest_use_of_position intent_advantage_or_detriment reckless_as_to_advantage_or_detriment : Bool) : Bool :=
+  (director_officer_or_employee && dishonest_use_of_position && (intent_advantage_or_detriment || reckless_as_to_advantage_or_detriment))
+theorem corporations_184_position_offence_satisfying_assignment :
+    corporations_184_position_offence true true false true = true := rfl
+theorem corporations_184_position_offence_depends_on_director_officer_or_employee :
+    (corporations_184_position_offence false true false true = false) ∧
+      corporations_184_position_offence true true false true = true := by constructor <;> rfl
+theorem corporations_184_position_offence_depends_on_dishonest_use_of_position :
+    (corporations_184_position_offence true false false true = false) ∧
+      corporations_184_position_offence true true false true = true := by constructor <;> rfl
+theorem corporations_184_position_offence_depends_on_intent_advantage_or_detriment :
+    (corporations_184_position_offence true true false false = false) ∧
+      corporations_184_position_offence true true true false = true := by constructor <;> rfl
+theorem corporations_184_position_offence_depends_on_reckless_as_to_advantage_or_detriment :
+    (corporations_184_position_offence true true false false = false) ∧
+      corporations_184_position_offence true true false true = true := by constructor <;> rfl
+theorem corporations_184_position_offence_rejecting_assignment :
+    corporations_184_position_offence false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2A) says the specified corporate advantage is not a defence to a subsection (2) proceeding. This models only that exclusion of a defence.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f. -/
+def corporations_184_position_corporate_advantage_no_defence (dishonest_position_use intended_corporate_advantage corporate_advantage_resulted : Bool) : Bool :=
+  (dishonest_position_use && (intended_corporate_advantage || corporate_advantage_resulted))
+theorem corporations_184_position_corporate_advantage_no_defence_satisfying_assignment :
+    corporations_184_position_corporate_advantage_no_defence true false true = true := rfl
+theorem corporations_184_position_corporate_advantage_no_defence_depends_on_dishonest_position_use :
+    (corporations_184_position_corporate_advantage_no_defence false false true = false) ∧
+      corporations_184_position_corporate_advantage_no_defence true false true = true := by constructor <;> rfl
+theorem corporations_184_position_corporate_advantage_no_defence_depends_on_intended_corporate_advantage :
+    (corporations_184_position_corporate_advantage_no_defence true false false = false) ∧
+      corporations_184_position_corporate_advantage_no_defence true true false = true := by constructor <;> rfl
+theorem corporations_184_position_corporate_advantage_no_defence_depends_on_corporate_advantage_resulted :
+    (corporations_184_position_corporate_advantage_no_defence true false false = false) ∧
+      corporations_184_position_corporate_advantage_no_defence true false true = true := by constructor <;> rfl
+theorem corporations_184_position_corporate_advantage_no_defence_rejecting_assignment :
+    corporations_184_position_corporate_advantage_no_defence false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) requires the specified source of information, dishonest use, and intention or recklessness as to advantage or detriment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f. -/
+def corporations_184_information_offence (information_obtained_because_current_or_former_office_or_employment dishonest_information_use intent_advantage_or_detriment reckless_as_to_advantage_or_detriment : Bool) : Bool :=
+  (information_obtained_because_current_or_former_office_or_employment && dishonest_information_use && (intent_advantage_or_detriment || reckless_as_to_advantage_or_detriment))
+theorem corporations_184_information_offence_satisfying_assignment :
+    corporations_184_information_offence true true false true = true := rfl
+theorem corporations_184_information_offence_depends_on_information_obtained_because_current_or_former_office_or_employment :
+    (corporations_184_information_offence false true false true = false) ∧
+      corporations_184_information_offence true true false true = true := by constructor <;> rfl
+theorem corporations_184_information_offence_depends_on_dishonest_information_use :
+    (corporations_184_information_offence true false false true = false) ∧
+      corporations_184_information_offence true true false true = true := by constructor <;> rfl
+theorem corporations_184_information_offence_depends_on_intent_advantage_or_detriment :
+    (corporations_184_information_offence true true false false = false) ∧
+      corporations_184_information_offence true true true false = true := by constructor <;> rfl
+theorem corporations_184_information_offence_depends_on_reckless_as_to_advantage_or_detriment :
+    (corporations_184_information_offence true true false false = false) ∧
+      corporations_184_information_offence true true false true = true := by constructor <;> rfl
+theorem corporations_184_information_offence_rejecting_assignment :
+    corporations_184_information_offence false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) excludes the specified corporate advantage as a defence to a subsection (3) proceeding.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f. -/
+def corporations_184_information_corporate_advantage_no_defence (dishonest_information_use intended_corporate_advantage corporate_advantage_resulted : Bool) : Bool :=
+  (dishonest_information_use && (intended_corporate_advantage || corporate_advantage_resulted))
+theorem corporations_184_information_corporate_advantage_no_defence_satisfying_assignment :
+    corporations_184_information_corporate_advantage_no_defence true false true = true := rfl
+theorem corporations_184_information_corporate_advantage_no_defence_depends_on_dishonest_information_use :
+    (corporations_184_information_corporate_advantage_no_defence false false true = false) ∧
+      corporations_184_information_corporate_advantage_no_defence true false true = true := by constructor <;> rfl
+theorem corporations_184_information_corporate_advantage_no_defence_depends_on_intended_corporate_advantage :
+    (corporations_184_information_corporate_advantage_no_defence true false false = false) ∧
+      corporations_184_information_corporate_advantage_no_defence true true false = true := by constructor <;> rfl
+theorem corporations_184_information_corporate_advantage_no_defence_depends_on_corporate_advantage_resulted :
+    (corporations_184_information_corporate_advantage_no_defence true false false = false) ∧
+      corporations_184_information_corporate_advantage_no_defence true false true = true := by constructor <;> rfl
+theorem corporations_184_information_corporate_advantage_no_defence_rejecting_assignment :
+    corporations_184_information_corporate_advantage_no_defence false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For an act or omission by a foreign company’s director, officer or employee, one of paragraphs (a)–(c) supplies the territorial connection. The decision may be to refrain. Other requirements of sections 180–184 remain applicable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 186 Territorial application of sections 180 to 184.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 15e08e7d1ee8963fdc741702ff6748cafeb5eedf888069fc706d35dcf8a14f9d. -/
+def corporations_186_territorial_nexus (foreign_company_carries_on_business_here foreign_company_act_or_proposed_act_here foreign_company_decision_about_act_here : Bool) : Bool :=
+  (foreign_company_carries_on_business_here || foreign_company_act_or_proposed_act_here || foreign_company_decision_about_act_here)
+theorem corporations_186_territorial_nexus_satisfying_assignment :
+    corporations_186_territorial_nexus false false true = true := rfl
+theorem corporations_186_territorial_nexus_depends_on_foreign_company_carries_on_business_here :
+    (corporations_186_territorial_nexus false false false = false) ∧
+      corporations_186_territorial_nexus true false false = true := by constructor <;> rfl
+theorem corporations_186_territorial_nexus_depends_on_foreign_company_act_or_proposed_act_here :
+    (corporations_186_territorial_nexus false false false = false) ∧
+      corporations_186_territorial_nexus false true false = true := by constructor <;> rfl
+theorem corporations_186_territorial_nexus_depends_on_foreign_company_decision_about_act_here :
+    (corporations_186_territorial_nexus false false false = false) ∧
+      corporations_186_territorial_nexus false false true = true := by constructor <;> rfl
+theorem corporations_186_territorial_nexus_rejecting_assignment :
+    corporations_186_territorial_nexus false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 187 deems good faith in the subsidiary’s best interests when all conditions hold. It does not remove other duties or make the converse necessary.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 187 Directors of wholly ‑ owned subsidiaries.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7. -/
+def corporations_187_wholly_owned_deeming (director_of_wholly_owned_subsidiary constitution_expressly_authorises_holding_interests acts_in_good_faith_for_holding_interests subsidiary_not_insolvent_when_acting act_does_not_make_subsidiary_insolvent : Bool) : Bool :=
+  (director_of_wholly_owned_subsidiary && constitution_expressly_authorises_holding_interests && acts_in_good_faith_for_holding_interests && subsidiary_not_insolvent_when_acting && act_does_not_make_subsidiary_insolvent)
+theorem corporations_187_wholly_owned_deeming_satisfying_assignment :
+    corporations_187_wholly_owned_deeming true true true true true = true := rfl
+theorem corporations_187_wholly_owned_deeming_depends_on_director_of_wholly_owned_subsidiary :
+    (corporations_187_wholly_owned_deeming false true true true true = false) ∧
+      corporations_187_wholly_owned_deeming true true true true true = true := by constructor <;> rfl
+theorem corporations_187_wholly_owned_deeming_depends_on_constitution_expressly_authorises_holding_interests :
+    (corporations_187_wholly_owned_deeming true false true true true = false) ∧
+      corporations_187_wholly_owned_deeming true true true true true = true := by constructor <;> rfl
+theorem corporations_187_wholly_owned_deeming_depends_on_acts_in_good_faith_for_holding_interests :
+    (corporations_187_wholly_owned_deeming true true false true true = false) ∧
+      corporations_187_wholly_owned_deeming true true true true true = true := by constructor <;> rfl
+theorem corporations_187_wholly_owned_deeming_depends_on_subsidiary_not_insolvent_when_acting :
+    (corporations_187_wholly_owned_deeming true true true false true = false) ∧
+      corporations_187_wholly_owned_deeming true true true true true = true := by constructor <;> rfl
+theorem corporations_187_wholly_owned_deeming_depends_on_act_does_not_make_subsidiary_insolvent :
+    (corporations_187_wholly_owned_deeming true true true true false = false) ∧
+      corporations_187_wholly_owned_deeming true true true true true = true := by constructor <;> rfl
+theorem corporations_187_wholly_owned_deeming_rejecting_assignment :
+    corporations_187_wholly_owned_deeming false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (1) and (3) establish secretary contravention for a listed provision, subject to the person showing reasonable steps. The list is indexed separately.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 188 Responsibility of secretaries etc. for certain corporate contraventions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9. -/
+def corporations_188_secretary_contravention (company_secretary company_breached_provision provision_is_corporate_responsibility reasonable_steps_shown : Bool) : Bool :=
+  (company_secretary && company_breached_provision && provision_is_corporate_responsibility && (!reasonable_steps_shown))
+theorem corporations_188_secretary_contravention_satisfying_assignment :
+    corporations_188_secretary_contravention true true true false = true := rfl
+theorem corporations_188_secretary_contravention_depends_on_company_secretary :
+    (corporations_188_secretary_contravention false true true false = false) ∧
+      corporations_188_secretary_contravention true true true false = true := by constructor <;> rfl
+theorem corporations_188_secretary_contravention_depends_on_company_breached_provision :
+    (corporations_188_secretary_contravention true false true false = false) ∧
+      corporations_188_secretary_contravention true true true false = true := by constructor <;> rfl
+theorem corporations_188_secretary_contravention_depends_on_provision_is_corporate_responsibility :
+    (corporations_188_secretary_contravention true true false false = false) ∧
+      corporations_188_secretary_contravention true true true false = true := by constructor <;> rfl
+theorem corporations_188_secretary_contravention_depends_on_reasonable_steps_shown :
+    (corporations_188_secretary_contravention true true true false = true) ∧
+      corporations_188_secretary_contravention true true true true = false := by constructor <;> rfl
+theorem corporations_188_secretary_contravention_rejecting_assignment :
+    corporations_188_secretary_contravention false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (2) and (3) apply to a proprietary company director when the company has no secretary at the breach and the reasonable-steps defence is not shown.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 188 Responsibility of secretaries etc. for certain corporate contraventions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9. -/
+def corporations_188_proprietary_director_contravention (director_of_proprietary_company company_breached_provision provision_is_corporate_responsibility company_had_secretary_at_breach reasonable_steps_shown : Bool) : Bool :=
+  (director_of_proprietary_company && company_breached_provision && provision_is_corporate_responsibility && (!company_had_secretary_at_breach) && (!reasonable_steps_shown))
+theorem corporations_188_proprietary_director_contravention_satisfying_assignment :
+    corporations_188_proprietary_director_contravention true true true false false = true := rfl
+theorem corporations_188_proprietary_director_contravention_depends_on_director_of_proprietary_company :
+    (corporations_188_proprietary_director_contravention false true true false false = false) ∧
+      corporations_188_proprietary_director_contravention true true true false false = true := by constructor <;> rfl
+theorem corporations_188_proprietary_director_contravention_depends_on_company_breached_provision :
+    (corporations_188_proprietary_director_contravention true false true false false = false) ∧
+      corporations_188_proprietary_director_contravention true true true false false = true := by constructor <;> rfl
+theorem corporations_188_proprietary_director_contravention_depends_on_provision_is_corporate_responsibility :
+    (corporations_188_proprietary_director_contravention true true false false false = false) ∧
+      corporations_188_proprietary_director_contravention true true true false false = true := by constructor <;> rfl
+theorem corporations_188_proprietary_director_contravention_depends_on_company_had_secretary_at_breach :
+    (corporations_188_proprietary_director_contravention true true true false false = true) ∧
+      corporations_188_proprietary_director_contravention true true true true false = false := by constructor <;> rfl
+theorem corporations_188_proprietary_director_contravention_depends_on_reasonable_steps_shown :
+    (corporations_188_proprietary_director_contravention true true true false false = true) ∧
+      corporations_188_proprietary_director_contravention true true true false true = false := by constructor <;> rfl
+theorem corporations_188_proprietary_director_contravention_rejecting_assignment :
+    corporations_188_proprietary_director_contravention false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) allows a direction by members with at least 5% of votes at a general meeting or at least 100 members entitled to vote at one.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202B Members may obtain information about directors’ remuneration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 529576686a0878c25acd2db70d101d757e5387ecbfac4bb1c618f54e4c506c2b. -/
+def corporations_202b_direction_threshold (members_hold_at_least_five_percent_votes at_least_hundred_voting_members : Bool) : Bool :=
+  (members_hold_at_least_five_percent_votes || at_least_hundred_voting_members)
+theorem corporations_202b_direction_threshold_satisfying_assignment :
+    corporations_202b_direction_threshold false true = true := rfl
+theorem corporations_202b_direction_threshold_depends_on_members_hold_at_least_five_percent_votes :
+    (corporations_202b_direction_threshold false false = false) ∧
+      corporations_202b_direction_threshold true false = true := by constructor <;> rfl
+theorem corporations_202b_direction_threshold_depends_on_at_least_hundred_voting_members :
+    (corporations_202b_direction_threshold false false = false) ∧
+      corporations_202b_direction_threshold false true = true := by constructor <;> rfl
+theorem corporations_202b_direction_threshold_rejecting_assignment :
+    corporations_202b_direction_threshold false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires disclosure following a qualifying direction. Disclosure covers all remuneration paid by the company or its controlled entities to each director of the company or a subsidiary, in any capacity.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202B Members may obtain information about directors’ remuneration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 529576686a0878c25acd2db70d101d757e5387ecbfac4bb1c618f54e4c506c2b. -/
+def corporations_202b_disclosure_required (direction_meets_member_threshold : Bool) : Bool :=
+  direction_meets_member_threshold
+theorem corporations_202b_disclosure_required_satisfying_assignment :
+    corporations_202b_disclosure_required true = true := rfl
+theorem corporations_202b_disclosure_required_depends_on_direction_meets_member_threshold :
+    (corporations_202b_disclosure_required false = false) ∧
+      corporations_202b_disclosure_required true = true := by constructor <;> rfl
+theorem corporations_202b_disclosure_required_rejecting_assignment :
+    corporations_202b_disclosure_required false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) requires preparation for the last financial year before direction, audit, and sending to each person entitled to notice of general meetings, as soon as practicable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202B Members may obtain information about directors’ remuneration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 529576686a0878c25acd2db70d101d757e5387ecbfac4bb1c618f54e4c506c2b. -/
+def corporations_202b_compliance_steps (statement_covers_required_directors_and_year statement_audited copy_sent_to_all_notice_recipients as_soon_as_practicable : Bool) : Bool :=
+  (statement_covers_required_directors_and_year && statement_audited && copy_sent_to_all_notice_recipients && as_soon_as_practicable)
+theorem corporations_202b_compliance_steps_satisfying_assignment :
+    corporations_202b_compliance_steps true true true true = true := rfl
+theorem corporations_202b_compliance_steps_depends_on_statement_covers_required_directors_and_year :
+    (corporations_202b_compliance_steps false true true true = false) ∧
+      corporations_202b_compliance_steps true true true true = true := by constructor <;> rfl
+theorem corporations_202b_compliance_steps_depends_on_statement_audited :
+    (corporations_202b_compliance_steps true false true true = false) ∧
+      corporations_202b_compliance_steps true true true true = true := by constructor <;> rfl
+theorem corporations_202b_compliance_steps_depends_on_copy_sent_to_all_notice_recipients :
+    (corporations_202b_compliance_steps true true false true = false) ∧
+      corporations_202b_compliance_steps true true true true = true := by constructor <;> rfl
+theorem corporations_202b_compliance_steps_depends_on_as_soon_as_practicable :
+    (corporations_202b_compliance_steps true true true false = false) ∧
+      corporations_202b_compliance_steps true true true true = true := by constructor <;> rfl
+theorem corporations_202b_compliance_steps_rejecting_assignment :
+    corporations_202b_compliance_steps false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 202C provides for remuneration determined by resolution for the sole director who is also the sole shareholder of a proprietary company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202C Special rule for single director/single shareholder proprietary companies.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9. -/
+def corporations_202c_special_remuneration (proprietary_company only_director only_shareholder remuneration_determined_by_resolution : Bool) : Bool :=
+  (proprietary_company && only_director && only_shareholder && remuneration_determined_by_resolution)
+theorem corporations_202c_special_remuneration_satisfying_assignment :
+    corporations_202c_special_remuneration true true true true = true := rfl
+theorem corporations_202c_special_remuneration_depends_on_proprietary_company :
+    (corporations_202c_special_remuneration false true true true = false) ∧
+      corporations_202c_special_remuneration true true true true = true := by constructor <;> rfl
+theorem corporations_202c_special_remuneration_depends_on_only_director :
+    (corporations_202c_special_remuneration true false true true = false) ∧
+      corporations_202c_special_remuneration true true true true = true := by constructor <;> rfl
+theorem corporations_202c_special_remuneration_depends_on_only_shareholder :
+    (corporations_202c_special_remuneration true true false true = false) ∧
+      corporations_202c_special_remuneration true true true true = true := by constructor <;> rfl
+theorem corporations_202c_special_remuneration_depends_on_remuneration_determined_by_resolution :
+    (corporations_202c_special_remuneration true true true false = false) ∧
+      corporations_202c_special_remuneration true true true true = true := by constructor <;> rfl
+theorem corporations_202c_special_remuneration_rejecting_assignment :
+    corporations_202c_special_remuneration false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 202C permits payment of the director’s travelling and other properly incurred expenses in connection with the company’s business. It does not require payment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202C Special rule for single director/single shareholder proprietary companies.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9. -/
+def corporations_202c_expenses_may_be_paid (proprietary_company only_director only_shareholder properly_incurred_business_expenses : Bool) : Bool :=
+  (proprietary_company && only_director && only_shareholder && properly_incurred_business_expenses)
+theorem corporations_202c_expenses_may_be_paid_satisfying_assignment :
+    corporations_202c_expenses_may_be_paid true true true true = true := rfl
+theorem corporations_202c_expenses_may_be_paid_depends_on_proprietary_company :
+    (corporations_202c_expenses_may_be_paid false true true true = false) ∧
+      corporations_202c_expenses_may_be_paid true true true true = true := by constructor <;> rfl
+theorem corporations_202c_expenses_may_be_paid_depends_on_only_director :
+    (corporations_202c_expenses_may_be_paid true false true true = false) ∧
+      corporations_202c_expenses_may_be_paid true true true true = true := by constructor <;> rfl
+theorem corporations_202c_expenses_may_be_paid_depends_on_only_shareholder :
+    (corporations_202c_expenses_may_be_paid true true false true = false) ∧
+      corporations_202c_expenses_may_be_paid true true true true = true := by constructor <;> rfl
+theorem corporations_202c_expenses_may_be_paid_depends_on_properly_incurred_business_expenses :
+    (corporations_202c_expenses_may_be_paid true true true false = false) ∧
+      corporations_202c_expenses_may_be_paid true true true true = true := by constructor <;> rfl
+theorem corporations_202c_expenses_may_be_paid_rejecting_assignment :
+    corporations_202c_expenses_may_be_paid false false false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -10073,5 +10394,173 @@ theorem corp_market_strict_s205g_input_assignments_are_distinct : (booleanAssign
 theorem corp_market_strict_s205g_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_market_strict_s205g_truth_table_true_count : booleanTrueCount corp_market_strict_s205g_truth_table = 1 := by decide
 theorem corp_market_strict_s205g_truth_table_false_count : booleanFalseCount corp_market_strict_s205g_truth_table = 1 := by decide
+
+def corporations_184_good_faith_offence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [director_or_officer, reckless, dishonest, fails_good_faith_best_interests, fails_proper_purpose] =>
+        corporations_184_good_faith_offence director_or_officer reckless dishonest fails_good_faith_best_interests fails_proper_purpose
+    | _ => false)
+theorem corporations_184_good_faith_offence_truth_table_row_count : corporations_184_good_faith_offence_truth_table.length = 32 := by simp [corporations_184_good_faith_offence_truth_table, booleanAssignments_length]
+theorem corporations_184_good_faith_offence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corporations_184_good_faith_offence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corporations_184_good_faith_offence_truth_table_true_count : booleanTrueCount corporations_184_good_faith_offence_truth_table = 9 := by decide
+theorem corporations_184_good_faith_offence_truth_table_false_count : booleanFalseCount corporations_184_good_faith_offence_truth_table = 23 := by decide
+
+def corporations_184_position_offence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [director_officer_or_employee, dishonest_use_of_position, intent_advantage_or_detriment, reckless_as_to_advantage_or_detriment] =>
+        corporations_184_position_offence director_officer_or_employee dishonest_use_of_position intent_advantage_or_detriment reckless_as_to_advantage_or_detriment
+    | _ => false)
+theorem corporations_184_position_offence_truth_table_row_count : corporations_184_position_offence_truth_table.length = 16 := by simp [corporations_184_position_offence_truth_table, booleanAssignments_length]
+theorem corporations_184_position_offence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporations_184_position_offence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporations_184_position_offence_truth_table_true_count : booleanTrueCount corporations_184_position_offence_truth_table = 3 := by decide
+theorem corporations_184_position_offence_truth_table_false_count : booleanFalseCount corporations_184_position_offence_truth_table = 13 := by decide
+
+def corporations_184_position_corporate_advantage_no_defence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [dishonest_position_use, intended_corporate_advantage, corporate_advantage_resulted] =>
+        corporations_184_position_corporate_advantage_no_defence dishonest_position_use intended_corporate_advantage corporate_advantage_resulted
+    | _ => false)
+theorem corporations_184_position_corporate_advantage_no_defence_truth_table_row_count : corporations_184_position_corporate_advantage_no_defence_truth_table.length = 8 := by simp [corporations_184_position_corporate_advantage_no_defence_truth_table, booleanAssignments_length]
+theorem corporations_184_position_corporate_advantage_no_defence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporations_184_position_corporate_advantage_no_defence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporations_184_position_corporate_advantage_no_defence_truth_table_true_count : booleanTrueCount corporations_184_position_corporate_advantage_no_defence_truth_table = 3 := by decide
+theorem corporations_184_position_corporate_advantage_no_defence_truth_table_false_count : booleanFalseCount corporations_184_position_corporate_advantage_no_defence_truth_table = 5 := by decide
+
+def corporations_184_information_offence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [information_obtained_because_current_or_former_office_or_employment, dishonest_information_use, intent_advantage_or_detriment, reckless_as_to_advantage_or_detriment] =>
+        corporations_184_information_offence information_obtained_because_current_or_former_office_or_employment dishonest_information_use intent_advantage_or_detriment reckless_as_to_advantage_or_detriment
+    | _ => false)
+theorem corporations_184_information_offence_truth_table_row_count : corporations_184_information_offence_truth_table.length = 16 := by simp [corporations_184_information_offence_truth_table, booleanAssignments_length]
+theorem corporations_184_information_offence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporations_184_information_offence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporations_184_information_offence_truth_table_true_count : booleanTrueCount corporations_184_information_offence_truth_table = 3 := by decide
+theorem corporations_184_information_offence_truth_table_false_count : booleanFalseCount corporations_184_information_offence_truth_table = 13 := by decide
+
+def corporations_184_information_corporate_advantage_no_defence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [dishonest_information_use, intended_corporate_advantage, corporate_advantage_resulted] =>
+        corporations_184_information_corporate_advantage_no_defence dishonest_information_use intended_corporate_advantage corporate_advantage_resulted
+    | _ => false)
+theorem corporations_184_information_corporate_advantage_no_defence_truth_table_row_count : corporations_184_information_corporate_advantage_no_defence_truth_table.length = 8 := by simp [corporations_184_information_corporate_advantage_no_defence_truth_table, booleanAssignments_length]
+theorem corporations_184_information_corporate_advantage_no_defence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporations_184_information_corporate_advantage_no_defence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporations_184_information_corporate_advantage_no_defence_truth_table_true_count : booleanTrueCount corporations_184_information_corporate_advantage_no_defence_truth_table = 3 := by decide
+theorem corporations_184_information_corporate_advantage_no_defence_truth_table_false_count : booleanFalseCount corporations_184_information_corporate_advantage_no_defence_truth_table = 5 := by decide
+
+def corporations_186_territorial_nexus_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [foreign_company_carries_on_business_here, foreign_company_act_or_proposed_act_here, foreign_company_decision_about_act_here] =>
+        corporations_186_territorial_nexus foreign_company_carries_on_business_here foreign_company_act_or_proposed_act_here foreign_company_decision_about_act_here
+    | _ => false)
+theorem corporations_186_territorial_nexus_truth_table_row_count : corporations_186_territorial_nexus_truth_table.length = 8 := by simp [corporations_186_territorial_nexus_truth_table, booleanAssignments_length]
+theorem corporations_186_territorial_nexus_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporations_186_territorial_nexus_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporations_186_territorial_nexus_truth_table_true_count : booleanTrueCount corporations_186_territorial_nexus_truth_table = 7 := by decide
+theorem corporations_186_territorial_nexus_truth_table_false_count : booleanFalseCount corporations_186_territorial_nexus_truth_table = 1 := by decide
+
+def corporations_187_wholly_owned_deeming_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [director_of_wholly_owned_subsidiary, constitution_expressly_authorises_holding_interests, acts_in_good_faith_for_holding_interests, subsidiary_not_insolvent_when_acting, act_does_not_make_subsidiary_insolvent] =>
+        corporations_187_wholly_owned_deeming director_of_wholly_owned_subsidiary constitution_expressly_authorises_holding_interests acts_in_good_faith_for_holding_interests subsidiary_not_insolvent_when_acting act_does_not_make_subsidiary_insolvent
+    | _ => false)
+theorem corporations_187_wholly_owned_deeming_truth_table_row_count : corporations_187_wholly_owned_deeming_truth_table.length = 32 := by simp [corporations_187_wholly_owned_deeming_truth_table, booleanAssignments_length]
+theorem corporations_187_wholly_owned_deeming_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corporations_187_wholly_owned_deeming_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corporations_187_wholly_owned_deeming_truth_table_true_count : booleanTrueCount corporations_187_wholly_owned_deeming_truth_table = 1 := by decide
+theorem corporations_187_wholly_owned_deeming_truth_table_false_count : booleanFalseCount corporations_187_wholly_owned_deeming_truth_table = 31 := by decide
+
+def corporations_188_secretary_contravention_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [company_secretary, company_breached_provision, provision_is_corporate_responsibility, reasonable_steps_shown] =>
+        corporations_188_secretary_contravention company_secretary company_breached_provision provision_is_corporate_responsibility reasonable_steps_shown
+    | _ => false)
+theorem corporations_188_secretary_contravention_truth_table_row_count : corporations_188_secretary_contravention_truth_table.length = 16 := by simp [corporations_188_secretary_contravention_truth_table, booleanAssignments_length]
+theorem corporations_188_secretary_contravention_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporations_188_secretary_contravention_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporations_188_secretary_contravention_truth_table_true_count : booleanTrueCount corporations_188_secretary_contravention_truth_table = 1 := by decide
+theorem corporations_188_secretary_contravention_truth_table_false_count : booleanFalseCount corporations_188_secretary_contravention_truth_table = 15 := by decide
+
+def corporations_188_proprietary_director_contravention_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [director_of_proprietary_company, company_breached_provision, provision_is_corporate_responsibility, company_had_secretary_at_breach, reasonable_steps_shown] =>
+        corporations_188_proprietary_director_contravention director_of_proprietary_company company_breached_provision provision_is_corporate_responsibility company_had_secretary_at_breach reasonable_steps_shown
+    | _ => false)
+theorem corporations_188_proprietary_director_contravention_truth_table_row_count : corporations_188_proprietary_director_contravention_truth_table.length = 32 := by simp [corporations_188_proprietary_director_contravention_truth_table, booleanAssignments_length]
+theorem corporations_188_proprietary_director_contravention_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corporations_188_proprietary_director_contravention_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corporations_188_proprietary_director_contravention_truth_table_true_count : booleanTrueCount corporations_188_proprietary_director_contravention_truth_table = 1 := by decide
+theorem corporations_188_proprietary_director_contravention_truth_table_false_count : booleanFalseCount corporations_188_proprietary_director_contravention_truth_table = 31 := by decide
+
+def corporations_202b_direction_threshold_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [members_hold_at_least_five_percent_votes, at_least_hundred_voting_members] =>
+        corporations_202b_direction_threshold members_hold_at_least_five_percent_votes at_least_hundred_voting_members
+    | _ => false)
+theorem corporations_202b_direction_threshold_truth_table_row_count : corporations_202b_direction_threshold_truth_table.length = 4 := by simp [corporations_202b_direction_threshold_truth_table, booleanAssignments_length]
+theorem corporations_202b_direction_threshold_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporations_202b_direction_threshold_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporations_202b_direction_threshold_truth_table_true_count : booleanTrueCount corporations_202b_direction_threshold_truth_table = 3 := by decide
+theorem corporations_202b_direction_threshold_truth_table_false_count : booleanFalseCount corporations_202b_direction_threshold_truth_table = 1 := by decide
+
+def corporations_202b_disclosure_required_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [direction_meets_member_threshold] =>
+        corporations_202b_disclosure_required direction_meets_member_threshold
+    | _ => false)
+theorem corporations_202b_disclosure_required_truth_table_row_count : corporations_202b_disclosure_required_truth_table.length = 2 := by simp [corporations_202b_disclosure_required_truth_table, booleanAssignments_length]
+theorem corporations_202b_disclosure_required_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporations_202b_disclosure_required_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporations_202b_disclosure_required_truth_table_true_count : booleanTrueCount corporations_202b_disclosure_required_truth_table = 1 := by decide
+theorem corporations_202b_disclosure_required_truth_table_false_count : booleanFalseCount corporations_202b_disclosure_required_truth_table = 1 := by decide
+
+def corporations_202b_compliance_steps_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [statement_covers_required_directors_and_year, statement_audited, copy_sent_to_all_notice_recipients, as_soon_as_practicable] =>
+        corporations_202b_compliance_steps statement_covers_required_directors_and_year statement_audited copy_sent_to_all_notice_recipients as_soon_as_practicable
+    | _ => false)
+theorem corporations_202b_compliance_steps_truth_table_row_count : corporations_202b_compliance_steps_truth_table.length = 16 := by simp [corporations_202b_compliance_steps_truth_table, booleanAssignments_length]
+theorem corporations_202b_compliance_steps_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporations_202b_compliance_steps_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporations_202b_compliance_steps_truth_table_true_count : booleanTrueCount corporations_202b_compliance_steps_truth_table = 1 := by decide
+theorem corporations_202b_compliance_steps_truth_table_false_count : booleanFalseCount corporations_202b_compliance_steps_truth_table = 15 := by decide
+
+def corporations_202c_special_remuneration_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [proprietary_company, only_director, only_shareholder, remuneration_determined_by_resolution] =>
+        corporations_202c_special_remuneration proprietary_company only_director only_shareholder remuneration_determined_by_resolution
+    | _ => false)
+theorem corporations_202c_special_remuneration_truth_table_row_count : corporations_202c_special_remuneration_truth_table.length = 16 := by simp [corporations_202c_special_remuneration_truth_table, booleanAssignments_length]
+theorem corporations_202c_special_remuneration_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporations_202c_special_remuneration_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporations_202c_special_remuneration_truth_table_true_count : booleanTrueCount corporations_202c_special_remuneration_truth_table = 1 := by decide
+theorem corporations_202c_special_remuneration_truth_table_false_count : booleanFalseCount corporations_202c_special_remuneration_truth_table = 15 := by decide
+
+def corporations_202c_expenses_may_be_paid_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [proprietary_company, only_director, only_shareholder, properly_incurred_business_expenses] =>
+        corporations_202c_expenses_may_be_paid proprietary_company only_director only_shareholder properly_incurred_business_expenses
+    | _ => false)
+theorem corporations_202c_expenses_may_be_paid_truth_table_row_count : corporations_202c_expenses_may_be_paid_truth_table.length = 16 := by simp [corporations_202c_expenses_may_be_paid_truth_table, booleanAssignments_length]
+theorem corporations_202c_expenses_may_be_paid_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporations_202c_expenses_may_be_paid_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporations_202c_expenses_may_be_paid_truth_table_true_count : booleanTrueCount corporations_202c_expenses_may_be_paid_truth_table = 1 := by decide
+theorem corporations_202c_expenses_may_be_paid_truth_table_false_count : booleanFalseCount corporations_202c_expenses_may_be_paid_truth_table = 15 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

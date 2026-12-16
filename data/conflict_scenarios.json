@@ -13188,6 +13188,124 @@
       },
       "expect": "disjoint",
       "interpretation": "For the same person, work and services contract, section 15Q(1)(e) excludes the employee-like worker defined in section 15P."
+    },
+    {
+      "id": "corporations-188-secretary-steps",
+      "variables": [
+        "company_secretary",
+        "company_breached_provision",
+        "provision_is_corporate_responsibility",
+        "reasonable_steps_shown"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corporations_188_secretary_contravention",
+          "inputs": {
+            "company_secretary": {
+              "var": "company_secretary"
+            },
+            "company_breached_provision": {
+              "var": "company_breached_provision"
+            },
+            "provision_is_corporate_responsibility": {
+              "var": "provision_is_corporate_responsibility"
+            },
+            "reasonable_steps_shown": {
+              "var": "reasonable_steps_shown"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "reasonable_steps_shown"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 188(3) excludes contravention when the person shows reasonable steps."
+    },
+    {
+      "id": "corporations-188-director-secretary",
+      "variables": [
+        "director_of_proprietary_company",
+        "company_breached_provision",
+        "provision_is_corporate_responsibility",
+        "company_had_secretary_at_breach",
+        "reasonable_steps_shown"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corporations_188_proprietary_director_contravention",
+          "inputs": {
+            "director_of_proprietary_company": {
+              "var": "director_of_proprietary_company"
+            },
+            "company_breached_provision": {
+              "var": "company_breached_provision"
+            },
+            "provision_is_corporate_responsibility": {
+              "var": "provision_is_corporate_responsibility"
+            },
+            "company_had_secretary_at_breach": {
+              "var": "company_had_secretary_at_breach"
+            },
+            "reasonable_steps_shown": {
+              "var": "reasonable_steps_shown"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "company_had_secretary_at_breach"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 188(2) requires absence of a secretary at the breach."
+    },
+    {
+      "id": "corporations-187-insolvency",
+      "variables": [
+        "director_of_wholly_owned_subsidiary",
+        "constitution_expressly_authorises_holding_interests",
+        "acts_in_good_faith_for_holding_interests",
+        "subsidiary_not_insolvent_when_acting",
+        "act_does_not_make_subsidiary_insolvent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corporations_187_wholly_owned_deeming",
+          "inputs": {
+            "director_of_wholly_owned_subsidiary": {
+              "var": "director_of_wholly_owned_subsidiary"
+            },
+            "constitution_expressly_authorises_holding_interests": {
+              "var": "constitution_expressly_authorises_holding_interests"
+            },
+            "acts_in_good_faith_for_holding_interests": {
+              "var": "acts_in_good_faith_for_holding_interests"
+            },
+            "subsidiary_not_insolvent_when_acting": {
+              "var": "subsidiary_not_insolvent_when_acting"
+            },
+            "act_does_not_make_subsidiary_insolvent": {
+              "var": "act_does_not_make_subsidiary_insolvent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "not": {
+              "var": "subsidiary_not_insolvent_when_acting"
+            }
+          },
+          {
+            "not": {
+              "var": "act_does_not_make_subsidiary_insolvent"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 187 requires solvency at the time and after the act."
     }
   ]
 }

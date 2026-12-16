@@ -69,6 +69,15 @@ def main() -> int:
         if verified != checked[relative].read_text():
             print(f"Source-verified generation differs from {relative}.", file=sys.stderr)
             return 1
+    index_check = subprocess.run(
+        [sys.executable, str(ROOT / "tools/index_corporate_responsibility.py"), "--check"],
+        cwd=ROOT, env=env, text=True, capture_output=True,
+    )
+    if index_check.returncode:
+        print(index_check.stderr, file=sys.stderr)
+        return index_check.returncode
+    index_path = ROOT / "data/corporate_responsibility_index.json"
+    index_lean = ROOT / "LeanAuLaw/Commonwealth/CorporateResponsibility.lean"
     report = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "ledger_sha256": digest(ledger_bytes),
@@ -81,6 +90,11 @@ def main() -> int:
                      "sha256": sources[key]["sha256"]} for key in keys],
         "generator_exit_code": result.returncode,
         "generated_lean_matches_after_header_normalization": True,
+        "corporate_responsibility_index": {
+            "index_sha256": digest(index_path.read_bytes()),
+            "lean_sha256": digest(index_lean.read_bytes()),
+            "source_check_exit_code": index_check.returncode,
+        },
         "elapsed_seconds": round(time.perf_counter() - started, 3),
         "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved.",
     }

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "39061eba9cde314939d47a98309db845b1180baac494a0cb335bd819cdd28968",
+  "scenarios_sha256": "312c1093b330b4b4e778ccf6b425fb76e4a754f2b9ac4a23459b29942f18b2cf",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8082,6 +8082,63 @@
           "source_key": "fair-work-act-2009",
           "provision": "15Q",
           "sha256": "f1c30379ff94a62f053e724d15a70a64072b6e91e150bd1e644554258ed7836a"
+        }
+      ]
+    },
+    {
+      "id": "corporations-188-secretary-steps",
+      "interpretation": "Section 188(3) excludes contravention when the person shows reasonable steps.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corporations_188_secretary_contravention",
+          "source_key": "corporations-act-2001",
+          "provision": "188",
+          "sha256": "7f217031cb4ed44068bdc137bc51a31f399e1816ae095ce711daaa8a844eb3ee"
+        }
+      ]
+    },
+    {
+      "id": "corporations-188-director-secretary",
+      "interpretation": "Section 188(2) requires absence of a secretary at the breach.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corporations_188_proprietary_director_contravention",
+          "source_key": "corporations-act-2001",
+          "provision": "188",
+          "sha256": "407bc2a88b407f10c073e5b64e10b37f9463ff5d3468a58dd9b05efa3790d450"
+        }
+      ]
+    },
+    {
+      "id": "corporations-187-insolvency",
+      "interpretation": "Section 187 requires solvency at the time and after the act.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 24,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corporations_187_wholly_owned_deeming",
+          "source_key": "corporations-act-2001",
+          "provision": "187",
+          "sha256": "4e8ebd481cbead3072297722a326b886e9e95faa4f41b63fd7e71102240c6403"
         }
       ]
     }

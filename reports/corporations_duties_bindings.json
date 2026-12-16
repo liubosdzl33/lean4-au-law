@@ -1,0 +1,758 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporations_duties/184.json",
+      "candidate_sha256": "851434f3e59a0910064bf0f300c54b326ef16a862c821d4043f4088358cb8875",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+      "reviewed_rule": "corporations_184_position_offence",
+      "reviewed_formula_sha256": "43af98c3e7c75bb72d62ded62afb1130c953082572aa698f5ab47d4b455645fc",
+      "assumptions": "Assume the actor and dishonest use requirements hold. The draft requires both intentions and omits recklessness.",
+      "assignments": 8,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "assignment": {
+            "actor": true,
+            "dishonest": true,
+            "gain": false,
+            "detriment": false,
+            "reckless": true
+          },
+          "candidate_inputs": {
+            "intention_to_gain_advantage_for_self_or_others": false,
+            "intention_to_cause_detriment_to_corporation": false
+          },
+          "reviewed_inputs": {
+            "director_officer_or_employee": true,
+            "dishonest_use_of_position": true,
+            "intent_advantage_or_detriment": false,
+            "reckless_as_to_advantage_or_detriment": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "actor": true,
+            "dishonest": true,
+            "gain": false,
+            "detriment": true,
+            "reckless": false
+          },
+          "candidate_inputs": {
+            "intention_to_gain_advantage_for_self_or_others": false,
+            "intention_to_cause_detriment_to_corporation": true
+          },
+          "reviewed_inputs": {
+            "director_officer_or_employee": true,
+            "dishonest_use_of_position": true,
+            "intent_advantage_or_detriment": true,
+            "reckless_as_to_advantage_or_detriment": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "actor": true,
+            "dishonest": true,
+            "gain": false,
+            "detriment": true,
+            "reckless": true
+          },
+          "candidate_inputs": {
+            "intention_to_gain_advantage_for_self_or_others": false,
+            "intention_to_cause_detriment_to_corporation": true
+          },
+          "reviewed_inputs": {
+            "director_officer_or_employee": true,
+            "dishonest_use_of_position": true,
+            "intent_advantage_or_detriment": true,
+            "reckless_as_to_advantage_or_detriment": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "actor": true,
+            "dishonest": true,
+            "gain": true,
+            "detriment": false,
+            "reckless": false
+          },
+          "candidate_inputs": {
+            "intention_to_gain_advantage_for_self_or_others": true,
+            "intention_to_cause_detriment_to_corporation": false
+          },
+          "reviewed_inputs": {
+            "director_officer_or_employee": true,
+            "dishonest_use_of_position": true,
+            "intent_advantage_or_detriment": true,
+            "reckless_as_to_advantage_or_detriment": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "actor": true,
+            "dishonest": true,
+            "gain": true,
+            "detriment": false,
+            "reckless": true
+          },
+          "candidate_inputs": {
+            "intention_to_gain_advantage_for_self_or_others": true,
+            "intention_to_cause_detriment_to_corporation": false
+          },
+          "reviewed_inputs": {
+            "director_officer_or_employee": true,
+            "dishonest_use_of_position": true,
+            "intent_advantage_or_detriment": true,
+            "reckless_as_to_advantage_or_detriment": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_duties/186.json",
+      "candidate_sha256": "95c6fd90881cd04a24800f22f6b059bc4b147e0ff16b1a40ee97080b6e3ac65c",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:49863f21b916c91e401c92210703dd0c9ddddfd66458040839fbf4bfcbc2d34f",
+      "reviewed_rule": "corporations_186_territorial_nexus",
+      "reviewed_formula_sha256": "978c12794880e8ecf8c7083e78bdf43367d1ed2d0216280b4ff562e7d54a9420",
+      "assumptions": "Assume the foreign-company actor and act or omission are in scope. The draft omits the business and decision connections.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "business": false,
+            "act": false,
+            "decision": true
+          },
+          "candidate_inputs": {
+            "foreign_company_act_in_jurisdiction": false
+          },
+          "reviewed_inputs": {
+            "foreign_company_carries_on_business_here": false,
+            "foreign_company_act_or_proposed_act_here": false,
+            "foreign_company_decision_about_act_here": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "business": true,
+            "act": false,
+            "decision": false
+          },
+          "candidate_inputs": {
+            "foreign_company_act_in_jurisdiction": false
+          },
+          "reviewed_inputs": {
+            "foreign_company_carries_on_business_here": true,
+            "foreign_company_act_or_proposed_act_here": false,
+            "foreign_company_decision_about_act_here": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "business": true,
+            "act": false,
+            "decision": true
+          },
+          "candidate_inputs": {
+            "foreign_company_act_in_jurisdiction": false
+          },
+          "reviewed_inputs": {
+            "foreign_company_carries_on_business_here": true,
+            "foreign_company_act_or_proposed_act_here": false,
+            "foreign_company_decision_about_act_here": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_duties/187.json",
+      "candidate_sha256": "86b0a8f631c7c0d7d173c44b6c04a14d58465840e4d53ad9a3f935423f7b17d7",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:75afde7285f97ac5ab200247286f926165d31b0e2cb3b06fbd3d2eff747e21c4",
+      "reviewed_rule": "corporations_187_wholly_owned_deeming",
+      "reviewed_formula_sha256": "1fbf33be1d673f1c2b1d14a3fb1cfc44f1b7e842520d17ee077777d5f4d19a80",
+      "assumptions": "The draft describes one condition. The statutory deeming requires all listed conditions and the specified director relationship.",
+      "assignments": 32,
+      "differences": 15,
+      "counterexamples": [
+        {
+          "assignment": {
+            "director": false,
+            "authorised": false,
+            "goodFaith": true,
+            "solventNow": false,
+            "solventAfter": false
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": false,
+            "constitution_expressly_authorises_holding_interests": false,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": false,
+            "act_does_not_make_subsidiary_insolvent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "authorised": false,
+            "goodFaith": true,
+            "solventNow": false,
+            "solventAfter": true
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": false,
+            "constitution_expressly_authorises_holding_interests": false,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": false,
+            "act_does_not_make_subsidiary_insolvent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "authorised": false,
+            "goodFaith": true,
+            "solventNow": true,
+            "solventAfter": false
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": false,
+            "constitution_expressly_authorises_holding_interests": false,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": true,
+            "act_does_not_make_subsidiary_insolvent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "authorised": false,
+            "goodFaith": true,
+            "solventNow": true,
+            "solventAfter": true
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": false,
+            "constitution_expressly_authorises_holding_interests": false,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": true,
+            "act_does_not_make_subsidiary_insolvent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "authorised": true,
+            "goodFaith": true,
+            "solventNow": false,
+            "solventAfter": false
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": false,
+            "constitution_expressly_authorises_holding_interests": true,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": false,
+            "act_does_not_make_subsidiary_insolvent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "authorised": true,
+            "goodFaith": true,
+            "solventNow": false,
+            "solventAfter": true
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": false,
+            "constitution_expressly_authorises_holding_interests": true,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": false,
+            "act_does_not_make_subsidiary_insolvent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "authorised": true,
+            "goodFaith": true,
+            "solventNow": true,
+            "solventAfter": false
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": false,
+            "constitution_expressly_authorises_holding_interests": true,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": true,
+            "act_does_not_make_subsidiary_insolvent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "authorised": true,
+            "goodFaith": true,
+            "solventNow": true,
+            "solventAfter": true
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": false,
+            "constitution_expressly_authorises_holding_interests": true,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": true,
+            "act_does_not_make_subsidiary_insolvent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "authorised": false,
+            "goodFaith": true,
+            "solventNow": false,
+            "solventAfter": false
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": true,
+            "constitution_expressly_authorises_holding_interests": false,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": false,
+            "act_does_not_make_subsidiary_insolvent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "authorised": false,
+            "goodFaith": true,
+            "solventNow": false,
+            "solventAfter": true
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": true,
+            "constitution_expressly_authorises_holding_interests": false,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": false,
+            "act_does_not_make_subsidiary_insolvent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "authorised": false,
+            "goodFaith": true,
+            "solventNow": true,
+            "solventAfter": false
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": true,
+            "constitution_expressly_authorises_holding_interests": false,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": true,
+            "act_does_not_make_subsidiary_insolvent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "authorised": false,
+            "goodFaith": true,
+            "solventNow": true,
+            "solventAfter": true
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": true,
+            "constitution_expressly_authorises_holding_interests": false,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": true,
+            "act_does_not_make_subsidiary_insolvent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "authorised": true,
+            "goodFaith": true,
+            "solventNow": false,
+            "solventAfter": false
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": true,
+            "constitution_expressly_authorises_holding_interests": true,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": false,
+            "act_does_not_make_subsidiary_insolvent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "authorised": true,
+            "goodFaith": true,
+            "solventNow": false,
+            "solventAfter": true
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": true,
+            "constitution_expressly_authorises_holding_interests": true,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": false,
+            "act_does_not_make_subsidiary_insolvent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "authorised": true,
+            "goodFaith": true,
+            "solventNow": true,
+            "solventAfter": false
+          },
+          "candidate_inputs": {
+            "director_act_in_good_faith_for_holding_company": true
+          },
+          "reviewed_inputs": {
+            "director_of_wholly_owned_subsidiary": true,
+            "constitution_expressly_authorises_holding_interests": true,
+            "acts_in_good_faith_for_holding_interests": true,
+            "subsidiary_not_insolvent_when_acting": true,
+            "act_does_not_make_subsidiary_insolvent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_duties/202B.json",
+      "candidate_sha256": "ad0b0bcefac626ffbb473bbac4b553ec88f94a02314091031af49226d039a2f2",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:dfe5bb2726a3e142dc7b2ebe9af43379b02743df56bcaab07f896bbdc6c9e811",
+      "reviewed_rule": "corporations_202b_direction_threshold",
+      "reviewed_formula_sha256": "f0c0922b65ad7daf9784016219602cb2a7f08cdb4ebe5a135ac2462c91e35ec8",
+      "assumptions": "Assume the votes and members relate to a general meeting of the company. The draft requires both alternative thresholds.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fivePercent": false,
+            "hundredMembers": true
+          },
+          "candidate_inputs": {
+            "members_with_5_percent_votes": false,
+            "at_least_100_members_entitled_to_vote": true
+          },
+          "reviewed_inputs": {
+            "members_hold_at_least_five_percent_votes": false,
+            "at_least_hundred_voting_members": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fivePercent": true,
+            "hundredMembers": false
+          },
+          "candidate_inputs": {
+            "members_with_5_percent_votes": true,
+            "at_least_100_members_entitled_to_vote": false
+          },
+          "reviewed_inputs": {
+            "members_hold_at_least_five_percent_votes": true,
+            "at_least_hundred_voting_members": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_duties/202C.json",
+      "candidate_sha256": "ba2e98b91f5a46bc24010fca68cafbb9d32c2b45fec4f0404bd289295307ddea",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:592cfcbafcfa57e37a5b7e1ef65afff272ff1025b199363626bbe993fc7a26d3",
+      "reviewed_rule": "corporations_202c_special_remuneration",
+      "reviewed_formula_sha256": "b49f98cb8e5ac9bb33f7b3c83b059535d51b95909bc94b3dcdaa5e0ffd660c39",
+      "assumptions": "Compare the remuneration limb only. The draft combines expenses with remuneration and omits the company and sole-holder conditions.",
+      "assignments": 32,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "proprietary": false,
+            "soleDirector": false,
+            "soleShareholder": false,
+            "resolution": true,
+            "expenses": true
+          },
+          "candidate_inputs": {
+            "director_shareholder_compensation_resolution": true,
+            "expenses_incurred": true
+          },
+          "reviewed_inputs": {
+            "proprietary_company": false,
+            "only_director": false,
+            "only_shareholder": false,
+            "remuneration_determined_by_resolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proprietary": false,
+            "soleDirector": false,
+            "soleShareholder": true,
+            "resolution": true,
+            "expenses": true
+          },
+          "candidate_inputs": {
+            "director_shareholder_compensation_resolution": true,
+            "expenses_incurred": true
+          },
+          "reviewed_inputs": {
+            "proprietary_company": false,
+            "only_director": false,
+            "only_shareholder": true,
+            "remuneration_determined_by_resolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proprietary": false,
+            "soleDirector": true,
+            "soleShareholder": false,
+            "resolution": true,
+            "expenses": true
+          },
+          "candidate_inputs": {
+            "director_shareholder_compensation_resolution": true,
+            "expenses_incurred": true
+          },
+          "reviewed_inputs": {
+            "proprietary_company": false,
+            "only_director": true,
+            "only_shareholder": false,
+            "remuneration_determined_by_resolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proprietary": false,
+            "soleDirector": true,
+            "soleShareholder": true,
+            "resolution": true,
+            "expenses": true
+          },
+          "candidate_inputs": {
+            "director_shareholder_compensation_resolution": true,
+            "expenses_incurred": true
+          },
+          "reviewed_inputs": {
+            "proprietary_company": false,
+            "only_director": true,
+            "only_shareholder": true,
+            "remuneration_determined_by_resolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proprietary": true,
+            "soleDirector": false,
+            "soleShareholder": false,
+            "resolution": true,
+            "expenses": true
+          },
+          "candidate_inputs": {
+            "director_shareholder_compensation_resolution": true,
+            "expenses_incurred": true
+          },
+          "reviewed_inputs": {
+            "proprietary_company": true,
+            "only_director": false,
+            "only_shareholder": false,
+            "remuneration_determined_by_resolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proprietary": true,
+            "soleDirector": false,
+            "soleShareholder": true,
+            "resolution": true,
+            "expenses": true
+          },
+          "candidate_inputs": {
+            "director_shareholder_compensation_resolution": true,
+            "expenses_incurred": true
+          },
+          "reviewed_inputs": {
+            "proprietary_company": true,
+            "only_director": false,
+            "only_shareholder": true,
+            "remuneration_determined_by_resolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proprietary": true,
+            "soleDirector": true,
+            "soleShareholder": false,
+            "resolution": true,
+            "expenses": true
+          },
+          "candidate_inputs": {
+            "director_shareholder_compensation_resolution": true,
+            "expenses_incurred": true
+          },
+          "reviewed_inputs": {
+            "proprietary_company": true,
+            "only_director": true,
+            "only_shareholder": false,
+            "remuneration_determined_by_resolution": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proprietary": true,
+            "soleDirector": true,
+            "soleShareholder": true,
+            "resolution": true,
+            "expenses": false
+          },
+          "candidate_inputs": {
+            "director_shareholder_compensation_resolution": true,
+            "expenses_incurred": false
+          },
+          "reviewed_inputs": {
+            "proprietary_company": true,
+            "only_director": true,
+            "only_shareholder": true,
+            "remuneration_determined_by_resolution": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "45f7ea78699112ccf8e0107d7a4c0cbe202b459d59ccdfe0d26d01b9ff09ef71"
+}

@@ -1,0 +1,80 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "202C",
+  "provision_key": "v3:592cfcbafcfa57e37a5b7e1ef65afff272ff1025b199363626bbe993fc7a26d3",
+  "provision_sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "202C": {
+      "start": 0,
+      "end": 404,
+      "sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporations_202c_special_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "proprietary_company",
+        "only_director",
+        "only_shareholder",
+        "remuneration_determined_by_resolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary_company"
+          },
+          {
+            "var": "only_director"
+          },
+          {
+            "var": "only_shareholder"
+          },
+          {
+            "var": "remuneration_determined_by_resolution"
+          }
+        ]
+      },
+      "review_note": "Section 202C provides for remuneration determined by resolution for the sole director who is also the sole shareholder of a proprietary company.",
+      "passage_ids": [
+        "202C"
+      ]
+    },
+    {
+      "id": "corporations_202c_expenses_may_be_paid",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "proprietary_company",
+        "only_director",
+        "only_shareholder",
+        "properly_incurred_business_expenses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary_company"
+          },
+          {
+            "var": "only_director"
+          },
+          {
+            "var": "only_shareholder"
+          },
+          {
+            "var": "properly_incurred_business_expenses"
+          }
+        ]
+      },
+      "review_note": "Section 202C permits payment of the director\u2019s travelling and other properly incurred expenses in connection with the company\u2019s business. It does not require payment.",
+      "passage_ids": [
+        "202C"
+      ]
+    }
+  ]
+}

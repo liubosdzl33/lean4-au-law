@@ -4014,6 +4014,102 @@
               "sha256": "7fff9a8645c0cdaac9c6edc9401f160978dc6d5b26abe9e0179dbe2446c46b9a"
             }
           }
+        },
+        "184": {
+          "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+          "text_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+          "passages": {
+            "184(1)": {
+              "start": 113,
+              "end": 525,
+              "sha256": "c7310798c7904dbcdfd8e98a0b994ede049193d1e30d32ea5e8b1d811688144f"
+            },
+            "184(2)": {
+              "start": 525,
+              "end": 957,
+              "sha256": "dfd8a536b5e29ac2859794b7181347561cccf545b0808809d5310f7f17bbde58"
+            },
+            "184(2A)": {
+              "start": 957,
+              "end": 1387,
+              "sha256": "4d56cb6dcf32db2838da61bfbf5ed263726206d5426eef25e26dcafdee9583ae"
+            },
+            "184(3)": {
+              "start": 1387,
+              "end": 1887,
+              "sha256": "ed6a2a71ab87f946c1309c813bb88f40726b62e52ef98e44c96a4e66627c9b32"
+            },
+            "184(4)": {
+              "start": 1887,
+              "end": 2209,
+              "sha256": "bec1e8d6945d88e4f30160db7d1470d80ede480887638b22e584f956777db18a"
+            }
+          }
+        },
+        "186": {
+          "provision_key": "v3:49863f21b916c91e401c92210703dd0c9ddddfd66458040839fbf4bfcbc2d34f",
+          "text_sha256": "15e08e7d1ee8963fdc741702ff6748cafeb5eedf888069fc706d35dcf8a14f9d",
+          "passages": {
+            "186": {
+              "start": 0,
+              "end": 493,
+              "sha256": "15e08e7d1ee8963fdc741702ff6748cafeb5eedf888069fc706d35dcf8a14f9d"
+            }
+          }
+        },
+        "187": {
+          "provision_key": "v3:75afde7285f97ac5ab200247286f926165d31b0e2cb3b06fbd3d2eff747e21c4",
+          "text_sha256": "84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7",
+          "passages": {
+            "187": {
+              "start": 0,
+              "end": 545,
+              "sha256": "84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7"
+            }
+          }
+        },
+        "188": {
+          "provision_key": "v3:54e40ccddf868b176f7beccc8c1684995f20e7ebdb01effca1f83aa1b0f58ac9",
+          "text_sha256": "d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9",
+          "passages": {
+            "188(1)": {
+              "start": 114,
+              "end": 1405,
+              "sha256": "a6dcb9007ad8f4a44f090077afe155c3c5553b023bfced9a7cc32b9adde9f18a"
+            },
+            "188(2)": {
+              "start": 1405,
+              "end": 1843,
+              "sha256": "a1c63f4c74aaed119e37d7d936234064d1207827303b8ad32e915120ac4b0827"
+            }
+          }
+        },
+        "202B": {
+          "provision_key": "v3:dfe5bb2726a3e142dc7b2ebe9af43379b02743df56bcaab07f896bbdc6c9e811",
+          "text_sha256": "529576686a0878c25acd2db70d101d757e5387ecbfac4bb1c618f54e4c506c2b",
+          "passages": {
+            "202B(1)": {
+              "start": 66,
+              "end": 652,
+              "sha256": "32ae974aba43302ac4d04fc7cc42546a2591c480d405a6a46520bd0cc9bfcdb0"
+            },
+            "202B(2)": {
+              "start": 795,
+              "end": 1184,
+              "sha256": "3a9137c67e99cba936a4d0eaf1f681db397cb3cf03892b30b400ddfc50fd2e43"
+            }
+          }
+        },
+        "202C": {
+          "provision_key": "v3:592cfcbafcfa57e37a5b7e1ef65afff272ff1025b199363626bbe993fc7a26d3",
+          "text_sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9",
+          "passages": {
+            "202C": {
+              "start": 0,
+              "end": 404,
+              "sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -4965,6 +5061,48 @@
         ],
         "corp_market_strict_s205g": [
           "205G(10)"
+        ],
+        "corporations_184_good_faith_offence": [
+          "184(1)"
+        ],
+        "corporations_184_position_offence": [
+          "184(2)"
+        ],
+        "corporations_184_position_corporate_advantage_no_defence": [
+          "184(2A)"
+        ],
+        "corporations_184_information_offence": [
+          "184(3)"
+        ],
+        "corporations_184_information_corporate_advantage_no_defence": [
+          "184(4)"
+        ],
+        "corporations_186_territorial_nexus": [
+          "186"
+        ],
+        "corporations_187_wholly_owned_deeming": [
+          "187"
+        ],
+        "corporations_188_secretary_contravention": [
+          "188(1)"
+        ],
+        "corporations_188_proprietary_director_contravention": [
+          "188(2)"
+        ],
+        "corporations_202b_direction_threshold": [
+          "202B(1)"
+        ],
+        "corporations_202b_disclosure_required": [
+          "202B(1)"
+        ],
+        "corporations_202b_compliance_steps": [
+          "202B(2)"
+        ],
+        "corporations_202c_special_remuneration": [
+          "202C"
+        ],
+        "corporations_202c_expenses_may_be_paid": [
+          "202C"
         ]
       }
     },

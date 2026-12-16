@@ -1,0 +1,174 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporations_duties/184.json",
+      "reviewed_rule": "corporations_184_position_offence",
+      "variables": [
+        "actor",
+        "dishonest",
+        "gain",
+        "detriment",
+        "reckless"
+      ],
+      "candidate_bindings": {
+        "intention_to_gain_advantage_for_self_or_others": {
+          "var": "gain"
+        },
+        "intention_to_cause_detriment_to_corporation": {
+          "var": "detriment"
+        }
+      },
+      "reviewed_bindings": {
+        "director_officer_or_employee": {
+          "var": "actor"
+        },
+        "dishonest_use_of_position": {
+          "var": "dishonest"
+        },
+        "intent_advantage_or_detriment": {
+          "or": [
+            {
+              "var": "gain"
+            },
+            {
+              "var": "detriment"
+            }
+          ]
+        },
+        "reckless_as_to_advantage_or_detriment": {
+          "var": "reckless"
+        }
+      },
+      "assumptions": "Assume the actor and dishonest use requirements hold. The draft requires both intentions and omits recklessness.",
+      "domain": {
+        "and": [
+          {
+            "var": "actor"
+          },
+          {
+            "var": "dishonest"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/corporations_duties/186.json",
+      "reviewed_rule": "corporations_186_territorial_nexus",
+      "variables": [
+        "business",
+        "act",
+        "decision"
+      ],
+      "candidate_bindings": {
+        "foreign_company_act_in_jurisdiction": {
+          "var": "act"
+        }
+      },
+      "reviewed_bindings": {
+        "foreign_company_carries_on_business_here": {
+          "var": "business"
+        },
+        "foreign_company_act_or_proposed_act_here": {
+          "var": "act"
+        },
+        "foreign_company_decision_about_act_here": {
+          "var": "decision"
+        }
+      },
+      "assumptions": "Assume the foreign-company actor and act or omission are in scope. The draft omits the business and decision connections."
+    },
+    {
+      "candidate": "reports/candidates/corporations_duties/187.json",
+      "reviewed_rule": "corporations_187_wholly_owned_deeming",
+      "variables": [
+        "director",
+        "authorised",
+        "goodFaith",
+        "solventNow",
+        "solventAfter"
+      ],
+      "candidate_bindings": {
+        "director_act_in_good_faith_for_holding_company": {
+          "var": "goodFaith"
+        }
+      },
+      "reviewed_bindings": {
+        "director_of_wholly_owned_subsidiary": {
+          "var": "director"
+        },
+        "constitution_expressly_authorises_holding_interests": {
+          "var": "authorised"
+        },
+        "acts_in_good_faith_for_holding_interests": {
+          "var": "goodFaith"
+        },
+        "subsidiary_not_insolvent_when_acting": {
+          "var": "solventNow"
+        },
+        "act_does_not_make_subsidiary_insolvent": {
+          "var": "solventAfter"
+        }
+      },
+      "assumptions": "The draft describes one condition. The statutory deeming requires all listed conditions and the specified director relationship."
+    },
+    {
+      "candidate": "reports/candidates/corporations_duties/202B.json",
+      "reviewed_rule": "corporations_202b_direction_threshold",
+      "variables": [
+        "fivePercent",
+        "hundredMembers"
+      ],
+      "candidate_bindings": {
+        "members_with_5_percent_votes": {
+          "var": "fivePercent"
+        },
+        "at_least_100_members_entitled_to_vote": {
+          "var": "hundredMembers"
+        }
+      },
+      "reviewed_bindings": {
+        "members_hold_at_least_five_percent_votes": {
+          "var": "fivePercent"
+        },
+        "at_least_hundred_voting_members": {
+          "var": "hundredMembers"
+        }
+      },
+      "assumptions": "Assume the votes and members relate to a general meeting of the company. The draft requires both alternative thresholds."
+    },
+    {
+      "candidate": "reports/candidates/corporations_duties/202C.json",
+      "reviewed_rule": "corporations_202c_special_remuneration",
+      "variables": [
+        "proprietary",
+        "soleDirector",
+        "soleShareholder",
+        "resolution",
+        "expenses"
+      ],
+      "candidate_bindings": {
+        "director_shareholder_compensation_resolution": {
+          "var": "resolution"
+        },
+        "expenses_incurred": {
+          "var": "expenses"
+        }
+      },
+      "reviewed_bindings": {
+        "proprietary_company": {
+          "var": "proprietary"
+        },
+        "only_director": {
+          "var": "soleDirector"
+        },
+        "only_shareholder": {
+          "var": "soleShareholder"
+        },
+        "remuneration_determined_by_resolution": {
+          "var": "resolution"
+        }
+      },
+      "assumptions": "Compare the remuneration limb only. The draft combines expenses with remuneration and omits the company and sole-holder conditions."
+    }
+  ]
+}

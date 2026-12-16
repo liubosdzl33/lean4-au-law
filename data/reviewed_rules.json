@@ -110786,6 +110786,488 @@
       "excerpt_sha256": "041b65bc30d82fb0319c25f216f237ff969137f90a2def118bd264b8228a0493",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision C — Road transport industry / section 15R Meaning of road transport business / subsection (1)"
+    },
+    {
+      "id": "corporations_184_good_faith_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) combines recklessness or dishonesty with failure to exercise powers and discharge duties in good faith in the corporation’s best interests or for a proper purpose. Inputs are legal findings.",
+      "boolean_inputs": [
+        "director_or_officer",
+        "reckless",
+        "dishonest",
+        "fails_good_faith_best_interests",
+        "fails_proper_purpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director_or_officer"
+          },
+          {
+            "or": [
+              {
+                "var": "reckless"
+              },
+              {
+                "var": "dishonest"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "fails_good_faith_best_interests"
+              },
+              {
+                "var": "fails_proper_purpose"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "184",
+      "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+      "extractor_version": 5,
+      "excerpt_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (1)"
+    },
+    {
+      "id": "corporations_184_position_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires dishonest use of position and the stated intention or recklessness about advantage or detriment. Actual gain is not a separate requirement.",
+      "boolean_inputs": [
+        "director_officer_or_employee",
+        "dishonest_use_of_position",
+        "intent_advantage_or_detriment",
+        "reckless_as_to_advantage_or_detriment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director_officer_or_employee"
+          },
+          {
+            "var": "dishonest_use_of_position"
+          },
+          {
+            "or": [
+              {
+                "var": "intent_advantage_or_detriment"
+              },
+              {
+                "var": "reckless_as_to_advantage_or_detriment"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "184",
+      "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+      "extractor_version": 5,
+      "excerpt_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (2)"
+    },
+    {
+      "id": "corporations_184_position_corporate_advantage_no_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2A) says the specified corporate advantage is not a defence to a subsection (2) proceeding. This models only that exclusion of a defence.",
+      "boolean_inputs": [
+        "dishonest_position_use",
+        "intended_corporate_advantage",
+        "corporate_advantage_resulted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dishonest_position_use"
+          },
+          {
+            "or": [
+              {
+                "var": "intended_corporate_advantage"
+              },
+              {
+                "var": "corporate_advantage_resulted"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "184",
+      "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+      "extractor_version": 5,
+      "excerpt_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (2A)"
+    },
+    {
+      "id": "corporations_184_information_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) requires the specified source of information, dishonest use, and intention or recklessness as to advantage or detriment.",
+      "boolean_inputs": [
+        "information_obtained_because_current_or_former_office_or_employment",
+        "dishonest_information_use",
+        "intent_advantage_or_detriment",
+        "reckless_as_to_advantage_or_detriment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_obtained_because_current_or_former_office_or_employment"
+          },
+          {
+            "var": "dishonest_information_use"
+          },
+          {
+            "or": [
+              {
+                "var": "intent_advantage_or_detriment"
+              },
+              {
+                "var": "reckless_as_to_advantage_or_detriment"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "184",
+      "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+      "extractor_version": 5,
+      "excerpt_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (3)"
+    },
+    {
+      "id": "corporations_184_information_corporate_advantage_no_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) excludes the specified corporate advantage as a defence to a subsection (3) proceeding.",
+      "boolean_inputs": [
+        "dishonest_information_use",
+        "intended_corporate_advantage",
+        "corporate_advantage_resulted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dishonest_information_use"
+          },
+          {
+            "or": [
+              {
+                "var": "intended_corporate_advantage"
+              },
+              {
+                "var": "corporate_advantage_resulted"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "184",
+      "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+      "extractor_version": 5,
+      "excerpt_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences / subsection (4)"
+    },
+    {
+      "id": "corporations_186_territorial_nexus",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an act or omission by a foreign company’s director, officer or employee, one of paragraphs (a)–(c) supplies the territorial connection. The decision may be to refrain. Other requirements of sections 180–184 remain applicable.",
+      "boolean_inputs": [
+        "foreign_company_carries_on_business_here",
+        "foreign_company_act_or_proposed_act_here",
+        "foreign_company_decision_about_act_here"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "foreign_company_carries_on_business_here"
+          },
+          {
+            "var": "foreign_company_act_or_proposed_act_here"
+          },
+          {
+            "var": "foreign_company_decision_about_act_here"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "186",
+      "provision_key": "v3:49863f21b916c91e401c92210703dd0c9ddddfd66458040839fbf4bfcbc2d34f",
+      "extractor_version": 5,
+      "excerpt_sha256": "15e08e7d1ee8963fdc741702ff6748cafeb5eedf888069fc706d35dcf8a14f9d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 186 Territorial application of sections 180 to 184"
+    },
+    {
+      "id": "corporations_187_wholly_owned_deeming",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 187 deems good faith in the subsidiary’s best interests when all conditions hold. It does not remove other duties or make the converse necessary.",
+      "boolean_inputs": [
+        "director_of_wholly_owned_subsidiary",
+        "constitution_expressly_authorises_holding_interests",
+        "acts_in_good_faith_for_holding_interests",
+        "subsidiary_not_insolvent_when_acting",
+        "act_does_not_make_subsidiary_insolvent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director_of_wholly_owned_subsidiary"
+          },
+          {
+            "var": "constitution_expressly_authorises_holding_interests"
+          },
+          {
+            "var": "acts_in_good_faith_for_holding_interests"
+          },
+          {
+            "var": "subsidiary_not_insolvent_when_acting"
+          },
+          {
+            "var": "act_does_not_make_subsidiary_insolvent"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "187",
+      "provision_key": "v3:75afde7285f97ac5ab200247286f926165d31b0e2cb3b06fbd3d2eff747e21c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 187 Directors of wholly ‑ owned subsidiaries"
+    },
+    {
+      "id": "corporations_188_secretary_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) and (3) establish secretary contravention for a listed provision, subject to the person showing reasonable steps. The list is indexed separately.",
+      "boolean_inputs": [
+        "company_secretary",
+        "company_breached_provision",
+        "provision_is_corporate_responsibility",
+        "reasonable_steps_shown"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company_secretary"
+          },
+          {
+            "var": "company_breached_provision"
+          },
+          {
+            "var": "provision_is_corporate_responsibility"
+          },
+          {
+            "not": {
+              "var": "reasonable_steps_shown"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "188",
+      "provision_key": "v3:54e40ccddf868b176f7beccc8c1684995f20e7ebdb01effca1f83aa1b0f58ac9",
+      "extractor_version": 5,
+      "excerpt_sha256": "d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 188 Responsibility of secretaries etc. for certain corporate contraventions / subsection (1)"
+    },
+    {
+      "id": "corporations_188_proprietary_director_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2) and (3) apply to a proprietary company director when the company has no secretary at the breach and the reasonable-steps defence is not shown.",
+      "boolean_inputs": [
+        "director_of_proprietary_company",
+        "company_breached_provision",
+        "provision_is_corporate_responsibility",
+        "company_had_secretary_at_breach",
+        "reasonable_steps_shown"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director_of_proprietary_company"
+          },
+          {
+            "var": "company_breached_provision"
+          },
+          {
+            "var": "provision_is_corporate_responsibility"
+          },
+          {
+            "not": {
+              "var": "company_had_secretary_at_breach"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonable_steps_shown"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "188",
+      "provision_key": "v3:54e40ccddf868b176f7beccc8c1684995f20e7ebdb01effca1f83aa1b0f58ac9",
+      "extractor_version": 5,
+      "excerpt_sha256": "d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 188 Responsibility of secretaries etc. for certain corporate contraventions / subsection (2)"
+    },
+    {
+      "id": "corporations_202b_direction_threshold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) allows a direction by members with at least 5% of votes at a general meeting or at least 100 members entitled to vote at one.",
+      "boolean_inputs": [
+        "members_hold_at_least_five_percent_votes",
+        "at_least_hundred_voting_members"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "members_hold_at_least_five_percent_votes"
+          },
+          {
+            "var": "at_least_hundred_voting_members"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "202B",
+      "provision_key": "v3:dfe5bb2726a3e142dc7b2ebe9af43379b02743df56bcaab07f896bbdc6c9e811",
+      "extractor_version": 5,
+      "excerpt_sha256": "529576686a0878c25acd2db70d101d757e5387ecbfac4bb1c618f54e4c506c2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202B Members may obtain information about directors’ remuneration / subsection (1)"
+    },
+    {
+      "id": "corporations_202b_disclosure_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires disclosure following a qualifying direction. Disclosure covers all remuneration paid by the company or its controlled entities to each director of the company or a subsidiary, in any capacity.",
+      "boolean_inputs": [
+        "direction_meets_member_threshold"
+      ],
+      "formula": {
+        "var": "direction_meets_member_threshold"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "202B",
+      "provision_key": "v3:dfe5bb2726a3e142dc7b2ebe9af43379b02743df56bcaab07f896bbdc6c9e811",
+      "extractor_version": 5,
+      "excerpt_sha256": "529576686a0878c25acd2db70d101d757e5387ecbfac4bb1c618f54e4c506c2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202B Members may obtain information about directors’ remuneration / subsection (1)"
+    },
+    {
+      "id": "corporations_202b_compliance_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires preparation for the last financial year before direction, audit, and sending to each person entitled to notice of general meetings, as soon as practicable.",
+      "boolean_inputs": [
+        "statement_covers_required_directors_and_year",
+        "statement_audited",
+        "copy_sent_to_all_notice_recipients",
+        "as_soon_as_practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "statement_covers_required_directors_and_year"
+          },
+          {
+            "var": "statement_audited"
+          },
+          {
+            "var": "copy_sent_to_all_notice_recipients"
+          },
+          {
+            "var": "as_soon_as_practicable"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "202B",
+      "provision_key": "v3:dfe5bb2726a3e142dc7b2ebe9af43379b02743df56bcaab07f896bbdc6c9e811",
+      "extractor_version": 5,
+      "excerpt_sha256": "529576686a0878c25acd2db70d101d757e5387ecbfac4bb1c618f54e4c506c2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202B Members may obtain information about directors’ remuneration / subsection (2)"
+    },
+    {
+      "id": "corporations_202c_special_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 202C provides for remuneration determined by resolution for the sole director who is also the sole shareholder of a proprietary company.",
+      "boolean_inputs": [
+        "proprietary_company",
+        "only_director",
+        "only_shareholder",
+        "remuneration_determined_by_resolution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary_company"
+          },
+          {
+            "var": "only_director"
+          },
+          {
+            "var": "only_shareholder"
+          },
+          {
+            "var": "remuneration_determined_by_resolution"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "202C",
+      "provision_key": "v3:592cfcbafcfa57e37a5b7e1ef65afff272ff1025b199363626bbe993fc7a26d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202C Special rule for single director/single shareholder proprietary companies"
+    },
+    {
+      "id": "corporations_202c_expenses_may_be_paid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 202C permits payment of the director’s travelling and other properly incurred expenses in connection with the company’s business. It does not require payment.",
+      "boolean_inputs": [
+        "proprietary_company",
+        "only_director",
+        "only_shareholder",
+        "properly_incurred_business_expenses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietary_company"
+          },
+          {
+            "var": "only_director"
+          },
+          {
+            "var": "only_shareholder"
+          },
+          {
+            "var": "properly_incurred_business_expenses"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "202C",
+      "provision_key": "v3:592cfcbafcfa57e37a5b7e1ef65afff272ff1025b199363626bbe993fc7a26d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202C Special rule for single director/single shareholder proprietary companies"
     }
   ]
 }

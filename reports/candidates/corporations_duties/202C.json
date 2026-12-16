@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "202C",
+  "provision_key": "v3:592cfcbafcfa57e37a5b7e1ef65afff272ff1025b199363626bbe993fc7a26d3",
+  "provision_sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9",
+  "extractor_version": 5,
+  "segment": {
+    "id": "0379e3eca95651c14590326f7ebe0e968a1ca3d3e219a28c011d96dc44f229ad",
+    "provision": "202C",
+    "provision_key": "v3:592cfcbafcfa57e37a5b7e1ef65afff272ff1025b199363626bbe993fc7a26d3",
+    "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 2 — Remuneration of directors / section 202C Special rule for single director/single shareholder proprietary companies",
+    "provision_sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9",
+    "start": 0,
+    "end": 404,
+    "sha256": "bede0e2afbb1179f74c08de30598606ff2d8154c71dcd5dd65d5953857b655e9"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "director_shareholder_compensation",
+    "meaning": "true means the company has determined remuneration for the director and may pay travelling and other expenses properly incurred by the director in connection with the company’s business",
+    "inputs": [
+      "director_shareholder_compensation_resolution",
+      "expenses_incurred"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "director_shareholder_compensation_resolution",
+          "value": true
+        },
+        {
+          "input": "expenses_incurred",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the company must be a proprietary company",
+      "the person must be the only director and the only shareholder",
+      "the remuneration must be determined by resolution",
+      "the expenses must be properly incurred in connection with the company’s business"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "director_shareholder_compensation_resolution"
+      },
+      {
+        "var": "expenses_incurred"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 79,
+    "end": 404,
+    "sha256": "205bf1ad1d5a85c68cff9779db31a06dbde46c8095b519d213325f2cbbc4f3e2"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2083.83,
+        "prompt_sha256": "3380353fe623b3409de96658b0bf404723159d490a6f640e486333555c3bc203",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 365,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 196,
+        "load_duration_ns": 130081838
+      }
+    }
+  ]
+}

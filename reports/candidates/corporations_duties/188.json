@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "188",
+  "provision_key": "v3:54e40ccddf868b176f7beccc8c1684995f20e7ebdb01effca1f83aa1b0f58ac9",
+  "provision_sha256": "d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9",
+  "extractor_version": 5,
+  "segment": {
+    "id": "0f8d01e9720b84d3564e256aa0d30078488c8d067a73f88cba19bb3841acdb4f",
+    "provision": "188",
+    "provision_key": "v3:54e40ccddf868b176f7beccc8c1684995f20e7ebdb01effca1f83aa1b0f58ac9",
+    "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 188 Responsibility of secretaries etc. for certain corporate contraventions",
+    "provision_sha256": "d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9",
+    "start": 0,
+    "end": 2091,
+    "sha256": "d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "has_secretary_when_required",
+    "meaning": "true means the company has a secretary when required by law",
+    "inputs": [
+      "has_secretary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "has_secretary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L23",
+    "limitations": [
+      "missing context on what constitutes 'required by law'",
+      "missing context on what defines 'has secretary'"
+    ]
+  },
+  "formula": {
+    "var": "has_secretary"
+  },
+  "evidence_span": {
+    "start": 1562,
+    "end": 1651,
+    "sha256": "99b207bea5fc14af802d07523854c688559c705a1ea36e85856e503c61e66ad3"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5312.47,
+        "prompt_sha256": "7ec569222a06bf0357eb0963ef73b3fdb31cae0eeb0ec24c832d1f3878288894",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 898,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 411,
+        "load_duration_ns": 130904829
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1344.11,
+        "prompt_sha256": "7e90bcbdbdffd2c9856fff1f297d767ac5d43e7e06eabf316d9dc30519e7cd6a",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 915,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 119,
+        "load_duration_ns": 135585797
+      }
+    }
+  ]
+}

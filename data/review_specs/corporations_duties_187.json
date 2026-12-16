@@ -1,0 +1,53 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "187",
+  "provision_key": "v3:75afde7285f97ac5ab200247286f926165d31b0e2cb3b06fbd3d2eff747e21c4",
+  "provision_sha256": "84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "187": {
+      "start": 0,
+      "end": 545,
+      "sha256": "84c0a9e016d107e01ac3da4bc1a815852157b3adca7b7d7a0d4e9ca8aae5a1c7"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporations_187_wholly_owned_deeming",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "director_of_wholly_owned_subsidiary",
+        "constitution_expressly_authorises_holding_interests",
+        "acts_in_good_faith_for_holding_interests",
+        "subsidiary_not_insolvent_when_acting",
+        "act_does_not_make_subsidiary_insolvent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director_of_wholly_owned_subsidiary"
+          },
+          {
+            "var": "constitution_expressly_authorises_holding_interests"
+          },
+          {
+            "var": "acts_in_good_faith_for_holding_interests"
+          },
+          {
+            "var": "subsidiary_not_insolvent_when_acting"
+          },
+          {
+            "var": "act_does_not_make_subsidiary_insolvent"
+          }
+        ]
+      },
+      "review_note": "Section 187 deems good faith in the subsidiary\u2019s best interests when all conditions hold. It does not remove other duties or make the converse necessary.",
+      "passage_ids": [
+        "187"
+      ]
+    }
+  ]
+}

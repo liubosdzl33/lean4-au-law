@@ -1,0 +1,95 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "188",
+  "provision_key": "v3:54e40ccddf868b176f7beccc8c1684995f20e7ebdb01effca1f83aa1b0f58ac9",
+  "provision_sha256": "d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "188(1)": {
+      "start": 114,
+      "end": 1405,
+      "sha256": "a6dcb9007ad8f4a44f090077afe155c3c5553b023bfced9a7cc32b9adde9f18a"
+    },
+    "188(2)": {
+      "start": 1405,
+      "end": 1843,
+      "sha256": "a1c63f4c74aaed119e37d7d936234064d1207827303b8ad32e915120ac4b0827"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporations_188_secretary_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "company_secretary",
+        "company_breached_provision",
+        "provision_is_corporate_responsibility",
+        "reasonable_steps_shown"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "company_secretary"
+          },
+          {
+            "var": "company_breached_provision"
+          },
+          {
+            "var": "provision_is_corporate_responsibility"
+          },
+          {
+            "not": {
+              "var": "reasonable_steps_shown"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (1) and (3) establish secretary contravention for a listed provision, subject to the person showing reasonable steps. The list is indexed separately.",
+      "passage_ids": [
+        "188(1)"
+      ]
+    },
+    {
+      "id": "corporations_188_proprietary_director_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "director_of_proprietary_company",
+        "company_breached_provision",
+        "provision_is_corporate_responsibility",
+        "company_had_secretary_at_breach",
+        "reasonable_steps_shown"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director_of_proprietary_company"
+          },
+          {
+            "var": "company_breached_provision"
+          },
+          {
+            "var": "provision_is_corporate_responsibility"
+          },
+          {
+            "not": {
+              "var": "company_had_secretary_at_breach"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonable_steps_shown"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (2) and (3) apply to a proprietary company director when the company has no secretary at the breach and the reasonable-steps defence is not shown.",
+      "passage_ids": [
+        "188(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "184",
+  "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+  "provision_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+  "extractor_version": 5,
+  "segment": {
+    "id": "a4eeec184918be57e120184c7b20296334394266dbbc9036a4a9f9c1eed5e8cd",
+    "provision": "184",
+    "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+    "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 184 Good faith, use of position and use of information—criminal offences",
+    "provision_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+    "start": 0,
+    "end": 2209,
+    "sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "use_of_position_dishonestly",
+    "meaning": "true means the person uses their position dishonestly as defined in the segment",
+    "inputs": [
+      "intention_to_gain_advantage_for_self_or_others",
+      "intention_to_cause_detriment_to_corporation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "intention_to_gain_advantage_for_self_or_others",
+          "value": true
+        },
+        {
+          "input": "intention_to_cause_detriment_to_corporation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L12",
+    "limitations": [
+      "the intent or result of gaining advantage for the corporation is not a defence, as per L15 and L22",
+      "the definition of 'dishonesty' is not explicitly modeled",
+      "the distinction between 'reckless' and 'dishonest' is not fully modeled",
+      "the context of 'use of position' in relation to 'good faith' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "intention_to_gain_advantage_for_self_or_others"
+      },
+      {
+        "var": "intention_to_cause_detriment_to_corporation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 643,
+    "end": 789,
+    "sha256": "a484e7828dccc4496afe78f71bdcf5875b4a4cd1e894e6132f4c167a46f8b453"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2650.8,
+        "prompt_sha256": "a3d476d38c0f12fd17d4cd1a6a5ea8f97a054deae892be97e90d52ff85609a36",
+        "prompt_variant": "boolean-v1",
+        "prompt_tokens": 824,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 238,
+        "load_duration_ns": 129917414
+      }
+    }
+  ]
+}

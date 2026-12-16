@@ -1,0 +1,45 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "186",
+  "provision_key": "v3:49863f21b916c91e401c92210703dd0c9ddddfd66458040839fbf4bfcbc2d34f",
+  "provision_sha256": "15e08e7d1ee8963fdc741702ff6748cafeb5eedf888069fc706d35dcf8a14f9d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "186": {
+      "start": 0,
+      "end": 493,
+      "sha256": "15e08e7d1ee8963fdc741702ff6748cafeb5eedf888069fc706d35dcf8a14f9d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporations_186_territorial_nexus",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "foreign_company_carries_on_business_here",
+        "foreign_company_act_or_proposed_act_here",
+        "foreign_company_decision_about_act_here"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "foreign_company_carries_on_business_here"
+          },
+          {
+            "var": "foreign_company_act_or_proposed_act_here"
+          },
+          {
+            "var": "foreign_company_decision_about_act_here"
+          }
+        ]
+      },
+      "review_note": "For an act or omission by a foreign company\u2019s director, officer or employee, one of paragraphs (a)\u2013(c) supplies the territorial connection. The decision may be to refrain. Other requirements of sections 180\u2013184 remain applicable.",
+      "passage_ids": [
+        "186"
+      ]
+    }
+  ]
+}

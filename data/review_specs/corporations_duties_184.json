@@ -1,0 +1,213 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "184",
+  "provision_key": "v3:701ace4f2b773e29dfce6ed290ea093d034156108803dae081d7a5f86a16584c",
+  "provision_sha256": "599d605f605cb8dd93ad42dbe21638ddc837adbca10439c5cae54e344e5dfb8f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "184(1)": {
+      "start": 113,
+      "end": 525,
+      "sha256": "c7310798c7904dbcdfd8e98a0b994ede049193d1e30d32ea5e8b1d811688144f"
+    },
+    "184(2)": {
+      "start": 525,
+      "end": 957,
+      "sha256": "dfd8a536b5e29ac2859794b7181347561cccf545b0808809d5310f7f17bbde58"
+    },
+    "184(2A)": {
+      "start": 957,
+      "end": 1387,
+      "sha256": "4d56cb6dcf32db2838da61bfbf5ed263726206d5426eef25e26dcafdee9583ae"
+    },
+    "184(3)": {
+      "start": 1387,
+      "end": 1887,
+      "sha256": "ed6a2a71ab87f946c1309c813bb88f40726b62e52ef98e44c96a4e66627c9b32"
+    },
+    "184(4)": {
+      "start": 1887,
+      "end": 2209,
+      "sha256": "bec1e8d6945d88e4f30160db7d1470d80ede480887638b22e584f956777db18a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporations_184_good_faith_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "director_or_officer",
+        "reckless",
+        "dishonest",
+        "fails_good_faith_best_interests",
+        "fails_proper_purpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director_or_officer"
+          },
+          {
+            "or": [
+              {
+                "var": "reckless"
+              },
+              {
+                "var": "dishonest"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "fails_good_faith_best_interests"
+              },
+              {
+                "var": "fails_proper_purpose"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) combines recklessness or dishonesty with failure to exercise powers and discharge duties in good faith in the corporation\u2019s best interests or for a proper purpose. Inputs are legal findings.",
+      "passage_ids": [
+        "184(1)"
+      ]
+    },
+    {
+      "id": "corporations_184_position_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "director_officer_or_employee",
+        "dishonest_use_of_position",
+        "intent_advantage_or_detriment",
+        "reckless_as_to_advantage_or_detriment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director_officer_or_employee"
+          },
+          {
+            "var": "dishonest_use_of_position"
+          },
+          {
+            "or": [
+              {
+                "var": "intent_advantage_or_detriment"
+              },
+              {
+                "var": "reckless_as_to_advantage_or_detriment"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires dishonest use of position and the stated intention or recklessness about advantage or detriment. Actual gain is not a separate requirement.",
+      "passage_ids": [
+        "184(2)"
+      ]
+    },
+    {
+      "id": "corporations_184_position_corporate_advantage_no_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "dishonest_position_use",
+        "intended_corporate_advantage",
+        "corporate_advantage_resulted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dishonest_position_use"
+          },
+          {
+            "or": [
+              {
+                "var": "intended_corporate_advantage"
+              },
+              {
+                "var": "corporate_advantage_resulted"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (2A) says the specified corporate advantage is not a defence to a subsection (2) proceeding. This models only that exclusion of a defence.",
+      "passage_ids": [
+        "184(2A)"
+      ]
+    },
+    {
+      "id": "corporations_184_information_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "information_obtained_because_current_or_former_office_or_employment",
+        "dishonest_information_use",
+        "intent_advantage_or_detriment",
+        "reckless_as_to_advantage_or_detriment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_obtained_because_current_or_former_office_or_employment"
+          },
+          {
+            "var": "dishonest_information_use"
+          },
+          {
+            "or": [
+              {
+                "var": "intent_advantage_or_detriment"
+              },
+              {
+                "var": "reckless_as_to_advantage_or_detriment"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3) requires the specified source of information, dishonest use, and intention or recklessness as to advantage or detriment.",
+      "passage_ids": [
+        "184(3)"
+      ]
+    },
+    {
+      "id": "corporations_184_information_corporate_advantage_no_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "dishonest_information_use",
+        "intended_corporate_advantage",
+        "corporate_advantage_resulted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dishonest_information_use"
+          },
+          {
+            "or": [
+              {
+                "var": "intended_corporate_advantage"
+              },
+              {
+                "var": "corporate_advantage_resulted"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (4) excludes the specified corporate advantage as a defence to a subsection (3) proceeding.",
+      "passage_ids": [
+        "184(4)"
+      ]
+    }
+  ]
+}

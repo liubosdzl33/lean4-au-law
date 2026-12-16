@@ -1,0 +1,66 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "model": "qwen3:8b",
+  "extractor_version": 5,
+  "artifacts_sha256": {
+    "reports/candidates/corporations_duties/184.json": "851434f3e59a0910064bf0f300c54b326ef16a862c821d4043f4088358cb8875",
+    "reports/candidates/corporations_duties/186.json": "95c6fd90881cd04a24800f22f6b059bc4b147e0ff16b1a40ee97080b6e3ac65c",
+    "reports/candidates/corporations_duties/187.json": "86b0a8f631c7c0d7d173c44b6c04a14d58465840e4d53ad9a3f935423f7b17d7",
+    "reports/candidates/corporations_duties/188.json": "4cf74058fe2678edcca74ac19ddaa532da08c81057808c5aa6624a365d63ae20",
+    "reports/candidates/corporations_duties/202B.json": "ad0b0bcefac626ffbb473bbac4b553ec88f94a02314091031af49226d039a2f2",
+    "reports/candidates/corporations_duties/202C.json": "ba2e98b91f5a46bc24010fca68cafbb9d32c2b45fec4f0404bd289295307ddea"
+  },
+  "segments": [
+    {
+      "provision": "184",
+      "artifact": "reports/candidates/corporations_duties/184.json",
+      "attempts": 1,
+      "prompt_tokens": 824,
+      "generated_tokens": 238,
+      "model_elapsed_ms": 2650.8
+    },
+    {
+      "provision": "186",
+      "artifact": "reports/candidates/corporations_duties/186.json",
+      "attempts": 1,
+      "prompt_tokens": 417,
+      "generated_tokens": 158,
+      "model_elapsed_ms": 1889.43
+    },
+    {
+      "provision": "187",
+      "artifact": "reports/candidates/corporations_duties/187.json",
+      "attempts": 3,
+      "prompt_tokens": 1249,
+      "generated_tokens": 592,
+      "model_elapsed_ms": 6908.11
+    },
+    {
+      "provision": "188",
+      "artifact": "reports/candidates/corporations_duties/188.json",
+      "attempts": 2,
+      "prompt_tokens": 1813,
+      "generated_tokens": 530,
+      "model_elapsed_ms": 6656.58
+    },
+    {
+      "provision": "202B",
+      "artifact": "reports/candidates/corporations_duties/202B.json",
+      "attempts": 1,
+      "prompt_tokens": 589,
+      "generated_tokens": 231,
+      "model_elapsed_ms": 2468.67
+    },
+    {
+      "provision": "202C",
+      "artifact": "reports/candidates/corporations_duties/202C.json",
+      "attempts": 1,
+      "prompt_tokens": 365,
+      "generated_tokens": 196,
+      "model_elapsed_ms": 2083.83
+    }
+  ],
+  "limits": "Selected checked campaign segments only. Model time excludes queue waiting and Lean compilation. Drafts remain unreviewed."
+}

@@ -1,0 +1,116 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+  "extractor_version": 5,
+  "provision": "188",
+  "provision_key": "v3:54e40ccddf868b176f7beccc8c1684995f20e7ebdb01effca1f83aa1b0f58ac9",
+  "provision_sha256": "d5cc13875d5fa6068f9474586d893ec42bdf5ea964962857c58acea489b6bcd9",
+  "entries": [
+    {
+      "paragraph": "a",
+      "reference": "142",
+      "reference_type": "section",
+      "start": 288,
+      "end": 324,
+      "sha256": "0bf3d7af55c4921c4aba58d01ff9e2060ab646d5dac5db77fff655e88225ce6a"
+    },
+    {
+      "paragraph": "b",
+      "reference": "145",
+      "reference_type": "section",
+      "start": 325,
+      "end": 399,
+      "sha256": "191f4d3450ab1f5915e36871067c81ff62dc418047cb5ae22280c7d6151b7ab8"
+    },
+    {
+      "paragraph": "c",
+      "reference": "146",
+      "reference_type": "section",
+      "start": 400,
+      "end": 456,
+      "sha256": "f53658bff216782012e111ab9ae09668f7c68a0f54f499f9eb81d78fd3852623"
+    },
+    {
+      "paragraph": "d",
+      "reference": "178A",
+      "reference_type": "section",
+      "start": 457,
+      "end": 524,
+      "sha256": "c03efcbc984c2d1f36de85422dd53ca150bd85c13674384ab3ac1d45172b46d9"
+    },
+    {
+      "paragraph": "e",
+      "reference": "178C",
+      "reference_type": "section",
+      "start": 525,
+      "end": 592,
+      "sha256": "c038ac376af01b02f096317d341b84d6f73a1ce94fa8837e1ed651828a769455"
+    },
+    {
+      "paragraph": "ea",
+      "reference": "203AA(6)",
+      "reference_type": "subsection",
+      "start": 593,
+      "end": 652,
+      "sha256": "18e621cc69be44502433e193d5e6402d8473265a8197708cefd3209c3ddce35d"
+    },
+    {
+      "paragraph": "f",
+      "reference": "205B",
+      "reference_type": "section",
+      "start": 653,
+      "end": 703,
+      "sha256": "7757341278cbb8698346264b22bc54c74b63b78ee6f9007e9115f648f4a8ec8a"
+    },
+    {
+      "paragraph": "g",
+      "reference": "254X",
+      "reference_type": "section",
+      "start": 704,
+      "end": 739,
+      "sha256": "15a85388acd568fcdc736b0770d7b64f458dd539549d26ffd93e02055dbeac65"
+    },
+    {
+      "paragraph": "h",
+      "reference": "319",
+      "reference_type": "section",
+      "start": 740,
+      "end": 796,
+      "sha256": "c7ab8910ef67cb3edc231329a6e5138828e009c4182cf060f5f53e7bb1795412"
+    },
+    {
+      "paragraph": "i",
+      "reference": "320",
+      "reference_type": "section",
+      "start": 797,
+      "end": 858,
+      "sha256": "1780e1bd9b0355b022462efe04adb030a60051951e6e0c039487714ba0e63cfa"
+    },
+    {
+      "paragraph": "j",
+      "reference": "346C",
+      "reference_type": "section",
+      "start": 859,
+      "end": 913,
+      "sha256": "71a6645a15fd2300053d521af197f47adfe28c703d8844ce0196cc45d070cf33"
+    },
+    {
+      "paragraph": "k",
+      "reference": "348D",
+      "reference_type": "section",
+      "start": 914,
+      "end": 967,
+      "sha256": "04d2137c109eba0b385ce7d79886c95f06bba2a7b95a23c5b067258ec22294c9"
+    },
+    {
+      "paragraph": "l",
+      "reference": "349A",
+      "reference_type": "section",
+      "start": 968,
+      "end": 1044,
+      "sha256": "cc28a221e3a43299a93713755bde304169417e8d45446c7a4c90925e0db20b51"
+    }
+  ]
+}

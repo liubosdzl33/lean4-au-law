@@ -92,3 +92,5 @@ import LeanAuLaw.Commonwealth.CapitalGainsTrustPayments
 import LeanAuLaw.Commonwealth.AMITCostBase
 
 import LeanAuLaw.Commonwealth.LeaseCGTEvents
+
+import LeanAuLaw.Commonwealth.ShareAndReceiptCGT

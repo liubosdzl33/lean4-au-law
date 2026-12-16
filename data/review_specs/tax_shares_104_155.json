@@ -1,0 +1,193 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-155",
+  "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+  "provision_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-155": {
+      "start": 0,
+      "end": 2128,
+      "sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290"
+    },
+    "104-155(1)": {
+      "start": 66,
+      "end": 755,
+      "sha256": "94a0ffdae53a6bd955ec7001aa9185b0847a2ebac0507c7d43a7c67ae8f599ee"
+    },
+    "104-155(2)": {
+      "start": 755,
+      "end": 827,
+      "sha256": "01a98e93e6aa5c8912c8a36d7e9d471418598b82a821e7ac9aea3b78d8457d5b"
+    },
+    "104-155(3)": {
+      "start": 827,
+      "end": 1045,
+      "sha256": "a500c11c8a59e96422c6b043f8e7ed1e9b9b84ef9c09c9b6e3752cd984e805ac"
+    },
+    "104-155(4)": {
+      "start": 1045,
+      "end": 1253,
+      "sha256": "4005c6129cf5fd09e9f35ff19135c4c4c11d631bc333a840a80e6fb9050813c3"
+    },
+    "104-155(5)": {
+      "start": 1253,
+      "end": 2128,
+      "sha256": "38f358f6cde77fb1f390de9f88c9bca7718c417d38b8a4d18f3480d6bd89b8fe"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_shares_h2_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "eventRelated",
+        "ownedAsset",
+        "costAdjusted",
+        "reducedCostAdjusted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eventRelated"
+          },
+          {
+            "var": "ownedAsset"
+          },
+          {
+            "not": {
+              "var": "costAdjusted"
+            }
+          },
+          {
+            "not": {
+              "var": "reducedCostAdjusted"
+            }
+          }
+        ]
+      },
+      "review_note": "An act, transaction or event relates to an owned CGT asset without adjusting either base.",
+      "passage_ids": [
+        "104-155(1)"
+      ]
+    },
+    {
+      "id": "tax_shares_h2_cost_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "recouped",
+        "notAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recouped"
+          },
+          {
+            "var": "notAssessable"
+          }
+        ]
+      },
+      "review_note": "Exclude non-assessable recoupments from incidental costs.",
+      "passage_ids": [
+        "104-155(4)"
+      ]
+    },
+    {
+      "id": "tax_shares_h2_bar_finance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "borrowing",
+        "obtainingCredit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "borrowing"
+          },
+          {
+            "var": "obtainingCredit"
+          }
+        ]
+      },
+      "review_note": "Borrowing money or obtaining credit excludes H2.",
+      "passage_ids": [
+        "104-155(5)"
+      ]
+    },
+    {
+      "id": "tax_shares_h2_bar_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "requiresOtherCGTEvent"
+      ],
+      "formula": {
+        "var": "requiresOtherCGTEvent"
+      },
+      "review_note": "An act requiring the taxpayer to do something that is another CGT event is excluded.",
+      "passage_ids": [
+        "104-155(5)"
+      ]
+    },
+    {
+      "id": "tax_shares_h2_bar_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "companyEquityOrNonEquity",
+        "unitTrustUnits",
+        "demergerOwnership"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "companyEquityOrNonEquity"
+          },
+          {
+            "var": "unitTrustUnits"
+          },
+          {
+            "var": "demergerOwnership"
+          }
+        ]
+      },
+      "review_note": "Specified company or unit trust issues and demerger ownership issues are excluded.",
+      "passage_ids": [
+        "104-155(5)"
+      ]
+    },
+    {
+      "id": "tax_shares_h2_bar_option",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "companyAcquire",
+        "companyDisposeShares",
+        "unitTrustAcquire"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "companyAcquire"
+          },
+          {
+            "var": "companyDisposeShares"
+          },
+          {
+            "var": "unitTrustAcquire"
+          }
+        ]
+      },
+      "review_note": "Specified company and unit trust option grants are excluded.",
+      "passage_ids": [
+        "104-155(5)"
+      ]
+    }
+  ]
+}

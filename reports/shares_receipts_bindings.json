@@ -1,0 +1,1365 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/shares_receipts/g1.json",
+      "candidate_sha256": "9de65cf28f68aaa86bcab7a40b7d770803b475b4f12429ad7368fed19ecbfba4",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:344e33410882ad2c7f1dd43a7d5665de2a9e9f4b4eb365e9e87c9ea583bb6433",
+      "reviewed_rule": "tax_shares_g1_event",
+      "reviewed_formula_sha256": "6997fdbff76968f149fc48c132cecb609ba4972edaa539fb46fc7886730e22ad",
+      "assumptions": "The draft omits the share ownership, company relationship and A1/C2 exclusions.",
+      "assignments": 256,
+      "differences": 31,
+      "counterexamples": [
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": false,
+            "respect": false,
+            "a1": false,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": false,
+            "inRespectOfShare": false,
+            "eventA1": false,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": false,
+            "respect": false,
+            "a1": false,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": false,
+            "inRespectOfShare": false,
+            "eventA1": false,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": false,
+            "respect": false,
+            "a1": true,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": false,
+            "inRespectOfShare": false,
+            "eventA1": true,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": false,
+            "respect": false,
+            "a1": true,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": false,
+            "inRespectOfShare": false,
+            "eventA1": true,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": false,
+            "respect": true,
+            "a1": false,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": false,
+            "inRespectOfShare": true,
+            "eventA1": false,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": false,
+            "respect": true,
+            "a1": false,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": false,
+            "inRespectOfShare": true,
+            "eventA1": false,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": false,
+            "respect": true,
+            "a1": true,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": false,
+            "inRespectOfShare": true,
+            "eventA1": true,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": false,
+            "respect": true,
+            "a1": true,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": false,
+            "inRespectOfShare": true,
+            "eventA1": true,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": true,
+            "respect": false,
+            "a1": false,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": true,
+            "inRespectOfShare": false,
+            "eventA1": false,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": true,
+            "respect": false,
+            "a1": false,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": true,
+            "inRespectOfShare": false,
+            "eventA1": false,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": true,
+            "respect": false,
+            "a1": true,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": true,
+            "inRespectOfShare": false,
+            "eventA1": true,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": true,
+            "respect": false,
+            "a1": true,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": true,
+            "inRespectOfShare": false,
+            "eventA1": true,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": true,
+            "respect": true,
+            "a1": false,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": true,
+            "inRespectOfShare": true,
+            "eventA1": false,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": true,
+            "respect": true,
+            "a1": false,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": true,
+            "inRespectOfShare": true,
+            "eventA1": false,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": true,
+            "respect": true,
+            "a1": true,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": true,
+            "inRespectOfShare": true,
+            "eventA1": true,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": false,
+            "owns": true,
+            "respect": true,
+            "a1": true,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": false,
+            "ownsShare": true,
+            "inRespectOfShare": true,
+            "eventA1": true,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": true,
+            "owns": false,
+            "respect": false,
+            "a1": false,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": true,
+            "ownsShare": false,
+            "inRespectOfShare": false,
+            "eventA1": false,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": true,
+            "owns": false,
+            "respect": false,
+            "a1": false,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": true,
+            "ownsShare": false,
+            "inRespectOfShare": false,
+            "eventA1": false,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": true,
+            "owns": false,
+            "respect": false,
+            "a1": true,
+            "c2": false,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": true,
+            "ownsShare": false,
+            "inRespectOfShare": false,
+            "eventA1": true,
+            "eventC2": false,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "payment": true,
+            "company": true,
+            "owns": false,
+            "respect": false,
+            "a1": true,
+            "c2": true,
+            "nondividend": true,
+            "notincome": true
+          },
+          "candidate_inputs": {
+            "payment_made_to_you": true,
+            "not_dividend_or_dividend_equivalent": true,
+            "payment_not_in_income": true
+          },
+          "reviewed_inputs": {
+            "companyPayment": true,
+            "ownsShare": false,
+            "inRespectOfShare": false,
+            "eventA1": true,
+            "eventC2": true,
+            "nonDividend": true,
+            "notAssessable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/g3.json",
+      "candidate_sha256": "92c967d28c76eb812eaf2876392fcaf090985f9c3f5ba7b164e3ca0b246fd7dd",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+      "reviewed_rule": "tax_shares_g3_declaration",
+      "reviewed_formula_sha256": "00618f90f2bcb9dd58085b66c89366dadcd1b36aca56feb40e4ea1c9d753248e",
+      "assumptions": "The draft does not explicitly require writing or the instrument’s connection to the company.",
+      "assignments": 256,
+      "differences": 21,
+      "counterexamples": [
+        {
+          "assignment": {
+            "shares": false,
+            "instrument": true,
+            "related": false,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": false,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": false,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": false,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": false,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": false,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": false,
+            "instrument": true,
+            "related": false,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": false,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": false,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": false,
+            "instrument": true,
+            "related": false,
+            "written": true,
+            "official": true,
+            "grounds": true,
+            "noDistribution": false,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": false,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": false,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": false,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": true,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": false,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": false,
+            "instrument": true,
+            "related": false,
+            "written": true,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": false,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": false,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": true,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": false,
+            "instrument": true,
+            "related": true,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": false,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": false,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": false,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": false,
+            "ownsInstrument": true,
+            "companyRelated": true,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": false,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": false,
+            "instrument": true,
+            "related": true,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": false,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": false,
+            "ownsInstrument": true,
+            "companyRelated": true,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": false,
+            "related": false,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": false
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": false,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": false
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": false,
+            "companyRelated": false,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": false,
+            "related": false,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": false,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": false,
+            "companyRelated": false,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": false,
+            "related": false,
+            "written": true,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": false
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": false,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": false
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": false,
+            "companyRelated": false,
+            "written": true,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": false,
+            "related": false,
+            "written": true,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": false,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": false,
+            "companyRelated": false,
+            "written": true,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": false,
+            "related": true,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": false
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": false,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": false
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": false,
+            "companyRelated": true,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": false,
+            "related": true,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": false,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": false,
+            "companyRelated": true,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": true,
+            "related": false,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": false,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": false,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": false,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": true,
+            "related": false,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": false
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": false
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": true,
+            "related": false,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": true,
+            "related": false,
+            "written": true,
+            "official": true,
+            "grounds": true,
+            "noDistribution": false,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": false,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": true,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": false,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": true,
+            "related": false,
+            "written": true,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": false
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": false
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": true,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": true,
+            "related": false,
+            "written": true,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": true,
+            "companyRelated": false,
+            "written": true,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": true,
+            "related": true,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": false,
+            "negligible": true
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": false,
+            "no_value_or_negligible_value": true
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": true,
+            "companyRelated": true,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": false,
+            "instrumentNegligible": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "shares": true,
+            "instrument": true,
+            "related": true,
+            "written": false,
+            "official": true,
+            "grounds": true,
+            "noDistribution": true,
+            "negligible": false
+          },
+          "candidate_inputs": {
+            "owns_shares_company": true,
+            "owns_financial_instruments": true,
+            "liquidator_administrator_declares": true,
+            "reasonable_grounds_belief": true,
+            "no_likelihood_distribution": true,
+            "no_value_or_negligible_value": false
+          },
+          "reviewed_inputs": {
+            "ownsShares": true,
+            "ownsInstrument": true,
+            "companyRelated": true,
+            "written": false,
+            "liquidatorOrAdministrator": true,
+            "reasonableGrounds": true,
+            "shareNoFurtherDistribution": true,
+            "instrumentNegligible": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/g3-bar.json",
+      "candidate_sha256": "ca6d013f3e3ad563a9b215f6332e9c42d880093465afe9e8bc725e3682be80fb",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+      "reviewed_rule": "tax_shares_g3_general_bar",
+      "reviewed_formula_sha256": "d3efcded35e6e69a6a752eca198976115fdc713e288272f37b954d50d40f1852",
+      "assumptions": "The draft requires both bars, while either one prevents the choice.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "old": false,
+            "revenue": true
+          },
+          "candidate_inputs": {
+            "acquired_before_1985": false,
+            "revenue_assets_at_declaration": true
+          },
+          "reviewed_inputs": {
+            "acquiredBefore19850920": false,
+            "revenueAtDeclaration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "old": true,
+            "revenue": false
+          },
+          "candidate_inputs": {
+            "acquired_before_1985": true,
+            "revenue_assets_at_declaration": false
+          },
+          "reviewed_inputs": {
+            "acquiredBefore19850920": true,
+            "revenueAtDeclaration": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/h1.json",
+      "candidate_sha256": "529e55368a6d75a7d7e77fc0c18afec053c2d1ccdf3c26d06069ec60f4aa5424",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:0187c537d275d1e6e15382eace340685f8d8c336c4386ceb5ac5e3661df5eec6",
+      "reviewed_rule": "tax_shares_h1_event",
+      "reviewed_formula_sha256": "2a14e23b955621139d957770276921515136356f12eebf3c48d796daebdc7ba1",
+      "assumptions": "The draft treats forfeiture and failure as linked to the deposit; causal connection requires source review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/h2-retry.json",
+      "candidate_sha256": "7e722bc585f5d413301eb9176895a4d8bcb5112db46a9b1bf4eaa1c274c0cc83",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "reviewed_rule": "tax_shares_h2_scope",
+      "reviewed_formula_sha256": "f7e55a3ca214bcc25ca6a72c334aff12d13ab0120dc23e92b87ae006bd85d24e",
+      "assumptions": "The draft combines relatedness and ownership. This comparison covers subsection 1 only, before the exclusions.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/h2-finance-final.json",
+      "candidate_sha256": "7f5224e17083c7bd4e037584068aa95fa702e9d3d15729ec692b4d574ae4f020",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "reviewed_rule": "tax_shares_h2_bar_finance",
+      "reviewed_formula_sha256": "0184340e5e0ba2ada50bed0c9d50295a32d04be49b3b4c085e48f6c488a03268",
+      "assumptions": "The draft requires both borrowing and obtaining credit; the source lists alternatives.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": true
+          },
+          "candidate_inputs": {
+            "act_transaction_event_is_borrowing": false,
+            "act_transaction_event_is_obtaining_credit": true
+          },
+          "reviewed_inputs": {
+            "borrowing": false,
+            "obtainingCredit": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": true,
+            "credit": false
+          },
+          "candidate_inputs": {
+            "act_transaction_event_is_borrowing": true,
+            "act_transaction_event_is_obtaining_credit": false
+          },
+          "reviewed_inputs": {
+            "borrowing": true,
+            "obtainingCredit": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "a0a375e36226620430cdb0bba1af806d84f5ed1d256d5f5bce1c094459cc62f8"
+}

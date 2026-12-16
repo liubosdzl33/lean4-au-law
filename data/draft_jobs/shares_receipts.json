@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "name": "g1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:344e33410882ad2c7f1dd43a7d5665de2a9e9f4b4eb365e9e87c9ea583bb6433",
+      "focus": "1",
+      "task": "When does CGT event G1 happen under subsection 104-135(1)? Use short lowercase identifiers."
+    },
+    {
+      "name": "g3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+      "focus": "1",
+      "task": "When does CGT event G3 happen under subsection 104-145(1)? Use short lowercase identifiers."
+    },
+    {
+      "name": "g3-bar",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+      "focus": "6",
+      "task": "When is the capital loss choice barred under subsection 104-145(6)? Use short lowercase identifiers."
+    },
+    {
+      "name": "h1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:0187c537d275d1e6e15382eace340685f8d8c336c4386ceb5ac5e3661df5eec6",
+      "focus": "1",
+      "task": "When does CGT event H1 happen under subsection 104-150(1)? Use short lowercase identifiers."
+    },
+    {
+      "name": "h2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "focus": "1",
+      "task": "When does CGT event H2 happen under subsection 104-155(1)? Use short lowercase identifiers."
+    },
+    {
+      "name": "h2-finance",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "focus": "5(a)",
+      "task": "When does the finance exception in 104-155(5)(a) apply? Use short lowercase identifiers."
+    }
+  ]
+}

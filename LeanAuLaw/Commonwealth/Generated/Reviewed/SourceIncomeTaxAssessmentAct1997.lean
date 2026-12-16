@@ -3565,6 +3565,366 @@ theorem tax_lease_f5_disregard_depends_on_lastRenewalBefore19850920 :
 theorem tax_lease_f5_disregard_rejecting_assignment :
     tax_lease_f5_disregard false false = false := rfl
 
+/- Reviewed on 2026-12-17. Company payment in respect of an owned share, with a non-dividend part and no assessable inclusion, excluding A1 and C2.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418. -/
+def tax_shares_g1_event (companyPayment ownsShare inRespectOfShare eventA1 eventC2 nonDividend notAssessable : Bool) : Bool :=
+  (companyPayment && ownsShare && inRespectOfShare && (!(eventA1 || eventC2)) && nonDividend && notAssessable)
+theorem tax_shares_g1_event_satisfying_assignment :
+    tax_shares_g1_event true true true false false true true = true := rfl
+theorem tax_shares_g1_event_depends_on_companyPayment :
+    (tax_shares_g1_event false true true false false true true = false) ∧
+      tax_shares_g1_event true true true false false true true = true := by constructor <;> rfl
+theorem tax_shares_g1_event_depends_on_ownsShare :
+    (tax_shares_g1_event true false true false false true true = false) ∧
+      tax_shares_g1_event true true true false false true true = true := by constructor <;> rfl
+theorem tax_shares_g1_event_depends_on_inRespectOfShare :
+    (tax_shares_g1_event true true false false false true true = false) ∧
+      tax_shares_g1_event true true true false false true true = true := by constructor <;> rfl
+theorem tax_shares_g1_event_depends_on_eventA1 :
+    (tax_shares_g1_event true true true false false true true = true) ∧
+      tax_shares_g1_event true true true true false true true = false := by constructor <;> rfl
+theorem tax_shares_g1_event_depends_on_eventC2 :
+    (tax_shares_g1_event true true true false false true true = true) ∧
+      tax_shares_g1_event true true true false true true true = false := by constructor <;> rfl
+theorem tax_shares_g1_event_depends_on_nonDividend :
+    (tax_shares_g1_event true true true false false false true = false) ∧
+      tax_shares_g1_event true true true false false true true = true := by constructor <;> rfl
+theorem tax_shares_g1_event_depends_on_notAssessable :
+    (tax_shares_g1_event true true true false false true false = false) ∧
+      tax_shares_g1_event true true true false false true true = true := by constructor <;> rfl
+theorem tax_shares_g1_event_rejecting_assignment :
+    tax_shares_g1_event false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude the specified non-assessable, repaid, repayment-compensation and exempt amounts from the non-assessable part.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418. -/
+def tax_shares_g1_exclude_part (nane repaid compensationRepayment exempt152125 : Bool) : Bool :=
+  (nane || repaid || compensationRepayment || exempt152125)
+theorem tax_shares_g1_exclude_part_satisfying_assignment :
+    tax_shares_g1_exclude_part false false false true = true := rfl
+theorem tax_shares_g1_exclude_part_depends_on_nane :
+    (tax_shares_g1_exclude_part false false false false = false) ∧
+      tax_shares_g1_exclude_part true false false false = true := by constructor <;> rfl
+theorem tax_shares_g1_exclude_part_depends_on_repaid :
+    (tax_shares_g1_exclude_part false false false false = false) ∧
+      tax_shares_g1_exclude_part false true false false = true := by constructor <;> rfl
+theorem tax_shares_g1_exclude_part_depends_on_compensationRepayment :
+    (tax_shares_g1_exclude_part false false false false = false) ∧
+      tax_shares_g1_exclude_part false false true false = true := by constructor <;> rfl
+theorem tax_shares_g1_exclude_part_depends_on_exempt152125 :
+    (tax_shares_g1_exclude_part false false false false = false) ∧
+      tax_shares_g1_exclude_part false false false true = true := by constructor <;> rfl
+theorem tax_shares_g1_exclude_part_rejecting_assignment :
+    tax_shares_g1_exclude_part false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A gain on a share acquired before 20 September 1985 is disregarded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418. -/
+def tax_shares_g1_disregard (acquiredBefore19850920 : Bool) : Bool :=
+  acquiredBefore19850920
+theorem tax_shares_g1_disregard_satisfying_assignment :
+    tax_shares_g1_disregard true = true := rfl
+theorem tax_shares_g1_disregard_depends_on_acquiredBefore19850920 :
+    (tax_shares_g1_disregard false = false) ∧
+      tax_shares_g1_disregard true = true := by constructor <;> rfl
+theorem tax_shares_g1_disregard_rejecting_assignment :
+    tax_shares_g1_disregard false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard a liquidator payment if the company ceases to exist within 18 months.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418. -/
+def tax_shares_g1_liquidator (liquidatorPayment companyCeasesWithin18Months : Bool) : Bool :=
+  (liquidatorPayment && companyCeasesWithin18Months)
+theorem tax_shares_g1_liquidator_satisfying_assignment :
+    tax_shares_g1_liquidator true true = true := rfl
+theorem tax_shares_g1_liquidator_depends_on_liquidatorPayment :
+    (tax_shares_g1_liquidator false true = false) ∧
+      tax_shares_g1_liquidator true true = true := by constructor <;> rfl
+theorem tax_shares_g1_liquidator_depends_on_companyCeasesWithin18Months :
+    (tax_shares_g1_liquidator true false = false) ∧
+      tax_shares_g1_liquidator true true = true := by constructor <;> rfl
+theorem tax_shares_g1_liquidator_rejecting_assignment :
+    tax_shares_g1_liquidator false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard personal services income included under section 86-15.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418. -/
+def tax_shares_g1_psi (personalServicesIncome includedUnder8615 : Bool) : Bool :=
+  (personalServicesIncome && includedUnder8615)
+theorem tax_shares_g1_psi_satisfying_assignment :
+    tax_shares_g1_psi true true = true := rfl
+theorem tax_shares_g1_psi_depends_on_personalServicesIncome :
+    (tax_shares_g1_psi false true = false) ∧
+      tax_shares_g1_psi true true = true := by constructor <;> rfl
+theorem tax_shares_g1_psi_depends_on_includedUnder8615 :
+    (tax_shares_g1_psi true false = false) ∧
+      tax_shares_g1_psi true true = true := by constructor <;> rfl
+theorem tax_shares_g1_psi_rejecting_assignment :
+    tax_shares_g1_psi false false = false := rfl
+
+/- Reviewed on 2026-12-17. A written declaration by the company liquidator or administrator on reasonable grounds must state the relevant share distribution or instrument value conclusion.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-145 Liquidator or administrator declares shares or financial instruments worthless: CGT event G3 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500. -/
+def tax_shares_g3_declaration (ownsShares ownsInstrument companyRelated written liquidatorOrAdministrator reasonableGrounds shareNoFurtherDistribution instrumentNegligible : Bool) : Bool :=
+  ((ownsShares || ownsInstrument) && companyRelated && written && liquidatorOrAdministrator && reasonableGrounds && ((ownsShares && shareNoFurtherDistribution) || (ownsInstrument && instrumentNegligible)))
+theorem tax_shares_g3_declaration_satisfying_assignment :
+    tax_shares_g3_declaration false true true true true true false true = true := rfl
+theorem tax_shares_g3_declaration_depends_on_ownsShares :
+    (tax_shares_g3_declaration false false true true true true true false = false) ∧
+      tax_shares_g3_declaration true false true true true true true false = true := by constructor <;> rfl
+theorem tax_shares_g3_declaration_depends_on_ownsInstrument :
+    (tax_shares_g3_declaration false false true true true true false true = false) ∧
+      tax_shares_g3_declaration false true true true true true false true = true := by constructor <;> rfl
+theorem tax_shares_g3_declaration_depends_on_companyRelated :
+    (tax_shares_g3_declaration false true false true true true false true = false) ∧
+      tax_shares_g3_declaration false true true true true true false true = true := by constructor <;> rfl
+theorem tax_shares_g3_declaration_depends_on_written :
+    (tax_shares_g3_declaration false true true false true true false true = false) ∧
+      tax_shares_g3_declaration false true true true true true false true = true := by constructor <;> rfl
+theorem tax_shares_g3_declaration_depends_on_liquidatorOrAdministrator :
+    (tax_shares_g3_declaration false true true true false true false true = false) ∧
+      tax_shares_g3_declaration false true true true true true false true = true := by constructor <;> rfl
+theorem tax_shares_g3_declaration_depends_on_reasonableGrounds :
+    (tax_shares_g3_declaration false true true true true false false true = false) ∧
+      tax_shares_g3_declaration false true true true true true false true = true := by constructor <;> rfl
+theorem tax_shares_g3_declaration_depends_on_shareNoFurtherDistribution :
+    (tax_shares_g3_declaration true false true true true true false false = false) ∧
+      tax_shares_g3_declaration true false true true true true true false = true := by constructor <;> rfl
+theorem tax_shares_g3_declaration_depends_on_instrumentNegligible :
+    (tax_shares_g3_declaration false true true true true true false false = false) ∧
+      tax_shares_g3_declaration false true true true true true false true = true := by constructor <;> rfl
+theorem tax_shares_g3_declaration_rejecting_assignment :
+    tax_shares_g3_declaration false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A pre-1985 acquisition or revenue asset at declaration prevents the loss choice.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-145 Liquidator or administrator declares shares or financial instruments worthless: CGT event G3 / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500. -/
+def tax_shares_g3_general_bar (acquiredBefore19850920 revenueAtDeclaration : Bool) : Bool :=
+  (acquiredBefore19850920 || revenueAtDeclaration)
+theorem tax_shares_g3_general_bar_satisfying_assignment :
+    tax_shares_g3_general_bar false true = true := rfl
+theorem tax_shares_g3_general_bar_depends_on_acquiredBefore19850920 :
+    (tax_shares_g3_general_bar false false = false) ∧
+      tax_shares_g3_general_bar true false = true := by constructor <;> rfl
+theorem tax_shares_g3_general_bar_depends_on_revenueAtDeclaration :
+    (tax_shares_g3_general_bar false false = false) ∧
+      tax_shares_g3_general_bar false true = true := by constructor <;> rfl
+theorem tax_shares_g3_general_bar_rejecting_assignment :
+    tax_shares_g3_general_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. The ESS forfeiture provision prevents the loss choice for the specified share or right.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-145 Liquidator or administrator declares shares or financial instruments worthless: CGT event G3 / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500. -/
+def tax_shares_g3_ess_bar (shareOrShareRight acquiredUnderESS included83A forfeiture310Applies : Bool) : Bool :=
+  (shareOrShareRight && acquiredUnderESS && included83A && forfeiture310Applies)
+theorem tax_shares_g3_ess_bar_satisfying_assignment :
+    tax_shares_g3_ess_bar true true true true = true := rfl
+theorem tax_shares_g3_ess_bar_depends_on_shareOrShareRight :
+    (tax_shares_g3_ess_bar false true true true = false) ∧
+      tax_shares_g3_ess_bar true true true true = true := by constructor <;> rfl
+theorem tax_shares_g3_ess_bar_depends_on_acquiredUnderESS :
+    (tax_shares_g3_ess_bar true false true true = false) ∧
+      tax_shares_g3_ess_bar true true true true = true := by constructor <;> rfl
+theorem tax_shares_g3_ess_bar_depends_on_included83A :
+    (tax_shares_g3_ess_bar true true false true = false) ∧
+      tax_shares_g3_ess_bar true true true true = true := by constructor <;> rfl
+theorem tax_shares_g3_ess_bar_depends_on_forfeiture310Applies :
+    (tax_shares_g3_ess_bar true true true false = false) ∧
+      tax_shares_g3_ess_bar true true true true = true := by constructor <;> rfl
+theorem tax_shares_g3_ess_bar_rejecting_assignment :
+    tax_shares_g3_ess_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A deposit paid to the person is forfeited because the prospective transaction does not proceed.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-150 Forfeiture of deposit: CGT event H1 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4. -/
+def tax_shares_h1_event (depositPaid forfeited transactionDoesNotProceed : Bool) : Bool :=
+  (depositPaid && forfeited && transactionDoesNotProceed)
+theorem tax_shares_h1_event_satisfying_assignment :
+    tax_shares_h1_event true true true = true := rfl
+theorem tax_shares_h1_event_depends_on_depositPaid :
+    (tax_shares_h1_event false true true = false) ∧
+      tax_shares_h1_event true true true = true := by constructor <;> rfl
+theorem tax_shares_h1_event_depends_on_forfeited :
+    (tax_shares_h1_event true false true = false) ∧
+      tax_shares_h1_event true true true = true := by constructor <;> rfl
+theorem tax_shares_h1_event_depends_on_transactionDoesNotProceed :
+    (tax_shares_h1_event true true false = false) ∧
+      tax_shares_h1_event true true true = true := by constructor <;> rfl
+theorem tax_shares_h1_event_rejecting_assignment :
+    tax_shares_h1_event false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Reduce the deposit for repayments or compensation reasonably regarded as repayment, subject to subsection 1B.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-150 Forfeiture of deposit: CGT event H1 / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4. -/
+def tax_shares_h1_reduce (repaid compensationRepayment : Bool) : Bool :=
+  (repaid || compensationRepayment)
+theorem tax_shares_h1_reduce_satisfying_assignment :
+    tax_shares_h1_reduce false true = true := rfl
+theorem tax_shares_h1_reduce_depends_on_repaid :
+    (tax_shares_h1_reduce false false = false) ∧
+      tax_shares_h1_reduce true false = true := by constructor <;> rfl
+theorem tax_shares_h1_reduce_depends_on_compensationRepayment :
+    (tax_shares_h1_reduce false false = false) ∧
+      tax_shares_h1_reduce false true = true := by constructor <;> rfl
+theorem tax_shares_h1_reduce_rejecting_assignment :
+    tax_shares_h1_reduce false false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude a non-assessable recoupment from transaction expenditure.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-150 Forfeiture of deposit: CGT event H1 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4. -/
+def tax_shares_h1_exclude_cost (recouped notAssessable : Bool) : Bool :=
+  (recouped && notAssessable)
+theorem tax_shares_h1_exclude_cost_satisfying_assignment :
+    tax_shares_h1_exclude_cost true true = true := rfl
+theorem tax_shares_h1_exclude_cost_depends_on_recouped :
+    (tax_shares_h1_exclude_cost false true = false) ∧
+      tax_shares_h1_exclude_cost true true = true := by constructor <;> rfl
+theorem tax_shares_h1_exclude_cost_depends_on_notAssessable :
+    (tax_shares_h1_exclude_cost true false = false) ∧
+      tax_shares_h1_exclude_cost true true = true := by constructor <;> rfl
+theorem tax_shares_h1_exclude_cost_rejecting_assignment :
+    tax_shares_h1_exclude_cost false false = false := rfl
+
+/- Reviewed on 2026-12-17. An act, transaction or event relates to an owned CGT asset without adjusting either base.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290. -/
+def tax_shares_h2_scope (eventRelated ownedAsset costAdjusted reducedCostAdjusted : Bool) : Bool :=
+  (eventRelated && ownedAsset && (!costAdjusted) && (!reducedCostAdjusted))
+theorem tax_shares_h2_scope_satisfying_assignment :
+    tax_shares_h2_scope true true false false = true := rfl
+theorem tax_shares_h2_scope_depends_on_eventRelated :
+    (tax_shares_h2_scope false true false false = false) ∧
+      tax_shares_h2_scope true true false false = true := by constructor <;> rfl
+theorem tax_shares_h2_scope_depends_on_ownedAsset :
+    (tax_shares_h2_scope true false false false = false) ∧
+      tax_shares_h2_scope true true false false = true := by constructor <;> rfl
+theorem tax_shares_h2_scope_depends_on_costAdjusted :
+    (tax_shares_h2_scope true true false false = true) ∧
+      tax_shares_h2_scope true true true false = false := by constructor <;> rfl
+theorem tax_shares_h2_scope_depends_on_reducedCostAdjusted :
+    (tax_shares_h2_scope true true false false = true) ∧
+      tax_shares_h2_scope true true false true = false := by constructor <;> rfl
+theorem tax_shares_h2_scope_rejecting_assignment :
+    tax_shares_h2_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Exclude non-assessable recoupments from incidental costs.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290. -/
+def tax_shares_h2_cost_excluded (recouped notAssessable : Bool) : Bool :=
+  (recouped && notAssessable)
+theorem tax_shares_h2_cost_excluded_satisfying_assignment :
+    tax_shares_h2_cost_excluded true true = true := rfl
+theorem tax_shares_h2_cost_excluded_depends_on_recouped :
+    (tax_shares_h2_cost_excluded false true = false) ∧
+      tax_shares_h2_cost_excluded true true = true := by constructor <;> rfl
+theorem tax_shares_h2_cost_excluded_depends_on_notAssessable :
+    (tax_shares_h2_cost_excluded true false = false) ∧
+      tax_shares_h2_cost_excluded true true = true := by constructor <;> rfl
+theorem tax_shares_h2_cost_excluded_rejecting_assignment :
+    tax_shares_h2_cost_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-17. Borrowing money or obtaining credit excludes H2.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290. -/
+def tax_shares_h2_bar_finance (borrowing obtainingCredit : Bool) : Bool :=
+  (borrowing || obtainingCredit)
+theorem tax_shares_h2_bar_finance_satisfying_assignment :
+    tax_shares_h2_bar_finance false true = true := rfl
+theorem tax_shares_h2_bar_finance_depends_on_borrowing :
+    (tax_shares_h2_bar_finance false false = false) ∧
+      tax_shares_h2_bar_finance true false = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_finance_depends_on_obtainingCredit :
+    (tax_shares_h2_bar_finance false false = false) ∧
+      tax_shares_h2_bar_finance false true = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_finance_rejecting_assignment :
+    tax_shares_h2_bar_finance false false = false := rfl
+
+/- Reviewed on 2026-12-17. An act requiring the taxpayer to do something that is another CGT event is excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290. -/
+def tax_shares_h2_bar_other (requiresOtherCGTEvent : Bool) : Bool :=
+  requiresOtherCGTEvent
+theorem tax_shares_h2_bar_other_satisfying_assignment :
+    tax_shares_h2_bar_other true = true := rfl
+theorem tax_shares_h2_bar_other_depends_on_requiresOtherCGTEvent :
+    (tax_shares_h2_bar_other false = false) ∧
+      tax_shares_h2_bar_other true = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_other_rejecting_assignment :
+    tax_shares_h2_bar_other false = false := rfl
+
+/- Reviewed on 2026-12-17. Specified company or unit trust issues and demerger ownership issues are excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290. -/
+def tax_shares_h2_bar_issue (companyEquityOrNonEquity unitTrustUnits demergerOwnership : Bool) : Bool :=
+  (companyEquityOrNonEquity || unitTrustUnits || demergerOwnership)
+theorem tax_shares_h2_bar_issue_satisfying_assignment :
+    tax_shares_h2_bar_issue false false true = true := rfl
+theorem tax_shares_h2_bar_issue_depends_on_companyEquityOrNonEquity :
+    (tax_shares_h2_bar_issue false false false = false) ∧
+      tax_shares_h2_bar_issue true false false = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_issue_depends_on_unitTrustUnits :
+    (tax_shares_h2_bar_issue false false false = false) ∧
+      tax_shares_h2_bar_issue false true false = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_issue_depends_on_demergerOwnership :
+    (tax_shares_h2_bar_issue false false false = false) ∧
+      tax_shares_h2_bar_issue false false true = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_issue_rejecting_assignment :
+    tax_shares_h2_bar_issue false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Specified company and unit trust option grants are excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290. -/
+def tax_shares_h2_bar_option (companyAcquire companyDisposeShares unitTrustAcquire : Bool) : Bool :=
+  (companyAcquire || companyDisposeShares || unitTrustAcquire)
+theorem tax_shares_h2_bar_option_satisfying_assignment :
+    tax_shares_h2_bar_option false false true = true := rfl
+theorem tax_shares_h2_bar_option_depends_on_companyAcquire :
+    (tax_shares_h2_bar_option false false false = false) ∧
+      tax_shares_h2_bar_option true false false = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_option_depends_on_companyDisposeShares :
+    (tax_shares_h2_bar_option false false false = false) ∧
+      tax_shares_h2_bar_option false true false = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_option_depends_on_unitTrustAcquire :
+    (tax_shares_h2_bar_option false false false = false) ∧
+      tax_shares_h2_bar_option false false true = true := by constructor <;> rfl
+theorem tax_shares_h2_bar_option_rejecting_assignment :
+    tax_shares_h2_bar_option false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -5620,5 +5980,209 @@ theorem tax_lease_f5_disregard_input_assignments_are_distinct : (booleanAssignme
 theorem tax_lease_f5_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_lease_f5_disregard_truth_table_true_count : booleanTrueCount tax_lease_f5_disregard_truth_table = 3 := by decide
 theorem tax_lease_f5_disregard_truth_table_false_count : booleanFalseCount tax_lease_f5_disregard_truth_table = 1 := by decide
+
+def tax_shares_g1_event_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [companyPayment, ownsShare, inRespectOfShare, eventA1, eventC2, nonDividend, notAssessable] =>
+        tax_shares_g1_event companyPayment ownsShare inRespectOfShare eventA1 eventC2 nonDividend notAssessable
+    | _ => false)
+theorem tax_shares_g1_event_truth_table_row_count : tax_shares_g1_event_truth_table.length = 128 := by simp [tax_shares_g1_event_truth_table, booleanAssignments_length]
+theorem tax_shares_g1_event_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem tax_shares_g1_event_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem tax_shares_g1_event_truth_table_true_count : booleanTrueCount tax_shares_g1_event_truth_table = 1 := by decide
+theorem tax_shares_g1_event_truth_table_false_count : booleanFalseCount tax_shares_g1_event_truth_table = 127 := by decide
+
+def tax_shares_g1_exclude_part_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [nane, repaid, compensationRepayment, exempt152125] =>
+        tax_shares_g1_exclude_part nane repaid compensationRepayment exempt152125
+    | _ => false)
+theorem tax_shares_g1_exclude_part_truth_table_row_count : tax_shares_g1_exclude_part_truth_table.length = 16 := by simp [tax_shares_g1_exclude_part_truth_table, booleanAssignments_length]
+theorem tax_shares_g1_exclude_part_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_shares_g1_exclude_part_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_shares_g1_exclude_part_truth_table_true_count : booleanTrueCount tax_shares_g1_exclude_part_truth_table = 15 := by decide
+theorem tax_shares_g1_exclude_part_truth_table_false_count : booleanFalseCount tax_shares_g1_exclude_part_truth_table = 1 := by decide
+
+def tax_shares_g1_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquiredBefore19850920] =>
+        tax_shares_g1_disregard acquiredBefore19850920
+    | _ => false)
+theorem tax_shares_g1_disregard_truth_table_row_count : tax_shares_g1_disregard_truth_table.length = 2 := by simp [tax_shares_g1_disregard_truth_table, booleanAssignments_length]
+theorem tax_shares_g1_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_shares_g1_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_shares_g1_disregard_truth_table_true_count : booleanTrueCount tax_shares_g1_disregard_truth_table = 1 := by decide
+theorem tax_shares_g1_disregard_truth_table_false_count : booleanFalseCount tax_shares_g1_disregard_truth_table = 1 := by decide
+
+def tax_shares_g1_liquidator_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [liquidatorPayment, companyCeasesWithin18Months] =>
+        tax_shares_g1_liquidator liquidatorPayment companyCeasesWithin18Months
+    | _ => false)
+theorem tax_shares_g1_liquidator_truth_table_row_count : tax_shares_g1_liquidator_truth_table.length = 4 := by simp [tax_shares_g1_liquidator_truth_table, booleanAssignments_length]
+theorem tax_shares_g1_liquidator_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_shares_g1_liquidator_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_shares_g1_liquidator_truth_table_true_count : booleanTrueCount tax_shares_g1_liquidator_truth_table = 1 := by decide
+theorem tax_shares_g1_liquidator_truth_table_false_count : booleanFalseCount tax_shares_g1_liquidator_truth_table = 3 := by decide
+
+def tax_shares_g1_psi_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [personalServicesIncome, includedUnder8615] =>
+        tax_shares_g1_psi personalServicesIncome includedUnder8615
+    | _ => false)
+theorem tax_shares_g1_psi_truth_table_row_count : tax_shares_g1_psi_truth_table.length = 4 := by simp [tax_shares_g1_psi_truth_table, booleanAssignments_length]
+theorem tax_shares_g1_psi_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_shares_g1_psi_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_shares_g1_psi_truth_table_true_count : booleanTrueCount tax_shares_g1_psi_truth_table = 1 := by decide
+theorem tax_shares_g1_psi_truth_table_false_count : booleanFalseCount tax_shares_g1_psi_truth_table = 3 := by decide
+
+def tax_shares_g3_declaration_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [ownsShares, ownsInstrument, companyRelated, written, liquidatorOrAdministrator, reasonableGrounds, shareNoFurtherDistribution, instrumentNegligible] =>
+        tax_shares_g3_declaration ownsShares ownsInstrument companyRelated written liquidatorOrAdministrator reasonableGrounds shareNoFurtherDistribution instrumentNegligible
+    | _ => false)
+theorem tax_shares_g3_declaration_truth_table_row_count : tax_shares_g3_declaration_truth_table.length = 256 := by simp [tax_shares_g3_declaration_truth_table, booleanAssignments_length]
+theorem tax_shares_g3_declaration_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem tax_shares_g3_declaration_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem tax_shares_g3_declaration_truth_table_true_count : booleanTrueCount tax_shares_g3_declaration_truth_table = 7 := by decide
+theorem tax_shares_g3_declaration_truth_table_false_count : booleanFalseCount tax_shares_g3_declaration_truth_table = 249 := by decide
+
+def tax_shares_g3_general_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [acquiredBefore19850920, revenueAtDeclaration] =>
+        tax_shares_g3_general_bar acquiredBefore19850920 revenueAtDeclaration
+    | _ => false)
+theorem tax_shares_g3_general_bar_truth_table_row_count : tax_shares_g3_general_bar_truth_table.length = 4 := by simp [tax_shares_g3_general_bar_truth_table, booleanAssignments_length]
+theorem tax_shares_g3_general_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_shares_g3_general_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_shares_g3_general_bar_truth_table_true_count : booleanTrueCount tax_shares_g3_general_bar_truth_table = 3 := by decide
+theorem tax_shares_g3_general_bar_truth_table_false_count : booleanFalseCount tax_shares_g3_general_bar_truth_table = 1 := by decide
+
+def tax_shares_g3_ess_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [shareOrShareRight, acquiredUnderESS, included83A, forfeiture310Applies] =>
+        tax_shares_g3_ess_bar shareOrShareRight acquiredUnderESS included83A forfeiture310Applies
+    | _ => false)
+theorem tax_shares_g3_ess_bar_truth_table_row_count : tax_shares_g3_ess_bar_truth_table.length = 16 := by simp [tax_shares_g3_ess_bar_truth_table, booleanAssignments_length]
+theorem tax_shares_g3_ess_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_shares_g3_ess_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_shares_g3_ess_bar_truth_table_true_count : booleanTrueCount tax_shares_g3_ess_bar_truth_table = 1 := by decide
+theorem tax_shares_g3_ess_bar_truth_table_false_count : booleanFalseCount tax_shares_g3_ess_bar_truth_table = 15 := by decide
+
+def tax_shares_h1_event_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [depositPaid, forfeited, transactionDoesNotProceed] =>
+        tax_shares_h1_event depositPaid forfeited transactionDoesNotProceed
+    | _ => false)
+theorem tax_shares_h1_event_truth_table_row_count : tax_shares_h1_event_truth_table.length = 8 := by simp [tax_shares_h1_event_truth_table, booleanAssignments_length]
+theorem tax_shares_h1_event_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_shares_h1_event_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_shares_h1_event_truth_table_true_count : booleanTrueCount tax_shares_h1_event_truth_table = 1 := by decide
+theorem tax_shares_h1_event_truth_table_false_count : booleanFalseCount tax_shares_h1_event_truth_table = 7 := by decide
+
+def tax_shares_h1_reduce_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [repaid, compensationRepayment] =>
+        tax_shares_h1_reduce repaid compensationRepayment
+    | _ => false)
+theorem tax_shares_h1_reduce_truth_table_row_count : tax_shares_h1_reduce_truth_table.length = 4 := by simp [tax_shares_h1_reduce_truth_table, booleanAssignments_length]
+theorem tax_shares_h1_reduce_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_shares_h1_reduce_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_shares_h1_reduce_truth_table_true_count : booleanTrueCount tax_shares_h1_reduce_truth_table = 3 := by decide
+theorem tax_shares_h1_reduce_truth_table_false_count : booleanFalseCount tax_shares_h1_reduce_truth_table = 1 := by decide
+
+def tax_shares_h1_exclude_cost_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recouped, notAssessable] =>
+        tax_shares_h1_exclude_cost recouped notAssessable
+    | _ => false)
+theorem tax_shares_h1_exclude_cost_truth_table_row_count : tax_shares_h1_exclude_cost_truth_table.length = 4 := by simp [tax_shares_h1_exclude_cost_truth_table, booleanAssignments_length]
+theorem tax_shares_h1_exclude_cost_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_shares_h1_exclude_cost_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_shares_h1_exclude_cost_truth_table_true_count : booleanTrueCount tax_shares_h1_exclude_cost_truth_table = 1 := by decide
+theorem tax_shares_h1_exclude_cost_truth_table_false_count : booleanFalseCount tax_shares_h1_exclude_cost_truth_table = 3 := by decide
+
+def tax_shares_h2_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [eventRelated, ownedAsset, costAdjusted, reducedCostAdjusted] =>
+        tax_shares_h2_scope eventRelated ownedAsset costAdjusted reducedCostAdjusted
+    | _ => false)
+theorem tax_shares_h2_scope_truth_table_row_count : tax_shares_h2_scope_truth_table.length = 16 := by simp [tax_shares_h2_scope_truth_table, booleanAssignments_length]
+theorem tax_shares_h2_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_shares_h2_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_shares_h2_scope_truth_table_true_count : booleanTrueCount tax_shares_h2_scope_truth_table = 1 := by decide
+theorem tax_shares_h2_scope_truth_table_false_count : booleanFalseCount tax_shares_h2_scope_truth_table = 15 := by decide
+
+def tax_shares_h2_cost_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recouped, notAssessable] =>
+        tax_shares_h2_cost_excluded recouped notAssessable
+    | _ => false)
+theorem tax_shares_h2_cost_excluded_truth_table_row_count : tax_shares_h2_cost_excluded_truth_table.length = 4 := by simp [tax_shares_h2_cost_excluded_truth_table, booleanAssignments_length]
+theorem tax_shares_h2_cost_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_shares_h2_cost_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_shares_h2_cost_excluded_truth_table_true_count : booleanTrueCount tax_shares_h2_cost_excluded_truth_table = 1 := by decide
+theorem tax_shares_h2_cost_excluded_truth_table_false_count : booleanFalseCount tax_shares_h2_cost_excluded_truth_table = 3 := by decide
+
+def tax_shares_h2_bar_finance_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [borrowing, obtainingCredit] =>
+        tax_shares_h2_bar_finance borrowing obtainingCredit
+    | _ => false)
+theorem tax_shares_h2_bar_finance_truth_table_row_count : tax_shares_h2_bar_finance_truth_table.length = 4 := by simp [tax_shares_h2_bar_finance_truth_table, booleanAssignments_length]
+theorem tax_shares_h2_bar_finance_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_shares_h2_bar_finance_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_shares_h2_bar_finance_truth_table_true_count : booleanTrueCount tax_shares_h2_bar_finance_truth_table = 3 := by decide
+theorem tax_shares_h2_bar_finance_truth_table_false_count : booleanFalseCount tax_shares_h2_bar_finance_truth_table = 1 := by decide
+
+def tax_shares_h2_bar_other_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [requiresOtherCGTEvent] =>
+        tax_shares_h2_bar_other requiresOtherCGTEvent
+    | _ => false)
+theorem tax_shares_h2_bar_other_truth_table_row_count : tax_shares_h2_bar_other_truth_table.length = 2 := by simp [tax_shares_h2_bar_other_truth_table, booleanAssignments_length]
+theorem tax_shares_h2_bar_other_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_shares_h2_bar_other_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_shares_h2_bar_other_truth_table_true_count : booleanTrueCount tax_shares_h2_bar_other_truth_table = 1 := by decide
+theorem tax_shares_h2_bar_other_truth_table_false_count : booleanFalseCount tax_shares_h2_bar_other_truth_table = 1 := by decide
+
+def tax_shares_h2_bar_issue_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [companyEquityOrNonEquity, unitTrustUnits, demergerOwnership] =>
+        tax_shares_h2_bar_issue companyEquityOrNonEquity unitTrustUnits demergerOwnership
+    | _ => false)
+theorem tax_shares_h2_bar_issue_truth_table_row_count : tax_shares_h2_bar_issue_truth_table.length = 8 := by simp [tax_shares_h2_bar_issue_truth_table, booleanAssignments_length]
+theorem tax_shares_h2_bar_issue_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_shares_h2_bar_issue_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_shares_h2_bar_issue_truth_table_true_count : booleanTrueCount tax_shares_h2_bar_issue_truth_table = 7 := by decide
+theorem tax_shares_h2_bar_issue_truth_table_false_count : booleanFalseCount tax_shares_h2_bar_issue_truth_table = 1 := by decide
+
+def tax_shares_h2_bar_option_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [companyAcquire, companyDisposeShares, unitTrustAcquire] =>
+        tax_shares_h2_bar_option companyAcquire companyDisposeShares unitTrustAcquire
+    | _ => false)
+theorem tax_shares_h2_bar_option_truth_table_row_count : tax_shares_h2_bar_option_truth_table.length = 8 := by simp [tax_shares_h2_bar_option_truth_table, booleanAssignments_length]
+theorem tax_shares_h2_bar_option_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_shares_h2_bar_option_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_shares_h2_bar_option_truth_table_true_count : booleanTrueCount tax_shares_h2_bar_option_truth_table = 7 := by decide
+theorem tax_shares_h2_bar_option_truth_table_false_count : booleanFalseCount tax_shares_h2_bar_option_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "73b46c2c079c5f5d34a1dede92de85e347d7d7793bad403d931ac56cf7a5cde3",
+  "scenarios_sha256": "9c0494b9910c9fcd6540f9eb6d36d41c74657de705104563ef35f5b451014421",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -1145,6 +1145,205 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-120",
           "sha256": "4d6c96c1db2ba11f24092dbc50e2a77ef6dec7511f63a54b3b440b385b16ab53"
+        }
+      ]
+    },
+    {
+      "id": "g1-liquidator-raw",
+      "interpretation": "A raw G1 payment can be a disregarded liquidator payment.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 4,
+      "barred": 128,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "companyPayment": true,
+          "ownsShare": true,
+          "inRespectOfShare": true,
+          "eventA1": false,
+          "eventC2": false,
+          "nonDividend": true,
+          "notAssessable": true,
+          "liquidatorPayment": true,
+          "companyCeasesWithin18Months": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_shares_g1_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-135",
+          "sha256": "67e9958bfc49f6e82a0fc3ac8f82e29de2f671d9a8f5029661850af898f271a6"
+        },
+        {
+          "id": "tax_shares_g1_liquidator",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-135",
+          "sha256": "f69a8b31875957d3bff6886e6e02e71442ab5234dd83ee4bc74b387e80855595"
+        }
+      ]
+    },
+    {
+      "id": "g1-liquidator-effective",
+      "interpretation": "The effective G1 route excludes the specified liquidator payment.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 3,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_shares_g1_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-135",
+          "sha256": "67e9958bfc49f6e82a0fc3ac8f82e29de2f671d9a8f5029661850af898f271a6"
+        },
+        {
+          "id": "tax_shares_g1_liquidator",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-135",
+          "sha256": "f69a8b31875957d3bff6886e6e02e71442ab5234dd83ee4bc74b387e80855595"
+        }
+      ]
+    },
+    {
+      "id": "g3-general-choice-bar",
+      "interpretation": "A qualifying declaration does not override the general bar on choosing a loss.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 7,
+      "barred": 768,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_shares_g3_declaration",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-145",
+          "sha256": "9ce33a7c322e0a5a263e17283fdd7e98aab3d623c41ca955d0fae6732ba78121"
+        },
+        {
+          "id": "tax_shares_g3_general_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-145",
+          "sha256": "0ecf1846cd6c9323a34118497a0e3fcb51d974d71b8d4b2d1e14c5a4a414b56d"
+        }
+      ]
+    },
+    {
+      "id": "g3-ess-choice-bar",
+      "interpretation": "The ESS forfeiture bar prevents the choice even with a qualifying declaration.",
+      "expect": "disjoint",
+      "assignments": 16384,
+      "enabled": 105,
+      "barred": 1024,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_shares_g3_declaration",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-145",
+          "sha256": "9ce33a7c322e0a5a263e17283fdd7e98aab3d623c41ca955d0fae6732ba78121"
+        },
+        {
+          "id": "tax_shares_g3_ess_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-145",
+          "sha256": "d56479aca6eff2d42f05a811227944a71681e9aafacbc0134f1466141e52e57d"
+        },
+        {
+          "id": "tax_shares_g3_general_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-145",
+          "sha256": "0ecf1846cd6c9323a34118497a0e3fcb51d974d71b8d4b2d1e14c5a4a414b56d"
+        }
+      ]
+    },
+    {
+      "id": "h2-finance-raw",
+      "interpretation": "An act related to an owned asset can also be borrowing or credit.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 4,
+      "barred": 48,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "eventRelated": true,
+          "ownedAsset": true,
+          "costAdjusted": false,
+          "reducedCostAdjusted": false,
+          "borrowing": false,
+          "obtainingCredit": true
+        },
+        {
+          "eventRelated": true,
+          "ownedAsset": true,
+          "costAdjusted": false,
+          "reducedCostAdjusted": false,
+          "borrowing": true,
+          "obtainingCredit": false
+        },
+        {
+          "eventRelated": true,
+          "ownedAsset": true,
+          "costAdjusted": false,
+          "reducedCostAdjusted": false,
+          "borrowing": true,
+          "obtainingCredit": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_shares_h2_bar_finance",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-155",
+          "sha256": "15371fecc5cb33fa54a86f04e4923fb042ed53a5317fa2654fe19ba62cd9d4ef"
+        },
+        {
+          "id": "tax_shares_h2_scope",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-155",
+          "sha256": "f11edf3a38483b4ee1703ad27c3681aacea341f0cf4a7132c8ffa0a0a2ec569e"
+        }
+      ]
+    },
+    {
+      "id": "h2-finance-effective",
+      "interpretation": "The effective H2 route excludes borrowing and credit.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 96,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_shares_h2_bar_finance",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-155",
+          "sha256": "15371fecc5cb33fa54a86f04e4923fb042ed53a5317fa2654fe19ba62cd9d4ef"
+        },
+        {
+          "id": "tax_shares_h2_bar_other",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-155",
+          "sha256": "7d1f648bd9feb2b05cbe50b17e92d946ce80aa0325aab4fcc6bc91c0cfb10693"
+        },
+        {
+          "id": "tax_shares_h2_scope",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-155",
+          "sha256": "f11edf3a38483b4ee1703ad27c3681aacea341f0cf4a7132c8ffa0a0a2ec569e"
         }
       ]
     }

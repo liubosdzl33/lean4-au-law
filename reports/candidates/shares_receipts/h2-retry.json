@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:16:37.426420+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-155",
+  "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2",
+  "extractor_version": 5,
+  "provision_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+  "focus": "1",
+  "focus_span": {
+    "start": 66,
+    "end": 2128,
+    "sha256": "a75834531e9efd83aed3c0b72b1d5d22fea98b435bebdc9e9e655a2142fb5af7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Model H2 using three inputs: related owned CGT asset, cost base adjusted, reduced cost base adjusted. Require the first and neither of the others. Short identifiers.",
+  "usage": {
+    "elapsed_ms": 2506.72,
+    "prompt_sha256": "c72265d1f556edc0bd1cd66edf1bd5d873fb03b48710e6401cd319a13342471b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 925,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 218,
+    "load_duration_ns": 132676996
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2506.72,
+        "prompt_sha256": "c72265d1f556edc0bd1cd66edf1bd5d873fb03b48710e6401cd319a13342471b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 925,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 218,
+        "load_duration_ns": 132676996
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "model_h2",
+    "meaning": "true means CGT event H2 happens",
+    "inputs": [
+      "related_owned_cgt_asset",
+      "cost_base_adjusted",
+      "reduced_cost_base_adjusted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "related_owned_cgt_asset",
+          "value": true
+        },
+        {
+          "input": "cost_base_adjusted",
+          "value": false
+        },
+        {
+          "input": "reduced_cost_base_adjusted",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "no_other_cgt_event_applies",
+      "not_borrowing_or_obtaining_credit",
+      "not_other_cgt_event_required",
+      "not_equity_interests_or_non_equity_shares",
+      "not_unit_trust_units",
+      "not_option_to_acquire_equity",
+      "not_option_to_dispose_shares",
+      "not_demerger_ownership_interests"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "related_owned_cgt_asset"
+      },
+      {
+        "not": {
+          "var": "cost_base_adjusted"
+        }
+      },
+      {
+        "not": {
+          "var": "reduced_cost_base_adjusted"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 66,
+    "end": 94,
+    "sha256": "021ca46220cba6c6a9054ea72d2a2a67adc26a132b06f0596a26b02b42e2a383"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

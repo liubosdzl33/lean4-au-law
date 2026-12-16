@@ -1,0 +1,250 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/shares_receipts/g1.json",
+      "reviewed_rule": "tax_shares_g1_event",
+      "variables": [
+        "payment",
+        "company",
+        "owns",
+        "respect",
+        "a1",
+        "c2",
+        "nondividend",
+        "notincome"
+      ],
+      "candidate_bindings": {
+        "payment_made_to_you": {
+          "var": "payment"
+        },
+        "not_dividend_or_dividend_equivalent": {
+          "var": "nondividend"
+        },
+        "payment_not_in_income": {
+          "var": "notincome"
+        }
+      },
+      "reviewed_bindings": {
+        "companyPayment": {
+          "and": [
+            {
+              "var": "payment"
+            },
+            {
+              "var": "company"
+            }
+          ]
+        },
+        "ownsShare": {
+          "var": "owns"
+        },
+        "inRespectOfShare": {
+          "var": "respect"
+        },
+        "eventA1": {
+          "var": "a1"
+        },
+        "eventC2": {
+          "var": "c2"
+        },
+        "nonDividend": {
+          "var": "nondividend"
+        },
+        "notAssessable": {
+          "var": "notincome"
+        }
+      },
+      "assumptions": "The draft omits the share ownership, company relationship and A1/C2 exclusions."
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/g3.json",
+      "reviewed_rule": "tax_shares_g3_declaration",
+      "variables": [
+        "shares",
+        "instrument",
+        "related",
+        "written",
+        "official",
+        "grounds",
+        "noDistribution",
+        "negligible"
+      ],
+      "candidate_bindings": {
+        "owns_shares_company": {
+          "var": "shares"
+        },
+        "owns_financial_instruments": {
+          "var": "instrument"
+        },
+        "liquidator_administrator_declares": {
+          "var": "official"
+        },
+        "reasonable_grounds_belief": {
+          "var": "grounds"
+        },
+        "no_likelihood_distribution": {
+          "var": "noDistribution"
+        },
+        "no_value_or_negligible_value": {
+          "var": "negligible"
+        }
+      },
+      "reviewed_bindings": {
+        "ownsShares": {
+          "var": "shares"
+        },
+        "ownsInstrument": {
+          "var": "instrument"
+        },
+        "companyRelated": {
+          "var": "related"
+        },
+        "written": {
+          "var": "written"
+        },
+        "liquidatorOrAdministrator": {
+          "var": "official"
+        },
+        "reasonableGrounds": {
+          "var": "grounds"
+        },
+        "shareNoFurtherDistribution": {
+          "var": "noDistribution"
+        },
+        "instrumentNegligible": {
+          "var": "negligible"
+        }
+      },
+      "assumptions": "The draft does not explicitly require writing or the instrument\u2019s connection to the company."
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/g3-bar.json",
+      "reviewed_rule": "tax_shares_g3_general_bar",
+      "variables": [
+        "old",
+        "revenue"
+      ],
+      "candidate_bindings": {
+        "acquired_before_1985": {
+          "var": "old"
+        },
+        "revenue_assets_at_declaration": {
+          "var": "revenue"
+        }
+      },
+      "reviewed_bindings": {
+        "acquiredBefore19850920": {
+          "var": "old"
+        },
+        "revenueAtDeclaration": {
+          "var": "revenue"
+        }
+      },
+      "assumptions": "The draft requires both bars, while either one prevents the choice."
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/h1.json",
+      "reviewed_rule": "tax_shares_h1_event",
+      "variables": [
+        "paid",
+        "forfeited",
+        "failed"
+      ],
+      "candidate_bindings": {
+        "deposit_forfeited": {
+          "and": [
+            {
+              "var": "paid"
+            },
+            {
+              "var": "forfeited"
+            }
+          ]
+        },
+        "prospective_transaction_failed": {
+          "var": "failed"
+        }
+      },
+      "reviewed_bindings": {
+        "depositPaid": {
+          "var": "paid"
+        },
+        "forfeited": {
+          "var": "forfeited"
+        },
+        "transactionDoesNotProceed": {
+          "var": "failed"
+        }
+      },
+      "assumptions": "The draft treats forfeiture and failure as linked to the deposit; causal connection requires source review."
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/h2-retry.json",
+      "reviewed_rule": "tax_shares_h2_scope",
+      "variables": [
+        "related",
+        "owned",
+        "cost",
+        "reduced"
+      ],
+      "candidate_bindings": {
+        "related_owned_cgt_asset": {
+          "and": [
+            {
+              "var": "related"
+            },
+            {
+              "var": "owned"
+            }
+          ]
+        },
+        "cost_base_adjusted": {
+          "var": "cost"
+        },
+        "reduced_cost_base_adjusted": {
+          "var": "reduced"
+        }
+      },
+      "reviewed_bindings": {
+        "eventRelated": {
+          "var": "related"
+        },
+        "ownedAsset": {
+          "var": "owned"
+        },
+        "costAdjusted": {
+          "var": "cost"
+        },
+        "reducedCostAdjusted": {
+          "var": "reduced"
+        }
+      },
+      "assumptions": "The draft combines relatedness and ownership. This comparison covers subsection 1 only, before the exclusions."
+    },
+    {
+      "candidate": "reports/candidates/shares_receipts/h2-finance-final.json",
+      "reviewed_rule": "tax_shares_h2_bar_finance",
+      "variables": [
+        "borrowing",
+        "credit"
+      ],
+      "candidate_bindings": {
+        "act_transaction_event_is_borrowing": {
+          "var": "borrowing"
+        },
+        "act_transaction_event_is_obtaining_credit": {
+          "var": "credit"
+        }
+      },
+      "reviewed_bindings": {
+        "borrowing": {
+          "var": "borrowing"
+        },
+        "obtainingCredit": {
+          "var": "credit"
+        }
+      },
+      "assumptions": "The draft requires both borrowing and obtaining credit; the source lists alternatives."
+    }
+  ]
+}

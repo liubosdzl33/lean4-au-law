@@ -8,6 +8,9 @@ Between commits at 23:07 and 01:00 AEDT, matched headings increased from
 headings across 16 pinned Commonwealth sources. There are 21,016 unmatched
 headings and 2,277 source-linked rules.
 
+The [share and receipt increment](SHARE_AND_RECEIPT_CGT.md) now matches
+589 headings, leaving 21,012 unmatched and 2,294 source-linked rules.
+
 At the earlier measured pace, the unmatched headings would take about
 37 days of uninterrupted work, or 110 eight-hour workdays. This is a
 first-pass matching scenario. Matched headings may be partially modeled,

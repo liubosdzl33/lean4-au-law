@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "h2-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "focus": "1",
+      "task": "Model H2 using three inputs: related owned CGT asset, cost base adjusted, reduced cost base adjusted. Require the first and neither of the others. Short identifiers."
+    },
+    {
+      "name": "h2-finance-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "focus": "5",
+      "task": "Model only the H2 borrowing or obtaining credit exception. Use short identifiers."
+    }
+  ]
+}

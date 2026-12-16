@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T14:17:21.218406+00:00",
+  "jobs_sha256": "96974670993a42e6dac93a98c3e93e4d5631a42b967163a71c97f2cb85849de7",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "h2-finance-final",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7f5224e17083c7bd4e037584068aa95fa702e9d3d15729ec692b4d574ae4f020"
+    }
+  ]
+}

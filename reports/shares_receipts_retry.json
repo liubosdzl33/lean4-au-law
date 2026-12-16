@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-16T14:16:41.961369+00:00",
+  "jobs_sha256": "baf5f7beb0a2b1d158d2bde04cad9c7dea8d8297ec7f0aff11b266a989f68a3c",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "h2-retry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7e722bc585f5d413301eb9176895a4d8bcb5112db46a9b1bf4eaa1c274c0cc83"
+    },
+    {
+      "name": "h2-finance-retry",
+      "status": "failed",
+      "error": "draft generation failed: lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 303, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 74, in focused_span\n    raise ValueError(f\"subsection {focus} is not unique\")\nValueError: subsection 5 is not unique\n"
+    }
+  ]
+}

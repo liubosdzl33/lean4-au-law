@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:15:10.163846+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-145",
+  "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-145 Liquidator or administrator declares shares or financial instruments worthless: CGT event G3",
+  "extractor_version": 5,
+  "provision_sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500",
+  "focus": "6",
+  "focus_span": {
+    "start": 1739,
+    "end": 1979,
+    "sha256": "09fc7a5da06472b91fdc7da614ae5b029f3ceb990aa2db5f0af39536ec6fa6c4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the capital loss choice barred under subsection 104-145(6)? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 1750.42,
+    "prompt_sha256": "e6732dd54edce71260369e764c8cc866ed33e79983c7b050c9c2eff998368f6d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 397,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 159,
+    "load_duration_ns": 138079266
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1750.42,
+        "prompt_sha256": "e6732dd54edce71260369e764c8cc866ed33e79983c7b050c9c2eff998368f6d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 159,
+        "load_duration_ns": 138079266
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "capital_loss_choice_barred",
+    "meaning": "the capital loss choice is barred",
+    "inputs": [
+      "acquired_before_1985",
+      "revenue_assets_at_declaration"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "acquired_before_1985",
+          "value": true
+        },
+        {
+          "input": "revenue_assets_at_declaration",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of shares or financial instruments",
+      "does not model the exact date 20 September 1985",
+      "does not model the definition of revenue assets"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "acquired_before_1985"
+      },
+      {
+        "var": "revenue_assets_at_declaration"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1739,
+    "end": 1789,
+    "sha256": "e0433a54cabf10f12015390e283d4778d520871afb89077ac9196eabb4fcd9dd"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

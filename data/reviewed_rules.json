@@ -86560,6 +86560,544 @@
       "excerpt_sha256": "8fa681abda03476c491bc79ae746b02e229ec85e92a9a86704936d14c5b8f714",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ F — Leases / section 104-130 Lessor receives payment for changing lease: CGT event F5 / subsection (5)"
+    },
+    {
+      "id": "tax_shares_g1_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Company payment in respect of an owned share, with a non-dividend part and no assessable inclusion, excluding A1 and C2.",
+      "boolean_inputs": [
+        "companyPayment",
+        "ownsShare",
+        "inRespectOfShare",
+        "eventA1",
+        "eventC2",
+        "nonDividend",
+        "notAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyPayment"
+          },
+          {
+            "var": "ownsShare"
+          },
+          {
+            "var": "inRespectOfShare"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "eventA1"
+                },
+                {
+                  "var": "eventC2"
+                }
+              ]
+            }
+          },
+          {
+            "var": "nonDividend"
+          },
+          {
+            "var": "notAssessable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-135",
+      "provision_key": "v3:344e33410882ad2c7f1dd43a7d5665de2a9e9f4b4eb365e9e87c9ea583bb6433",
+      "extractor_version": 5,
+      "excerpt_sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (1)"
+    },
+    {
+      "id": "tax_shares_g1_exclude_part",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude the specified non-assessable, repaid, repayment-compensation and exempt amounts from the non-assessable part.",
+      "boolean_inputs": [
+        "nane",
+        "repaid",
+        "compensationRepayment",
+        "exempt152125"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nane"
+          },
+          {
+            "var": "repaid"
+          },
+          {
+            "var": "compensationRepayment"
+          },
+          {
+            "var": "exempt152125"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-135",
+      "provision_key": "v3:344e33410882ad2c7f1dd43a7d5665de2a9e9f4b4eb365e9e87c9ea583bb6433",
+      "extractor_version": 5,
+      "excerpt_sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (1A)"
+    },
+    {
+      "id": "tax_shares_g1_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A gain on a share acquired before 20 September 1985 is disregarded.",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-135",
+      "provision_key": "v3:344e33410882ad2c7f1dd43a7d5665de2a9e9f4b4eb365e9e87c9ea583bb6433",
+      "extractor_version": 5,
+      "excerpt_sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (5)"
+    },
+    {
+      "id": "tax_shares_g1_liquidator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard a liquidator payment if the company ceases to exist within 18 months.",
+      "boolean_inputs": [
+        "liquidatorPayment",
+        "companyCeasesWithin18Months"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liquidatorPayment"
+          },
+          {
+            "var": "companyCeasesWithin18Months"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-135",
+      "provision_key": "v3:344e33410882ad2c7f1dd43a7d5665de2a9e9f4b4eb365e9e87c9ea583bb6433",
+      "extractor_version": 5,
+      "excerpt_sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (6)"
+    },
+    {
+      "id": "tax_shares_g1_psi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard personal services income included under section 86-15.",
+      "boolean_inputs": [
+        "personalServicesIncome",
+        "includedUnder8615"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personalServicesIncome"
+          },
+          {
+            "var": "includedUnder8615"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-135",
+      "provision_key": "v3:344e33410882ad2c7f1dd43a7d5665de2a9e9f4b4eb365e9e87c9ea583bb6433",
+      "extractor_version": 5,
+      "excerpt_sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-135 Capital payment for shares: CGT event G1 / subsection (7)"
+    },
+    {
+      "id": "tax_shares_g3_declaration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written declaration by the company liquidator or administrator on reasonable grounds must state the relevant share distribution or instrument value conclusion.",
+      "boolean_inputs": [
+        "ownsShares",
+        "ownsInstrument",
+        "companyRelated",
+        "written",
+        "liquidatorOrAdministrator",
+        "reasonableGrounds",
+        "shareNoFurtherDistribution",
+        "instrumentNegligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ownsShares"
+              },
+              {
+                "var": "ownsInstrument"
+              }
+            ]
+          },
+          {
+            "var": "companyRelated"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "liquidatorOrAdministrator"
+          },
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "ownsShares"
+                  },
+                  {
+                    "var": "shareNoFurtherDistribution"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "ownsInstrument"
+                  },
+                  {
+                    "var": "instrumentNegligible"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-145",
+      "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-145 Liquidator or administrator declares shares or financial instruments worthless: CGT event G3 / subsection (1)"
+    },
+    {
+      "id": "tax_shares_g3_general_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A pre-1985 acquisition or revenue asset at declaration prevents the loss choice.",
+      "boolean_inputs": [
+        "acquiredBefore19850920",
+        "revenueAtDeclaration"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquiredBefore19850920"
+          },
+          {
+            "var": "revenueAtDeclaration"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-145",
+      "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-145 Liquidator or administrator declares shares or financial instruments worthless: CGT event G3 / subsection (6)"
+    },
+    {
+      "id": "tax_shares_g3_ess_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ESS forfeiture provision prevents the loss choice for the specified share or right.",
+      "boolean_inputs": [
+        "shareOrShareRight",
+        "acquiredUnderESS",
+        "included83A",
+        "forfeiture310Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareOrShareRight"
+          },
+          {
+            "var": "acquiredUnderESS"
+          },
+          {
+            "var": "included83A"
+          },
+          {
+            "var": "forfeiture310Applies"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-145",
+      "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+      "extractor_version": 5,
+      "excerpt_sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-145 Liquidator or administrator declares shares or financial instruments worthless: CGT event G3 / subsection (7)"
+    },
+    {
+      "id": "tax_shares_h1_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A deposit paid to the person is forfeited because the prospective transaction does not proceed.",
+      "boolean_inputs": [
+        "depositPaid",
+        "forfeited",
+        "transactionDoesNotProceed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "depositPaid"
+          },
+          {
+            "var": "forfeited"
+          },
+          {
+            "var": "transactionDoesNotProceed"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-150",
+      "provision_key": "v3:0187c537d275d1e6e15382eace340685f8d8c336c4386ceb5ac5e3661df5eec6",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-150 Forfeiture of deposit: CGT event H1 / subsection (1)"
+    },
+    {
+      "id": "tax_shares_h1_reduce",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Reduce the deposit for repayments or compensation reasonably regarded as repayment, subject to subsection 1B.",
+      "boolean_inputs": [
+        "repaid",
+        "compensationRepayment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "repaid"
+          },
+          {
+            "var": "compensationRepayment"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-150",
+      "provision_key": "v3:0187c537d275d1e6e15382eace340685f8d8c336c4386ceb5ac5e3661df5eec6",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-150 Forfeiture of deposit: CGT event H1 / subsection (1A)"
+    },
+    {
+      "id": "tax_shares_h1_exclude_cost",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude a non-assessable recoupment from transaction expenditure.",
+      "boolean_inputs": [
+        "recouped",
+        "notAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recouped"
+          },
+          {
+            "var": "notAssessable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-150",
+      "provision_key": "v3:0187c537d275d1e6e15382eace340685f8d8c336c4386ceb5ac5e3661df5eec6",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-150 Forfeiture of deposit: CGT event H1 / subsection (4)"
+    },
+    {
+      "id": "tax_shares_h2_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An act, transaction or event relates to an owned CGT asset without adjusting either base.",
+      "boolean_inputs": [
+        "eventRelated",
+        "ownedAsset",
+        "costAdjusted",
+        "reducedCostAdjusted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eventRelated"
+          },
+          {
+            "var": "ownedAsset"
+          },
+          {
+            "not": {
+              "var": "costAdjusted"
+            }
+          },
+          {
+            "not": {
+              "var": "reducedCostAdjusted"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-155",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "extractor_version": 5,
+      "excerpt_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (1)"
+    },
+    {
+      "id": "tax_shares_h2_cost_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclude non-assessable recoupments from incidental costs.",
+      "boolean_inputs": [
+        "recouped",
+        "notAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recouped"
+          },
+          {
+            "var": "notAssessable"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-155",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "extractor_version": 5,
+      "excerpt_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (4)"
+    },
+    {
+      "id": "tax_shares_h2_bar_finance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Borrowing money or obtaining credit excludes H2.",
+      "boolean_inputs": [
+        "borrowing",
+        "obtainingCredit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "borrowing"
+          },
+          {
+            "var": "obtainingCredit"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-155",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "extractor_version": 5,
+      "excerpt_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5)"
+    },
+    {
+      "id": "tax_shares_h2_bar_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An act requiring the taxpayer to do something that is another CGT event is excluded.",
+      "boolean_inputs": [
+        "requiresOtherCGTEvent"
+      ],
+      "formula": {
+        "var": "requiresOtherCGTEvent"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-155",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "extractor_version": 5,
+      "excerpt_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5)"
+    },
+    {
+      "id": "tax_shares_h2_bar_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified company or unit trust issues and demerger ownership issues are excluded.",
+      "boolean_inputs": [
+        "companyEquityOrNonEquity",
+        "unitTrustUnits",
+        "demergerOwnership"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "companyEquityOrNonEquity"
+          },
+          {
+            "var": "unitTrustUnits"
+          },
+          {
+            "var": "demergerOwnership"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-155",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "extractor_version": 5,
+      "excerpt_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5)"
+    },
+    {
+      "id": "tax_shares_h2_bar_option",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified company and unit trust option grants are excluded.",
+      "boolean_inputs": [
+        "companyAcquire",
+        "companyDisposeShares",
+        "unitTrustAcquire"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "companyAcquire"
+          },
+          {
+            "var": "companyDisposeShares"
+          },
+          {
+            "var": "unitTrustAcquire"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-155",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "extractor_version": 5,
+      "excerpt_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2 / subsection (5)"
     }
   ]
 }

@@ -1,9 +1,17 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the lease CGT review
+**Prepared:** 17 December 2026, after the share and receipt CGT review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Share payments and special receipts
+
+The [model](../docs/SHARE_AND_RECEIPT_CGT.md) checks that G1 excludes the
+specified liquidator payment, G3 loss choices respect both general and ESS
+bars, and H2 excludes finance events. Six additional scenarios pass.
+The [draft comparisons](shares_receipts_bindings.json) record differences
+for G1, G3 and the G3 general bar. These are model discrepancies.
 
 ## Lease CGT events
 
@@ -42,7 +50,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate thirty
+The [automated interaction checks](rule_conflict_checks.json) enumerate thirty-six
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

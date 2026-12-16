@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:17:21.203185+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-155",
+  "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-155 Receipt for event relating to a CGT asset: CGT event H2",
+  "extractor_version": 5,
+  "provision_sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2128,
+    "sha256": "456c08d43406a34bcbf1d11749e99103dc0696a79c78b41b4c81e395fa803290"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Model only the H2 borrowing or obtaining credit exception. Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 2176.09,
+    "prompt_sha256": "657b167db5b607c04ec6614766ece8628e5a11be879a8b828c00e9b05955def6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1103,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 186,
+    "load_duration_ns": 127860238
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2129.3,
+        "prompt_sha256": "cb1d13ea1ae3cc144e537d944abbb4bf3c00b37eec7206f4a671905273d8a27d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 936,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 128811937
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2176.09,
+        "prompt_sha256": "657b167db5b607c04ec6614766ece8628e5a11be879a8b828c00e9b05955def6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1103,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 127860238
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "h2_borrowing_or_obtaining_credit_exception",
+    "meaning": "true means the act, transaction or event is the borrowing of money or the obtaining of credit from another entity",
+    "inputs": [
+      "act_transaction_event_is_borrowing",
+      "act_transaction_event_is_obtaining_credit"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "act_transaction_event_is_borrowing",
+          "value": true
+        },
+        {
+          "input": "act_transaction_event_is_obtaining_credit",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L14",
+    "limitations": [
+      "does not model the application of other CGT events",
+      "does not model the demerger group exceptions",
+      "does not model the unit trust exceptions",
+      "does not model the equity interests or non-equity shares exceptions"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "act_transaction_event_is_borrowing"
+      },
+      {
+        "var": "act_transaction_event_is_obtaining_credit"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1290,
+    "end": 1400,
+    "sha256": "489e59919fd2b12becc5f772cd89b70f9147214dddf9b495a9f9173b0366f6d2"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

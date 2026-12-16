@@ -1937,6 +1937,452 @@
       },
       "expect": "disjoint",
       "interpretation": "F3 expenditure is excluded when the lessor has chosen F2 for the lease."
+    },
+    {
+      "id": "g1-liquidator-raw",
+      "variables": [
+        "companyPayment",
+        "ownsShare",
+        "inRespectOfShare",
+        "eventA1",
+        "eventC2",
+        "nonDividend",
+        "notAssessable",
+        "liquidatorPayment",
+        "companyCeasesWithin18Months"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_shares_g1_event",
+          "inputs": {
+            "companyPayment": {
+              "var": "companyPayment"
+            },
+            "ownsShare": {
+              "var": "ownsShare"
+            },
+            "inRespectOfShare": {
+              "var": "inRespectOfShare"
+            },
+            "eventA1": {
+              "var": "eventA1"
+            },
+            "eventC2": {
+              "var": "eventC2"
+            },
+            "nonDividend": {
+              "var": "nonDividend"
+            },
+            "notAssessable": {
+              "var": "notAssessable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_shares_g1_liquidator",
+          "inputs": {
+            "liquidatorPayment": {
+              "var": "liquidatorPayment"
+            },
+            "companyCeasesWithin18Months": {
+              "var": "companyCeasesWithin18Months"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A raw G1 payment can be a disregarded liquidator payment."
+    },
+    {
+      "id": "g1-liquidator-effective",
+      "variables": [
+        "companyPayment",
+        "ownsShare",
+        "inRespectOfShare",
+        "eventA1",
+        "eventC2",
+        "nonDividend",
+        "notAssessable",
+        "liquidatorPayment",
+        "companyCeasesWithin18Months"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_shares_g1_event",
+              "inputs": {
+                "companyPayment": {
+                  "var": "companyPayment"
+                },
+                "ownsShare": {
+                  "var": "ownsShare"
+                },
+                "inRespectOfShare": {
+                  "var": "inRespectOfShare"
+                },
+                "eventA1": {
+                  "var": "eventA1"
+                },
+                "eventC2": {
+                  "var": "eventC2"
+                },
+                "nonDividend": {
+                  "var": "nonDividend"
+                },
+                "notAssessable": {
+                  "var": "notAssessable"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_shares_g1_liquidator",
+                "inputs": {
+                  "liquidatorPayment": {
+                    "var": "liquidatorPayment"
+                  },
+                  "companyCeasesWithin18Months": {
+                    "var": "companyCeasesWithin18Months"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_shares_g1_liquidator",
+          "inputs": {
+            "liquidatorPayment": {
+              "var": "liquidatorPayment"
+            },
+            "companyCeasesWithin18Months": {
+              "var": "companyCeasesWithin18Months"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The effective G1 route excludes the specified liquidator payment."
+    },
+    {
+      "id": "g3-general-choice-bar",
+      "variables": [
+        "ownsShares",
+        "ownsInstrument",
+        "companyRelated",
+        "written",
+        "liquidatorOrAdministrator",
+        "reasonableGrounds",
+        "shareNoFurtherDistribution",
+        "instrumentNegligible",
+        "acquiredBefore19850920",
+        "revenueAtDeclaration"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_shares_g3_declaration",
+              "inputs": {
+                "ownsShares": {
+                  "var": "ownsShares"
+                },
+                "ownsInstrument": {
+                  "var": "ownsInstrument"
+                },
+                "companyRelated": {
+                  "var": "companyRelated"
+                },
+                "written": {
+                  "var": "written"
+                },
+                "liquidatorOrAdministrator": {
+                  "var": "liquidatorOrAdministrator"
+                },
+                "reasonableGrounds": {
+                  "var": "reasonableGrounds"
+                },
+                "shareNoFurtherDistribution": {
+                  "var": "shareNoFurtherDistribution"
+                },
+                "instrumentNegligible": {
+                  "var": "instrumentNegligible"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_shares_g3_general_bar",
+                "inputs": {
+                  "acquiredBefore19850920": {
+                    "var": "acquiredBefore19850920"
+                  },
+                  "revenueAtDeclaration": {
+                    "var": "revenueAtDeclaration"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_shares_g3_general_bar",
+          "inputs": {
+            "acquiredBefore19850920": {
+              "var": "acquiredBefore19850920"
+            },
+            "revenueAtDeclaration": {
+              "var": "revenueAtDeclaration"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying declaration does not override the general bar on choosing a loss."
+    },
+    {
+      "id": "g3-ess-choice-bar",
+      "variables": [
+        "ownsShares",
+        "ownsInstrument",
+        "companyRelated",
+        "written",
+        "liquidatorOrAdministrator",
+        "reasonableGrounds",
+        "shareNoFurtherDistribution",
+        "instrumentNegligible",
+        "acquiredBefore19850920",
+        "revenueAtDeclaration",
+        "shareOrShareRight",
+        "acquiredUnderESS",
+        "included83A",
+        "forfeiture310Applies"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_shares_g3_declaration",
+              "inputs": {
+                "ownsShares": {
+                  "var": "ownsShares"
+                },
+                "ownsInstrument": {
+                  "var": "ownsInstrument"
+                },
+                "companyRelated": {
+                  "var": "companyRelated"
+                },
+                "written": {
+                  "var": "written"
+                },
+                "liquidatorOrAdministrator": {
+                  "var": "liquidatorOrAdministrator"
+                },
+                "reasonableGrounds": {
+                  "var": "reasonableGrounds"
+                },
+                "shareNoFurtherDistribution": {
+                  "var": "shareNoFurtherDistribution"
+                },
+                "instrumentNegligible": {
+                  "var": "instrumentNegligible"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_shares_g3_general_bar",
+                "inputs": {
+                  "acquiredBefore19850920": {
+                    "var": "acquiredBefore19850920"
+                  },
+                  "revenueAtDeclaration": {
+                    "var": "revenueAtDeclaration"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_shares_g3_ess_bar",
+                "inputs": {
+                  "shareOrShareRight": {
+                    "var": "shareOrShareRight"
+                  },
+                  "acquiredUnderESS": {
+                    "var": "acquiredUnderESS"
+                  },
+                  "included83A": {
+                    "var": "included83A"
+                  },
+                  "forfeiture310Applies": {
+                    "var": "forfeiture310Applies"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_shares_g3_ess_bar",
+          "inputs": {
+            "shareOrShareRight": {
+              "var": "shareOrShareRight"
+            },
+            "acquiredUnderESS": {
+              "var": "acquiredUnderESS"
+            },
+            "included83A": {
+              "var": "included83A"
+            },
+            "forfeiture310Applies": {
+              "var": "forfeiture310Applies"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The ESS forfeiture bar prevents the choice even with a qualifying declaration."
+    },
+    {
+      "id": "h2-finance-raw",
+      "variables": [
+        "eventRelated",
+        "ownedAsset",
+        "costAdjusted",
+        "reducedCostAdjusted",
+        "borrowing",
+        "obtainingCredit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_shares_h2_scope",
+          "inputs": {
+            "eventRelated": {
+              "var": "eventRelated"
+            },
+            "ownedAsset": {
+              "var": "ownedAsset"
+            },
+            "costAdjusted": {
+              "var": "costAdjusted"
+            },
+            "reducedCostAdjusted": {
+              "var": "reducedCostAdjusted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_shares_h2_bar_finance",
+          "inputs": {
+            "borrowing": {
+              "var": "borrowing"
+            },
+            "obtainingCredit": {
+              "var": "obtainingCredit"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An act related to an owned asset can also be borrowing or credit."
+    },
+    {
+      "id": "h2-finance-effective",
+      "variables": [
+        "eventRelated",
+        "ownedAsset",
+        "costAdjusted",
+        "reducedCostAdjusted",
+        "borrowing",
+        "obtainingCredit",
+        "requiresOtherCGTEvent"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_shares_h2_scope",
+              "inputs": {
+                "eventRelated": {
+                  "var": "eventRelated"
+                },
+                "ownedAsset": {
+                  "var": "ownedAsset"
+                },
+                "costAdjusted": {
+                  "var": "costAdjusted"
+                },
+                "reducedCostAdjusted": {
+                  "var": "reducedCostAdjusted"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_shares_h2_bar_finance",
+                "inputs": {
+                  "borrowing": {
+                    "var": "borrowing"
+                  },
+                  "obtainingCredit": {
+                    "var": "obtainingCredit"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_shares_h2_bar_other",
+                "inputs": {
+                  "requiresOtherCGTEvent": {
+                    "var": "requiresOtherCGTEvent"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_shares_h2_bar_finance",
+          "inputs": {
+            "borrowing": {
+              "var": "borrowing"
+            },
+            "obtainingCredit": {
+              "var": "obtainingCredit"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The effective H2 route excludes borrowing and credit."
     }
   ]
 }

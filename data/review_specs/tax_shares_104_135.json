@@ -1,0 +1,204 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-135",
+  "provision_key": "v3:344e33410882ad2c7f1dd43a7d5665de2a9e9f4b4eb365e9e87c9ea583bb6433",
+  "provision_sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-135": {
+      "start": 0,
+      "end": 2577,
+      "sha256": "c037083b1113725c442e072f05e32ad0b732435c6b14f6a3160abc2d7203a418"
+    },
+    "104-135(1)": {
+      "start": 51,
+      "end": 545,
+      "sha256": "e451b9a346b9112daab7c29a63b2c5c3f877b74e37af7d8257610527f907cd04"
+    },
+    "104-135(1A)": {
+      "start": 545,
+      "end": 1015,
+      "sha256": "ea8fe1d952c4f0627cb2e43a888bffe3aa9d5d2e1f0aecd590b91f4130cefa51"
+    },
+    "104-135(1B)": {
+      "start": 1015,
+      "end": 1118,
+      "sha256": "44a0452bb72480162ad11c4a20968af28680dc8f141634a870a9108c6ecd9bf0"
+    },
+    "104-135(2)": {
+      "start": 1118,
+      "end": 1183,
+      "sha256": "40691e1d2f007fff286b61b82a524f33dfe9b47cf2bb3ea752c4bdf872f0b871"
+    },
+    "104-135(3)": {
+      "start": 1183,
+      "end": 1661,
+      "sha256": "1519729c7dfe35d239a4127291bfdfe88ec5714983b98ed6cd3c2e5c8f72288c"
+    },
+    "104-135(4)": {
+      "start": 1661,
+      "end": 2042,
+      "sha256": "d5bfade6a8c25e589063e1cffa62ab3280c4d1a00de96feac5c56e32c2bc653b"
+    },
+    "104-135(5)": {
+      "start": 2042,
+      "end": 2167,
+      "sha256": "c25f44784d1ce00951103e50a3ecc86750c65665e933f449bfa15fd9693ad5d6"
+    },
+    "104-135(6)": {
+      "start": 2167,
+      "end": 2412,
+      "sha256": "1260ce814abf02e876877aea73f4329ecf3081736332530ea32bfd5e75524616"
+    },
+    "104-135(7)": {
+      "start": 2412,
+      "end": 2577,
+      "sha256": "2cca34b683448486a36899ba3e56416fb775470f85aa9563a788f79c23ae4f1f"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_shares_g1_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "companyPayment",
+        "ownsShare",
+        "inRespectOfShare",
+        "eventA1",
+        "eventC2",
+        "nonDividend",
+        "notAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyPayment"
+          },
+          {
+            "var": "ownsShare"
+          },
+          {
+            "var": "inRespectOfShare"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "eventA1"
+                },
+                {
+                  "var": "eventC2"
+                }
+              ]
+            }
+          },
+          {
+            "var": "nonDividend"
+          },
+          {
+            "var": "notAssessable"
+          }
+        ]
+      },
+      "review_note": "Company payment in respect of an owned share, with a non-dividend part and no assessable inclusion, excluding A1 and C2.",
+      "passage_ids": [
+        "104-135(1)"
+      ]
+    },
+    {
+      "id": "tax_shares_g1_exclude_part",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "nane",
+        "repaid",
+        "compensationRepayment",
+        "exempt152125"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "nane"
+          },
+          {
+            "var": "repaid"
+          },
+          {
+            "var": "compensationRepayment"
+          },
+          {
+            "var": "exempt152125"
+          }
+        ]
+      },
+      "review_note": "Exclude the specified non-assessable, repaid, repayment-compensation and exempt amounts from the non-assessable part.",
+      "passage_ids": [
+        "104-135(1A)"
+      ]
+    },
+    {
+      "id": "tax_shares_g1_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "acquiredBefore19850920"
+      ],
+      "formula": {
+        "var": "acquiredBefore19850920"
+      },
+      "review_note": "A gain on a share acquired before 20 September 1985 is disregarded.",
+      "passage_ids": [
+        "104-135(5)"
+      ]
+    },
+    {
+      "id": "tax_shares_g1_liquidator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "liquidatorPayment",
+        "companyCeasesWithin18Months"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liquidatorPayment"
+          },
+          {
+            "var": "companyCeasesWithin18Months"
+          }
+        ]
+      },
+      "review_note": "Disregard a liquidator payment if the company ceases to exist within 18 months.",
+      "passage_ids": [
+        "104-135(6)"
+      ]
+    },
+    {
+      "id": "tax_shares_g1_psi",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "personalServicesIncome",
+        "includedUnder8615"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personalServicesIncome"
+          },
+          {
+            "var": "includedUnder8615"
+          }
+        ]
+      },
+      "review_note": "Disregard personal services income included under section 86-15.",
+      "passage_ids": [
+        "104-135(7)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "updated_at_utc": "2026-12-16T14:16:01.339546+00:00",
+  "jobs_sha256": "4fb4ccd1f05655dc7acd12c2a5604ff8ac39678eabd69aa35431cb1b6c5732a1",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "g1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9de65cf28f68aaa86bcab7a40b7d770803b475b4f12429ad7368fed19ecbfba4"
+    },
+    {
+      "name": "g3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "92c967d28c76eb812eaf2876392fcaf090985f9c3f5ba7b164e3ca0b246fd7dd"
+    },
+    {
+      "name": "g3-bar",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ca6d013f3e3ad563a9b215f6332e9c42d880093465afe9e8bc725e3682be80fb"
+    },
+    {
+      "name": "h1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "529e55368a6d75a7d7e77fc0c18afec053c2d1ccdf3c26d06069ec60f4aa5424"
+    },
+    {
+      "name": "h2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: candidate fields do not match the schema\n",
+      "failure_report": "reports/candidates/shares_receipts/h2.failure.json",
+      "failure_report_sha256": "92883c1451c38827fe6b5ddd7a0ef2e3b65b1c21c0aa0f018da1f83444121bf0"
+    },
+    {
+      "name": "h2-finance",
+      "status": "failed",
+      "error": "draft generation failed: n-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 303, in main\n    start, end = source_focused_span(text, args.focus, source, provision, payload)\n                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 107, in source_focused_span\n    return focused_span(text, focus)\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 74, in focused_span\n    raise ValueError(f\"subsection {focus} is not unique\")\nValueError: subsection 5(a) is not unique\n"
+    }
+  ]
+}

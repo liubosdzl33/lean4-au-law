@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [share and receipt increment](SHARE_AND_RECEIPT_CGT.md) adds 17 rules across sections 104-135, 104-145, 104-150 and 104-155. The ledger has 2,294 rules and the pinned-source audit matches 589 headings, with 21,012 unmatched.
+
 The [lease CGT increment](LEASE_CGT_EVENTS.md) adds 12 rules across sections 104-110 to 104-130. The ledger has 2,277 rules and the pinned-source audit matches 585 headings, with 21,016 unmatched.
 
 The [AMIT cost-base increment](AMIT_COST_BASE.md) adds 17 rules across sections 104-107A to 104-107H. The ledger has 2,265 rules and the pinned-source audit matches 580 headings, with 21,021 unmatched.

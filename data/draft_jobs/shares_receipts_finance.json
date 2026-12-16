@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "h2-finance-final",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:337e4b550e4c4c54b581107566f33d8b374172efff6803ab6ab8da233b21e883",
+      "focus": "",
+      "task": "Model only the H2 borrowing or obtaining credit exception. Use short identifiers."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:15:03.676834+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-145",
+  "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ G — Shares / section 104-145 Liquidator or administrator declares shares or financial instruments worthless: CGT event G3",
+  "extractor_version": 5,
+  "provision_sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500",
+  "focus": "1",
+  "focus_span": {
+    "start": 103,
+    "end": 760,
+    "sha256": "e67918ac3140b6b36fbe1996fa0e6d6e60e025adcd16349d874990d8213e2d02"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event G3 happen under subsection 104-145(1)? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 4364.7,
+    "prompt_sha256": "657b12c22b47cec1b3d41e2178fc4851122227173af8bc25d9c4ab7231798014",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 472,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 335,
+    "load_duration_ns": 127746834
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4364.7,
+        "prompt_sha256": "657b12c22b47cec1b3d41e2178fc4851122227173af8bc25d9c4ab7231798014",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 472,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 335,
+        "load_duration_ns": 127746834
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_g3",
+    "meaning": "true means the conditions for CGT event G3 are met under subsection 104-145(1)",
+    "inputs": [
+      "owns_shares_company",
+      "owns_financial_instruments",
+      "liquidator_administrator_declares",
+      "reasonable_grounds_belief",
+      "no_likelihood_distribution",
+      "no_value_or_negligible_value"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "owns_shares_company",
+          "value": true
+        },
+        {
+          "input": "liquidator_administrator_declares",
+          "value": true
+        },
+        {
+          "input": "reasonable_grounds_belief",
+          "value": true
+        },
+        {
+          "input": "no_likelihood_distribution",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "owns_financial_instruments",
+          "value": true
+        },
+        {
+          "input": "liquidator_administrator_declares",
+          "value": true
+        },
+        {
+          "input": "reasonable_grounds_belief",
+          "value": true
+        },
+        {
+          "input": "no_value_or_negligible_value",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'shares' or 'financial instruments'",
+      "does not model the definition of 'liquidator or administrator'",
+      "does not model the definition of 'reasonable grounds to believe'",
+      "does not model the definition of 'distribution'",
+      "does not model the definition of 'value' or 'negligible value'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "owns_shares_company"
+          },
+          {
+            "var": "liquidator_administrator_declares"
+          },
+          {
+            "var": "reasonable_grounds_belief"
+          },
+          {
+            "var": "no_likelihood_distribution"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "owns_financial_instruments"
+          },
+          {
+            "var": "liquidator_administrator_declares"
+          },
+          {
+            "var": "reasonable_grounds_belief"
+          },
+          {
+            "var": "no_value_or_negligible_value"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 103,
+    "end": 421,
+    "sha256": "ad753bcc95f997aab759acd6c2bbe621146d39516472a00e95570cde15d1d6be"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

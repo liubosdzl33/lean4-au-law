@@ -1,0 +1,176 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-145",
+  "provision_key": "v3:0d6eaf7cc5169642374a66469cb301e2b244ac2ed6380f69cb68e4173ddd96a4",
+  "provision_sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-145": {
+      "start": 0,
+      "end": 2447,
+      "sha256": "4551e9de47d467d2efcb59e92d54054102e0f193c7e1ca61e06087e0026db500"
+    },
+    "104-145(1)": {
+      "start": 103,
+      "end": 760,
+      "sha256": "e67918ac3140b6b36fbe1996fa0e6d6e60e025adcd16349d874990d8213e2d02"
+    },
+    "104-145(2)": {
+      "start": 760,
+      "end": 820,
+      "sha256": "70bfa83666b8d6a4e4183a5166a7b8fe9d0662cf7372b0e75bd2d3a4432d790b"
+    },
+    "104-145(3)": {
+      "start": 820,
+      "end": 1252,
+      "sha256": "363ab03e4cf40a9a0fbe249e43def2961809a4ae0554b6665555b6e7e9226329"
+    },
+    "104-145(4)": {
+      "start": 1252,
+      "end": 1406,
+      "sha256": "a4ae29f026b1feed17d7c7bb9e66576f711b5a24364e887df993337b97a3b33f"
+    },
+    "104-145(5)": {
+      "start": 1406,
+      "end": 1739,
+      "sha256": "9cd4f50e7553c16d6e229e5f9e47c930b89ab5d5b5c0914c1c06cf4ce9e73e4e"
+    },
+    "104-145(6)": {
+      "start": 1739,
+      "end": 1979,
+      "sha256": "09fc7a5da06472b91fdc7da614ae5b029f3ceb990aa2db5f0af39536ec6fa6c4"
+    },
+    "104-145(7)": {
+      "start": 1979,
+      "end": 2447,
+      "sha256": "00f3157c4466182ba788f96dc03e9f88d6ff474af4a32585c3b1717002451a0d"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_shares_g3_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ownsShares",
+        "ownsInstrument",
+        "companyRelated",
+        "written",
+        "liquidatorOrAdministrator",
+        "reasonableGrounds",
+        "shareNoFurtherDistribution",
+        "instrumentNegligible"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "ownsShares"
+              },
+              {
+                "var": "ownsInstrument"
+              }
+            ]
+          },
+          {
+            "var": "companyRelated"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "liquidatorOrAdministrator"
+          },
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "ownsShares"
+                  },
+                  {
+                    "var": "shareNoFurtherDistribution"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "ownsInstrument"
+                  },
+                  {
+                    "var": "instrumentNegligible"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A written declaration by the company liquidator or administrator on reasonable grounds must state the relevant share distribution or instrument value conclusion.",
+      "passage_ids": [
+        "104-145(1)"
+      ]
+    },
+    {
+      "id": "tax_shares_g3_general_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "acquiredBefore19850920",
+        "revenueAtDeclaration"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquiredBefore19850920"
+          },
+          {
+            "var": "revenueAtDeclaration"
+          }
+        ]
+      },
+      "review_note": "A pre-1985 acquisition or revenue asset at declaration prevents the loss choice.",
+      "passage_ids": [
+        "104-145(6)"
+      ]
+    },
+    {
+      "id": "tax_shares_g3_ess_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "shareOrShareRight",
+        "acquiredUnderESS",
+        "included83A",
+        "forfeiture310Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareOrShareRight"
+          },
+          {
+            "var": "acquiredUnderESS"
+          },
+          {
+            "var": "included83A"
+          },
+          {
+            "var": "forfeiture310Applies"
+          }
+        ]
+      },
+      "review_note": "The ESS forfeiture provision prevents the loss choice for the specified share or right.",
+      "passage_ids": [
+        "104-145(7)"
+      ]
+    }
+  ]
+}

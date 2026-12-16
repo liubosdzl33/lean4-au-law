@@ -1,0 +1,121 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-150",
+  "provision_key": "v3:0187c537d275d1e6e15382eace340685f8d8c336c4386ceb5ac5e3661df5eec6",
+  "provision_sha256": "a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-150": {
+      "start": 0,
+      "end": 1384,
+      "sha256": "a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4"
+    },
+    "104-150(1)": {
+      "start": 46,
+      "end": 436,
+      "sha256": "203652c8e01f539e97b33d221bce4b96bd1758e26da3606da003b80b84384ec0"
+    },
+    "104-150(1A)": {
+      "start": 436,
+      "end": 702,
+      "sha256": "ba85e395f4d044077754d5424ca85aaa05de4c501a34ab2dbcaa8d9ba197ed42"
+    },
+    "104-150(1B)": {
+      "start": 702,
+      "end": 791,
+      "sha256": "e974fd1e0e29a53c280cee3ecbef36622c7a64aff102129e89e232ca640dc953"
+    },
+    "104-150(2)": {
+      "start": 791,
+      "end": 851,
+      "sha256": "dbe4693cbf5a207e1fdee708c07f5b4ea03e7c97a4c33e2aa07aa555fa2789e6"
+    },
+    "104-150(3)": {
+      "start": 851,
+      "end": 1044,
+      "sha256": "4e8072c3fdba0b7c2068e0c3e8e68189f7e7b7c7ecfc11041b856f75701c9117"
+    },
+    "104-150(4)": {
+      "start": 1044,
+      "end": 1384,
+      "sha256": "b4ee5d3700a2497eb7a4ba264d12f8b8a2fbeef9a80b35971b3d76555d4747de"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_shares_h1_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "depositPaid",
+        "forfeited",
+        "transactionDoesNotProceed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "depositPaid"
+          },
+          {
+            "var": "forfeited"
+          },
+          {
+            "var": "transactionDoesNotProceed"
+          }
+        ]
+      },
+      "review_note": "A deposit paid to the person is forfeited because the prospective transaction does not proceed.",
+      "passage_ids": [
+        "104-150(1)"
+      ]
+    },
+    {
+      "id": "tax_shares_h1_reduce",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "repaid",
+        "compensationRepayment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "repaid"
+          },
+          {
+            "var": "compensationRepayment"
+          }
+        ]
+      },
+      "review_note": "Reduce the deposit for repayments or compensation reasonably regarded as repayment, subject to subsection 1B.",
+      "passage_ids": [
+        "104-150(1A)"
+      ]
+    },
+    {
+      "id": "tax_shares_h1_exclude_cost",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "recouped",
+        "notAssessable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recouped"
+          },
+          {
+            "var": "notAssessable"
+          }
+        ]
+      },
+      "review_note": "Exclude a non-assessable recoupment from transaction expenditure.",
+      "passage_ids": [
+        "104-150(4)"
+      ]
+    }
+  ]
+}

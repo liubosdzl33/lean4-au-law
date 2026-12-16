@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:15:17.126278+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-150",
+  "provision_key": "v3:0187c537d275d1e6e15382eace340685f8d8c336c4386ceb5ac5e3661df5eec6",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ H — Special capital receipts / section 104-150 Forfeiture of deposit: CGT event H1",
+  "extractor_version": 5,
+  "provision_sha256": "a1094103cd7370a05823e4c8bc8e0ed8af06481b68083076894a168c28bb24c4",
+  "focus": "1",
+  "focus_span": {
+    "start": 46,
+    "end": 1384,
+    "sha256": "6a03985d2bd92d37ba4ddac061c84c1887ea123004630971c05c5adfa29d7691"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event H1 happen under subsection 104-150(1)? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 1961.46,
+    "prompt_sha256": "d24838d23398ddbce9c814ef4c3cdf1971ead3d0824b2210592b23fcbb175e16",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 691,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 173,
+    "load_duration_ns": 131505216
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1961.46,
+        "prompt_sha256": "d24838d23398ddbce9c814ef4c3cdf1971ead3d0824b2210592b23fcbb175e16",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 691,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 131505216
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_h1_happens",
+    "meaning": "true means the deposit is forfeited because a prospective sale or other transaction does not proceed",
+    "inputs": [
+      "deposit_forfeited",
+      "prospective_transaction_failed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "deposit_forfeited",
+          "value": true
+        },
+        {
+          "input": "prospective_transaction_failed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the reduction of deposit by repayment or compensation",
+      "does not model the timing of the event",
+      "does not model capital gain or loss calculation",
+      "does not model the inclusion of property in payment or expenditure"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "deposit_forfeited"
+      },
+      {
+        "var": "prospective_transaction_failed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 46,
+    "end": 174,
+    "sha256": "bc34c9f73be9599e5829a591bc753c04993b233e99969468e73fab1d8d87a73a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

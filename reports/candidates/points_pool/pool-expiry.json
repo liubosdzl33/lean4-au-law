@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:21:01.251898+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "95",
+  "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool",
+  "extractor_version": 5,
+  "provision_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+  "focus": "4",
+  "focus_span": {
+    "start": 1570,
+    "end": 1749,
+    "sha256": "5fc29994963a222c4f90fbe2fc5e54590edd7ac11442e855d3d6eeb059782b34"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What is the consequence of expiry? Name the rule pool-expiry.",
+  "usage": {
+    "elapsed_ms": 1409.73,
+    "prompt_sha256": "15ff15af106af2b74a2ccb33dd73196c4f983554852d5af9b4ef0c7f6eb69bd3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 329,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 130,
+    "load_duration_ns": 129335432
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1409.73,
+        "prompt_sha256": "15ff15af106af2b74a2ccb33dd73196c4f983554852d5af9b4ef0c7f6eb69bd3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 329,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 130,
+        "load_duration_ns": 129335432
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "pool_expiry",
+    "meaning": "true means the applicant is taken not to have received the qualifying score",
+    "inputs": [
+      "application_removed_from_pool"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_removed_from_pool",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the conditions under which an application is removed from the pool",
+      "does not model the effect of section 95A",
+      "does not model the qualifying score mechanism"
+    ]
+  },
+  "formula": {
+    "var": "application_removed_from_pool"
+  },
+  "evidence_span": {
+    "start": 1570,
+    "end": 1711,
+    "sha256": "4b4ede4db02160efa9599c8c23372fbff96c91a05b660016886e0325489c9a72"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

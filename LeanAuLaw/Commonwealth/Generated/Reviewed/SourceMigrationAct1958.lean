@@ -2492,6 +2492,462 @@ theorem migration_limit_no_failure_depends_on_determinationApplies :
 theorem migration_limit_no_failure_rejecting_assignment :
     migration_limit_no_failure false false = false := rfl
 
+/- Reviewed on 2026-12-17. The later application being dealt with first does not itself establish unreasonable delay.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 90 Order of dealing with limited visas.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: a28f31d55d565311d4fae16f0e4d3ed1f46348e6eaba9baad9f158b9d175b49b. -/
+def migration_order_no_delay_inference (earlierUndisposed laterSameClassDisposed determinationApplies : Bool) : Bool :=
+  (earlierUndisposed && laterSameClassDisposed && determinationApplies)
+theorem migration_order_no_delay_inference_satisfying_assignment :
+    migration_order_no_delay_inference true true true = true := rfl
+theorem migration_order_no_delay_inference_depends_on_earlierUndisposed :
+    (migration_order_no_delay_inference false true true = false) ∧
+      migration_order_no_delay_inference true true true = true := by constructor <;> rfl
+theorem migration_order_no_delay_inference_depends_on_laterSameClassDisposed :
+    (migration_order_no_delay_inference true false true = false) ∧
+      migration_order_no_delay_inference true true true = true := by constructor <;> rfl
+theorem migration_order_no_delay_inference_depends_on_determinationApplies :
+    (migration_order_no_delay_inference true true false = false) ∧
+      migration_order_no_delay_inference true true true = true := by constructor <;> rfl
+theorem migration_order_no_delay_inference_rejecting_assignment :
+    migration_order_no_delay_inference false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may choose the order of consideration and disposal, subject to section 86 for disposal.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 91 Order of dealing with visas.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 22986dfd0ce6b4ccab757879aa1e552ebbe24ff65dbc2bf4cf07741cbefbfb34. -/
+def migration_order_discretion (determinationAppliesOrApplied : Bool) : Bool :=
+  determinationAppliesOrApplied
+theorem migration_order_discretion_satisfying_assignment :
+    migration_order_discretion true = true := rfl
+theorem migration_order_discretion_depends_on_determinationAppliesOrApplied :
+    (migration_order_discretion false = false) ∧
+      migration_order_discretion true = true := by constructor <;> rfl
+theorem migration_order_discretion_rejecting_assignment :
+    migration_order_discretion false = false := rfl
+
+/- Reviewed on 2026-12-17. The points subdivision operates where receipt of the qualifying score is a prescribed criterion for the visa class.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 92 Operation of Subdivision.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e01fd0b2b70c12b0e8b747bb22bbf2fea8a8890b4de0e856a598b59483360eeb. -/
+def migration_points_subdivision (qualifyingScorePrescribedCriterion : Bool) : Bool :=
+  qualifyingScorePrescribedCriterion
+theorem migration_points_subdivision_satisfying_assignment :
+    migration_points_subdivision true = true := rfl
+theorem migration_points_subdivision_depends_on_qualifyingScorePrescribedCriterion :
+    (migration_points_subdivision false = false) ∧
+      migration_points_subdivision true = true := by constructor <;> rfl
+theorem migration_points_subdivision_rejecting_assignment :
+    migration_points_subdivision false = false := rfl
+
+/- Reviewed on 2026-12-17. Award the prescribed points for each satisfied prescribed qualification.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 93 Determination of applicant’s score / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 532b0356086dd435db926e3f74b243a8200355c2cd9515cc842627a3142c6b87. -/
+def migration_score_points (qualificationPrescribed qualificationSatisfied : Bool) : Bool :=
+  (qualificationPrescribed && qualificationSatisfied)
+theorem migration_score_points_satisfying_assignment :
+    migration_score_points true true = true := rfl
+theorem migration_score_points_depends_on_qualificationPrescribed :
+    (migration_score_points false true = false) ∧
+      migration_score_points true true = true := by constructor <;> rfl
+theorem migration_score_points_depends_on_qualificationSatisfied :
+    (migration_score_points true false = false) ∧
+      migration_score_points true true = true := by constructor <;> rfl
+theorem migration_score_points_rejecting_assignment :
+    migration_score_points false false = false := rfl
+
+/- Reviewed on 2026-12-17. Prescribed refers to regulations in force when the assessment is made.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 93 Determination of applicant’s score / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 532b0356086dd435db926e3f74b243a8200355c2cd9515cc842627a3142c6b87. -/
+def migration_score_regulation_time (regulationInForceAtAssessment : Bool) : Bool :=
+  regulationInForceAtAssessment
+theorem migration_score_regulation_time_satisfying_assignment :
+    migration_score_regulation_time true = true := rfl
+theorem migration_score_regulation_time_depends_on_regulationInForceAtAssessment :
+    (migration_score_regulation_time false = false) ∧
+      migration_score_regulation_time true = true := by constructor <;> rfl
+theorem migration_score_regulation_time_rejecting_assignment :
+    migration_score_regulation_time false = false := rfl
+
+/- Reviewed on 2026-12-17. A score at least the applicable pass mark at assessment is qualifying.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e. -/
+def migration_initial_pass (scoreAtLeastPass : Bool) : Bool :=
+  scoreAtLeastPass
+theorem migration_initial_pass_satisfying_assignment :
+    migration_initial_pass true = true := rfl
+theorem migration_initial_pass_depends_on_scoreAtLeastPass :
+    (migration_initial_pass false = false) ∧
+      migration_initial_pass true = true := by constructor <;> rfl
+theorem migration_initial_pass_rejecting_assignment :
+    migration_initial_pass false = false := rfl
+
+/- Reviewed on 2026-12-17. A score below the applicable pool mark at assessment is nonqualifying.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e. -/
+def migration_initial_fail (scoreBelowPool : Bool) : Bool :=
+  scoreBelowPool
+theorem migration_initial_fail_satisfying_assignment :
+    migration_initial_fail true = true := rfl
+theorem migration_initial_fail_depends_on_scoreBelowPool :
+    (migration_initial_fail false = false) ∧
+      migration_initial_fail true = true := by constructor <;> rfl
+theorem migration_initial_fail_rejecting_assignment :
+    migration_initial_fail false = false := rfl
+
+/- Reviewed on 2026-12-17. The middle band requires the application to be set aside unless withdrawn.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e. -/
+def migration_initial_pool (scoreAtLeastPool scoreBelowPass : Bool) : Bool :=
+  (scoreAtLeastPool && scoreBelowPass)
+theorem migration_initial_pool_satisfying_assignment :
+    migration_initial_pool true true = true := rfl
+theorem migration_initial_pool_depends_on_scoreAtLeastPool :
+    (migration_initial_pool false true = false) ∧
+      migration_initial_pool true true = true := by constructor <;> rfl
+theorem migration_initial_pool_depends_on_scoreBelowPass :
+    (migration_initial_pool true false = false) ∧
+      migration_initial_pool true true = true := by constructor <;> rfl
+theorem migration_initial_pool_rejecting_assignment :
+    migration_initial_pool false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must set the application aside and deal with it under section 95 unless withdrawn.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e. -/
+def migration_initial_pool_duty (scoreAtLeastPool scoreBelowPass withdrawn : Bool) : Bool :=
+  (scoreAtLeastPool && scoreBelowPass && (!withdrawn))
+theorem migration_initial_pool_duty_satisfying_assignment :
+    migration_initial_pool_duty true true false = true := rfl
+theorem migration_initial_pool_duty_depends_on_scoreAtLeastPool :
+    (migration_initial_pool_duty false true false = false) ∧
+      migration_initial_pool_duty true true false = true := by constructor <;> rfl
+theorem migration_initial_pool_duty_depends_on_scoreBelowPass :
+    (migration_initial_pool_duty true false false = false) ∧
+      migration_initial_pool_duty true true false = true := by constructor <;> rfl
+theorem migration_initial_pool_duty_depends_on_withdrawn :
+    (migration_initial_pool_duty true true false = true) ∧
+      migration_initial_pool_duty true true true = false := by constructor <;> rfl
+theorem migration_initial_pool_duty_rejecting_assignment :
+    migration_initial_pool_duty false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Setting aside in accordance with this section does not constitute failure to decide.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e. -/
+def migration_initial_no_failure (setAsideUnderSection : Bool) : Bool :=
+  setAsideUnderSection
+theorem migration_initial_no_failure_satisfying_assignment :
+    migration_initial_no_failure true = true := rfl
+theorem migration_initial_no_failure_depends_on_setAsideUnderSection :
+    (migration_initial_no_failure false = false) ∧
+      migration_initial_no_failure true = true := by constructor <;> rfl
+theorem migration_initial_no_failure_rejecting_assignment :
+    migration_initial_no_failure false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 95 applies to an application put into a pool.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf. -/
+def migration_pool_applies (putIntoPool : Bool) : Bool :=
+  putIntoPool
+theorem migration_pool_applies_satisfying_assignment :
+    migration_pool_applies true = true := rfl
+theorem migration_pool_applies_depends_on_putIntoPool :
+    (migration_pool_applies false = false) ∧
+      migration_pool_applies true = true := by constructor <;> rfl
+theorem migration_pool_applies_rejecting_assignment :
+    migration_pool_applies false = false := rfl
+
+/- Reviewed on 2026-12-17. A timely notice varying a relevant mark triggers comparison without reassessment.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf. -/
+def migration_pool_compare (withinApplicablePeriod noticeUnder96 applicableMarkVaried : Bool) : Bool :=
+  (withinApplicablePeriod && noticeUnder96 && applicableMarkVaried)
+theorem migration_pool_compare_satisfying_assignment :
+    migration_pool_compare true true true = true := rfl
+theorem migration_pool_compare_depends_on_withinApplicablePeriod :
+    (migration_pool_compare false true true = false) ∧
+      migration_pool_compare true true true = true := by constructor <;> rfl
+theorem migration_pool_compare_depends_on_noticeUnder96 :
+    (migration_pool_compare true false true = false) ∧
+      migration_pool_compare true true true = true := by constructor <;> rfl
+theorem migration_pool_compare_depends_on_applicableMarkVaried :
+    (migration_pool_compare true true false = false) ∧
+      migration_pool_compare true true true = true := by constructor <;> rfl
+theorem migration_pool_compare_rejecting_assignment :
+    migration_pool_compare false false false = false := rfl
+
+/- Reviewed on 2026-12-17. On the specified comparison, a score at least the pass mark qualifies.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf. -/
+def migration_pool_pass (comparisonRequired scoreAtLeastPass : Bool) : Bool :=
+  (comparisonRequired && scoreAtLeastPass)
+theorem migration_pool_pass_satisfying_assignment :
+    migration_pool_pass true true = true := rfl
+theorem migration_pool_pass_depends_on_comparisonRequired :
+    (migration_pool_pass false true = false) ∧
+      migration_pool_pass true true = true := by constructor <;> rfl
+theorem migration_pool_pass_depends_on_scoreAtLeastPass :
+    (migration_pool_pass true false = false) ∧
+      migration_pool_pass true true = true := by constructor <;> rfl
+theorem migration_pool_pass_rejecting_assignment :
+    migration_pool_pass false false = false := rfl
+
+/- Reviewed on 2026-12-17. On the specified comparison, a score below the pool mark fails.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf. -/
+def migration_pool_fail (comparisonRequired scoreBelowPool : Bool) : Bool :=
+  (comparisonRequired && scoreBelowPool)
+theorem migration_pool_fail_satisfying_assignment :
+    migration_pool_fail true true = true := rfl
+theorem migration_pool_fail_depends_on_comparisonRequired :
+    (migration_pool_fail false true = false) ∧
+      migration_pool_fail true true = true := by constructor <;> rfl
+theorem migration_pool_fail_depends_on_scoreBelowPool :
+    (migration_pool_fail true false = false) ∧
+      migration_pool_fail true true = true := by constructor <;> rfl
+theorem migration_pool_fail_rejecting_assignment :
+    migration_pool_fail false false = false := rfl
+
+/- Reviewed on 2026-12-17. A middle-band score remains pooled until removal.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf. -/
+def migration_pool_remain (comparisonRequired scoreAtLeastPool scoreBelowPass : Bool) : Bool :=
+  (comparisonRequired && scoreAtLeastPool && scoreBelowPass)
+theorem migration_pool_remain_satisfying_assignment :
+    migration_pool_remain true true true = true := rfl
+theorem migration_pool_remain_depends_on_comparisonRequired :
+    (migration_pool_remain false true true = false) ∧
+      migration_pool_remain true true true = true := by constructor <;> rfl
+theorem migration_pool_remain_depends_on_scoreAtLeastPool :
+    (migration_pool_remain true false true = false) ∧
+      migration_pool_remain true true true = true := by constructor <;> rfl
+theorem migration_pool_remain_depends_on_scoreBelowPass :
+    (migration_pool_remain true true false = false) ∧
+      migration_pool_remain true true true = true := by constructor <;> rfl
+theorem migration_pool_remain_rejecting_assignment :
+    migration_pool_remain false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Removal occurs at the earliest applicable endpoint or qualifying or nonqualifying event.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf. -/
+def migration_pool_remove (periodEnded qualifyingUnderTwo nonqualifyingUnderTwo : Bool) : Bool :=
+  (periodEnded || qualifyingUnderTwo || nonqualifyingUnderTwo)
+theorem migration_pool_remove_satisfying_assignment :
+    migration_pool_remove false false true = true := rfl
+theorem migration_pool_remove_depends_on_periodEnded :
+    (migration_pool_remove false false false = false) ∧
+      migration_pool_remove true false false = true := by constructor <;> rfl
+theorem migration_pool_remove_depends_on_qualifyingUnderTwo :
+    (migration_pool_remove false false false = false) ∧
+      migration_pool_remove false true false = true := by constructor <;> rfl
+theorem migration_pool_remove_depends_on_nonqualifyingUnderTwo :
+    (migration_pool_remove false false false = false) ∧
+      migration_pool_remove false false true = true := by constructor <;> rfl
+theorem migration_pool_remove_rejecting_assignment :
+    migration_pool_remove false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Removal because the period ended is treated as failure to qualify.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf. -/
+def migration_pool_expiry_fail (removedBecausePeriodEnded : Bool) : Bool :=
+  removedBecausePeriodEnded
+theorem migration_pool_expiry_fail_satisfying_assignment :
+    migration_pool_expiry_fail true = true := rfl
+theorem migration_pool_expiry_fail_depends_on_removedBecausePeriodEnded :
+    (migration_pool_expiry_fail false = false) ∧
+      migration_pool_expiry_fail true = true := by constructor <;> rfl
+theorem migration_pool_expiry_fail_rejecting_assignment :
+    migration_pool_expiry_fail false = false := rfl
+
+/- Reviewed on 2026-12-17. For covered applications the references to 12 months in section 95(2) and (3) are read as two years.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95A Extension of period in pool / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 4c9803dcb8715d7f595c53f46225f955b394ec31dfff227ae1ff07ab12fd6716. -/
+def migration_pool_extension (inPoolAtCommencement putInPoolAfterCommencement : Bool) : Bool :=
+  (inPoolAtCommencement || putInPoolAfterCommencement)
+theorem migration_pool_extension_satisfying_assignment :
+    migration_pool_extension false true = true := rfl
+theorem migration_pool_extension_depends_on_inPoolAtCommencement :
+    (migration_pool_extension false false = false) ∧
+      migration_pool_extension true false = true := by constructor <;> rfl
+theorem migration_pool_extension_depends_on_putInPoolAfterCommencement :
+    (migration_pool_extension false false = false) ∧
+      migration_pool_extension false true = true := by constructor <;> rfl
+theorem migration_pool_extension_rejecting_assignment :
+    migration_pool_extension false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may specify a pool mark by Gazette notice for a visa class.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e. -/
+def migration_mark_power (visaClassSpecified : Bool) : Bool :=
+  visaClassSpecified
+theorem migration_mark_power_satisfying_assignment :
+    migration_mark_power true = true := rfl
+theorem migration_mark_power_depends_on_visaClassSpecified :
+    (migration_mark_power false = false) ∧
+      migration_mark_power true = true := by constructor <;> rfl
+theorem migration_mark_power_rejecting_assignment :
+    migration_mark_power false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may specify a pass mark by Gazette notice for a visa class.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e. -/
+def migration_pass_power (visaClassSpecified : Bool) : Bool :=
+  visaClassSpecified
+theorem migration_pass_power_satisfying_assignment :
+    migration_pass_power true = true := rfl
+theorem migration_pass_power_depends_on_visaClassSpecified :
+    (migration_pass_power false = false) ∧
+      migration_pass_power true = true := by constructor <;> rfl
+theorem migration_pass_power_rejecting_assignment :
+    migration_pass_power false = false := rfl
+
+/- Reviewed on 2026-12-17. The new notice revokes the previous notice and varies the mark for that class.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e. -/
+def migration_mark_revoke (newNoticeUnderSameSubsection sameVisaClass : Bool) : Bool :=
+  (newNoticeUnderSameSubsection && sameVisaClass)
+theorem migration_mark_revoke_satisfying_assignment :
+    migration_mark_revoke true true = true := rfl
+theorem migration_mark_revoke_depends_on_newNoticeUnderSameSubsection :
+    (migration_mark_revoke false true = false) ∧
+      migration_mark_revoke true true = true := by constructor <;> rfl
+theorem migration_mark_revoke_depends_on_sameVisaClass :
+    (migration_mark_revoke true false = false) ∧
+      migration_mark_revoke true true = true := by constructor <;> rfl
+theorem migration_mark_revoke_rejecting_assignment :
+    migration_mark_revoke false false = false := rfl
+
+/- Reviewed on 2026-12-17. Copies must be laid before each House within 15 sitting days of that House after publication.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e. -/
+def migration_mark_table_duty (noticeUnderOneOrTwo : Bool) : Bool :=
+  noticeUnderOneOrTwo
+theorem migration_mark_table_duty_satisfying_assignment :
+    migration_mark_table_duty true = true := rfl
+theorem migration_mark_table_duty_depends_on_noticeUnderOneOrTwo :
+    (migration_mark_table_duty false = false) ∧
+      migration_mark_table_duty true = true := by constructor <;> rfl
+theorem migration_mark_table_duty_rejecting_assignment :
+    migration_mark_table_duty false = false := rfl
+
+/- Reviewed on 2026-12-17. The Act permits equal pool and pass marks.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e. -/
+def migration_marks_equal (poolEqualsPass : Bool) : Bool :=
+  poolEqualsPass
+theorem migration_marks_equal_satisfying_assignment :
+    migration_marks_equal true = true := rfl
+theorem migration_marks_equal_depends_on_poolEqualsPass :
+    (migration_marks_equal false = false) ∧
+      migration_marks_equal true = true := by constructor <;> rfl
+theorem migration_marks_equal_rejecting_assignment :
+    migration_marks_equal false = false := rfl
+
+/- Reviewed on 2026-12-17. The Act permits independent variation of the marks.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e. -/
+def migration_marks_independent (variationOfOneMark : Bool) : Bool :=
+  variationOfOneMark
+theorem migration_marks_independent_satisfying_assignment :
+    migration_marks_independent true = true := rfl
+theorem migration_marks_independent_depends_on_variationOfOneMark :
+    (migration_marks_independent false = false) ∧
+      migration_marks_independent true = true := by constructor <;> rfl
+theorem migration_marks_independent_rejecting_assignment :
+    migration_marks_independent false = false := rfl
+
+/- Reviewed on 2026-12-17. A form or passenger card completed at the person’s direction or on their behalf is taken to be completed by them.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 98 Completion of visa application.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 7ce4a1bd650272be2214ca635e43438b6ec50710822e6eb122756d35b81e9a5d. -/
+def migration_form_completion (personFilled causedFilled otherwiseFilledOnBehalf : Bool) : Bool :=
+  (personFilled || causedFilled || otherwiseFilledOnBehalf)
+theorem migration_form_completion_satisfying_assignment :
+    migration_form_completion false false true = true := rfl
+theorem migration_form_completion_depends_on_personFilled :
+    (migration_form_completion false false false = false) ∧
+      migration_form_completion true false false = true := by constructor <;> rfl
+theorem migration_form_completion_depends_on_causedFilled :
+    (migration_form_completion false false false = false) ∧
+      migration_form_completion false true false = true := by constructor <;> rfl
+theorem migration_form_completion_depends_on_otherwiseFilledOnBehalf :
+    (migration_form_completion false false false = false) ∧
+      migration_form_completion false false true = true := by constructor <;> rfl
+theorem migration_form_completion_rejecting_assignment :
+    migration_form_completion false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Covered information counts as an answer for the specified provisions, including oral information.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 99 Information is answer.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 700f12fed9d3304f232480dc84bcafa787bf8ee04a08c31b08087c6d4f330996. -/
+def migration_information_answer (informationProvidedToCoveredRecipient visaApplicationRelated personProvided causedProvided providedOnBehalf : Bool) : Bool :=
+  (informationProvidedToCoveredRecipient && visaApplicationRelated && (personProvided || causedProvided || providedOnBehalf))
+theorem migration_information_answer_satisfying_assignment :
+    migration_information_answer true true false false true = true := rfl
+theorem migration_information_answer_depends_on_informationProvidedToCoveredRecipient :
+    (migration_information_answer false true false false true = false) ∧
+      migration_information_answer true true false false true = true := by constructor <;> rfl
+theorem migration_information_answer_depends_on_visaApplicationRelated :
+    (migration_information_answer true false false false true = false) ∧
+      migration_information_answer true true false false true = true := by constructor <;> rfl
+theorem migration_information_answer_depends_on_personProvided :
+    (migration_information_answer true true false false false = false) ∧
+      migration_information_answer true true true false false = true := by constructor <;> rfl
+theorem migration_information_answer_depends_on_causedProvided :
+    (migration_information_answer true true false false false = false) ∧
+      migration_information_answer true true false true false = true := by constructor <;> rfl
+theorem migration_information_answer_depends_on_providedOnBehalf :
+    (migration_information_answer true true false false false = false) ∧
+      migration_information_answer true true false false true = true := by constructor <;> rfl
+theorem migration_information_answer_rejecting_assignment :
+    migration_information_answer false false false false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -4079,5 +4535,317 @@ theorem migration_limit_no_failure_input_assignments_are_distinct : (booleanAssi
 theorem migration_limit_no_failure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem migration_limit_no_failure_truth_table_true_count : booleanTrueCount migration_limit_no_failure_truth_table = 1 := by decide
 theorem migration_limit_no_failure_truth_table_false_count : booleanFalseCount migration_limit_no_failure_truth_table = 3 := by decide
+
+def migration_order_no_delay_inference_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [earlierUndisposed, laterSameClassDisposed, determinationApplies] =>
+        migration_order_no_delay_inference earlierUndisposed laterSameClassDisposed determinationApplies
+    | _ => false)
+theorem migration_order_no_delay_inference_truth_table_row_count : migration_order_no_delay_inference_truth_table.length = 8 := by simp [migration_order_no_delay_inference_truth_table, booleanAssignments_length]
+theorem migration_order_no_delay_inference_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_order_no_delay_inference_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_order_no_delay_inference_truth_table_true_count : booleanTrueCount migration_order_no_delay_inference_truth_table = 1 := by decide
+theorem migration_order_no_delay_inference_truth_table_false_count : booleanFalseCount migration_order_no_delay_inference_truth_table = 7 := by decide
+
+def migration_order_discretion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationAppliesOrApplied] =>
+        migration_order_discretion determinationAppliesOrApplied
+    | _ => false)
+theorem migration_order_discretion_truth_table_row_count : migration_order_discretion_truth_table.length = 2 := by simp [migration_order_discretion_truth_table, booleanAssignments_length]
+theorem migration_order_discretion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_order_discretion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_order_discretion_truth_table_true_count : booleanTrueCount migration_order_discretion_truth_table = 1 := by decide
+theorem migration_order_discretion_truth_table_false_count : booleanFalseCount migration_order_discretion_truth_table = 1 := by decide
+
+def migration_points_subdivision_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [qualifyingScorePrescribedCriterion] =>
+        migration_points_subdivision qualifyingScorePrescribedCriterion
+    | _ => false)
+theorem migration_points_subdivision_truth_table_row_count : migration_points_subdivision_truth_table.length = 2 := by simp [migration_points_subdivision_truth_table, booleanAssignments_length]
+theorem migration_points_subdivision_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_points_subdivision_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_points_subdivision_truth_table_true_count : booleanTrueCount migration_points_subdivision_truth_table = 1 := by decide
+theorem migration_points_subdivision_truth_table_false_count : booleanFalseCount migration_points_subdivision_truth_table = 1 := by decide
+
+def migration_score_points_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualificationPrescribed, qualificationSatisfied] =>
+        migration_score_points qualificationPrescribed qualificationSatisfied
+    | _ => false)
+theorem migration_score_points_truth_table_row_count : migration_score_points_truth_table.length = 4 := by simp [migration_score_points_truth_table, booleanAssignments_length]
+theorem migration_score_points_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_score_points_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_score_points_truth_table_true_count : booleanTrueCount migration_score_points_truth_table = 1 := by decide
+theorem migration_score_points_truth_table_false_count : booleanFalseCount migration_score_points_truth_table = 3 := by decide
+
+def migration_score_regulation_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [regulationInForceAtAssessment] =>
+        migration_score_regulation_time regulationInForceAtAssessment
+    | _ => false)
+theorem migration_score_regulation_time_truth_table_row_count : migration_score_regulation_time_truth_table.length = 2 := by simp [migration_score_regulation_time_truth_table, booleanAssignments_length]
+theorem migration_score_regulation_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_score_regulation_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_score_regulation_time_truth_table_true_count : booleanTrueCount migration_score_regulation_time_truth_table = 1 := by decide
+theorem migration_score_regulation_time_truth_table_false_count : booleanFalseCount migration_score_regulation_time_truth_table = 1 := by decide
+
+def migration_initial_pass_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [scoreAtLeastPass] =>
+        migration_initial_pass scoreAtLeastPass
+    | _ => false)
+theorem migration_initial_pass_truth_table_row_count : migration_initial_pass_truth_table.length = 2 := by simp [migration_initial_pass_truth_table, booleanAssignments_length]
+theorem migration_initial_pass_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_initial_pass_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_initial_pass_truth_table_true_count : booleanTrueCount migration_initial_pass_truth_table = 1 := by decide
+theorem migration_initial_pass_truth_table_false_count : booleanFalseCount migration_initial_pass_truth_table = 1 := by decide
+
+def migration_initial_fail_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [scoreBelowPool] =>
+        migration_initial_fail scoreBelowPool
+    | _ => false)
+theorem migration_initial_fail_truth_table_row_count : migration_initial_fail_truth_table.length = 2 := by simp [migration_initial_fail_truth_table, booleanAssignments_length]
+theorem migration_initial_fail_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_initial_fail_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_initial_fail_truth_table_true_count : booleanTrueCount migration_initial_fail_truth_table = 1 := by decide
+theorem migration_initial_fail_truth_table_false_count : booleanFalseCount migration_initial_fail_truth_table = 1 := by decide
+
+def migration_initial_pool_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [scoreAtLeastPool, scoreBelowPass] =>
+        migration_initial_pool scoreAtLeastPool scoreBelowPass
+    | _ => false)
+theorem migration_initial_pool_truth_table_row_count : migration_initial_pool_truth_table.length = 4 := by simp [migration_initial_pool_truth_table, booleanAssignments_length]
+theorem migration_initial_pool_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_initial_pool_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_initial_pool_truth_table_true_count : booleanTrueCount migration_initial_pool_truth_table = 1 := by decide
+theorem migration_initial_pool_truth_table_false_count : booleanFalseCount migration_initial_pool_truth_table = 3 := by decide
+
+def migration_initial_pool_duty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scoreAtLeastPool, scoreBelowPass, withdrawn] =>
+        migration_initial_pool_duty scoreAtLeastPool scoreBelowPass withdrawn
+    | _ => false)
+theorem migration_initial_pool_duty_truth_table_row_count : migration_initial_pool_duty_truth_table.length = 8 := by simp [migration_initial_pool_duty_truth_table, booleanAssignments_length]
+theorem migration_initial_pool_duty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_initial_pool_duty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_initial_pool_duty_truth_table_true_count : booleanTrueCount migration_initial_pool_duty_truth_table = 1 := by decide
+theorem migration_initial_pool_duty_truth_table_false_count : booleanFalseCount migration_initial_pool_duty_truth_table = 7 := by decide
+
+def migration_initial_no_failure_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [setAsideUnderSection] =>
+        migration_initial_no_failure setAsideUnderSection
+    | _ => false)
+theorem migration_initial_no_failure_truth_table_row_count : migration_initial_no_failure_truth_table.length = 2 := by simp [migration_initial_no_failure_truth_table, booleanAssignments_length]
+theorem migration_initial_no_failure_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_initial_no_failure_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_initial_no_failure_truth_table_true_count : booleanTrueCount migration_initial_no_failure_truth_table = 1 := by decide
+theorem migration_initial_no_failure_truth_table_false_count : booleanFalseCount migration_initial_no_failure_truth_table = 1 := by decide
+
+def migration_pool_applies_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [putIntoPool] =>
+        migration_pool_applies putIntoPool
+    | _ => false)
+theorem migration_pool_applies_truth_table_row_count : migration_pool_applies_truth_table.length = 2 := by simp [migration_pool_applies_truth_table, booleanAssignments_length]
+theorem migration_pool_applies_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_pool_applies_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_pool_applies_truth_table_true_count : booleanTrueCount migration_pool_applies_truth_table = 1 := by decide
+theorem migration_pool_applies_truth_table_false_count : booleanFalseCount migration_pool_applies_truth_table = 1 := by decide
+
+def migration_pool_compare_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [withinApplicablePeriod, noticeUnder96, applicableMarkVaried] =>
+        migration_pool_compare withinApplicablePeriod noticeUnder96 applicableMarkVaried
+    | _ => false)
+theorem migration_pool_compare_truth_table_row_count : migration_pool_compare_truth_table.length = 8 := by simp [migration_pool_compare_truth_table, booleanAssignments_length]
+theorem migration_pool_compare_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_pool_compare_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_pool_compare_truth_table_true_count : booleanTrueCount migration_pool_compare_truth_table = 1 := by decide
+theorem migration_pool_compare_truth_table_false_count : booleanFalseCount migration_pool_compare_truth_table = 7 := by decide
+
+def migration_pool_pass_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [comparisonRequired, scoreAtLeastPass] =>
+        migration_pool_pass comparisonRequired scoreAtLeastPass
+    | _ => false)
+theorem migration_pool_pass_truth_table_row_count : migration_pool_pass_truth_table.length = 4 := by simp [migration_pool_pass_truth_table, booleanAssignments_length]
+theorem migration_pool_pass_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_pool_pass_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_pool_pass_truth_table_true_count : booleanTrueCount migration_pool_pass_truth_table = 1 := by decide
+theorem migration_pool_pass_truth_table_false_count : booleanFalseCount migration_pool_pass_truth_table = 3 := by decide
+
+def migration_pool_fail_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [comparisonRequired, scoreBelowPool] =>
+        migration_pool_fail comparisonRequired scoreBelowPool
+    | _ => false)
+theorem migration_pool_fail_truth_table_row_count : migration_pool_fail_truth_table.length = 4 := by simp [migration_pool_fail_truth_table, booleanAssignments_length]
+theorem migration_pool_fail_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_pool_fail_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_pool_fail_truth_table_true_count : booleanTrueCount migration_pool_fail_truth_table = 1 := by decide
+theorem migration_pool_fail_truth_table_false_count : booleanFalseCount migration_pool_fail_truth_table = 3 := by decide
+
+def migration_pool_remain_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [comparisonRequired, scoreAtLeastPool, scoreBelowPass] =>
+        migration_pool_remain comparisonRequired scoreAtLeastPool scoreBelowPass
+    | _ => false)
+theorem migration_pool_remain_truth_table_row_count : migration_pool_remain_truth_table.length = 8 := by simp [migration_pool_remain_truth_table, booleanAssignments_length]
+theorem migration_pool_remain_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_pool_remain_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_pool_remain_truth_table_true_count : booleanTrueCount migration_pool_remain_truth_table = 1 := by decide
+theorem migration_pool_remain_truth_table_false_count : booleanFalseCount migration_pool_remain_truth_table = 7 := by decide
+
+def migration_pool_remove_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [periodEnded, qualifyingUnderTwo, nonqualifyingUnderTwo] =>
+        migration_pool_remove periodEnded qualifyingUnderTwo nonqualifyingUnderTwo
+    | _ => false)
+theorem migration_pool_remove_truth_table_row_count : migration_pool_remove_truth_table.length = 8 := by simp [migration_pool_remove_truth_table, booleanAssignments_length]
+theorem migration_pool_remove_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_pool_remove_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_pool_remove_truth_table_true_count : booleanTrueCount migration_pool_remove_truth_table = 7 := by decide
+theorem migration_pool_remove_truth_table_false_count : booleanFalseCount migration_pool_remove_truth_table = 1 := by decide
+
+def migration_pool_expiry_fail_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [removedBecausePeriodEnded] =>
+        migration_pool_expiry_fail removedBecausePeriodEnded
+    | _ => false)
+theorem migration_pool_expiry_fail_truth_table_row_count : migration_pool_expiry_fail_truth_table.length = 2 := by simp [migration_pool_expiry_fail_truth_table, booleanAssignments_length]
+theorem migration_pool_expiry_fail_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_pool_expiry_fail_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_pool_expiry_fail_truth_table_true_count : booleanTrueCount migration_pool_expiry_fail_truth_table = 1 := by decide
+theorem migration_pool_expiry_fail_truth_table_false_count : booleanFalseCount migration_pool_expiry_fail_truth_table = 1 := by decide
+
+def migration_pool_extension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inPoolAtCommencement, putInPoolAfterCommencement] =>
+        migration_pool_extension inPoolAtCommencement putInPoolAfterCommencement
+    | _ => false)
+theorem migration_pool_extension_truth_table_row_count : migration_pool_extension_truth_table.length = 4 := by simp [migration_pool_extension_truth_table, booleanAssignments_length]
+theorem migration_pool_extension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_pool_extension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_pool_extension_truth_table_true_count : booleanTrueCount migration_pool_extension_truth_table = 3 := by decide
+theorem migration_pool_extension_truth_table_false_count : booleanFalseCount migration_pool_extension_truth_table = 1 := by decide
+
+def migration_mark_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [visaClassSpecified] =>
+        migration_mark_power visaClassSpecified
+    | _ => false)
+theorem migration_mark_power_truth_table_row_count : migration_mark_power_truth_table.length = 2 := by simp [migration_mark_power_truth_table, booleanAssignments_length]
+theorem migration_mark_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_mark_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_mark_power_truth_table_true_count : booleanTrueCount migration_mark_power_truth_table = 1 := by decide
+theorem migration_mark_power_truth_table_false_count : booleanFalseCount migration_mark_power_truth_table = 1 := by decide
+
+def migration_pass_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [visaClassSpecified] =>
+        migration_pass_power visaClassSpecified
+    | _ => false)
+theorem migration_pass_power_truth_table_row_count : migration_pass_power_truth_table.length = 2 := by simp [migration_pass_power_truth_table, booleanAssignments_length]
+theorem migration_pass_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_pass_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_pass_power_truth_table_true_count : booleanTrueCount migration_pass_power_truth_table = 1 := by decide
+theorem migration_pass_power_truth_table_false_count : booleanFalseCount migration_pass_power_truth_table = 1 := by decide
+
+def migration_mark_revoke_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [newNoticeUnderSameSubsection, sameVisaClass] =>
+        migration_mark_revoke newNoticeUnderSameSubsection sameVisaClass
+    | _ => false)
+theorem migration_mark_revoke_truth_table_row_count : migration_mark_revoke_truth_table.length = 4 := by simp [migration_mark_revoke_truth_table, booleanAssignments_length]
+theorem migration_mark_revoke_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_mark_revoke_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_mark_revoke_truth_table_true_count : booleanTrueCount migration_mark_revoke_truth_table = 1 := by decide
+theorem migration_mark_revoke_truth_table_false_count : booleanFalseCount migration_mark_revoke_truth_table = 3 := by decide
+
+def migration_mark_table_duty_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeUnderOneOrTwo] =>
+        migration_mark_table_duty noticeUnderOneOrTwo
+    | _ => false)
+theorem migration_mark_table_duty_truth_table_row_count : migration_mark_table_duty_truth_table.length = 2 := by simp [migration_mark_table_duty_truth_table, booleanAssignments_length]
+theorem migration_mark_table_duty_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_mark_table_duty_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_mark_table_duty_truth_table_true_count : booleanTrueCount migration_mark_table_duty_truth_table = 1 := by decide
+theorem migration_mark_table_duty_truth_table_false_count : booleanFalseCount migration_mark_table_duty_truth_table = 1 := by decide
+
+def migration_marks_equal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [poolEqualsPass] =>
+        migration_marks_equal poolEqualsPass
+    | _ => false)
+theorem migration_marks_equal_truth_table_row_count : migration_marks_equal_truth_table.length = 2 := by simp [migration_marks_equal_truth_table, booleanAssignments_length]
+theorem migration_marks_equal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_marks_equal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_marks_equal_truth_table_true_count : booleanTrueCount migration_marks_equal_truth_table = 1 := by decide
+theorem migration_marks_equal_truth_table_false_count : booleanFalseCount migration_marks_equal_truth_table = 1 := by decide
+
+def migration_marks_independent_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [variationOfOneMark] =>
+        migration_marks_independent variationOfOneMark
+    | _ => false)
+theorem migration_marks_independent_truth_table_row_count : migration_marks_independent_truth_table.length = 2 := by simp [migration_marks_independent_truth_table, booleanAssignments_length]
+theorem migration_marks_independent_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_marks_independent_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_marks_independent_truth_table_true_count : booleanTrueCount migration_marks_independent_truth_table = 1 := by decide
+theorem migration_marks_independent_truth_table_false_count : booleanFalseCount migration_marks_independent_truth_table = 1 := by decide
+
+def migration_form_completion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [personFilled, causedFilled, otherwiseFilledOnBehalf] =>
+        migration_form_completion personFilled causedFilled otherwiseFilledOnBehalf
+    | _ => false)
+theorem migration_form_completion_truth_table_row_count : migration_form_completion_truth_table.length = 8 := by simp [migration_form_completion_truth_table, booleanAssignments_length]
+theorem migration_form_completion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_form_completion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_form_completion_truth_table_true_count : booleanTrueCount migration_form_completion_truth_table = 7 := by decide
+theorem migration_form_completion_truth_table_false_count : booleanFalseCount migration_form_completion_truth_table = 1 := by decide
+
+def migration_information_answer_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [informationProvidedToCoveredRecipient, visaApplicationRelated, personProvided, causedProvided, providedOnBehalf] =>
+        migration_information_answer informationProvidedToCoveredRecipient visaApplicationRelated personProvided causedProvided providedOnBehalf
+    | _ => false)
+theorem migration_information_answer_truth_table_row_count : migration_information_answer_truth_table.length = 32 := by simp [migration_information_answer_truth_table, booleanAssignments_length]
+theorem migration_information_answer_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_information_answer_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_information_answer_truth_table_true_count : booleanTrueCount migration_information_answer_truth_table = 7 := by decide
+theorem migration_information_answer_truth_table_false_count : booleanFalseCount migration_information_answer_truth_table = 25 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

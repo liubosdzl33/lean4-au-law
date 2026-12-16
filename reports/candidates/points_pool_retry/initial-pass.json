@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:21:37.307921+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "94",
+  "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system",
+  "extractor_version": 5,
+  "provision_sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e",
+  "focus": "1",
+  "focus_span": {
+    "start": 42,
+    "end": 217,
+    "sha256": "c285b659a7470a5d9382f7ba3007f4e6b7b918f2968cdc36e38e4a36e5be1918"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the initial score qualify? Name the rule initial_pass.",
+  "usage": {
+    "elapsed_ms": 1699.72,
+    "prompt_sha256": "df00e3feb0a539b1a0e5933ca6026c9480db67087ca87f4226fa3a99a19d323b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 322,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 137330784
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1699.72,
+        "prompt_sha256": "df00e3feb0a539b1a0e5933ca6026c9480db67087ca87f4226fa3a99a19d323b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 322,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 137330784
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "initial_pass",
+    "meaning": "true means the applicant's assessed score is more than or equal to the applicable pass mark at the time of assessment",
+    "inputs": [
+      "score_assessed",
+      "pass_mark_applicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "score_assessed",
+          "value": true
+        },
+        {
+          "input": "pass_mark_applicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the timing of the pass mark",
+      "does not model the method of score assessment",
+      "does not model the identity of the applicant"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "score_assessed"
+      },
+      {
+        "var": "pass_mark_applicable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 42,
+    "end": 216,
+    "sha256": "7427fcfefdcd5c6d5a0c650a19343398c7a66195b82ce92b0d31f6e521d7a2e5"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

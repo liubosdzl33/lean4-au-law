@@ -1,0 +1,271 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/points_pool_retry/initial-pass.json",
+      "reviewed_rule": "migration_initial_pass",
+      "variables": [
+        "atLeastPass"
+      ],
+      "candidate_bindings": {
+        "score_assessed": true,
+        "pass_mark_applicable": true
+      },
+      "reviewed_bindings": {
+        "scoreAtLeastPass": {
+          "var": "atLeastPass"
+        }
+      },
+      "assumptions": "Assume an assessment and applicable pass mark. The score comparison is an independent finding."
+    },
+    {
+      "candidate": "reports/candidates/points_pool_retry/initial-fail.json",
+      "reviewed_rule": "migration_initial_fail",
+      "variables": [
+        "belowPool"
+      ],
+      "candidate_bindings": {
+        "score_assessed": true,
+        "score_less_than_pool_mark": {
+          "var": "belowPool"
+        },
+        "pool_mark_valid": true
+      },
+      "reviewed_bindings": {
+        "scoreBelowPool": {
+          "var": "belowPool"
+        }
+      },
+      "assumptions": "Assume an assessed score and valid applicable pool mark."
+    },
+    {
+      "candidate": "reports/candidates/points_pool_retry/initial-pool.json",
+      "reviewed_rule": "migration_initial_pool_duty",
+      "variables": [
+        "atLeastPool",
+        "belowPass",
+        "withdrawn"
+      ],
+      "candidate_bindings": {
+        "score_above_pool_mark": {
+          "var": "atLeastPool"
+        },
+        "score_below_pass_mark": {
+          "var": "belowPass"
+        },
+        "score_assessed": true
+      },
+      "reviewed_bindings": {
+        "scoreAtLeastPool": {
+          "var": "atLeastPool"
+        },
+        "scoreBelowPass": {
+          "var": "belowPass"
+        },
+        "withdrawn": {
+          "var": "withdrawn"
+        }
+      },
+      "assumptions": "Read above as inclusive. The reviewed duty also excludes withdrawn applications."
+    },
+    {
+      "candidate": "reports/candidates/points_pool_retry/pool-compare.json",
+      "reviewed_rule": "migration_pool_compare",
+      "variables": [
+        "notice",
+        "varied",
+        "within"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "withinApplicablePeriod": {
+          "var": "within"
+        },
+        "noticeUnder96": {
+          "var": "notice"
+        },
+        "applicableMarkVaried": {
+          "var": "varied"
+        }
+      },
+      "assumptions": "Assume notice refers to section 96. Timing and variation are separately supplied."
+    },
+    {
+      "candidate": "reports/candidates/points_pool/pool-remove.json",
+      "reviewed_rule": "migration_pool_remove",
+      "variables": [
+        "assessed",
+        "expired",
+        "nonqualifying",
+        "qualifying"
+      ],
+      "candidate_bindings": {
+        "assessment_complete": {
+          "var": "assessed"
+        },
+        "qualifying_score_received": {
+          "var": "qualifying"
+        },
+        "qualifying_score_not_received": {
+          "var": "nonqualifying"
+        }
+      },
+      "reviewed_bindings": {
+        "periodEnded": {
+          "var": "expired"
+        },
+        "qualifyingUnderTwo": {
+          "var": "qualifying"
+        },
+        "nonqualifyingUnderTwo": {
+          "var": "nonqualifying"
+        }
+      },
+      "assumptions": "Assessment completion is distinct from the expiry of the applicable period. Qualifying events refer to subsection (2)."
+    },
+    {
+      "candidate": "reports/candidates/points_pool/pool-expiry.json",
+      "reviewed_rule": "migration_pool_expiry_fail",
+      "variables": [
+        "expired",
+        "removed"
+      ],
+      "candidate_bindings": {
+        "application_removed_from_pool": {
+          "var": "removed"
+        }
+      },
+      "reviewed_bindings": {
+        "removedBecausePeriodEnded": {
+          "and": [
+            {
+              "var": "removed"
+            },
+            {
+              "var": "expired"
+            }
+          ]
+        }
+      },
+      "assumptions": "Removal can also occur on a qualifying or nonqualifying comparison."
+    },
+    {
+      "candidate": "reports/candidates/points_pool/extension.json",
+      "reviewed_rule": "migration_pool_extension",
+      "variables": [
+        "atCommencement",
+        "later",
+        "pointsSystem"
+      ],
+      "candidate_bindings": {
+        "application_in_points_system": {
+          "var": "pointsSystem"
+        }
+      },
+      "reviewed_bindings": {
+        "inPoolAtCommencement": {
+          "var": "atCommencement"
+        },
+        "putInPoolAfterCommencement": {
+          "var": "later"
+        }
+      },
+      "assumptions": "Being in the points system alone does not establish the section 95A timing condition."
+    },
+    {
+      "candidate": "reports/candidates/points_pool/notice.json",
+      "reviewed_rule": "migration_mark_revoke",
+      "variables": [
+        "new",
+        "notice",
+        "sameClass"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "same_class": {
+          "var": "sameClass"
+        },
+        "new_notice": {
+          "var": "new"
+        }
+      },
+      "reviewed_bindings": {
+        "newNoticeUnderSameSubsection": {
+          "and": [
+            {
+              "var": "notice"
+            },
+            {
+              "var": "new"
+            }
+          ]
+        },
+        "sameVisaClass": {
+          "var": "sameClass"
+        }
+      },
+      "assumptions": "Assume the notice is under the same subsection of section 96."
+    },
+    {
+      "candidate": "reports/candidates/points_pool/supervise.json",
+      "reviewed_rule": "family_supervise_order",
+      "variables": [
+        "authority",
+        "bestInterests",
+        "order",
+        "reasonable"
+      ],
+      "candidate_bindings": {
+        "parenting_order_made": {
+          "var": "order"
+        },
+        "court_has_authority": {
+          "var": "authority"
+        },
+        "consultant_supervision_reasonable": {
+          "var": "reasonable"
+        }
+      },
+      "reviewed_bindings": {
+        "parentingOrderMade": {
+          "var": "order"
+        },
+        "subjectToBestInterests": {
+          "var": "bestInterests"
+        }
+      },
+      "assumptions": "The court must regard best interests as paramount. Authority and reasonableness alone do not encode that consideration."
+    },
+    {
+      "candidate": "reports/candidates/points_pool/completion.json",
+      "reviewed_rule": "migration_form_completion",
+      "variables": [
+        "other",
+        "self"
+      ],
+      "candidate_bindings": {
+        "form_filled_by_applicant": {
+          "var": "self"
+        },
+        "form_filled_by_other": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "personFilled": {
+          "var": "self"
+        },
+        "causedFilled": false,
+        "otherwiseFilledOnBehalf": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Assume any other completion is on the person’s behalf. Completion at their direction is excluded from this comparison."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:27:06.523138+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "65LB",
+  "provision_key": "v3:6412ea895371c3e82f03eaa0abb7727e611f02febdd80f421633f5a8917cabf4",
+  "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65LB Conditions for providers of post ‑ separation parenting programs",
+  "extractor_version": 5,
+  "provision_sha256": "21faf4c3f537da5ec4180df456c9c4d5cd0d15254f16502ac125bb4406b4c5d7",
+  "focus": "1",
+  "focus_span": {
+    "start": 70,
+    "end": 283,
+    "sha256": "fa397a95509c2423d3c8b16cdb19c9b35045c046898812834d1592a39d686781"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_974d34e53e21c7aadba1.",
+  "usage": {
+    "elapsed_ms": 2296.49,
+    "prompt_sha256": "9bdb4860fc1e34ce53d3281554c846e0282ddda270d493256b3b9c6c8f145764",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 369,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 205,
+    "load_duration_ns": 129113227
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2296.49,
+        "prompt_sha256": "9bdb4860fc1e34ce53d3281554c846e0282ddda270d493256b3b9c6c8f145764",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 369,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 129113227
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_974d34e53e21c7aadba1",
+    "meaning": "true means the organisation meets the conditions in section 65LB(1) of the Family Law Act 1975",
+    "inputs": [
+      "recipient_organization",
+      "recipient_organization_relation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "recipient_organization",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "recipient_organization_relation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'recipient organisation' in subsection (2)",
+      "does not model the definition of 'recipient organisation in relation to the organisation' in subsection (3)",
+      "does not model the full conditions of section 65LB(1)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "recipient_organization"
+      },
+      {
+        "var": "recipient_organization_relation"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 70,
+    "end": 130,
+    "sha256": "8a479cd1b78b609cba8256cca946bd1db8e758f5749f796fd2f720c13e856a0e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:28:49.845136+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "104",
+  "provision_key": "v3:71110bca82048c92cdd12a362f4d30082bd7cdcae86bfee3db003a255455d242",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 104 Changes in circumstances to be notified",
+  "extractor_version": 5,
+  "provision_sha256": "280dde7f5626d0cfec908ff936b9a1cf60cecb17053ab64b657503ab77c99c1a",
+  "focus": "1",
+  "focus_span": {
+    "start": 44,
+    "end": 342,
+    "sha256": "aa0cb48fd5247e3ee5bab9ac45f0071601e50224faf0fb6d8b0364286b949139"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_845383515721c03526f1.",
+  "usage": {
+    "elapsed_ms": 2070.05,
+    "prompt_sha256": "c0ce97de1b946ce6f2ac54e643c2a97e61814b8135a7b2a9ba0056eb57c76d8a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 199,
+    "load_duration_ns": 125738317
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2070.05,
+        "prompt_sha256": "c0ce97de1b946ce6f2ac54e643c2a97e61814b8135a7b2a9ba0056eb57c76d8a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 199,
+        "load_duration_ns": 125738317
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_845383515721c03526f1",
+    "meaning": "the obligation to notify applies when an answer becomes incorrect due to changed circumstances",
+    "inputs": [
+      "notice_given",
+      "circumstances_changed",
+      "answer_incorrect_new_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "circumstances_changed",
+          "value": true
+        },
+        {
+          "input": "answer_incorrect_new_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the timing of notice (as soon as practicable)",
+      "does not model the nature of the question or form",
+      "does not model the consequence of failing to notify"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "notice_given"
+        }
+      },
+      {
+        "var": "circumstances_changed"
+      },
+      {
+        "var": "answer_incorrect_new_circumstances"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 44,
+    "end": 341,
+    "sha256": "0c2f9d7888bdafac3af6f9b73d77b97d1adab8e209bc8c3118d535b7316e50ea"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,19 @@
+{
+  "updated_at_utc": "2026-12-16T16:30:10.591045+00:00",
+  "jobs_sha256": "9d625f432da6e058c9ee13b37960c6490ed99258cb311e307a5f84212bc14fd7",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "draft-39a14d6d539f3fb18f5a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "77cf6502fc589ae5938165ed61eb818f0d65f7790005a504d7f8e0b6d93d842b"
+    },
+    {
+      "name": "draft-59dbd0625ebc293b5890",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n",
+      "failure_report": "reports/candidates/next_review_retry/draft-59dbd0625ebc293b5890.next_review_retry.9d625f432da6.failure.json",
+      "failure_report_sha256": "7b91563ae5bf8e162c4a738cf4518baeeb98892147f619622729ae7efb733857"
+    }
+  ]
+}

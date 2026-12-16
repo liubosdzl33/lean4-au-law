@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:26:55.286520+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "100",
+  "provision_key": "v3:a2ecd33eb172cb82b66049f7eaa2a36403ebdd8115fb136363e25d6a407ab3d7",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 100 Incorrect answers",
+  "extractor_version": 5,
+  "provision_sha256": "95bc709814627893aa3ab769dc8ed8a9e87224307353273e9e22916878542f68",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 234,
+    "sha256": "95bc709814627893aa3ab769dc8ed8a9e87224307353273e9e22916878542f68"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_fb3c2e18f5c8be56bb7c.",
+  "usage": {
+    "elapsed_ms": 1680.93,
+    "prompt_sha256": "721e762aa4503d3c41a8ca2277da343eae5936772c9378184aec2c79c0526069",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 368,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 160,
+    "load_duration_ns": 129587619
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1680.93,
+        "prompt_sha256": "721e762aa4503d3c41a8ca2277da343eae5936772c9378184aec2c79c0526069",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 368,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 129587619
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_fb3c2e18f5c8be56bb7c",
+    "meaning": "An answer is incorrect if it meets the condition stated in the source.",
+    "inputs": [
+      "answer_given",
+      "knowledge_of_incorrectness"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "answer_given",
+          "value": true
+        },
+        {
+          "input": "knowledge_of_incorrectness",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "Does not model the nature of the question",
+      "Does not model the intent behind the answer",
+      "Does not model the legal consequences of an incorrect answer"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "answer_given"
+      },
+      {
+        "not": {
+          "var": "knowledge_of_incorrectness"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 22,
+    "end": 234,
+    "sha256": "32953474b933b25dca0f625ae7ca38c801cc7c3485251c5be4bb8eb8ab5264c2"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

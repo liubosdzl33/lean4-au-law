@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:21:18.546488+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "96",
+  "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark",
+  "extractor_version": 5,
+  "provision_sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e",
+  "focus": "3",
+  "focus_span": {
+    "start": 420,
+    "end": 640,
+    "sha256": "2fc4b984936ba23bd8652024d173b46a719073eecd8a459fe2635d7c4937e9c5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What does a new notice do to a previous notice? Name the rule notice.",
+  "usage": {
+    "elapsed_ms": 1949.71,
+    "prompt_sha256": "e48e043bcb60befd287c4f7212d7bc8085fe21c4afd7caaf68f0ce1c1990f011",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 337,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 132813908
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1949.71,
+        "prompt_sha256": "e48e043bcb60befd287c4f7212d7bc8085fe21c4afd7caaf68f0ce1c1990f011",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 337,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 132813908
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_revoke",
+    "meaning": "true means a new notice under subsection (1) or (2) revokes the previous notice in relation to the same class of visas",
+    "inputs": [
+      "notice_given",
+      "same_class",
+      "new_notice"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "same_class",
+          "value": true
+        },
+        {
+          "input": "new_notice",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific content of the mark variation",
+      "does not model the legal effect of revocation beyond the stated rule",
+      "does not model the interaction with other subsections or sections"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "same_class"
+      },
+      {
+        "var": "new_notice"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 420,
+    "end": 639,
+    "sha256": "66edd5f5219e61da07d4762149c2866cf9966e7a65dda71eca4bbb86bf7a1a9e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

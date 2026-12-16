@@ -1,0 +1,45 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "90",
+  "provision_key": "v3:fa0e90346589c1d335a7bf0d38c27dc48035ab9142d3f5f9bb23f8840d21c6b6",
+  "provision_sha256": "a28f31d55d565311d4fae16f0e4d3ed1f46348e6eaba9baad9f158b9d175b49b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "90": {
+      "start": 0,
+      "end": 428,
+      "sha256": "a28f31d55d565311d4fae16f0e4d3ed1f46348e6eaba9baad9f158b9d175b49b"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_order_no_delay_inference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "earlierUndisposed",
+        "laterSameClassDisposed",
+        "determinationApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierUndisposed"
+          },
+          {
+            "var": "laterSameClassDisposed"
+          },
+          {
+            "var": "determinationApplies"
+          }
+        ]
+      },
+      "review_note": "The later application being dealt with first does not itself establish unreasonable delay.",
+      "passage_ids": [
+        "90"
+      ]
+    }
+  ]
+}

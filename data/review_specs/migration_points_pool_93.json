@@ -1,0 +1,66 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "93",
+  "provision_key": "v3:42bfb3b3b43004624bef914ca939dc8faf2570ac74b12163b8e2f2f158997e44",
+  "provision_sha256": "532b0356086dd435db926e3f74b243a8200355c2cd9515cc842627a3142c6b87",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "93": {
+      "start": 0,
+      "end": 326,
+      "sha256": "532b0356086dd435db926e3f74b243a8200355c2cd9515cc842627a3142c6b87"
+    },
+    "93(1)": {
+      "start": 38,
+      "end": 218,
+      "sha256": "32b5b7c3ef0a5cdbe752315f242be09e31f41c0c627a0bcd1f91cb3d38e4b0a1"
+    },
+    "93(2)": {
+      "start": 218,
+      "end": 326,
+      "sha256": "515c4b7500b64dc8ba73c0b303ad3f6ddb8db9671df30fd93addac81fdc0bb84"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_score_points",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualificationPrescribed",
+        "qualificationSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualificationPrescribed"
+          },
+          {
+            "var": "qualificationSatisfied"
+          }
+        ]
+      },
+      "review_note": "Award the prescribed points for each satisfied prescribed qualification.",
+      "passage_ids": [
+        "93(1)"
+      ]
+    },
+    {
+      "id": "migration_score_regulation_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "regulationInForceAtAssessment"
+      ],
+      "formula": {
+        "var": "regulationInForceAtAssessment"
+      },
+      "review_note": "Prescribed refers to regulations in force when the assessment is made.",
+      "passage_ids": [
+        "93(2)"
+      ]
+    }
+  ]
+}

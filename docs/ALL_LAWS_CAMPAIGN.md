@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [points and pool increment](POINTS_AND_POOL.md) adds 29 rules across 11 headings. The ledger has 2,691 rules and the pinned-source audit matches 704 headings, with 20,897 unmatched.
+
 The [approval and visa-limit increment](APPROVAL_AND_LIMITS.md) adds 43 rules across 16 headings. The ledger has 2,662 rules and the pinned-source audit matches 693 headings, with 20,908 unmatched.
 
 The [arrival control and retirement increment](ARRIVAL_RETIREMENT_CONTROLS.md) adds 74 rules across 17 headings. The ledger has 2,619 rules and the pinned-source audit matches 677 headings, with 20,924 unmatched.

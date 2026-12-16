@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:21:48.616033+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "94",
+  "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system",
+  "extractor_version": 5,
+  "provision_sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e",
+  "focus": "3",
+  "focus_span": {
+    "start": 384,
+    "end": 800,
+    "sha256": "4413b59e863dc85734b083beb7686c514d15fb05d95d0402c0310099a76788f0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must an application be put aside? Name the rule initial_pool.",
+  "usage": {
+    "elapsed_ms": 1894.76,
+    "prompt_sha256": "57323d0de1f93a2bc2de97a5646adc5f2f186bb516c1ce0abb93139b057f1637",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 170,
+    "load_duration_ns": 137336041
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1894.76,
+        "prompt_sha256": "57323d0de1f93a2bc2de97a5646adc5f2f186bb516c1ce0abb93139b057f1637",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 137336041
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "initial_pool",
+    "meaning": "true means the application is placed into the initial pool as per the rule",
+    "inputs": [
+      "score_above_pool_mark",
+      "score_below_pass_mark",
+      "score_assessed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "score_above_pool_mark",
+          "value": true
+        },
+        {
+          "input": "score_below_pass_mark",
+          "value": true
+        },
+        {
+          "input": "score_assessed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the withdrawal of the application",
+      "does not model the Minister's discretion in section 95",
+      "does not model the exact timing of score assessment"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "score_above_pool_mark"
+      },
+      {
+        "var": "score_below_pass_mark"
+      },
+      {
+        "var": "score_assessed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 384,
+    "end": 551,
+    "sha256": "d8e3d84b45a4ebdac6a47d2fbeac322de2311fe811364ae231e31acf66ee88c1"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

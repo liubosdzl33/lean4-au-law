@@ -2,14 +2,14 @@
 
 ## Current measured pace — 17 December 2026
 
-The [approval and visa-limit increment](APPROVAL_AND_LIMITS.md) brings the
-ledger to 2,662 rules and 693 matched headings out of 21,601 in 16 pinned
-Commonwealth sources. That leaves 20,908 unmatched. A matched heading may
+The [points and pool increment](POINTS_AND_POOL.md) brings the
+ledger to 2,691 rules and 704 matched headings out of 21,601 in 16 pinned
+Commonwealth sources. That leaves 20,897 unmatched. A matched heading may
 still be partly modeled.
 
 From 23:07 to 03:09 AEDT, committed snapshots rose from 535 to 677 matched
 headings in 4.03 hours, about 35 per hour. At that rate the remaining
-20,908 headings would take about 25 days of uninterrupted first-pass
+20,897 headings would take about 25 days of uninterrupted first-pass
 matching. The latest 86-minute interval, from 600 to 677, averaged about
 54 per hour and implies about 16 days. The earlier slower rate of 24–28
 per hour implies about 31–36 days. At eight productive hours per day,

@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:21:10.915584+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "95A",
+  "provision_key": "v3:8f8a1e93f0f94c94021faad6139bc173a7ad2b3224bbbb42e3ebc3b863225dd7",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95A Extension of period in pool",
+  "extractor_version": 5,
+  "provision_sha256": "4c9803dcb8715d7f595c53f46225f955b394ec31dfff227ae1ff07ab12fd6716",
+  "focus": "2",
+  "focus_span": {
+    "start": 188,
+    "end": 331,
+    "sha256": "727e7b5f51c044aa388a35891d6799d556281de61148d3cff823489b36552a03"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the two-year extension apply? Name the rule extension.",
+  "usage": {
+    "elapsed_ms": 1054.74,
+    "prompt_sha256": "6bd657f1c8c40eaceb2575045ea31e9304663b1cbade31e6cc1f4524ce1b5bcc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 329,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 88,
+    "load_duration_ns": 130404581
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1054.74,
+        "prompt_sha256": "6bd657f1c8c40eaceb2575045ea31e9304663b1cbade31e6cc1f4524ce1b5bcc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 329,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 88,
+        "load_duration_ns": 130404581
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "extension_applies",
+    "meaning": "true means the two-year extension is triggered by the points system application",
+    "inputs": [
+      "application_in_points_system"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_in_points_system",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific visa type is not modeled",
+      "the original 12-month reference is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "application_in_points_system"
+  },
+  "evidence_span": {
+    "start": 188,
+    "end": 331,
+    "sha256": "727e7b5f51c044aa388a35891d6799d556281de61148d3cff823489b36552a03"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

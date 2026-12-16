@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:28:06.528064+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "201E",
+  "provision_key": "v3:c5f9e595e58e458807376b6c6f1699dd5332a93c24e49b76bedc10aa8e08fd3e",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201E Special rules for the appointment of public company directors",
+  "extractor_version": 5,
+  "provision_sha256": "e560040b4f4a9390c4d82f3a03653134f613ba7c1068fdfa637a3b0bc5dcfe46",
+  "focus": "1",
+  "focus_span": {
+    "start": 67,
+    "end": 357,
+    "sha256": "bafa4981ccc7772e5fc54a458cea4d97ebb8f0afb644c344ef716e0d3da78617"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_6d571399bca51099b631.",
+  "usage": {
+    "elapsed_ms": 2332.77,
+    "prompt_sha256": "fdd7642ce13d310441f2337c7682b6a12b7dd6ce0b6b299abee5fc286d1f62bb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 400,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 138105451
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2332.77,
+        "prompt_sha256": "fdd7642ce13d310441f2337c7682b6a12b7dd6ce0b6b299abee5fc286d1f62bb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 400,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 138105451
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_6d571399bca51099b631",
+    "meaning": "A resolution appointing or confirming the appointment of 2 or more directors is void unless the meeting resolved that the appointments may be voted on together and no votes were cast against the resolution.",
+    "inputs": [
+      "meeting_resolved_together",
+      "no_votes_against"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "meeting_resolved_together",
+          "value": true
+        },
+        {
+          "input": "no_votes_against",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the specific context of a public company general meeting",
+      "Does not model the legal consequences of the resolution being void",
+      "Does not model the requirement for the resolution to be passed at a general meeting"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "meeting_resolved_together"
+      },
+      {
+        "var": "no_votes_against"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 67,
+    "end": 211,
+    "sha256": "7f18d876b3f691ab745a55cf37395cfddfafe5f79aa30a055c24c3e2fb3262cd"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

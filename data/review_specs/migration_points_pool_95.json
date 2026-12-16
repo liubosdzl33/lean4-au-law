@@ -1,0 +1,195 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "95",
+  "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+  "provision_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "95": {
+      "start": 0,
+      "end": 1800,
+      "sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf"
+    },
+    "95(1)": {
+      "start": 45,
+      "end": 153,
+      "sha256": "befa2691e7172c19612217f4d48aa3014167123f22b7e5a8b831be0e0b4abe02"
+    },
+    "95(2)": {
+      "start": 153,
+      "end": 975,
+      "sha256": "2f787aed872826d7cd36faf5fa616219fa7c7cc67dbd100c8ac2878b4674de15"
+    },
+    "95(3)": {
+      "start": 975,
+      "end": 1570,
+      "sha256": "663d5e88032eb5a1263009ddfedaf39bf01b9d8bb5b35f3cfe47abc598709b83"
+    },
+    "95(4)": {
+      "start": 1570,
+      "end": 1749,
+      "sha256": "5fc29994963a222c4f90fbe2fc5e54590edd7ac11442e855d3d6eeb059782b34"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_pool_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "putIntoPool"
+      ],
+      "formula": {
+        "var": "putIntoPool"
+      },
+      "review_note": "Section 95 applies to an application put into a pool.",
+      "passage_ids": [
+        "95(1)"
+      ]
+    },
+    {
+      "id": "migration_pool_compare",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "withinApplicablePeriod",
+        "noticeUnder96",
+        "applicableMarkVaried"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinApplicablePeriod"
+          },
+          {
+            "var": "noticeUnder96"
+          },
+          {
+            "var": "applicableMarkVaried"
+          }
+        ]
+      },
+      "review_note": "A timely notice varying a relevant mark triggers comparison without reassessment.",
+      "passage_ids": [
+        "95(2)"
+      ]
+    },
+    {
+      "id": "migration_pool_pass",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "comparisonRequired",
+        "scoreAtLeastPass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comparisonRequired"
+          },
+          {
+            "var": "scoreAtLeastPass"
+          }
+        ]
+      },
+      "review_note": "On the specified comparison, a score at least the pass mark qualifies.",
+      "passage_ids": [
+        "95(2)"
+      ]
+    },
+    {
+      "id": "migration_pool_fail",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "comparisonRequired",
+        "scoreBelowPool"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comparisonRequired"
+          },
+          {
+            "var": "scoreBelowPool"
+          }
+        ]
+      },
+      "review_note": "On the specified comparison, a score below the pool mark fails.",
+      "passage_ids": [
+        "95(2)"
+      ]
+    },
+    {
+      "id": "migration_pool_remain",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "comparisonRequired",
+        "scoreAtLeastPool",
+        "scoreBelowPass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comparisonRequired"
+          },
+          {
+            "var": "scoreAtLeastPool"
+          },
+          {
+            "var": "scoreBelowPass"
+          }
+        ]
+      },
+      "review_note": "A middle-band score remains pooled until removal.",
+      "passage_ids": [
+        "95(2)"
+      ]
+    },
+    {
+      "id": "migration_pool_remove",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "periodEnded",
+        "qualifyingUnderTwo",
+        "nonqualifyingUnderTwo"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "periodEnded"
+          },
+          {
+            "var": "qualifyingUnderTwo"
+          },
+          {
+            "var": "nonqualifyingUnderTwo"
+          }
+        ]
+      },
+      "review_note": "Removal occurs at the earliest applicable endpoint or qualifying or nonqualifying event.",
+      "passage_ids": [
+        "95(3)"
+      ]
+    },
+    {
+      "id": "migration_pool_expiry_fail",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "removedBecausePeriodEnded"
+      ],
+      "formula": {
+        "var": "removedBecausePeriodEnded"
+      },
+      "review_note": "Removal because the period ended is treated as failure to qualify.",
+      "passage_ids": [
+        "95(4)"
+      ]
+    }
+  ]
+}

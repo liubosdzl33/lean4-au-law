@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:30:01.559002+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "101",
+  "provision_key": "v3:32955b1a0479d49f70c71b463e77c52be9b791af6586cbd0f0c51b50ffc10baa",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 101 Visa applications to be correct",
+  "extractor_version": 5,
+  "provision_sha256": "fa1d40186afca1e2f42fca8447d676cdc296842a53cb12e02b124bdec513b85d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 214,
+    "sha256": "fa1d40186afca1e2f42fca8447d676cdc296842a53cb12e02b124bdec513b85d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When are answers on a visa application compliant with section 101? Name the rule correct_answers.",
+  "usage": {
+    "elapsed_ms": 1593.24,
+    "prompt_sha256": "9795fdb00322577b3e8c10b8b0b2fdb46b7b502c8bc81b31a52d26bdadad3106",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 144,
+    "load_duration_ns": 126725560
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1593.24,
+        "prompt_sha256": "9795fdb00322577b3e8c10b8b0b2fdb46b7b502c8bc81b31a52d26bdadad3106",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 126725560
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "correct_answers",
+    "meaning": "true means all questions are answered and no incorrect answers are provided",
+    "inputs": [
+      "questions_answered",
+      "no_incorrect_answers"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "questions_answered",
+          "value": true
+        },
+        {
+          "input": "no_incorrect_answers",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'incorrect answers'",
+      "does not model the consequences of non-compliance",
+      "does not model the process of completing the form"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "questions_answered"
+      },
+      {
+        "var": "no_incorrect_answers"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 35,
+    "sha256": "bbb1e6ebf44c6d575fe511900a56a29b30b421a53eedc8003b63027f8d16a086"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

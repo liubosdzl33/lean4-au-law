@@ -1,0 +1,57 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "99",
+  "provision_key": "v3:baffb9efcc1b02835f72eb9c414dbdc492aa3806b6b9e90c847f654e2b8cceca",
+  "provision_sha256": "700f12fed9d3304f232480dc84bcafa787bf8ee04a08c31b08087c6d4f330996",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "99": {
+      "start": 0,
+      "end": 604,
+      "sha256": "700f12fed9d3304f232480dc84bcafa787bf8ee04a08c31b08087c6d4f330996"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_information_answer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "informationProvidedToCoveredRecipient",
+        "visaApplicationRelated",
+        "personProvided",
+        "causedProvided",
+        "providedOnBehalf"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationProvidedToCoveredRecipient"
+          },
+          {
+            "var": "visaApplicationRelated"
+          },
+          {
+            "or": [
+              {
+                "var": "personProvided"
+              },
+              {
+                "var": "causedProvided"
+              },
+              {
+                "var": "providedOnBehalf"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Covered information counts as an answer for the specified provisions, including oral information.",
+      "passage_ids": [
+        "99"
+      ]
+    }
+  ]
+}

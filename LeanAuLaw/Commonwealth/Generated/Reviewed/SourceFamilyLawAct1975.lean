@@ -1657,6 +1657,57 @@ theorem family_party_entitlement_depends_on_otherHasParentalResponsibility :
 theorem family_party_entitlement_rejecting_assignment :
     family_party_entitlement false false = false := rfl
 
+/- Reviewed on 2026-12-17. A court making a parenting order may also order family-consultant supervision, subject to the paramount best-interests consideration.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65L Family consultants may be required to supervise or assist compliance with parenting orders / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2. -/
+def family_supervise_order (parentingOrderMade subjectToBestInterests : Bool) : Bool :=
+  (parentingOrderMade && subjectToBestInterests)
+theorem family_supervise_order_satisfying_assignment :
+    family_supervise_order true true = true := rfl
+theorem family_supervise_order_depends_on_parentingOrderMade :
+    (family_supervise_order false true = false) ∧
+      family_supervise_order true true = true := by constructor <;> rfl
+theorem family_supervise_order_depends_on_subjectToBestInterests :
+    (family_supervise_order true false = false) ∧
+      family_supervise_order true true = true := by constructor <;> rfl
+theorem family_supervise_order_rejecting_assignment :
+    family_supervise_order false false = false := rfl
+
+/- Reviewed on 2026-12-17. The court may order reasonable assistance requested by a party in relation to compliance and carrying out the order.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65L Family consultants may be required to supervise or assist compliance with parenting orders / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2. -/
+def family_assistance_order (parentingOrderMade subjectToBestInterests : Bool) : Bool :=
+  (parentingOrderMade && subjectToBestInterests)
+theorem family_assistance_order_satisfying_assignment :
+    family_assistance_order true true = true := rfl
+theorem family_assistance_order_depends_on_parentingOrderMade :
+    (family_assistance_order false true = false) ∧
+      family_assistance_order true true = true := by constructor <;> rfl
+theorem family_assistance_order_depends_on_subjectToBestInterests :
+    (family_assistance_order true false = false) ∧
+      family_assistance_order true true = true := by constructor <;> rfl
+theorem family_assistance_order_rejecting_assignment :
+    family_assistance_order false false = false := rfl
+
+/- Reviewed on 2026-12-17. The child’s best interests are paramount when deciding whether to make a particular subsection (1) order.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65L Family consultants may be required to supervise or assist compliance with parenting orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2. -/
+def family_paramount_consideration (decidingWhetherToMakeConsultantOrder : Bool) : Bool :=
+  decidingWhetherToMakeConsultantOrder
+theorem family_paramount_consideration_satisfying_assignment :
+    family_paramount_consideration true = true := rfl
+theorem family_paramount_consideration_depends_on_decidingWhetherToMakeConsultantOrder :
+    (family_paramount_consideration false = false) ∧
+      family_paramount_consideration true = true := by constructor <;> rfl
+theorem family_paramount_consideration_rejecting_assignment :
+    family_paramount_consideration false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -2688,5 +2739,41 @@ theorem family_party_entitlement_input_assignments_are_distinct : (booleanAssign
 theorem family_party_entitlement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem family_party_entitlement_truth_table_true_count : booleanTrueCount family_party_entitlement_truth_table = 1 := by decide
 theorem family_party_entitlement_truth_table_false_count : booleanFalseCount family_party_entitlement_truth_table = 3 := by decide
+
+def family_supervise_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentingOrderMade, subjectToBestInterests] =>
+        family_supervise_order parentingOrderMade subjectToBestInterests
+    | _ => false)
+theorem family_supervise_order_truth_table_row_count : family_supervise_order_truth_table.length = 4 := by simp [family_supervise_order_truth_table, booleanAssignments_length]
+theorem family_supervise_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_supervise_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_supervise_order_truth_table_true_count : booleanTrueCount family_supervise_order_truth_table = 1 := by decide
+theorem family_supervise_order_truth_table_false_count : booleanFalseCount family_supervise_order_truth_table = 3 := by decide
+
+def family_assistance_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [parentingOrderMade, subjectToBestInterests] =>
+        family_assistance_order parentingOrderMade subjectToBestInterests
+    | _ => false)
+theorem family_assistance_order_truth_table_row_count : family_assistance_order_truth_table.length = 4 := by simp [family_assistance_order_truth_table, booleanAssignments_length]
+theorem family_assistance_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_assistance_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_assistance_order_truth_table_true_count : booleanTrueCount family_assistance_order_truth_table = 1 := by decide
+theorem family_assistance_order_truth_table_false_count : booleanFalseCount family_assistance_order_truth_table = 3 := by decide
+
+def family_paramount_consideration_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [decidingWhetherToMakeConsultantOrder] =>
+        family_paramount_consideration decidingWhetherToMakeConsultantOrder
+    | _ => false)
+theorem family_paramount_consideration_truth_table_row_count : family_paramount_consideration_truth_table.length = 2 := by simp [family_paramount_consideration_truth_table, booleanAssignments_length]
+theorem family_paramount_consideration_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_paramount_consideration_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_paramount_consideration_truth_table_true_count : booleanTrueCount family_paramount_consideration_truth_table = 1 := by decide
+theorem family_paramount_consideration_truth_table_false_count : booleanFalseCount family_paramount_consideration_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

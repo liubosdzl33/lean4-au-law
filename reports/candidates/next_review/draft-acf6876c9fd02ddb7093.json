@@ -1,0 +1,192 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:28:30.280954+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "103",
+  "provision_key": "v3:c83ff1cdee01f84578f2710974a0d3acc13d017e27662694c834088b23a322f7",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 103 Bogus documents not to be given etc.",
+  "extractor_version": 5,
+  "provision_sha256": "988e4ecb9f257e188bc6760f780e7e0278ba8fc1c7f5d652660afec5711bfe78",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 300,
+    "sha256": "988e4ecb9f257e188bc6760f780e7e0278ba8fc1c7f5d652660afec5711bfe78"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_acf6876c9fd02ddb7093.",
+  "usage": {
+    "elapsed_ms": 4660.31,
+    "prompt_sha256": "b70830ba1a6ed1eb0d565b5b24bda077b3a246fc5206952893157c8180e091dd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 390,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 382,
+    "load_duration_ns": 137819801
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4660.31,
+        "prompt_sha256": "b70830ba1a6ed1eb0d565b5b24bda077b3a246fc5206952893157c8180e091dd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 390,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 382,
+        "load_duration_ns": 137819801
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_acf6876c9fd02ddb7093",
+    "meaning": "A non-citizen must not give, present, produce or provide a bogus document to an officer, authorised system, the Minister or the ART.",
+    "inputs": [
+      "non_citizen",
+      "document_bogus",
+      "officer_recipient",
+      "authorised_system_recipient",
+      "minister_recipient",
+      "art_recipient"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "non_citizen",
+          "value": true
+        },
+        {
+          "input": "document_bogus",
+          "value": true
+        },
+        {
+          "input": "officer_recipient",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "non_citizen",
+          "value": true
+        },
+        {
+          "input": "document_bogus",
+          "value": true
+        },
+        {
+          "input": "authorised_system_recipient",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "non_citizen",
+          "value": true
+        },
+        {
+          "input": "document_bogus",
+          "value": true
+        },
+        {
+          "input": "minister_recipient",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "non_citizen",
+          "value": true
+        },
+        {
+          "input": "document_bogus",
+          "value": true
+        },
+        {
+          "input": "art_recipient",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the intent behind 'bogus document' as defined in the Act",
+      "Does not model the consequences of violating this rule",
+      "Does not model the definition of 'authorised system'",
+      "Does not model the definition of 'ART'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "non_citizen"
+          },
+          {
+            "var": "document_bogus"
+          },
+          {
+            "var": "officer_recipient"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "non_citizen"
+          },
+          {
+            "var": "document_bogus"
+          },
+          {
+            "var": "authorised_system_recipient"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "non_citizen"
+          },
+          {
+            "var": "document_bogus"
+          },
+          {
+            "var": "minister_recipient"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "non_citizen"
+          },
+          {
+            "var": "document_bogus"
+          },
+          {
+            "var": "art_recipient"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 40,
+    "sha256": "b6cf14f0b68b7fdbf4d2f9964ddd8e3ed124c94d6d0bd532f7ee6a4f5e3109b4"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 15,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,161 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:27:48.226630+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "65Y",
+  "provision_key": "v3:cd40cebedf699bd4c4fb1186d46ee0b38cef0b57568bc0319d1a02cdf70346a2",
+  "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65Y Obligations if certain parenting orders have been made: taking or sending a child outside Australia",
+  "extractor_version": 5,
+  "provision_sha256": "2dc08bb63a63ca0f100aa3fd3cf3d5abbd0e3b4817a69d3ebdb08853c6d76094",
+  "focus": "1",
+  "focus_span": {
+    "start": 104,
+    "end": 1141,
+    "sha256": "9012b7dd687a46e38d3fdae6408eeb9c0adc59ad4e1abe122db45f06680a874f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_18b53113af800b7be8b8.",
+  "usage": {
+    "elapsed_ms": 3755.2,
+    "prompt_sha256": "045216534e37031d3dd3a103b0ce98d65162567b187a6f5761853d74978d9895",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 617,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 352,
+    "load_duration_ns": 127483929
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3755.2,
+        "prompt_sha256": "045216534e37031d3dd3a103b0ce98d65162567b187a6f5761853d74978d9895",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 617,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 352,
+        "load_duration_ns": 127483929
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_18b53113af800b7be8b8",
+    "meaning": "true means the person commits an offence as defined in subsection 1 of section 65Y",
+    "inputs": [
+      "parenting_order_in_force",
+      "child_taken_outside_australia",
+      "consent_obtained",
+      "court_order_compliant",
+      "person_party_to_proceedings",
+      "acting_on_be_half_of_party"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "parenting_order_in_force",
+          "value": true
+        },
+        {
+          "input": "child_taken_outside_australia",
+          "value": true
+        },
+        {
+          "input": "consent_obtained",
+          "value": true
+        },
+        {
+          "input": "court_order_compliant",
+          "value": true
+        },
+        {
+          "input": "person_party_to_proceedings",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "parenting_order_in_force",
+          "value": true
+        },
+        {
+          "input": "child_taken_outside_australia",
+          "value": true
+        },
+        {
+          "input": "court_order_compliant",
+          "value": true
+        },
+        {
+          "input": "acting_on_be_half_of_party",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the absence of a parenting order",
+      "the child not being taken outside Australia",
+      "consent not being obtained",
+      "court order not being compliant",
+      "person not being a party to proceedings",
+      "acting not on behalf of a party"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "parenting_order_in_force"
+          },
+          {
+            "var": "child_taken_outside_australia"
+          },
+          {
+            "var": "consent_obtained"
+          },
+          {
+            "var": "court_order_compliant"
+          },
+          {
+            "var": "person_party_to_proceedings"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "parenting_order_in_force"
+          },
+          {
+            "var": "child_taken_outside_australia"
+          },
+          {
+            "var": "court_order_compliant"
+          },
+          {
+            "var": "acting_on_be_half_of_party"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 104,
+    "end": 139,
+    "sha256": "16eabc02bd00ed0fb3c19d05e5853eae8bf24682ee97695b0bf991d76adc3a9c"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:26:45.893788+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "201A",
+  "provision_key": "v3:b68187dbe6ec33e7f936a3555c37d9e6939499b5241637f8b242c3be2c4979de",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201A Minimum number of directors",
+  "extractor_version": 5,
+  "provision_sha256": "4abfa9e6b7ff3df3edadb93dc247d41891900595e8bca7b4e73c96ef835c8401",
+  "focus": "1",
+  "focus_span": {
+    "start": 55,
+    "end": 163,
+    "sha256": "b951087c59e34ee353cb6e855aff2b2cbf4806c8b5244e8c019d7e43acccd050"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c55ce662a01c87edc9fb.",
+  "usage": {
+    "elapsed_ms": 2730.62,
+    "prompt_sha256": "cfc2edafd9f22bca82fe662f38b80e6ae608d03e0445583123eac7c22d6e3fdc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 346,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 252,
+    "load_duration_ns": 133387219
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2730.62,
+        "prompt_sha256": "cfc2edafd9f22bca82fe662f38b80e6ae608d03e0445583123eac7c22d6e3fdc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 346,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 252,
+        "load_duration_ns": 133387219
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_c55ce662a01c87edc9fb",
+    "meaning": "A proprietary company has at least 1 director who ordinarily resides in Australia.",
+    "inputs": [
+      "proprietary_company",
+      "director_count_at_least_one",
+      "director_resides_in_australia"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proprietary_company",
+          "value": true
+        },
+        {
+          "input": "director_count_at_least_one",
+          "value": true
+        },
+        {
+          "input": "director_resides_in_australia",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the exception for companies with a sole director who is a foreigner and has a place of residence in Australia",
+      "Does not model the exception for companies with a sole director who is a foreigner and has a place of residence outside Australia but is a citizen of Australia",
+      "Does not model the exception for companies with a sole director who is a foreigner and has a place of residence outside Australia but is a permanent resident of Australia"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "proprietary_company"
+      },
+      {
+        "var": "director_count_at_least_one"
+      },
+      {
+        "var": "director_resides_in_australia"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 55,
+    "end": 162,
+    "sha256": "25c7e838178ead5f8459a037aa6f99f255ab5cab0c79b659c7fd3cc3967e8603"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

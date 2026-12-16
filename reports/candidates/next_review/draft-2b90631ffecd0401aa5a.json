@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:27:01.609986+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "201B",
+  "provision_key": "v3:1ba657e8a6b23eb97b1e1ee682bd1ed2dc9bfe06a97baafb1cab50485f6b6331",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201B Who can be a director",
+  "extractor_version": 5,
+  "provision_sha256": "98fa0ffa40ae186bd2334d21b660f4d17885368a4a666d194deab5772ed6e810",
+  "focus": "1",
+  "focus_span": {
+    "start": 27,
+    "end": 114,
+    "sha256": "95f06875540032b94db05bcc7fa1fc1735e9328b67767c75a621109f021805cf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_2b90631ffecd0401aa5a.",
+  "usage": {
+    "elapsed_ms": 1808.5,
+    "prompt_sha256": "a2921132ae16c218a5080dd6e4326347c531e19a54b079921b8c40dd29ae9579",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 348,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 159,
+    "load_duration_ns": 128191624
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1808.5,
+        "prompt_sha256": "a2921132ae16c218a5080dd6e4326347c531e19a54b079921b8c40dd29ae9579",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 348,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 159,
+        "load_duration_ns": 128191624
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_2b90631ffecd0401aa5a",
+    "meaning": "true means the individual is at least 18 years old.",
+    "inputs": [
+      "age_at_least_18"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "age_at_least_18",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal status of the individual (e.g., citizenship, residency)",
+      "does not model the corporate governance rules for director appointment",
+      "does not model exceptions to the age requirement (if any)"
+    ]
+  },
+  "formula": {
+    "var": "age_at_least_18"
+  },
+  "evidence_span": {
+    "start": 27,
+    "end": 113,
+    "sha256": "88d18f320576d055706f50b6f668a728db4f1690d5f0374c4e86715acef1d7d1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

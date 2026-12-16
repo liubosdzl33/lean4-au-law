@@ -1,0 +1,65 @@
+{
+  "updated_at_utc": "2026-12-16T16:21:26.185509+00:00",
+  "jobs_sha256": "14599fa27b26fd0bd32f67998327fc1e5f8704aee8cf20a3de536c9a8aa62357",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "initial-pass",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/points_pool/initial-pass.points_pool_drafts.14599fa27b26.failure.json",
+      "failure_report_sha256": "fd6026f66f5216b7b846459c453ca644e4b28d9c57eca13f3d35f9650da94276"
+    },
+    {
+      "name": "initial-fail",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/points_pool/initial-fail.points_pool_drafts.14599fa27b26.failure.json",
+      "failure_report_sha256": "a36ee5000cc91a7eaa5b454de7be278e9018fbe2f327b9a97611252dad58bc4e"
+    },
+    {
+      "name": "initial-pool",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/points_pool/initial-pool.points_pool_drafts.14599fa27b26.failure.json",
+      "failure_report_sha256": "9a3f8c773b207a2ac3a9ddad6e376c9fe402ce1ad7a863d86dc35ce5d36e8ddb"
+    },
+    {
+      "name": "pool-compare",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/points_pool/pool-compare.points_pool_drafts.14599fa27b26.failure.json",
+      "failure_report_sha256": "9cd46179b8726b6a61a1f3a817044628bad757a99a2395f76c77cab7e392bad3"
+    },
+    {
+      "name": "pool-remove",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "853c69bae62536bafc2ae0259a1c4e474b3ec2d402b75f631101f8c8ef012eb0"
+    },
+    {
+      "name": "pool-expiry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b77be28387ef60b956f48cab1b63d0b00a9851b57563d2ac4228281b5c9ae385"
+    },
+    {
+      "name": "extension",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6e14095f2dec5f14ce80bbf1c77d2e64b4df24666b01eedb24a6d4fb6c6de487"
+    },
+    {
+      "name": "notice",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3f881eeb5186a40104c4fee3a7692d31d45ccb296587284fa0a45574e7e593a5"
+    },
+    {
+      "name": "supervise",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "33d1f608b1d1d8f99afb4ba34be59d6014143c9c9b9fd906dc1337332cce0704"
+    },
+    {
+      "name": "completion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "514a5c5befbabcfaafddd2732e45c64be452462d69d726e53a05cd1dc8f44fbe"
+    }
+  ]
+}

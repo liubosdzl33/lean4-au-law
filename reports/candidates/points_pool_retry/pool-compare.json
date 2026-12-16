@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:21:52.582330+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "95",
+  "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool",
+  "extractor_version": 5,
+  "provision_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+  "focus": "2",
+  "focus_span": {
+    "start": 153,
+    "end": 975,
+    "sha256": "2f787aed872826d7cd36faf5fa616219fa7c7cc67dbd100c8ac2878b4674de15"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the score be compared again without reassessment? Name the rule pool_compare.",
+  "usage": {
+    "elapsed_ms": 1508.77,
+    "prompt_sha256": "aeda244bcb54acf95f4af42b0fd31754ef718427ad26f8d290ea8edab6a0b4ae",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 478,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 129557312
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1508.77,
+        "prompt_sha256": "aeda244bcb54acf95f4af42b0fd31754ef718427ad26f8d290ea8edab6a0b4ae",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 478,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 129557312
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rule_pool_compare",
+    "meaning": "true means the score must be compared again without reassessment",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the timing of the notice (within 12 months after the assessment)",
+      "the specific content of the notice (varying the applicable pass mark or the applicable pool mark)",
+      "the absence of reassessment of the score"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 153,
+    "end": 340,
+    "sha256": "c641454cdc99201d9811d5523d0a2a8f0a35b782d3394e504ef38684c1874a70"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

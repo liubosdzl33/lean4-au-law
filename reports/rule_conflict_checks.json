@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d88f75861686bf55d4df619a2e29f59ba0873c0a652082c68624be595192e0db",
+  "scenarios_sha256": "4ed7f995a3974e475f49decf3629263f25e040dcca75df17f6b6e89451adfdef",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -4315,6 +4315,321 @@
           "source_key": "migration-act-1958",
           "provision": "85",
           "sha256": "932f87102b320ac8eb78d3c57032aa19b0a19f2773b3103f61af649d5f2005b1"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-initial-pass-pool",
+      "interpretation": "The initial middle band excludes a score at or above the pass mark.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_initial_pass",
+          "source_key": "migration-act-1958",
+          "provision": "94",
+          "sha256": "ef576f0c0f539ca8d419ba62c2f6c5b5ef328b2d1b043ec6a62667dd1864742c"
+        },
+        {
+          "id": "migration_initial_pool_duty",
+          "source_key": "migration-act-1958",
+          "provision": "94",
+          "sha256": "0caa5a659108a247f4d62dd0053fbfd6bdd8f0a55dc5c29c00efcbe03e0e5886"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-initial-fail-pool",
+      "interpretation": "A score below the pool mark cannot enter the middle band.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_initial_fail",
+          "source_key": "migration-act-1958",
+          "provision": "94",
+          "sha256": "d42682d6e29d05fc29356ef586c967865577c0006b45909680d2dc0b2307b421"
+        },
+        {
+          "id": "migration_initial_pool_duty",
+          "source_key": "migration-act-1958",
+          "provision": "94",
+          "sha256": "0caa5a659108a247f4d62dd0053fbfd6bdd8f0a55dc5c29c00efcbe03e0e5886"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-initial-pass-fail-ordered",
+      "interpretation": "Assume the pool mark is no higher than the pass mark.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_initial_fail",
+          "source_key": "migration-act-1958",
+          "provision": "94",
+          "sha256": "d42682d6e29d05fc29356ef586c967865577c0006b45909680d2dc0b2307b421"
+        },
+        {
+          "id": "migration_initial_pass",
+          "source_key": "migration-act-1958",
+          "provision": "94",
+          "sha256": "ef576f0c0f539ca8d419ba62c2f6c5b5ef328b2d1b043ec6a62667dd1864742c"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-withdrawn-pool",
+      "interpretation": "A withdrawn application is excluded from the initial set-aside duty.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_initial_pool_duty",
+          "source_key": "migration-act-1958",
+          "provision": "94",
+          "sha256": "0caa5a659108a247f4d62dd0053fbfd6bdd8f0a55dc5c29c00efcbe03e0e5886"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-pool-without-notice",
+      "interpretation": "Comparison under section 95(2) requires a notice under section 96.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_pool_compare",
+          "source_key": "migration-act-1958",
+          "provision": "95",
+          "sha256": "54dc6e03db55461329df3fd5b31ae42f9e4d090aff83fc0fb1b05366cab13465"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-pool-pass-remain",
+      "interpretation": "A qualifying comparison cannot be in the middle band.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_pool_pass",
+          "source_key": "migration-act-1958",
+          "provision": "95",
+          "sha256": "cedc54fc88061c45f58900763bba705335beef3942dab190012ebcdaf81c0ab0"
+        },
+        {
+          "id": "migration_pool_remain",
+          "source_key": "migration-act-1958",
+          "provision": "95",
+          "sha256": "f39a9496ce806330c67b9c7c84a60b5e317baf8484f9ea8a9f3475d80ac20ca2"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-pool-fail-remain",
+      "interpretation": "A comparison below the pool mark cannot remain in the middle band.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_pool_fail",
+          "source_key": "migration-act-1958",
+          "provision": "95",
+          "sha256": "f308b675b3e6db2dbf53e35b443c7911c242ff41de535187f35cd9fe71545c60"
+        },
+        {
+          "id": "migration_pool_remain",
+          "source_key": "migration-act-1958",
+          "provision": "95",
+          "sha256": "f39a9496ce806330c67b9c7c84a60b5e317baf8484f9ea8a9f3475d80ac20ca2"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-pool-extension",
+      "interpretation": "For a covered application the period endpoint is two years under section 95A.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 24,
+      "barred": 28,
+      "overlap": 21,
+      "witnesses": [
+        {
+          "inPoolAtCommencement": false,
+          "nonqualifyingUnderTwo": false,
+          "putInPoolAfterCommencement": true,
+          "qualifyingUnderTwo": false,
+          "twoYearPeriodEnded": true
+        },
+        {
+          "inPoolAtCommencement": false,
+          "nonqualifyingUnderTwo": false,
+          "putInPoolAfterCommencement": true,
+          "qualifyingUnderTwo": true,
+          "twoYearPeriodEnded": false
+        },
+        {
+          "inPoolAtCommencement": false,
+          "nonqualifyingUnderTwo": false,
+          "putInPoolAfterCommencement": true,
+          "qualifyingUnderTwo": true,
+          "twoYearPeriodEnded": true
+        },
+        {
+          "inPoolAtCommencement": false,
+          "nonqualifyingUnderTwo": true,
+          "putInPoolAfterCommencement": true,
+          "qualifyingUnderTwo": false,
+          "twoYearPeriodEnded": false
+        },
+        {
+          "inPoolAtCommencement": false,
+          "nonqualifyingUnderTwo": true,
+          "putInPoolAfterCommencement": true,
+          "qualifyingUnderTwo": false,
+          "twoYearPeriodEnded": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_pool_extension",
+          "source_key": "migration-act-1958",
+          "provision": "95A",
+          "sha256": "6d67a2381b6f756c83342ec36924f0ade8f70d5fc538d45bbdfe72c37a0433a2"
+        },
+        {
+          "id": "migration_pool_remove",
+          "source_key": "migration-act-1958",
+          "provision": "95",
+          "sha256": "bc7b3a26b8e0515c2ee4fe0e73cac833464e25f7cc60a481c3c961af74584876"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-pool-expiry-fail",
+      "interpretation": "The raw predicates can overlap without an earliest-event ordering. An actual expiry removal requires that no earlier qualifying event removed the application.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "earlierComparison": true,
+          "earlierQualifying": true,
+          "removedBecausePeriodEnded": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_pool_expiry_fail",
+          "source_key": "migration-act-1958",
+          "provision": "95",
+          "sha256": "3b1470aab2bc23ee28fd0cb71f52c7283b68804faf714f653f14b78cf0d71a1d"
+        },
+        {
+          "id": "migration_pool_pass",
+          "source_key": "migration-act-1958",
+          "provision": "95",
+          "sha256": "cedc54fc88061c45f58900763bba705335beef3942dab190012ebcdaf81c0ab0"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-family-supervision-assistance",
+      "interpretation": "Section 65L permits either or both orders subject to the paramount best-interests consideration.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "parentingOrderMade": true,
+          "subjectToBestInterests": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_assistance_order",
+          "source_key": "family-law-act-1975",
+          "provision": "65L",
+          "sha256": "f79c6cd912f6b01e924ab8dc40b7ff3049ab341fd2fd8689c9cb2a0d4f583d11"
+        },
+        {
+          "id": "family_supervise_order",
+          "source_key": "family-law-act-1975",
+          "provision": "65L",
+          "sha256": "ecc537e2f5f36c370c414d9bb1994e5ef1d7a6b1b9a7f2e2c645ee77ba7af692"
+        }
+      ]
+    },
+    {
+      "id": "points-pool-notice-marks-equal",
+      "interpretation": "Equal marks are permitted and may be varied independently.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "poolEqualsPass": true,
+          "variationOfOneMark": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_marks_equal",
+          "source_key": "migration-act-1958",
+          "provision": "96",
+          "sha256": "720b6b87cca76feed88945eef200b2c32395d2644b55b1a075c5f7bf56ab5c52"
+        },
+        {
+          "id": "migration_marks_independent",
+          "source_key": "migration-act-1958",
+          "provision": "96",
+          "sha256": "bd0a4271a9665564d92d25e346df2df4c082543fcc97a1d2edf03ce7fc83b84a"
         }
       ]
     }

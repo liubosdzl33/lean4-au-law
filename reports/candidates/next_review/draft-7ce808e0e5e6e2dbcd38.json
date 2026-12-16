@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:27:52.111905+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "102",
+  "provision_key": "v3:ff967c3a7d5fa08ac501a4a13fe9a8a60d59e377a8305bde406add0425a45619",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 102 Passenger cards to be correct",
+  "extractor_version": 5,
+  "provision_sha256": "835cb6ac1ffb3f42fec95a25ab045af074a4f64721897cdd3d1cb2e92be11978",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 186,
+    "sha256": "835cb6ac1ffb3f42fec95a25ab045af074a4f64721897cdd3d1cb2e92be11978"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_7ce808e0e5e6e2dbcd38.",
+  "usage": {
+    "elapsed_ms": 1757.08,
+    "prompt_sha256": "a15a0c4c3dcdd6fe4cd412fa53258b371b41dad95720877b3723a0360a6e25f5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 377,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 128301043
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1757.08,
+        "prompt_sha256": "a15a0c4c3dcdd6fe4cd412fa53258b371b41dad95720877b3723a0360a6e25f5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 377,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 128301043
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_7ce808e0e5e6e2dbcd38",
+    "meaning": "true means the passenger card is correctly filled in as required by law",
+    "inputs": [
+      "questions_answered",
+      "incorrect_answers_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "questions_answered",
+          "value": true
+        },
+        {
+          "input": "incorrect_answers_given",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the intent behind the requirement",
+      "does not model the consequences of incorrect answers",
+      "does not model the legal definitions of 'correct' or 'incorrect' answers"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "questions_answered"
+      },
+      {
+        "not": {
+          "var": "incorrect_answers_given"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 33,
+    "sha256": "bf5e5c1fb77d829cbe5723d9d457bb34292f30915e8889fe0661606056366148"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

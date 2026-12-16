@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "92",
+  "provision_key": "v3:ee7a5bc55cc6d331cc3f21a8ac094019904e4ff7ed98e6c872e9a3d97dabd82f",
+  "provision_sha256": "e01fd0b2b70c12b0e8b747bb22bbf2fea8a8890b4de0e856a598b59483360eeb",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "92": {
+      "start": 0,
+      "end": 249,
+      "sha256": "e01fd0b2b70c12b0e8b747bb22bbf2fea8a8890b4de0e856a598b59483360eeb"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_points_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "qualifyingScorePrescribedCriterion"
+      ],
+      "formula": {
+        "var": "qualifyingScorePrescribedCriterion"
+      },
+      "review_note": "The points subdivision operates where receipt of the qualifying score is a prescribed criterion for the visa class.",
+      "passage_ids": [
+        "92"
+      ]
+    }
+  ]
+}

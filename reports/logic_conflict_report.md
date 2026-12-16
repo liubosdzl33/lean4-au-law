@@ -1,9 +1,20 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the arrival control and retirement review
+**Prepared:** 17 December 2026, after the points and pool review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Points, pool and consultant orders
+
+The [new models](../docs/POINTS_AND_POOL.md) add eleven interaction
+scenarios. Initial pass, fail and middle-band outcomes are checked under
+explicit mark-order assumptions. Section 95 timing and section 95A
+extensions require separate findings. Raw event flags can overlap without
+earliest-event ordering. Lean also checks numeric score boundaries.
+
+The [local comparisons](points_pool_bindings.json) differ for eight of ten
+drafts under the supplied bindings. These differences are review leads.
 
 ## Approval, adoption and visa limits
 

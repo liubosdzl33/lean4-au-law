@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "draft-39a14d6d539f3fb18f5a",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:32955b1a0479d49f70c71b463e77c52be9b791af6586cbd0f0c51b50ffc10baa",
+      "focus": "",
+      "task": "When are answers on a visa application compliant with section 101? Name the rule correct_answers."
+    },
+    {
+      "name": "draft-59dbd0625ebc293b5890",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:85cd642b1fe441b279b2307e044e8d3356d54e788f8dc814771a0658248dd5cb",
+      "focus": "2",
+      "task": "When does the family violence exception in subsection (2) apply? Name the rule violence_exception."
+    }
+  ]
+}

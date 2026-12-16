@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:29:19.416173+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "201H",
+  "provision_key": "v3:33c254a47498639997d54983bb4a45f35a620de822049d423effee2806b49561",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201H Directors may appoint other directors (replaceable rule—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "1d1f17664d859ddba6e6fef4b422dae967d091599baa17289494b3f2e75f0095",
+  "focus": "1",
+  "focus_span": {
+    "start": 109,
+    "end": 421,
+    "sha256": "304552e28db035d411de831299e8ae6288b41ca40cfd872f6ede345460befa57"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_a1fb9e2fcc67bd741892.",
+  "usage": {
+    "elapsed_ms": 1987.8,
+    "prompt_sha256": "6f78a5a872b9c2a46f79f833d455bc3edc8c027f040ea8a909b2462f0a883ebd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 408,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 170,
+    "load_duration_ns": 137907295
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1987.8,
+        "prompt_sha256": "6f78a5a872b9c2a46f79f833d455bc3edc8c027f040ea8a909b2462f0a883ebd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 408,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 137907295
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_a1fb9e2fcc67bd741892",
+    "meaning": "A person can be appointed as a director to make up a quorum for a directors’ meeting.",
+    "inputs": [
+      "quorum_needed",
+      "appointment_for_quorum"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "quorum_needed",
+          "value": true
+        },
+        {
+          "input": "appointment_for_quorum",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the requirement for a proprietary company to confirm within 2 months (L2)",
+      "Does not model the exception for total number of directors not being sufficient (L1)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "quorum_needed"
+      },
+      {
+        "var": "appointment_for_quorum"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 109,
+    "end": 360,
+    "sha256": "cf88abe61118365406d3dc0af1b2b0818a0e810275208c21953c02e99a241e57"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

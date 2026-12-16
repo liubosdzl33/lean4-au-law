@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "initial-pass",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "focus": "1",
+      "task": "When does the initial score qualify? Name the rule initial_pass."
+    },
+    {
+      "name": "initial-fail",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "focus": "2",
+      "task": "When does the initial score fail? Name the rule initial_fail."
+    },
+    {
+      "name": "initial-pool",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "focus": "3",
+      "task": "When must an application be put aside? Name the rule initial_pool."
+    },
+    {
+      "name": "pool-compare",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "focus": "2",
+      "task": "When must the score be compared again without reassessment? Name the rule pool_compare."
+    }
+  ]
+}

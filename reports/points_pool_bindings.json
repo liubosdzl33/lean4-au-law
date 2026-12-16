@@ -1,0 +1,677 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/points_pool_retry/initial-pass.json",
+      "candidate_sha256": "d76fe2be7549c4e86e060fd7573142691cdb3c8648dd07beba641a20f9578f1f",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "reviewed_rule": "migration_initial_pass",
+      "reviewed_formula_sha256": "db6b7f8dc56a1d08255df35a62717fe4f39003406b9e48952e2d89132750d248",
+      "assumptions": "Assume an assessment and applicable pass mark. The score comparison is an independent finding.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "atLeastPass": false
+          },
+          "candidate_inputs": {
+            "score_assessed": true,
+            "pass_mark_applicable": true
+          },
+          "reviewed_inputs": {
+            "scoreAtLeastPass": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool_retry/initial-fail.json",
+      "candidate_sha256": "f3a397233a37b6c1e4c8caf8e139b2f065efef7218a19bea2a118e8204275338",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "reviewed_rule": "migration_initial_fail",
+      "reviewed_formula_sha256": "4d2e5027739a2478ccb7110adeb4c3c19d0c4c3f441c6370388b0fc452c41765",
+      "assumptions": "Assume an assessed score and valid applicable pool mark.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool_retry/initial-pool.json",
+      "candidate_sha256": "d701028175a41eb0577f97ae57f0cbaa05c3ef9bd534f067a58e9b0405bb64fc",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "reviewed_rule": "migration_initial_pool_duty",
+      "reviewed_formula_sha256": "0773a3db101785f1543e3f7fb2f7d5d7004c8839f2abb473083ae053d2e6a82d",
+      "assumptions": "Read above as inclusive. The reviewed duty also excludes withdrawn applications.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "atLeastPool": true,
+            "belowPass": true,
+            "withdrawn": true
+          },
+          "candidate_inputs": {
+            "score_above_pool_mark": true,
+            "score_below_pass_mark": true,
+            "score_assessed": true
+          },
+          "reviewed_inputs": {
+            "scoreAtLeastPool": true,
+            "scoreBelowPass": true,
+            "withdrawn": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool_retry/pool-compare.json",
+      "candidate_sha256": "df2c9bbf90a6dad5a3bb8411c80c04eb768c1cc9127bd5ac5d97b90a68e14f3a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "reviewed_rule": "migration_pool_compare",
+      "reviewed_formula_sha256": "2e4c7490ad34a6e94bd5000fd741698df549133b1839755d8c2a4d93b37cc375",
+      "assumptions": "Assume notice refers to section 96. Timing and variation are separately supplied.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": true,
+            "varied": false,
+            "within": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "withinApplicablePeriod": false,
+            "noticeUnder96": true,
+            "applicableMarkVaried": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "varied": false,
+            "within": true
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "withinApplicablePeriod": true,
+            "noticeUnder96": true,
+            "applicableMarkVaried": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "varied": true,
+            "within": false
+          },
+          "candidate_inputs": {
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "withinApplicablePeriod": false,
+            "noticeUnder96": true,
+            "applicableMarkVaried": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool/pool-remove.json",
+      "candidate_sha256": "853c69bae62536bafc2ae0259a1c4e474b3ec2d402b75f631101f8c8ef012eb0",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "reviewed_rule": "migration_pool_remove",
+      "reviewed_formula_sha256": "d4c539109bec030ce7a9d93c24880638b3bbb05750a518152b7229e391e9df7a",
+      "assumptions": "Assessment completion is distinct from the expiry of the applicable period. Qualifying events refer to subsection (2).",
+      "assignments": 16,
+      "differences": 12,
+      "counterexamples": [
+        {
+          "assignment": {
+            "assessed": false,
+            "expired": false,
+            "nonqualifying": false,
+            "qualifying": true
+          },
+          "candidate_inputs": {
+            "assessment_complete": false,
+            "qualifying_score_received": true,
+            "qualifying_score_not_received": false
+          },
+          "reviewed_inputs": {
+            "periodEnded": false,
+            "qualifyingUnderTwo": true,
+            "nonqualifyingUnderTwo": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": false,
+            "expired": false,
+            "nonqualifying": true,
+            "qualifying": false
+          },
+          "candidate_inputs": {
+            "assessment_complete": false,
+            "qualifying_score_received": false,
+            "qualifying_score_not_received": true
+          },
+          "reviewed_inputs": {
+            "periodEnded": false,
+            "qualifyingUnderTwo": false,
+            "nonqualifyingUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": false,
+            "expired": false,
+            "nonqualifying": true,
+            "qualifying": true
+          },
+          "candidate_inputs": {
+            "assessment_complete": false,
+            "qualifying_score_received": true,
+            "qualifying_score_not_received": true
+          },
+          "reviewed_inputs": {
+            "periodEnded": false,
+            "qualifyingUnderTwo": true,
+            "nonqualifyingUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": false,
+            "expired": true,
+            "nonqualifying": false,
+            "qualifying": false
+          },
+          "candidate_inputs": {
+            "assessment_complete": false,
+            "qualifying_score_received": false,
+            "qualifying_score_not_received": false
+          },
+          "reviewed_inputs": {
+            "periodEnded": true,
+            "qualifyingUnderTwo": false,
+            "nonqualifyingUnderTwo": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": false,
+            "expired": true,
+            "nonqualifying": false,
+            "qualifying": true
+          },
+          "candidate_inputs": {
+            "assessment_complete": false,
+            "qualifying_score_received": true,
+            "qualifying_score_not_received": false
+          },
+          "reviewed_inputs": {
+            "periodEnded": true,
+            "qualifyingUnderTwo": true,
+            "nonqualifyingUnderTwo": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": false,
+            "expired": true,
+            "nonqualifying": true,
+            "qualifying": false
+          },
+          "candidate_inputs": {
+            "assessment_complete": false,
+            "qualifying_score_received": false,
+            "qualifying_score_not_received": true
+          },
+          "reviewed_inputs": {
+            "periodEnded": true,
+            "qualifyingUnderTwo": false,
+            "nonqualifyingUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": false,
+            "expired": true,
+            "nonqualifying": true,
+            "qualifying": true
+          },
+          "candidate_inputs": {
+            "assessment_complete": false,
+            "qualifying_score_received": true,
+            "qualifying_score_not_received": true
+          },
+          "reviewed_inputs": {
+            "periodEnded": true,
+            "qualifyingUnderTwo": true,
+            "nonqualifyingUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": true,
+            "expired": false,
+            "nonqualifying": false,
+            "qualifying": true
+          },
+          "candidate_inputs": {
+            "assessment_complete": true,
+            "qualifying_score_received": true,
+            "qualifying_score_not_received": false
+          },
+          "reviewed_inputs": {
+            "periodEnded": false,
+            "qualifyingUnderTwo": true,
+            "nonqualifyingUnderTwo": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": true,
+            "expired": false,
+            "nonqualifying": true,
+            "qualifying": false
+          },
+          "candidate_inputs": {
+            "assessment_complete": true,
+            "qualifying_score_received": false,
+            "qualifying_score_not_received": true
+          },
+          "reviewed_inputs": {
+            "periodEnded": false,
+            "qualifyingUnderTwo": false,
+            "nonqualifyingUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": true,
+            "expired": true,
+            "nonqualifying": false,
+            "qualifying": false
+          },
+          "candidate_inputs": {
+            "assessment_complete": true,
+            "qualifying_score_received": false,
+            "qualifying_score_not_received": false
+          },
+          "reviewed_inputs": {
+            "periodEnded": true,
+            "qualifyingUnderTwo": false,
+            "nonqualifyingUnderTwo": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": true,
+            "expired": true,
+            "nonqualifying": false,
+            "qualifying": true
+          },
+          "candidate_inputs": {
+            "assessment_complete": true,
+            "qualifying_score_received": true,
+            "qualifying_score_not_received": false
+          },
+          "reviewed_inputs": {
+            "periodEnded": true,
+            "qualifyingUnderTwo": true,
+            "nonqualifyingUnderTwo": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "assessed": true,
+            "expired": true,
+            "nonqualifying": true,
+            "qualifying": false
+          },
+          "candidate_inputs": {
+            "assessment_complete": true,
+            "qualifying_score_received": false,
+            "qualifying_score_not_received": true
+          },
+          "reviewed_inputs": {
+            "periodEnded": true,
+            "qualifyingUnderTwo": false,
+            "nonqualifyingUnderTwo": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool/pool-expiry.json",
+      "candidate_sha256": "b77be28387ef60b956f48cab1b63d0b00a9851b57563d2ac4228281b5c9ae385",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "reviewed_rule": "migration_pool_expiry_fail",
+      "reviewed_formula_sha256": "eacbec07e5af6ed80c59f93962aaf222ee1fac4d081f5dd88c8e67dd79b85079",
+      "assumptions": "Removal can also occur on a qualifying or nonqualifying comparison.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "expired": false,
+            "removed": true
+          },
+          "candidate_inputs": {
+            "application_removed_from_pool": true
+          },
+          "reviewed_inputs": {
+            "removedBecausePeriodEnded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool/extension.json",
+      "candidate_sha256": "6e14095f2dec5f14ce80bbf1c77d2e64b4df24666b01eedb24a6d4fb6c6de487",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:8f8a1e93f0f94c94021faad6139bc173a7ad2b3224bbbb42e3ebc3b863225dd7",
+      "reviewed_rule": "migration_pool_extension",
+      "reviewed_formula_sha256": "5594cdcae04a1f7e7ab617c5469bfe5881a3afda061ef728f35ae42a3e564fe9",
+      "assumptions": "Being in the points system alone does not establish the section 95A timing condition.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "atCommencement": false,
+            "later": false,
+            "pointsSystem": true
+          },
+          "candidate_inputs": {
+            "application_in_points_system": true
+          },
+          "reviewed_inputs": {
+            "inPoolAtCommencement": false,
+            "putInPoolAfterCommencement": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "atCommencement": false,
+            "later": true,
+            "pointsSystem": false
+          },
+          "candidate_inputs": {
+            "application_in_points_system": false
+          },
+          "reviewed_inputs": {
+            "inPoolAtCommencement": false,
+            "putInPoolAfterCommencement": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "atCommencement": true,
+            "later": false,
+            "pointsSystem": false
+          },
+          "candidate_inputs": {
+            "application_in_points_system": false
+          },
+          "reviewed_inputs": {
+            "inPoolAtCommencement": true,
+            "putInPoolAfterCommencement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "atCommencement": true,
+            "later": true,
+            "pointsSystem": false
+          },
+          "candidate_inputs": {
+            "application_in_points_system": false
+          },
+          "reviewed_inputs": {
+            "inPoolAtCommencement": true,
+            "putInPoolAfterCommencement": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool/notice.json",
+      "candidate_sha256": "3f881eeb5186a40104c4fee3a7692d31d45ccb296587284fa0a45574e7e593a5",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+      "reviewed_rule": "migration_mark_revoke",
+      "reviewed_formula_sha256": "44f50ad258d05183e6677f0fa67ec297e369c33739786d871ab4dc7bc8a7923d",
+      "assumptions": "Assume the notice is under the same subsection of section 96.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool/supervise.json",
+      "candidate_sha256": "33d1f608b1d1d8f99afb4ba34be59d6014143c9c9b9fd906dc1337332cce0704",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:eed08b5be9e40158249b285083c932f75b60d1b6154cc4d9a16916a8c12fba61",
+      "reviewed_rule": "family_supervise_order",
+      "reviewed_formula_sha256": "3bc1d86a2d0b77916c0d39bd1d7b4001bfc045d211ffb412f21dfbe7779eb55a",
+      "assumptions": "The court must regard best interests as paramount. Authority and reasonableness alone do not encode that consideration.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "authority": false,
+            "bestInterests": true,
+            "order": true,
+            "reasonable": false
+          },
+          "candidate_inputs": {
+            "parenting_order_made": true,
+            "court_has_authority": false,
+            "consultant_supervision_reasonable": false
+          },
+          "reviewed_inputs": {
+            "parentingOrderMade": true,
+            "subjectToBestInterests": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "authority": false,
+            "bestInterests": true,
+            "order": true,
+            "reasonable": true
+          },
+          "candidate_inputs": {
+            "parenting_order_made": true,
+            "court_has_authority": false,
+            "consultant_supervision_reasonable": true
+          },
+          "reviewed_inputs": {
+            "parentingOrderMade": true,
+            "subjectToBestInterests": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "authority": true,
+            "bestInterests": false,
+            "order": true,
+            "reasonable": true
+          },
+          "candidate_inputs": {
+            "parenting_order_made": true,
+            "court_has_authority": true,
+            "consultant_supervision_reasonable": true
+          },
+          "reviewed_inputs": {
+            "parentingOrderMade": true,
+            "subjectToBestInterests": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "authority": true,
+            "bestInterests": true,
+            "order": true,
+            "reasonable": false
+          },
+          "candidate_inputs": {
+            "parenting_order_made": true,
+            "court_has_authority": true,
+            "consultant_supervision_reasonable": false
+          },
+          "reviewed_inputs": {
+            "parentingOrderMade": true,
+            "subjectToBestInterests": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/points_pool/completion.json",
+      "candidate_sha256": "514a5c5befbabcfaafddd2732e45c64be452462d69d726e53a05cd1dc8f44fbe",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:a88cd8b33566c841348878da550097dfc8f823d17b39787011717b27817a883e",
+      "reviewed_rule": "migration_form_completion",
+      "reviewed_formula_sha256": "c6c43398919eda5d20636d9ad8a70923fb5677e3ff6b6c8b78fdb4aebdfeb009",
+      "assumptions": "Assume any other completion is on the person’s behalf. Completion at their direction is excluded from this comparison.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "other": false,
+            "self": true
+          },
+          "candidate_inputs": {
+            "form_filled_by_applicant": true,
+            "form_filled_by_other": false
+          },
+          "reviewed_inputs": {
+            "personFilled": true,
+            "causedFilled": false,
+            "otherwiseFilledOnBehalf": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "other": true,
+            "self": false
+          },
+          "candidate_inputs": {
+            "form_filled_by_applicant": false,
+            "form_filled_by_other": true
+          },
+          "reviewed_inputs": {
+            "personFilled": false,
+            "causedFilled": false,
+            "otherwiseFilledOnBehalf": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "81fa2e5c541fcc6a1cc76989c1bd741b199e6d969fab2a8f316411971d554cf7"
+}

@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "91",
+  "provision_key": "v3:a3899bc8a0f7300f0379f3446843870fd5c2aa198c423e6b1f7a46746272d9d6",
+  "provision_sha256": "22986dfd0ce6b4ccab757879aa1e552ebbe24ff65dbc2bf4cf07741cbefbfb34",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "91": {
+      "start": 0,
+      "end": 289,
+      "sha256": "22986dfd0ce6b4ccab757879aa1e552ebbe24ff65dbc2bf4cf07741cbefbfb34"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_order_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "determinationAppliesOrApplied"
+      ],
+      "formula": {
+        "var": "determinationAppliesOrApplied"
+      },
+      "review_note": "The Minister may choose the order of consideration and disposal, subject to section 86 for disposal.",
+      "passage_ids": [
+        "91"
+      ]
+    }
+  ]
+}

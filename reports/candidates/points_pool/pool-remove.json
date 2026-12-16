@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:20:57.685270+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "95",
+  "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool",
+  "extractor_version": 5,
+  "provision_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+  "focus": "3",
+  "focus_span": {
+    "start": 975,
+    "end": 1570,
+    "sha256": "663d5e88032eb5a1263009ddfedaf39bf01b9d8bb5b35f3cfe47abc598709b83"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an application removed from the pool? Name the rule pool-remove.",
+  "usage": {
+    "elapsed_ms": 2034.29,
+    "prompt_sha256": "44b2abec0153ac78a44fd737bbfc748411ea2fe71ecd4f55bdc86b5f25f80df1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 594,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 168,
+    "load_duration_ns": 128308399
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2012.3,
+        "prompt_sha256": "38119c94450c70bea45ad486d264fbbcdcb72c72ba8160226bac234c03fd15a5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 427,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 131263275
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2034.29,
+        "prompt_sha256": "44b2abec0153ac78a44fd737bbfc748411ea2fe71ecd4f55bdc86b5f25f80df1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 594,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 168,
+        "load_duration_ns": 128308399
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "pool_remove",
+    "meaning": "true means the application is removed from the pool",
+    "inputs": [
+      "assessment_complete",
+      "qualifying_score_received",
+      "qualifying_score_not_received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "assessment_complete",
+          "value": true
+        },
+        {
+          "input": "qualifying_score_received",
+          "value": true
+        },
+        {
+          "input": "qualifying_score_not_received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact timing of the earliest event is not modeled",
+      "the operation of subsection (2) is not explicitly modeled",
+      "the treatment of removal under (3)(a) as failure to receive qualifying score is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "assessment_complete"
+      },
+      {
+        "var": "qualifying_score_received"
+      },
+      {
+        "var": "qualifying_score_not_received"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 975,
+    "end": 1102,
+    "sha256": "df20fec1f5dbb7e650db0dddbced144ab68f798d03748310a2ed53cd84c0b5dc"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

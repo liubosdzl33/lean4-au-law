@@ -1,0 +1,74 @@
+{
+  "jobs": [
+    {
+      "name": "initial-pass",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "focus": "1",
+      "task": "When does the initial score qualify? Name the rule initial-pass."
+    },
+    {
+      "name": "initial-fail",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "focus": "2",
+      "task": "When does the initial score fail? Name the rule initial-fail."
+    },
+    {
+      "name": "initial-pool",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "focus": "3",
+      "task": "When must an application be put aside? Name the rule initial-pool."
+    },
+    {
+      "name": "pool-compare",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "focus": "2",
+      "task": "When must the score be compared again without reassessment? Name the rule pool-compare."
+    },
+    {
+      "name": "pool-remove",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "focus": "3",
+      "task": "When is an application removed from the pool? Name the rule pool-remove."
+    },
+    {
+      "name": "pool-expiry",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "focus": "4",
+      "task": "What is the consequence of expiry? Name the rule pool-expiry."
+    },
+    {
+      "name": "extension",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:8f8a1e93f0f94c94021faad6139bc173a7ad2b3224bbbb42e3ebc3b863225dd7",
+      "focus": "2",
+      "task": "When does the two-year extension apply? Name the rule extension."
+    },
+    {
+      "name": "notice",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+      "focus": "3",
+      "task": "What does a new notice do to a previous notice? Name the rule notice."
+    },
+    {
+      "name": "supervise",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:eed08b5be9e40158249b285083c932f75b60d1b6154cc4d9a16916a8c12fba61",
+      "focus": "1",
+      "task": "When may the court order family consultant supervision? Name the rule supervise."
+    },
+    {
+      "name": "completion",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a88cd8b33566c841348878da550097dfc8f823d17b39787011717b27817a883e",
+      "focus": "",
+      "task": "When is a form taken to have been completed by the applicant? Name the rule completion."
+    }
+  ]
+}

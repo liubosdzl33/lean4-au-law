@@ -27,3 +27,26 @@ The planner fails when a ledger rule cannot be matched to its pinned heading.
 For each item, inspect the full source and cross-references, use local draft
 tools as appropriate, prepare a review specification, then import and build.
 The planner never approves drafts or certifies a provision as complete.
+
+To prepare bounded local drafting jobs from the current worklist, run
+
+```sh
+python3 tools/build_draft_jobs.py --worklist reports/next_review_batch.json \
+  --limit 20 --output /tmp/review-jobs.json
+python3 tools/run_candidate_batch.py --jobs /tmp/review-jobs.json \
+  --output-dir reports/candidates/my-batch --checkpoint reports/my-batch.json --skip-failed
+```
+
+The builder checks source, provision, manifest and ledger pins. It rotates
+between headings, splits numbered subsections where possible and reports
+oversized or ambiguous spans. Use `--offset` to page through the same pinned
+worklist. Each batch needs its own checkpoint and output directory. Failed
+jobs and generated drafts require review. No rule is promoted by this tool.
+
+The checked-in [next jobs](../data/draft_jobs/next_review.json) use a
+preferred set of Corporations, Family Law and Migration Act headings.
+The [local usage report](../reports/next_review_usage.json) records 30
+attempts and 19 checked drafts across the initial run and targeted retry.
+One retry failed validation. The retry for section 65YA narrowed the focus
+to subsection (2), leaving the original subsection (1) request unresolved.
+All drafts remain unreviewed.

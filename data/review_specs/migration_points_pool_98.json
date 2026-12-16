@@ -1,0 +1,45 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "98",
+  "provision_key": "v3:a88cd8b33566c841348878da550097dfc8f823d17b39787011717b27817a883e",
+  "provision_sha256": "7ce4a1bd650272be2214ca635e43438b6ec50710822e6eb122756d35b81e9a5d",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "98": {
+      "start": 0,
+      "end": 227,
+      "sha256": "7ce4a1bd650272be2214ca635e43438b6ec50710822e6eb122756d35b81e9a5d"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_form_completion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "personFilled",
+        "causedFilled",
+        "otherwiseFilledOnBehalf"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personFilled"
+          },
+          {
+            "var": "causedFilled"
+          },
+          {
+            "var": "otherwiseFilledOnBehalf"
+          }
+        ]
+      },
+      "review_note": "A form or passenger card completed at the person’s direction or on their behalf is taken to be completed by them.",
+      "passage_ids": [
+        "98"
+      ]
+    }
+  ]
+}

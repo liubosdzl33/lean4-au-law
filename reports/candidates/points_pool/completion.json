@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:21:26.172118+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "98",
+  "provision_key": "v3:a88cd8b33566c841348878da550097dfc8f823d17b39787011717b27817a883e",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 98 Completion of visa application",
+  "extractor_version": 5,
+  "provision_sha256": "7ce4a1bd650272be2214ca635e43438b6ec50710822e6eb122756d35b81e9a5d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 227,
+    "sha256": "7ce4a1bd650272be2214ca635e43438b6ec50710822e6eb122756d35b81e9a5d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a form taken to have been completed by the applicant? Name the rule completion.",
+  "usage": {
+    "elapsed_ms": 1450.18,
+    "prompt_sha256": "a23c07c2523a1d4e2df203e25b9232a171ddd467aa267c7d59c9c0312076b0e8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 114,
+    "load_duration_ns": 129758694
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1450.18,
+        "prompt_sha256": "a23c07c2523a1d4e2df203e25b9232a171ddd467aa267c7d59c9c0312076b0e8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 114,
+        "load_duration_ns": 129758694
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "form_completion_by_applicant",
+    "meaning": "true means the applicant filled in the form or it was filled in on their behalf",
+    "inputs": [
+      "form_filled_by_applicant",
+      "form_filled_by_other"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "form_filled_by_applicant",
+          "value": true
+        },
+        {
+          "input": "form_filled_by_other",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "intent of the applicant is not modeled",
+      "legal consequences of completion are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "form_filled_by_applicant"
+      },
+      {
+        "var": "form_filled_by_other"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 227,
+    "sha256": "7227a5ac0b6fd5b640dbed81c4b66fbe35eb7b02cca5641aa70635a8dc930aa2"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

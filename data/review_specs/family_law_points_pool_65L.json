@@ -1,0 +1,89 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65L",
+  "provision_key": "v3:eed08b5be9e40158249b285083c932f75b60d1b6154cc4d9a16916a8c12fba61",
+  "provision_sha256": "49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65L": {
+      "start": 0,
+      "end": 859,
+      "sha256": "49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2"
+    },
+    "65L(1)": {
+      "start": 95,
+      "end": 593,
+      "sha256": "bf7673c73a403683953ee897c91d58d3507d36ff72a5908d6192f15a5710457b"
+    },
+    "65L(2)": {
+      "start": 593,
+      "end": 859,
+      "sha256": "9470252acef4b06b6e6e02eed2a8ac447be44278a43d3bb39d45e0f7097f658d"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_supervise_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "parentingOrderMade",
+        "subjectToBestInterests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrderMade"
+          },
+          {
+            "var": "subjectToBestInterests"
+          }
+        ]
+      },
+      "review_note": "A court making a parenting order may also order family-consultant supervision, subject to the paramount best-interests consideration.",
+      "passage_ids": [
+        "65L(1)"
+      ]
+    },
+    {
+      "id": "family_assistance_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "parentingOrderMade",
+        "subjectToBestInterests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrderMade"
+          },
+          {
+            "var": "subjectToBestInterests"
+          }
+        ]
+      },
+      "review_note": "The court may order reasonable assistance requested by a party in relation to compliance and carrying out the order.",
+      "passage_ids": [
+        "65L(1)"
+      ]
+    },
+    {
+      "id": "family_paramount_consideration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "decidingWhetherToMakeConsultantOrder"
+      ],
+      "formula": {
+        "var": "decidingWhetherToMakeConsultantOrder"
+      },
+      "review_note": "The child’s best interests are paramount when deciding whether to make a particular subsection (1) order.",
+      "passage_ids": [
+        "65L(2)"
+      ]
+    }
+  ]
+}

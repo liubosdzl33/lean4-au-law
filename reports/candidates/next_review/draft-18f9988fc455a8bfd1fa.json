@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:29:13.009146+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "105",
+  "provision_key": "v3:df020f29a0e0a9f7721968bb81e7a4dc896d93aee1cbe5d2b3641d92672f6fea",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 105 Particulars of incorrect answers to be given",
+  "extractor_version": 5,
+  "provision_sha256": "8596e35e9699a1fceab923a80b3e079e74af202002050cd9526826eeb17a238a",
+  "focus": "1",
+  "focus_span": {
+    "start": 49,
+    "end": 509,
+    "sha256": "5ed0233c5b0c4a8a48ac22e2ffa45c7014684a9b065dc7115a4b31864d8e2235"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_18f9988fc455a8bfd1fa.",
+  "usage": {
+    "elapsed_ms": 2833.81,
+    "prompt_sha256": "fb970e86b80a918b54080f2ec84b6671836a542569c79f25ff43a05d6d04c4ba",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 456,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 255,
+    "load_duration_ns": 129173432
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2833.81,
+        "prompt_sha256": "fb970e86b80a918b54080f2ec84b6671836a542569c79f25ff43a05d6d04c4ba",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 456,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 255,
+        "load_duration_ns": 129173432
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_18f9988fc455a8bfd1fa",
+    "meaning": "true means the non-citizen is aware that an answer or information was incorrect at the time it was given or provided.",
+    "inputs": [
+      "notice_given",
+      "answer_in_application_form",
+      "answer_in_passenger_card",
+      "information_under_section_104",
+      "response_under_section_107"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "answer_in_application_form",
+          "value": true
+        },
+        {
+          "input": "answer_in_passenger_card",
+          "value": true
+        },
+        {
+          "input": "information_under_section_104",
+          "value": true
+        },
+        {
+          "input": "response_under_section_107",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the timing of when the incorrectness was discovered",
+      "does not model the requirement to notify as soon as practicable",
+      "does not model the consequence of failing to notify"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "answer_in_application_form"
+      },
+      {
+        "var": "answer_in_passenger_card"
+      },
+      {
+        "var": "information_under_section_104"
+      },
+      {
+        "var": "response_under_section_107"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 91,
+    "sha256": "c4a2cb3e00f32829d10511673c32366c4449843f78b213e2ebb16399f508068a"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

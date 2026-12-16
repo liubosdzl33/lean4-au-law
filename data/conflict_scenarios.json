@@ -7105,6 +7105,400 @@
       },
       "expect": "disjoint",
       "interpretation": "An excluded visa class cannot be subject to the power."
+    },
+    {
+      "id": "points-pool-initial-pass-pool",
+      "variables": [
+        "gePass",
+        "scoreAtLeastPool",
+        "withdrawn"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_initial_pass",
+          "inputs": {
+            "scoreAtLeastPass": {
+              "var": "gePass"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_initial_pool_duty",
+          "inputs": {
+            "scoreAtLeastPool": {
+              "var": "scoreAtLeastPool"
+            },
+            "scoreBelowPass": {
+              "not": {
+                "var": "gePass"
+              }
+            },
+            "withdrawn": {
+              "var": "withdrawn"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The initial middle band excludes a score at or above the pass mark."
+    },
+    {
+      "id": "points-pool-initial-fail-pool",
+      "variables": [
+        "gePool",
+        "scoreBelowPass",
+        "withdrawn"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_initial_fail",
+          "inputs": {
+            "scoreBelowPool": {
+              "not": {
+                "var": "gePool"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_initial_pool_duty",
+          "inputs": {
+            "scoreAtLeastPool": {
+              "var": "gePool"
+            },
+            "scoreBelowPass": {
+              "var": "scoreBelowPass"
+            },
+            "withdrawn": {
+              "var": "withdrawn"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A score below the pool mark cannot enter the middle band."
+    },
+    {
+      "id": "points-pool-initial-pass-fail-ordered",
+      "variables": [
+        "gePass",
+        "gePool"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_initial_pass",
+          "inputs": {
+            "scoreAtLeastPass": {
+              "and": [
+                {
+                  "var": "gePool"
+                },
+                {
+                  "var": "gePass"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_initial_fail",
+          "inputs": {
+            "scoreBelowPool": {
+              "not": {
+                "var": "gePool"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Assume the pool mark is no higher than the pass mark."
+    },
+    {
+      "id": "points-pool-withdrawn-pool",
+      "variables": [
+        "scoreAtLeastPool",
+        "scoreBelowPass",
+        "withdrawn"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_initial_pool_duty",
+          "inputs": {
+            "scoreAtLeastPool": {
+              "var": "scoreAtLeastPool"
+            },
+            "scoreBelowPass": {
+              "var": "scoreBelowPass"
+            },
+            "withdrawn": {
+              "var": "withdrawn"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "withdrawn"
+      },
+      "expect": "disjoint",
+      "interpretation": "A withdrawn application is excluded from the initial set-aside duty."
+    },
+    {
+      "id": "points-pool-pool-without-notice",
+      "variables": [
+        "applicableMarkVaried",
+        "noticeUnder96",
+        "withinApplicablePeriod"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_pool_compare",
+          "inputs": {
+            "withinApplicablePeriod": {
+              "var": "withinApplicablePeriod"
+            },
+            "noticeUnder96": {
+              "var": "noticeUnder96"
+            },
+            "applicableMarkVaried": {
+              "var": "applicableMarkVaried"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noticeUnder96"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Comparison under section 95(2) requires a notice under section 96."
+    },
+    {
+      "id": "points-pool-pool-pass-remain",
+      "variables": [
+        "comparisonRequired",
+        "gePass",
+        "scoreAtLeastPool"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_pool_pass",
+          "inputs": {
+            "comparisonRequired": {
+              "var": "comparisonRequired"
+            },
+            "scoreAtLeastPass": {
+              "var": "gePass"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_pool_remain",
+          "inputs": {
+            "comparisonRequired": {
+              "var": "comparisonRequired"
+            },
+            "scoreAtLeastPool": {
+              "var": "scoreAtLeastPool"
+            },
+            "scoreBelowPass": {
+              "not": {
+                "var": "gePass"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying comparison cannot be in the middle band."
+    },
+    {
+      "id": "points-pool-pool-fail-remain",
+      "variables": [
+        "comparisonRequired",
+        "gePool",
+        "scoreBelowPass"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_pool_fail",
+          "inputs": {
+            "comparisonRequired": {
+              "var": "comparisonRequired"
+            },
+            "scoreBelowPool": {
+              "not": {
+                "var": "gePool"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_pool_remain",
+          "inputs": {
+            "comparisonRequired": {
+              "var": "comparisonRequired"
+            },
+            "scoreAtLeastPool": {
+              "var": "gePool"
+            },
+            "scoreBelowPass": {
+              "var": "scoreBelowPass"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A comparison below the pool mark cannot remain in the middle band."
+    },
+    {
+      "id": "points-pool-pool-extension",
+      "variables": [
+        "inPoolAtCommencement",
+        "nonqualifyingUnderTwo",
+        "putInPoolAfterCommencement",
+        "qualifyingUnderTwo",
+        "twoYearPeriodEnded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_pool_extension",
+          "inputs": {
+            "inPoolAtCommencement": {
+              "var": "inPoolAtCommencement"
+            },
+            "putInPoolAfterCommencement": {
+              "var": "putInPoolAfterCommencement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_pool_remove",
+          "inputs": {
+            "periodEnded": {
+              "var": "twoYearPeriodEnded"
+            },
+            "qualifyingUnderTwo": {
+              "var": "qualifyingUnderTwo"
+            },
+            "nonqualifyingUnderTwo": {
+              "var": "nonqualifyingUnderTwo"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "For a covered application the period endpoint is two years under section 95A."
+    },
+    {
+      "id": "points-pool-pool-expiry-fail",
+      "variables": [
+        "earlierComparison",
+        "earlierQualifying",
+        "removedBecausePeriodEnded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_pool_expiry_fail",
+          "inputs": {
+            "removedBecausePeriodEnded": {
+              "var": "removedBecausePeriodEnded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_pool_pass",
+          "inputs": {
+            "comparisonRequired": {
+              "var": "earlierComparison"
+            },
+            "scoreAtLeastPass": {
+              "var": "earlierQualifying"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The raw predicates can overlap without an earliest-event ordering. An actual expiry removal requires that no earlier qualifying event removed the application."
+    },
+    {
+      "id": "points-pool-family-supervision-assistance",
+      "variables": [
+        "parentingOrderMade",
+        "subjectToBestInterests"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_supervise_order",
+          "inputs": {
+            "parentingOrderMade": {
+              "var": "parentingOrderMade"
+            },
+            "subjectToBestInterests": {
+              "var": "subjectToBestInterests"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_assistance_order",
+          "inputs": {
+            "parentingOrderMade": {
+              "var": "parentingOrderMade"
+            },
+            "subjectToBestInterests": {
+              "var": "subjectToBestInterests"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 65L permits either or both orders subject to the paramount best-interests consideration."
+    },
+    {
+      "id": "points-pool-notice-marks-equal",
+      "variables": [
+        "poolEqualsPass",
+        "variationOfOneMark"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_marks_equal",
+          "inputs": {
+            "poolEqualsPass": {
+              "var": "poolEqualsPass"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_marks_independent",
+          "inputs": {
+            "variationOfOneMark": {
+              "var": "variationOfOneMark"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Equal marks are permitted and may be varied independently."
     }
   ]
 }

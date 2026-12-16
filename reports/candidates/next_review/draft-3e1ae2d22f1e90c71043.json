@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:29:22.941314+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "66C",
+  "provision_key": "v3:855d07f0b4cf99fd0728e60e57b801ad26ab3dcbf8c7f7cfa880394ba831869e",
+  "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision B — Objects and principles / section 66C Principles—parents have primary duty to maintain",
+  "extractor_version": 5,
+  "provision_sha256": "1d85f8a23eaba292a76830a6dccab1d6e87494239831bc420159c90104752182",
+  "focus": "1",
+  "focus_span": {
+    "start": 53,
+    "end": 152,
+    "sha256": "395f371ea0cbe115485aebb204e49489587798f57618e76ccc4c843c7de0c993"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_3e1ae2d22f1e90c71043.",
+  "usage": {
+    "elapsed_ms": 1554.07,
+    "prompt_sha256": "ddaa68d8f49c774474cf4f1c5745fc49f9dc102213eea87e6f6d65a5f4c71725",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 330,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 144,
+    "load_duration_ns": 128064301
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1554.07,
+        "prompt_sha256": "ddaa68d8f49c774474cf4f1c5745fc49f9dc102213eea87e6f6d65a5f4c71725",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 330,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 128064301
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_3e1ae2d22f1e90c71043",
+    "meaning": "true means the parents of a child have the primary duty to maintain the child, subject to this Division",
+    "inputs": [
+      "parents_of_child"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "parents_of_child",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "subject_to_division",
+      "applies_only_to_children",
+      "does_not_preclude_other_obligations"
+    ]
+  },
+  "formula": {
+    "var": "parents_of_child"
+  },
+  "evidence_span": {
+    "start": 53,
+    "end": 151,
+    "sha256": "25ddd7989ca272ff4d4b12342b2af27751147890352c456c8deb3346fbf04a20"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

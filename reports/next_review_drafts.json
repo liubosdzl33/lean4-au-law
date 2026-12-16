@@ -1,0 +1,111 @@
+{
+  "updated_at_utc": "2026-12-16T16:29:22.954538+00:00",
+  "jobs_sha256": "2b07ca7859393bfaa9a46624b87c78c681cac075bf523cb88f041943f510815b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "draft-c55ce662a01c87edc9fb",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1c79feb617fde8fda84f68b79495a90c0a520b88dac569944a70ca2c9086ffbb"
+    },
+    {
+      "name": "draft-692edcbfc6ae58fd77a3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "86d16ca5e2e4966db41c3b5301b01d0b9967715eb5b41b35bac3ca7a8461c722"
+    },
+    {
+      "name": "draft-fb3c2e18f5c8be56bb7c",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fcbbefd5cb593ade149469286122dbc948b233f1618eaf2d635ccd7777a53b74"
+    },
+    {
+      "name": "draft-2b90631ffecd0401aa5a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c72b45b7d0a24b948f5609b93a6cbf0ffd3ebeb4aa1a43c713208c42333e64dd"
+    },
+    {
+      "name": "draft-974d34e53e21c7aadba1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "31312a19340ba34cdb98becc34d50f21ba9475ccb1d72057704ebf928a7e0df7"
+    },
+    {
+      "name": "draft-39a14d6d539f3fb18f5a",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be one of the supplied line IDs\n",
+      "failure_report": "reports/candidates/next_review/draft-39a14d6d539f3fb18f5a.next_review_drafts.2b07ca785939.failure.json",
+      "failure_report_sha256": "7c0d779e3313c907be687254fcfbb4d1cc3a0d593e1f9c889a9d424ca58c2557"
+    },
+    {
+      "name": "draft-35c21052f057e77c023a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9a43ea43a99200ee13ca114be63b30b899ae441257b7453cf23e2115401d41b7"
+    },
+    {
+      "name": "draft-18b53113af800b7be8b8",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a8ec9c2647c46da69eab1837b81451f85d61267071cc5f7ea0c648bba3883d60"
+    },
+    {
+      "name": "draft-7ce808e0e5e6e2dbcd38",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9fb1e50196203865359a73bc4f43cca3580940e4d65d8ee1e15aeb64761593b6"
+    },
+    {
+      "name": "draft-6d571399bca51099b631",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "50bc884bb017a51434964b6cbda3fe080f2d1e903d1508612e68ace2d791f760"
+    },
+    {
+      "name": "draft-59dbd0625ebc293b5890",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: formula must reference every declared input; unused inputs: ['consent_written_authenticated', 'court_order_authorizing']\n",
+      "failure_report": "reports/candidates/next_review/draft-59dbd0625ebc293b5890.next_review_drafts.2b07ca785939.failure.json",
+      "failure_report_sha256": "612a6b2e1d49b76d4b9b25ef5ef573e92aac7db6360101b6d95522cdfcca800f"
+    },
+    {
+      "name": "draft-acf6876c9fd02ddb7093",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ce2168ebfe7a09088c8966c0a85ea9e7d8c834e3ef4daed052d565f3324217be"
+    },
+    {
+      "name": "draft-62ba97bd77f86cdf09ee",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9024d9f3c56e27a5317637869c6f4405d71ebb2eb8a43ed49649c620e87e8e63"
+    },
+    {
+      "name": "draft-a9070ff7c58a4e11696e",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6c799ccb68e3a3a3461604a4c2647acc91c49191ca06835f2143f54842a002cb"
+    },
+    {
+      "name": "draft-845383515721c03526f1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "10497d95c4bf13da70a2b83f8f587a71c1dbf4f0fa24edecfd5d8e799745d5d8"
+    },
+    {
+      "name": "draft-889e48ba1b42e39744ce",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "08a3751e4aa8ae232a58dc04be569af63a7d0a5b32d6934a22210e8b2b54c766"
+    },
+    {
+      "name": "draft-efff0ecf84864062d4f4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6debf61412f3d3f9a77cbf882e6b5bf914eaa558b00e405c708c9827169725da"
+    },
+    {
+      "name": "draft-18f9988fc455a8bfd1fa",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ef76e0346f8afe4abc6f4d929db084ca5adab72ef05308f1928c95d8ae5aa7c6"
+    },
+    {
+      "name": "draft-a1fb9e2fcc67bd741892",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "189bafa3b60ccaea22264334ca692a026dc019c9d0c1940cb4260216b93be41d"
+    },
+    {
+      "name": "draft-3e1ae2d22f1e90c71043",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ef8e903d44e36f8659b2f5655cf2cb205d00444476ee9735acb0e44156f8c933"
+    }
+  ]
+}

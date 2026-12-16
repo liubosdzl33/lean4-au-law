@@ -97343,6 +97343,690 @@
       "excerpt_sha256": "a5f84c6b2923e8551554f8a6655374bc1090dca805d3a4aa448bf2df4bbcd14e",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 89 Determination of limit not to mean failure to decide"
+    },
+    {
+      "id": "family_supervise_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A court making a parenting order may also order family-consultant supervision, subject to the paramount best-interests consideration.",
+      "boolean_inputs": [
+        "parentingOrderMade",
+        "subjectToBestInterests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrderMade"
+          },
+          {
+            "var": "subjectToBestInterests"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65L",
+      "provision_key": "v3:eed08b5be9e40158249b285083c932f75b60d1b6154cc4d9a16916a8c12fba61",
+      "extractor_version": 5,
+      "excerpt_sha256": "49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65L Family consultants may be required to supervise or assist compliance with parenting orders / subsection (1)"
+    },
+    {
+      "id": "family_assistance_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may order reasonable assistance requested by a party in relation to compliance and carrying out the order.",
+      "boolean_inputs": [
+        "parentingOrderMade",
+        "subjectToBestInterests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parentingOrderMade"
+          },
+          {
+            "var": "subjectToBestInterests"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65L",
+      "provision_key": "v3:eed08b5be9e40158249b285083c932f75b60d1b6154cc4d9a16916a8c12fba61",
+      "extractor_version": 5,
+      "excerpt_sha256": "49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65L Family consultants may be required to supervise or assist compliance with parenting orders / subsection (1)"
+    },
+    {
+      "id": "family_paramount_consideration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The child’s best interests are paramount when deciding whether to make a particular subsection (1) order.",
+      "boolean_inputs": [
+        "decidingWhetherToMakeConsultantOrder"
+      ],
+      "formula": {
+        "var": "decidingWhetherToMakeConsultantOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65L",
+      "provision_key": "v3:eed08b5be9e40158249b285083c932f75b60d1b6154cc4d9a16916a8c12fba61",
+      "extractor_version": 5,
+      "excerpt_sha256": "49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65L Family consultants may be required to supervise or assist compliance with parenting orders / subsection (2)"
+    },
+    {
+      "id": "migration_order_no_delay_inference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The later application being dealt with first does not itself establish unreasonable delay.",
+      "boolean_inputs": [
+        "earlierUndisposed",
+        "laterSameClassDisposed",
+        "determinationApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "earlierUndisposed"
+          },
+          {
+            "var": "laterSameClassDisposed"
+          },
+          {
+            "var": "determinationApplies"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "90",
+      "provision_key": "v3:fa0e90346589c1d335a7bf0d38c27dc48035ab9142d3f5f9bb23f8840d21c6b6",
+      "extractor_version": 5,
+      "excerpt_sha256": "a28f31d55d565311d4fae16f0e4d3ed1f46348e6eaba9baad9f158b9d175b49b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 90 Order of dealing with limited visas"
+    },
+    {
+      "id": "migration_order_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may choose the order of consideration and disposal, subject to section 86 for disposal.",
+      "boolean_inputs": [
+        "determinationAppliesOrApplied"
+      ],
+      "formula": {
+        "var": "determinationAppliesOrApplied"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "91",
+      "provision_key": "v3:a3899bc8a0f7300f0379f3446843870fd5c2aa198c423e6b1f7a46746272d9d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "22986dfd0ce6b4ccab757879aa1e552ebbe24ff65dbc2bf4cf07741cbefbfb34",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 91 Order of dealing with visas"
+    },
+    {
+      "id": "migration_points_subdivision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The points subdivision operates where receipt of the qualifying score is a prescribed criterion for the visa class.",
+      "boolean_inputs": [
+        "qualifyingScorePrescribedCriterion"
+      ],
+      "formula": {
+        "var": "qualifyingScorePrescribedCriterion"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "92",
+      "provision_key": "v3:ee7a5bc55cc6d331cc3f21a8ac094019904e4ff7ed98e6c872e9a3d97dabd82f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e01fd0b2b70c12b0e8b747bb22bbf2fea8a8890b4de0e856a598b59483360eeb",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 92 Operation of Subdivision"
+    },
+    {
+      "id": "migration_score_points",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Award the prescribed points for each satisfied prescribed qualification.",
+      "boolean_inputs": [
+        "qualificationPrescribed",
+        "qualificationSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualificationPrescribed"
+          },
+          {
+            "var": "qualificationSatisfied"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "93",
+      "provision_key": "v3:42bfb3b3b43004624bef914ca939dc8faf2570ac74b12163b8e2f2f158997e44",
+      "extractor_version": 5,
+      "excerpt_sha256": "532b0356086dd435db926e3f74b243a8200355c2cd9515cc842627a3142c6b87",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 93 Determination of applicant’s score / subsection (1)"
+    },
+    {
+      "id": "migration_score_regulation_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prescribed refers to regulations in force when the assessment is made.",
+      "boolean_inputs": [
+        "regulationInForceAtAssessment"
+      ],
+      "formula": {
+        "var": "regulationInForceAtAssessment"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "93",
+      "provision_key": "v3:42bfb3b3b43004624bef914ca939dc8faf2570ac74b12163b8e2f2f158997e44",
+      "extractor_version": 5,
+      "excerpt_sha256": "532b0356086dd435db926e3f74b243a8200355c2cd9515cc842627a3142c6b87",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 93 Determination of applicant’s score / subsection (2)"
+    },
+    {
+      "id": "migration_initial_pass",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A score at least the applicable pass mark at assessment is qualifying.",
+      "boolean_inputs": [
+        "scoreAtLeastPass"
+      ],
+      "formula": {
+        "var": "scoreAtLeastPass"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "94",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (1)"
+    },
+    {
+      "id": "migration_initial_fail",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A score below the applicable pool mark at assessment is nonqualifying.",
+      "boolean_inputs": [
+        "scoreBelowPool"
+      ],
+      "formula": {
+        "var": "scoreBelowPool"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "94",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (2)"
+    },
+    {
+      "id": "migration_initial_pool",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The middle band requires the application to be set aside unless withdrawn.",
+      "boolean_inputs": [
+        "scoreAtLeastPool",
+        "scoreBelowPass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scoreAtLeastPool"
+          },
+          {
+            "var": "scoreBelowPass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "94",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (3)"
+    },
+    {
+      "id": "migration_initial_pool_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must set the application aside and deal with it under section 95 unless withdrawn.",
+      "boolean_inputs": [
+        "scoreAtLeastPool",
+        "scoreBelowPass",
+        "withdrawn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scoreAtLeastPool"
+          },
+          {
+            "var": "scoreBelowPass"
+          },
+          {
+            "not": {
+              "var": "withdrawn"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "94",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (3)"
+    },
+    {
+      "id": "migration_initial_no_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Setting aside in accordance with this section does not constitute failure to decide.",
+      "boolean_inputs": [
+        "setAsideUnderSection"
+      ],
+      "formula": {
+        "var": "setAsideUnderSection"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "94",
+      "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 94 Initial application of “points” system / subsection (4)"
+    },
+    {
+      "id": "migration_pool_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 95 applies to an application put into a pool.",
+      "boolean_inputs": [
+        "putIntoPool"
+      ],
+      "formula": {
+        "var": "putIntoPool"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "95",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "extractor_version": 5,
+      "excerpt_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (1)"
+    },
+    {
+      "id": "migration_pool_compare",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A timely notice varying a relevant mark triggers comparison without reassessment.",
+      "boolean_inputs": [
+        "withinApplicablePeriod",
+        "noticeUnder96",
+        "applicableMarkVaried"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinApplicablePeriod"
+          },
+          {
+            "var": "noticeUnder96"
+          },
+          {
+            "var": "applicableMarkVaried"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "95",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "extractor_version": 5,
+      "excerpt_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (2)"
+    },
+    {
+      "id": "migration_pool_pass",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On the specified comparison, a score at least the pass mark qualifies.",
+      "boolean_inputs": [
+        "comparisonRequired",
+        "scoreAtLeastPass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comparisonRequired"
+          },
+          {
+            "var": "scoreAtLeastPass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "95",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "extractor_version": 5,
+      "excerpt_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (2)"
+    },
+    {
+      "id": "migration_pool_fail",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On the specified comparison, a score below the pool mark fails.",
+      "boolean_inputs": [
+        "comparisonRequired",
+        "scoreBelowPool"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comparisonRequired"
+          },
+          {
+            "var": "scoreBelowPool"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "95",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "extractor_version": 5,
+      "excerpt_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (2)"
+    },
+    {
+      "id": "migration_pool_remain",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A middle-band score remains pooled until removal.",
+      "boolean_inputs": [
+        "comparisonRequired",
+        "scoreAtLeastPool",
+        "scoreBelowPass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "comparisonRequired"
+          },
+          {
+            "var": "scoreAtLeastPool"
+          },
+          {
+            "var": "scoreBelowPass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "95",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "extractor_version": 5,
+      "excerpt_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (2)"
+    },
+    {
+      "id": "migration_pool_remove",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Removal occurs at the earliest applicable endpoint or qualifying or nonqualifying event.",
+      "boolean_inputs": [
+        "periodEnded",
+        "qualifyingUnderTwo",
+        "nonqualifyingUnderTwo"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "periodEnded"
+          },
+          {
+            "var": "qualifyingUnderTwo"
+          },
+          {
+            "var": "nonqualifyingUnderTwo"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "95",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "extractor_version": 5,
+      "excerpt_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (3)"
+    },
+    {
+      "id": "migration_pool_expiry_fail",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Removal because the period ended is treated as failure to qualify.",
+      "boolean_inputs": [
+        "removedBecausePeriodEnded"
+      ],
+      "formula": {
+        "var": "removedBecausePeriodEnded"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "95",
+      "provision_key": "v3:fb5ae70cfd16b765ac31a1024657f062ade02d8b9e2dcd5ceca7712b6cc41b10",
+      "extractor_version": 5,
+      "excerpt_sha256": "598ea28791c088fb21c5491ebab4a9ba96a8b532b7e88e15bb75c3e92db9f0bf",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95 Applications in pool / subsection (4)"
+    },
+    {
+      "id": "migration_pool_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For covered applications the references to 12 months in section 95(2) and (3) are read as two years.",
+      "boolean_inputs": [
+        "inPoolAtCommencement",
+        "putInPoolAfterCommencement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inPoolAtCommencement"
+          },
+          {
+            "var": "putInPoolAfterCommencement"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "95A",
+      "provision_key": "v3:8f8a1e93f0f94c94021faad6139bc173a7ad2b3224bbbb42e3ebc3b863225dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "4c9803dcb8715d7f595c53f46225f955b394ec31dfff227ae1ff07ab12fd6716",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 95A Extension of period in pool / subsection (2)"
+    },
+    {
+      "id": "migration_mark_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may specify a pool mark by Gazette notice for a visa class.",
+      "boolean_inputs": [
+        "visaClassSpecified"
+      ],
+      "formula": {
+        "var": "visaClassSpecified"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "96",
+      "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (1)"
+    },
+    {
+      "id": "migration_pass_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may specify a pass mark by Gazette notice for a visa class.",
+      "boolean_inputs": [
+        "visaClassSpecified"
+      ],
+      "formula": {
+        "var": "visaClassSpecified"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "96",
+      "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (2)"
+    },
+    {
+      "id": "migration_mark_revoke",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The new notice revokes the previous notice and varies the mark for that class.",
+      "boolean_inputs": [
+        "newNoticeUnderSameSubsection",
+        "sameVisaClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "newNoticeUnderSameSubsection"
+          },
+          {
+            "var": "sameVisaClass"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "96",
+      "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (3)"
+    },
+    {
+      "id": "migration_mark_table_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Copies must be laid before each House within 15 sitting days of that House after publication.",
+      "boolean_inputs": [
+        "noticeUnderOneOrTwo"
+      ],
+      "formula": {
+        "var": "noticeUnderOneOrTwo"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "96",
+      "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (4)"
+    },
+    {
+      "id": "migration_marks_equal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Act permits equal pool and pass marks.",
+      "boolean_inputs": [
+        "poolEqualsPass"
+      ],
+      "formula": {
+        "var": "poolEqualsPass"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "96",
+      "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (5)"
+    },
+    {
+      "id": "migration_marks_independent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Act permits independent variation of the marks.",
+      "boolean_inputs": [
+        "variationOfOneMark"
+      ],
+      "formula": {
+        "var": "variationOfOneMark"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "96",
+      "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision B — The “points” system / section 96 Minister may set pool mark and pass mark / subsection (6)"
+    },
+    {
+      "id": "migration_form_completion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A form or passenger card completed at the person’s direction or on their behalf is taken to be completed by them.",
+      "boolean_inputs": [
+        "personFilled",
+        "causedFilled",
+        "otherwiseFilledOnBehalf"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personFilled"
+          },
+          {
+            "var": "causedFilled"
+          },
+          {
+            "var": "otherwiseFilledOnBehalf"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "98",
+      "provision_key": "v3:a88cd8b33566c841348878da550097dfc8f823d17b39787011717b27817a883e",
+      "extractor_version": 5,
+      "excerpt_sha256": "7ce4a1bd650272be2214ca635e43438b6ec50710822e6eb122756d35b81e9a5d",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 98 Completion of visa application"
+    },
+    {
+      "id": "migration_information_answer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Covered information counts as an answer for the specified provisions, including oral information.",
+      "boolean_inputs": [
+        "informationProvidedToCoveredRecipient",
+        "visaApplicationRelated",
+        "personProvided",
+        "causedProvided",
+        "providedOnBehalf"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationProvidedToCoveredRecipient"
+          },
+          {
+            "var": "visaApplicationRelated"
+          },
+          {
+            "or": [
+              {
+                "var": "personProvided"
+              },
+              {
+                "var": "causedProvided"
+              },
+              {
+                "var": "providedOnBehalf"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "99",
+      "provision_key": "v3:baffb9efcc1b02835f72eb9c414dbdc492aa3806b6b9e90c847f654e2b8cceca",
+      "extractor_version": 5,
+      "excerpt_sha256": "700f12fed9d3304f232480dc84bcafa787bf8ee04a08c31b08087c6d4f330996",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision C — Visas based on incorrect information may be cancelled / section 99 Information is answer"
     }
   ]
 }

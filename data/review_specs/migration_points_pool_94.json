@@ -1,0 +1,135 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "94",
+  "provision_key": "v3:b83c7a3de005e466f8c4e5a5931c438dcee7a7eb44814c12481ef0cf9339c46e",
+  "provision_sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "94": {
+      "start": 0,
+      "end": 999,
+      "sha256": "1e8351cb954c650dcdf8d37ddcb05cfc94ef49907fcdf5f320aa40537869dc7e"
+    },
+    "94(1)": {
+      "start": 42,
+      "end": 217,
+      "sha256": "c285b659a7470a5d9382f7ba3007f4e6b7b918f2968cdc36e38e4a36e5be1918"
+    },
+    "94(2)": {
+      "start": 217,
+      "end": 384,
+      "sha256": "b73271e4b1d3018a03242a5a208cd377fd62169fbfe5079e59b403ac91c106e7"
+    },
+    "94(3)": {
+      "start": 384,
+      "end": 800,
+      "sha256": "4413b59e863dc85734b083beb7686c514d15fb05d95d0402c0310099a76788f0"
+    },
+    "94(4)": {
+      "start": 800,
+      "end": 999,
+      "sha256": "20c88780ef6568bd942328ab3e7f7d1b723cc6e1e12f27f4b035759e05bf7610"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_initial_pass",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "scoreAtLeastPass"
+      ],
+      "formula": {
+        "var": "scoreAtLeastPass"
+      },
+      "review_note": "A score at least the applicable pass mark at assessment is qualifying.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "migration_initial_fail",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scoreBelowPool"
+      ],
+      "formula": {
+        "var": "scoreBelowPool"
+      },
+      "review_note": "A score below the applicable pool mark at assessment is nonqualifying.",
+      "passage_ids": [
+        "94(2)"
+      ]
+    },
+    {
+      "id": "migration_initial_pool",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "scoreAtLeastPool",
+        "scoreBelowPass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scoreAtLeastPool"
+          },
+          {
+            "var": "scoreBelowPass"
+          }
+        ]
+      },
+      "review_note": "The middle band requires the application to be set aside unless withdrawn.",
+      "passage_ids": [
+        "94(3)"
+      ]
+    },
+    {
+      "id": "migration_initial_pool_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "scoreAtLeastPool",
+        "scoreBelowPass",
+        "withdrawn"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scoreAtLeastPool"
+          },
+          {
+            "var": "scoreBelowPass"
+          },
+          {
+            "not": {
+              "var": "withdrawn"
+            }
+          }
+        ]
+      },
+      "review_note": "The Minister must set the application aside and deal with it under section 95 unless withdrawn.",
+      "passage_ids": [
+        "94(3)"
+      ]
+    },
+    {
+      "id": "migration_initial_no_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "setAsideUnderSection"
+      ],
+      "formula": {
+        "var": "setAsideUnderSection"
+      },
+      "review_note": "Setting aside in accordance with this section does not constitute failure to decide.",
+      "passage_ids": [
+        "94(4)"
+      ]
+    }
+  ]
+}

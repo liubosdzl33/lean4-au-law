@@ -1,0 +1,46 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "95A",
+  "provision_key": "v3:8f8a1e93f0f94c94021faad6139bc173a7ad2b3224bbbb42e3ebc3b863225dd7",
+  "provision_sha256": "4c9803dcb8715d7f595c53f46225f955b394ec31dfff227ae1ff07ab12fd6716",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "95A": {
+      "start": 0,
+      "end": 331,
+      "sha256": "4c9803dcb8715d7f595c53f46225f955b394ec31dfff227ae1ff07ab12fd6716"
+    },
+    "95A(2)": {
+      "start": 188,
+      "end": 331,
+      "sha256": "727e7b5f51c044aa388a35891d6799d556281de61148d3cff823489b36552a03"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_pool_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inPoolAtCommencement",
+        "putInPoolAfterCommencement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inPoolAtCommencement"
+          },
+          {
+            "var": "putInPoolAfterCommencement"
+          }
+        ]
+      },
+      "review_note": "For covered applications the references to 12 months in section 95(2) and (3) are read as two years.",
+      "passage_ids": [
+        "95A(2)"
+      ]
+    }
+  ]
+}

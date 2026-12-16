@@ -1,0 +1,47 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "family-law-act-1975",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision_key": "v3:85cd642b1fe441b279b2307e044e8d3356d54e788f8dc814771a0658248dd5cb",
+  "focus": "1",
+  "focus_sha256": "dd8c37df11da1e597a31442dcb508860af48ffdf5334c4bd688e563caccdecbd",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3672.12,
+        "prompt_sha256": "086b405ee881197ae75e257a1e0db06228dc624bad6a1ea81da047dbfe9c8c46",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 642,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 333,
+        "load_duration_ns": 144381737
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['consent_written_authenticated', 'court_order_authorizing']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4581.66,
+        "prompt_sha256": "33447c5e18cc8a517b51d09252635d4b6b70ca88483c99505d4cb57bd9a5cfea",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 967,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 336,
+        "load_duration_ns": 130592780
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3537.1,
+        "prompt_sha256": "809f9b24d802da33a500c58e2adf2d8b71c148b524da3092a1f03068b8f891b3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 961,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 331,
+        "load_duration_ns": 140096116
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['consent_written_authenticated', 'court_order_authorizing']"
+    }
+  ]
+}

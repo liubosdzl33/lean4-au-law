@@ -1,0 +1,146 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "96",
+  "provision_key": "v3:866279022fe39bf6c64bef35c0809a887667b6b86a5815168cf3e42dcaa0601e",
+  "provision_sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "96": {
+      "start": 0,
+      "end": 1036,
+      "sha256": "7302d36cb7ed4a40921bf88172719197c1fe4991c0e6eefc172df5ee515e0c1e"
+    },
+    "96(1)": {
+      "start": 44,
+      "end": 218,
+      "sha256": "25dcf0746cd99f91b1831937c79cd08071dbd1f3a8a2d1a09ca3d5fc6dc93298"
+    },
+    "96(2)": {
+      "start": 218,
+      "end": 420,
+      "sha256": "625e8ce96bdc92dd96bbf0f90bbebeba2b235cbe23399b2c35d41626eae68066"
+    },
+    "96(3)": {
+      "start": 420,
+      "end": 640,
+      "sha256": "2fc4b984936ba23bd8652024d173b46a719073eecd8a459fe2635d7c4937e9c5"
+    },
+    "96(4)": {
+      "start": 640,
+      "end": 856,
+      "sha256": "f148199302bb2f383b750435e43060925e61c2479fc07b2add8e3cea8db8ea75"
+    },
+    "96(5)": {
+      "start": 856,
+      "end": 932,
+      "sha256": "e24423d4cda76f246a29932aa983ce10c31ac424e3b21731152af43dfea679f3"
+    },
+    "96(6)": {
+      "start": 932,
+      "end": 1036,
+      "sha256": "0b3e01986c5f7613e030f03751bbed82f4c9d23699e840270985b98df5bebda1"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_mark_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "visaClassSpecified"
+      ],
+      "formula": {
+        "var": "visaClassSpecified"
+      },
+      "review_note": "The Minister may specify a pool mark by Gazette notice for a visa class.",
+      "passage_ids": [
+        "96(1)"
+      ]
+    },
+    {
+      "id": "migration_pass_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "visaClassSpecified"
+      ],
+      "formula": {
+        "var": "visaClassSpecified"
+      },
+      "review_note": "The Minister may specify a pass mark by Gazette notice for a visa class.",
+      "passage_ids": [
+        "96(2)"
+      ]
+    },
+    {
+      "id": "migration_mark_revoke",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "newNoticeUnderSameSubsection",
+        "sameVisaClass"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "newNoticeUnderSameSubsection"
+          },
+          {
+            "var": "sameVisaClass"
+          }
+        ]
+      },
+      "review_note": "The new notice revokes the previous notice and varies the mark for that class.",
+      "passage_ids": [
+        "96(3)"
+      ]
+    },
+    {
+      "id": "migration_mark_table_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "noticeUnderOneOrTwo"
+      ],
+      "formula": {
+        "var": "noticeUnderOneOrTwo"
+      },
+      "review_note": "Copies must be laid before each House within 15 sitting days of that House after publication.",
+      "passage_ids": [
+        "96(4)"
+      ]
+    },
+    {
+      "id": "migration_marks_equal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "poolEqualsPass"
+      ],
+      "formula": {
+        "var": "poolEqualsPass"
+      },
+      "review_note": "The Act permits equal pool and pass marks.",
+      "passage_ids": [
+        "96(5)"
+      ]
+    },
+    {
+      "id": "migration_marks_independent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "variationOfOneMark"
+      ],
+      "formula": {
+        "var": "variationOfOneMark"
+      },
+      "review_note": "The Act permits independent variation of the marks.",
+      "passage_ids": [
+        "96(6)"
+      ]
+    }
+  ]
+}

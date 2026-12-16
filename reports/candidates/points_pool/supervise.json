@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:21:22.837548+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "65L",
+  "provision_key": "v3:eed08b5be9e40158249b285083c932f75b60d1b6154cc4d9a16916a8c12fba61",
+  "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65L Family consultants may be required to supervise or assist compliance with parenting orders",
+  "extractor_version": 5,
+  "provision_sha256": "49b1ebd9d38aa830dfcd3d7e46d5e98750d3ffa2484286bf670d33a6f785cac2",
+  "focus": "1",
+  "focus_span": {
+    "start": 95,
+    "end": 593,
+    "sha256": "bf7673c73a403683953ee897c91d58d3507d36ff72a5908d6192f15a5710457b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the court order family consultant supervision? Name the rule supervise.",
+  "usage": {
+    "elapsed_ms": 1966.08,
+    "prompt_sha256": "02ec859fc9fe9ef83abbc079256243dc5b59774e50f307509d7f0ba50dbb0d6c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 402,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 174,
+    "load_duration_ns": 138555933
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1966.08,
+        "prompt_sha256": "02ec859fc9fe9ef83abbc079256243dc5b59774e50f307509d7f0ba50dbb0d6c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 402,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 138555933
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "supervise",
+    "meaning": "true means the court may order family consultant supervision of compliance with a parenting order",
+    "inputs": [
+      "parenting_order_made",
+      "court_has_authority",
+      "consultant_supervision_reasonable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "parenting_order_made",
+          "value": true
+        },
+        {
+          "input": "court_has_authority",
+          "value": true
+        },
+        {
+          "input": "consultant_supervision_reasonable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness of supervision is not quantified",
+      "court's discretion is not modeled",
+      "consultant availability is not considered"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "parenting_order_made"
+      },
+      {
+        "var": "court_has_authority"
+      },
+      {
+        "var": "consultant_supervision_reasonable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 95,
+    "end": 249,
+    "sha256": "a6cb64197a558d4b596c8358256fb12bb5b8effeb2e772e54fbfb1a745a2d547"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

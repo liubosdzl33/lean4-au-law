@@ -79,3 +79,6 @@ jobs:
           python3 tools/audit_draft_usage.py --batch reports/visa_cessation_drafts.json,reports/candidates/visa_cessation --output reports/visa_cessation_usage.json --include-reused --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/arrival_controls.json --output reports/arrival_controls_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/arrival_controls_drafts.json,reports/candidates/arrival_controls --output reports/arrival_controls_usage.json --include-reused --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/points_pool.json --output reports/points_pool_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/points_pool_drafts.json,reports/candidates/points_pool --batch reports/points_pool_retry.json,reports/candidates/points_pool_retry --output reports/points_pool_usage.json --include-reused --check
+          python3 tools/audit_draft_usage.py --batch reports/next_review_drafts.json,reports/candidates/next_review --batch reports/next_review_retry.json,reports/candidates/next_review_retry --output reports/next_review_usage.json --include-reused --check

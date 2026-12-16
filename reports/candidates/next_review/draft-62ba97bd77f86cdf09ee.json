@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:28:37.138564+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "201F",
+  "provision_key": "v3:c6e187142524f2f147991b5b943a40e9a0d275385dcec5a0dcd59703a3b2f878",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 1 — Appointment of directors / Subdivision A — General rules / section 201F Special rules for the appointment of directors for single director/single shareholder proprietary companies",
+  "extractor_version": 5,
+  "provision_sha256": "db01ba2be7e83583f8e71250303d58de4e1a31bc9ec333d11e5fac921b5e0154",
+  "focus": "1",
+  "focus_span": {
+    "start": 113,
+    "end": 353,
+    "sha256": "531b9d751f6255ebd6a9c3122a15d4c835896937a3a4d7579aa830e76548ac8c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_62ba97bd77f86cdf09ee.",
+  "usage": {
+    "elapsed_ms": 1845.88,
+    "prompt_sha256": "66108e4763f434e6a847eb6d96c160e74b55b2872044cd0bc45261b188c9929f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 379,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 168,
+    "load_duration_ns": 138109444
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1845.88,
+        "prompt_sha256": "66108e4763f434e6a847eb6d96c160e74b55b2872044cd0bc45261b188c9929f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 379,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 168,
+        "load_duration_ns": 138109444
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_62ba97bd77f86cdf09ee",
+    "meaning": "true means the only director and only shareholder may appoint another director",
+    "inputs": [
+      "director_only",
+      "shareholder_only"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "director_only",
+          "value": true
+        },
+        {
+          "input": "shareholder_only",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the requirement to record the appointment and sign the record",
+      "does not model the exception for death, mental incapacity, or bankruptcy",
+      "does not model the requirement that the company must be a proprietary company"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "director_only"
+      },
+      {
+        "var": "shareholder_only"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 113,
+    "end": 282,
+    "sha256": "32f6f057c3184f432280deee3207b931f98deac36856d59b933b1659a33dc782"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:29:07.648889+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "65ZAA",
+  "provision_key": "v3:72b76f7c7f314281958d0bd5c41d18804939899da331f242718c098f91fe2922",
+  "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision E — Obligations under parenting orders relating to taking or sending children from Australia / section 65ZAA Obligations if proceedings for the making of certain parenting orders are pending: retaining a child outside Australia",
+  "extractor_version": 5,
+  "provision_sha256": "a5c19b6d9b15a18fa66ca8a4c9fdc4ab1f1625908241134015459c0c6b62fde7",
+  "focus": "1",
+  "focus_span": {
+    "start": 125,
+    "end": 1290,
+    "sha256": "b014932fec092d5e35b04984f9519b61d3311b3520b4ede741cac088cf656f9a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_efff0ecf84864062d4f4.",
+  "usage": {
+    "elapsed_ms": 2660.35,
+    "prompt_sha256": "c0007678945356dbc5a0c19267008c50b6b1da0ab561e149e63050e9569132d5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 851,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 232,
+    "load_duration_ns": 127596231
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3572.17,
+        "prompt_sha256": "6538ca01054cef2c07ea4939f7a32ba5270865326b7a8a145228cfc55b5a4fb8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 625,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 319,
+        "load_duration_ns": 126199651
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['consent_given', 'court_order_exists']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2667.62,
+        "prompt_sha256": "87ca4cb5c8797acc1efd5a205f7a247993af8d9e0849eba35a5d2a4e7e8bef4a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 935,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 232,
+        "load_duration_ns": 125838061
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2660.35,
+        "prompt_sha256": "c0007678945356dbc5a0c19267008c50b6b1da0ab561e149e63050e9569132d5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 851,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 232,
+        "load_duration_ns": 127596231
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_efff0ecf84864062d4f4",
+    "meaning": "true means the person retains the child outside Australia without consent or order as specified",
+    "inputs": [
+      "proceedings_pending",
+      "child_taken_outside_australia",
+      "party_to_proceedings",
+      "retains_child_without_consent_or_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proceedings_pending",
+          "value": true
+        },
+        {
+          "input": "child_taken_outside_australia",
+          "value": true
+        },
+        {
+          "input": "retains_child_without_consent_or_order",
+          "value": true
+        },
+        {
+          "input": "party_to_proceedings",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exact nature of the consent or order",
+      "does not model the authentication of consent",
+      "does not model the specific court orders under this Part or State/Territory law"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "proceedings_pending"
+      },
+      {
+        "var": "child_taken_outside_australia"
+      },
+      {
+        "var": "retains_child_without_consent_or_order"
+      },
+      {
+        "var": "party_to_proceedings"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 125,
+    "end": 160,
+    "sha256": "16eabc02bd00ed0fb3c19d05e5853eae8bf24682ee97695b0bf991d76adc3a9c"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

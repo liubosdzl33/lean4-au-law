@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026; current snapshot after NDIS Act sections 53–59
+**Prepared:** 16 December 2026; current snapshot after selected NDIS Act sections 60, 62–64, and 66
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 937 source-reviewed
-Commonwealth rule records across 275 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 955 source-reviewed
+Commonwealth rule records across 280 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 895 predicates, Lean's kernel checks 894 exhaustive truth tables over
-64,832 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 907 predicates, Lean's kernel checks 906 exhaustive truth tables over
+65,072 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 97,600 assignments. Each predicate has at least one
+Together the tables cover 97,840 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -154,6 +154,20 @@ hash-checked ledger contains 937 records across 275 title-section pairs. The
 38-job build passed and the axiom audit checked 10,351 public declarations.
 These checks do not establish consistency of all NDIS sections or all
 Australian legislation.
+
+Sections 60, 62–64, and 66 add 12 predicates over 240 assignments for
+protected-information safe harbours, unauthorized handling and solicitation,
+the two section 64 offence routes, CEO disclosure powers, applicable Rules,
+nominee disclosures, and Royal Commission requirements. Six constants record
+the two-year and 120-unit maxima under sections 62, 63, and 64. The six stored
+Qwen3 8B proposals used 3,284 prompt and 922 generated tokens in 15.547
+seconds; source review restored separate offence elements and disclosure
+routes. Lean witnesses compose section 60 and section 66 authority routes with
+the section 62 offence predicate and check section 63's contravening-disclosure
+condition. The current source-checked ledger contains 955 records across 280
+title-section pairs. The 38-job build passed and the axiom audit checked
+10,485 public declarations. These witnesses are selected compatibility checks,
+not an exhaustive analysis of the NDIS Act or Australian law.
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel
@@ -493,11 +507,12 @@ across Australian law or a proof that the models capture every legal condition.
 
 ## Checks performed
 
-After adding NDIS Act sections 53–59, the source and full-provision hash
-generator regenerated all 937 reviewed records. The `LeanAuLaw` target built
-successfully in 38 jobs, and the axiom audit checked 10,351 public theorem
-declarations. The Boolean inventory covers 895 predicates and 97,600
-assignments; 894 tables are kernel-checked in Lean over 64,832 rows, while the
+After adding selected NDIS Act sections 60, 62–64, and 66, the source and
+full-provision hash generator regenerated all 955 reviewed records. The
+`LeanAuLaw` target built successfully in 38 jobs, and the axiom audit checked
+10,485 public theorem declarations. The Boolean inventory covers 907
+predicates and 97,840 assignments; 906 tables are kernel-checked in Lean over
+65,072 rows, while the
 15-input Migration Act section 46 table is exhaustively enumerated in Python.
 The audit found no `sorry`, `native_decide`, or unapproved project axiom dependencies.
 These checks establish properties of the encoded claims; they do not establish
@@ -1398,9 +1413,9 @@ axioms `propext`, `Quot.sound`, and `Classical.choice`; it found no `sorry`,
 46 truth-table counts remain Python results, while its listed precedence
 theorems are Lean-checked.
 
-The table below is a selected report listing of 529 predicates over 72,486
+The table below is a selected report listing of 541 predicates over 72,726
 assignments, not the full generated inventory. The complete current inventory
-contains 895 predicates over 97,600 assignments as summarized above; the
+contains 907 predicates over 97,840 assignments as summarized above; the
 generator emits the row, true-result, and false-result checks for every
 predicate.
 
@@ -1509,6 +1524,18 @@ predicate.
 | NDIS Act section 57(3) individual self-incrimination excuse | 4 | 1 | 3 |
 | NDIS Act section 58 prescribed State or Territory law exception | 8 | 1 | 7 |
 | NDIS Act section 59 Commonwealth-law exception | 4 | 1 | 3 |
+| NDIS Act section 60(2) protected Agency information routes | 128 | 23 | 105 |
+| NDIS Act section 60(3) deemed Act-purpose route | 32 | 7 | 25 |
+| NDIS Act section 60(4) Agency-to-Commission disclosure | 8 | 1 | 7 |
+| NDIS Act section 62 unauthorised handling offence | 8 | 1 | 7 |
+| NDIS Act section 63 solicitation offence | 8 | 1 | 7 |
+| NDIS Act section 64(1) offer-to-supply offence | 8 | 1 | 7 |
+| NDIS Act section 64(2) holding-out offence | 8 | 1 | 7 |
+| NDIS Act section 66(1)(a) public-interest disclosure power | 16 | 1 | 15 |
+| NDIS Act section 66(1)(b) listed recipient and purpose routes | 4 | 1 | 3 |
+| NDIS Act section 66(2) compliance with applicable Rules | 8 | 7 | 1 |
+| NDIS Act section 66(3) participant-nominee disclosure | 8 | 1 | 7 |
+| NDIS Act section 66(4) Royal Commission disclosure duty | 4 | 1 | 3 |
 | NDIS Supports Rules section 5.1 exclusion predicate | 16 | 15 | 1 |
 | Corporations Act section 1041H scope | 32 | 1 | 31 |
 | Corporations Act section 530(a) liquidator authority | 8 | 1 | 7 |
@@ -2248,7 +2275,7 @@ The Western Australia source cache can be re-verified with
 `python3 tools/verify_western_australia_source.py`; source metadata, byte counts,
 and SHA-256 values are in `data/manifest_western_australia.json`. For a fully
 offline regeneration from already reviewed records, run
-`python3 tools/generate_reviewed_rules.py --offline`; this reuses the 937
+`python3 tools/generate_reviewed_rules.py --offline`; this reuses the 955
 records' stored full-provision digests without verifying current source bytes.
 To re-check source and provision hashes offline, set `LEAN_AU_LAW_SOURCE_DIR` to the local folder of
 hash-pinned documents and omit `--offline`; without that variable, the default

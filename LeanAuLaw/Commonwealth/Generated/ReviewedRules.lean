@@ -21861,6 +21861,327 @@ theorem ndis_act_s57_subsection_1_penalty_units_equals_30 : ndis_act_s57_subsect
 def ndis_act_s57_subsection_1a_civil_penalty_units : Nat := 60
 theorem ndis_act_s57_subsection_1a_civil_penalty_units_equals_60 : ndis_act_s57_subsection_1a_civil_penalty_units = 60 := rfl
 
+/- Reviewed on 2026-12-16. Models selected safe-harbour routes in s 60(2): an action must be recording, disclosure, or use of protected Agency information and be for an Act or s 66 purpose, with the information subject’s express or implied consent, or satisfy one of the two reasonable-belief threat routes. The first input groups the three ordinary purposes; the threat routes retain their separate current/future prevention and past-threat reporting conditions.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 60 Protection of information held by the Agency etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ef22369dade0358d6cd336dafde8ec5ebec3b345ec332106ac250dcbc6f78d8b. -/
+def ndis_act_s60_subsection_2_protected_agency_information_routes (action_is_record_disclosure_or_use information_is_protected_agency_information action_is_for_act_purpose_s66_disclosure_purpose_or_subject_consent person_reasonably_believes_action_prevents_or_lessens_threat action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat person_reasonably_believes_action_reports_past_threat action_is_for_reporting_past_life_health_or_safety_threat : Bool) : Bool :=
+  (action_is_record_disclosure_or_use && information_is_protected_agency_information && (action_is_for_act_purpose_s66_disclosure_purpose_or_subject_consent || (person_reasonably_believes_action_prevents_or_lessens_threat && action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat) || (person_reasonably_believes_action_reports_past_threat && action_is_for_reporting_past_life_health_or_safety_threat)))
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_satisfying_assignment :
+    ndis_act_s60_subsection_2_protected_agency_information_routes true true false false false true true = true := rfl
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_depends_on_action_is_record_disclosure_or_use :
+    (ndis_act_s60_subsection_2_protected_agency_information_routes false true false false false true true = false) ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes true true false false false true true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_depends_on_information_is_protected_agency_information :
+    (ndis_act_s60_subsection_2_protected_agency_information_routes true false false false false true true = false) ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes true true false false false true true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_depends_on_action_is_for_act_purpose_s66_disclosure_purpose_or_subject_consent :
+    (ndis_act_s60_subsection_2_protected_agency_information_routes true true false false false false false = false) ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes true true true false false false false = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_depends_on_person_reasonably_believes_action_prevents_or_lessens_threat :
+    (ndis_act_s60_subsection_2_protected_agency_information_routes true true false false true false false = false) ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes true true false true true false false = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_depends_on_action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat :
+    (ndis_act_s60_subsection_2_protected_agency_information_routes true true false true false false false = false) ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes true true false true true false false = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_depends_on_person_reasonably_believes_action_reports_past_threat :
+    (ndis_act_s60_subsection_2_protected_agency_information_routes true true false false false false true = false) ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes true true false false false true true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_depends_on_action_is_for_reporting_past_life_health_or_safety_threat :
+    (ndis_act_s60_subsection_2_protected_agency_information_routes true true false false false true false = false) ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes true true false false false true true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_rejecting_assignment :
+    ndis_act_s60_subsection_2_protected_agency_information_routes false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 60(3): the listed research, actuarial-analysis, or policy-development use is taken to be for the purposes of the Act when the CEO believes on reasonable grounds that it is reasonably necessary for one or more of those purposes. This does not claim the list exhausts s 60(2).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 60 Protection of information held by the Agency etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ef22369dade0358d6cd336dafde8ec5ebec3b345ec332106ac250dcbc6f78d8b. -/
+def ndis_act_s60_subsection_3_deemed_act_purpose (action_is_recording_disclosure_or_use_of_information ceo_reasonably_believes_action_reasonably_necessary_for_purpose purpose_is_scheme_research purpose_is_actuarial_analysis purpose_is_policy_development : Bool) : Bool :=
+  (action_is_recording_disclosure_or_use_of_information && ceo_reasonably_believes_action_reasonably_necessary_for_purpose && (purpose_is_scheme_research || purpose_is_actuarial_analysis || purpose_is_policy_development))
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_satisfying_assignment :
+    ndis_act_s60_subsection_3_deemed_act_purpose true true false false true = true := rfl
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_depends_on_action_is_recording_disclosure_or_use_of_information :
+    (ndis_act_s60_subsection_3_deemed_act_purpose false true false false true = false) ∧
+      ndis_act_s60_subsection_3_deemed_act_purpose true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_depends_on_ceo_reasonably_believes_action_reasonably_necessary_for_purpose :
+    (ndis_act_s60_subsection_3_deemed_act_purpose true false false false true = false) ∧
+      ndis_act_s60_subsection_3_deemed_act_purpose true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_depends_on_purpose_is_scheme_research :
+    (ndis_act_s60_subsection_3_deemed_act_purpose true true false false false = false) ∧
+      ndis_act_s60_subsection_3_deemed_act_purpose true true true false false = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_depends_on_purpose_is_actuarial_analysis :
+    (ndis_act_s60_subsection_3_deemed_act_purpose true true false false false = false) ∧
+      ndis_act_s60_subsection_3_deemed_act_purpose true true false true false = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_depends_on_purpose_is_policy_development :
+    (ndis_act_s60_subsection_3_deemed_act_purpose true true false false false = false) ∧
+      ndis_act_s60_subsection_3_deemed_act_purpose true true false false true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_rejecting_assignment :
+    ndis_act_s60_subsection_3_deemed_act_purpose false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 60(4): the disclosure route requires a CEO or Agency officer, a Commissioner or Commission officer recipient, and a connection to the Commissioner’s functions or powers.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 60 Protection of information held by the Agency etc..
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: ef22369dade0358d6cd336dafde8ec5ebec3b345ec332106ac250dcbc6f78d8b. -/
+def ndis_act_s60_subsection_4_agency_to_commission_disclosure (discloser_is_ceo_or_agency_officer recipient_is_commissioner_or_commission_officer disclosure_connected_to_commissioner_functions_or_powers : Bool) : Bool :=
+  (discloser_is_ceo_or_agency_officer && recipient_is_commissioner_or_commission_officer && disclosure_connected_to_commissioner_functions_or_powers)
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_satisfying_assignment :
+    ndis_act_s60_subsection_4_agency_to_commission_disclosure true true true = true := rfl
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_depends_on_discloser_is_ceo_or_agency_officer :
+    (ndis_act_s60_subsection_4_agency_to_commission_disclosure false true true = false) ∧
+      ndis_act_s60_subsection_4_agency_to_commission_disclosure true true true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_depends_on_recipient_is_commissioner_or_commission_officer :
+    (ndis_act_s60_subsection_4_agency_to_commission_disclosure true false true = false) ∧
+      ndis_act_s60_subsection_4_agency_to_commission_disclosure true true true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_depends_on_disclosure_connected_to_commissioner_functions_or_powers :
+    (ndis_act_s60_subsection_4_agency_to_commission_disclosure true true false = false) ∧
+      ndis_act_s60_subsection_4_agency_to_commission_disclosure true true true = true := by constructor <;> rfl
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_rejecting_assignment :
+    ndis_act_s60_subsection_4_agency_to_commission_disclosure false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 62’s three offence elements. The Act-authority input is explicit so selected s 60 and s 66 permission routes can be composed with this offence screen; the screen does not determine prosecution, guilt, or sentence.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 62 Offence—unauthorised use or disclosure of protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 86db7a7afd7c6c14836b79d4dcdb1753f403aec6cba97e62ccf9b3d762429065. -/
+def ndis_act_s62_unauthorised_protected_agency_information_offence (person_makes_record_discloses_or_uses_information information_is_protected_agency_information person_is_not_authorised_or_required_by_this_act : Bool) : Bool :=
+  (person_makes_record_discloses_or_uses_information && information_is_protected_agency_information && person_is_not_authorised_or_required_by_this_act)
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_satisfying_assignment :
+    ndis_act_s62_unauthorised_protected_agency_information_offence true true true = true := rfl
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_depends_on_person_makes_record_discloses_or_uses_information :
+    (ndis_act_s62_unauthorised_protected_agency_information_offence false true true = false) ∧
+      ndis_act_s62_unauthorised_protected_agency_information_offence true true true = true := by constructor <;> rfl
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_depends_on_information_is_protected_agency_information :
+    (ndis_act_s62_unauthorised_protected_agency_information_offence true false true = false) ∧
+      ndis_act_s62_unauthorised_protected_agency_information_offence true true true = true := by constructor <;> rfl
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_depends_on_person_is_not_authorised_or_required_by_this_act :
+    (ndis_act_s62_unauthorised_protected_agency_information_offence true true false = false) ∧
+      ndis_act_s62_unauthorised_protected_agency_information_offence true true true = true := by constructor <;> rfl
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_rejecting_assignment :
+    ndis_act_s62_unauthorised_protected_agency_information_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 63’s solicitation offence. Actual disclosure is not an input because the source expressly says the offence can apply whether or not protected information is actually disclosed.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 63 Offence—soliciting disclosure of protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: cd4a88447132c3e3aa9bf14ce13cc76c557c40f8d4ff7ebf40efb11320e6414d. -/
+def ndis_act_s63_soliciting_protected_agency_information_offence (person_solicits_disclosure_from_agency_officer_or_another_person solicited_disclosure_would_contravene_this_part information_is_protected_agency_information : Bool) : Bool :=
+  (person_solicits_disclosure_from_agency_officer_or_another_person && solicited_disclosure_would_contravene_this_part && information_is_protected_agency_information)
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_satisfying_assignment :
+    ndis_act_s63_soliciting_protected_agency_information_offence true true true = true := rfl
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_depends_on_person_solicits_disclosure_from_agency_officer_or_another_person :
+    (ndis_act_s63_soliciting_protected_agency_information_offence false true true = false) ∧
+      ndis_act_s63_soliciting_protected_agency_information_offence true true true = true := by constructor <;> rfl
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_depends_on_solicited_disclosure_would_contravene_this_part :
+    (ndis_act_s63_soliciting_protected_agency_information_offence true false true = false) ∧
+      ndis_act_s63_soliciting_protected_agency_information_offence true true true = true := by constructor <;> rfl
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_depends_on_information_is_protected_agency_information :
+    (ndis_act_s63_soliciting_protected_agency_information_offence true true false = false) ∧
+      ndis_act_s63_soliciting_protected_agency_information_offence true true true = true := by constructor <;> rfl
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_rejecting_assignment :
+    ndis_act_s63_soliciting_protected_agency_information_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 64(1) and the s 64(3) exception: offering to supply information about another person is within the offence screen only when the person knows it is protected Agency information and is not acting in the performance or exercise of duties, functions, or powers under the Act.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 64 Offence—offering to supply protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 46efa551a3cdfd2519925a0faa8df4ab3d0d49826c0a6ef83d7b3cc65d5ca012. -/
+def ndis_act_s64_subsection_1_offer_to_supply_offence (person_offers_to_supply_information_about_another_person person_knows_information_is_protected_agency_information person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers : Bool) : Bool :=
+  (person_offers_to_supply_information_about_another_person && person_knows_information_is_protected_agency_information && (!person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers))
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_satisfying_assignment :
+    ndis_act_s64_subsection_1_offer_to_supply_offence true true false = true := rfl
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_depends_on_person_offers_to_supply_information_about_another_person :
+    (ndis_act_s64_subsection_1_offer_to_supply_offence false true false = false) ∧
+      ndis_act_s64_subsection_1_offer_to_supply_offence true true false = true := by constructor <;> rfl
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_depends_on_person_knows_information_is_protected_agency_information :
+    (ndis_act_s64_subsection_1_offer_to_supply_offence true false false = false) ∧
+      ndis_act_s64_subsection_1_offer_to_supply_offence true true false = true := by constructor <;> rfl
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_depends_on_person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers :
+    (ndis_act_s64_subsection_1_offer_to_supply_offence true true false = true) ∧
+      ndis_act_s64_subsection_1_offer_to_supply_offence true true true = false := by constructor <;> rfl
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_rejecting_assignment :
+    ndis_act_s64_subsection_1_offer_to_supply_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 64(2) and the s 64(3) exception separately from the offer route: holding oneself out as able to supply information about another person requires knowledge that it is protected Agency information, subject to the same Act-duties exception.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 64 Offence—offering to supply protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 46efa551a3cdfd2519925a0faa8df4ab3d0d49826c0a6ef83d7b3cc65d5ca012. -/
+def ndis_act_s64_subsection_2_holding_out_offence (person_holds_out_as_able_to_supply_information_about_another_person person_knows_information_is_protected_agency_information person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers : Bool) : Bool :=
+  (person_holds_out_as_able_to_supply_information_about_another_person && person_knows_information_is_protected_agency_information && (!person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers))
+theorem ndis_act_s64_subsection_2_holding_out_offence_satisfying_assignment :
+    ndis_act_s64_subsection_2_holding_out_offence true true false = true := rfl
+theorem ndis_act_s64_subsection_2_holding_out_offence_depends_on_person_holds_out_as_able_to_supply_information_about_another_person :
+    (ndis_act_s64_subsection_2_holding_out_offence false true false = false) ∧
+      ndis_act_s64_subsection_2_holding_out_offence true true false = true := by constructor <;> rfl
+theorem ndis_act_s64_subsection_2_holding_out_offence_depends_on_person_knows_information_is_protected_agency_information :
+    (ndis_act_s64_subsection_2_holding_out_offence true false false = false) ∧
+      ndis_act_s64_subsection_2_holding_out_offence true true false = true := by constructor <;> rfl
+theorem ndis_act_s64_subsection_2_holding_out_offence_depends_on_person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers :
+    (ndis_act_s64_subsection_2_holding_out_offence true true false = true) ∧
+      ndis_act_s64_subsection_2_holding_out_offence true true true = false := by constructor <;> rfl
+theorem ndis_act_s64_subsection_2_holding_out_offence_rejecting_assignment :
+    ndis_act_s64_subsection_2_holding_out_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 66(1)(a) public-interest disclosure power. The information must have been acquired in performance or exercise under the Act, the CEO must be satisfied on reasonable grounds of public interest in a particular case or class, and the CEO determines recipients and purposes. Applicable s 67 Rules are handled separately under subsection (2).
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154. -/
+def ndis_act_s66_subsection_1a_public_interest_disclosure_power (ceo_is_satisfied_on_reasonable_grounds_of_public_interest disclosure_is_in_particular_case_or_class information_acquired_in_performance_or_exercise_under_act recipient_and_purpose_are_determined_by_ceo : Bool) : Bool :=
+  (ceo_is_satisfied_on_reasonable_grounds_of_public_interest && disclosure_is_in_particular_case_or_class && information_acquired_in_performance_or_exercise_under_act && recipient_and_purpose_are_determined_by_ceo)
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_satisfying_assignment :
+    ndis_act_s66_subsection_1a_public_interest_disclosure_power true true true true = true := rfl
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_depends_on_ceo_is_satisfied_on_reasonable_grounds_of_public_interest :
+    (ndis_act_s66_subsection_1a_public_interest_disclosure_power false true true true = false) ∧
+      ndis_act_s66_subsection_1a_public_interest_disclosure_power true true true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_depends_on_disclosure_is_in_particular_case_or_class :
+    (ndis_act_s66_subsection_1a_public_interest_disclosure_power true false true true = false) ∧
+      ndis_act_s66_subsection_1a_public_interest_disclosure_power true true true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_depends_on_information_acquired_in_performance_or_exercise_under_act :
+    (ndis_act_s66_subsection_1a_public_interest_disclosure_power true true false true = false) ∧
+      ndis_act_s66_subsection_1a_public_interest_disclosure_power true true true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_depends_on_recipient_and_purpose_are_determined_by_ceo :
+    (ndis_act_s66_subsection_1a_public_interest_disclosure_power true true true false = false) ∧
+      ndis_act_s66_subsection_1a_public_interest_disclosure_power true true true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_rejecting_assignment :
+    ndis_act_s66_subsection_1a_public_interest_disclosure_power false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 66(1)(b) as the listed-route screen: Commonwealth department or authority for its purposes; a person with the information subject’s consent to collect; Centrelink or Medicare program purposes; or a State or Territory department or authority for its purposes. These are grouped into one explicit input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154. -/
+def ndis_act_s66_subsection_1b_listed_recipient_purpose_routes (information_acquired_in_performance_or_exercise_under_act disclosure_fits_one_of_five_listed_recipient_and_purpose_routes : Bool) : Bool :=
+  (information_acquired_in_performance_or_exercise_under_act && disclosure_fits_one_of_five_listed_recipient_and_purpose_routes)
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_satisfying_assignment :
+    ndis_act_s66_subsection_1b_listed_recipient_purpose_routes true true = true := rfl
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_depends_on_information_acquired_in_performance_or_exercise_under_act :
+    (ndis_act_s66_subsection_1b_listed_recipient_purpose_routes false true = false) ∧
+      ndis_act_s66_subsection_1b_listed_recipient_purpose_routes true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_depends_on_disclosure_fits_one_of_five_listed_recipient_and_purpose_routes :
+    (ndis_act_s66_subsection_1b_listed_recipient_purpose_routes true false = false) ∧
+      ndis_act_s66_subsection_1b_listed_recipient_purpose_routes true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_rejecting_assignment :
+    ndis_act_s66_subsection_1b_listed_recipient_purpose_routes false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the conditional duty in s 66(2): if the disclosure is under s 66(1)(a), (b)(i), or (b)(v) and relevant s 67 Rules have been made, the CEO must act in accordance with them.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154. -/
+def ndis_act_s66_subsection_2_compliance_with_applicable_rules (disclosure_is_under_section_66_subsection_1a_or_1b_i_or_v rules_are_made_for_section_67_purpose ceo_acts_in_accordance_with_those_rules : Bool) : Bool :=
+  ((!(disclosure_is_under_section_66_subsection_1a_or_1b_i_or_v && rules_are_made_for_section_67_purpose)) || ceo_acts_in_accordance_with_those_rules)
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_satisfying_assignment :
+    ndis_act_s66_subsection_2_compliance_with_applicable_rules false false false = true := rfl
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_depends_on_disclosure_is_under_section_66_subsection_1a_or_1b_i_or_v :
+    (ndis_act_s66_subsection_2_compliance_with_applicable_rules false true false = true) ∧
+      ndis_act_s66_subsection_2_compliance_with_applicable_rules true true false = false := by constructor <;> rfl
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_depends_on_rules_are_made_for_section_67_purpose :
+    (ndis_act_s66_subsection_2_compliance_with_applicable_rules true false false = true) ∧
+      ndis_act_s66_subsection_2_compliance_with_applicable_rules true true false = false := by constructor <;> rfl
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_depends_on_ceo_acts_in_accordance_with_those_rules :
+    (ndis_act_s66_subsection_2_compliance_with_applicable_rules true true false = false) ∧
+      ndis_act_s66_subsection_2_compliance_with_applicable_rules true true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_rejecting_assignment :
+    ndis_act_s66_subsection_2_compliance_with_applicable_rules true true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the separate s 66(3) nominee disclosure power, which requires both that the protected Agency information relates to the participant and that it is or was held in Agency records.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154. -/
+def ndis_act_s66_subsection_3_participant_nominee_disclosure (recipient_is_participants_nominee protected_agency_information_relates_to_that_participant information_is_or_was_held_in_agency_records : Bool) : Bool :=
+  (recipient_is_participants_nominee && protected_agency_information_relates_to_that_participant && information_is_or_was_held_in_agency_records)
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_satisfying_assignment :
+    ndis_act_s66_subsection_3_participant_nominee_disclosure true true true = true := rfl
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_depends_on_recipient_is_participants_nominee :
+    (ndis_act_s66_subsection_3_participant_nominee_disclosure false true true = false) ∧
+      ndis_act_s66_subsection_3_participant_nominee_disclosure true true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_depends_on_protected_agency_information_relates_to_that_participant :
+    (ndis_act_s66_subsection_3_participant_nominee_disclosure true false true = false) ∧
+      ndis_act_s66_subsection_3_participant_nominee_disclosure true true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_depends_on_information_is_or_was_held_in_agency_records :
+    (ndis_act_s66_subsection_3_participant_nominee_disclosure true true false = false) ∧
+      ndis_act_s66_subsection_3_participant_nominee_disclosure true true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_rejecting_assignment :
+    ndis_act_s66_subsection_3_participant_nominee_disclosure false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the s 66(4) mandatory disclosure trigger for a Royal Commissions Act 1902 summons, notice, or other requirement where compliance requires disclosure of protected Agency information. The effect of that Act remains an external input; the section 66 duty is expressly subject to it.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154. -/
+def ndis_act_s66_subsection_4_royal_commission_disclosure_duty (ceo_or_agency_officer_is_subject_to_royal_commissions_act_requirement compliance_requires_disclosure_of_protected_agency_information : Bool) : Bool :=
+  (ceo_or_agency_officer_is_subject_to_royal_commissions_act_requirement && compliance_requires_disclosure_of_protected_agency_information)
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_satisfying_assignment :
+    ndis_act_s66_subsection_4_royal_commission_disclosure_duty true true = true := rfl
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_depends_on_ceo_or_agency_officer_is_subject_to_royal_commissions_act_requirement :
+    (ndis_act_s66_subsection_4_royal_commission_disclosure_duty false true = false) ∧
+      ndis_act_s66_subsection_4_royal_commission_disclosure_duty true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_depends_on_compliance_requires_disclosure_of_protected_agency_information :
+    (ndis_act_s66_subsection_4_royal_commission_disclosure_duty true false = false) ∧
+      ndis_act_s66_subsection_4_royal_commission_disclosure_duty true true = true := by constructor <;> rfl
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_rejecting_assignment :
+    ndis_act_s66_subsection_4_royal_commission_disclosure_duty false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records the maximum imprisonment of 2 years stated in section 62. This does not determine sentence or guilt.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 62 Offence—unauthorised use or disclosure of protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 86db7a7afd7c6c14836b79d4dcdb1753f403aec6cba97e62ccf9b3d762429065. -/
+/-- The source amount is expressed in years. -/
+def ndis_act_s62_imprisonment_maximum_years : Nat := 2
+theorem ndis_act_s62_imprisonment_maximum_years_equals_2 : ndis_act_s62_imprisonment_maximum_years = 2 := rfl
+
+/- Reviewed on 2026-12-16. Records the alternative maximum of 120 penalty units stated in section 62. This does not convert units to dollars or determine liability.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 62 Offence—unauthorised use or disclosure of protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 86db7a7afd7c6c14836b79d4dcdb1753f403aec6cba97e62ccf9b3d762429065. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s62_penalty_units : Nat := 120
+theorem ndis_act_s62_penalty_units_equals_120 : ndis_act_s62_penalty_units = 120 := rfl
+
+/- Reviewed on 2026-12-16. Records the maximum imprisonment of 2 years stated in section 63. This does not determine sentence or guilt.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 63 Offence—soliciting disclosure of protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: cd4a88447132c3e3aa9bf14ce13cc76c557c40f8d4ff7ebf40efb11320e6414d. -/
+/-- The source amount is expressed in years. -/
+def ndis_act_s63_imprisonment_maximum_years : Nat := 2
+theorem ndis_act_s63_imprisonment_maximum_years_equals_2 : ndis_act_s63_imprisonment_maximum_years = 2 := rfl
+
+/- Reviewed on 2026-12-16. Records the alternative maximum of 120 penalty units stated in section 63. This does not convert units to dollars or determine liability.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 63 Offence—soliciting disclosure of protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: cd4a88447132c3e3aa9bf14ce13cc76c557c40f8d4ff7ebf40efb11320e6414d. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s63_penalty_units : Nat := 120
+theorem ndis_act_s63_penalty_units_equals_120 : ndis_act_s63_penalty_units = 120 := rfl
+
+/- Reviewed on 2026-12-16. Records the maximum imprisonment of 2 years stated in section 64(1) and (2). This does not determine sentence or guilt.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 64 Offence—offering to supply protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 46efa551a3cdfd2519925a0faa8df4ab3d0d49826c0a6ef83d7b3cc65d5ca012. -/
+/-- The source amount is expressed in years. -/
+def ndis_act_s64_subsections_1_and_2_imprisonment_maximum_years : Nat := 2
+theorem ndis_act_s64_subsections_1_and_2_imprisonment_maximum_years_equals_2 : ndis_act_s64_subsections_1_and_2_imprisonment_maximum_years = 2 := rfl
+
+/- Reviewed on 2026-12-16. Records the alternative maximum of 120 penalty units stated in section 64(1) and (2). This does not convert units to dollars or determine liability.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 64 Offence—offering to supply protected Agency information.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 46efa551a3cdfd2519925a0faa8df4ab3d0d49826c0a6ef83d7b3cc65d5ca012. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s64_subsections_1_and_2_penalty_units : Nat := 120
+theorem ndis_act_s64_subsections_1_and_2_penalty_units_equals_120 : ndis_act_s64_subsections_1_and_2_penalty_units = 120 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -32596,6 +32917,150 @@ theorem ndis_act_s59_commonwealth_law_exception_input_assignments_are_distinct :
 theorem ndis_act_s59_commonwealth_law_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s59_commonwealth_law_exception_truth_table_true_count : booleanTrueCount ndis_act_s59_commonwealth_law_exception_truth_table = 1 := by decide
 theorem ndis_act_s59_commonwealth_law_exception_truth_table_false_count : booleanFalseCount ndis_act_s59_commonwealth_law_exception_truth_table = 3 := by decide
+
+def ndis_act_s60_subsection_2_protected_agency_information_routes_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [action_is_record_disclosure_or_use, information_is_protected_agency_information, action_is_for_act_purpose_s66_disclosure_purpose_or_subject_consent, person_reasonably_believes_action_prevents_or_lessens_threat, action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat, person_reasonably_believes_action_reports_past_threat, action_is_for_reporting_past_life_health_or_safety_threat] =>
+        ndis_act_s60_subsection_2_protected_agency_information_routes action_is_record_disclosure_or_use information_is_protected_agency_information action_is_for_act_purpose_s66_disclosure_purpose_or_subject_consent person_reasonably_believes_action_prevents_or_lessens_threat action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat person_reasonably_believes_action_reports_past_threat action_is_for_reporting_past_life_health_or_safety_threat
+    | _ => false)
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_truth_table_row_count : ndis_act_s60_subsection_2_protected_agency_information_routes_truth_table.length = 128 := by simp [ndis_act_s60_subsection_2_protected_agency_information_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_truth_table_true_count : booleanTrueCount ndis_act_s60_subsection_2_protected_agency_information_routes_truth_table = 23 := by decide
+theorem ndis_act_s60_subsection_2_protected_agency_information_routes_truth_table_false_count : booleanFalseCount ndis_act_s60_subsection_2_protected_agency_information_routes_truth_table = 105 := by decide
+
+def ndis_act_s60_subsection_3_deemed_act_purpose_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [action_is_recording_disclosure_or_use_of_information, ceo_reasonably_believes_action_reasonably_necessary_for_purpose, purpose_is_scheme_research, purpose_is_actuarial_analysis, purpose_is_policy_development] =>
+        ndis_act_s60_subsection_3_deemed_act_purpose action_is_recording_disclosure_or_use_of_information ceo_reasonably_believes_action_reasonably_necessary_for_purpose purpose_is_scheme_research purpose_is_actuarial_analysis purpose_is_policy_development
+    | _ => false)
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_truth_table_row_count : ndis_act_s60_subsection_3_deemed_act_purpose_truth_table.length = 32 := by simp [ndis_act_s60_subsection_3_deemed_act_purpose_truth_table, booleanAssignments_length]
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_truth_table_true_count : booleanTrueCount ndis_act_s60_subsection_3_deemed_act_purpose_truth_table = 7 := by decide
+theorem ndis_act_s60_subsection_3_deemed_act_purpose_truth_table_false_count : booleanFalseCount ndis_act_s60_subsection_3_deemed_act_purpose_truth_table = 25 := by decide
+
+def ndis_act_s60_subsection_4_agency_to_commission_disclosure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [discloser_is_ceo_or_agency_officer, recipient_is_commissioner_or_commission_officer, disclosure_connected_to_commissioner_functions_or_powers] =>
+        ndis_act_s60_subsection_4_agency_to_commission_disclosure discloser_is_ceo_or_agency_officer recipient_is_commissioner_or_commission_officer disclosure_connected_to_commissioner_functions_or_powers
+    | _ => false)
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_truth_table_row_count : ndis_act_s60_subsection_4_agency_to_commission_disclosure_truth_table.length = 8 := by simp [ndis_act_s60_subsection_4_agency_to_commission_disclosure_truth_table, booleanAssignments_length]
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_truth_table_true_count : booleanTrueCount ndis_act_s60_subsection_4_agency_to_commission_disclosure_truth_table = 1 := by decide
+theorem ndis_act_s60_subsection_4_agency_to_commission_disclosure_truth_table_false_count : booleanFalseCount ndis_act_s60_subsection_4_agency_to_commission_disclosure_truth_table = 7 := by decide
+
+def ndis_act_s62_unauthorised_protected_agency_information_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_makes_record_discloses_or_uses_information, information_is_protected_agency_information, person_is_not_authorised_or_required_by_this_act] =>
+        ndis_act_s62_unauthorised_protected_agency_information_offence person_makes_record_discloses_or_uses_information information_is_protected_agency_information person_is_not_authorised_or_required_by_this_act
+    | _ => false)
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_truth_table_row_count : ndis_act_s62_unauthorised_protected_agency_information_offence_truth_table.length = 8 := by simp [ndis_act_s62_unauthorised_protected_agency_information_offence_truth_table, booleanAssignments_length]
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_truth_table_true_count : booleanTrueCount ndis_act_s62_unauthorised_protected_agency_information_offence_truth_table = 1 := by decide
+theorem ndis_act_s62_unauthorised_protected_agency_information_offence_truth_table_false_count : booleanFalseCount ndis_act_s62_unauthorised_protected_agency_information_offence_truth_table = 7 := by decide
+
+def ndis_act_s63_soliciting_protected_agency_information_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_solicits_disclosure_from_agency_officer_or_another_person, solicited_disclosure_would_contravene_this_part, information_is_protected_agency_information] =>
+        ndis_act_s63_soliciting_protected_agency_information_offence person_solicits_disclosure_from_agency_officer_or_another_person solicited_disclosure_would_contravene_this_part information_is_protected_agency_information
+    | _ => false)
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_truth_table_row_count : ndis_act_s63_soliciting_protected_agency_information_offence_truth_table.length = 8 := by simp [ndis_act_s63_soliciting_protected_agency_information_offence_truth_table, booleanAssignments_length]
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_truth_table_true_count : booleanTrueCount ndis_act_s63_soliciting_protected_agency_information_offence_truth_table = 1 := by decide
+theorem ndis_act_s63_soliciting_protected_agency_information_offence_truth_table_false_count : booleanFalseCount ndis_act_s63_soliciting_protected_agency_information_offence_truth_table = 7 := by decide
+
+def ndis_act_s64_subsection_1_offer_to_supply_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_offers_to_supply_information_about_another_person, person_knows_information_is_protected_agency_information, person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers] =>
+        ndis_act_s64_subsection_1_offer_to_supply_offence person_offers_to_supply_information_about_another_person person_knows_information_is_protected_agency_information person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers
+    | _ => false)
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_truth_table_row_count : ndis_act_s64_subsection_1_offer_to_supply_offence_truth_table.length = 8 := by simp [ndis_act_s64_subsection_1_offer_to_supply_offence_truth_table, booleanAssignments_length]
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_truth_table_true_count : booleanTrueCount ndis_act_s64_subsection_1_offer_to_supply_offence_truth_table = 1 := by decide
+theorem ndis_act_s64_subsection_1_offer_to_supply_offence_truth_table_false_count : booleanFalseCount ndis_act_s64_subsection_1_offer_to_supply_offence_truth_table = 7 := by decide
+
+def ndis_act_s64_subsection_2_holding_out_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [person_holds_out_as_able_to_supply_information_about_another_person, person_knows_information_is_protected_agency_information, person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers] =>
+        ndis_act_s64_subsection_2_holding_out_offence person_holds_out_as_able_to_supply_information_about_another_person person_knows_information_is_protected_agency_information person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers
+    | _ => false)
+theorem ndis_act_s64_subsection_2_holding_out_offence_truth_table_row_count : ndis_act_s64_subsection_2_holding_out_offence_truth_table.length = 8 := by simp [ndis_act_s64_subsection_2_holding_out_offence_truth_table, booleanAssignments_length]
+theorem ndis_act_s64_subsection_2_holding_out_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s64_subsection_2_holding_out_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s64_subsection_2_holding_out_offence_truth_table_true_count : booleanTrueCount ndis_act_s64_subsection_2_holding_out_offence_truth_table = 1 := by decide
+theorem ndis_act_s64_subsection_2_holding_out_offence_truth_table_false_count : booleanFalseCount ndis_act_s64_subsection_2_holding_out_offence_truth_table = 7 := by decide
+
+def ndis_act_s66_subsection_1a_public_interest_disclosure_power_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [ceo_is_satisfied_on_reasonable_grounds_of_public_interest, disclosure_is_in_particular_case_or_class, information_acquired_in_performance_or_exercise_under_act, recipient_and_purpose_are_determined_by_ceo] =>
+        ndis_act_s66_subsection_1a_public_interest_disclosure_power ceo_is_satisfied_on_reasonable_grounds_of_public_interest disclosure_is_in_particular_case_or_class information_acquired_in_performance_or_exercise_under_act recipient_and_purpose_are_determined_by_ceo
+    | _ => false)
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_truth_table_row_count : ndis_act_s66_subsection_1a_public_interest_disclosure_power_truth_table.length = 16 := by simp [ndis_act_s66_subsection_1a_public_interest_disclosure_power_truth_table, booleanAssignments_length]
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_truth_table_true_count : booleanTrueCount ndis_act_s66_subsection_1a_public_interest_disclosure_power_truth_table = 1 := by decide
+theorem ndis_act_s66_subsection_1a_public_interest_disclosure_power_truth_table_false_count : booleanFalseCount ndis_act_s66_subsection_1a_public_interest_disclosure_power_truth_table = 15 := by decide
+
+def ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [information_acquired_in_performance_or_exercise_under_act, disclosure_fits_one_of_five_listed_recipient_and_purpose_routes] =>
+        ndis_act_s66_subsection_1b_listed_recipient_purpose_routes information_acquired_in_performance_or_exercise_under_act disclosure_fits_one_of_five_listed_recipient_and_purpose_routes
+    | _ => false)
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_truth_table_row_count : ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_truth_table.length = 4 := by simp [ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_truth_table, booleanAssignments_length]
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_truth_table_true_count : booleanTrueCount ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_truth_table = 1 := by decide
+theorem ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_truth_table_false_count : booleanFalseCount ndis_act_s66_subsection_1b_listed_recipient_purpose_routes_truth_table = 3 := by decide
+
+def ndis_act_s66_subsection_2_compliance_with_applicable_rules_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disclosure_is_under_section_66_subsection_1a_or_1b_i_or_v, rules_are_made_for_section_67_purpose, ceo_acts_in_accordance_with_those_rules] =>
+        ndis_act_s66_subsection_2_compliance_with_applicable_rules disclosure_is_under_section_66_subsection_1a_or_1b_i_or_v rules_are_made_for_section_67_purpose ceo_acts_in_accordance_with_those_rules
+    | _ => false)
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_truth_table_row_count : ndis_act_s66_subsection_2_compliance_with_applicable_rules_truth_table.length = 8 := by simp [ndis_act_s66_subsection_2_compliance_with_applicable_rules_truth_table, booleanAssignments_length]
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_truth_table_true_count : booleanTrueCount ndis_act_s66_subsection_2_compliance_with_applicable_rules_truth_table = 7 := by decide
+theorem ndis_act_s66_subsection_2_compliance_with_applicable_rules_truth_table_false_count : booleanFalseCount ndis_act_s66_subsection_2_compliance_with_applicable_rules_truth_table = 1 := by decide
+
+def ndis_act_s66_subsection_3_participant_nominee_disclosure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [recipient_is_participants_nominee, protected_agency_information_relates_to_that_participant, information_is_or_was_held_in_agency_records] =>
+        ndis_act_s66_subsection_3_participant_nominee_disclosure recipient_is_participants_nominee protected_agency_information_relates_to_that_participant information_is_or_was_held_in_agency_records
+    | _ => false)
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_truth_table_row_count : ndis_act_s66_subsection_3_participant_nominee_disclosure_truth_table.length = 8 := by simp [ndis_act_s66_subsection_3_participant_nominee_disclosure_truth_table, booleanAssignments_length]
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_truth_table_true_count : booleanTrueCount ndis_act_s66_subsection_3_participant_nominee_disclosure_truth_table = 1 := by decide
+theorem ndis_act_s66_subsection_3_participant_nominee_disclosure_truth_table_false_count : booleanFalseCount ndis_act_s66_subsection_3_participant_nominee_disclosure_truth_table = 7 := by decide
+
+def ndis_act_s66_subsection_4_royal_commission_disclosure_duty_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ceo_or_agency_officer_is_subject_to_royal_commissions_act_requirement, compliance_requires_disclosure_of_protected_agency_information] =>
+        ndis_act_s66_subsection_4_royal_commission_disclosure_duty ceo_or_agency_officer_is_subject_to_royal_commissions_act_requirement compliance_requires_disclosure_of_protected_agency_information
+    | _ => false)
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_truth_table_row_count : ndis_act_s66_subsection_4_royal_commission_disclosure_duty_truth_table.length = 4 := by simp [ndis_act_s66_subsection_4_royal_commission_disclosure_duty_truth_table, booleanAssignments_length]
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_truth_table_true_count : booleanTrueCount ndis_act_s66_subsection_4_royal_commission_disclosure_duty_truth_table = 1 := by decide
+theorem ndis_act_s66_subsection_4_royal_commission_disclosure_duty_truth_table_false_count : booleanFalseCount ndis_act_s66_subsection_4_royal_commission_disclosure_duty_truth_table = 3 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

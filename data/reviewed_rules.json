@@ -48126,6 +48126,496 @@
       "value": 60,
       "unit": "penalty_units",
       "review_note": "Records the 60 penalty units stated under s 57(1A); this does not decide liability or convert penalty units to dollars."
+    },
+    {
+      "id": "ndis_act_s60_subsection_2_protected_agency_information_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "60",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 60 Protection of information held by the Agency etc.",
+      "provision_key": "v3:71927861d7cbe82faea61d67b1b51893eddf9f7bebb64496e62cfaf238436f4e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef22369dade0358d6cd336dafde8ec5ebec3b345ec332106ac250dcbc6f78d8b",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "action_is_record_disclosure_or_use",
+        "information_is_protected_agency_information",
+        "action_is_for_act_purpose_s66_disclosure_purpose_or_subject_consent",
+        "person_reasonably_believes_action_prevents_or_lessens_threat",
+        "action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat",
+        "person_reasonably_believes_action_reports_past_threat",
+        "action_is_for_reporting_past_life_health_or_safety_threat"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "action_is_record_disclosure_or_use"
+          },
+          {
+            "var": "information_is_protected_agency_information"
+          },
+          {
+            "or": [
+              {
+                "var": "action_is_for_act_purpose_s66_disclosure_purpose_or_subject_consent"
+              },
+              {
+                "and": [
+                  {
+                    "var": "person_reasonably_believes_action_prevents_or_lessens_threat"
+                  },
+                  {
+                    "var": "action_is_for_preventing_or_lessening_current_or_future_life_health_or_safety_threat"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "person_reasonably_believes_action_reports_past_threat"
+                  },
+                  {
+                    "var": "action_is_for_reporting_past_life_health_or_safety_threat"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models selected safe-harbour routes in s 60(2): an action must be recording, disclosure, or use of protected Agency information and be for an Act or s 66 purpose, with the information subject’s express or implied consent, or satisfy one of the two reasonable-belief threat routes. The first input groups the three ordinary purposes; the threat routes retain their separate current/future prevention and past-threat reporting conditions."
+    },
+    {
+      "id": "ndis_act_s60_subsection_3_deemed_act_purpose",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "60",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 60 Protection of information held by the Agency etc.",
+      "provision_key": "v3:71927861d7cbe82faea61d67b1b51893eddf9f7bebb64496e62cfaf238436f4e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef22369dade0358d6cd336dafde8ec5ebec3b345ec332106ac250dcbc6f78d8b",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "action_is_recording_disclosure_or_use_of_information",
+        "ceo_reasonably_believes_action_reasonably_necessary_for_purpose",
+        "purpose_is_scheme_research",
+        "purpose_is_actuarial_analysis",
+        "purpose_is_policy_development"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "action_is_recording_disclosure_or_use_of_information"
+          },
+          {
+            "var": "ceo_reasonably_believes_action_reasonably_necessary_for_purpose"
+          },
+          {
+            "or": [
+              {
+                "var": "purpose_is_scheme_research"
+              },
+              {
+                "var": "purpose_is_actuarial_analysis"
+              },
+              {
+                "var": "purpose_is_policy_development"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 60(3): the listed research, actuarial-analysis, or policy-development use is taken to be for the purposes of the Act when the CEO believes on reasonable grounds that it is reasonably necessary for one or more of those purposes. This does not claim the list exhausts s 60(2)."
+    },
+    {
+      "id": "ndis_act_s60_subsection_4_agency_to_commission_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "60",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 60 Protection of information held by the Agency etc.",
+      "provision_key": "v3:71927861d7cbe82faea61d67b1b51893eddf9f7bebb64496e62cfaf238436f4e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef22369dade0358d6cd336dafde8ec5ebec3b345ec332106ac250dcbc6f78d8b",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "discloser_is_ceo_or_agency_officer",
+        "recipient_is_commissioner_or_commission_officer",
+        "disclosure_connected_to_commissioner_functions_or_powers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "discloser_is_ceo_or_agency_officer"
+          },
+          {
+            "var": "recipient_is_commissioner_or_commission_officer"
+          },
+          {
+            "var": "disclosure_connected_to_commissioner_functions_or_powers"
+          }
+        ]
+      },
+      "review_note": "Models s 60(4): the disclosure route requires a CEO or Agency officer, a Commissioner or Commission officer recipient, and a connection to the Commissioner’s functions or powers."
+    },
+    {
+      "id": "ndis_act_s62_unauthorised_protected_agency_information_offence",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "62",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 62 Offence—unauthorised use or disclosure of protected Agency information",
+      "provision_key": "v3:e519baca12dd1590b52449b7545f15650fbd8b1ccf6f41bf927fc877c37e2939",
+      "extractor_version": 5,
+      "excerpt_sha256": "86db7a7afd7c6c14836b79d4dcdb1753f403aec6cba97e62ccf9b3d762429065",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_makes_record_discloses_or_uses_information",
+        "information_is_protected_agency_information",
+        "person_is_not_authorised_or_required_by_this_act"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_makes_record_discloses_or_uses_information"
+          },
+          {
+            "var": "information_is_protected_agency_information"
+          },
+          {
+            "var": "person_is_not_authorised_or_required_by_this_act"
+          }
+        ]
+      },
+      "review_note": "Models s 62’s three offence elements. The Act-authority input is explicit so selected s 60 and s 66 permission routes can be composed with this offence screen; the screen does not determine prosecution, guilt, or sentence."
+    },
+    {
+      "id": "ndis_act_s63_soliciting_protected_agency_information_offence",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "63",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 63 Offence—soliciting disclosure of protected Agency information",
+      "provision_key": "v3:e89c7e595c0cc81fca8181c9d938ac4af880879e9c7c64704bb97a95522f7d76",
+      "extractor_version": 5,
+      "excerpt_sha256": "cd4a88447132c3e3aa9bf14ce13cc76c557c40f8d4ff7ebf40efb11320e6414d",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_solicits_disclosure_from_agency_officer_or_another_person",
+        "solicited_disclosure_would_contravene_this_part",
+        "information_is_protected_agency_information"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_solicits_disclosure_from_agency_officer_or_another_person"
+          },
+          {
+            "var": "solicited_disclosure_would_contravene_this_part"
+          },
+          {
+            "var": "information_is_protected_agency_information"
+          }
+        ]
+      },
+      "review_note": "Models s 63’s solicitation offence. Actual disclosure is not an input because the source expressly says the offence can apply whether or not protected information is actually disclosed."
+    },
+    {
+      "id": "ndis_act_s64_subsection_1_offer_to_supply_offence",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "64",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 64 Offence—offering to supply protected Agency information",
+      "provision_key": "v3:8b0ba70e347113605f1c5f838caf2ab32a2f327da203b72c0a0e529ee11fea73",
+      "extractor_version": 5,
+      "excerpt_sha256": "46efa551a3cdfd2519925a0faa8df4ab3d0d49826c0a6ef83d7b3cc65d5ca012",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_offers_to_supply_information_about_another_person",
+        "person_knows_information_is_protected_agency_information",
+        "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_offers_to_supply_information_about_another_person"
+          },
+          {
+            "var": "person_knows_information_is_protected_agency_information"
+          },
+          {
+            "not": {
+              "var": "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 64(1) and the s 64(3) exception: offering to supply information about another person is within the offence screen only when the person knows it is protected Agency information and is not acting in the performance or exercise of duties, functions, or powers under the Act."
+    },
+    {
+      "id": "ndis_act_s64_subsection_2_holding_out_offence",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "64",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 64 Offence—offering to supply protected Agency information",
+      "provision_key": "v3:8b0ba70e347113605f1c5f838caf2ab32a2f327da203b72c0a0e529ee11fea73",
+      "extractor_version": 5,
+      "excerpt_sha256": "46efa551a3cdfd2519925a0faa8df4ab3d0d49826c0a6ef83d7b3cc65d5ca012",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_holds_out_as_able_to_supply_information_about_another_person",
+        "person_knows_information_is_protected_agency_information",
+        "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_holds_out_as_able_to_supply_information_about_another_person"
+          },
+          {
+            "var": "person_knows_information_is_protected_agency_information"
+          },
+          {
+            "not": {
+              "var": "person_acts_in_performance_or_exercise_of_act_duties_functions_or_powers"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 64(2) and the s 64(3) exception separately from the offer route: holding oneself out as able to supply information about another person requires knowledge that it is protected Agency information, subject to the same Act-duties exception."
+    },
+    {
+      "id": "ndis_act_s66_subsection_1a_public_interest_disclosure_power",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "66",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO",
+      "provision_key": "v3:532ab2a0f12e9f87ec92e0f1cb75ad2ccfc80c058dddd7231481fca22ed790c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_is_satisfied_on_reasonable_grounds_of_public_interest",
+        "disclosure_is_in_particular_case_or_class",
+        "information_acquired_in_performance_or_exercise_under_act",
+        "recipient_and_purpose_are_determined_by_ceo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ceo_is_satisfied_on_reasonable_grounds_of_public_interest"
+          },
+          {
+            "var": "disclosure_is_in_particular_case_or_class"
+          },
+          {
+            "var": "information_acquired_in_performance_or_exercise_under_act"
+          },
+          {
+            "var": "recipient_and_purpose_are_determined_by_ceo"
+          }
+        ]
+      },
+      "review_note": "Models the s 66(1)(a) public-interest disclosure power. The information must have been acquired in performance or exercise under the Act, the CEO must be satisfied on reasonable grounds of public interest in a particular case or class, and the CEO determines recipients and purposes. Applicable s 67 Rules are handled separately under subsection (2)."
+    },
+    {
+      "id": "ndis_act_s66_subsection_1b_listed_recipient_purpose_routes",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "66",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO",
+      "provision_key": "v3:532ab2a0f12e9f87ec92e0f1cb75ad2ccfc80c058dddd7231481fca22ed790c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "information_acquired_in_performance_or_exercise_under_act",
+        "disclosure_fits_one_of_five_listed_recipient_and_purpose_routes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "information_acquired_in_performance_or_exercise_under_act"
+          },
+          {
+            "var": "disclosure_fits_one_of_five_listed_recipient_and_purpose_routes"
+          }
+        ]
+      },
+      "review_note": "Models s 66(1)(b) as the listed-route screen: Commonwealth department or authority for its purposes; a person with the information subject’s consent to collect; Centrelink or Medicare program purposes; or a State or Territory department or authority for its purposes. These are grouped into one explicit input."
+    },
+    {
+      "id": "ndis_act_s66_subsection_2_compliance_with_applicable_rules",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "66",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO",
+      "provision_key": "v3:532ab2a0f12e9f87ec92e0f1cb75ad2ccfc80c058dddd7231481fca22ed790c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "disclosure_is_under_section_66_subsection_1a_or_1b_i_or_v",
+        "rules_are_made_for_section_67_purpose",
+        "ceo_acts_in_accordance_with_those_rules"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "disclosure_is_under_section_66_subsection_1a_or_1b_i_or_v"
+                },
+                {
+                  "var": "rules_are_made_for_section_67_purpose"
+                }
+              ]
+            }
+          },
+          {
+            "var": "ceo_acts_in_accordance_with_those_rules"
+          }
+        ]
+      },
+      "review_note": "Models the conditional duty in s 66(2): if the disclosure is under s 66(1)(a), (b)(i), or (b)(v) and relevant s 67 Rules have been made, the CEO must act in accordance with them."
+    },
+    {
+      "id": "ndis_act_s66_subsection_3_participant_nominee_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "66",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO",
+      "provision_key": "v3:532ab2a0f12e9f87ec92e0f1cb75ad2ccfc80c058dddd7231481fca22ed790c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "recipient_is_participants_nominee",
+        "protected_agency_information_relates_to_that_participant",
+        "information_is_or_was_held_in_agency_records"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipient_is_participants_nominee"
+          },
+          {
+            "var": "protected_agency_information_relates_to_that_participant"
+          },
+          {
+            "var": "information_is_or_was_held_in_agency_records"
+          }
+        ]
+      },
+      "review_note": "Models the separate s 66(3) nominee disclosure power, which requires both that the protected Agency information relates to the participant and that it is or was held in Agency records."
+    },
+    {
+      "id": "ndis_act_s66_subsection_4_royal_commission_disclosure_duty",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "66",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 66 Disclosure of information by CEO",
+      "provision_key": "v3:532ab2a0f12e9f87ec92e0f1cb75ad2ccfc80c058dddd7231481fca22ed790c0",
+      "extractor_version": 5,
+      "excerpt_sha256": "fb8f4e6d40c00aa6ad4caeec4432a527675ec4240cf191b1aafac1f073f9c154",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "ceo_or_agency_officer_is_subject_to_royal_commissions_act_requirement",
+        "compliance_requires_disclosure_of_protected_agency_information"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ceo_or_agency_officer_is_subject_to_royal_commissions_act_requirement"
+          },
+          {
+            "var": "compliance_requires_disclosure_of_protected_agency_information"
+          }
+        ]
+      },
+      "review_note": "Models the s 66(4) mandatory disclosure trigger for a Royal Commissions Act 1902 summons, notice, or other requirement where compliance requires disclosure of protected Agency information. The effect of that Act remains an external input; the section 66 duty is expressly subject to it."
+    },
+    {
+      "id": "ndis_act_s62_imprisonment_maximum_years",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "62",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 62 Offence—unauthorised use or disclosure of protected Agency information",
+      "provision_key": "v3:e519baca12dd1590b52449b7545f15650fbd8b1ccf6f41bf927fc877c37e2939",
+      "extractor_version": 5,
+      "excerpt_sha256": "86db7a7afd7c6c14836b79d4dcdb1753f403aec6cba97e62ccf9b3d762429065",
+      "reviewed_on": "2026-12-16",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Records the maximum imprisonment of 2 years stated in section 62. This does not determine sentence or guilt."
+    },
+    {
+      "id": "ndis_act_s62_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "62",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 62 Offence—unauthorised use or disclosure of protected Agency information",
+      "provision_key": "v3:e519baca12dd1590b52449b7545f15650fbd8b1ccf6f41bf927fc877c37e2939",
+      "extractor_version": 5,
+      "excerpt_sha256": "86db7a7afd7c6c14836b79d4dcdb1753f403aec6cba97e62ccf9b3d762429065",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the alternative maximum of 120 penalty units stated in section 62. This does not convert units to dollars or determine liability."
+    },
+    {
+      "id": "ndis_act_s63_imprisonment_maximum_years",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "63",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 63 Offence—soliciting disclosure of protected Agency information",
+      "provision_key": "v3:e89c7e595c0cc81fca8181c9d938ac4af880879e9c7c64704bb97a95522f7d76",
+      "extractor_version": 5,
+      "excerpt_sha256": "cd4a88447132c3e3aa9bf14ce13cc76c557c40f8d4ff7ebf40efb11320e6414d",
+      "reviewed_on": "2026-12-16",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Records the maximum imprisonment of 2 years stated in section 63. This does not determine sentence or guilt."
+    },
+    {
+      "id": "ndis_act_s63_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "63",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 63 Offence—soliciting disclosure of protected Agency information",
+      "provision_key": "v3:e89c7e595c0cc81fca8181c9d938ac4af880879e9c7c64704bb97a95522f7d76",
+      "extractor_version": 5,
+      "excerpt_sha256": "cd4a88447132c3e3aa9bf14ce13cc76c557c40f8d4ff7ebf40efb11320e6414d",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the alternative maximum of 120 penalty units stated in section 63. This does not convert units to dollars or determine liability."
+    },
+    {
+      "id": "ndis_act_s64_subsections_1_and_2_imprisonment_maximum_years",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "64",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 64 Offence—offering to supply protected Agency information",
+      "provision_key": "v3:8b0ba70e347113605f1c5f838caf2ab32a2f327da203b72c0a0e529ee11fea73",
+      "extractor_version": 5,
+      "excerpt_sha256": "46efa551a3cdfd2519925a0faa8df4ab3d0d49826c0a6ef83d7b3cc65d5ca012",
+      "reviewed_on": "2026-12-16",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Records the maximum imprisonment of 2 years stated in section 64(1) and (2). This does not determine sentence or guilt."
+    },
+    {
+      "id": "ndis_act_s64_subsections_1_and_2_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "64",
+      "locator": "Chapter 4 — Administration / Part 2 — Privacy / Division 1 — Information held by the Agency / section 64 Offence—offering to supply protected Agency information",
+      "provision_key": "v3:8b0ba70e347113605f1c5f838caf2ab32a2f327da203b72c0a0e529ee11fea73",
+      "extractor_version": 5,
+      "excerpt_sha256": "46efa551a3cdfd2519925a0faa8df4ab3d0d49826c0a6ef83d7b3cc65d5ca012",
+      "reviewed_on": "2026-12-16",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Records the alternative maximum of 120 penalty units stated in section 64(1) and (2). This does not convert units to dollars or determine liability."
     }
   ]
 }

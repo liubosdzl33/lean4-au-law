@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026, runtime and validation check at 12:44 AEDT
+## Live status: 16 December 2026, runtime and validation check at 12:58 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,22 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 12:58 AEDT, sections 60, 62–64, and 66 added 12 predicates over 240
+Boolean assignments and six penalty constants. We reused six valid, complete
+Qwen3 8B proposals from the resident campaign run: 3,284 prompt tokens and 922
+generated tokens in 15.547 seconds, with no excerpt truncation. Source review
+separated section 64's offer and holding-out offences and added section 66's
+recipient, Rules, nominee, and Royal Commission routes. The full-provision hash
+generator rebuilt 955 records across 280 title-section pairs. The 38-job Lean
+build passed; the axiom audit checked 10,485 public declarations. The selected
+logic inventory contains 907 predicates over 97,840 assignments: 906 Lean
+tables cover 65,072 rows, and 32,768 Migration Act section 46 rows remain
+Python-enumerated. Cross-section witnesses found no conflict in the encoded
+section 60, 62, 63, 64, and 66 examples; they do not prove national consistency.
+At this snapshot the queue worker was active, Qwen3 was loaded at 100% GPU
+placement, and the RTX 3080 showed 0% utilization with 7,504 MiB of 10,240 MiB
+in use. See [`NDIS_ACT_60_64_66.md`](NDIS_ACT_60_64_66.md).
 
 At 12:44 AEDT, sections 53–59 added 13 source-reviewed predicates over 352
 Boolean assignments and three penalty-unit constants. We reused the complete,

@@ -123,8 +123,8 @@ conditional scale scenarios.
 ## Current boundary
 
 The repository has fifteen source versions in the reviewed-rule manifest, a
-schedule-aware parser, proposal and reviewed-rule generators, 937 reviewed rule
-records across 275 title-section pairs, and source-linked Lean pilots. The
+schedule-aware parser, proposal and reviewed-rule generators, 955 reviewed rule
+records across 280 title-section pairs, and source-linked Lean pilots. The
 Commonwealth scope includes NDIS Act sections 24-34 and selected rules from
 sections 36-52. This includes selected rules from sections 33, 43-45A, 46,
 46A(1), 46B(1)-(2), 47(1)-(3), and 47A(1)-(6),(8)-(11): section 33 subsections

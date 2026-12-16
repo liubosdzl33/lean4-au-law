@@ -6,15 +6,16 @@ set_option maxRecDepth 10000
 # National Disability Insurance Scheme access and support criteria
 
 Source A: National Disability Insurance Scheme Act 2013, compilation
-C2026C00517, sections 24-34 and selected rules in sections 36-59.
+C2026C00517, sections 24-34 and selected rules in sections 36-66.
 
 Source B: National Disability Insurance Scheme (Supports for Participants)
 Rules 2013, compilation F2025C00323, section 5.1(a)-(d).
 
 The generated predicates model disability and early-intervention access
 requirements, CEO and Commissioner request powers and deadlines, written
-notice safeguards, penalties, section 30 and 30A revocation safeguards,
-participant-plan principles, and selected plan-content duties.
+notice safeguards, protected-information and disclosure routes, penalties,
+section 30 and 30A revocation safeguards, participant-plan principles, and
+selected plan-content duties.
 The existing support predicates model the Act's all-of satisfaction
 criteria and the Rules' disjunctive exclusions. `passesEncodedScreens` means only that both
 selected rule screens pass. It is not a conclusion that a support must or will
@@ -1357,6 +1358,69 @@ theorem sections_57_58_and_59_legal_limits :
       ndis_act_s58_prescribed_state_law_exception true true false = false ∧
       ndis_act_s59_commonwealth_law_exception true true = true ∧
       ndis_act_s59_commonwealth_law_exception true false = false := by
+  decide
+
+/-- Section 60's ordinary-purpose and threat routes are compatible with the
+unauthorised-handling offence elements in section 62 and solicitation rule in
+section 63. -/
+theorem sections_60_62_and_63_protected_agency_information_routes :
+    ndis_act_s60_subsection_2_protected_agency_information_routes
+      true true true false false false false = true ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes
+        true true false true true false false = true ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes
+        true true false false false true true = true ∧
+      ndis_act_s60_subsection_2_protected_agency_information_routes
+        true true false false true false false = false ∧
+      ndis_act_s62_unauthorised_protected_agency_information_offence
+        true true
+        (!(ndis_act_s60_subsection_2_protected_agency_information_routes
+          true true true false false false false)) = false ∧
+      ndis_act_s63_soliciting_protected_agency_information_offence
+        true
+        (!(ndis_act_s60_subsection_2_protected_agency_information_routes
+          true true true false false false false)) true = false ∧
+      ndis_act_s60_subsection_3_deemed_act_purpose true true true false false = true ∧
+      ndis_act_s60_subsection_3_deemed_act_purpose true false true false false = false ∧
+      ndis_act_s60_subsection_4_agency_to_commission_disclosure true true true = true := by
+  decide
+
+/-- Sections 64(1) and (2) keep separate offer and holding-out offence routes,
+each with the Act-duties exception and the stated penalty ceiling. -/
+theorem section_64_offer_holding_out_and_duties_exception :
+    ndis_act_s64_subsection_1_offer_to_supply_offence true true false = true ∧
+      ndis_act_s64_subsection_1_offer_to_supply_offence true true true = false ∧
+      ndis_act_s64_subsection_2_holding_out_offence true true false = true ∧
+      ndis_act_s64_subsection_2_holding_out_offence true true true = false ∧
+      ndis_act_s64_subsections_1_and_2_imprisonment_maximum_years = 2 ∧
+      ndis_act_s64_subsections_1_and_2_penalty_units = 120 := by
+  decide
+
+/-- Section 66's public-interest, listed-recipient, nominee, and Royal
+Commission routes coexist with section 62's unauthorised-disclosure elements.
+The subsection (2) Rules duty applies only to its listed disclosure routes. -/
+theorem section_66_disclosure_routes_and_section_62_interaction :
+    ndis_act_s66_subsection_1a_public_interest_disclosure_power true true true true = true ∧
+      ndis_act_s62_unauthorised_protected_agency_information_offence
+        true true
+        (!(ndis_act_s66_subsection_1a_public_interest_disclosure_power true true true true)) = false ∧
+      ndis_act_s66_subsection_1b_listed_recipient_purpose_routes true true = true ∧
+      ndis_act_s62_unauthorised_protected_agency_information_offence
+        true true
+        (!(ndis_act_s66_subsection_1b_listed_recipient_purpose_routes true true)) = false ∧
+      ndis_act_s66_subsection_2_compliance_with_applicable_rules true true true = true ∧
+      ndis_act_s66_subsection_2_compliance_with_applicable_rules true true false = false ∧
+      ndis_act_s66_subsection_2_compliance_with_applicable_rules false true false = true ∧
+      ndis_act_s66_subsection_3_participant_nominee_disclosure true true true = true ∧
+      ndis_act_s62_unauthorised_protected_agency_information_offence
+        true true
+        (!(ndis_act_s66_subsection_3_participant_nominee_disclosure true true true)) = false ∧
+      ndis_act_s66_subsection_4_royal_commission_disclosure_duty true true = true ∧
+      ndis_act_s62_unauthorised_protected_agency_information_offence true true false = false ∧
+      ndis_act_s62_imprisonment_maximum_years = 2 ∧
+      ndis_act_s62_penalty_units = 120 ∧
+      ndis_act_s63_imprisonment_maximum_years = 2 ∧
+      ndis_act_s63_penalty_units = 120 := by
   decide
 
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/

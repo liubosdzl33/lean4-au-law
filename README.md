@@ -109,6 +109,9 @@ rules are documented in [`docs/NDIS_ACT_48_52.md`](docs/NDIS_ACT_48_52.md).
 Sections 53–59's CEO and Commissioner information-request powers, written
 notice safeguards, penalties, and other-law limits are documented in
 [`docs/NDIS_ACT_53_59.md`](docs/NDIS_ACT_53_59.md).
+Sections 60, 62–64, and 66's protected Agency information routes, offence
+screens, and disclosure powers are documented in
+[`docs/NDIS_ACT_60_64_66.md`](docs/NDIS_ACT_60_64_66.md).
 The Corporations Act section 1041H model boundary is in
 [`docs/CORPORATIONS_1041H.md`](docs/CORPORATIONS_1041H.md).
 The Corporations Act section 530(a) liquidator authority and section 530(b)
@@ -243,7 +246,7 @@ Validation scope and the reviewed revisions are recorded in
 
 ## Status
 
-The repository now has 937 source-reviewed Commonwealth rule records across 275
+The repository now has 955 source-reviewed Commonwealth rule records across 280
 title-section pairs, plus narrow South Australian and Western Australian pilots. The
 Evidence Act 1995 increments cover section 4 and selected provisions from
 sections 135–197, with gaps recorded rather than treated as coverage. Other represented provisions include Governor-General Act 1974,
@@ -251,8 +254,8 @@ Acts Interpretation Act 1901, Income Tax Assessment Act 1997, NDIS Act and
 Rules, Corporations Act 2001, Fair Work Act 2009, Migration Act 1958,
 Competition and Consumer Act 2010 (Australian Consumer Law), Criminal Code
 Act 1995 (selected provisions through section 72.45), National Disability
-Insurance Scheme Act 2013 (selected provisions across sections 24-59, with
-sections 33, 36, and 43-46B partial, sections 47A-59 partially modeled, and section
+Insurance Scheme Act 2013 (selected provisions across sections 24-66, with
+sections 33, 36, and 43-46B partial, sections 47A-66 partially modeled, and section
 35 outside current scope), and Social Security Act 1991. These are bounded provision models,
 not whole-Act formalizations. The ten-document local model benchmark is
 recorded separately.

@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
 **Snapshot:** 16 December 2026; local source-verification, build, and axiom-audit
-checks after NDIS Act sections 53–59. The ledger covers 937 Commonwealth
-rule records across 275 title-section pairs, including Criminal Code sections
+checks after selected NDIS Act sections 60, 62–64, and 66. The ledger covers
+955 Commonwealth rule records across 280 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,22 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Sections 60, 62–64, and 66 reused six complete Qwen3 8B proposal results from
+the resident local campaign worker, with no additional model call. The saved
+proposals used 3,284 prompt and 922 generated tokens in 15.547 seconds; all
+were valid JSON and untruncated, while cached-token counts were unavailable.
+Source review added 12 predicates over 240 assignments and six penalty
+constants. The full-provision hash generator regenerated all 955 records
+across 280 title-section pairs. The 38-job Lean build passed, and the axiom
+audit checked 10,485 public declarations. The bounded Boolean inventory now
+contains 907 predicates and 97,840 assignments: 906 Lean tables check 65,072
+rows, and 32,768 Migration Act section 46 assignments are enumerated in Python.
+At 12:58 AEDT the campaign worker was active, Qwen3 remained resident at 100%
+GPU placement, and the RTX 3080 showed 0% utilization with 7,504 MiB of 10,240
+MiB in use. The selected cross-section witnesses found no contradiction; this
+does not measure end-to-end law-review throughput or establish national
+consistency. See [`NDIS_ACT_60_64_66.md`](NDIS_ACT_60_64_66.md).
 
 Sections 53–59 reused the eight complete Qwen3 8B proposal results already
 saved by the resident local campaign worker, avoiding another model call. The

@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 14:32 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73M
+**Prepared:** 16 December 2026 at 14:47 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73N
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,051 source-reviewed
-Commonwealth rule records across 298 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,059 source-reviewed
+Commonwealth rule records across 299 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 981 predicates, Lean's kernel checks 980 exhaustive truth tables over
-67,522 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 988 predicates, Lean's kernel checks 987 exhaustive truth tables over
+68,170 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 100,290 assignments. Each predicate has at least one
+Together the tables cover 100,938 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -183,8 +183,8 @@ statutory-purpose exception. It found no contradiction in the supplied cases.
 The source-checked ledger now has 984 records across 287 title-section pairs.
 The 38-job build passed and the axiom audit checked 10,700 public theorem
 declarations without `sorry`, `native_decide`, or unapproved project axioms.
-The bounded logic inventory contains 927 predicates and 99,028 assignments;
-926 truth tables over 66,260 rows are Lean-checked, with 32,768 rows for the
+The bounded logic inventory contains 927 predicates and 99,044 assignments;
+926 truth tables over 66,276 rows are Lean-checked, with 32,768 rows for the
 15-input Migration Act section 46 table enumerated in Python. See
 [`NDIS_ACT_67A_67H.md`](../docs/NDIS_ACT_67A_67H.md). These checks are bounded
 examples, not an exhaustive cross-provision search.
@@ -201,7 +201,7 @@ section 33(6) Agency-managed registered-provider gate with a section 73B
 registered-provider supply case. The full 38-job build passed, and the axiom
 audit checked 10,888 public theorem declarations with no `sorry`,
 `native_decide`, or unapproved project axioms. The bounded inventory covers
-946 predicates and 99,162 assignments: 945 Lean truth tables cover 66,394
+946 predicates and 99,178 assignments: 945 Lean truth tables cover 66,410
 rows, and 32,768 rows for Migration Act section 46 are enumerated in Python.
 The witness found no contradiction in its selected assignments; this does not
 establish consistency of the registration Rules or other Australian laws. See
@@ -288,6 +288,19 @@ checks continuation after the scheduled expiry while a decision is pending.
 It found no contradiction in those cases. This does not decide withdrawal
 effects or disputes over the six-month calendar window. See
 [`NDIS_ACT_73K.md`](../docs/NDIS_ACT_73K.md).
+
+Section 73N adds seven predicates over 632 assignments and a 30-day constant.
+The complete, hash-matched 2,861-character source is pinned to latest in-force
+compilation C2026C00517. The reused Qwen3 8B proposal used 879 prompt and 179
+generated tokens in 2.030 seconds. Source review restored the independent
+subsection (1) grounds, the mandatory decision factors, written reasons, and
+the subsection (6) request route. It also limited the 30-day cap to periods
+specified under subsection (1); a request-route witness is accepted by this
+section's cap screen when the period exceeds 30 days. The 38-job build passed;
+the axiom audit checked 11,352 public declarations. Selected cases found no
+contradiction in the modeled routes and safeguards. This finding is limited to
+the selected rules and does not establish consistency across Australian law.
+See [`NDIS_ACT_73N.md`](../docs/NDIS_ACT_73N.md).
 
 Section 73M adds six predicates over 52 assignments and a separate 14-day
 minimum constant. The complete, hash-matched 991-character source is pinned to
@@ -657,8 +670,8 @@ across Australian law or a proof that the models capture every legal condition.
 After adding selected NDIS Act sections 73B–73D, the source and full-provision
 hash generator regenerated all 1,011 reviewed records. The `LeanAuLaw` target
 built successfully in 38 jobs, and the axiom audit checked 10,888 public
-theorem declarations. The Boolean inventory covers 946 predicates and 99,162
-assignments; 945 tables are kernel-checked in Lean over 66,394 rows, while the
+theorem declarations. The Boolean inventory covers 946 predicates and 99,178
+assignments; 945 tables are kernel-checked in Lean over 66,410 rows, while the
 15-input Migration Act section 46 table is exhaustively enumerated in Python.
 The audit found no `sorry`, `native_decide`, or unapproved project axiom dependencies.
 These checks establish properties of the encoded claims; they do not establish

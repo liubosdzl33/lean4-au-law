@@ -51420,6 +51420,324 @@
       "value": 14,
       "unit": "days",
       "review_note": "Records s 73M(4)'s minimum 14-day response period when the subsection (3) notice specifies a period."
+    },
+    {
+      "id": "ndis_act_s73n_subsection_1_own_initiative_suspension_gate",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73N",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73N Suspension of registration",
+      "provision_key": "v3:32101f1c3bc24add83d90cd104e280ce9b431f1d6a38015136a86c7ec21eda4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2f5713955900032c1295810049aeaeacb1dd2c91ba7ce31d08e969de02860c0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_suspends_under_subsection_1",
+        "written_suspension_decision_is_made",
+        "specified_suspension_period_is_set",
+        "reasonable_belief_of_past_current_or_proposed_contravention",
+        "reasonable_belief_of_false_or_misleading_material_registration_information",
+        "person_is_insolvent_under_administration",
+        "commissioner_is_satisfied_person_no_longer_suitable_under_prescribed_matters",
+        "commissioner_is_no_longer_satisfied_key_personnel_are_suitable_under_prescribed_matters",
+        "a_circumstance_prescribed_by_ndis_rules_exists"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_suspends_under_subsection_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "written_suspension_decision_is_made"
+              },
+              {
+                "var": "specified_suspension_period_is_set"
+              },
+              {
+                "or": [
+                  {
+                    "var": "reasonable_belief_of_past_current_or_proposed_contravention"
+                  },
+                  {
+                    "var": "reasonable_belief_of_false_or_misleading_material_registration_information"
+                  },
+                  {
+                    "var": "person_is_insolvent_under_administration"
+                  },
+                  {
+                    "var": "commissioner_is_satisfied_person_no_longer_suitable_under_prescribed_matters"
+                  },
+                  {
+                    "var": "commissioner_is_no_longer_satisfied_key_personnel_are_suitable_under_prescribed_matters"
+                  },
+                  {
+                    "var": "a_circumstance_prescribed_by_ndis_rules_exists"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73N(1): an own-initiative suspension must be in writing, specify a period, and have at least one of paragraphs (a)-(f) as its ground. The prescribed matters and legal/factual assessments remain inputs."
+    },
+    {
+      "id": "ndis_act_s73n_subsection_2_maximum_period",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73N",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73N Suspension of registration",
+      "provision_key": "v3:32101f1c3bc24add83d90cd104e280ce9b431f1d6a38015136a86c7ec21eda4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2f5713955900032c1295810049aeaeacb1dd2c91ba7ce31d08e969de02860c0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_suspends_under_subsection_1",
+        "specified_period_is_at_most_30_days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_suspends_under_subsection_1"
+            }
+          },
+          {
+            "var": "specified_period_is_at_most_30_days"
+          }
+        ]
+      },
+      "review_note": "Models s 73N(2): the period specified for a subsection (1) suspension must not exceed 30 days. This cap is scoped to subsection (1)."
+    },
+    {
+      "id": "ndis_act_s73n_subsection_3_repeat_not_barred_by_subsection_2",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73N",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73N Suspension of registration",
+      "provision_key": "v3:32101f1c3bc24add83d90cd104e280ce9b431f1d6a38015136a86c7ec21eda4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2f5713955900032c1295810049aeaeacb1dd2c91ba7ce31d08e969de02860c0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "registration_is_suspended_more_than_once_under_subsection_1",
+        "subsection_2_is_treated_as_prohibiting_repeat_suspension"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "registration_is_suspended_more_than_once_under_subsection_1"
+            }
+          },
+          {
+            "not": {
+              "var": "subsection_2_is_treated_as_prohibiting_repeat_suspension"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 73N(3): subsection (2) does not itself prevent suspending registration more than once. Each subsection (1) period remains independently subject to the subsection (2) cap."
+    },
+    {
+      "id": "ndis_act_s73n_subsection_4_mandatory_considerations",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73N",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73N Suspension of registration",
+      "provision_key": "v3:32101f1c3bc24add83d90cd104e280ce9b431f1d6a38015136a86c7ec21eda4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2f5713955900032c1295810049aeaeacb1dd2c91ba7ce31d08e969de02860c0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_decides_whether_to_suspend_under_subsection_1",
+        "regard_given_to_nature_significance_and_persistence_of_contravention",
+        "regard_given_to_action_that_can_address_contravention",
+        "regard_given_to_public_trust_risk_to_the_scheme",
+        "regard_given_to_health_safety_and_wellbeing_of_receiving_participants",
+        "all_other_matter_commissioner_considers_relevant_is_taken_into_account"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_decides_whether_to_suspend_under_subsection_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "regard_given_to_nature_significance_and_persistence_of_contravention"
+              },
+              {
+                "var": "regard_given_to_action_that_can_address_contravention"
+              },
+              {
+                "var": "regard_given_to_public_trust_risk_to_the_scheme"
+              },
+              {
+                "var": "regard_given_to_health_safety_and_wellbeing_of_receiving_participants"
+              },
+              {
+                "var": "all_other_matter_commissioner_considers_relevant_is_taken_into_account"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73N(4): when deciding whether to suspend under subsection (1), the Commissioner must have regard to paragraphs (a)-(d) and any other matter the Commissioner considers relevant. The assessment of relevance and treatment of the factors remain inputs."
+    },
+    {
+      "id": "ndis_act_s73n_subsection_5_written_notice_and_reasons",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73N",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73N Suspension of registration",
+      "provision_key": "v3:32101f1c3bc24add83d90cd104e280ce9b431f1d6a38015136a86c7ec21eda4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2f5713955900032c1295810049aeaeacb1dd2c91ba7ce31d08e969de02860c0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "registration_is_suspended_under_subsection_1",
+        "written_notice_of_suspension_is_given",
+        "notice_states_reasons_for_suspension"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "registration_is_suspended_under_subsection_1"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "written_notice_of_suspension_is_given"
+              },
+              {
+                "var": "notice_states_reasons_for_suspension"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73N(5): a subsection (1) suspension requires written notice to the person stating the reasons."
+    },
+    {
+      "id": "ndis_act_s73n_subsection_6_provider_request_route",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73N",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73N Suspension of registration",
+      "provision_key": "v3:32101f1c3bc24add83d90cd104e280ce9b431f1d6a38015136a86c7ec21eda4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2f5713955900032c1295810049aeaeacb1dd2c91ba7ce31d08e969de02860c0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_suspends_under_subsection_6",
+        "person_is_registered_ndis_provider",
+        "person_requests_suspension_in_writing",
+        "commissioner_makes_suspension_in_writing",
+        "specified_suspension_period_is_set"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_suspends_under_subsection_6"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "person_is_registered_ndis_provider"
+              },
+              {
+                "var": "person_requests_suspension_in_writing"
+              },
+              {
+                "var": "commissioner_makes_suspension_in_writing"
+              },
+              {
+                "var": "specified_suspension_period_is_set"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73N(6): the registered provider must request suspension in writing; the Commissioner may suspend in writing for a specified period. Subsection (2) expressly limits only a period specified under subsection (1)."
+    },
+    {
+      "id": "ndis_act_s73n_subsection_7_suspension_effect",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73N",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73N Suspension of registration",
+      "provision_key": "v3:32101f1c3bc24add83d90cd104e280ce9b431f1d6a38015136a86c7ec21eda4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2f5713955900032c1295810049aeaeacb1dd2c91ba7ce31d08e969de02860c0",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "registration_is_suspended_under_section_73n",
+        "suspension_is_currently_in_force",
+        "registration_is_ineffective_due_to_section_73n_suspension"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "registration_is_suspended_under_section_73n"
+            }
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "suspension_is_currently_in_force"
+                  },
+                  {
+                    "var": "registration_is_ineffective_due_to_section_73n_suspension"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "suspension_is_currently_in_force"
+                    }
+                  },
+                  {
+                    "not": {
+                      "var": "registration_is_ineffective_due_to_section_73n_suspension"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73N(7): while a suspension under this section remains in force, its effect is that the registration ceases to have effect; that suspension effect ends when the suspension ceases to be in force. Other causes of registration status remain outside this formula."
+    },
+    {
+      "id": "ndis_act_s73n_subsection_2_maximum_period_days",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73N",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73N Suspension of registration",
+      "provision_key": "v3:32101f1c3bc24add83d90cd104e280ce9b431f1d6a38015136a86c7ec21eda4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2f5713955900032c1295810049aeaeacb1dd2c91ba7ce31d08e969de02860c0",
+      "reviewed_on": "2026-12-16",
+      "value": 30,
+      "unit": "days",
+      "review_note": "Records the 30-day maximum in s 73N(2), which applies to a period specified under subsection (1)."
     }
   ]
 }

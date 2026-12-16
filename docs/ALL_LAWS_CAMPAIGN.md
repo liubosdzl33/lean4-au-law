@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime and Lean validation sampled at 14:32 AEDT
+## Live status: 16 December 2026; runtime and Lean validation sampled at 14:47 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -19,6 +19,27 @@ prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
 
+At 14:47 AEDT, section 73N added seven predicates over 632 assignments for
+the six own-initiative suspension grounds, the scoped 30-day maximum, repeat
+suspensions, mandatory decision factors, written reasons, the provider-request
+route, and the suspension's effect on registration. A separate natural
+constant records the 30-day maximum. The complete 2,861-character source
+matches the latest in-force compilation C2026C00517. We reused the complete
+saved Qwen3 8B proposal (879 prompt and 179 generated tokens in 2.030 seconds,
+including 0.128 seconds of reported model-load time); no new model call was
+needed. Source review restored the omitted grounds and safeguards and
+corrected the draft's overbroad 30-day cap by limiting it to subsection (1).
+The generator rebuilt 1,059 records across 299 title-section pairs. The
+38-job Lean build passed; the axiom audit checked 11,352 public theorem
+declarations without sorry, native_decide, or unapproved project axioms. The
+inventory contains 988 predicates over 100,938 assignments: 987 Lean tables
+cover 68,170 rows; the 32,768-row Migration Act section 46 table remains
+Python-enumerated. Selected witnesses found no contradiction in the modeled
+suspension routes and safeguards. Qwen3 8B remained resident at 100% GPU
+placement; the RTX 3080 sample showed 0% utilization and 7,508 MiB of
+10,240 MiB in use. The browser inventory exposed no Luna usage screen. See
+[`NDIS_ACT_73N.md`](NDIS_ACT_73N.md).
+
 At 14:32 AEDT, section 73M added six predicates over 52 assignments for
 registered-provider eligibility, complete written applications, the two
 section 197B non-decision consequences, scoped further-information requests,
@@ -32,7 +53,7 @@ section 197B consequences, and the deadline floor. The generator rebuilt 1,051
 records across 298 title-section pairs. The 38-job Lean build passed and the
 axiom audit checked 11,271 public theorem declarations without `sorry`,
 `native_decide`, or unapproved project axioms. The inventory contains 981
-predicates over 100,290 assignments: 980 Lean tables cover 67,522 rows; the
+predicates over 100,306 assignments: 980 Lean tables cover 67,538 rows; the
 32,768-row Migration Act section 46 table remains Python-enumerated. Selected
 witnesses found no contradiction in the modeled application and request cases.
 Luna usage was not measured. Qwen3 8B remained resident at 100% GPU
@@ -50,8 +71,8 @@ subsection (3) topics and the notice-specified effective-day condition. The
 generator rebuilt 1,044 records across 297 title-section pairs. The 38-job
 Lean build passed and the axiom audit checked 11,209 public theorem
 declarations without `sorry`, `native_decide`, or unapproved project axioms.
-The inventory contains 975 predicates over 100,238 assignments: 974 Lean
-tables cover 67,470 rows; the 32,768-row Migration Act section 46 table remains
+The inventory contains 975 predicates over 100,254 assignments: 974 Lean
+tables cover 67,486 rows; the 32,768-row Migration Act section 46 table remains
 Python-enumerated. The selected witness found no contradiction in the varied
 registration and notice cases. Luna usage was not measured. Qwen3 8B remained
 resident at 100% GPU placement; the RTX 3080 sample showed 0% utilization and
@@ -68,7 +89,7 @@ application routes and their general requirements. The generator rebuilt
 1,038 records across 296 title-section pairs. The 38-job build passed, and the
 axiom audit checked 11,145 public declarations with no `sorry`,
 `native_decide`, or unapproved project axioms. The inventory contains 969
-predicates over 100,142 assignments: 968 Lean tables cover 67,374 rows; the
+predicates over 100,158 assignments: 968 Lean tables cover 67,390 rows; the
 32,768-row Migration Act section 46 table remains Python-enumerated. The
 selected witness found no contradiction in the modeled extension cases. Luna
 usage was not measured. Qwen3 8B remained resident at 100% GPU placement; the
@@ -86,8 +107,8 @@ checked the two-part breach trigger and kept seriousness as an input. The
 generator rebuilt 1,035 records across 295 title-section pairs. The full
 38-job Lean build passed, and the axiom audit checked 11,122 public theorem
 declarations without `sorry`, `native_decide`, or unapproved project axioms.
-The inventory contains 967 predicates over 100,118 assignments: 966 Lean
-tables cover 67,350 rows; the 32,768-row Migration Act section 46 table remains
+The inventory contains 967 predicates over 100,134 assignments: 966 Lean
+tables cover 67,366 rows; the 32,768-row Migration Act section 46 table remains
 Python-enumerated. A composed witness maps section 73F(a)-(h) compliance to the
 section 73J breach screen. It found no contradiction in those cases. Luna usage
 was not measured. Qwen3 8B remained resident at 100% GPU placement; the RTX
@@ -106,8 +127,8 @@ list, and linked 73H's deeming rule to the section 73F registration condition.
 The generator rebuilt 1,030 records across 294 title-section pairs. The
 38-job Lean build passed and the axiom audit checked 11,091 public theorem
 declarations with no `sorry`, `native_decide`, or unapproved project axioms.
-The inventory contains 964 predicates over 100,106 assignments: 963 Lean
-tables cover 67,338 rows; the 32,768-row Migration Act section 46 table remains
+The inventory contains 964 predicates over 100,122 assignments: 963 Lean
+tables cover 67,354 rows; the 32,768-row Migration Act section 46 table remains
 Python-enumerated. Selected witnesses found no contradiction in these cases.
 Luna usage was not measured. Qwen3 8B remained resident at 100% GPU placement;
 the RTX 3080 sample showed 0% utilization and 7,508 MiB of 10,240 MiB in use.
@@ -125,7 +146,7 @@ registered-support and service condition. Generation rebuilt 1,028 records
 across 293 title-section pairs. The 38-job Lean build passed, and the axiom
 audit checked 11,069 public theorem declarations without `sorry`,
 `native_decide`, or unapproved project axioms. The inventory contains 962
-predicates over 100,070 assignments: 961 Lean tables cover 67,302 rows; the
+predicates over 100,086 assignments: 961 Lean tables cover 67,318 rows; the
 32,768-row Migration Act section 46 table remains Python-enumerated. A
 selected witness checked the open matter list, both imposition times, the
 registered-service scope, and the section 73E certificate cross-reference.
@@ -145,8 +166,8 @@ exception that the draft omitted. It also rejected an unsupported sanction
 claim. The generator rebuilt 1,024 records across 292 title-section pairs.
 The 38-job Lean build passed; the axiom audit checked 11,028 public theorem
 declarations with no `sorry`, `native_decide`, or unapproved project axioms.
-The inventory contains 958 predicates over 100,022 assignments: 957 Lean
-tables cover 67,254 rows, and the 32,768-row Migration Act section 46 table
+The inventory contains 958 predicates over 100,038 assignments: 957 Lean
+tables cover 67,270 rows, and the 32,768-row Migration Act section 46 table
 remains Python-enumerated. A selected witness found no contradiction in the
 modeled registration-condition and request-period cases and rejects a period
 classified both as at least 14 days and shorter than 14 days. Luna usage was
@@ -166,8 +187,8 @@ category, notice, and certificate details omitted by the draft. The full
 provision-hash generator rebuilt 1,018 records across 291 title-section pairs.
 The 38-job Lean build passed, and the axiom audit checked 10,963 public
 declarations with no `sorry`, `native_decide`, or unapproved project axioms.
-The inventory contains 953 predicates over 99,358 assignments: 952 Lean
-tables cover 66,590 rows, and the 32,768-row Migration Act section 46 table
+The inventory contains 953 predicates over 99,374 assignments: 952 Lean
+tables cover 66,606 rows, and the 32,768-row Migration Act section 46 table
 remains Python-enumerated. A selected 73C/73E and banning-order witness found
 no contradiction in its encoded case. Luna usage was not measured. See
 [`NDIS_ACT_73E.md`](NDIS_ACT_73E.md).
@@ -182,8 +203,8 @@ offences, application gates and withdrawals, false-information elements, and
 complementary penalty tiers. The source-hash generator rebuilt 1,011 records
 across 290 title-section pairs. The Lean build passed in 38 jobs; the axiom
 audit checked 10,888 declarations with no `sorry`, `native_decide`, or
-unapproved project axioms. The inventory contains 946 predicates over 99,162
-assignments: 945 Lean tables cover 66,394 rows, and the 32,768-row Migration
+unapproved project axioms. The inventory contains 946 predicates over 99,178
+assignments: 945 Lean tables cover 66,410 rows, and the 32,768-row Migration
 Act section 46 table remains Python-enumerated. A selected section 33/73B
 compatibility witness found no contradiction in the encoded case. The queue
 worker remained active with zero restarts; Qwen3 8B was loaded at 100% GPU
@@ -200,7 +221,7 @@ Rules duty, and section 67F's role as a Rules-making power. The ledger now has
 984 records across 287 title-section pairs. The Lean build passed in 38 jobs,
 and the axiom audit checked 10,700 public declarations with no unapproved
 axiom dependency, `sorry`, or `native_decide`. The selected inventory contains
-927 predicates over 99,028 assignments: 926 Lean tables cover 66,260 rows,
+927 predicates over 99,044 assignments: 926 Lean tables cover 66,276 rows,
 and 32,768 Migration Act section 46 rows remain Python-enumerated. A new
 selected witness found no conflict among the represented section 67A–H routes
 and offence screens; it is not a whole-Act or national consistency proof. See

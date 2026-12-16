@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 14:32 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73M. The ledger covers 1,051
-Commonwealth rule records across 298 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 14:47 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 73N. The ledger covers 1,059
+Commonwealth rule records across 299 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,22 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 73N adds seven predicates over 632 assignments and a 30-day constant
+for own-initiative suspension grounds, the subsection (1) maximum, repeat
+suspensions, mandatory decision factors, written reasons, the separate
+provider-request route, and the registration effect. The complete 2,861-
+character source is pinned to latest in-force compilation C2026C00517. We
+reused the Qwen3 8B proposal (879 prompt and 179 generated tokens in 2.030
+seconds; about 0.128 seconds of reported model-load time), making no new
+inference call. Source review restored the missing grounds and safeguards and
+limited the 30-day cap to subsection (1). The 38-job Lean build passed; the
+axiom audit checked 11,352 public theorem declarations without sorry,
+native_decide, or unapproved project axioms. The inventory contains 988
+predicates over 100,938 assignments: 987 Lean tables check 68,170 rows; 32,768
+Migration Act section 46 rows remain Python-enumerated. Luna usage was not
+measured because no Luna screen was available. See
+[`NDIS_ACT_73N.md`](NDIS_ACT_73N.md).
 
 Section 73M adds six predicates over 52 assignments and a separate 14-day
 minimum constant for registered-provider eligibility, application form and
@@ -22,7 +38,7 @@ application content, request scope and reasonableness, exact non-decision
 conditions, and the deadline floor. The 38-job Lean build passed; the axiom
 audit checked 11,271 public theorem declarations without `sorry`,
 `native_decide`, or unapproved project axioms. The inventory contains 981
-predicates over 100,290 assignments: 980 Lean tables check 67,522 rows; 32,768
+predicates over 100,306 assignments: 980 Lean tables check 67,538 rows; 32,768
 Migration Act section 46 rows remain Python-enumerated. Luna usage was not
 measured. See [`NDIS_ACT_73M.md`](NDIS_ACT_73M.md).
 
@@ -35,8 +51,8 @@ seconds; 0.126 seconds of reported model-load time), making no new inference
 call. Source review restored the three variation subjects and effective-day
 rule. The 38-job Lean build passed; the axiom audit checked 11,209 public
 theorem declarations without `sorry`, `native_decide`, or unapproved project
-axioms. The inventory contains 975 predicates over 100,238 assignments: 974
-Lean tables check 67,470 rows; 32,768 Migration Act section 46 rows remain
+axioms. The inventory contains 975 predicates over 100,254 assignments: 974
+Lean tables check 67,486 rows; 32,768 Migration Act section 46 rows remain
 Python-enumerated. Luna usage was not measured. See
 [`NDIS_ACT_73L.md`](NDIS_ACT_73L.md).
 
@@ -49,12 +65,11 @@ Qwen3 8B proposal (433 prompt and 137 generated tokens in 2.099 seconds;
 composed Lean witness uses all represented section 73C application routes and
 general application requirements. The 38-job build passed; the axiom audit
 checked 11,145 public theorem declarations without `sorry`, `native_decide`, or
-unapproved project axioms. The inventory contains 969 predicates over 100,142
-assignments: 968 Lean tables check 67,374 rows, with 32,768 Migration Act
+unapproved project axioms. The inventory contains 969 predicates over 100,158
+assignments: 968 Lean tables check 67,390 rows, with 32,768 Migration Act
 section 46 rows enumerated in Python. Luna usage was not measured. See
 [`NDIS_ACT_73K.md`](NDIS_ACT_73K.md).
 
-Section 73J adds three predicates over 12 assignments and two penalty constants
 Section 73J adds three predicates over 12 assignments and two penalty constants
 for the registered-provider condition breach and its serious (10,000-unit) or
 other (250-unit) civil-penalty tiers. The current compilation contains no
@@ -64,7 +79,7 @@ generated tokens in 2.022 seconds; 0.130 seconds of reported model-load time)
 without making another inference call. The 38-job Lean build passed; the axiom
 audit checked 11,122 public theorem declarations with no `sorry`,
 `native_decide`, or unapproved project axiom. The project inventory contains
-967 predicates over 100,118 assignments: 966 Lean tables check 67,350 rows,
+967 predicates over 100,134 assignments: 966 Lean tables check 67,366 rows,
 and the 32,768-row Migration Act section 46 table remains Python-enumerated.
 A composed witness connects section 73F condition compliance to the section
 73J breach screen. Luna usage was not measured. See
@@ -80,8 +95,8 @@ across their saved runs, with no new model calls. Source review restored section
 73G paragraph (3)(c) and linked section 73H to section 73F. The 38-job build
 passed; the axiom audit checked 11,091 public theorem declarations without
 `sorry`, `native_decide`, or unapproved project axiom dependencies. The
-inventory contains 964 predicates over 100,106 assignments: 963 Lean tables
-check 67,338 rows; the 32,768-row Migration Act section 46 table remains
+inventory contains 964 predicates over 100,122 assignments: 963 Lean tables
+check 67,354 rows; the 32,768-row Migration Act section 46 table remains
 Python-enumerated. Luna usage was not measured. See
 [`NDIS_ACT_73G.md`](NDIS_ACT_73G.md) and
 [`NDIS_ACT_73H.md`](NDIS_ACT_73H.md).
@@ -97,7 +112,7 @@ support/service conditions and composed them with section 73E's certificate
 contents rule. The 38-job Lean build passed; the axiom audit checked 11,069
 public theorem declarations without `sorry`, `native_decide`, or unapproved
 project axiom dependencies. The inventory contains 962 predicates over
-100,070 assignments: 961 Lean tables check 67,302 rows, with 32,768 rows for
+100,086 assignments: 961 Lean tables check 67,318 rows, with 32,768 rows for
 Migration Act section 46 enumerated in Python. Selected witnesses found no
 contradiction in the encoded cases. Luna usage was not measured. See
 [`NDIS_ACT_73G.md`](NDIS_ACT_73G.md).
@@ -114,8 +129,8 @@ omitted sections 73G/73H conditions, subsections 2(d)-(i), the 14-day floor,
 and both shorter-period criteria, and rejected an unsupported sanctions
 consequence. The 38-job Lean build passed; the axiom audit checked 11,028
 public theorem declarations with no `sorry`, `native_decide`, or unapproved
-project axiom dependency. The inventory contains 958 predicates over 100,022
-assignments: 957 Lean tables check 67,254 rows, with the 32,768-row Migration
+project axiom dependency. The inventory contains 958 predicates over 100,038
+assignments: 957 Lean tables check 67,270 rows, with the 32,768-row Migration
 Act section 46 table still enumerated in Python. The selected witness found no
 contradiction among the encoded section 73F cases. Luna usage was not measured.
 See [`NDIS_ACT_73F.md`](NDIS_ACT_73F.md).
@@ -131,7 +146,7 @@ categories, suitability conditions, notice duties, and certificate fields the
 proposal omitted. The 38-job Lean build passed, and the axiom audit checked
 10,963 public theorem declarations with no `sorry`, `native_decide`, or
 unapproved project axiom dependency. The bounded inventory contains 953
-predicates over 99,358 assignments: 952 Lean tables check 66,590 rows, and the
+predicates over 99,374 assignments: 952 Lean tables check 66,606 rows, and the
 15-input Migration Act section 46 table's 32,768 rows remain Python-enumerated.
 The selected witness found no contradiction for its 73C application, 73E gate,
 and banning-order cases. Luna usage was not measured for this increment. See
@@ -147,7 +162,7 @@ strict-liability paths, the specified application routes and 14-day notice
 minimum, and both civil-penalty tiers. The 38-job Lean build passed. The axiom
 audit checked 10,888 public declarations with no `sorry`, `native_decide`, or
 unapproved project axiom dependency. The bounded Boolean inventory contains
-946 predicates over 99,162 assignments: 945 Lean tables check 66,394 rows, and
+946 predicates over 99,178 assignments: 945 Lean tables check 66,410 rows, and
 the 15-input Migration Act section 46 table's 32,768 rows remain Python-
 enumerated. The selected section 33(6)/73B witness found no contradiction in
 the encoded case; it is not an exhaustive provider-law or national consistency
@@ -164,7 +179,7 @@ and the distinction between section 67F rule-making and disclosure powers.
 The 38-job Lean build passed. The axiom audit checked 10,700 public theorem
 declarations and found no `sorry`, `native_decide`, or unapproved project
 axiom dependency. The bounded Boolean inventory contains 927 predicates over
-99,028 assignments: 926 Lean tables check 66,260 rows, and the 15-input
+99,044 assignments: 926 Lean tables check 66,276 rows, and the 15-input
 Migration Act section 46 table's 32,768 rows remain enumerated in Python. The
 selected section 67A–H compatibility witness found no conflict among those
 encoded cases. It is not an exhaustive cross-provision search or a national

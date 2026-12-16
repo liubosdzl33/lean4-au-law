@@ -1820,6 +1820,43 @@ theorem section_73m_further_information_and_deadline :
       ndis_act_s73m_minimum_response_period_days = 14 := by
   decide
 
+/-- A provider-request suspension uses subsection (6)'s written request path;
+the subsection (1) period cap does not apply to that route under section 73N. -/
+def ndis_act_s73n_subsection_6_request_path_without_subsection_2_cap
+    (person_is_registered_ndis_provider person_requests_suspension_in_writing
+      commissioner_makes_suspension_in_writing specified_suspension_period_is_set
+      specified_period_is_at_most_30_days : Bool) : Bool :=
+  ndis_act_s73n_subsection_6_provider_request_route true person_is_registered_ndis_provider
+    person_requests_suspension_in_writing commissioner_makes_suspension_in_writing
+    specified_suspension_period_is_set &&
+    ndis_act_s73n_subsection_2_maximum_period false specified_period_is_at_most_30_days
+
+theorem section_73n_suspension_routes_and_safeguards :
+    ndis_act_s73n_subsection_1_own_initiative_suspension_gate
+      true true true true false false false false false = true ∧
+      ndis_act_s73n_subsection_1_own_initiative_suspension_gate
+        true true true false false false false false false = false ∧
+      ndis_act_s73n_subsection_1_own_initiative_suspension_gate
+        true false true true false false false false false = false ∧
+      ndis_act_s73n_subsection_2_maximum_period true true = true ∧
+      ndis_act_s73n_subsection_2_maximum_period true false = false ∧
+      ndis_act_s73n_subsection_3_repeat_not_barred_by_subsection_2 true false = true ∧
+      ndis_act_s73n_subsection_3_repeat_not_barred_by_subsection_2 true true = false ∧
+      ndis_act_s73n_subsection_4_mandatory_considerations
+        true true true true true true = true ∧
+      ndis_act_s73n_subsection_4_mandatory_considerations
+        true true false true true true = false ∧
+      ndis_act_s73n_subsection_5_written_notice_and_reasons true true true = true ∧
+      ndis_act_s73n_subsection_5_written_notice_and_reasons true true false = false ∧
+      ndis_act_s73n_subsection_6_provider_request_route true true true true true = true ∧
+      ndis_act_s73n_subsection_6_provider_request_route true true false true true = false ∧
+      ndis_act_s73n_subsection_6_request_path_without_subsection_2_cap
+        true true true true false = true ∧
+      ndis_act_s73n_subsection_7_suspension_effect true true true = true ∧
+      ndis_act_s73n_subsection_7_suspension_effect true true false = false ∧
+      ndis_act_s73n_subsection_7_suspension_effect true false false = true := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

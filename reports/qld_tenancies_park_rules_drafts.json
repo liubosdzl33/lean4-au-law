@@ -1,0 +1,1345 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "228": "When may a park owner make a rule about a topic under section 228?",
+      "229": "When must an existing resident receive notice of a proposed park rule change?",
+      "230": "When is an objection to a proposed park rule change valid?",
+      "231": "When must a park liaison committee be established?",
+      "232": "When may the committee consider objections?",
+      "233": "When may a park owner apply to the tribunal about the proposal?",
+      "234": "May the tribunal make an order about the reasonableness of a proposal?",
+      "235": "When does a proposal take effect in case 1?",
+      "236": "When does a change have no effect because a committee found it unreasonable?"
+    }
+  },
+  "drafts": {
+    "228": {
+      "binding": {
+        "section": "228",
+        "text_sha256": "6182bfa4cdb8fbbda02281aa15fc1d52734a23c175323ffed59148c55018f2e6"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 7115.5,
+            "prompt_sha256": "a0c3be44693c4aa2553671b3bceb7ec4a9e53ee80720af432e91a4e9ec7ef8bc",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 475,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 591,
+            "load_duration_ns": 129854400
+          },
+          "input_renames": {
+            "topic_is_sporting_and_other_recreational_activities": "topic_is_sporting_and_other_recreationa_b87d7be2"
+          },
+          "candidate": {
+            "name": "rule_may_be_made",
+            "meaning": "true means the rule is about one of the specified topics in subsection (2) and the owner is the park owner",
+            "inputs": [
+              "owner_is_park_owner",
+              "topic_is_use_and_operation_of_common_facilities",
+              "topic_is_making_and_abatement_of_noise",
+              "topic_is_sporting_and_other_recreationa_b87d7be2",
+              "topic_is_speed_limits_for_motor_vehicles",
+              "topic_is_parking_of_motor_vehicles",
+              "topic_is_disposal_of_refuse",
+              "topic_is_keeping_of_pets"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "topic_is_use_and_operation_of_common_facilities",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_making_and_abatement_of_noise",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_sporting_and_other_recreationa_b87d7be2",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_speed_limits_for_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_parking_of_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_disposal_of_refuse",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_keeping_of_pets",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14",
+            "limitations": [
+              "does not model the requirement for rules to be reasonable",
+              "does not model the requirement for rules to be in accordance with regulations",
+              "does not model the requirement for rules to be consistent with the rights of tenants"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5532.24,
+            "prompt_sha256": "a903925113b1fca57842fe8ba2d026480a4c10f53334c1a6be6d3a148f57fb8a",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 985,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 453,
+            "load_duration_ns": 136741536
+          },
+          "input_renames": {
+            "topic_is_sporting_and_other_recreational_activities": "topic_is_sporting_and_other_recreationa_b87d7be2"
+          },
+          "candidate": {
+            "name": "rule_may_be_made",
+            "meaning": "true means the rule is about one of the specified topics in subsection (2) and the owner is the park owner",
+            "inputs": [
+              "owner_is_park_owner",
+              "topic_is_use_and_operation_of_common_facilities",
+              "topic_is_making_and_abatement_of_noise",
+              "topic_is_sporting_and_other_recreationa_b87d7be2",
+              "topic_is_speed_limits_for_motor_vehicles",
+              "topic_is_parking_of_motor_vehicles",
+              "topic_is_disposal_of_refuse",
+              "topic_is_keeping_of_pets"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "topic_is_use_and_operation_of_common_facilities",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_making_and_abatement_of_noise",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_sporting_and_other_recreationa_b87d7be2",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_speed_limits_for_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_parking_of_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_disposal_of_refuse",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_keeping_of_pets",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14",
+            "limitations": [
+              "does not model the requirement for rules to be reasonable",
+              "does not model the requirement for rules to be in accordance with regulations",
+              "does not model the requirement for rules to be consistent with the rights of tenants"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5338.01,
+            "prompt_sha256": "a903925113b1fca57842fe8ba2d026480a4c10f53334c1a6be6d3a148f57fb8a",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 985,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 453,
+            "load_duration_ns": 136653690
+          },
+          "input_renames": {
+            "topic_is_sporting_and_other_recreational_activities": "topic_is_sporting_and_other_recreationa_b87d7be2"
+          },
+          "candidate": {
+            "name": "rule_may_be_made",
+            "meaning": "true means the rule is about one of the specified topics in subsection (2) and the owner is the park owner",
+            "inputs": [
+              "owner_is_park_owner",
+              "topic_is_use_and_operation_of_common_facilities",
+              "topic_is_making_and_abatement_of_noise",
+              "topic_is_sporting_and_other_recreationa_b87d7be2",
+              "topic_is_speed_limits_for_motor_vehicles",
+              "topic_is_parking_of_motor_vehicles",
+              "topic_is_disposal_of_refuse",
+              "topic_is_keeping_of_pets"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "topic_is_use_and_operation_of_common_facilities",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_making_and_abatement_of_noise",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_sporting_and_other_recreationa_b87d7be2",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_speed_limits_for_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_parking_of_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_disposal_of_refuse",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_keeping_of_pets",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14",
+            "limitations": [
+              "does not model the requirement for rules to be reasonable",
+              "does not model the requirement for rules to be in accordance with regulations",
+              "does not model the requirement for rules to be consistent with the rights of tenants"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5448.01,
+            "prompt_sha256": "875c0735d823c6cdcbe0d4aec76ba1b3e9e2b5f3737444f658b96a14d971c625",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1009,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 452,
+            "load_duration_ns": 127705422
+          },
+          "input_renames": {
+            "topic_is_sporting_and_other_recreational_activities": "topic_is_sporting_and_other_recreationa_b87d7be2"
+          },
+          "candidate": {
+            "name": "rule_may_be_made",
+            "meaning": "true means the rule is about one of the specified topics in subsection (2) and the owner is the park owner",
+            "inputs": [
+              "owner_is_park_owner",
+              "topic_is_use_and_operation_of_common_facilities",
+              "topic_is_making_and_abatement_of_noise",
+              "topic_is_sporting_and_other_recreationa_b87d7be2",
+              "topic_is_speed_limits_for_motor_vehicles",
+              "topic_is_parking_of_motor_vehicles",
+              "topic_is_disposal_of_refuse",
+              "topic_is_keeping_of_pets"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "topic_is_use_and_operation_of_common_facilities",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_making_and_abatement_of_noise",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_sport_&_recreational_activities",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_speed_limits_for_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_parking_of_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_disposal_of_refuse",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_keeping_of_pets",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14",
+            "limitations": [
+              "does not model the requirement for rules to be reasonable",
+              "does not model the requirement for rules to be in accordance with regulations",
+              "does not model the requirement for rules to be consistent with the rights of tenants"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5554.63,
+            "prompt_sha256": "eec6e1214378cb0013a6e8160fa80bf1317c86edff2208d14ded87dc00c67b1e",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 978,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 453,
+            "load_duration_ns": 138596599
+          },
+          "input_renames": {
+            "topic_is_sporting_and_other_recreational_activities": "topic_is_sporting_and_other_recreationa_b87d7be2"
+          },
+          "candidate": {
+            "name": "rule_may_be_made",
+            "meaning": "true means the rule is about one of the specified topics in subsection (2) and the owner is the park owner",
+            "inputs": [
+              "owner_is_park_owner",
+              "topic_is_use_and_operation_of_common_facilities",
+              "topic_is_making_and_abatement_of_noise",
+              "topic_is_sporting_and_other_recreationa_b87d7be2",
+              "topic_is_speed_limits_for_motor_vehicles",
+              "topic_is_parking_of_motor_vehicles",
+              "topic_is_disposal_of_refuse",
+              "topic_is_keeping_of_pets"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "topic_is_use_and_operation_of_common_facilities",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_making_and_abatement_of_noise",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_sporting_and_other_recreationa_b87d7be2",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_speed_limits_for_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_parking_of_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_disposal_of_refuse",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_keeping_of_pets",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14",
+            "limitations": [
+              "does not model the requirement for rules to be reasonable",
+              "does not model the requirement for rules to be in accordance with regulations",
+              "does not model the requirement for rules to be consistent with the rights of tenants"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5502.92,
+            "prompt_sha256": "a903925113b1fca57842fe8ba2d026480a4c10f53334c1a6be6d3a148f57fb8a",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 985,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 453,
+            "load_duration_ns": 134526413
+          },
+          "input_renames": {
+            "topic_is_sporting_and_other_recreational_activities": "topic_is_sporting_and_other_recreationa_b87d7be2"
+          },
+          "candidate": {
+            "name": "rule_may_be_made",
+            "meaning": "true means the rule is about one of the specified topics in subsection (2) and the owner is the park owner",
+            "inputs": [
+              "owner_is_park_owner",
+              "topic_is_use_and_operation_of_common_facilities",
+              "topic_is_making_and_abatement_of_noise",
+              "topic_is_sporting_and_other_recreationa_b87d7be2",
+              "topic_is_speed_limits_for_motor_vehicles",
+              "topic_is_parking_of_motor_vehicles",
+              "topic_is_disposal_of_refuse",
+              "topic_is_keeping_of_pets"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "topic_is_use_and_operation_of_common_facilities",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_making_and_abatement_of_noise",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_sporting_and_other_recreationa_b87d7be2",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_speed_limits_for_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_parking_of_motor_vehicles",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_disposal_of_refuse",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "topic_is_keeping_of_pets",
+                  "value": true
+                },
+                {
+                  "input": "owner_is_park_owner",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14",
+            "limitations": [
+              "does not model the requirement for rules to be reasonable",
+              "does not model the requirement for rules to be in accordance with regulations",
+              "does not model the requirement for rules to be consistent with the rights of tenants"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        }
+      ]
+    },
+    "229": {
+      "binding": {
+        "section": "229",
+        "text_sha256": "5c951bd6258895c2e060a1a2f820a462f40cc0c803b985a93c809dd3d6b18e2e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2429.09,
+            "prompt_sha256": "3f66fe2ed40d1087194fcc22a5bce02736beb6233f4791fe530cb30e48a50623",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 622,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 137498797
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the owner has given notice of the proposal to each resident and any person who becomes a resident before the objection closing day",
+        "inputs": [
+          "objection_closing_day_set",
+          "resident_notified",
+          "new_resident_notified_before_closing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "objection_closing_day_set",
+              "value": true
+            },
+            {
+              "input": "resident_notified",
+              "value": true
+            },
+            {
+              "input": "new_resident_notified_before_closing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L14, L16, L18, L21, L23",
+        "limitations": [
+          "does not model the content of the notice",
+          "does not model the method of objection",
+          "does not model the specific timing of the objection closing day"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "objection_closing_day_set"
+          },
+          {
+            "var": "resident_notified"
+          },
+          {
+            "var": "new_resident_notified_before_closing"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 652,
+        "end": 1362,
+        "sha256": "0a372e4bf120955bd4e14827da9cf013128ae2ada263a542fbd747e8b6809a28",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L14",
+          "L16",
+          "L18",
+          "L21",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_objection_closing_day_set arg_resident_notified arg_new_resident_notified_before_closing : Bool) : Bool :=\n  (arg_objection_closing_day_set && arg_resident_notified && arg_new_resident_notified_before_closing)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "230": {
+      "binding": {
+        "section": "230",
+        "text_sha256": "38999d42a11253d4611aa2a007e20a4daef9de5a08d37854fb896880c37bc48e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2058.51,
+            "prompt_sha256": "a2ef2fa7cea232e4c03c7072c4dbdd72840ca241aca20279f2f7ca68761accf5",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 356,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 127879554
+          }
+        }
+      ],
+      "candidate": {
+        "name": "objection_valid",
+        "meaning": "true means the objection meets all conditions for validity under the Act",
+        "inputs": [
+          "notice_given",
+          "objection_closing_day_before",
+          "reason_unreasonable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "objection_closing_day_before",
+              "value": true
+            },
+            {
+              "input": "reason_unreasonable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L6",
+        "limitations": [
+          "does not model the definition of 'unreasonable' in the Act",
+          "does not model the definition of 'proposal' or 'park owner'",
+          "does not model the procedural requirements beyond notice and reason"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "objection_closing_day_before"
+          },
+          {
+            "var": "reason_unreasonable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 33,
+        "end": 339,
+        "sha256": "cfa9cdf7221c6a30215d85ecf4b68448fff34dd7d886302543e402e353c6304e",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_objection_valid (arg_notice_given arg_objection_closing_day_before arg_reason_unreasonable : Bool) : Bool :=\n  (arg_notice_given && arg_objection_closing_day_before && arg_reason_unreasonable)\ntheorem candidate_objection_valid_has_true_case : candidate_objection_valid true true true = true := by decide\ntheorem candidate_objection_valid_has_false_case : candidate_objection_valid false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "231": {
+      "binding": {
+        "section": "231",
+        "text_sha256": "cdd6ab6d87ded3fb9e33eb6736dd317b236db794bd13416896f289d1943820ac"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2927.77,
+            "prompt_sha256": "39d75a6897b8e24036d678d7caa593d0f0b18c7b7b162a98b56187e04cdc37b2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 731,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 274,
+            "load_duration_ns": 131015825
+          }
+        }
+      ],
+      "candidate": {
+        "name": "committee_must_be_established",
+        "meaning": "true means the park liaison committee must be established",
+        "inputs": [
+          "objection_made_before_objection_day",
+          "objection_from_5_residents_5_sites",
+          "park_has_less_than_10_sites",
+          "majority_of_residents_objection"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "objection_made_before_objection_day",
+              "value": true
+            },
+            {
+              "input": "objection_from_5_residents_5_sites",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "objection_made_before_objection_day",
+              "value": true
+            },
+            {
+              "input": "park_has_less_than_10_sites",
+              "value": true
+            },
+            {
+              "input": "majority_of_residents_objection",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L5, L6, L13, L14, L15, L16",
+        "limitations": [
+          "does not model the process of selecting the committee members",
+          "does not model the timing of the objection closing day",
+          "does not model the definition of 'park residents'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "objection_made_before_objection_day"
+              },
+              {
+                "var": "objection_from_5_residents_5_sites"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "objection_made_before_objection_day"
+              },
+              {
+                "var": "park_has_less_than_10_sites"
+              },
+              {
+                "var": "majority_of_residents_objection"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 34,
+        "end": 1065,
+        "sha256": "86a78965ba754948b923265a748215c7602d953c2a18c3aec4198fc837dd13bf",
+        "truth_table_rows": 16,
+        "true_rows": 5,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L5",
+          "L6",
+          "L13",
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_committee_must_be_established (arg_objection_made_before_objection_day arg_objection_from_5_residents_5_sites arg_park_has_less_than_10_sites arg_majority_of_residents_objection : Bool) : Bool :=\n  ((arg_objection_made_before_objection_day && arg_objection_from_5_residents_5_sites) || (arg_objection_made_before_objection_day && arg_park_has_less_than_10_sites && arg_majority_of_residents_objection))\ntheorem candidate_committee_must_be_established_has_true_case : candidate_committee_must_be_established true false true true = true := by decide\ntheorem candidate_committee_must_be_established_has_false_case : candidate_committee_must_be_established false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "232": {
+      "binding": {
+        "section": "232",
+        "text_sha256": "57f14a735e9b82929a0ca1c1044a329579f5582d4083bcef69ae98ff6bda008f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1876.05,
+            "prompt_sha256": "d1ff7575739207098f4c31960bd4c08af181b28b117118b7f875bc242d7b0dde",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 513,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 132086883
+          }
+        }
+      ],
+      "candidate": {
+        "name": "committee_considers_objections",
+        "meaning": "true means the committee has considered all objections properly made about the proposal",
+        "inputs": [
+          "park_liaison_committee_set_up",
+          "objections_properly_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "park_liaison_committee_set_up",
+              "value": true
+            },
+            {
+              "input": "objections_properly_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "park_liaison_committee_set_up",
+              "value": true
+            },
+            {
+              "input": "objections_properly_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the nature of the objections",
+          "the committee's interpretation of reasonableness"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "park_liaison_committee_set_up"
+              },
+              {
+                "var": "objections_properly_made"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "park_liaison_committee_set_up"
+              },
+              {
+                "var": "objections_properly_made"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 50,
+        "end": 182,
+        "sha256": "866416d3a977bb5e2d572e2a30521d03bd527a4167cdbc8241ea644555e9380e",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_committee_considers_objections (arg_park_liaison_committee_set_up arg_objections_properly_made : Bool) : Bool :=\n  ((arg_park_liaison_committee_set_up && arg_objections_properly_made) || (arg_park_liaison_committee_set_up && arg_objections_properly_made))\ntheorem candidate_committee_considers_objections_has_true_case : candidate_committee_considers_objections true true = true := by decide\ntheorem candidate_committee_considers_objections_has_false_case : candidate_committee_considers_objections false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "233": {
+      "binding": {
+        "section": "233",
+        "text_sha256": "5dd34c0b23a6ec9df324a5d2d119eef4f8d7e79ca932e9c72a0c11ec397153ca"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2007.42,
+            "prompt_sha256": "fd218ed5a518eab8de4dca816710afa89fb13e64197505ac8f25a5843348a528",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 599,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 133518468
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_to_tribunal",
+        "meaning": "true means the park owner may apply to the tribunal about the proposal",
+        "inputs": [
+          "non_resolution_notices_given",
+          "dissatisfied_with_decision"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "non_resolution_notices_given",
+              "value": true
+            },
+            {
+              "input": "dissatisfied_with_decision",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L5, L6, L19, L20, L21",
+        "limitations": [
+          "must_be_made_within_7_days",
+          "must_include_particulars",
+          "must_be_by_eligible_objectors"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "non_resolution_notices_given"
+          },
+          {
+            "var": "dissatisfied_with_decision"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 50,
+        "end": 1306,
+        "sha256": "d5001128e3941edb243c20709d18a3abe5e2935b9cca1d05c5457f0f40a497e2",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L5",
+          "L6",
+          "L19",
+          "L20",
+          "L21"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_to_tribunal (arg_non_resolution_notices_given arg_dissatisfied_with_decision : Bool) : Bool :=\n  (arg_non_resolution_notices_given && arg_dissatisfied_with_decision)\ntheorem candidate_may_apply_to_tribunal_has_true_case : candidate_may_apply_to_tribunal true true = true := by decide\ntheorem candidate_may_apply_to_tribunal_has_false_case : candidate_may_apply_to_tribunal false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "234": {
+      "binding": {
+        "section": "234",
+        "text_sha256": "610b73406bcb2f8632131967a5f81dac9305579f6274fde52eed11436ec000cf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1630.4,
+            "prompt_sha256": "16041454541bc222cac97a439e1eca691c55ba13527147b16498ac06df4becda",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 632,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 137,
+            "load_duration_ns": 126929636
+          },
+          "input_renames": {
+            "application_made_about_reasonableness_of_proposal": "application_made_about_reasonableness_o_724973af"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_tribunal_make_order_about_reasonableness",
+        "meaning": "true means the tribunal may make an order about the reasonableness of a proposal",
+        "inputs": [
+          "application_made_about_reasonableness_o_724973af"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_about_reasonableness_o_724973af",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_made_about_reasonableness_o_724973af",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4",
+        "limitations": [
+          "the tribunal's decision is based on the factors listed in subsection (2) and may not be limited to them"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "application_made_about_reasonableness_o_724973af"
+          },
+          {
+            "var": "application_made_about_reasonableness_o_724973af"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 47,
+        "end": 210,
+        "sha256": "884b9833d6107b99ad2fdcaefdcec44de37fd1ed2208ddd3a0504d79c2357f5c",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_tribunal_make_order_about_reasonableness (arg_application_made_about_reasonableness_o_724973af : Bool) : Bool :=\n  (arg_application_made_about_reasonableness_o_724973af || arg_application_made_about_reasonableness_o_724973af)\ntheorem candidate_may_tribunal_make_order_about_reasonableness_has_true_case : candidate_may_tribunal_make_order_about_reasonableness true = true := by decide\ntheorem candidate_may_tribunal_make_order_about_reasonableness_has_false_case : candidate_may_tribunal_make_order_about_reasonableness false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "235": {
+      "binding": {
+        "section": "235",
+        "text_sha256": "00a77a5f99018be4b7b311d9aff829b17cdb9553d10c3eee80f57cbd1cf32c66"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2367.33,
+            "prompt_sha256": "a77d7309883d80e02bc444c02d8cbe45dc02a9779a9de768803d6ba174edd985",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 957,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 128223350
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proposal_takes_effect_case_1",
+        "meaning": "true means the proposal takes effect under case 1 as defined in the Act",
+        "inputs": [
+          "no_objections_made",
+          "objections_not_sufficient_for_committee"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "no_objections_made",
+              "value": true
+            },
+            {
+              "input": "objections_not_sufficient_for_committee",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7, L8",
+        "limitations": [
+          "the exact timing of when the proposal takes effect is determined by subsection (6) and is not modeled here",
+          "the conditions for case 1 are not modeled in relation to other cases",
+          "the definition of 'objection' and 'sufficient objections' are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "no_objections_made"
+          },
+          {
+            "var": "objections_not_sufficient_for_committee"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 206,
+        "end": 452,
+        "sha256": "dda855d6f6610524759f25e9604deb738fae5ddd45033b803fef98b5636f8ea6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proposal_takes_effect_case_1 (arg_no_objections_made arg_objections_not_sufficient_for_committee : Bool) : Bool :=\n  (arg_no_objections_made && arg_objections_not_sufficient_for_committee)\ntheorem candidate_proposal_takes_effect_case_1_has_true_case : candidate_proposal_takes_effect_case_1 true true = true := by decide\ntheorem candidate_proposal_takes_effect_case_1_has_false_case : candidate_proposal_takes_effect_case_1 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "236": {
+      "binding": {
+        "section": "236",
+        "text_sha256": "bc312f65b707781ae2d74c3cc14ab0c3385edf2ca3f1eea6ab6840248ff43854"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2214.76,
+            "prompt_sha256": "ede958dadea3a20c1955c338ee8d16526f9b869c1745346d0183ff32e2f9f08b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 557,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 128997956
+          }
+        }
+      ],
+      "candidate": {
+        "name": "change_has_no_effect",
+        "meaning": "true means the change of a park rule has no legal effect",
+        "inputs": [
+          "made_otherwise_than_under_this_division",
+          "committee_decided_proposal_unreasonable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "made_otherwise_than_under_this_division",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "committee_decided_proposal_unreasonable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L5, L6",
+        "limitations": [
+          "the effect of a later tribunal decision under subsection (1)(b) is not modeled",
+          "the distinction between a committee and tribunal decision is not fully captured",
+          "the conditions under subsection (2) are not included"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "made_otherwise_than_under_this_division"
+          },
+          {
+            "var": "committee_decided_proposal_unreasonable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 375,
+        "sha256": "a220b8f1e5edabcf83e2df61ba00bd0c961944583b022dc17f7369f7dfbca5a8",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_change_has_no_effect (arg_made_otherwise_than_under_this_division arg_committee_decided_proposal_unreasonable : Bool) : Bool :=\n  (arg_made_otherwise_than_under_this_division || arg_committee_decided_proposal_unreasonable)\ntheorem candidate_change_has_no_effect_has_true_case : candidate_change_has_no_effect false true = true := by decide\ntheorem candidate_change_has_no_effect_has_false_case : candidate_change_has_no_effect false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

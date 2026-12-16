@@ -164,6 +164,11 @@ PROFILES = {
             "223": "Notice to relocate", "224": "Restriction against enforcing relocation",
             "225": "Effect of relocation", "226": "Costs of relocation",
             "227": "Application to tribunal", "228": "Park rules",
+            "229": "Notice of proposed change of park rule", "230": "Objection to proposal",
+            "231": "Park liaison committee", "232": "Consideration of objections by committee",
+            "233": "Application to tribunal about proposal", "234": "Decision of tribunal about proposal",
+            "235": "When proposal takes effect", "236": "When changes of park rules have no effect",
+            "237": "Tenant’s action subject to lessor’s unqualified discretion",
         },
         "pairs": [("87","88"),("88","89"),("91","92"),("92","93"),("93","93A"),("93A","93B"),
                   ("89","90"),("90","91"),("93B","94"),("94","95"),
@@ -201,7 +206,9 @@ PROFILES = {
                   ("214","215"),("215","216"),("216","217"),("217","218"),("218","219"),
                   ("219","219A"),("219A","220"),("220","221"),("221","221A"),
                   ("221A","221B"),("221B","221C"),("221C","222"),("222","223"),
-                  ("223","224"),("224","225"),("225","226"),("226","227"),("227","228")],
+                  ("223","224"),("224","225"),("225","226"),("226","227"),("227","228"),
+                  ("228","229"),("229","230"),("230","231"),("231","232"),("232","233"),
+                  ("233","234"),("234","235"),("235","236"),("236","237")],
     },
 }
 

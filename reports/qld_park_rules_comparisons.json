@@ -1,0 +1,103 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "6e12c9a4b0b4935ab42e588e74c23d3318ad2ed5a124ffe2a210247a2e17ab2d",
+  "lean_sha256": "484823666a4bf0b53523e6ef71c054354ad5905b700131054b53f19c27e250e5",
+  "usage": {
+    "attempts": 14,
+    "missing_usage": 0,
+    "prompt_tokens": 10384,
+    "generated_tokens": 4389,
+    "model_elapsed_ms": 52002.64
+  },
+  "comparisons": [
+    {
+      "section": "228",
+      "status": "failed",
+      "limitation": "No validated draft was produced."
+    },
+    {
+      "section": "229",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "230",
+      "status": "unreviewed",
+      "assumptions": "A resident's notice is written, given to the owner and contains particulars if given.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "231",
+      "status": "unreviewed",
+      "assumptions": "Counts are consistent with the supplied five-site and majority findings.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "232",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "233",
+      "status": "unreviewed",
+      "assumptions": "The owner applies within seven days with particulars. Any dissatisfaction concerns a committee decision.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "non_resolution_notices_given": false,
+            "dissatisfied_with_decision": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "non_resolution_notices_given": true,
+            "dissatisfied_with_decision": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "234",
+      "status": "unreviewed",
+      "assumptions": "The application concerns the reasonableness of a proposed park rule.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "235",
+      "status": "unreviewed",
+      "assumptions": "No objections implies insufficient objections. Compare case 1 applicability.",
+      "assignments": 3,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "no_objections_made": false,
+            "objections_not_sufficient_for_committee": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "236",
+      "status": "unreviewed",
+      "assumptions": "There is no tribunal decision or later override of a committee decision.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

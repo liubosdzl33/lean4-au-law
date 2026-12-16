@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules in 193 pinned sections across two Acts. These are separate from the
+rules in 202 pinned sections across two Acts. These are separate from the
 Commonwealth heading totals.
 
 Lean checks the encoded rules and proofs concerning legislative power,
@@ -275,3 +275,17 @@ differed on two of four assignments because either agreement or a tribunal
 order can suffice. The other comparisons agreed on their restricted domains.
 Six attempts used 2,873 prompt tokens, 1,211 generated tokens and 13.58 seconds
 of model-call time. Waiting and compilation are excluded.
+
+
+## Park-rule proposals
+
+The [model](../LeanAuLaw/Queensland/ParkRules.lean) adds selected rules in
+sections 228–236. It separates notice timing, objection thresholds, committee
+and tribunal decisions, effective dates and the later-tribunal exception.
+
+The [comparisons](qld_park_rules_comparisons.json) cover nine draft jobs.
+Section 228 failed validation. Sections 229 and 232 lack the findings needed
+for comparable domains. Sections 233 and 235 differed on restricted
+assignments. Four other comparisons agreed on their tested domains.
+Fourteen attempts used 10,384 prompt tokens, 4,389 generated tokens and
+52.00 seconds of model-call time. Waiting and compilation are excluded.

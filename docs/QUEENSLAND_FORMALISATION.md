@@ -220,3 +220,16 @@ Run `python3 tools/draft_queensland.py --source tenancies --relocation`
 to generate missing local drafts. Run
 `python3 -m tools.compare_queensland_relocation --check --verify-lean`
 to reproduce the restricted comparisons.
+
+## Park-rule proposals
+
+[ParkRules.lean](../LeanAuLaw/Queensland/ParkRules.lean) covers selected rules
+in sections 228–236. It models permitted topics, notice and objection
+requirements, committee thresholds, tribunal applications, effective dates
+and when a change has no effect. The caller supplies legal findings and
+calendar dates.
+
+Run `python3 tools/draft_queensland.py --source tenancies --park-rules`
+to generate missing local drafts. Run
+`python3 -m tools.compare_queensland_park_rules --check --verify-lean`
+to reproduce the restricted comparisons.

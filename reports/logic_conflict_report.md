@@ -3359,3 +3359,12 @@ The [relocation comparisons](qld_relocation_comparisons.json) found differences
 in sections 223 and 224. The reference distinguishes alternative notice
 grounds and alternative authority to enforce relocation. These draft
 differences do not establish a conflict in the Act.
+
+
+## Queensland park-rule proposals
+
+The [park-rule comparisons](qld_park_rules_comparisons.json) found differences
+in sections 233 and 235. A non-resolution notice or dissatisfaction with a
+committee decision can trigger an application. Case 1 can also apply when
+objections are insufficient. These draft differences do not establish
+conflicts in the legislation.

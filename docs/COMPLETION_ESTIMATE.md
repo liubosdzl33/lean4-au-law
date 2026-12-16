@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 14:06 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73H. The ledger covers 1,030
-Commonwealth rule records across 294 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 14:13 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 73J. The ledger covers 1,035
+Commonwealth rule records across 295 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,21 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 73J adds three predicates over 12 assignments and two penalty constants
+for the registered-provider condition breach and its serious (10,000-unit) or
+other (250-unit) civil-penalty tiers. The current compilation contains no
+section 73I. The complete 351-character section is pinned to current version
+C2026C00517. We reused the complete Qwen3 8B queue proposal (414 prompt and 169
+generated tokens in 2.022 seconds; 0.130 seconds of reported model-load time)
+without making another inference call. The 38-job Lean build passed; the axiom
+audit checked 11,122 public theorem declarations with no `sorry`,
+`native_decide`, or unapproved project axiom. The project inventory contains
+967 predicates over 100,118 assignments: 966 Lean tables check 67,350 rows,
+and the 32,768-row Migration Act section 46 table remains Python-enumerated.
+A composed witness connects section 73F condition compliance to the section
+73J breach screen. Luna usage was not measured. See
+[`NDIS_ACT_73J.md`](NDIS_ACT_73J.md).
 
 Sections 73G and 73H added six predicates over 84 assignments. Section 73G
 models the Commissioner's discretionary power, timing, the open topic list,

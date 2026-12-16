@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 14:06 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73H
+**Prepared:** 16 December 2026 at 14:13 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73J
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,030 source-reviewed
-Commonwealth rule records across 294 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,035 source-reviewed
+Commonwealth rule records across 295 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 964 predicates, Lean's kernel checks 963 exhaustive truth tables over
-67,338 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 967 predicates, Lean's kernel checks 966 exhaustive truth tables over
+67,350 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 100,106 assignments. Each predicate has at least one
+Together the tables cover 100,118 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -263,6 +263,18 @@ A Lean witness checks class membership and composes the 73H deeming rule with
 section 73F(1)(c)'s condition-set rule. It found no contradiction in those
 assignments. The contents of the NDIS Rules remain outside this slice. See
 [`NDIS_ACT_73H.md`](../docs/NDIS_ACT_73H.md).
+
+Section 73J adds three predicates over 12 assignments and two penalty
+constants. The breach screen requires both registered-provider status and
+breach of a condition; the other screens separate serious from other
+contraventions at 10,000 and 250 penalty units. The complete saved Qwen3 8B
+proposal was reused (414 prompt and 169 generated tokens in 2.022 seconds).
+Source-hash generation rebuilt 1,035 records across 295 title-section pairs.
+The 38-job build passed, and the axiom audit checked 11,122 public
+declarations. A composed Lean screen maps section 73F(a)-(h) compliance to
+the section 73J trigger and found no contradiction in those encoded cases.
+Serious-contravention classification and external condition applicability
+remain inputs. See [`NDIS_ACT_73J.md`](../docs/NDIS_ACT_73J.md).
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel

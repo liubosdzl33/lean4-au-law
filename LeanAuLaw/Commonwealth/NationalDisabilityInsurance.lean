@@ -1664,6 +1664,42 @@ theorem section_73h_rule_conditions_and_s73f_link :
         true true false false true false = false := by
   decide
 
+/-- Section 73J imposes a civil penalty only when a registered provider
+breaches a registration condition, with complementary serious and other-case
+penalty tiers. -/
+theorem section_73j_condition_compliance_and_penalty_tiers :
+    ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance
+      true true true true true true true true true = true ∧
+      ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance
+        true true true true true true true true false = false ∧
+      ndis_act_s73j_condition_breach_contravention false true = false ∧
+      ndis_act_s73j_condition_breach_contravention true false = false ∧
+      ndis_act_s73j_condition_breach_contravention true true = true ∧
+      ndis_act_s73j_civil_penalty_serious_contravention_tier true true = true ∧
+      ndis_act_s73j_civil_penalty_serious_contravention_tier true false = false ∧
+      ndis_act_s73j_civil_penalty_other_contravention_tier true false = true ∧
+      ndis_act_s73j_civil_penalty_other_contravention_tier true true = false ∧
+      ndis_act_s73j_serious_contravention_penalty_units = 10000 ∧
+      ndis_act_s73j_other_contravention_penalty_units = 250 := by
+  decide
+
+/-- A provider who fails any of the section 73F(2)(a)-(h) condition screens
+also satisfies section 73J's registered-provider condition-breach trigger. -/
+def ndis_act_s73f_compliance_to_s73j_contravention_screen
+    (complies_with_law code standards record_keeping complaints_system complaints_rules
+      incident_system reportable_incident_rules : Bool) : Bool :=
+  ndis_act_s73j_condition_breach_contravention true
+    (!ndis_act_s73f_subsection_2_a_to_h_registered_provider_compliance true
+      complies_with_law code standards record_keeping complaints_system complaints_rules
+      incident_system reportable_incident_rules)
+
+theorem section_73j_s73f_condition_breach_composition :
+    ndis_act_s73f_compliance_to_s73j_contravention_screen
+      true true true true true true true true = false ∧
+      ndis_act_s73f_compliance_to_s73j_contravention_screen
+        true true true true true true true false = true := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

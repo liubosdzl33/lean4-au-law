@@ -50780,6 +50780,114 @@
         ]
       },
       "review_note": "Models the deeming effect in s 73H: when Rules determine conditions for a registration under the section, that registration is taken to include those specified conditions. Section 73F(1)(c) separately makes a registration subject to any s 73H conditions."
+    },
+    {
+      "id": "ndis_act_s73j_condition_breach_contravention",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73J",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration",
+      "provision_key": "v3:e497983665ef9c28b8552240d606bb5014612515f4c5f2474373d8079486e9f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_is_registered_ndis_provider",
+        "person_breaches_a_condition_to_which_the_registration_is_subject"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_is_registered_ndis_provider"
+          },
+          {
+            "var": "person_breaches_a_condition_to_which_the_registration_is_subject"
+          }
+        ]
+      },
+      "review_note": "Models the complete contravention trigger in s 73J: the person is a registered NDIS provider and breaches a condition to which that person's registration is subject."
+    },
+    {
+      "id": "ndis_act_s73j_civil_penalty_serious_contravention_tier",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73J",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration",
+      "provision_key": "v3:e497983665ef9c28b8552240d606bb5014612515f4c5f2474373d8079486e9f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_contravenes_s73j",
+        "contravention_is_serious"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_contravenes_s73j"
+          },
+          {
+            "var": "contravention_is_serious"
+          }
+        ]
+      },
+      "review_note": "Models s 73J's 10,000 penalty-unit civil-penalty tier for a serious contravention. The statutory serious-contravention classification remains an input."
+    },
+    {
+      "id": "ndis_act_s73j_civil_penalty_other_contravention_tier",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73J",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration",
+      "provision_key": "v3:e497983665ef9c28b8552240d606bb5014612515f4c5f2474373d8079486e9f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "person_contravenes_s73j",
+        "contravention_is_serious"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "person_contravenes_s73j"
+          },
+          {
+            "not": {
+              "var": "contravention_is_serious"
+            }
+          }
+        ]
+      },
+      "review_note": "Models s 73J's 250 penalty-unit civil-penalty tier for any case that is not a serious contravention."
+    },
+    {
+      "id": "ndis_act_s73j_serious_contravention_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73J",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration",
+      "provision_key": "v3:e497983665ef9c28b8552240d606bb5014612515f4c5f2474373d8079486e9f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354",
+      "reviewed_on": "2026-12-16",
+      "value": 10000,
+      "unit": "penalty_units",
+      "review_note": "Records s 73J's 10,000-unit civil penalty for a serious contravention."
+    },
+    {
+      "id": "ndis_act_s73j_other_contravention_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73J",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration",
+      "provision_key": "v3:e497983665ef9c28b8552240d606bb5014612515f4c5f2474373d8079486e9f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354",
+      "reviewed_on": "2026-12-16",
+      "value": 250,
+      "unit": "penalty_units",
+      "review_note": "Records s 73J's 250-unit civil penalty for any other contravention."
     }
   ]
 }

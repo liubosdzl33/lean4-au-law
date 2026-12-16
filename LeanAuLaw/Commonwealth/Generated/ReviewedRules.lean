@@ -23577,6 +23577,78 @@ theorem ndis_act_s73h_deemed_registration_conditions_depends_on_registration_is_
 theorem ndis_act_s73h_deemed_registration_conditions_rejecting_assignment :
     ndis_act_s73h_deemed_registration_conditions true false = false := rfl
 
+/- Reviewed on 2026-12-16. Models the complete contravention trigger in s 73J: the person is a registered NDIS provider and breaches a condition to which that person's registration is subject.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354. -/
+def ndis_act_s73j_condition_breach_contravention (person_is_registered_ndis_provider person_breaches_a_condition_to_which_the_registration_is_subject : Bool) : Bool :=
+  (person_is_registered_ndis_provider && person_breaches_a_condition_to_which_the_registration_is_subject)
+theorem ndis_act_s73j_condition_breach_contravention_satisfying_assignment :
+    ndis_act_s73j_condition_breach_contravention true true = true := rfl
+theorem ndis_act_s73j_condition_breach_contravention_depends_on_person_is_registered_ndis_provider :
+    (ndis_act_s73j_condition_breach_contravention false true = false) ∧
+      ndis_act_s73j_condition_breach_contravention true true = true := by constructor <;> rfl
+theorem ndis_act_s73j_condition_breach_contravention_depends_on_person_breaches_a_condition_to_which_the_registration_is_subject :
+    (ndis_act_s73j_condition_breach_contravention true false = false) ∧
+      ndis_act_s73j_condition_breach_contravention true true = true := by constructor <;> rfl
+theorem ndis_act_s73j_condition_breach_contravention_rejecting_assignment :
+    ndis_act_s73j_condition_breach_contravention false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73J's 10,000 penalty-unit civil-penalty tier for a serious contravention. The statutory serious-contravention classification remains an input.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354. -/
+def ndis_act_s73j_civil_penalty_serious_contravention_tier (person_contravenes_s73j contravention_is_serious : Bool) : Bool :=
+  (person_contravenes_s73j && contravention_is_serious)
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_satisfying_assignment :
+    ndis_act_s73j_civil_penalty_serious_contravention_tier true true = true := rfl
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_depends_on_person_contravenes_s73j :
+    (ndis_act_s73j_civil_penalty_serious_contravention_tier false true = false) ∧
+      ndis_act_s73j_civil_penalty_serious_contravention_tier true true = true := by constructor <;> rfl
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_depends_on_contravention_is_serious :
+    (ndis_act_s73j_civil_penalty_serious_contravention_tier true false = false) ∧
+      ndis_act_s73j_civil_penalty_serious_contravention_tier true true = true := by constructor <;> rfl
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_rejecting_assignment :
+    ndis_act_s73j_civil_penalty_serious_contravention_tier false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73J's 250 penalty-unit civil-penalty tier for any case that is not a serious contravention.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354. -/
+def ndis_act_s73j_civil_penalty_other_contravention_tier (person_contravenes_s73j contravention_is_serious : Bool) : Bool :=
+  (person_contravenes_s73j && (!contravention_is_serious))
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_satisfying_assignment :
+    ndis_act_s73j_civil_penalty_other_contravention_tier true false = true := rfl
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_depends_on_person_contravenes_s73j :
+    (ndis_act_s73j_civil_penalty_other_contravention_tier false false = false) ∧
+      ndis_act_s73j_civil_penalty_other_contravention_tier true false = true := by constructor <;> rfl
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_depends_on_contravention_is_serious :
+    (ndis_act_s73j_civil_penalty_other_contravention_tier true false = true) ∧
+      ndis_act_s73j_civil_penalty_other_contravention_tier true true = false := by constructor <;> rfl
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_rejecting_assignment :
+    ndis_act_s73j_civil_penalty_other_contravention_tier false false = false := rfl
+
+/- Reviewed on 2026-12-16. Records s 73J's 10,000-unit civil penalty for a serious contravention.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s73j_serious_contravention_penalty_units : Nat := 10000
+theorem ndis_act_s73j_serious_contravention_penalty_units_equals_10000 : ndis_act_s73j_serious_contravention_penalty_units = 10000 := rfl
+
+/- Reviewed on 2026-12-16. Records s 73J's 250-unit civil penalty for any other contravention.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73J Registered NDIS providers must comply with conditions of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: 2d658a21740d21410452a872a826a36a61f25a2159e147ee1a931240d4029354. -/
+/-- The source amount is expressed in penalty_units. -/
+def ndis_act_s73j_other_contravention_penalty_units : Nat := 250
+theorem ndis_act_s73j_other_contravention_penalty_units_equals_250 : ndis_act_s73j_other_contravention_penalty_units = 250 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -35140,6 +35212,42 @@ theorem ndis_act_s73h_deemed_registration_conditions_input_assignments_are_disti
 theorem ndis_act_s73h_deemed_registration_conditions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem ndis_act_s73h_deemed_registration_conditions_truth_table_true_count : booleanTrueCount ndis_act_s73h_deemed_registration_conditions_truth_table = 3 := by decide
 theorem ndis_act_s73h_deemed_registration_conditions_truth_table_false_count : booleanFalseCount ndis_act_s73h_deemed_registration_conditions_truth_table = 1 := by decide
+
+def ndis_act_s73j_condition_breach_contravention_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_is_registered_ndis_provider, person_breaches_a_condition_to_which_the_registration_is_subject] =>
+        ndis_act_s73j_condition_breach_contravention person_is_registered_ndis_provider person_breaches_a_condition_to_which_the_registration_is_subject
+    | _ => false)
+theorem ndis_act_s73j_condition_breach_contravention_truth_table_row_count : ndis_act_s73j_condition_breach_contravention_truth_table.length = 4 := by simp [ndis_act_s73j_condition_breach_contravention_truth_table, booleanAssignments_length]
+theorem ndis_act_s73j_condition_breach_contravention_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73j_condition_breach_contravention_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73j_condition_breach_contravention_truth_table_true_count : booleanTrueCount ndis_act_s73j_condition_breach_contravention_truth_table = 1 := by decide
+theorem ndis_act_s73j_condition_breach_contravention_truth_table_false_count : booleanFalseCount ndis_act_s73j_condition_breach_contravention_truth_table = 3 := by decide
+
+def ndis_act_s73j_civil_penalty_serious_contravention_tier_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_contravenes_s73j, contravention_is_serious] =>
+        ndis_act_s73j_civil_penalty_serious_contravention_tier person_contravenes_s73j contravention_is_serious
+    | _ => false)
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_truth_table_row_count : ndis_act_s73j_civil_penalty_serious_contravention_tier_truth_table.length = 4 := by simp [ndis_act_s73j_civil_penalty_serious_contravention_tier_truth_table, booleanAssignments_length]
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_truth_table_true_count : booleanTrueCount ndis_act_s73j_civil_penalty_serious_contravention_tier_truth_table = 1 := by decide
+theorem ndis_act_s73j_civil_penalty_serious_contravention_tier_truth_table_false_count : booleanFalseCount ndis_act_s73j_civil_penalty_serious_contravention_tier_truth_table = 3 := by decide
+
+def ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [person_contravenes_s73j, contravention_is_serious] =>
+        ndis_act_s73j_civil_penalty_other_contravention_tier person_contravenes_s73j contravention_is_serious
+    | _ => false)
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table_row_count : ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table.length = 4 := by simp [ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table, booleanAssignments_length]
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table_true_count : booleanTrueCount ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table = 1 := by decide
+theorem ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table_false_count : booleanFalseCount ndis_act_s73j_civil_penalty_other_contravention_tier_truth_table = 3 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

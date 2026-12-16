@@ -1,0 +1,51 @@
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+from tools.verify_victoria_interpretation import HEADINGS, MANIFEST, PAIRS, PINS, section_fingerprints
+
+
+class VictorianInterpretationTests(unittest.TestCase):
+    def test_pins_match_manifest_and_lean_metadata(self):
+        source = next(s for s in json.loads(MANIFEST.read_text())["sources"]
+                      if s["key"] == "vic-interpretation-of-legislation-act-1984")
+        pins = json.loads(PINS.read_text())
+        lean = Path("LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean").read_text()
+        self.assertEqual(pins["source_key"], source["key"])
+        self.assertEqual(pins["version_id"], source["version_id"])
+        self.assertEqual(pins["source_sha256"], source["sha256"])
+        for field in ("version_id", "sha256", "url", "version_date"):
+            self.assertIn(source[field], lean)
+        self.assertEqual(set(pins["section_sha256"]), {first for first, _ in PAIRS})
+
+    def test_tenancy_pins_match_manifest_and_lean_metadata(self):
+        source = next(s for s in json.loads(MANIFEST.read_text())["sources"]
+                      if s["key"] == "vic-residential-tenancies-act-1997")
+        pins = json.loads(Path("data/vic_tenancies_boundaries.json").read_text())
+        lean = Path("LeanAuLaw/Victoria/ResidentialTenanciesAct1997.lean").read_text()
+        self.assertEqual(pins["source_key"], source["key"])
+        self.assertEqual(pins["version_id"], source["version_id"])
+        self.assertEqual(pins["source_sha256"], source["sha256"])
+        self.assertEqual(set(pins["section_sha256"]), {str(n) for n in range(39, 47)})
+        for field in ("version_id", "sha256", "url", "version_date"):
+            self.assertIn(source[field], lean)
+
+    def test_section_boundaries_reject_missing_heading(self):
+        class Result:
+            stdout = b"6 Construction of Acts\n"
+        with patch("tools.verify_victoria_interpretation.subprocess.run", return_value=Result()):
+            with self.assertRaisesRegex(ValueError, "heading"):
+                section_fingerprints(b"test")
+
+    def test_section_boundaries_ignore_contents(self):
+        text = "  13         Exercise of powers between passing and commencement\n"
+        text += "".join(f"{number} {title}\nbody {number}\n" for number, title in HEADINGS.items())
+        class Result:
+            stdout = text.encode()
+        with patch("tools.verify_victoria_interpretation.subprocess.run", return_value=Result()):
+            self.assertEqual(len(section_fingerprints(b"test")), len(PAIRS))
+
+
+if __name__ == "__main__":
+    unittest.main()

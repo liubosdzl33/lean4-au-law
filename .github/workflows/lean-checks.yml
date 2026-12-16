@@ -27,8 +27,18 @@ jobs:
         run: python3 tools/audit_lean_axioms.py
       - name: Check configured rule interactions
         run: python3 tools/check_rule_conflicts.py --check
+      - name: Check Victorian draft comparisons against Lean
+        run: python3 -m tools.compare_victoria_drafts --check --verify-lean
       - name: Run Python tests
         run: python3 -m unittest discover -s tests
+      - name: Verify pinned Victorian source documents on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          python3 tools/verify_victoria_interpretation.py --download
+          python3 -m tools.verify_victoria_tenancies --download
+          python3 tools/draft_victoria.py --check
+          python3 tools/draft_victoria.py --source tenancies --check
       - name: Check recorded draft comparisons
         run: |
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/pay_service.json --output reports/pay_service_bindings.json --check

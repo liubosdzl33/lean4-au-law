@@ -1,0 +1,356 @@
+{
+  "usage": {
+    "interpretation": {
+      "recorded_attempts": 12,
+      "prompt_tokens": 11386,
+      "generated_tokens": 2408,
+      "model_elapsed_ms": 29681.07,
+      "missing_usage_attempts": 0
+    },
+    "tenancies": {
+      "recorded_attempts": 8,
+      "prompt_tokens": 7478,
+      "generated_tokens": 1405,
+      "model_elapsed_ms": 17144.44,
+      "missing_usage_attempts": 0
+    }
+  },
+  "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
+  "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
+  "draft_sha256": {
+    "interpretation": "45b2c1d154bdfa80fef58bbd7fdc5548cb4633f16db4c25b551642cc5f3ddbc7",
+    "tenancies": "83f82a65c5ea88aea9bc828295d4a5687e044437f1f7849a84a56eadd5b9a558"
+  },
+  "lean_sha256": {
+    "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
+    "ResidentialTenanciesAct1997": "7b93a533b5db71b45ea5a5c3fc3e98fd66df46754d18bd47eddea9940fe3901e"
+  },
+  "comparisons": [
+    {
+      "source": "interpretation",
+      "section": "35",
+      "assumptions": "Compare preference over an alternative, including when both promote the purpose.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "promotes": true,
+            "alternative": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "interpretation",
+      "section": "36",
+      "assumptions": "A marginal note is excluded under section 36(3), regardless of these dates.",
+      "assignments": 8,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "act": false,
+            "enactedAfter": false,
+            "insertedAfter": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "act": false,
+            "enactedAfter": false,
+            "insertedAfter": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "act": false,
+            "enactedAfter": true,
+            "insertedAfter": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "act": false,
+            "enactedAfter": true,
+            "insertedAfter": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "act": true,
+            "enactedAfter": false,
+            "insertedAfter": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "act": true,
+            "enactedAfter": false,
+            "insertedAfter": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "act": true,
+            "enactedAfter": true,
+            "insertedAfter": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "act": true,
+            "enactedAfter": true,
+            "insertedAfter": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "interpretation",
+      "section": "45",
+      "assumptions": "Compare discretionary power, with scope and conferral supplied.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "tenancies",
+      "section": "39",
+      "assumptions": "Daily accrual is tied to a residential rental agreement. Notice is not the trigger.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "agreement": false,
+            "notice": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "agreement": true,
+            "notice": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "43",
+      "assumptions": "Compare immediate receipt with the prescribed exemption in subsection 43(4).",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "exempt": true,
+            "inPerson": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "40",
+      "assumptions": "Assume an invitation under a residential rental agreement. Subsection 40(2) supplies the rent threshold.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "overMonth": true,
+            "overThreshold": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "41",
+      "assumptions": "Assume an invitation. The draft omits the amount of advance rent.",
+      "assignments": 4,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "weekly": false,
+            "overTwoWeeks": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "weekly": false,
+            "overTwoWeeks": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "weekly": true,
+            "overTwoWeeks": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "44",
+      "assumptions": "Assume a proposed increase during a fixed term. Compare restriction with the permitted alternatives.",
+      "assignments": 16,
+      "differences": 16,
+      "counterexamples": [
+        {
+          "findings": {
+            "amountSpecified": false,
+            "withinAmount": false,
+            "methodSpecified": false,
+            "withinMethod": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "amountSpecified": false,
+            "withinAmount": false,
+            "methodSpecified": false,
+            "withinMethod": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "amountSpecified": false,
+            "withinAmount": false,
+            "methodSpecified": true,
+            "withinMethod": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "amountSpecified": false,
+            "withinAmount": false,
+            "methodSpecified": true,
+            "withinMethod": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "amountSpecified": false,
+            "withinAmount": true,
+            "methodSpecified": false,
+            "withinMethod": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "amountSpecified": false,
+            "withinAmount": true,
+            "methodSpecified": false,
+            "withinMethod": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "amountSpecified": false,
+            "withinAmount": true,
+            "methodSpecified": true,
+            "withinMethod": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "amountSpecified": false,
+            "withinAmount": true,
+            "methodSpecified": true,
+            "withinMethod": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "tenancies",
+      "section": "46",
+      "assumptions": "Compare the no-report route. The supplied day is 31 or 30 after notice, and leave is independent.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": true,
+            "excessive": true,
+            "leave": false,
+            "afterThirty": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "excessive": true,
+            "leave": false,
+            "afterThirty": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "excessive": true,
+            "leave": true,
+            "afterThirty": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    }
+  ]
+}

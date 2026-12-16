@@ -1,0 +1,611 @@
+{
+  "config": {
+    "source_key": "vic-interpretation-of-legislation-act-1984",
+    "version_id": "134",
+    "source_sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+    "model": "qwen3:8b",
+    "jobs": {
+      "6": "When is an application preserved to the extent it is within State legislative power?",
+      "8": "When does section 8 permit amendment or repeal in the same session?",
+      "10A": "When does the first-anniversary default apply in subsection 10A(3)?",
+      "11": "Under subsection 11(2A), when does publication determine commencement after the fixed day?",
+      "12": "When does a temporary Act continue through its specified expiry day?",
+      "35": "When must one construction be preferred under paragraph 35(a)?",
+      "36": "When does subsection 36(3) exclude a marginal note from the instrument?",
+      "45": "When does the word may confer a discretionary power under subsection 45(1)?"
+    }
+  },
+  "drafts": {
+    "6": {
+      "binding": {
+        "section": "6",
+        "text_sha256": "2ed652d9e546b7cdb75f433ae65d61a3cbb83918f793091a5716a6836a80dda4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2090.72,
+            "prompt_sha256": "1f060bad4e63c97e27bd46c287b4b9e60919499a40f4fc7f86a0ba2261e32c54",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 483,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 128862033
+          }
+        }
+      ],
+      "candidate": {
+        "name": "application_preserved_within_legislative_power",
+        "meaning": "true means the application of the provision is valid to the extent it is not in excess of the State legislative power",
+        "inputs": [
+          "legislative_power_exists",
+          "provision_not_exceeding_power"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "legislative_power_exists",
+              "value": true
+            },
+            {
+              "input": "provision_not_exceeding_power",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10",
+        "limitations": [
+          "unmodeled: the determination of what constitutes legislative power",
+          "unmodeled: the determination of whether a provision exceeds legislative power",
+          "unmodeled: the identification of the provision in question"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "legislative_power_exists"
+          },
+          {
+            "var": "provision_not_exceeding_power"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 613,
+        "end": 690,
+        "sha256": "b4f92f50026d3f5c3dcbac5646dcb1069acef2834c29b6a61952f96b2e845c11",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_application_preserved_within_legislative_power (arg_legislative_power_exists arg_provision_not_exceeding_power : Bool) : Bool :=\n  (arg_legislative_power_exists && arg_provision_not_exceeding_power)\ntheorem candidate_application_preserved_within_legislative_power_has_true_case : candidate_application_preserved_within_legislative_power true true = true := by decide\ntheorem candidate_application_preserved_within_legislative_power_has_false_case : candidate_application_preserved_within_legislative_power false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "8": {
+      "binding": {
+        "section": "8",
+        "text_sha256": "63da3520cddb8d287c138d40e69947aa2f44c22ccaab9567cbbfabc0575ffc36"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1578.02,
+            "prompt_sha256": "77525051c71c68ce9cbc86a78e35e69e6d614e4935ff3e4a934b48aaa6202775",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 273,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 125,
+            "load_duration_ns": 129011505
+          }
+        }
+      ],
+      "candidate": {
+        "name": "amendment_repeal_same_session",
+        "meaning": "true means the Act may be amended or repealed in the session of Parliament in which it is passed",
+        "inputs": [
+          "act_passed_in_session",
+          "session_amendment_repeal_allowed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "act_passed_in_session",
+              "value": true
+            },
+            {
+              "input": "session_amendment_repeal_allowed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "specific parliamentary procedure not modeled",
+          "constitutional implications not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "act_passed_in_session"
+          },
+          {
+            "var": "session_amendment_repeal_allowed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 38,
+        "end": 111,
+        "sha256": "bffb3136aa243f2834b2afab95a33ee7fe89a747dd0ca96c243eff19aba1677c",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_amendment_repeal_same_session (arg_act_passed_in_session arg_session_amendment_repeal_allowed : Bool) : Bool :=\n  (arg_act_passed_in_session && arg_session_amendment_repeal_allowed)\ntheorem candidate_amendment_repeal_same_session_has_true_case : candidate_amendment_repeal_same_session true true = true := by decide\ntheorem candidate_amendment_repeal_same_session_has_false_case : candidate_amendment_repeal_same_session false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "10A": {
+      "binding": {
+        "section": "10A",
+        "text_sha256": "c7ae34c6b633c25a4b94eeede5df4ed952964bec64f93a06526420a0b56dbfd4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2372.81,
+            "prompt_sha256": "0a0cd23b720fd1169b7168825d94f9eef6b565a57d13cea4119ba1138d85456b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 831,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 137947022
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2365.55,
+            "prompt_sha256": "7965bf72f4464a2a9f52ed15169b371fe3d6d4661d009024d3cc3f155da352cd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 848,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 137093704
+          },
+          "error": "input does not affect the predicate: proclamation_day_is_earlier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1874.67,
+            "prompt_sha256": "1551ea3ec5f106acda167c9ab451c2e1a0b97f36e33389f0e59ba310b36ab093",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 854,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 136148435
+          }
+        }
+      ],
+      "candidate": {
+        "name": "first_anniversary_default_applies",
+        "meaning": "true means the first anniversary of the passing of the Act is the earlier date than any proclaimed day",
+        "inputs": [
+          "proclamation_day_is_earlier"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proclamation_day_is_earlier",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L30",
+        "limitations": [
+          "does not model the actual date of the passing of the Act",
+          "does not model the actual proclamation day",
+          "does not model the specific provision being referred to"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "proclamation_day_is_earlier"
+        }
+      },
+      "evidence": {
+        "start": 1660,
+        "end": 1713,
+        "sha256": "c42d1da8528286ac6b2eb584d01a77196aa7dbdd7dc4abdc411fe00b80d7932b",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_first_anniversary_default_applies (arg_proclamation_day_is_earlier : Bool) : Bool :=\n  (!arg_proclamation_day_is_earlier)\ntheorem candidate_first_anniversary_default_applies_has_true_case : candidate_first_anniversary_default_applies false = true := by decide\ntheorem candidate_first_anniversary_default_applies_has_false_case : candidate_first_anniversary_default_applies true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "11": {
+      "binding": {
+        "section": "11",
+        "text_sha256": "a7ff381848e05172a6bf1c25a405d399bdfc9438fc145aab0dbaefc2d8420803"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2470.82,
+            "prompt_sha256": "c4fca31d767042919fcb0d85d8350c93b5a8a4796a3f7bf7c3a30f7289c82d36",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1115,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 131798794
+          }
+        }
+      ],
+      "candidate": {
+        "name": "publication_determines_commencement",
+        "meaning": "true means the proclamation is published in the Government Gazette after the fixed day, and the Act or provision comes into operation at the beginning of the day of publication",
+        "inputs": [
+          "proclamation_published_after_fixed_day",
+          "proclamation_published_in_government_gazette"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proclamation_published_after_fixed_day",
+              "value": true
+            },
+            {
+              "input": "proclamation_published_in_government_gazette",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L34",
+        "limitations": [
+          "does not model the exact date of the fixed day",
+          "does not model the content of the proclamation",
+          "does not model the legal effect of the proclamation failing to be published"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "proclamation_published_after_fixed_day"
+          },
+          {
+            "var": "proclamation_published_in_government_gazette"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2154,
+        "end": 2221,
+        "sha256": "ee5381264afddbe25c0d6884405a873234fe79669af39bad2603e76efac615c9",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_publication_determines_commencement (arg_proclamation_published_after_fixed_day arg_proclamation_published_in_government_gazette : Bool) : Bool :=\n  (arg_proclamation_published_after_fixed_day && arg_proclamation_published_in_government_gazette)\ntheorem candidate_publication_determines_commencement_has_true_case : candidate_publication_determines_commencement true true = true := by decide\ntheorem candidate_publication_determines_commencement_has_false_case : candidate_publication_determines_commencement false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "12": {
+      "binding": {
+        "section": "12",
+        "text_sha256": "19bb9f4b10ce2553afdf450f9fbb0beed331ef7283124caa732a8b8cf3d0fd69"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1737.77,
+            "prompt_sha256": "99db6a2124aa90a644604ad2057a21833478194e01438154aa50b2f1c5097b67",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 331,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 145,
+            "load_duration_ns": 128590314
+          }
+        }
+      ],
+      "candidate": {
+        "name": "temp_act_continues_until_expiry",
+        "meaning": "true means the Act continues in operation until the last moment of the specified expiry day",
+        "inputs": [
+          "expiry_day_specified"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "expiry_day_specified",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7",
+        "limitations": [
+          "does not model the legal status of the Act on days after the expiry day",
+          "does not model the mechanism by which the expiry day is determined",
+          "does not model the effect of subsequent amendments or substitutions"
+        ]
+      },
+      "formula": {
+        "var": "expiry_day_specified"
+      },
+      "evidence": {
+        "start": 406,
+        "end": 450,
+        "sha256": "e37021daf3e8b536218ffaffcd6b2da5942989f22acabfdc4db740bc37044f01",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_temp_act_continues_until_expiry (arg_expiry_day_specified : Bool) : Bool :=\n  arg_expiry_day_specified\ntheorem candidate_temp_act_continues_until_expiry_has_true_case : candidate_temp_act_continues_until_expiry true = true := by decide\ntheorem candidate_temp_act_continues_until_expiry_has_false_case : candidate_temp_act_continues_until_expiry false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "35": {
+      "binding": {
+        "section": "35",
+        "text_sha256": "712b10cab8f644ba18d2b3789c7e486495a85cc0123873274077caec11df86d9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1758.99,
+            "prompt_sha256": "f2abd974bd90e476b4f7a2f8db44bd99f097b8d1227b5f3b01a2532ab6106ad1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 681,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 127586495
+          }
+        }
+      ],
+      "candidate": {
+        "name": "construction_preferred",
+        "meaning": "true means the construction promotes the purpose or object underlying the Act or subordinate instrument",
+        "inputs": [
+          "purpose_promoted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purpose_promoted",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "unmodeled: the determination of what constitutes the purpose or object",
+          "unmodeled: the nature of the construction that would promote the purpose or object",
+          "unmodeled: the context in which the Act or subordinate instrument is applied"
+        ]
+      },
+      "formula": {
+        "var": "purpose_promoted"
+      },
+      "evidence": {
+        "start": 439,
+        "end": 499,
+        "sha256": "e439a3d8366333b314d3563228ceeffdad4a5dcda441d67d80d96a247e188362",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_construction_preferred (arg_purpose_promoted : Bool) : Bool :=\n  arg_purpose_promoted\ntheorem candidate_construction_preferred_has_true_case : candidate_construction_preferred true = true := by decide\ntheorem candidate_construction_preferred_has_false_case : candidate_construction_preferred false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "36": {
+      "binding": {
+        "section": "36",
+        "text_sha256": "da93e4bbe1678cda9aa953af3a5201d71829964e6e00134b6dd7941e64f49f10"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3707.94,
+            "prompt_sha256": "6841cc4d3ae1de3e417dafe89b8669bbfa1fae2d4221705543e3ea3bdeebb317",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 2470,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 287,
+            "load_duration_ns": 134037248
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3837.43,
+            "prompt_sha256": "d47c4b382178ed8e38f8cf135a46b7324a78179195cbda2145842132066662f1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 2487,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 304,
+            "load_duration_ns": 139983447
+          }
+        }
+      ],
+      "candidate": {
+        "name": "marginal_note_excluded",
+        "meaning": "true means the marginal note does not form part of the Act or subordinate instrument",
+        "inputs": [
+          "act_passed_after_2000",
+          "subordinate_instrument_made_after_2000",
+          "marginal_note_inserted_before_2001",
+          "instrument_making_marginal_note_after_2000"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "act_passed_after_2000",
+              "value": true
+            },
+            {
+              "input": "subordinate_instrument_made_after_2000",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "marginal_note_inserted_before_2001",
+              "value": true
+            },
+            {
+              "input": "instrument_making_marginal_note_after_2000",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L71",
+        "limitations": [
+          "does not model the distinction between marginal notes and footnotes/endnotes",
+          "does not model the specific reference to subsection (1), (1A), or (2A) in the exclusion",
+          "does not model the legal effect of the exclusion on interpretation under section 35(b)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "act_passed_after_2000"
+              },
+              {
+                "var": "subordinate_instrument_made_after_2000"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "marginal_note_inserted_before_2001"
+              },
+              {
+                "var": "instrument_making_marginal_note_after_2000"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 3695,
+        "end": 3771,
+        "sha256": "810bbfcca907cccab737d0d14d25ae32a77c34b3ee96180bfa5f37517d860338",
+        "truth_table_rows": 16,
+        "true_rows": 7
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_marginal_note_excluded (arg_act_passed_after_2000 arg_subordinate_instrument_made_after_2000 arg_marginal_note_inserted_before_2001 arg_instrument_making_marginal_note_after_2000 : Bool) : Bool :=\n  ((arg_act_passed_after_2000 && arg_subordinate_instrument_made_after_2000) || (arg_marginal_note_inserted_before_2001 && arg_instrument_making_marginal_note_after_2000))\ntheorem candidate_marginal_note_excluded_has_true_case : candidate_marginal_note_excluded false false true true = true := by decide\ntheorem candidate_marginal_note_excluded_has_false_case : candidate_marginal_note_excluded false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "45": {
+      "binding": {
+        "section": "45",
+        "text_sha256": "366b0b9e1917b11df680a4cca0d95617b005ac477db6bc95bd25a28d3a70700f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2771.87,
+            "prompt_sha256": "3766ea5dc43f276042e0692a59c8c8181ebd636266783dfd95990f3bf9bbc776",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 497,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 254,
+            "load_duration_ns": 130940860
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3114.48,
+            "prompt_sha256": "bda49ee79fe41ed0cd7d79dc67467bd29bfc9a959f6ab4c4f77d9f03a8f16ccf",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 516,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 135399533
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_confer_discretionary_power",
+        "meaning": "true means the power is exercisable at the discretion of the authority",
+        "inputs": [
+          "word_used_in_conferring_power",
+          "word_is_may",
+          "section_applies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "word_used_in_conferring_power",
+              "value": true
+            },
+            {
+              "input": "word_is_may",
+              "value": true
+            },
+            {
+              "input": "section_applies",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the distinction between primary and subordinate instruments",
+          "does not model the abrogation of prior rules of construction",
+          "does not model the scope of 'this Act' and 'any Act passed or subordinate instrument'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "word_used_in_conferring_power"
+          },
+          {
+            "var": "word_is_may"
+          },
+          {
+            "var": "section_applies"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 36,
+        "sha256": "0521fd92a6e25ce1027faf122077d703b0d33b6204ce22a8720baa8b519bbf91",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_confer_discretionary_power (arg_word_used_in_conferring_power arg_word_is_may arg_section_applies : Bool) : Bool :=\n  (arg_word_used_in_conferring_power && arg_word_is_may && arg_section_applies)\ntheorem candidate_may_confer_discretionary_power_has_true_case : candidate_may_confer_discretionary_power true true true = true := by decide\ntheorem candidate_may_confer_discretionary_power_has_false_case : candidate_may_confer_discretionary_power false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

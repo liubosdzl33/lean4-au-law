@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Draft unapproved Boolean candidates from pinned Victorian source sections."""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.model_workload_lock import acquire_model_workload_lock  # noqa: E402
+from tools.plan_source_segments import check_lean  # noqa: E402
+from tools.propose_boolean_rule import lean_candidate, request_candidate, validate_candidate  # noqa: E402
+from tools.run_campaign_queue import atomic_write  # noqa: E402
+from tools.verify_victoria_interpretation import PINS, read_source, section_texts  # noqa: E402
+
+JOBS = {
+    "6": "When is an application preserved to the extent it is within State legislative power?",
+    "8": "When does section 8 permit amendment or repeal in the same session?",
+    "10A": "When does the first-anniversary default apply in subsection 10A(3)?",
+    "11": "Under subsection 11(2A), when does publication determine commencement after the fixed day?",
+    "12": "When does a temporary Act continue through its specified expiry day?",
+    "35": "When must one construction be preferred under paragraph 35(a)?",
+    "36": "When does subsection 36(3) exclude a marginal note from the instrument?",
+    "45": "When does the word may confer a discretionary power under subsection 45(1)?",
+}
+
+TENANCY_JOBS = {
+    "39": "When does rent accrue from day to day?",
+    "40": "When does subsection 40(1) restrict inviting advance rent?",
+    "41": "When does section 41 restrict inviting advance rent?",
+    "42": "When does subsection 42(3) restrict requiring a payment instrument?",
+    "43": "When does subsection 43(1)(a) require an immediate receipt?",
+    "44": "When does subsection 44(4) restrict an increase during a fixed term?",
+    "45": "When must an application under subsection 45(1)(b) be made?",
+    "46": "When may the renter apply without a Director's report under subsection 46(3)?",
+}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", default="qwen3:8b")
+    parser.add_argument("--source", choices=("interpretation", "tenancies"), default="interpretation")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
+    args = parser.parse_args()
+    if args.source == "tenancies":
+        from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
+        source, payload = read_source(key=KEY)
+        if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
+            raise ValueError("tenancy section fingerprints differ")
+        sections, jobs = tenancy_texts(payload), TENANCY_JOBS
+        args.output = args.output or ROOT / "reports/vic_tenancies_drafts.json"
+    else:
+        source, payload = read_source()
+        sections, jobs = section_texts(payload), JOBS
+        from tools.verify_victoria_interpretation import section_fingerprints
+        if json.loads(PINS.read_text())["section_sha256"] != section_fingerprints(payload):
+            raise ValueError("section fingerprints differ")
+        args.output = args.output or ROOT / "reports/vic_interpretation_drafts.json"
+    config = {"source_key": source["key"], "version_id": source["version_id"],
+              "source_sha256": source["sha256"], "model": args.model, "jobs": jobs}
+    report = json.loads(args.output.read_text()) if args.output.exists() else {"config": config, "drafts": {}}
+    if report["config"] != config:
+        raise ValueError("draft configuration differs")
+    for section, task in jobs.items():
+        excerpt = sections[section]
+        binding = {"section": section, "text_sha256": sha256(excerpt.encode()).hexdigest()}
+        existing = report["drafts"].get(section)
+        if existing:
+            if existing["binding"] != binding:
+                raise ValueError(f"source binding differs: {section}")
+            if existing["status"] == "unreviewed":
+                candidate = existing["candidate"]
+                formula, evidence = validate_candidate(candidate, excerpt)
+                lean = lean_candidate(candidate["name"], candidate["inputs"], formula)
+                if (formula != existing["formula"] or evidence != existing["evidence"]
+                        or lean != existing["lean"] or existing["lean_check"]["exit_code"] != 0):
+                    raise ValueError(f"candidate differs: {section}")
+                if args.check and check_lean(lean)["exit_code"]:
+                    raise ValueError(f"Lean check failed: {section}")
+            continue
+        if args.check:
+            raise ValueError(f"missing draft: {section}")
+        attempts = []
+        draft = {"binding": binding, "status": "failed", "attempts": attempts}
+        lock = acquire_model_workload_lock()
+        try:
+            feedback = ""
+            for _ in range(3):
+                try:
+                    candidate, usage = request_candidate(args.model, source,
+                        {"label": section, "locator": f"{source['title']}, s {section}"},
+                        "", excerpt, task, feedback)
+                except Exception as exc:
+                    attempts.append({"error": f"{type(exc).__name__}: {exc}"})
+                    break
+                try:
+                    formula, evidence = validate_candidate(candidate, excerpt)
+                    lean = lean_candidate(candidate["name"], candidate["inputs"], formula)
+                    check = check_lean(lean)
+                    if check["exit_code"]:
+                        raise ValueError(check["output"])
+                except (ValueError, TypeError, KeyError) as exc:
+                    feedback = str(exc)
+                    attempts.append({"usage": usage, "error": feedback})
+                    continue
+                attempts.append({"usage": usage})
+                draft.update(status="unreviewed", candidate=candidate, formula=formula,
+                             evidence=evidence, lean=lean, lean_check=check)
+                break
+        finally:
+            lock.close()
+        report["drafts"][section] = draft
+        atomic_write(args.output, report)
+        print(section, draft["status"], flush=True)
+    print(f"PASS: {len(report['drafts'])} source-bound draft records")
+
+
+if __name__ == "__main__":
+    main()

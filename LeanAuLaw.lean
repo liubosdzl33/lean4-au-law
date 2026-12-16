@@ -1,3 +1,5 @@
+import LeanAuLaw.Victoria.ResidentialTenanciesAct1997
+import LeanAuLaw.Victoria.InterpretationOfLegislationAct1984
 import LeanAuLaw.Kernel.Document
 import LeanAuLaw.Commonwealth.Generated.Sources
 import LeanAuLaw.Commonwealth.Generated.ReviewedRules

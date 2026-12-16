@@ -1,0 +1,61 @@
+# Victorian legislation
+
+Two official authorised compilations are pinned in the
+[Victorian manifest](../data/manifest_victoria.json).
+
+- [Interpretation of Legislation Act 1984, version 134](https://www.legislation.vic.gov.au/in-force/acts/interpretation-legislation-act-1984/134), as at 1 May 2026
+- [Residential Tenancies Act 1997, version 115](https://www.legislation.vic.gov.au/in-force/acts/residential-tenancies-act-1997/115), as at 13 October 2026
+
+The original PDFs are stored in the local cache outside Git. The manifest
+records their hashes and official download URLs. Victorian legislation is
+copyright material. Consult the [publisher's copyright notice](https://www.legislation.vic.gov.au/copyright)
+before reproducing source text.
+
+## Models
+
+The [interpretation model](../LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean)
+covers selected rules in sections 6–8, 10A, 11, 12, 35, 36 and 45.
+It includes supplied commencement days, expiry boundaries, interpretation
+preferences and distinctions between types of material.
+
+The [tenancies model](../LeanAuLaw/Victoria/ResidentialTenanciesAct1997.lean)
+covers selected rules in sections 39–46. It distinguishes advance-rent
+restrictions, receipt timing, fixed-term increases and routes to the
+Tribunal. Prescribed amounts, exemptions, dates and legal findings are inputs.
+The model does not calculate calendar dates or decide individual disputes.
+
+These are selected provision screens. Neither Act is completely formalised.
+The [Victorian logic report](../reports/victoria_logic_report.md) records
+the checks and the limits of the draft comparisons.
+
+## Reproduce
+
+Install Poppler's `pdftotext`, Lean 4 and Python, then run
+
+```sh
+python3 tools/verify_victoria_interpretation.py --download
+python3 -m tools.verify_victoria_tenancies --download
+lake build
+python3 tools/draft_victoria.py --check
+python3 tools/draft_victoria.py --source tenancies --check
+python3 -m tools.compare_victoria_drafts --check --verify-lean
+```
+
+The source verifiers reject PDFs that differ from the recorded hashes.
+Section fingerprints use whitespace-normalised `pdftotext -layout` output.
+A different Poppler version may require inspection of extraction differences.
+The draft check revalidates saved candidates and does not call a model.
+
+## Local drafting
+
+Run `python3 tools/draft_victoria.py --source interpretation` or use
+`--source tenancies` to generate missing drafts with Qwen3 8B. Each call
+shares the local model workload lock. Existing records are reused. Use
+`--output` to keep a separate run. Candidates remain unapproved until reviewed.
+
+The [comparison report](../reports/vic_draft_comparisons.json) records usage
+and finite comparisons against the Lean screens. The interpretation batch
+used 11,386 prompt tokens and 2,408 generated tokens across 12 attempts,
+taking 29.68 seconds of model-call time. The tenancies batch used 7,478
+prompt tokens and 1,405 generated tokens across 8 attempts, taking 17.14
+seconds. These times exclude waiting, parsing and compilation.

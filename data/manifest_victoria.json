@@ -1,0 +1,38 @@
+{
+  "jurisdiction": "Victoria",
+  "publisher": "Victorian Legislation",
+  "sources": [
+    {
+      "key": "vic-interpretation-of-legislation-act-1984",
+      "title": "Interpretation of Legislation Act 1984",
+      "version_id": "134",
+      "version_date": "2026-05-01",
+      "status": "In force, authorised version",
+      "status_as_at": "2026-12-17",
+      "item_url": "https://www.legislation.vic.gov.au/in-force/acts/interpretation-legislation-act-1984/134",
+      "format": "pdf",
+      "url": "https://content.legislation.vic.gov.au/sites/default/files/2026-05/84-10096aa134-authorised.pdf",
+      "sha256": "c21cc4563c4fde7ce04a7cc94bad6e92627186042e7858df2a253c8ef5a02d7a",
+      "source_bytes": 813254,
+      "page_count": 123,
+      "local_cache_path": "~/.cache/lean-au-law/sources/victoria/interpretation-of-legislation-act-1984/84-10096aa134-authorised.pdf",
+      "source_text_in_repository": false
+    },
+    {
+      "key": "vic-residential-tenancies-act-1997",
+      "title": "Residential Tenancies Act 1997",
+      "version_id": "115",
+      "version_date": "2026-10-13",
+      "status": "In force, authorised version",
+      "status_as_at": "2026-12-17",
+      "item_url": "https://www.legislation.vic.gov.au/in-force/acts/residential-tenancies-act-1997/115",
+      "format": "pdf",
+      "url": "https://content.legislation.vic.gov.au/sites/default/files/2026-10/97-109aa115-authorised.pdf",
+      "sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+      "source_bytes": 4314171,
+      "page_count": 935,
+      "local_cache_path": "~/.cache/lean-au-law/sources/victoria/residential-tenancies-act-1997/97-109aa115-authorised.pdf",
+      "source_text_in_repository": false
+    }
+  ]
+}

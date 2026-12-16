@@ -5,6 +5,11 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Victoria
+
+The [Victorian logic report](victoria_logic_report.md) records separate
+Lean boundary checks and nine draft comparisons for two Acts.
+
 ## Administration and homes
 
 The [new increment](../docs/ADMINISTRATION_AND_HOMES.md) adds 16 checks

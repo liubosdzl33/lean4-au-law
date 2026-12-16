@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Verify selected Residential Tenancies Act sections against the pinned PDF."""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from tools.verify_victoria_interpretation import extract_sections, read_source
+
+ROOT = Path(__file__).resolve().parents[1]
+KEY = "vic-residential-tenancies-act-1997"
+PINS = ROOT / "data/vic_tenancies_boundaries.json"
+HEADINGS = {
+    "39": "Accrual of rent", "40": "Limit on rent in advance",
+    "41": "Rent in advance under weekly residential rental",
+    "42": "Where and how is rent to be paid?", "43": "Receipts for rent",
+    "44": "Rent increases", "45": "Renter may complain to Director about excessive",
+    "46": "Application to Tribunal about excessive rent", "47": "What can the Tribunal order?",
+}
+PAIRS = [(str(n), str(n + 1)) for n in range(39, 47)]
+
+
+def section_texts(payload: bytes) -> dict[str, str]:
+    return extract_sections(payload, HEADINGS, PAIRS)
+
+
+def evidence(source: dict, payload: bytes) -> dict:
+    return {"source_key": source["key"], "version_id": source["version_id"],
+            "source_sha256": source["sha256"], "extractor": "pdftotext-layout-whitespace-v1",
+            "section_sha256": {n: sha256(" ".join(t.split()).encode()).hexdigest()
+                               for n, t in section_texts(payload).items()}}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--download", action="store_true")
+    parser.add_argument("--write-pins", action="store_true")
+    args = parser.parse_args()
+    source, payload = read_source(args.download, KEY)
+    actual = evidence(source, payload)
+    if args.write_pins:
+        PINS.write_text(json.dumps(actual, indent=2) + "\n")
+    elif json.loads(PINS.read_text()) != actual:
+        raise ValueError("tenancy section fingerprints differ")
+    print(f"PASS: Victorian Residential Tenancies Act version {source['version_id']}, {len(PAIRS)} sections")
+
+
+if __name__ == "__main__":
+    main()

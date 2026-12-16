@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [Victorian models](VICTORIA_FORMALISATION.md) cover selected sections of two Acts. Their source pins and checks are separate from the Commonwealth totals.
+
 The [administration and homes increment](ADMINISTRATION_AND_HOMES.md) adds 69 rules across 14 headings. The ledger now has 3,148 rules and the pinned-source audit matches 856 headings, with 20,745 unmatched.
 
 The [notices and streams increment](NOTICES_AND_STREAMS.md) adds 52 rules across 17 headings. The ledger now has 3,079 rules and the pinned-source audit matches 842 headings, with 20,759 unmatched.

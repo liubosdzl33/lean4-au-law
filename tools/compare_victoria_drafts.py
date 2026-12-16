@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Compare selected Victorian drafts to explicit Lean screens on finite domains."""
+from __future__ import annotations
+
+import argparse
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+from tools.generate_reviewed_rules import evaluate_boolean_formula
+
+ROOT = Path(__file__).resolve().parents[1]
+VIC = "LeanAuLaw.Victoria"
+MODELS = {
+    "interpretation": ROOT / "reports/vic_interpretation_drafts.json",
+    "tenancies": ROOT / "reports/vic_tenancies_drafts.json",
+}
+OUT = ROOT / "reports/vic_draft_comparisons.json"
+
+
+def b(value: bool) -> str:
+    return "true" if value else "false"
+
+
+# Each case binds source findings to both the model's inputs and a Lean screen.
+# The Python reference results are also checked in Lean with --verify-lean.
+def cases():
+    yield ("interpretation", "35", ["promotes", "alternative"],
+           lambda x: {"purpose_promoted": x["promotes"]},
+           lambda x: x["promotes"] and not x["alternative"],
+           lambda x: f"preferConstruction {b(x['promotes'])} {b(x['alternative'])}",
+           "Compare preference over an alternative, including when both promote the purpose.")
+    yield ("interpretation", "36", ["act", "enactedAfter", "insertedAfter"],
+           lambda x: {"act_passed_after_2000": x["act"] and x["enactedAfter"],
+                      "subordinate_instrument_made_after_2000": not x["act"] and x["enactedAfter"],
+                      "marginal_note_inserted_before_2001": not x["insertedAfter"],
+                      "instrument_making_marginal_note_after_2000": x["insertedAfter"]},
+           lambda x: True, lambda x: "!marginalNotePart",
+           "A marginal note is excluded under section 36(3), regardless of these dates.")
+    yield ("interpretation", "45", ["scope", "confers", "may"],
+           lambda x: {"word_used_in_conferring_power": x["confers"], "word_is_may": x["may"],
+                      "section_applies": x["scope"]},
+           lambda x: x["scope"] and x["confers"] and x["may"],
+           lambda x: f"decide (powerMode {b(x['scope'])} {b(x['confers'])} "
+                     f"(if {b(x['may'])} then .may else .shall) = some .discretionary)",
+           "Compare discretionary power, with scope and conferral supplied.")
+    yield ("tenancies", "39", ["agreement", "notice"],
+           lambda x: {"notice_given": x["notice"]},
+           lambda x: x["agreement"],
+           lambda x: f"dailyAccrualBasis {b(x['agreement'])}",
+           "Daily accrual is tied to a residential rental agreement. Notice is not the trigger.")
+    yield ("tenancies", "43", ["exempt", "inPerson"],
+           lambda x: {"payment_made_in_person": x["inPerson"]},
+           lambda x: not x["exempt"] and x["inPerson"],
+           lambda x: f"decide (receiptTiming {b(x['exempt'])} {b(x['inPerson'])} false = .immediate)",
+           "Compare immediate receipt with the prescribed exemption in subsection 43(4).")
+    yield ("tenancies", "40", ["overMonth", "overThreshold"],
+           lambda x: {"rent_due_more_than_one_month_in_advance": x["overMonth"]},
+           lambda x: x["overMonth"] and not x["overThreshold"],
+           lambda x: f"advanceInvitationRestricted true {b(x['overMonth'])} {b(x['overThreshold'])}",
+           "Assume an invitation under a residential rental agreement. Subsection 40(2) supplies the rent threshold.")
+    yield ("tenancies", "41", ["weekly", "overTwoWeeks"],
+           lambda x: {"rent_period_more_than_one_week": not x["weekly"],
+                      "rent_period_not_more_than_one_week": x["weekly"]},
+           lambda x: x["weekly"] and x["overTwoWeeks"],
+           lambda x: f"weeklyInvitationRestricted true {b(x['weekly'])} {b(x['overTwoWeeks'])}",
+           "Assume an invitation. The draft omits the amount of advance rent.")
+    yield ("tenancies", "44", ["amountSpecified", "withinAmount", "methodSpecified", "withinMethod"],
+           lambda x: {"agreement_provides_rent_increase": x["amountSpecified"],
+                      "increase_not_more_than_amount": x["withinAmount"],
+                      "specifies_method_calculate_increase": x["methodSpecified"],
+                      "increase_not_more_than_calculated_amount": x["withinMethod"]},
+           lambda x: not ((x["amountSpecified"] and x["withinAmount"]) or
+                          (x["methodSpecified"] and x["withinMethod"])),
+           lambda x: f"!fixedTermAllows {b(x['amountSpecified'] and x['withinAmount'])} "
+                     f"{b(x['methodSpecified'] and x['withinMethod'])}",
+           "Assume a proposed increase during a fixed term. Compare restriction with the permitted alternatives.")
+    yield ("tenancies", "46", ["notice", "excessive", "leave", "afterThirty"],
+           lambda x: {"notice_of_rent_increase_received": x["notice"],
+                      "proposed_rent_excessive": x["excessive"]},
+           lambda x: x["notice"] and x["excessive"] and x["leave"] and x["afterThirty"],
+           lambda x: f"tribunalWithoutReport {b(x['notice'])} {b(x['excessive'])} "
+                     f"{b(x['leave'])} (if {b(x['afterThirty'])} then 31 else 30)",
+           "Compare the no-report route. The supplied day is 31 or 30 after notice, and leave is independent.")
+
+
+def digest(path: Path) -> str:
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def compare(verify_lean: bool) -> dict:
+    reports = {k: json.loads(p.read_text()) for k, p in MODELS.items()}
+    rows, assertions = [], []
+    for source, section, names, bind, reference, lean, assumption in cases():
+        draft = reports[source]["drafts"][section]
+        if draft["status"] != "unreviewed":
+            raise ValueError(f"missing checked draft: {source} {section}")
+        inputs = set(draft["candidate"]["inputs"])
+        count, differences = 0, []
+        for bits in product((False, True), repeat=len(names)):
+            values = dict(zip(names, bits, strict=True))
+            candidate_inputs = bind(values)
+            if set(candidate_inputs) != inputs:
+                raise ValueError(f"candidate inputs differ: {source} {section}")
+            result = evaluate_boolean_formula(draft["formula"], candidate_inputs)
+            expected = reference(values)
+            namespace = "InterpretationOfLegislationAct1984" if source == "interpretation" else "ResidentialTenanciesAct1997"
+            assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
+            # Each assertion is scoped to the correct source namespace below.
+            assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
+            count += 1
+            if result != expected:
+                differences.append({"findings": values, "draft": result, "lean_reference": expected})
+        rows.append({"source": source, "section": section, "assumptions": assumption,
+                     "assignments": count, "differences": len(differences),
+                     "counterexamples": differences[:8]})
+    if verify_lean:
+        header = ("import LeanAuLaw.Victoria.InterpretationOfLegislationAct1984\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenanciesAct1997\n")
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
+            f.write(header + "\n".join(assertions) + "\n")
+            f.flush()
+            checked = subprocess.run(["lake", "env", "lean", f.name], cwd=ROOT, capture_output=True, text=True)
+            if checked.returncode:
+                raise RuntimeError(f"Lean reference checks failed:\n{checked.stdout}\n{checked.stderr}")
+    usage = {}
+    for key, report in reports.items():
+        attempts = [a["usage"] for draft in report["drafts"].values()
+                    for a in draft["attempts"] if "usage" in a]
+        usage[key] = {"recorded_attempts": len(attempts),
+                      "prompt_tokens": sum(a.get("prompt_tokens", 0) for a in attempts),
+                      "generated_tokens": sum(a.get("generated_tokens", 0) for a in attempts),
+                      "model_elapsed_ms": round(sum(a.get("elapsed_ms", 0) for a in attempts), 2),
+                      "missing_usage_attempts": sum("usage" not in a for draft in report["drafts"].values()
+                                                    for a in draft["attempts"])}
+    return {"usage": usage, "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
+            "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
+            "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
+            "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997")},
+            "comparisons": rows}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--verify-lean", action="store_true")
+    args = parser.parse_args()
+    report = compare(args.verify_lean)
+    if args.check:
+        if json.loads(OUT.read_text()) != report:
+            raise ValueError("Victorian comparison report differs")
+    else:
+        OUT.write_text(json.dumps(report, indent=2) + "\n")
+    print(f"PASS: {len(report['comparisons'])} Victorian draft comparisons")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-16T23:35:28.470264+00:00",
+  "created_at_utc": "2026-12-16T23:44:34.429327+00:00",
   "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
-  "ledger_sha256": "b28a070e344ca2e829d9c5a7fe3f57bcec5458a3e48f56f869e198e496afb425",
+  "ledger_sha256": "1bce72a8c3bd78d5484394a142759e2cfa909287f46abfa1a510a15d04617718",
   "luna_report_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
   "shared_account_quota_observation": {
     "path": "reports/luna_usage_observation.json",
@@ -21,7 +21,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 428854,
-        "analysis_ms": 552.61,
+        "analysis_ms": 549.81,
         "heading_candidates": 68,
         "reference_candidates": 120,
         "sample_hash_matches": true
@@ -206,7 +206,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 537652,
-        "analysis_ms": 87.49,
+        "analysis_ms": 85.58,
         "heading_candidates": 150,
         "reference_candidates": 140,
         "sample_hash_matches": true
@@ -384,7 +384,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 317736,
-        "analysis_ms": 27.09,
+        "analysis_ms": 27.14,
         "heading_candidates": 59,
         "reference_candidates": 63,
         "sample_hash_matches": true
@@ -561,7 +561,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 228228,
-        "analysis_ms": 250.97,
+        "analysis_ms": 251.98,
         "heading_candidates": 374,
         "reference_candidates": 1022,
         "sample_hash_matches": true
@@ -739,7 +739,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 558401,
-        "analysis_ms": 736.92,
+        "analysis_ms": 730.76,
         "heading_candidates": 959,
         "reference_candidates": 2577,
         "sample_hash_matches": true
@@ -919,7 +919,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 919919,
-        "analysis_ms": 1741.76,
+        "analysis_ms": 1731.8,
         "heading_candidates": 2429,
         "reference_candidates": 4126,
         "sample_hash_matches": true
@@ -1103,7 +1103,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2352711,
-        "analysis_ms": 2650.46,
+        "analysis_ms": 2635.21,
         "heading_candidates": 4355,
         "reference_candidates": 12282,
         "sample_hash_matches": true
@@ -1285,7 +1285,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2257748,
-        "analysis_ms": 1012.21,
+        "analysis_ms": 1016.85,
         "heading_candidates": 1449,
         "reference_candidates": 5326,
         "sample_hash_matches": true
@@ -1464,7 +1464,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 808371,
-        "analysis_ms": 830.59,
+        "analysis_ms": 829.54,
         "heading_candidates": 1696,
         "reference_candidates": 3324,
         "sample_hash_matches": true
@@ -1645,7 +1645,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 4525077,
-        "analysis_ms": 4144.04,
+        "analysis_ms": 4154.24,
         "heading_candidates": 4653,
         "reference_candidates": 13224,
         "sample_hash_matches": true
@@ -1818,8 +1818,8 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.405,
-      "output": "⚠ [326/330] Replayed LeanAuLaw.Commonwealth.YouthPaymentPeriods\nwarning: LeanAuLaw/Commonwealth/YouthPaymentPeriods.lean:54:61: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [participation, ssa_youth_participation_nonpayment]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nBuild completed successfully (330 jobs).\n"
+      "elapsed_seconds": 0.398,
+      "output": "⚠ [326/332] Replayed LeanAuLaw.Commonwealth.YouthPaymentPeriods\nwarning: LeanAuLaw/Commonwealth/YouthPaymentPeriods.lean:54:61: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [participation, ssa_youth_participation_nonpayment]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nBuild completed successfully (332 jobs).\n"
     },
     "axiom_audit": {
       "command": [
@@ -1827,8 +1827,8 @@
         "tools/audit_lean_axioms.py"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 6.114,
-      "output": "Audited 34551 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 3342 theorem(s)\n  Quot.sound: 6687 theorem(s)\n  propext: 16966 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+      "elapsed_seconds": 6.2,
+      "output": "Audited 34649 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 3350 theorem(s)\n  Quot.sound: 6703 theorem(s)\n  propext: 17006 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
     }
   },
   "limits": [

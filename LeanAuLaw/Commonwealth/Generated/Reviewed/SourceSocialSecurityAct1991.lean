@@ -4156,6 +4156,204 @@ theorem ssa_youth_repeated_start_next_depends_on_repeated_failure_in_earlier_par
 theorem ssa_youth_repeated_start_next_rejecting_assignment :
     ssa_youth_repeated_start_next true = false := rfl
 
+/- Reviewed on 2026-12-17. Section 549CA applies to a qualified person outside the specified study and apprentice routes.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195. -/
+def ssa_youth_ordinary_scope (qualified_youth full_time_study_route new_apprentice_route : Bool) : Bool :=
+  (qualified_youth && (!full_time_study_route) && (!new_apprentice_route))
+theorem ssa_youth_ordinary_scope_satisfying_assignment :
+    ssa_youth_ordinary_scope true false false = true := rfl
+theorem ssa_youth_ordinary_scope_depends_on_qualified_youth :
+    (ssa_youth_ordinary_scope false false false = false) ∧
+      ssa_youth_ordinary_scope true false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_scope_depends_on_full_time_study_route :
+    (ssa_youth_ordinary_scope true false false = true) ∧
+      ssa_youth_ordinary_scope true true false = false := by constructor <;> rfl
+theorem ssa_youth_ordinary_scope_depends_on_new_apprentice_route :
+    (ssa_youth_ordinary_scope true false false = true) ∧
+      ssa_youth_ordinary_scope true false true = false := by constructor <;> rfl
+theorem ssa_youth_ordinary_scope_rejecting_assignment :
+    ssa_youth_ordinary_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Within subsection (1), these are the exceptions in (2)(a)–(c). The start day disregards the specified Schedule 2 clauses. Subsections (3), (5) and (6) also qualify the result.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195. -/
+def ssa_youth_ordinary_default (income_support_previous_13_weeks secretary_financial_crisis previous_day_study_or_apprentice_qualification : Bool) : Bool :=
+  ((!income_support_previous_13_weeks) && (!secretary_financial_crisis) && (!previous_day_study_or_apprentice_qualification))
+theorem ssa_youth_ordinary_default_satisfying_assignment :
+    ssa_youth_ordinary_default false false false = true := rfl
+theorem ssa_youth_ordinary_default_depends_on_income_support_previous_13_weeks :
+    (ssa_youth_ordinary_default false false false = true) ∧
+      ssa_youth_ordinary_default true false false = false := by constructor <;> rfl
+theorem ssa_youth_ordinary_default_depends_on_secretary_financial_crisis :
+    (ssa_youth_ordinary_default false false false = true) ∧
+      ssa_youth_ordinary_default false true false = false := by constructor <;> rfl
+theorem ssa_youth_ordinary_default_depends_on_previous_day_study_or_apprentice_qualification :
+    (ssa_youth_ordinary_default false false false = true) ∧
+      ssa_youth_ordinary_default false false true = false := by constructor <;> rfl
+theorem ssa_youth_ordinary_default_rejecting_assignment :
+    ssa_youth_ordinary_default false false true = false := rfl
+
+/- Reviewed on 2026-12-17. Both a specified activity under an instrument and a Secretary exemption are required.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195. -/
+def ssa_youth_ordinary_activity_exempt (specified_activity secretary_exempted : Bool) : Bool :=
+  (specified_activity && secretary_exempted)
+theorem ssa_youth_ordinary_activity_exempt_satisfying_assignment :
+    ssa_youth_ordinary_activity_exempt true true = true := rfl
+theorem ssa_youth_ordinary_activity_exempt_depends_on_specified_activity :
+    (ssa_youth_ordinary_activity_exempt false true = false) ∧
+      ssa_youth_ordinary_activity_exempt true true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_activity_exempt_depends_on_secretary_exempted :
+    (ssa_youth_ordinary_activity_exempt true false = false) ∧
+      ssa_youth_ordinary_activity_exempt true true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_activity_exempt_rejecting_assignment :
+    ssa_youth_ordinary_activity_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a man or a woman not pregnant at death, the window is 14 weeks starting on the death day. A woman pregnant at death may also claim through the end of the pregnancy, whichever ends later.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195. -/
+def ssa_youth_ordinary_bereavement (claim_on_or_after_commencement partner_death_on_or_after_commencement claim_after_partner_death pregnant_at_partner_death claim_in_fourteen_weeks claim_by_pregnancy_end : Bool) : Bool :=
+  (claim_on_or_after_commencement && partner_death_on_or_after_commencement && claim_after_partner_death && (claim_in_fourteen_weeks || (pregnant_at_partner_death && claim_by_pregnancy_end)))
+theorem ssa_youth_ordinary_bereavement_satisfying_assignment :
+    ssa_youth_ordinary_bereavement true true true false true false = true := rfl
+theorem ssa_youth_ordinary_bereavement_depends_on_claim_on_or_after_commencement :
+    (ssa_youth_ordinary_bereavement false true true false true false = false) ∧
+      ssa_youth_ordinary_bereavement true true true false true false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_bereavement_depends_on_partner_death_on_or_after_commencement :
+    (ssa_youth_ordinary_bereavement true false true false true false = false) ∧
+      ssa_youth_ordinary_bereavement true true true false true false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_bereavement_depends_on_claim_after_partner_death :
+    (ssa_youth_ordinary_bereavement true true false false true false = false) ∧
+      ssa_youth_ordinary_bereavement true true true false true false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_bereavement_depends_on_pregnant_at_partner_death :
+    (ssa_youth_ordinary_bereavement true true true false false true = false) ∧
+      ssa_youth_ordinary_bereavement true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_bereavement_depends_on_claim_in_fourteen_weeks :
+    (ssa_youth_ordinary_bereavement true true true false false false = false) ∧
+      ssa_youth_ordinary_bereavement true true true false true false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_bereavement_depends_on_claim_by_pregnancy_end :
+    (ssa_youth_ordinary_bereavement true true true true false false = false) ∧
+      ssa_youth_ordinary_bereavement true true true true false true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_bereavement_rejecting_assignment :
+    ssa_youth_ordinary_bereavement false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Claims from 1 April through 30 June 2021 are not subject to the whole ordinary period. This does not specify the remaining duration.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195. -/
+def ssa_youth_ordinary_partial_window (claim_in_april_june_2021 : Bool) : Bool :=
+  claim_in_april_june_2021
+theorem ssa_youth_ordinary_partial_window_satisfying_assignment :
+    ssa_youth_ordinary_partial_window true = true := rfl
+theorem ssa_youth_ordinary_partial_window_depends_on_claim_in_april_june_2021 :
+    (ssa_youth_ordinary_partial_window false = false) ∧
+      ssa_youth_ordinary_partial_window true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_partial_window_rejecting_assignment :
+    ssa_youth_ordinary_partial_window false = false := rfl
+
+/- Reviewed on 2026-12-17. The ordinary period is seven days subject to subsections (2) and (4).
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8. -/
+/-- The source amount is expressed in days. -/
+def ssa_youth_ordinary_nominal_days : Nat := 7
+theorem ssa_youth_ordinary_nominal_days_equals_7 : ssa_youth_ordinary_nominal_days = 7 := rfl
+
+/- Reviewed on 2026-12-17. Subject to (4), where the base start falls in an exclusion period, the seven days start after all such periods end. Income maintenance requires a nil rate on that day.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8. -/
+def ssa_youth_ordinary_delay (subject_to_ordinary base_start_in_liquid base_start_in_resident base_start_in_seasonal base_start_in_lump_sum base_start_in_income_maintenance nil_rate_on_base_start : Bool) : Bool :=
+  (subject_to_ordinary && (base_start_in_liquid || base_start_in_resident || base_start_in_seasonal || base_start_in_lump_sum || (base_start_in_income_maintenance && nil_rate_on_base_start)))
+theorem ssa_youth_ordinary_delay_satisfying_assignment :
+    ssa_youth_ordinary_delay true false false false false true true = true := rfl
+theorem ssa_youth_ordinary_delay_depends_on_subject_to_ordinary :
+    (ssa_youth_ordinary_delay false false false false false true true = false) ∧
+      ssa_youth_ordinary_delay true false false false false true true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_delay_depends_on_base_start_in_liquid :
+    (ssa_youth_ordinary_delay true false false false false false false = false) ∧
+      ssa_youth_ordinary_delay true true false false false false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_delay_depends_on_base_start_in_resident :
+    (ssa_youth_ordinary_delay true false false false false false false = false) ∧
+      ssa_youth_ordinary_delay true false true false false false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_delay_depends_on_base_start_in_seasonal :
+    (ssa_youth_ordinary_delay true false false false false false false = false) ∧
+      ssa_youth_ordinary_delay true false false true false false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_delay_depends_on_base_start_in_lump_sum :
+    (ssa_youth_ordinary_delay true false false false false false false = false) ∧
+      ssa_youth_ordinary_delay true false false false true false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_delay_depends_on_base_start_in_income_maintenance :
+    (ssa_youth_ordinary_delay true false false false false false true = false) ∧
+      ssa_youth_ordinary_delay true false false false false true true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_delay_depends_on_nil_rate_on_base_start :
+    (ssa_youth_ordinary_delay true false false false false true false = false) ∧
+      ssa_youth_ordinary_delay true false false false false true true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_delay_rejecting_assignment :
+    ssa_youth_ordinary_delay false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For subsection (2), the income maintenance period is taken to end at the end of the day before a positive-rate day in that period.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8. -/
+def ssa_youth_ordinary_income_end (income_period_under_2cv positive_rate_day_in_period : Bool) : Bool :=
+  (income_period_under_2cv && positive_rate_day_in_period)
+theorem ssa_youth_ordinary_income_end_satisfying_assignment :
+    ssa_youth_ordinary_income_end true true = true := rfl
+theorem ssa_youth_ordinary_income_end_depends_on_income_period_under_2cv :
+    (ssa_youth_ordinary_income_end false true = false) ∧
+      ssa_youth_ordinary_income_end true true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_income_end_depends_on_positive_rate_day_in_period :
+    (ssa_youth_ordinary_income_end true false = false) ∧
+      ssa_youth_ordinary_income_end true true = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_income_end_rejecting_assignment :
+    ssa_youth_ordinary_income_end false false = false := rfl
+
+/- Reviewed on 2026-12-17. The other social security payment is not youth allowance. During its ordinary waiting period the person ceases to qualify and claims and qualifies for youth allowance outside the study and apprentice routes. The youth period starts on the initial day.
+   Source: Social Security Act 1991, C2026C00519, Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8. -/
+def ssa_youth_ordinary_transfer (qualified_other_payment other_payment_unpayable_due_ordinary ceased_other_qualification_in_period claimed_youth_in_period qualified_youth_in_period full_time_study_route new_apprentice_route : Bool) : Bool :=
+  (qualified_other_payment && other_payment_unpayable_due_ordinary && ceased_other_qualification_in_period && claimed_youth_in_period && qualified_youth_in_period && (!full_time_study_route) && (!new_apprentice_route))
+theorem ssa_youth_ordinary_transfer_satisfying_assignment :
+    ssa_youth_ordinary_transfer true true true true true false false = true := rfl
+theorem ssa_youth_ordinary_transfer_depends_on_qualified_other_payment :
+    (ssa_youth_ordinary_transfer false true true true true false false = false) ∧
+      ssa_youth_ordinary_transfer true true true true true false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_transfer_depends_on_other_payment_unpayable_due_ordinary :
+    (ssa_youth_ordinary_transfer true false true true true false false = false) ∧
+      ssa_youth_ordinary_transfer true true true true true false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_transfer_depends_on_ceased_other_qualification_in_period :
+    (ssa_youth_ordinary_transfer true true false true true false false = false) ∧
+      ssa_youth_ordinary_transfer true true true true true false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_transfer_depends_on_claimed_youth_in_period :
+    (ssa_youth_ordinary_transfer true true true false true false false = false) ∧
+      ssa_youth_ordinary_transfer true true true true true false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_transfer_depends_on_qualified_youth_in_period :
+    (ssa_youth_ordinary_transfer true true true true false false false = false) ∧
+      ssa_youth_ordinary_transfer true true true true true false false = true := by constructor <;> rfl
+theorem ssa_youth_ordinary_transfer_depends_on_full_time_study_route :
+    (ssa_youth_ordinary_transfer true true true true true false false = true) ∧
+      ssa_youth_ordinary_transfer true true true true true true false = false := by constructor <;> rfl
+theorem ssa_youth_ordinary_transfer_depends_on_new_apprentice_route :
+    (ssa_youth_ordinary_transfer true true true true true false false = true) ∧
+      ssa_youth_ordinary_transfer true true true true true false true = false := by constructor <;> rfl
+theorem ssa_youth_ordinary_transfer_rejecting_assignment :
+    ssa_youth_ordinary_transfer false false false false false false false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -6495,5 +6693,101 @@ theorem ssa_youth_repeated_start_next_input_assignments_are_distinct : (booleanA
 theorem ssa_youth_repeated_start_next_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem ssa_youth_repeated_start_next_truth_table_true_count : booleanTrueCount ssa_youth_repeated_start_next_truth_table = 1 := by decide
 theorem ssa_youth_repeated_start_next_truth_table_false_count : booleanFalseCount ssa_youth_repeated_start_next_truth_table = 1 := by decide
+
+def ssa_youth_ordinary_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [qualified_youth, full_time_study_route, new_apprentice_route] =>
+        ssa_youth_ordinary_scope qualified_youth full_time_study_route new_apprentice_route
+    | _ => false)
+theorem ssa_youth_ordinary_scope_truth_table_row_count : ssa_youth_ordinary_scope_truth_table.length = 8 := by simp [ssa_youth_ordinary_scope_truth_table, booleanAssignments_length]
+theorem ssa_youth_ordinary_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_ordinary_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_ordinary_scope_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_scope_truth_table = 1 := by decide
+theorem ssa_youth_ordinary_scope_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_scope_truth_table = 7 := by decide
+
+def ssa_youth_ordinary_default_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [income_support_previous_13_weeks, secretary_financial_crisis, previous_day_study_or_apprentice_qualification] =>
+        ssa_youth_ordinary_default income_support_previous_13_weeks secretary_financial_crisis previous_day_study_or_apprentice_qualification
+    | _ => false)
+theorem ssa_youth_ordinary_default_truth_table_row_count : ssa_youth_ordinary_default_truth_table.length = 8 := by simp [ssa_youth_ordinary_default_truth_table, booleanAssignments_length]
+theorem ssa_youth_ordinary_default_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ssa_youth_ordinary_default_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ssa_youth_ordinary_default_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_default_truth_table = 1 := by decide
+theorem ssa_youth_ordinary_default_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_default_truth_table = 7 := by decide
+
+def ssa_youth_ordinary_activity_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specified_activity, secretary_exempted] =>
+        ssa_youth_ordinary_activity_exempt specified_activity secretary_exempted
+    | _ => false)
+theorem ssa_youth_ordinary_activity_exempt_truth_table_row_count : ssa_youth_ordinary_activity_exempt_truth_table.length = 4 := by simp [ssa_youth_ordinary_activity_exempt_truth_table, booleanAssignments_length]
+theorem ssa_youth_ordinary_activity_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_ordinary_activity_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_ordinary_activity_exempt_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_activity_exempt_truth_table = 1 := by decide
+theorem ssa_youth_ordinary_activity_exempt_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_activity_exempt_truth_table = 3 := by decide
+
+def ssa_youth_ordinary_bereavement_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [claim_on_or_after_commencement, partner_death_on_or_after_commencement, claim_after_partner_death, pregnant_at_partner_death, claim_in_fourteen_weeks, claim_by_pregnancy_end] =>
+        ssa_youth_ordinary_bereavement claim_on_or_after_commencement partner_death_on_or_after_commencement claim_after_partner_death pregnant_at_partner_death claim_in_fourteen_weeks claim_by_pregnancy_end
+    | _ => false)
+theorem ssa_youth_ordinary_bereavement_truth_table_row_count : ssa_youth_ordinary_bereavement_truth_table.length = 64 := by simp [ssa_youth_ordinary_bereavement_truth_table, booleanAssignments_length]
+theorem ssa_youth_ordinary_bereavement_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem ssa_youth_ordinary_bereavement_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem ssa_youth_ordinary_bereavement_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_bereavement_truth_table = 5 := by decide
+theorem ssa_youth_ordinary_bereavement_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_bereavement_truth_table = 59 := by decide
+
+def ssa_youth_ordinary_partial_window_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [claim_in_april_june_2021] =>
+        ssa_youth_ordinary_partial_window claim_in_april_june_2021
+    | _ => false)
+theorem ssa_youth_ordinary_partial_window_truth_table_row_count : ssa_youth_ordinary_partial_window_truth_table.length = 2 := by simp [ssa_youth_ordinary_partial_window_truth_table, booleanAssignments_length]
+theorem ssa_youth_ordinary_partial_window_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem ssa_youth_ordinary_partial_window_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem ssa_youth_ordinary_partial_window_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_partial_window_truth_table = 1 := by decide
+theorem ssa_youth_ordinary_partial_window_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_partial_window_truth_table = 1 := by decide
+
+def ssa_youth_ordinary_delay_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [subject_to_ordinary, base_start_in_liquid, base_start_in_resident, base_start_in_seasonal, base_start_in_lump_sum, base_start_in_income_maintenance, nil_rate_on_base_start] =>
+        ssa_youth_ordinary_delay subject_to_ordinary base_start_in_liquid base_start_in_resident base_start_in_seasonal base_start_in_lump_sum base_start_in_income_maintenance nil_rate_on_base_start
+    | _ => false)
+theorem ssa_youth_ordinary_delay_truth_table_row_count : ssa_youth_ordinary_delay_truth_table.length = 128 := by simp [ssa_youth_ordinary_delay_truth_table, booleanAssignments_length]
+theorem ssa_youth_ordinary_delay_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_youth_ordinary_delay_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_youth_ordinary_delay_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_delay_truth_table = 61 := by decide
+theorem ssa_youth_ordinary_delay_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_delay_truth_table = 67 := by decide
+
+def ssa_youth_ordinary_income_end_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [income_period_under_2cv, positive_rate_day_in_period] =>
+        ssa_youth_ordinary_income_end income_period_under_2cv positive_rate_day_in_period
+    | _ => false)
+theorem ssa_youth_ordinary_income_end_truth_table_row_count : ssa_youth_ordinary_income_end_truth_table.length = 4 := by simp [ssa_youth_ordinary_income_end_truth_table, booleanAssignments_length]
+theorem ssa_youth_ordinary_income_end_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ssa_youth_ordinary_income_end_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ssa_youth_ordinary_income_end_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_income_end_truth_table = 1 := by decide
+theorem ssa_youth_ordinary_income_end_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_income_end_truth_table = 3 := by decide
+
+def ssa_youth_ordinary_transfer_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [qualified_other_payment, other_payment_unpayable_due_ordinary, ceased_other_qualification_in_period, claimed_youth_in_period, qualified_youth_in_period, full_time_study_route, new_apprentice_route] =>
+        ssa_youth_ordinary_transfer qualified_other_payment other_payment_unpayable_due_ordinary ceased_other_qualification_in_period claimed_youth_in_period qualified_youth_in_period full_time_study_route new_apprentice_route
+    | _ => false)
+theorem ssa_youth_ordinary_transfer_truth_table_row_count : ssa_youth_ordinary_transfer_truth_table.length = 128 := by simp [ssa_youth_ordinary_transfer_truth_table, booleanAssignments_length]
+theorem ssa_youth_ordinary_transfer_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem ssa_youth_ordinary_transfer_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem ssa_youth_ordinary_transfer_truth_table_true_count : booleanTrueCount ssa_youth_ordinary_transfer_truth_table = 1 := by decide
+theorem ssa_youth_ordinary_transfer_truth_table_false_count : booleanFalseCount ssa_youth_ordinary_transfer_truth_table = 127 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

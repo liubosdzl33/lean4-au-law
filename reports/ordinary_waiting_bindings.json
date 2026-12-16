@@ -1,0 +1,702 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/ordinary_waiting/ordinary-549ca-5.json",
+      "candidate_sha256": "2076da53a09f61e8f34d2d01d154582e445aefbd540a289b10665de2ee302a7b",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+      "reviewed_rule": "ssa_youth_ordinary_bereavement",
+      "reviewed_formula_sha256": "73e0abc00dfd4076a05ecf8db2e279b01394e67bbf68225c14835cd9804c6d5d",
+      "assumptions": "Treat the draft notice input as an independent extra condition. Interpret until birth generously as including any end of pregnancy. The source also requires commencement conditions.",
+      "assignments": 128,
+      "differences": 20,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "afterDeath": true,
+            "pregnant": false,
+            "fourteen": true,
+            "byEnd": false,
+            "claimCommenced": true,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": true,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": false,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": false,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "afterDeath": true,
+            "pregnant": false,
+            "fourteen": true,
+            "byEnd": true,
+            "claimCommenced": true,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": true,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": false,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": false,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": false,
+            "byEnd": true,
+            "claimCommenced": true,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": false,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": false,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": true,
+            "byEnd": false,
+            "claimCommenced": true,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": true,
+            "byEnd": true,
+            "claimCommenced": true,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": false,
+            "fourteen": true,
+            "byEnd": false,
+            "claimCommenced": false,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": true,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": false,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": false,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": false,
+            "fourteen": true,
+            "byEnd": false,
+            "claimCommenced": false,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": true,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": false,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": false,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": false,
+            "fourteen": true,
+            "byEnd": false,
+            "claimCommenced": true,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": true,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": false,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": false,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": false,
+            "fourteen": true,
+            "byEnd": true,
+            "claimCommenced": false,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": true,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": false,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": false,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": false,
+            "fourteen": true,
+            "byEnd": true,
+            "claimCommenced": false,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": true,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": false,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": false,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": false,
+            "fourteen": true,
+            "byEnd": true,
+            "claimCommenced": true,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": true,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": false,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": false,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": false,
+            "byEnd": true,
+            "claimCommenced": false,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": false,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": false,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": false,
+            "byEnd": true,
+            "claimCommenced": false,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": false,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": false,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": false,
+            "byEnd": true,
+            "claimCommenced": true,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": false,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": false,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": true,
+            "byEnd": false,
+            "claimCommenced": false,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": true,
+            "byEnd": false,
+            "claimCommenced": false,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": true,
+            "byEnd": false,
+            "claimCommenced": true,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": true,
+            "byEnd": true,
+            "claimCommenced": false,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": true,
+            "byEnd": true,
+            "claimCommenced": false,
+            "deathCommenced": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": false,
+            "partner_death_on_or_after_commencement": true,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "afterDeath": true,
+            "pregnant": true,
+            "fourteen": true,
+            "byEnd": true,
+            "claimCommenced": true,
+            "deathCommenced": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "claim_made_after_death": true,
+            "not_pregnant_at_death": false,
+            "claim_in_14_weeks": true,
+            "pregnant_at_death": true,
+            "claim_in_14_weeks_or_until_birth": true
+          },
+          "reviewed_inputs": {
+            "claim_on_or_after_commencement": true,
+            "partner_death_on_or_after_commencement": false,
+            "claim_after_partner_death": true,
+            "pregnant_at_partner_death": true,
+            "claim_in_fourteen_weeks": true,
+            "claim_by_pregnancy_end": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/ordinary_waiting/ordinary-549cb-3.json",
+      "candidate_sha256": "1d04ed1d66bd9cfa157d103a5352914164d36a1afd95a300020fe63521040773",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "reviewed_rule": "ssa_youth_ordinary_income_end",
+      "reviewed_formula_sha256": "0c4444f608d9bd4262e76a25c98b1da2029f094603ab3a22a1d1cb48b8eeaddd",
+      "assumptions": "The positive-rate day is within the relevant income maintenance period.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/ordinary_waiting/ordinary-549cb-4.json",
+      "candidate_sha256": "8cf93df81dfdf84a46b5efb3a7ef4839142c9050523a79c740579d89a5a21ac4",
+      "source_key": "social-security-act-1991",
+      "version_id": "C2026C00519",
+      "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "reviewed_rule": "ssa_youth_ordinary_transfer",
+      "reviewed_formula_sha256": "46148b376008dd57726497e9a387b9a84ed88b7888d6383d99d2d2a1913cd30c",
+      "assumptions": "Assume the draft payment, cessation and claim findings refer to the statutory periods. The draft adds notice and omits the apprentice exclusion.",
+      "assignments": 512,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "other": true,
+            "ordinary": true,
+            "unpayable": true,
+            "ceased": true,
+            "claimed": true,
+            "qualified": true,
+            "study": false,
+            "apprentice": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "payment_qualifies": true,
+            "waiting_period_applies": true,
+            "payment_not_payable": true,
+            "payment_ceased": true,
+            "youth_allowance_claimed": true,
+            "youth_allowance_qualifies": true,
+            "study_full_time_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "qualified_other_payment": true,
+            "other_payment_unpayable_due_ordinary": true,
+            "ceased_other_qualification_in_period": true,
+            "claimed_youth_in_period": true,
+            "qualified_youth_in_period": true,
+            "full_time_study_route": false,
+            "new_apprentice_route": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "other": true,
+            "ordinary": true,
+            "unpayable": true,
+            "ceased": true,
+            "claimed": true,
+            "qualified": true,
+            "study": false,
+            "apprentice": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "payment_qualifies": true,
+            "waiting_period_applies": true,
+            "payment_not_payable": true,
+            "payment_ceased": true,
+            "youth_allowance_claimed": true,
+            "youth_allowance_qualifies": true,
+            "study_full_time_does_not_apply": true
+          },
+          "reviewed_inputs": {
+            "qualified_other_payment": true,
+            "other_payment_unpayable_due_ordinary": true,
+            "ceased_other_qualification_in_period": true,
+            "claimed_youth_in_period": true,
+            "qualified_youth_in_period": true,
+            "full_time_study_route": false,
+            "new_apprentice_route": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "78955b3095cbdd96622963860e77d59af50efe6866dc9bcdf92392110296415c"
+}

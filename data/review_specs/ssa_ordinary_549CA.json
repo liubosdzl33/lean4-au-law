@@ -1,0 +1,193 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "549CA",
+  "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+  "provision_sha256": "a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "549CA(1)": {
+      "start": 30,
+      "end": 219,
+      "sha256": "1804e5de4eb3f524c5bfe2b6183cb7d9ad51f6ffb90a942d8263f8036e356f36"
+    },
+    "549CA(2)": {
+      "start": 220,
+      "end": 965,
+      "sha256": "242bcd50abf9f2c335cf9f5b8e99ba24e907d56cef39703a15e7425a198b5e57"
+    },
+    "549CA(3)": {
+      "start": 966,
+      "end": 1184,
+      "sha256": "0fe916152d0e2743c69fa10d8a811f8e3a8951081a9067ed839d914564e4c806"
+    },
+    "549CA(4)": {
+      "start": 1185,
+      "end": 1290,
+      "sha256": "12a9149a0a7bff29131cce72960192a1b89819c05874de1b520be89035cd44fc"
+    },
+    "549CA(5)": {
+      "start": 1291,
+      "end": 2099,
+      "sha256": "79e1126da3b68a2cf3907fd1500770737407d082070b0c410e7c160d5aed3424"
+    },
+    "549CA(6)": {
+      "start": 2100,
+      "end": 2333,
+      "sha256": "fcc0190d9e71002f55689e32279084164a68f2f62d4b9ff443cbe4c4ef2b2a12"
+    }
+  },
+  "rules": [
+    {
+      "id": "ssa_youth_ordinary_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualified_youth",
+        "full_time_study_route",
+        "new_apprentice_route"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualified_youth"
+          },
+          {
+            "not": {
+              "var": "full_time_study_route"
+            }
+          },
+          {
+            "not": {
+              "var": "new_apprentice_route"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 549CA applies to a qualified person outside the specified study and apprentice routes.",
+      "passage_ids": [
+        "549CA(1)"
+      ]
+    },
+    {
+      "id": "ssa_youth_ordinary_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "income_support_previous_13_weeks",
+        "secretary_financial_crisis",
+        "previous_day_study_or_apprentice_qualification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "income_support_previous_13_weeks"
+            }
+          },
+          {
+            "not": {
+              "var": "secretary_financial_crisis"
+            }
+          },
+          {
+            "not": {
+              "var": "previous_day_study_or_apprentice_qualification"
+            }
+          }
+        ]
+      },
+      "review_note": "Within subsection (1), these are the exceptions in (2)(a)–(c). The start day disregards the specified Schedule 2 clauses. Subsections (3), (5) and (6) also qualify the result.",
+      "passage_ids": [
+        "549CA(2)"
+      ]
+    },
+    {
+      "id": "ssa_youth_ordinary_activity_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "specified_activity",
+        "secretary_exempted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_activity"
+          },
+          {
+            "var": "secretary_exempted"
+          }
+        ]
+      },
+      "review_note": "Both a specified activity under an instrument and a Secretary exemption are required.",
+      "passage_ids": [
+        "549CA(3)"
+      ]
+    },
+    {
+      "id": "ssa_youth_ordinary_bereavement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "claim_on_or_after_commencement",
+        "partner_death_on_or_after_commencement",
+        "claim_after_partner_death",
+        "pregnant_at_partner_death",
+        "claim_in_fourteen_weeks",
+        "claim_by_pregnancy_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claim_on_or_after_commencement"
+          },
+          {
+            "var": "partner_death_on_or_after_commencement"
+          },
+          {
+            "var": "claim_after_partner_death"
+          },
+          {
+            "or": [
+              {
+                "var": "claim_in_fourteen_weeks"
+              },
+              {
+                "and": [
+                  {
+                    "var": "pregnant_at_partner_death"
+                  },
+                  {
+                    "var": "claim_by_pregnancy_end"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a man or a woman not pregnant at death, the window is 14 weeks starting on the death day. A woman pregnant at death may also claim through the end of the pregnancy, whichever ends later.",
+      "passage_ids": [
+        "549CA(5)"
+      ]
+    },
+    {
+      "id": "ssa_youth_ordinary_partial_window",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "claim_in_april_june_2021"
+      ],
+      "formula": {
+        "var": "claim_in_april_june_2021"
+      },
+      "review_note": "Claims from 1 April through 30 June 2021 are not subject to the whole ordinary period. This does not specify the remaining duration.",
+      "passage_ids": [
+        "549CA(6)"
+      ]
+    }
+  ]
+}

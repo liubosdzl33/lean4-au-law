@@ -1,0 +1,166 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/ordinary_waiting/ordinary-549ca-5.json",
+      "reviewed_rule": "ssa_youth_ordinary_bereavement",
+      "variables": [
+        "notice",
+        "afterDeath",
+        "pregnant",
+        "fourteen",
+        "byEnd",
+        "claimCommenced",
+        "deathCommenced"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "claim_made_after_death": {
+          "var": "afterDeath"
+        },
+        "not_pregnant_at_death": {
+          "not": {
+            "var": "pregnant"
+          }
+        },
+        "claim_in_14_weeks": {
+          "var": "fourteen"
+        },
+        "pregnant_at_death": {
+          "var": "pregnant"
+        },
+        "claim_in_14_weeks_or_until_birth": {
+          "or": [
+            {
+              "var": "fourteen"
+            },
+            {
+              "var": "byEnd"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "claim_on_or_after_commencement": {
+          "var": "claimCommenced"
+        },
+        "partner_death_on_or_after_commencement": {
+          "var": "deathCommenced"
+        },
+        "claim_after_partner_death": {
+          "var": "afterDeath"
+        },
+        "pregnant_at_partner_death": {
+          "var": "pregnant"
+        },
+        "claim_in_fourteen_weeks": {
+          "var": "fourteen"
+        },
+        "claim_by_pregnancy_end": {
+          "var": "byEnd"
+        }
+      },
+      "assumptions": "Treat the draft notice input as an independent extra condition. Interpret until birth generously as including any end of pregnancy. The source also requires commencement conditions."
+    },
+    {
+      "candidate": "reports/candidates/ordinary_waiting/ordinary-549cb-3.json",
+      "reviewed_rule": "ssa_youth_ordinary_income_end",
+      "variables": [
+        "applies",
+        "positive"
+      ],
+      "candidate_bindings": {
+        "subparagraph_2_c_v_applies": {
+          "var": "applies"
+        },
+        "youth_allowance_rate_greater_than_nil": {
+          "var": "positive"
+        }
+      },
+      "reviewed_bindings": {
+        "income_period_under_2cv": {
+          "var": "applies"
+        },
+        "positive_rate_day_in_period": {
+          "var": "positive"
+        }
+      },
+      "assumptions": "The positive-rate day is within the relevant income maintenance period."
+    },
+    {
+      "candidate": "reports/candidates/ordinary_waiting/ordinary-549cb-4.json",
+      "reviewed_rule": "ssa_youth_ordinary_transfer",
+      "variables": [
+        "notice",
+        "other",
+        "ordinary",
+        "unpayable",
+        "ceased",
+        "claimed",
+        "qualified",
+        "study",
+        "apprentice"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "payment_qualifies": {
+          "var": "other"
+        },
+        "waiting_period_applies": {
+          "var": "ordinary"
+        },
+        "payment_not_payable": {
+          "var": "unpayable"
+        },
+        "payment_ceased": {
+          "var": "ceased"
+        },
+        "youth_allowance_claimed": {
+          "var": "claimed"
+        },
+        "youth_allowance_qualifies": {
+          "var": "qualified"
+        },
+        "study_full_time_does_not_apply": {
+          "not": {
+            "var": "study"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "qualified_other_payment": {
+          "var": "other"
+        },
+        "other_payment_unpayable_due_ordinary": {
+          "and": [
+            {
+              "var": "ordinary"
+            },
+            {
+              "var": "unpayable"
+            }
+          ]
+        },
+        "ceased_other_qualification_in_period": {
+          "var": "ceased"
+        },
+        "claimed_youth_in_period": {
+          "var": "claimed"
+        },
+        "qualified_youth_in_period": {
+          "var": "qualified"
+        },
+        "full_time_study_route": {
+          "var": "study"
+        },
+        "new_apprentice_route": {
+          "var": "apprentice"
+        }
+      },
+      "assumptions": "Assume the draft payment, cessation and claim findings refer to the statutory periods. The draft adds notice and omits the apprentice exclusion."
+    }
+  ]
+}

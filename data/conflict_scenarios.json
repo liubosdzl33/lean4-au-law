@@ -15662,6 +15662,508 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 551A selects the earlier participation-period start or the next instalment start."
+    },
+    {
+      "id": "ordinary-activity-exemption",
+      "variables": [
+        "qualified",
+        "study",
+        "apprentice",
+        "support",
+        "crisis",
+        "prior",
+        "activity",
+        "exempted",
+        "claimCommenced",
+        "deathCommenced",
+        "afterDeath",
+        "pregnant",
+        "fourteen",
+        "byEnd"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "ssa_youth_ordinary_scope",
+              "inputs": {
+                "qualified_youth": {
+                  "var": "qualified"
+                },
+                "full_time_study_route": {
+                  "var": "study"
+                },
+                "new_apprentice_route": {
+                  "var": "apprentice"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "ssa_youth_ordinary_default",
+              "inputs": {
+                "income_support_previous_13_weeks": {
+                  "var": "support"
+                },
+                "secretary_financial_crisis": {
+                  "var": "crisis"
+                },
+                "previous_day_study_or_apprentice_qualification": {
+                  "var": "prior"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_youth_ordinary_activity_exempt",
+                "inputs": {
+                  "specified_activity": {
+                    "var": "activity"
+                  },
+                  "secretary_exempted": {
+                    "var": "exempted"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_youth_ordinary_bereavement",
+                "inputs": {
+                  "claim_on_or_after_commencement": {
+                    "var": "claimCommenced"
+                  },
+                  "partner_death_on_or_after_commencement": {
+                    "var": "deathCommenced"
+                  },
+                  "claim_after_partner_death": {
+                    "var": "afterDeath"
+                  },
+                  "pregnant_at_partner_death": {
+                    "var": "pregnant"
+                  },
+                  "claim_in_fourteen_weeks": {
+                    "var": "fourteen"
+                  },
+                  "claim_by_pregnancy_end": {
+                    "var": "byEnd"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_youth_ordinary_activity_exempt",
+          "inputs": {
+            "specified_activity": {
+              "var": "activity"
+            },
+            "secretary_exempted": {
+              "var": "exempted"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The activity exemption switches off the ordinary default.",
+      "domain": true
+    },
+    {
+      "id": "ordinary-bereavement-exemption",
+      "variables": [
+        "qualified",
+        "study",
+        "apprentice",
+        "support",
+        "crisis",
+        "prior",
+        "activity",
+        "exempted",
+        "claimCommenced",
+        "deathCommenced",
+        "afterDeath",
+        "pregnant",
+        "fourteen",
+        "byEnd"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "ssa_youth_ordinary_scope",
+              "inputs": {
+                "qualified_youth": {
+                  "var": "qualified"
+                },
+                "full_time_study_route": {
+                  "var": "study"
+                },
+                "new_apprentice_route": {
+                  "var": "apprentice"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "ssa_youth_ordinary_default",
+              "inputs": {
+                "income_support_previous_13_weeks": {
+                  "var": "support"
+                },
+                "secretary_financial_crisis": {
+                  "var": "crisis"
+                },
+                "previous_day_study_or_apprentice_qualification": {
+                  "var": "prior"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_youth_ordinary_activity_exempt",
+                "inputs": {
+                  "specified_activity": {
+                    "var": "activity"
+                  },
+                  "secretary_exempted": {
+                    "var": "exempted"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_youth_ordinary_bereavement",
+                "inputs": {
+                  "claim_on_or_after_commencement": {
+                    "var": "claimCommenced"
+                  },
+                  "partner_death_on_or_after_commencement": {
+                    "var": "deathCommenced"
+                  },
+                  "claim_after_partner_death": {
+                    "var": "afterDeath"
+                  },
+                  "pregnant_at_partner_death": {
+                    "var": "pregnant"
+                  },
+                  "claim_in_fourteen_weeks": {
+                    "var": "fourteen"
+                  },
+                  "claim_by_pregnancy_end": {
+                    "var": "byEnd"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_youth_ordinary_bereavement",
+          "inputs": {
+            "claim_on_or_after_commencement": {
+              "var": "claimCommenced"
+            },
+            "partner_death_on_or_after_commencement": {
+              "var": "deathCommenced"
+            },
+            "claim_after_partner_death": {
+              "var": "afterDeath"
+            },
+            "pregnant_at_partner_death": {
+              "var": "pregnant"
+            },
+            "claim_in_fourteen_weeks": {
+              "var": "fourteen"
+            },
+            "claim_by_pregnancy_end": {
+              "var": "byEnd"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying bereavement claim switches off subsection 2.",
+      "domain": true
+    },
+    {
+      "id": "ordinary-historical-partial",
+      "variables": [
+        "qualified",
+        "study",
+        "apprentice",
+        "support",
+        "crisis",
+        "prior",
+        "activity",
+        "exempted",
+        "claimCommenced",
+        "deathCommenced",
+        "afterDeath",
+        "pregnant",
+        "fourteen",
+        "byEnd",
+        "historical"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "ssa_youth_ordinary_scope",
+              "inputs": {
+                "qualified_youth": {
+                  "var": "qualified"
+                },
+                "full_time_study_route": {
+                  "var": "study"
+                },
+                "new_apprentice_route": {
+                  "var": "apprentice"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "ssa_youth_ordinary_default",
+              "inputs": {
+                "income_support_previous_13_weeks": {
+                  "var": "support"
+                },
+                "secretary_financial_crisis": {
+                  "var": "crisis"
+                },
+                "previous_day_study_or_apprentice_qualification": {
+                  "var": "prior"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_youth_ordinary_activity_exempt",
+                "inputs": {
+                  "specified_activity": {
+                    "var": "activity"
+                  },
+                  "secretary_exempted": {
+                    "var": "exempted"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "ssa_youth_ordinary_bereavement",
+                "inputs": {
+                  "claim_on_or_after_commencement": {
+                    "var": "claimCommenced"
+                  },
+                  "partner_death_on_or_after_commencement": {
+                    "var": "deathCommenced"
+                  },
+                  "claim_after_partner_death": {
+                    "var": "afterDeath"
+                  },
+                  "pregnant_at_partner_death": {
+                    "var": "pregnant"
+                  },
+                  "claim_in_fourteen_weeks": {
+                    "var": "fourteen"
+                  },
+                  "claim_by_pregnancy_end": {
+                    "var": "byEnd"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_youth_ordinary_partial_window",
+          "inputs": {
+            "claim_in_april_june_2021": {
+              "var": "historical"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The 2021 window can overlap the ordinary default but removes the whole-period requirement.",
+      "domain": true
+    },
+    {
+      "id": "ordinary-income-without-nil",
+      "variables": [
+        "subject",
+        "liquid",
+        "resident",
+        "seasonal",
+        "lump",
+        "income",
+        "nilRate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_ordinary_delay",
+          "inputs": {
+            "subject_to_ordinary": {
+              "var": "subject"
+            },
+            "base_start_in_liquid": {
+              "var": "liquid"
+            },
+            "base_start_in_resident": {
+              "var": "resident"
+            },
+            "base_start_in_seasonal": {
+              "var": "seasonal"
+            },
+            "base_start_in_lump_sum": {
+              "var": "lump"
+            },
+            "base_start_in_income_maintenance": {
+              "var": "income"
+            },
+            "nil_rate_on_base_start": {
+              "var": "nilRate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "income"
+          },
+          {
+            "not": {
+              "var": "nilRate"
+            }
+          },
+          {
+            "not": {
+              "var": "liquid"
+            }
+          },
+          {
+            "not": {
+              "var": "resident"
+            }
+          },
+          {
+            "not": {
+              "var": "seasonal"
+            }
+          },
+          {
+            "not": {
+              "var": "lump"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Income maintenance alone delays the start only when the rate on the base start is nil.",
+      "domain": true
+    },
+    {
+      "id": "ordinary-transfer-and-delay",
+      "variables": [
+        "subject",
+        "liquid",
+        "resident",
+        "seasonal",
+        "lump",
+        "income",
+        "nilRate",
+        "other",
+        "unpayable",
+        "ceased",
+        "claimed",
+        "qualified",
+        "study",
+        "apprentice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "ssa_youth_ordinary_delay",
+          "inputs": {
+            "subject_to_ordinary": {
+              "var": "subject"
+            },
+            "base_start_in_liquid": {
+              "var": "liquid"
+            },
+            "base_start_in_resident": {
+              "var": "resident"
+            },
+            "base_start_in_seasonal": {
+              "var": "seasonal"
+            },
+            "base_start_in_lump_sum": {
+              "var": "lump"
+            },
+            "base_start_in_income_maintenance": {
+              "var": "income"
+            },
+            "nil_rate_on_base_start": {
+              "var": "nilRate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "ssa_youth_ordinary_transfer",
+          "inputs": {
+            "qualified_other_payment": {
+              "var": "other"
+            },
+            "other_payment_unpayable_due_ordinary": {
+              "var": "unpayable"
+            },
+            "ceased_other_qualification_in_period": {
+              "var": "ceased"
+            },
+            "claimed_youth_in_period": {
+              "var": "claimed"
+            },
+            "qualified_youth_in_period": {
+              "var": "qualified"
+            },
+            "full_time_study_route": {
+              "var": "study"
+            },
+            "new_apprentice_route": {
+              "var": "apprentice"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A transfer and a potential delay can coexist. Subsection 4 sets the initial day for the transferred period.",
+      "domain": true
     }
   ]
 }

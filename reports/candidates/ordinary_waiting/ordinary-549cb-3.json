@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:39:30.544286+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "549CB",
+  "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period",
+  "extractor_version": 5,
+  "provision_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
+  "focus": "3",
+  "focus_span": {
+    "start": 1180,
+    "end": 1545,
+    "sha256": "ce36f34fc6682150b38857c6fdb7fc95cf54ad79367d352efa9f6ced2c1ef6b1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the deemed end of the income maintenance period under subsection 549CB(3).",
+  "usage": {
+    "elapsed_ms": 2276.58,
+    "prompt_sha256": "ef918106537587dd9aabfed2ed37e692ef35fe6c1168cbe302892cf544ecd264",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 418,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 126026450
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2276.58,
+        "prompt_sha256": "ef918106537587dd9aabfed2ed37e692ef35fe6c1168cbe302892cf544ecd264",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 126026450
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "deemed_end_of_income_maintenance_period",
+    "meaning": "true means the income maintenance period is taken to have ended at the end of the day before the day in question",
+    "inputs": [
+      "subparagraph_2_c_v_applies",
+      "youth_allowance_rate_greater_than_nil"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "subparagraph_2_c_v_applies",
+          "value": true
+        },
+        {
+          "input": "youth_allowance_rate_greater_than_nil",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4",
+    "limitations": [
+      "does not model the exact calculation of the youth allowance rate",
+      "does not model the conditions under subparagraph (2)(c)(v)",
+      "does not model the definition of 'income maintenance period'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "subparagraph_2_c_v_applies"
+      },
+      {
+        "var": "youth_allowance_rate_greater_than_nil"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1180,
+    "end": 1544,
+    "sha256": "3f151e3fbea636ab920feedad1d98e6614fec7779a2d032a5d2182c14acd1489"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

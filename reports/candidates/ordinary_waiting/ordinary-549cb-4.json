@@ -1,0 +1,208 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:39:39.696101+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "549CB",
+  "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period",
+  "extractor_version": 5,
+  "provision_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
+  "focus": "4",
+  "focus_span": {
+    "start": 1545,
+    "end": 2328,
+    "sha256": "0c6f947e282e573513db5ce94bb373310f3d1d440ea592854aef8e20e549bb67"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions and start day of the transferred ordinary waiting period under subsection 549CB(4).",
+  "usage": {
+    "elapsed_ms": 4830.14,
+    "prompt_sha256": "3c5d084ff194ed4ec94d0dc4e60dd043bf4b5f43b531a9cd4cebbfc32ac4d0f2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 525,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 352,
+    "load_duration_ns": 127327400
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4830.14,
+        "prompt_sha256": "3c5d084ff194ed4ec94d0dc4e60dd043bf4b5f43b531a9cd4cebbfc32ac4d0f2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 525,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 352,
+        "load_duration_ns": 127327400
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "waiting_period_start_day",
+    "meaning": "the initial day is the start day of the transferred ordinary waiting period",
+    "inputs": [
+      "notice_given",
+      "payment_qualifies",
+      "waiting_period_applies",
+      "payment_not_payable",
+      "payment_ceased",
+      "youth_allowance_claimed",
+      "youth_allowance_qualifies",
+      "study_full_time_does_not_apply"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "payment_qualifies",
+          "value": true
+        },
+        {
+          "input": "waiting_period_applies",
+          "value": true
+        },
+        {
+          "input": "payment_not_payable",
+          "value": true
+        },
+        {
+          "input": "payment_ceased",
+          "value": true
+        },
+        {
+          "input": "youth_allowance_claimed",
+          "value": true
+        },
+        {
+          "input": "youth_allowance_qualifies",
+          "value": true
+        },
+        {
+          "input": "study_full_time_does_not_apply",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "payment_qualifies",
+          "value": true
+        },
+        {
+          "input": "waiting_period_applies",
+          "value": true
+        },
+        {
+          "input": "payment_not_payable",
+          "value": true
+        },
+        {
+          "input": "payment_ceased",
+          "value": true
+        },
+        {
+          "input": "youth_allowance_claimed",
+          "value": true
+        },
+        {
+          "input": "youth_allowance_qualifies",
+          "value": true
+        },
+        {
+          "input": "study_full_time_does_not_apply",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "the exact date of the initial day is not modeled",
+      "the conditions for youth allowance qualification are not fully modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "payment_qualifies"
+          },
+          {
+            "var": "waiting_period_applies"
+          },
+          {
+            "var": "payment_not_payable"
+          },
+          {
+            "var": "payment_ceased"
+          },
+          {
+            "var": "youth_allowance_claimed"
+          },
+          {
+            "var": "youth_allowance_qualifies"
+          },
+          {
+            "var": "study_full_time_does_not_apply"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "payment_qualifies"
+          },
+          {
+            "var": "waiting_period_applies"
+          },
+          {
+            "var": "payment_not_payable"
+          },
+          {
+            "var": "payment_ceased"
+          },
+          {
+            "var": "youth_allowance_claimed"
+          },
+          {
+            "var": "youth_allowance_qualifies"
+          },
+          {
+            "var": "study_full_time_does_not_apply"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2105,
+    "end": 2230,
+    "sha256": "490de09e9dd281204e38cd568bfc95598c68803dc91b270f1fba544b90496549"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

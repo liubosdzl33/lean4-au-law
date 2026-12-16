@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:38:56.845009+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "549CA",
+  "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period",
+  "extractor_version": 5,
+  "provision_sha256": "a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195",
+  "focus": "2",
+  "focus_span": {
+    "start": 220,
+    "end": 966,
+    "sha256": "8e31a51034130514c458700be1bbda0bd6e447bc4f33fd8ba95964990447913a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the ordinary waiting period default and exceptions in subsection 549CA(2), including the cross-referenced exclusions.",
+  "usage": {
+    "elapsed_ms": 2153.47,
+    "prompt_sha256": "fc14154bc924b36dda377aa30212ef3d119e512822f4d729f51d15127892368b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 524,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 142,
+    "load_duration_ns": 132963631
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2153.47,
+        "prompt_sha256": "fc14154bc924b36dda377aa30212ef3d119e512822f4d729f51d15127892368b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 524,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 142,
+        "load_duration_ns": 132963631
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "waiting_period_exception",
+    "meaning": "true means the person is exempt from the ordinary waiting period",
+    "inputs": [
+      "income_support_received",
+      "financial_crisis_satisfied",
+      "previous_youth_allowance"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "income_support_received",
+          "value": true
+        },
+        {
+          "input": "financial_crisis_satisfied",
+          "value": true
+        },
+        {
+          "input": "previous_youth_allowance",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "cross-referenced exclusions not modeled",
+      "specific definitions of income support and financial crisis not included"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "income_support_received"
+      },
+      {
+        "var": "financial_crisis_satisfied"
+      },
+      {
+        "var": "previous_youth_allowance"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 220,
+    "end": 837,
+    "sha256": "456691936187c93c55fe4b948e94b7ef03c8e30a53c614d1a8aec877fc798e1c"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

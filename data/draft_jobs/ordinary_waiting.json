@@ -1,0 +1,41 @@
+{
+  "jobs": [
+    {
+      "name": "ordinary-549ca-2",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+      "focus": "2",
+      "task": "Identify the ordinary waiting period default and exceptions in subsection 549CA(2), including the cross-referenced exclusions."
+    },
+    {
+      "name": "ordinary-549ca-5",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+      "focus": "5",
+      "task": "Identify the bereavement claim exception in subsection 549CA(5), including the pregnancy timing alternative."
+    },
+    {
+      "name": "ordinary-549cb-2",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "focus": "2",
+      "task": "Identify the seven-day ordinary waiting period start when the start day falls in exclusion periods."
+    },
+    {
+      "name": "ordinary-549cb-3",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "focus": "3",
+      "task": "Identify the deemed end of the income maintenance period under subsection 549CB(3)."
+    },
+    {
+      "name": "ordinary-549cb-4",
+      "source_key": "social-security-act-1991",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "focus": "4",
+      "task": "Identify the conditions and start day of the transferred ordinary waiting period under subsection 549CB(4)."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

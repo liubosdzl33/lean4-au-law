@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a4be3f96a7211232e5fb5ca087c8fb01b7670b8a9befd5226d113dbad3d42348",
+  "scenarios_sha256": "88cf2569b50ed9054952720237c2d5b813036d9ae39044928d5cb8aece6f0db0",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -9337,6 +9337,334 @@
           "source_key": "social-security-act-1991",
           "provision": "551A",
           "sha256": "4d0259a7e286d9a9d1718a117d60a5b0b8876a1878573cc7ffd04e62f21fa862"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-activity-exemption",
+      "interpretation": "The activity exemption switches off the ordinary default.",
+      "expect": "disjoint",
+      "assignments": 16384,
+      "enabled": 177,
+      "barred": 4096,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_ordinary_activity_exempt",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "07828b1f5f66214eaa0c268ff37e8b3297566e66094f21485073ed73c9b82a1b"
+        },
+        {
+          "id": "ssa_youth_ordinary_bereavement",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "341a4fa3f979acb962300948d978c181ca0d670fd93771c364dbcf35eb450f37"
+        },
+        {
+          "id": "ssa_youth_ordinary_default",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "d1c59b6b30168bac151b03868f9966119708ec8bfcb12cd87a5c6d98051a1c7e"
+        },
+        {
+          "id": "ssa_youth_ordinary_scope",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "2f73fc1f1ce14239bd0d3c8866564ad00a482cf58d1e8a699155ff80fc7e0d19"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-bereavement-exemption",
+      "interpretation": "A qualifying bereavement claim switches off subsection 2.",
+      "expect": "disjoint",
+      "assignments": 16384,
+      "enabled": 177,
+      "barred": 1280,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_ordinary_activity_exempt",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "07828b1f5f66214eaa0c268ff37e8b3297566e66094f21485073ed73c9b82a1b"
+        },
+        {
+          "id": "ssa_youth_ordinary_bereavement",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "341a4fa3f979acb962300948d978c181ca0d670fd93771c364dbcf35eb450f37"
+        },
+        {
+          "id": "ssa_youth_ordinary_default",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "d1c59b6b30168bac151b03868f9966119708ec8bfcb12cd87a5c6d98051a1c7e"
+        },
+        {
+          "id": "ssa_youth_ordinary_scope",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "2f73fc1f1ce14239bd0d3c8866564ad00a482cf58d1e8a699155ff80fc7e0d19"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-historical-partial",
+      "interpretation": "The 2021 window can overlap the ordinary default but removes the whole-period requirement.",
+      "expect": "overlap",
+      "assignments": 32768,
+      "enabled": 354,
+      "barred": 16384,
+      "overlap": 177,
+      "witnesses": [
+        {
+          "qualified": true,
+          "study": false,
+          "apprentice": false,
+          "support": false,
+          "crisis": false,
+          "prior": false,
+          "activity": false,
+          "exempted": false,
+          "claimCommenced": false,
+          "deathCommenced": false,
+          "afterDeath": false,
+          "pregnant": false,
+          "fourteen": false,
+          "byEnd": false,
+          "historical": true
+        },
+        {
+          "qualified": true,
+          "study": false,
+          "apprentice": false,
+          "support": false,
+          "crisis": false,
+          "prior": false,
+          "activity": false,
+          "exempted": false,
+          "claimCommenced": false,
+          "deathCommenced": false,
+          "afterDeath": false,
+          "pregnant": false,
+          "fourteen": false,
+          "byEnd": true,
+          "historical": true
+        },
+        {
+          "qualified": true,
+          "study": false,
+          "apprentice": false,
+          "support": false,
+          "crisis": false,
+          "prior": false,
+          "activity": false,
+          "exempted": false,
+          "claimCommenced": false,
+          "deathCommenced": false,
+          "afterDeath": false,
+          "pregnant": false,
+          "fourteen": true,
+          "byEnd": false,
+          "historical": true
+        },
+        {
+          "qualified": true,
+          "study": false,
+          "apprentice": false,
+          "support": false,
+          "crisis": false,
+          "prior": false,
+          "activity": false,
+          "exempted": false,
+          "claimCommenced": false,
+          "deathCommenced": false,
+          "afterDeath": false,
+          "pregnant": false,
+          "fourteen": true,
+          "byEnd": true,
+          "historical": true
+        },
+        {
+          "qualified": true,
+          "study": false,
+          "apprentice": false,
+          "support": false,
+          "crisis": false,
+          "prior": false,
+          "activity": false,
+          "exempted": false,
+          "claimCommenced": false,
+          "deathCommenced": false,
+          "afterDeath": false,
+          "pregnant": true,
+          "fourteen": false,
+          "byEnd": false,
+          "historical": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_ordinary_activity_exempt",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "07828b1f5f66214eaa0c268ff37e8b3297566e66094f21485073ed73c9b82a1b"
+        },
+        {
+          "id": "ssa_youth_ordinary_bereavement",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "341a4fa3f979acb962300948d978c181ca0d670fd93771c364dbcf35eb450f37"
+        },
+        {
+          "id": "ssa_youth_ordinary_default",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "d1c59b6b30168bac151b03868f9966119708ec8bfcb12cd87a5c6d98051a1c7e"
+        },
+        {
+          "id": "ssa_youth_ordinary_partial_window",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "d1ce6f83dda987394c3f0f25167b7e554f95440587b2a61f8ad528bf09e81a45"
+        },
+        {
+          "id": "ssa_youth_ordinary_scope",
+          "source_key": "social-security-act-1991",
+          "provision": "549CA",
+          "sha256": "2f73fc1f1ce14239bd0d3c8866564ad00a482cf58d1e8a699155ff80fc7e0d19"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-income-without-nil",
+      "interpretation": "Income maintenance alone delays the start only when the rate on the base start is nil.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 61,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_ordinary_delay",
+          "source_key": "social-security-act-1991",
+          "provision": "549CB",
+          "sha256": "6304880c59db48a298a33e05497bd5ce1955e85bcf8fd96eef2d98a73101220f"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-transfer-and-delay",
+      "interpretation": "A transfer and a potential delay can coexist. Subsection 4 sets the initial day for the transferred period.",
+      "expect": "overlap",
+      "assignments": 16384,
+      "enabled": 7808,
+      "barred": 128,
+      "overlap": 61,
+      "witnesses": [
+        {
+          "subject": true,
+          "liquid": false,
+          "resident": false,
+          "seasonal": false,
+          "lump": false,
+          "income": true,
+          "nilRate": true,
+          "other": true,
+          "unpayable": true,
+          "ceased": true,
+          "claimed": true,
+          "qualified": true,
+          "study": false,
+          "apprentice": false
+        },
+        {
+          "subject": true,
+          "liquid": false,
+          "resident": false,
+          "seasonal": false,
+          "lump": true,
+          "income": false,
+          "nilRate": false,
+          "other": true,
+          "unpayable": true,
+          "ceased": true,
+          "claimed": true,
+          "qualified": true,
+          "study": false,
+          "apprentice": false
+        },
+        {
+          "subject": true,
+          "liquid": false,
+          "resident": false,
+          "seasonal": false,
+          "lump": true,
+          "income": false,
+          "nilRate": true,
+          "other": true,
+          "unpayable": true,
+          "ceased": true,
+          "claimed": true,
+          "qualified": true,
+          "study": false,
+          "apprentice": false
+        },
+        {
+          "subject": true,
+          "liquid": false,
+          "resident": false,
+          "seasonal": false,
+          "lump": true,
+          "income": true,
+          "nilRate": false,
+          "other": true,
+          "unpayable": true,
+          "ceased": true,
+          "claimed": true,
+          "qualified": true,
+          "study": false,
+          "apprentice": false
+        },
+        {
+          "subject": true,
+          "liquid": false,
+          "resident": false,
+          "seasonal": false,
+          "lump": true,
+          "income": true,
+          "nilRate": true,
+          "other": true,
+          "unpayable": true,
+          "ceased": true,
+          "claimed": true,
+          "qualified": true,
+          "study": false,
+          "apprentice": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "ssa_youth_ordinary_delay",
+          "source_key": "social-security-act-1991",
+          "provision": "549CB",
+          "sha256": "6304880c59db48a298a33e05497bd5ce1955e85bcf8fd96eef2d98a73101220f"
+        },
+        {
+          "id": "ssa_youth_ordinary_transfer",
+          "source_key": "social-security-act-1991",
+          "provision": "549CB",
+          "sha256": "8cec7262983f603e61a7f3cafb868573b6afbf54997af4203f8a97746342d1dc"
         }
       ]
     }

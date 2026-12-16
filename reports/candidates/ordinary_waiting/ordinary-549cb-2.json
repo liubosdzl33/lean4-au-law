@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T23:39:25.038101+00:00",
+  "source": {
+    "key": "social-security-act-1991",
+    "title": "Social Security Act 1991",
+    "version_id": "C2026C00519",
+    "url": "https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+  },
+  "provision": "549CB",
+  "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+  "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period",
+  "extractor_version": 5,
+  "provision_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
+  "focus": "2",
+  "focus_span": {
+    "start": 310,
+    "end": 1180,
+    "sha256": "1a0eec98ce4bc6f39389b2239c065444edb25f3ead22c637dafba4218143d226"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the seven-day ordinary waiting period start when the start day falls in exclusion periods.",
+  "usage": {
+    "elapsed_ms": 2461.08,
+    "prompt_sha256": "352bf3020e01c15f8370ed9f638c96d71af00d335e5459b914b7379eebba6cc1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 868,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 147,
+    "load_duration_ns": 136196583
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3461.1,
+        "prompt_sha256": "734ecad9a20c181900cd59e5f3bec350febff776cbf399e3276a4cbe272d544d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 553,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 291,
+        "load_duration_ns": 131697355
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2461.08,
+        "prompt_sha256": "352bf3020e01c15f8370ed9f638c96d71af00d335e5459b914b7379eebba6cc1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 868,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 136196583
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_start_of_seven_day_waiting_period",
+    "meaning": "true means the start day falls in an exclusion period as defined in subsection 2 of section 549CB",
+    "inputs": [
+      "start_day_in_exclusion_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "start_day_in_exclusion_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4, L5, L6, L7, L8, L9",
+    "limitations": [
+      "exclusion periods are defined in subsection 2 of section 549CB",
+      "the start day is not explicitly defined in the source text",
+      "the interaction between exclusion periods and the ordinary waiting period is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "start_day_in_exclusion_period"
+  },
+  "evidence_span": {
+    "start": 620,
+    "end": 1049,
+    "sha256": "cfc75c62d39fdd43f931ae96280853ce58ccb3386c6c6fb076b5ea2c9798a26f"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

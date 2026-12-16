@@ -20381,6 +20381,68 @@
               "sha256": "07449ef1cb7324acc48f42d2e71e1e4627d43002d3c50c9ab646ea775facdba3"
             }
           }
+        },
+        "549CA": {
+          "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+          "text_sha256": "a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195",
+          "passages": {
+            "549CA(1)": {
+              "start": 30,
+              "end": 219,
+              "sha256": "1804e5de4eb3f524c5bfe2b6183cb7d9ad51f6ffb90a942d8263f8036e356f36"
+            },
+            "549CA(2)": {
+              "start": 220,
+              "end": 965,
+              "sha256": "242bcd50abf9f2c335cf9f5b8e99ba24e907d56cef39703a15e7425a198b5e57"
+            },
+            "549CA(3)": {
+              "start": 966,
+              "end": 1184,
+              "sha256": "0fe916152d0e2743c69fa10d8a811f8e3a8951081a9067ed839d914564e4c806"
+            },
+            "549CA(4)": {
+              "start": 1185,
+              "end": 1290,
+              "sha256": "12a9149a0a7bff29131cce72960192a1b89819c05874de1b520be89035cd44fc"
+            },
+            "549CA(5)": {
+              "start": 1291,
+              "end": 2099,
+              "sha256": "79e1126da3b68a2cf3907fd1500770737407d082070b0c410e7c160d5aed3424"
+            },
+            "549CA(6)": {
+              "start": 2100,
+              "end": 2333,
+              "sha256": "fcc0190d9e71002f55689e32279084164a68f2f62d4b9ff443cbe4c4ef2b2a12"
+            }
+          }
+        },
+        "549CB": {
+          "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+          "text_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
+          "passages": {
+            "549CB(1)": {
+              "start": 42,
+              "end": 309,
+              "sha256": "9beaa02bca03e0a402056ba0a1f85f8df2888e3a2acce614ea98ccbe8771fcd2"
+            },
+            "549CB(2)": {
+              "start": 310,
+              "end": 1179,
+              "sha256": "f974dee4e85ba80402951ce473c431181b72ff578304a24b8c56af2ad781bfd9"
+            },
+            "549CB(3)": {
+              "start": 1180,
+              "end": 1544,
+              "sha256": "3f151e3fbea636ab920feedad1d98e6614fec7779a2d032a5d2182c14acd1489"
+            },
+            "549CB(4)": {
+              "start": 1545,
+              "end": 2328,
+              "sha256": "0c6f947e282e573513db5ce94bb373310f3d1d440ea592854aef8e20e549bb67"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -21017,6 +21079,33 @@
         ],
         "ssa_youth_repeated_start_next": [
           "551A"
+        ],
+        "ssa_youth_ordinary_scope": [
+          "549CA(1)"
+        ],
+        "ssa_youth_ordinary_default": [
+          "549CA(2)"
+        ],
+        "ssa_youth_ordinary_activity_exempt": [
+          "549CA(3)"
+        ],
+        "ssa_youth_ordinary_bereavement": [
+          "549CA(5)"
+        ],
+        "ssa_youth_ordinary_partial_window": [
+          "549CA(6)"
+        ],
+        "ssa_youth_ordinary_nominal_days": [
+          "549CB(1)"
+        ],
+        "ssa_youth_ordinary_delay": [
+          "549CB(2)"
+        ],
+        "ssa_youth_ordinary_income_end": [
+          "549CB(3)"
+        ],
+        "ssa_youth_ordinary_transfer": [
+          "549CB(4)"
         ]
       }
     },

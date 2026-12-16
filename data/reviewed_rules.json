@@ -120212,6 +120212,314 @@
       "excerpt_sha256": "07449ef1cb7324acc48f42d2e71e1e4627d43002d3c50c9ab646ea775facdba3",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision E — Situations where allowance not payable because of repeated failure / section 551A When the period of non ‑ payment starts"
+    },
+    {
+      "id": "ssa_youth_ordinary_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 549CA applies to a qualified person outside the specified study and apprentice routes.",
+      "boolean_inputs": [
+        "qualified_youth",
+        "full_time_study_route",
+        "new_apprentice_route"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualified_youth"
+          },
+          {
+            "not": {
+              "var": "full_time_study_route"
+            }
+          },
+          {
+            "not": {
+              "var": "new_apprentice_route"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549CA",
+      "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_ordinary_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within subsection (1), these are the exceptions in (2)(a)–(c). The start day disregards the specified Schedule 2 clauses. Subsections (3), (5) and (6) also qualify the result.",
+      "boolean_inputs": [
+        "income_support_previous_13_weeks",
+        "secretary_financial_crisis",
+        "previous_day_study_or_apprentice_qualification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "income_support_previous_13_weeks"
+            }
+          },
+          {
+            "not": {
+              "var": "secretary_financial_crisis"
+            }
+          },
+          {
+            "not": {
+              "var": "previous_day_study_or_apprentice_qualification"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549CA",
+      "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_ordinary_activity_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both a specified activity under an instrument and a Secretary exemption are required.",
+      "boolean_inputs": [
+        "specified_activity",
+        "secretary_exempted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specified_activity"
+          },
+          {
+            "var": "secretary_exempted"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549CA",
+      "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (3)"
+    },
+    {
+      "id": "ssa_youth_ordinary_bereavement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a man or a woman not pregnant at death, the window is 14 weeks starting on the death day. A woman pregnant at death may also claim through the end of the pregnancy, whichever ends later.",
+      "boolean_inputs": [
+        "claim_on_or_after_commencement",
+        "partner_death_on_or_after_commencement",
+        "claim_after_partner_death",
+        "pregnant_at_partner_death",
+        "claim_in_fourteen_weeks",
+        "claim_by_pregnancy_end"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claim_on_or_after_commencement"
+          },
+          {
+            "var": "partner_death_on_or_after_commencement"
+          },
+          {
+            "var": "claim_after_partner_death"
+          },
+          {
+            "or": [
+              {
+                "var": "claim_in_fourteen_weeks"
+              },
+              {
+                "and": [
+                  {
+                    "var": "pregnant_at_partner_death"
+                  },
+                  {
+                    "var": "claim_by_pregnancy_end"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549CA",
+      "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (5)"
+    },
+    {
+      "id": "ssa_youth_ordinary_partial_window",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Claims from 1 April through 30 June 2021 are not subject to the whole ordinary period. This does not specify the remaining duration.",
+      "boolean_inputs": [
+        "claim_in_april_june_2021"
+      ],
+      "formula": {
+        "var": "claim_in_april_june_2021"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549CA",
+      "provision_key": "v3:d432b45d2fc3293ebe7e961bae6120e9793077c79f7323c365dba944db6662d1",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3591709c817e37cb816a76630e9d0c21b530ea38d856cb83fb80cf4e910f195",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CA Ordinary waiting period / subsection (6)"
+    },
+    {
+      "id": "ssa_youth_ordinary_nominal_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary period is seven days subject to subsections (2) and (4).",
+      "unit": "days",
+      "value": 7,
+      "source_key": "social-security-act-1991",
+      "provision": "549CB",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "extractor_version": 5,
+      "excerpt_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (1)"
+    },
+    {
+      "id": "ssa_youth_ordinary_delay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to (4), where the base start falls in an exclusion period, the seven days start after all such periods end. Income maintenance requires a nil rate on that day.",
+      "boolean_inputs": [
+        "subject_to_ordinary",
+        "base_start_in_liquid",
+        "base_start_in_resident",
+        "base_start_in_seasonal",
+        "base_start_in_lump_sum",
+        "base_start_in_income_maintenance",
+        "nil_rate_on_base_start"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subject_to_ordinary"
+          },
+          {
+            "or": [
+              {
+                "var": "base_start_in_liquid"
+              },
+              {
+                "var": "base_start_in_resident"
+              },
+              {
+                "var": "base_start_in_seasonal"
+              },
+              {
+                "var": "base_start_in_lump_sum"
+              },
+              {
+                "and": [
+                  {
+                    "var": "base_start_in_income_maintenance"
+                  },
+                  {
+                    "var": "nil_rate_on_base_start"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549CB",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "extractor_version": 5,
+      "excerpt_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (2)"
+    },
+    {
+      "id": "ssa_youth_ordinary_income_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsection (2), the income maintenance period is taken to end at the end of the day before a positive-rate day in that period.",
+      "boolean_inputs": [
+        "income_period_under_2cv",
+        "positive_rate_day_in_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "income_period_under_2cv"
+          },
+          {
+            "var": "positive_rate_day_in_period"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549CB",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "extractor_version": 5,
+      "excerpt_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (3)"
+    },
+    {
+      "id": "ssa_youth_ordinary_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The other social security payment is not youth allowance. During its ordinary waiting period the person ceases to qualify and claims and qualifies for youth allowance outside the study and apprentice routes. The youth period starts on the initial day.",
+      "boolean_inputs": [
+        "qualified_other_payment",
+        "other_payment_unpayable_due_ordinary",
+        "ceased_other_qualification_in_period",
+        "claimed_youth_in_period",
+        "qualified_youth_in_period",
+        "full_time_study_route",
+        "new_apprentice_route"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualified_other_payment"
+          },
+          {
+            "var": "other_payment_unpayable_due_ordinary"
+          },
+          {
+            "var": "ceased_other_qualification_in_period"
+          },
+          {
+            "var": "claimed_youth_in_period"
+          },
+          {
+            "var": "qualified_youth_in_period"
+          },
+          {
+            "not": {
+              "var": "full_time_study_route"
+            }
+          },
+          {
+            "not": {
+              "var": "new_apprentice_route"
+            }
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "549CB",
+      "provision_key": "v3:ec5c308dd9d1f153bd7d186a4dbf7a7a7a9fb46bac6ed1d8404221b11eb9ab49",
+      "extractor_version": 5,
+      "excerpt_sha256": "580eb1d1b2897da05c5a56e8fcf0dbf69a59fe61620a57397de8d78b757075b8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Pensions, benefits and allowances / Part 2.11 — Youth allowance / Division 2 — Situations in which youth allowance is not payable / Subdivision C — Waiting periods / section 549CB Duration of ordinary waiting period / subsection (4)"
     }
   ]
 }

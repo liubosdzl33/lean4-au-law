@@ -3453,3 +3453,11 @@ waiting-period non-payment, and the two 551A start branches. All 378 configured
 checks meet their expectations. An overlap between qualification and
 non-payment is an intended distinction in the model. These checks do not
 establish nationwide consistency.
+
+## Ordinary youth waiting periods
+
+Five [additional checks](../docs/ORDINARY_YOUTH_WAITING.md) cover activity
+and bereavement exemptions, the historical partial-period window, nil-rate
+income maintenance and transfer priority. All 383 configured checks meet
+their expectations. A transfer can overlap a potential delay, with 549CB(4)
+setting the start. These checks rely on supplied findings.

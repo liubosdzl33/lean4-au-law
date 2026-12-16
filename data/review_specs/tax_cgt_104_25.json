@@ -1,0 +1,133 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-25",
+  "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+  "provision_sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-25": {
+      "start": 0,
+      "end": 3089,
+      "sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438"
+    },
+    "104-25(1)": {
+      "start": 67,
+      "end": 420,
+      "sha256": "ad4796d0529612617992dc0e6f61d1a814861a4611a91612c5aece9eb3a2694a"
+    },
+    "104-25(2)": {
+      "start": 421,
+      "end": 573,
+      "sha256": "1033fd1b11cc870d8160087f26c9cc5b4eba6fde985a8c4b15aa12c8b82b8a31"
+    },
+    "104-25(3)": {
+      "start": 574,
+      "end": 779,
+      "sha256": "05e39508d18fa65d46c4195d701d91eae2dcf4af47166734defd198423c63a90"
+    },
+    "104-25(4)": {
+      "start": 1153,
+      "end": 1235,
+      "sha256": "3f5a4824d50686ad34a2f450e8aba8f7ac54b45bc924f4b7283078d731fcf5ea"
+    },
+    "104-25(5)": {
+      "start": 1236,
+      "end": 1542,
+      "sha256": "becb757bb8e6137b5ceb41fd21c420030c32822bdc249db1c756247260808e29"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_c2_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "intangibleCGTAsset",
+        "ownershipEnds",
+        "redeemedOrCancelled",
+        "releasedDischargedOrSatisfied",
+        "expired",
+        "abandonedSurrenderedOrForfeited",
+        "optionExercised",
+        "convertibleInterestConverted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "intangibleCGTAsset"
+          },
+          {
+            "var": "ownershipEnds"
+          },
+          {
+            "or": [
+              {
+                "var": "redeemedOrCancelled"
+              },
+              {
+                "var": "releasedDischargedOrSatisfied"
+              },
+              {
+                "var": "expired"
+              },
+              {
+                "var": "abandonedSurrenderedOrForfeited"
+              },
+              {
+                "var": "optionExercised"
+              },
+              {
+                "var": "convertibleInterestConverted"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "C2 requires ownership of an intangible CGT asset to end by one of the listed means. The last two routes require an option or convertible interest respectively.",
+      "passage_ids": [
+        "104-25(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_c2_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "acquiredBeforeCutoff",
+        "leaseGrantedByYou",
+        "grantedBeforeCutoff",
+        "lastRenewalStartedBeforeCutoff"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquiredBeforeCutoff"
+          },
+          {
+            "and": [
+              {
+                "var": "leaseGrantedByYou"
+              },
+              {
+                "or": [
+                  {
+                    "var": "grantedBeforeCutoff"
+                  },
+                  {
+                    "var": "lastRenewalStartedBeforeCutoff"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The listed pre-20 September 1985 acquisition or lease-grant or last-renewal conditions disregard the gain or loss.",
+      "passage_ids": [
+        "104-25(5)"
+      ]
+    }
+  ]
+}

@@ -20,7 +20,8 @@ the report, then review the witnesses and commit both files.
 `expect` can be `overlap` for an intentional raw overlap or `disjoint`
 after applying an override. An unexpected result fails the check. The
 business-record and label scenarios illustrate how an exception can overlap
-a restriction until the restriction is applied. Section 61 is an independent
+a restriction until the restriction is applied. The CGT scenarios check D1
+against a required A1 event and the no-event bar. Section 61 is an independent
 restriction on use under Part 3.2.
 
 These checks depend on the interpretation and bindings supplied. They do not

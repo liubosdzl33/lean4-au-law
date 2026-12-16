@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:08:50.290143+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-10",
+  "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1",
+  "extractor_version": 5,
+  "provision_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+  "focus": "2",
+  "focus_span": {
+    "start": 107,
+    "end": 631,
+    "sha256": "7368cb61cbfb066eb904b9b9399c00dd104bad8c9b33beba04ad49cd36c06371"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a change of ownership amount to disposal of a CGT asset, accounting for continued beneficial ownership?",
+  "usage": {
+    "elapsed_ms": 1813.51,
+    "prompt_sha256": "90075eb82f6f8e39cb209feb3a57803b633f7db944fe74668d122c193a305c45",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 452,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 129699324
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1813.51,
+        "prompt_sha256": "90075eb82f6f8e39cb209feb3a57803b633f7db944fe74668d122c193a305c45",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 452,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 129699324
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_disposal_cgt_asset",
+    "meaning": "true means a change of ownership occurs from the taxpayer to another entity, and the taxpayer does not continue to be the beneficial owner",
+    "inputs": [
+      "change_of_ownership",
+      "not_continued_beneficial_ownership"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "change_of_ownership",
+          "value": true
+        },
+        {
+          "input": "not_continued_beneficial_ownership",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "continued_beneficial_ownership_not_modelled",
+      "trustee_change_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "change_of_ownership"
+      },
+      {
+        "var": "not_continued_beneficial_ownership"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 107,
+    "end": 394,
+    "sha256": "6d92d0b5636cdfa0ec1a5ae0528a8289eea0bc884d3987e4dbb0f943f2055943"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

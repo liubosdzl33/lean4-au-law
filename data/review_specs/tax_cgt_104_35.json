@@ -1,0 +1,109 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-35",
+  "provision_key": "v3:68edfd93b320b4cc0ae0d3048d6961131e96e051e9a5450e971cb7d8fa042ab1",
+  "provision_sha256": "59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-35": {
+      "start": 0,
+      "end": 2154,
+      "sha256": "59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510"
+    },
+    "104-35(1)": {
+      "start": 60,
+      "end": 171,
+      "sha256": "e2d35e594f9ff15489ba1f4288c34739549a06f4384ff37edf994d4d82c4e676"
+    },
+    "104-35(2)": {
+      "start": 478,
+      "end": 566,
+      "sha256": "f8494a3ebae12602a70dea4b117336d38b4198c730a2332520a4cc52424d2292"
+    },
+    "104-35(3)": {
+      "start": 567,
+      "end": 781,
+      "sha256": "15d7c307bfa3bdc36aba756241dd9cc6507625333b64c48eef566e58067a1d05"
+    },
+    "104-35(4)": {
+      "start": 900,
+      "end": 1175,
+      "sha256": "e1b8ddcff4a7c96af0ee0654570d0f27c80c002cafe1a637e99549ed28fb8b81"
+    },
+    "104-35(5)": {
+      "start": 1176,
+      "end": 1908,
+      "sha256": "c736027544c21b6e60b7124b0842213c7e0ff535f5b7fb71bd8d9fc382adf507"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_d1_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "contractualRightInAnother",
+        "otherLegalOrEquitableRightInAnother"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contractualRightInAnother"
+          },
+          {
+            "var": "otherLegalOrEquitableRightInAnother"
+          }
+        ]
+      },
+      "review_note": "D1 concerns creating a contractual or other legal or equitable right in another entity.",
+      "passage_ids": [
+        "104-35(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_d1_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "borrowingOrCredit",
+        "otherCGTEventForYou",
+        "companyIssuesEquityOrNonEquity",
+        "trusteeIssuesUnits",
+        "companyGrantsSpecifiedOption",
+        "trusteeGrantsSpecifiedOption",
+        "farmInFarmOutExplorationRight"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "borrowingOrCredit"
+          },
+          {
+            "var": "otherCGTEventForYou"
+          },
+          {
+            "var": "companyIssuesEquityOrNonEquity"
+          },
+          {
+            "var": "trusteeIssuesUnits"
+          },
+          {
+            "var": "companyGrantsSpecifiedOption"
+          },
+          {
+            "var": "trusteeGrantsSpecifiedOption"
+          },
+          {
+            "var": "farmInFarmOutExplorationRight"
+          }
+        ]
+      },
+      "review_note": "D1 does not happen in any of the seven paragraph (5) cases. Each input includes its paragraph-specific qualifications.",
+      "passage_ids": [
+        "104-35(5)"
+      ]
+    }
+  ]
+}

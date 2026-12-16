@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:12:07.013585+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "102-10",
+  "provision_key": "v3:fc000114000b7076f0b692c161ab9029d540f5e9d50d4b6e6aadb26da1c901fe",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 102 — Assessable income includes net capital gain / Operative provisions / section 102-10 How to work out your net capital loss",
+  "extractor_version": 5,
+  "provision_sha256": "d263e80b91ca30de2a095021db7e1468b887a1780baf86afd59bf295355e6b22",
+  "focus": "2",
+  "focus_span": {
+    "start": 513,
+    "end": 604,
+    "sha256": "757868b290a5098dc6ade761f2165e9f1eaf391d2c45ae3efbda93e37982430e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Given whether an amount is a net capital loss, when is deducting that amount from assessable income prohibited?",
+  "usage": {
+    "elapsed_ms": 1494.55,
+    "prompt_sha256": "5ff1be45434acdeb8a29c0fdcc62280d02c237f167127c5722758295496b6f53",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 336,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 137,
+    "load_duration_ns": 131926178
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1494.55,
+        "prompt_sha256": "5ff1be45434acdeb8a29c0fdcc62280d02c237f167127c5722758295496b6f53",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 336,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 137,
+        "load_duration_ns": 131926178
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "deduct_net_capital_loss_prohibited",
+    "meaning": "true means the deduction of a net capital loss is prohibited for an income year",
+    "inputs": [
+      "net_capital_loss_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "net_capital_loss_exists",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the provision does not address circumstances where a net capital loss may be deductible under other sections or rules",
+      "the provision does not specify exceptions or conditions under which the prohibition may be waived"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "net_capital_loss_exists"
+    }
+  },
+  "evidence_span": {
+    "start": 513,
+    "end": 604,
+    "sha256": "757868b290a5098dc6ade761f2165e9f1eaf391d2c45ae3efbda93e37982430e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,11 @@
+{
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "c2-ending",
+      "status": "failed",
+      "failure_report": "reports/candidates/cgt_events/c2-ending-failed.json",
+      "failure_report_sha256": "5d93ca5744b52037dae8c342436ccae056aa79c2dc7d48386e43ae3e7ebe3758"
+    }
+  ]
+}

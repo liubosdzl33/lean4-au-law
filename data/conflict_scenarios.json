@@ -408,6 +408,261 @@
       },
       "expect": "disjoint",
       "interpretation": "The section 70 route after the subsection (2) exclusions cannot apply to an excluded prosecution."
+    },
+    {
+      "id": "cgt-d1-raw-a1",
+      "variables": [
+        "change",
+        "ceasesLegal",
+        "continuesBeneficial",
+        "cgtAsset",
+        "rightRequiresA1",
+        "contractRight",
+        "otherRight"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_cgt_d1_right",
+          "inputs": {
+            "contractualRightInAnother": {
+              "var": "contractRight"
+            },
+            "otherLegalOrEquitableRightInAnother": {
+              "var": "otherRight"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_cgt_d1_exclusion",
+          "inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": {
+              "and": [
+                {
+                  "var": "rightRequiresA1"
+                },
+                {
+                  "rule": {
+                    "id": "tax_cgt_a1_event",
+                    "inputs": {
+                      "cgtAsset": {
+                        "var": "cgtAsset"
+                      },
+                      "disposal": {
+                        "rule": {
+                          "id": "tax_cgt_a1_disposal",
+                          "inputs": {
+                            "ownershipChangeFromYouToAnother": {
+                              "var": "change"
+                            },
+                            "ceasesLegalOwnership": {
+                              "var": "ceasesLegal"
+                            },
+                            "continuesBeneficialOwnership": {
+                              "var": "continuesBeneficial"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A right can be created while requiring an A1 event for the creator. Only the other-event exclusion is considered here."
+    },
+    {
+      "id": "cgt-d1-after-a1",
+      "variables": [
+        "change",
+        "ceasesLegal",
+        "continuesBeneficial",
+        "cgtAsset",
+        "rightRequiresA1",
+        "contractRight",
+        "otherRight"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_cgt_d1_right",
+              "inputs": {
+                "contractualRightInAnother": {
+                  "var": "contractRight"
+                },
+                "otherLegalOrEquitableRightInAnother": {
+                  "var": "otherRight"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_cgt_d1_exclusion",
+                "inputs": {
+                  "borrowingOrCredit": false,
+                  "otherCGTEventForYou": {
+                    "and": [
+                      {
+                        "var": "rightRequiresA1"
+                      },
+                      {
+                        "rule": {
+                          "id": "tax_cgt_a1_event",
+                          "inputs": {
+                            "cgtAsset": {
+                              "var": "cgtAsset"
+                            },
+                            "disposal": {
+                              "rule": {
+                                "id": "tax_cgt_a1_disposal",
+                                "inputs": {
+                                  "ownershipChangeFromYouToAnother": {
+                                    "var": "change"
+                                  },
+                                  "ceasesLegalOwnership": {
+                                    "var": "ceasesLegal"
+                                  },
+                                  "continuesBeneficialOwnership": {
+                                    "var": "continuesBeneficial"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "companyIssuesEquityOrNonEquity": false,
+                  "trusteeIssuesUnits": false,
+                  "companyGrantsSpecifiedOption": false,
+                  "trusteeGrantsSpecifiedOption": false,
+                  "farmInFarmOutExplorationRight": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "rightRequiresA1"
+          },
+          {
+            "rule": {
+              "id": "tax_cgt_a1_event",
+              "inputs": {
+                "cgtAsset": {
+                  "var": "cgtAsset"
+                },
+                "disposal": {
+                  "rule": {
+                    "id": "tax_cgt_a1_disposal",
+                    "inputs": {
+                      "ownershipChangeFromYouToAnother": {
+                        "var": "change"
+                      },
+                      "ceasesLegalOwnership": {
+                        "var": "ceasesLegal"
+                      },
+                      "continuesBeneficialOwnership": {
+                        "var": "continuesBeneficial"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Where the right requires an A1 event that happens to the creator, section 104-35(5)(b) excludes D1. Other exclusions are held false."
+    },
+    {
+      "id": "cgt-a1-without-event",
+      "variables": [
+        "change",
+        "ceasesLegal",
+        "continuesBeneficial",
+        "cgtAsset"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_cgt_a1_event",
+          "inputs": {
+            "cgtAsset": {
+              "var": "cgtAsset"
+            },
+            "disposal": {
+              "rule": {
+                "id": "tax_cgt_a1_disposal",
+                "inputs": {
+                  "ownershipChangeFromYouToAnother": {
+                    "var": "change"
+                  },
+                  "ceasesLegalOwnership": {
+                    "var": "ceasesLegal"
+                  },
+                  "continuesBeneficialOwnership": {
+                    "var": "continuesBeneficial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_no_cgt_event_gain_loss_bar",
+          "inputs": {
+            "cgtEventHappens": {
+              "rule": {
+                "id": "tax_cgt_a1_event",
+                "inputs": {
+                  "cgtAsset": {
+                    "var": "cgtAsset"
+                  },
+                  "disposal": {
+                    "rule": {
+                      "id": "tax_cgt_a1_disposal",
+                      "inputs": {
+                        "ownershipChangeFromYouToAnother": {
+                          "var": "change"
+                        },
+                        "ceasesLegalOwnership": {
+                          "var": "ceasesLegal"
+                        },
+                        "continuesBeneficialOwnership": {
+                          "var": "continuesBeneficial"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An established A1 event cannot coexist with the no-CGT-event bar in section 100-20(1). Other conditions for a gain or loss remain open."
     }
   ]
 }

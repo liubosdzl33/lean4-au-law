@@ -1,0 +1,170 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-10",
+  "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+  "provision_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-10": {
+      "start": 0,
+      "end": 3611,
+      "sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced"
+    },
+    "104-10(1)": {
+      "start": 47,
+      "end": 106,
+      "sha256": "4af1a886db30180b79739bcfb693db0a9175c8e7ab97a1b8d7ba042064dfb3d9"
+    },
+    "104-10(2)": {
+      "start": 107,
+      "end": 394,
+      "sha256": "6d92d0b5636cdfa0ec1a5ae0528a8289eea0bc884d3987e4dbb0f943f2055943"
+    },
+    "104-10(3)": {
+      "start": 631,
+      "end": 785,
+      "sha256": "2922b859dbaa59594b2564cc1b66c95226d392860e5c3ac01da8ec5422696514"
+    },
+    "104-10(4)": {
+      "start": 1288,
+      "end": 1506,
+      "sha256": "fd2273ebe063c4c728161268a8147b3b19fb7ecdef2404855fec36f29ffa7471"
+    },
+    "104-10(5)": {
+      "start": 1507,
+      "end": 1813,
+      "sha256": "becb757bb8e6137b5ceb41fd21c420030c32822bdc249db1c756247260808e29"
+    },
+    "104-10(6)": {
+      "start": 3104,
+      "end": 3502,
+      "sha256": "f45a84bae367d20644a2f6ea260f205fa2e130d06643a2ae7d787a336f1649ef"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_a1_disposal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ownershipChangeFromYouToAnother",
+        "ceasesLegalOwnership",
+        "continuesBeneficialOwnership"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownershipChangeFromYouToAnother"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "ceasesLegalOwnership"
+                },
+                {
+                  "var": "continuesBeneficialOwnership"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A change of ownership from the person to another entity counts, except where legal ownership ceases but beneficial ownership continues.",
+      "passage_ids": [
+        "104-10(2)"
+      ]
+    },
+    {
+      "id": "tax_cgt_a1_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cgtAsset",
+        "disposal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "disposal"
+          }
+        ]
+      },
+      "review_note": "A1 happens on disposal of a CGT asset, using the subsection (2) disposal definition.",
+      "passage_ids": [
+        "104-10(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_a1_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "acquiredBeforeCutoff",
+        "leaseGrantedByYou",
+        "grantedBeforeCutoff",
+        "lastRenewalStartedBeforeCutoff"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquiredBeforeCutoff"
+          },
+          {
+            "and": [
+              {
+                "var": "leaseGrantedByYou"
+              },
+              {
+                "or": [
+                  {
+                    "var": "grantedBeforeCutoff"
+                  },
+                  {
+                    "var": "lastRenewalStartedBeforeCutoff"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A gain or loss is disregarded for an asset acquired before 20 September 1985, or the specified lease granted or last renewed or extended before that day.",
+      "passage_ids": [
+        "104-10(5)"
+      ]
+    },
+    {
+      "id": "tax_cgt_a1_compulsory_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "acquiredFromYou",
+        "acquisitionByEntity",
+        "underAustralianOrForeignLawPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiredFromYou"
+          },
+          {
+            "var": "acquisitionByEntity"
+          },
+          {
+            "var": "underAustralianOrForeignLawPower"
+          }
+        ]
+      },
+      "review_note": "The special timing rule applies to an asset compulsorily acquired from the person by an entity under the specified law.",
+      "passage_ids": [
+        "104-10(6)"
+      ]
+    }
+  ]
+}

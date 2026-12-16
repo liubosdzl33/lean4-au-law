@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:10:35.081183+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-25",
+  "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ C — End of a CGT asset / section 104-25 Cancellation, surrender and similar endings: CGT event C2",
+  "extractor_version": 5,
+  "provision_sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 3089,
+    "sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does CGT event C2 happen on ending ownership of an intangible CGT asset? Include each alternative ending.",
+  "usage": {
+    "elapsed_ms": 3019.31,
+    "prompt_sha256": "b4e8c03ff6198a51dd9e48fb8f07536cd5d08f7365ffa35e6fb6550fdf3e0136",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1293,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 250,
+    "load_duration_ns": 131341488
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3019.31,
+        "prompt_sha256": "b4e8c03ff6198a51dd9e48fb8f07536cd5d08f7365ffa35e6fb6550fdf3e0136",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1293,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 250,
+        "load_duration_ns": 131341488
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cg_t_event_c2_happens",
+    "meaning": "true means the ending of ownership of an intangible CGT asset triggers CGT event C2",
+    "inputs": [
+      "ownership_ends",
+      "asset_is_intangible",
+      "asset_is_cg_t_asset"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "ownership_ends",
+          "value": true
+        },
+        {
+          "input": "asset_is_intangible",
+          "value": true
+        },
+        {
+          "input": "asset_is_cg_t_asset",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "exclusions_for_lease_granted_before_1985",
+      "exclusions_for_lease_renewed_before_1985",
+      "exclusions_for_shares_acquired_via_exercise_of_rights",
+      "exclusions_for_shares_acquired_via_conversion_of_interest",
+      "exclusions_for_options_exercised",
+      "exclusions_for_capital_loss_forgiveness",
+      "exclusions_for_liquidation_of_subsidiary",
+      "exclusions_for_demergers_and_roll_over"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "ownership_ends"
+      },
+      {
+        "var": "asset_is_intangible"
+      },
+      {
+        "var": "asset_is_cg_t_asset"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 67,
+    "end": 157,
+    "sha256": "8aef517fdb47efe2b5993ac570937888bfe0510320aa7243f0d7759626bfd7d4"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

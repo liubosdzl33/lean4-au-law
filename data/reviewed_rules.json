@@ -84068,6 +84068,446 @@
       "excerpt_sha256": "a3de1c4bfab46498c570d187b99ef84e23ae50a081c432213dc2cef691d233eb",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 71 Exception: electronic communications"
+    },
+    {
+      "id": "tax_no_cgt_event_gain_loss_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A capital gain or loss requires a CGT event. The event alone does not establish an amount.",
+      "boolean_inputs": [
+        "cgtEventHappens"
+      ],
+      "formula": {
+        "not": {
+          "var": "cgtEventHappens"
+        }
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "100-20",
+      "provision_key": "v3:dcbe5a4e9ac904cbdd69fb17908163ab6054bd7c9753c0714beb220868754cbf",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5a702350bae9af8b2c7e728876ab166c527122a2ba7a6651db6873765ed7d87",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 100 — A Guide to capital gains and losses / Step 1 — Have you made a capital gain or a capital loss? / section 100-20 What events attract CGT? / subsection (1)"
+    },
+    {
+      "id": "tax_net_capital_loss_deduction_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A net capital loss for any income year cannot be deducted from assessable income.",
+      "boolean_inputs": [
+        "netCapitalLoss"
+      ],
+      "formula": {
+        "var": "netCapitalLoss"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "102-10",
+      "provision_key": "v3:fc000114000b7076f0b692c161ab9029d540f5e9d50d4b6e6aadb26da1c901fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "d263e80b91ca30de2a095021db7e1468b887a1780baf86afd59bf295355e6b22",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 102 — Assessable income includes net capital gain / Operative provisions / section 102-10 How to work out your net capital loss / subsection (2)"
+    },
+    {
+      "id": "tax_cgt_a1_disposal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A change of ownership from the person to another entity counts, except where legal ownership ceases but beneficial ownership continues.",
+      "boolean_inputs": [
+        "ownershipChangeFromYouToAnother",
+        "ceasesLegalOwnership",
+        "continuesBeneficialOwnership"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ownershipChangeFromYouToAnother"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "ceasesLegalOwnership"
+                },
+                {
+                  "var": "continuesBeneficialOwnership"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-10",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "extractor_version": 5,
+      "excerpt_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1 / subsection (2)"
+    },
+    {
+      "id": "tax_cgt_a1_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A1 happens on disposal of a CGT asset, using the subsection (2) disposal definition.",
+      "boolean_inputs": [
+        "cgtAsset",
+        "disposal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "disposal"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-10",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "extractor_version": 5,
+      "excerpt_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_a1_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A gain or loss is disregarded for an asset acquired before 20 September 1985, or the specified lease granted or last renewed or extended before that day.",
+      "boolean_inputs": [
+        "acquiredBeforeCutoff",
+        "leaseGrantedByYou",
+        "grantedBeforeCutoff",
+        "lastRenewalStartedBeforeCutoff"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquiredBeforeCutoff"
+          },
+          {
+            "and": [
+              {
+                "var": "leaseGrantedByYou"
+              },
+              {
+                "or": [
+                  {
+                    "var": "grantedBeforeCutoff"
+                  },
+                  {
+                    "var": "lastRenewalStartedBeforeCutoff"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-10",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "extractor_version": 5,
+      "excerpt_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1 / subsection (5)"
+    },
+    {
+      "id": "tax_cgt_a1_compulsory_timing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The special timing rule applies to an asset compulsorily acquired from the person by an entity under the specified law.",
+      "boolean_inputs": [
+        "acquiredFromYou",
+        "acquisitionByEntity",
+        "underAustralianOrForeignLawPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquiredFromYou"
+          },
+          {
+            "var": "acquisitionByEntity"
+          },
+          {
+            "var": "underAustralianOrForeignLawPower"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-10",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "extractor_version": 5,
+      "excerpt_sha256": "0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1 / subsection (6)"
+    },
+    {
+      "id": "tax_cgt_c2_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "C2 requires ownership of an intangible CGT asset to end by one of the listed means. The last two routes require an option or convertible interest respectively.",
+      "boolean_inputs": [
+        "intangibleCGTAsset",
+        "ownershipEnds",
+        "redeemedOrCancelled",
+        "releasedDischargedOrSatisfied",
+        "expired",
+        "abandonedSurrenderedOrForfeited",
+        "optionExercised",
+        "convertibleInterestConverted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "intangibleCGTAsset"
+          },
+          {
+            "var": "ownershipEnds"
+          },
+          {
+            "or": [
+              {
+                "var": "redeemedOrCancelled"
+              },
+              {
+                "var": "releasedDischargedOrSatisfied"
+              },
+              {
+                "var": "expired"
+              },
+              {
+                "var": "abandonedSurrenderedOrForfeited"
+              },
+              {
+                "var": "optionExercised"
+              },
+              {
+                "var": "convertibleInterestConverted"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-25",
+      "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+      "extractor_version": 5,
+      "excerpt_sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ C — End of a CGT asset / section 104-25 Cancellation, surrender and similar endings: CGT event C2 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_c2_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed pre-20 September 1985 acquisition or lease-grant or last-renewal conditions disregard the gain or loss.",
+      "boolean_inputs": [
+        "acquiredBeforeCutoff",
+        "leaseGrantedByYou",
+        "grantedBeforeCutoff",
+        "lastRenewalStartedBeforeCutoff"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquiredBeforeCutoff"
+          },
+          {
+            "and": [
+              {
+                "var": "leaseGrantedByYou"
+              },
+              {
+                "or": [
+                  {
+                    "var": "grantedBeforeCutoff"
+                  },
+                  {
+                    "var": "lastRenewalStartedBeforeCutoff"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-25",
+      "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+      "extractor_version": 5,
+      "excerpt_sha256": "c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ C — End of a CGT asset / section 104-25 Cancellation, surrender and similar endings: CGT event C2 / subsection (5)"
+    },
+    {
+      "id": "tax_cgt_d1_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "D1 concerns creating a contractual or other legal or equitable right in another entity.",
+      "boolean_inputs": [
+        "contractualRightInAnother",
+        "otherLegalOrEquitableRightInAnother"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contractualRightInAnother"
+          },
+          {
+            "var": "otherLegalOrEquitableRightInAnother"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-35",
+      "provision_key": "v3:68edfd93b320b4cc0ae0d3048d6961131e96e051e9a5450e971cb7d8fa042ab1",
+      "extractor_version": 5,
+      "excerpt_sha256": "59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-35 Creating contractual or other rights: CGT event D1 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_d1_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "D1 does not happen in any of the seven paragraph (5) cases. Each input includes its paragraph-specific qualifications.",
+      "boolean_inputs": [
+        "borrowingOrCredit",
+        "otherCGTEventForYou",
+        "companyIssuesEquityOrNonEquity",
+        "trusteeIssuesUnits",
+        "companyGrantsSpecifiedOption",
+        "trusteeGrantsSpecifiedOption",
+        "farmInFarmOutExplorationRight"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "borrowingOrCredit"
+          },
+          {
+            "var": "otherCGTEventForYou"
+          },
+          {
+            "var": "companyIssuesEquityOrNonEquity"
+          },
+          {
+            "var": "trusteeIssuesUnits"
+          },
+          {
+            "var": "companyGrantsSpecifiedOption"
+          },
+          {
+            "var": "trusteeGrantsSpecifiedOption"
+          },
+          {
+            "var": "farmInFarmOutExplorationRight"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-35",
+      "provision_key": "v3:68edfd93b320b4cc0ae0d3048d6961131e96e051e9a5450e971cb7d8fa042ab1",
+      "extractor_version": 5,
+      "excerpt_sha256": "59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-35 Creating contractual or other rights: CGT event D1 / subsection (5)"
+    },
+    {
+      "id": "tax_cgt_e1_creation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "E1 concerns creating a trust over a CGT asset by declaration or settlement.",
+      "boolean_inputs": [
+        "cgtAsset",
+        "trustCreatedByDeclarationOrSettlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "trustCreatedByDeclarationOrSettlement"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-55",
+      "provision_key": "v3:5e0401ca358421252e1352b84b129415ba5f06bde86eb2e30766719a06a3df79",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (1)"
+    },
+    {
+      "id": "tax_cgt_e1_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "E1 does not happen for a sole beneficiary absolutely entitled against the trustee, disregarding legal disability, where the trust is not a unit trust.",
+      "boolean_inputs": [
+        "soleBeneficiary",
+        "absolutelyEntitled",
+        "notUnitTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "soleBeneficiary"
+          },
+          {
+            "var": "absolutelyEntitled"
+          },
+          {
+            "var": "notUnitTrust"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-55",
+      "provision_key": "v3:5e0401ca358421252e1352b84b129415ba5f06bde86eb2e30766719a06a3df79",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (5)"
+    },
+    {
+      "id": "tax_cgt_e1_market_value",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the trustee, absent a beneficiary absolutely entitled against the trustee, the first element of both bases is market value at creation.",
+      "boolean_inputs": [
+        "isTrustee",
+        "noBeneficiaryAbsolutelyEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isTrustee"
+          },
+          {
+            "var": "noBeneficiaryAbsolutelyEntitled"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-55",
+      "provision_key": "v3:5e0401ca358421252e1352b84b129415ba5f06bde86eb2e30766719a06a3df79",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (4)"
+    },
+    {
+      "id": "tax_cgt_e1_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A gain or loss is disregarded if the asset was acquired before 20 September 1985.",
+      "boolean_inputs": [
+        "acquiredBeforeCutoff"
+      ],
+      "formula": {
+        "var": "acquiredBeforeCutoff"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-55",
+      "provision_key": "v3:5e0401ca358421252e1352b84b129415ba5f06bde86eb2e30766719a06a3df79",
+      "extractor_version": 5,
+      "excerpt_sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (6)"
     }
   ]
 }

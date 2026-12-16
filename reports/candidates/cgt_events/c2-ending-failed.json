@@ -1,0 +1,47 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "income-tax-assessment-act-1997",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+  "focus": "1",
+  "focus_sha256": "b8088943436a485d94de8dddf364c836fe9e5b16eb2bac9a5a1685b3bcfbfed9",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2757.41,
+        "prompt_sha256": "fcc8385a43a8c63afda112f7c4295d29459dda0b9223e94c6ba2d17b95c58148",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 442,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 253,
+        "load_duration_ns": 128171659
+      },
+      "validation_error": "input does not affect the predicate: asset_is_option"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2845.77,
+        "prompt_sha256": "ebd122309cca30a9145ba78a8067e7a03ba889016221c4d928177f9804b3716b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 675,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 244,
+        "load_duration_ns": 130633962
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2935.01,
+        "prompt_sha256": "f14438014b8f1526c8773144e7c3a425d1ced7b75af3d50e56302d8b2b29e2de",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 698,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 244,
+        "load_duration_ns": 129766109
+      },
+      "validation_error": "input does not affect the predicate: asset_is_option"
+    }
+  ]
+}

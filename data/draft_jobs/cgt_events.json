@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "name": "a1-disposal",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "focus": "2",
+      "task": "When does a change of ownership amount to disposal of a CGT asset, accounting for continued beneficial ownership?"
+    },
+    {
+      "name": "c2-ending-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+      "focus": "",
+      "task": "When does CGT event C2 happen on ending ownership of an intangible CGT asset? Include each alternative ending."
+    },
+    {
+      "name": "cgt-event-required",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:dcbe5a4e9ac904cbdd69fb17908163ab6054bd7c9753c0714beb220868754cbf",
+      "focus": "1",
+      "task": "What necessary condition does section 100-20(1) impose on making a capital gain or loss?"
+    },
+    {
+      "name": "cgt-no-event-bar",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:dcbe5a4e9ac904cbdd69fb17908163ab6054bd7c9753c0714beb220868754cbf",
+      "focus": "1",
+      "task": "When is making a capital gain or loss barred because no CGT event happens? Model the bar, not the event."
+    },
+    {
+      "name": "d1-exclusions",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:68edfd93b320b4cc0ae0d3048d6961131e96e051e9a5450e971cb7d8fa042ab1",
+      "focus": "",
+      "task": "When does subsection 104-35(5) prevent CGT event D1 from happening? Include all listed exceptions."
+    },
+    {
+      "name": "e1-exclusion",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:5e0401ca358421252e1352b84b129415ba5f06bde86eb2e30766719a06a3df79",
+      "focus": "5",
+      "task": "When does section 104-55(5) prevent CGT event E1 from happening?"
+    },
+    {
+      "name": "net-loss-bar-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:fc000114000b7076f0b692c161ab9029d540f5e9d50d4b6e6aadb26da1c901fe",
+      "focus": "2",
+      "task": "Given whether an amount is a net capital loss, when is deducting that amount from assessable income prohibited?"
+    },
+    {
+      "name": "net-loss-bar",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:fc000114000b7076f0b692c161ab9029d540f5e9d50d4b6e6aadb26da1c901fe",
+      "focus": "2",
+      "task": "When is deduction of a net capital loss from assessable income prohibited?"
+    }
+  ]
+}

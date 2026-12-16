@@ -1,0 +1,153 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:10:51.258695+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-35",
+  "provision_key": "v3:68edfd93b320b4cc0ae0d3048d6961131e96e051e9a5450e971cb7d8fa042ab1",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-35 Creating contractual or other rights: CGT event D1",
+  "extractor_version": 5,
+  "provision_sha256": "59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 2154,
+    "sha256": "59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 104-35(5) prevent CGT event D1 from happening? Include all listed exceptions.",
+  "usage": {
+    "elapsed_ms": 3627.77,
+    "prompt_sha256": "cc074010116e158235f87196aedf92ce7ff2b14f82d0350666dabc773c8f2ae2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 907,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 313,
+    "load_duration_ns": 128780927
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3627.77,
+        "prompt_sha256": "cc074010116e158235f87196aedf92ce7ff2b14f82d0350666dabc773c8f2ae2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 907,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 313,
+        "load_duration_ns": 128780927
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_cgt_event_d1_prevented",
+    "meaning": "true means CGT event D1 is prevented by subsection 104-35(5) exceptions",
+    "inputs": [
+      "borrowing_money",
+      "another_cgt_event",
+      "company_issuing_equity",
+      "unit_trust_issuing_units",
+      "company_granting_option",
+      "unit_trust_granting_option",
+      "farm_in_farm_out_right"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "borrowing_money",
+          "value": true
+        },
+        {
+          "input": "another_cgt_event",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "company_issuing_equity",
+          "value": true
+        },
+        {
+          "input": "unit_trust_issuing_units",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "company_granting_option",
+          "value": true
+        },
+        {
+          "input": "unit_trust_granting_option",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "farm_in_farm_out_right",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L10",
+    "limitations": [
+      "the creation of the right must be explicitly stated in the source",
+      "the exceptions are not exhaustive and may depend on other provisions",
+      "the interpretation of 'another CGT event' may vary based on context"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "borrowing_money"
+          },
+          {
+            "var": "another_cgt_event"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "company_issuing_equity"
+          },
+          {
+            "var": "unit_trust_issuing_units"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "company_granting_option"
+          },
+          {
+            "var": "unit_trust_granting_option"
+          }
+        ]
+      },
+      {
+        "var": "farm_in_farm_out_right"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1176,
+    "end": 1212,
+    "sha256": "fc896d8ff2a0a7f9fbb9e6b91d99ff7cdd87fabbe7f24b80151f128a1ca32021"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 101,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

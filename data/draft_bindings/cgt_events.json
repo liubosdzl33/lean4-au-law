@@ -1,0 +1,239 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/cgt_events/a1-disposal.json",
+      "reviewed_rule": "tax_cgt_a1_disposal",
+      "variables": [
+        "change",
+        "ceasesLegal",
+        "continuesBeneficial"
+      ],
+      "candidate_bindings": {
+        "change_of_ownership": {
+          "var": "change"
+        },
+        "not_continued_beneficial_ownership": {
+          "not": {
+            "var": "continuesBeneficial"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "ownershipChangeFromYouToAnother": {
+          "var": "change"
+        },
+        "ceasesLegalOwnership": {
+          "var": "ceasesLegal"
+        },
+        "continuesBeneficialOwnership": {
+          "var": "continuesBeneficial"
+        }
+      },
+      "assumptions": "Change is from the taxpayer to another entity. The draft treats continued beneficial ownership as an unconditional exclusion; the source specifies cessation of legal ownership with continuing beneficial ownership."
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/c2-ending-retry.json",
+      "reviewed_rule": "tax_cgt_c2_event",
+      "variables": [
+        "ends",
+        "intangible",
+        "cgt",
+        "redeemed",
+        "released",
+        "expired",
+        "abandoned",
+        "option",
+        "converted"
+      ],
+      "candidate_bindings": {
+        "ownership_ends": {
+          "var": "ends"
+        },
+        "asset_is_intangible": {
+          "var": "intangible"
+        },
+        "asset_is_cg_t_asset": {
+          "var": "cgt"
+        }
+      },
+      "reviewed_bindings": {
+        "intangibleCGTAsset": {
+          "and": [
+            {
+              "var": "intangible"
+            },
+            {
+              "var": "cgt"
+            }
+          ]
+        },
+        "ownershipEnds": {
+          "var": "ends"
+        },
+        "redeemedOrCancelled": {
+          "var": "redeemed"
+        },
+        "releasedDischargedOrSatisfied": {
+          "var": "released"
+        },
+        "expired": {
+          "var": "expired"
+        },
+        "abandonedSurrenderedOrForfeited": {
+          "var": "abandoned"
+        },
+        "optionExercised": {
+          "var": "option"
+        },
+        "convertibleInterestConverted": {
+          "var": "converted"
+        }
+      },
+      "assumptions": "Each ending flag includes its statutory qualifications. The draft does not separately require a listed means of ending."
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/d1-exclusions.json",
+      "reviewed_rule": "tax_cgt_d1_exclusion",
+      "variables": [
+        "borrowing",
+        "credit",
+        "otherEvent",
+        "companyEquity",
+        "companyNonEquity",
+        "units",
+        "companyOption",
+        "trustOption",
+        "farm"
+      ],
+      "candidate_bindings": {
+        "borrowing_money": {
+          "var": "borrowing"
+        },
+        "another_cgt_event": {
+          "var": "otherEvent"
+        },
+        "company_issuing_equity": {
+          "var": "companyEquity"
+        },
+        "unit_trust_issuing_units": {
+          "var": "units"
+        },
+        "company_granting_option": {
+          "var": "companyOption"
+        },
+        "unit_trust_granting_option": {
+          "var": "trustOption"
+        },
+        "farm_in_farm_out_right": {
+          "var": "farm"
+        }
+      },
+      "reviewed_bindings": {
+        "borrowingOrCredit": {
+          "or": [
+            {
+              "var": "borrowing"
+            },
+            {
+              "var": "credit"
+            }
+          ]
+        },
+        "otherCGTEventForYou": {
+          "var": "otherEvent"
+        },
+        "companyIssuesEquityOrNonEquity": {
+          "or": [
+            {
+              "var": "companyEquity"
+            },
+            {
+              "var": "companyNonEquity"
+            }
+          ]
+        },
+        "trusteeIssuesUnits": {
+          "var": "units"
+        },
+        "companyGrantsSpecifiedOption": {
+          "var": "companyOption"
+        },
+        "trusteeGrantsSpecifiedOption": {
+          "var": "trustOption"
+        },
+        "farmInFarmOutExplorationRight": {
+          "var": "farm"
+        }
+      },
+      "assumptions": "Each flag other than borrowing/credit and equity/non-equity includes the full paragraph-specific qualifications. The candidate groups alternatives into conjunctions."
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/e1-exclusion.json",
+      "reviewed_rule": "tax_cgt_e1_exclusion",
+      "variables": [
+        "sole",
+        "absolute",
+        "nonUnit"
+      ],
+      "candidate_bindings": {
+        "sole_beneficiary": {
+          "var": "sole"
+        },
+        "absolutely_entitled": {
+          "var": "absolute"
+        },
+        "not_unit_trust": {
+          "var": "nonUnit"
+        }
+      },
+      "reviewed_bindings": {
+        "soleBeneficiary": {
+          "var": "sole"
+        },
+        "absolutelyEntitled": {
+          "var": "absolute"
+        },
+        "notUnitTrust": {
+          "var": "nonUnit"
+        }
+      },
+      "assumptions": "Absolute entitlement is against the trustee, disregarding legal disability."
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/net-loss-bar-retry.json",
+      "reviewed_rule": "tax_net_capital_loss_deduction_bar",
+      "variables": [
+        "netLoss"
+      ],
+      "candidate_bindings": {
+        "net_capital_loss_exists": {
+          "var": "netLoss"
+        }
+      },
+      "reviewed_bindings": {
+        "netCapitalLoss": {
+          "var": "netLoss"
+        }
+      },
+      "assumptions": "The proposed deduction is from assessable income of the identified net capital loss."
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/cgt-no-event-bar.json",
+      "reviewed_rule": "tax_no_cgt_event_gain_loss_bar",
+      "variables": [
+        "event"
+      ],
+      "candidate_bindings": {
+        "cg_event_happens": {
+          "var": "event"
+        }
+      },
+      "reviewed_bindings": {
+        "cgtEventHappens": {
+          "var": "event"
+        }
+      },
+      "assumptions": "The question is whether the absence of a CGT event bars making a capital gain or loss, not whether an event is sufficient."
+    }
+  ]
+}

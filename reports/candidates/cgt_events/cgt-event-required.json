@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T13:09:44.781661+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "100-20",
+  "provision_key": "v3:dcbe5a4e9ac904cbdd69fb17908163ab6054bd7c9753c0714beb220868754cbf",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 100 — A Guide to capital gains and losses / Step 1 — Have you made a capital gain or a capital loss? / section 100-20 What events attract CGT?",
+  "extractor_version": 5,
+  "provision_sha256": "f5a702350bae9af8b2c7e728876ab166c527122a2ba7a6651db6873765ed7d87",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 103,
+    "sha256": "3c257b470276c8c3740b4d3b906cc62a9ee50fb88c98d492c1ba8522f04f2360"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What necessary condition does section 100-20(1) impose on making a capital gain or loss?",
+  "usage": {
+    "elapsed_ms": 1140.43,
+    "prompt_sha256": "d7f3da4ed6b2b90d0ab6a45d330101bed2bfc99fc2014963756d530d3dd8ec68",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 345,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 87,
+    "load_duration_ns": 141523886
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1140.43,
+        "prompt_sha256": "d7f3da4ed6b2b90d0ab6a45d330101bed2bfc99fc2014963756d530d3dd8ec68",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 87,
+        "load_duration_ns": 141523886
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_make_capital_gain_or_loss",
+    "meaning": "true means a CGT event happens",
+    "inputs": [
+      "cg_event_happens"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "cg_event_happens",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the definition of CGT event is not modeled",
+      "other conditions not specified in this subsection"
+    ]
+  },
+  "formula": {
+    "var": "cg_event_happens"
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 102,
+    "sha256": "10d379086f0d3ccb191dbe8da503e6bc0bc12d7aa45d360666935ae2471380ab"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

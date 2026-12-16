@@ -1,11 +1,23 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the business records review
+**Prepared:** 17 December 2026, after the capital gains review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate six
+## Capital gains events
+
+The [CGT model](../docs/CAPITAL_GAINS_EVENTS.md) checks A1, C2, D1 and E1
+with selected exceptions and timing rules. A D1 right that requires an A1
+event for the creator is excluded from the selected D1 route. The no-event
+bar cannot coexist with an established A1 event.
+
+The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
+0/8, 2/2 and 0/2 differences under the recorded bindings. The net-loss
+draft reversed the prohibition. These differences concern model proposals
+and do not establish a statutory contradiction.
+
+The [automated interaction checks](rule_conflict_checks.json) enumerate nine
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

@@ -1,0 +1,835 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/cgt_events/a1-disposal.json",
+      "candidate_sha256": "767176046cad87a9f259647b96ad1ad55d68a4e5ea6029599e16f64664a5ec1f",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:b094efa76e88b58862ddc82ab048222a1b3102baeb6710e4c5443fceb86ee434",
+      "reviewed_rule": "tax_cgt_a1_disposal",
+      "reviewed_formula_sha256": "3e84198dfece47c1a1a7cec5253352bf66317cd59135158d835116342d5da696",
+      "assumptions": "Change is from the taxpayer to another entity. The draft treats continued beneficial ownership as an unconditional exclusion; the source specifies cessation of legal ownership with continuing beneficial ownership.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "change": true,
+            "ceasesLegal": false,
+            "continuesBeneficial": true
+          },
+          "candidate_inputs": {
+            "change_of_ownership": true,
+            "not_continued_beneficial_ownership": false
+          },
+          "reviewed_inputs": {
+            "ownershipChangeFromYouToAnother": true,
+            "ceasesLegalOwnership": false,
+            "continuesBeneficialOwnership": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/c2-ending-retry.json",
+      "candidate_sha256": "a53d58183278f9e7bcca6f1adfdb8ee46f15404cf06f54d70bf4768935d7f302",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:accee17f3976f5891e6342e7057ddab262e2efb4b7301586896ea705b4f47099",
+      "reviewed_rule": "tax_cgt_c2_event",
+      "reviewed_formula_sha256": "bce7bf9c1c586ca33508847f0f31f96c122acd454d7b2ce77641d215494afe8d",
+      "assumptions": "Each ending flag includes its statutory qualifications. The draft does not separately require a listed means of ending.",
+      "assignments": 512,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "ends": true,
+            "intangible": true,
+            "cgt": true,
+            "redeemed": false,
+            "released": false,
+            "expired": false,
+            "abandoned": false,
+            "option": false,
+            "converted": false
+          },
+          "candidate_inputs": {
+            "ownership_ends": true,
+            "asset_is_intangible": true,
+            "asset_is_cg_t_asset": true
+          },
+          "reviewed_inputs": {
+            "intangibleCGTAsset": true,
+            "ownershipEnds": true,
+            "redeemedOrCancelled": false,
+            "releasedDischargedOrSatisfied": false,
+            "expired": false,
+            "abandonedSurrenderedOrForfeited": false,
+            "optionExercised": false,
+            "convertibleInterestConverted": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/d1-exclusions.json",
+      "candidate_sha256": "3d57abaa618e108b57cac82f58fb2f306eb8594988c8f4880dfdeb3cb00582f1",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:68edfd93b320b4cc0ae0d3048d6961131e96e051e9a5450e971cb7d8fa042ab1",
+      "reviewed_rule": "tax_cgt_d1_exclusion",
+      "reviewed_formula_sha256": "d17e1279862bced5aa35a9abaa1692b44ada750cd8fec19fb7f55ab4649e42ab",
+      "assumptions": "Each flag other than borrowing/credit and equity/non-equity includes the full paragraph-specific qualifications. The candidate groups alternatives into conjunctions.",
+      "assignments": 512,
+      "differences": 107,
+      "counterexamples": [
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": false,
+            "units": false,
+            "companyOption": false,
+            "trustOption": true,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": true,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": true,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": false,
+            "units": false,
+            "companyOption": true,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": true,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": true,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": false,
+            "units": true,
+            "companyOption": false,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": true,
+            "company_granting_option": false,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": true,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": false,
+            "units": true,
+            "companyOption": false,
+            "trustOption": true,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": true,
+            "company_granting_option": false,
+            "unit_trust_granting_option": true,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": true,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": true,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": false,
+            "units": true,
+            "companyOption": true,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": true,
+            "company_granting_option": true,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": true,
+            "companyGrantsSpecifiedOption": true,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": true,
+            "units": false,
+            "companyOption": false,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": true,
+            "units": false,
+            "companyOption": false,
+            "trustOption": true,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": true,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": true,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": true,
+            "units": false,
+            "companyOption": true,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": true,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": true,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": true,
+            "units": true,
+            "companyOption": false,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": true,
+            "company_granting_option": false,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": true,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": true,
+            "units": true,
+            "companyOption": false,
+            "trustOption": true,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": true,
+            "company_granting_option": false,
+            "unit_trust_granting_option": true,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": true,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": true,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": false,
+            "companyNonEquity": true,
+            "units": true,
+            "companyOption": true,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": true,
+            "company_granting_option": true,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": true,
+            "companyGrantsSpecifiedOption": true,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": true,
+            "companyNonEquity": false,
+            "units": false,
+            "companyOption": false,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": true,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": true,
+            "companyNonEquity": false,
+            "units": false,
+            "companyOption": false,
+            "trustOption": true,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": true,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": true,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": true,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": true,
+            "companyNonEquity": false,
+            "units": false,
+            "companyOption": true,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": true,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": true,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": true,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": true,
+            "companyNonEquity": true,
+            "units": false,
+            "companyOption": false,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": true,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": true,
+            "companyNonEquity": true,
+            "units": false,
+            "companyOption": false,
+            "trustOption": true,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": true,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": true,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": true,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": false,
+            "companyEquity": true,
+            "companyNonEquity": true,
+            "units": false,
+            "companyOption": true,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": false,
+            "company_issuing_equity": true,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": true,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": false,
+            "companyIssuesEquityOrNonEquity": true,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": true,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": true,
+            "companyEquity": false,
+            "companyNonEquity": false,
+            "units": false,
+            "companyOption": false,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": true,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": true,
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": true,
+            "companyEquity": false,
+            "companyNonEquity": false,
+            "units": false,
+            "companyOption": false,
+            "trustOption": true,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": true,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": false,
+            "unit_trust_granting_option": true,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": true,
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": false,
+            "trusteeGrantsSpecifiedOption": true,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "borrowing": false,
+            "credit": false,
+            "otherEvent": true,
+            "companyEquity": false,
+            "companyNonEquity": false,
+            "units": false,
+            "companyOption": true,
+            "trustOption": false,
+            "farm": false
+          },
+          "candidate_inputs": {
+            "borrowing_money": false,
+            "another_cgt_event": true,
+            "company_issuing_equity": false,
+            "unit_trust_issuing_units": false,
+            "company_granting_option": true,
+            "unit_trust_granting_option": false,
+            "farm_in_farm_out_right": false
+          },
+          "reviewed_inputs": {
+            "borrowingOrCredit": false,
+            "otherCGTEventForYou": true,
+            "companyIssuesEquityOrNonEquity": false,
+            "trusteeIssuesUnits": false,
+            "companyGrantsSpecifiedOption": true,
+            "trusteeGrantsSpecifiedOption": false,
+            "farmInFarmOutExplorationRight": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/e1-exclusion.json",
+      "candidate_sha256": "0593c425a742e590905a97ee678efd45a41ebc39970efd3b58a44e87718863bb",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5e0401ca358421252e1352b84b129415ba5f06bde86eb2e30766719a06a3df79",
+      "reviewed_rule": "tax_cgt_e1_exclusion",
+      "reviewed_formula_sha256": "1abab65ee488a6d4ffd31a4c04e5ac093ddb045813dba54a6819ae1c2aeedc0c",
+      "assumptions": "Absolute entitlement is against the trustee, disregarding legal disability.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/net-loss-bar-retry.json",
+      "candidate_sha256": "add061ba48d191921f7b7fab2c48aeb3d8a0d2026c7a7281aead516d0ca3e3c2",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:fc000114000b7076f0b692c161ab9029d540f5e9d50d4b6e6aadb26da1c901fe",
+      "reviewed_rule": "tax_net_capital_loss_deduction_bar",
+      "reviewed_formula_sha256": "6f5498dfde9939177a4cbc3796f0f0f35d79e4b6809b657644cec01cc0f06ed0",
+      "assumptions": "The proposed deduction is from assessable income of the identified net capital loss.",
+      "assignments": 2,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "netLoss": false
+          },
+          "candidate_inputs": {
+            "net_capital_loss_exists": false
+          },
+          "reviewed_inputs": {
+            "netCapitalLoss": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "netLoss": true
+          },
+          "candidate_inputs": {
+            "net_capital_loss_exists": true
+          },
+          "reviewed_inputs": {
+            "netCapitalLoss": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/cgt_events/cgt-no-event-bar.json",
+      "candidate_sha256": "fee302bfccf746eb7593a8c1954f7837902a9f25a9795299b03bc172a591d6cb",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:dcbe5a4e9ac904cbdd69fb17908163ab6054bd7c9753c0714beb220868754cbf",
+      "reviewed_rule": "tax_no_cgt_event_gain_loss_bar",
+      "reviewed_formula_sha256": "09fd2c66b83e3d67693a9ac7fbd0b5a7482193e45e7a0c18e558d1fdb27e18fe",
+      "assumptions": "The question is whether the absence of a CGT event bars making a capital gain or loss, not whether an event is sufficient.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "a0c7b2a635bc5f735118f4312ccdf134fb2de0b108a07130c3486d8569f7cf57"
+}

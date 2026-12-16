@@ -1,0 +1,43 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "102-10",
+  "provision_key": "v3:fc000114000b7076f0b692c161ab9029d540f5e9d50d4b6e6aadb26da1c901fe",
+  "provision_sha256": "d263e80b91ca30de2a095021db7e1468b887a1780baf86afd59bf295355e6b22",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "102-10": {
+      "start": 0,
+      "end": 604,
+      "sha256": "d263e80b91ca30de2a095021db7e1468b887a1780baf86afd59bf295355e6b22"
+    },
+    "102-10(1)": {
+      "start": 47,
+      "end": 435,
+      "sha256": "7d12667429461a58f2e92c82d6edf17488b4cc3b7a32400ae48bfad3cf10bf37"
+    },
+    "102-10(2)": {
+      "start": 513,
+      "end": 604,
+      "sha256": "757868b290a5098dc6ade761f2165e9f1eaf391d2c45ae3efbda93e37982430e"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_net_capital_loss_deduction_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "netCapitalLoss"
+      ],
+      "formula": {
+        "var": "netCapitalLoss"
+      },
+      "review_note": "A net capital loss for any income year cannot be deducted from assessable income.",
+      "passage_ids": [
+        "102-10(2)"
+      ]
+    }
+  ]
+}

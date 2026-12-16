@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5f293d8954718bbd9db198e1784d81c888efad04b0bb263d982074a436c157e1",
+  "scenarios_sha256": "1f5be4c66a8e8b38e0bf7adc5ae647c6b4e6806ed8a529dcaf711e55082808bb",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -308,6 +308,157 @@
           "source_key": "evidence-act-1995",
           "provision": "70",
           "sha256": "3ee51e02b182c468452b910989e5f06dd8aec0b84ce10bae6506584652f438d2"
+        }
+      ]
+    },
+    {
+      "id": "cgt-d1-raw-a1",
+      "interpretation": "A right can be created while requiring an A1 event for the creator. Only the other-event exclusion is considered here.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 96,
+      "barred": 12,
+      "overlap": 9,
+      "witnesses": [
+        {
+          "change": true,
+          "ceasesLegal": false,
+          "continuesBeneficial": false,
+          "cgtAsset": true,
+          "rightRequiresA1": true,
+          "contractRight": false,
+          "otherRight": true
+        },
+        {
+          "change": true,
+          "ceasesLegal": false,
+          "continuesBeneficial": false,
+          "cgtAsset": true,
+          "rightRequiresA1": true,
+          "contractRight": true,
+          "otherRight": false
+        },
+        {
+          "change": true,
+          "ceasesLegal": false,
+          "continuesBeneficial": false,
+          "cgtAsset": true,
+          "rightRequiresA1": true,
+          "contractRight": true,
+          "otherRight": true
+        },
+        {
+          "change": true,
+          "ceasesLegal": false,
+          "continuesBeneficial": true,
+          "cgtAsset": true,
+          "rightRequiresA1": true,
+          "contractRight": false,
+          "otherRight": true
+        },
+        {
+          "change": true,
+          "ceasesLegal": false,
+          "continuesBeneficial": true,
+          "cgtAsset": true,
+          "rightRequiresA1": true,
+          "contractRight": true,
+          "otherRight": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_a1_disposal",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-10",
+          "sha256": "32ccccd2ce007640eb09e6dc8a22603d7c7aa9e8b166c9aa8edfafc559062585"
+        },
+        {
+          "id": "tax_cgt_a1_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-10",
+          "sha256": "03823061d4407b4c6d04743c0ebb7a67d3c1f9c64a39c4c3746caa1de1c08e92"
+        },
+        {
+          "id": "tax_cgt_d1_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-35",
+          "sha256": "ab7f79819d2cccea1c33de522f9a461ca5db2de60cb47d638fbfadf2c74c3c44"
+        },
+        {
+          "id": "tax_cgt_d1_right",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-35",
+          "sha256": "31da4d9a44c881b38fb321efc170a6f8a003a507fec157fd98da0f7ba969f39e"
+        }
+      ]
+    },
+    {
+      "id": "cgt-d1-after-a1",
+      "interpretation": "Where the right requires an A1 event that happens to the creator, section 104-35(5)(b) excludes D1. Other exclusions are held false.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 87,
+      "barred": 12,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_a1_disposal",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-10",
+          "sha256": "32ccccd2ce007640eb09e6dc8a22603d7c7aa9e8b166c9aa8edfafc559062585"
+        },
+        {
+          "id": "tax_cgt_a1_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-10",
+          "sha256": "03823061d4407b4c6d04743c0ebb7a67d3c1f9c64a39c4c3746caa1de1c08e92"
+        },
+        {
+          "id": "tax_cgt_d1_exclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-35",
+          "sha256": "ab7f79819d2cccea1c33de522f9a461ca5db2de60cb47d638fbfadf2c74c3c44"
+        },
+        {
+          "id": "tax_cgt_d1_right",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-35",
+          "sha256": "31da4d9a44c881b38fb321efc170a6f8a003a507fec157fd98da0f7ba969f39e"
+        }
+      ]
+    },
+    {
+      "id": "cgt-a1-without-event",
+      "interpretation": "An established A1 event cannot coexist with the no-CGT-event bar in section 100-20(1). Other conditions for a gain or loss remain open.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 13,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_cgt_a1_disposal",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-10",
+          "sha256": "32ccccd2ce007640eb09e6dc8a22603d7c7aa9e8b166c9aa8edfafc559062585"
+        },
+        {
+          "id": "tax_cgt_a1_event",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-10",
+          "sha256": "03823061d4407b4c6d04743c0ebb7a67d3c1f9c64a39c4c3746caa1de1c08e92"
+        },
+        {
+          "id": "tax_no_cgt_event_gain_loss_bar",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "100-20",
+          "sha256": "3eb1254d4d65fde95474fa93217cc3c63340762cad5402a9a7bdd9e9a0239f87"
         }
       ]
     }

@@ -1792,6 +1792,303 @@ theorem tax_s25_5_capital_depends_on_capital_expenditure :
 theorem tax_s25_5_capital_rejecting_assignment :
     tax_s25_5_capital false = false := rfl
 
+/- Reviewed on 2026-12-17. A capital gain or loss requires a CGT event. The event alone does not establish an amount.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 100 — A Guide to capital gains and losses / Step 1 — Have you made a capital gain or a capital loss? / section 100-20 What events attract CGT? / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: f5a702350bae9af8b2c7e728876ab166c527122a2ba7a6651db6873765ed7d87. -/
+def tax_no_cgt_event_gain_loss_bar (cgtEventHappens : Bool) : Bool :=
+  (!cgtEventHappens)
+theorem tax_no_cgt_event_gain_loss_bar_satisfying_assignment :
+    tax_no_cgt_event_gain_loss_bar false = true := rfl
+theorem tax_no_cgt_event_gain_loss_bar_depends_on_cgtEventHappens :
+    (tax_no_cgt_event_gain_loss_bar false = true) ∧
+      tax_no_cgt_event_gain_loss_bar true = false := by constructor <;> rfl
+theorem tax_no_cgt_event_gain_loss_bar_rejecting_assignment :
+    tax_no_cgt_event_gain_loss_bar true = false := rfl
+
+/- Reviewed on 2026-12-17. A net capital loss for any income year cannot be deducted from assessable income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 102 — Assessable income includes net capital gain / Operative provisions / section 102-10 How to work out your net capital loss / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d263e80b91ca30de2a095021db7e1468b887a1780baf86afd59bf295355e6b22. -/
+def tax_net_capital_loss_deduction_bar (netCapitalLoss : Bool) : Bool :=
+  netCapitalLoss
+theorem tax_net_capital_loss_deduction_bar_satisfying_assignment :
+    tax_net_capital_loss_deduction_bar true = true := rfl
+theorem tax_net_capital_loss_deduction_bar_depends_on_netCapitalLoss :
+    (tax_net_capital_loss_deduction_bar false = false) ∧
+      tax_net_capital_loss_deduction_bar true = true := by constructor <;> rfl
+theorem tax_net_capital_loss_deduction_bar_rejecting_assignment :
+    tax_net_capital_loss_deduction_bar false = false := rfl
+
+/- Reviewed on 2026-12-17. A change of ownership from the person to another entity counts, except where legal ownership ceases but beneficial ownership continues.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced. -/
+def tax_cgt_a1_disposal (ownershipChangeFromYouToAnother ceasesLegalOwnership continuesBeneficialOwnership : Bool) : Bool :=
+  (ownershipChangeFromYouToAnother && (!(ceasesLegalOwnership && continuesBeneficialOwnership)))
+theorem tax_cgt_a1_disposal_satisfying_assignment :
+    tax_cgt_a1_disposal true false false = true := rfl
+theorem tax_cgt_a1_disposal_depends_on_ownershipChangeFromYouToAnother :
+    (tax_cgt_a1_disposal false false false = false) ∧
+      tax_cgt_a1_disposal true false false = true := by constructor <;> rfl
+theorem tax_cgt_a1_disposal_depends_on_ceasesLegalOwnership :
+    (tax_cgt_a1_disposal true false true = true) ∧
+      tax_cgt_a1_disposal true true true = false := by constructor <;> rfl
+theorem tax_cgt_a1_disposal_depends_on_continuesBeneficialOwnership :
+    (tax_cgt_a1_disposal true true false = true) ∧
+      tax_cgt_a1_disposal true true true = false := by constructor <;> rfl
+theorem tax_cgt_a1_disposal_rejecting_assignment :
+    tax_cgt_a1_disposal false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A1 happens on disposal of a CGT asset, using the subsection (2) disposal definition.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced. -/
+def tax_cgt_a1_event (cgtAsset disposal : Bool) : Bool :=
+  (cgtAsset && disposal)
+theorem tax_cgt_a1_event_satisfying_assignment :
+    tax_cgt_a1_event true true = true := rfl
+theorem tax_cgt_a1_event_depends_on_cgtAsset :
+    (tax_cgt_a1_event false true = false) ∧
+      tax_cgt_a1_event true true = true := by constructor <;> rfl
+theorem tax_cgt_a1_event_depends_on_disposal :
+    (tax_cgt_a1_event true false = false) ∧
+      tax_cgt_a1_event true true = true := by constructor <;> rfl
+theorem tax_cgt_a1_event_rejecting_assignment :
+    tax_cgt_a1_event false false = false := rfl
+
+/- Reviewed on 2026-12-17. A gain or loss is disregarded for an asset acquired before 20 September 1985, or the specified lease granted or last renewed or extended before that day.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced. -/
+def tax_cgt_a1_disregard (acquiredBeforeCutoff leaseGrantedByYou grantedBeforeCutoff lastRenewalStartedBeforeCutoff : Bool) : Bool :=
+  (acquiredBeforeCutoff || (leaseGrantedByYou && (grantedBeforeCutoff || lastRenewalStartedBeforeCutoff)))
+theorem tax_cgt_a1_disregard_satisfying_assignment :
+    tax_cgt_a1_disregard false true false true = true := rfl
+theorem tax_cgt_a1_disregard_depends_on_acquiredBeforeCutoff :
+    (tax_cgt_a1_disregard false false false false = false) ∧
+      tax_cgt_a1_disregard true false false false = true := by constructor <;> rfl
+theorem tax_cgt_a1_disregard_depends_on_leaseGrantedByYou :
+    (tax_cgt_a1_disregard false false false true = false) ∧
+      tax_cgt_a1_disregard false true false true = true := by constructor <;> rfl
+theorem tax_cgt_a1_disregard_depends_on_grantedBeforeCutoff :
+    (tax_cgt_a1_disregard false true false false = false) ∧
+      tax_cgt_a1_disregard false true true false = true := by constructor <;> rfl
+theorem tax_cgt_a1_disregard_depends_on_lastRenewalStartedBeforeCutoff :
+    (tax_cgt_a1_disregard false true false false = false) ∧
+      tax_cgt_a1_disregard false true false true = true := by constructor <;> rfl
+theorem tax_cgt_a1_disregard_rejecting_assignment :
+    tax_cgt_a1_disregard false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The special timing rule applies to an asset compulsorily acquired from the person by an entity under the specified law.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ A — Disposals / section 104-10 Disposal of a CGT asset: CGT event A1 / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 0249688a67a68fb90fca2b4d41429b34e65777ab387c1d1d5f2187e12f6b5ced. -/
+def tax_cgt_a1_compulsory_timing (acquiredFromYou acquisitionByEntity underAustralianOrForeignLawPower : Bool) : Bool :=
+  (acquiredFromYou && acquisitionByEntity && underAustralianOrForeignLawPower)
+theorem tax_cgt_a1_compulsory_timing_satisfying_assignment :
+    tax_cgt_a1_compulsory_timing true true true = true := rfl
+theorem tax_cgt_a1_compulsory_timing_depends_on_acquiredFromYou :
+    (tax_cgt_a1_compulsory_timing false true true = false) ∧
+      tax_cgt_a1_compulsory_timing true true true = true := by constructor <;> rfl
+theorem tax_cgt_a1_compulsory_timing_depends_on_acquisitionByEntity :
+    (tax_cgt_a1_compulsory_timing true false true = false) ∧
+      tax_cgt_a1_compulsory_timing true true true = true := by constructor <;> rfl
+theorem tax_cgt_a1_compulsory_timing_depends_on_underAustralianOrForeignLawPower :
+    (tax_cgt_a1_compulsory_timing true true false = false) ∧
+      tax_cgt_a1_compulsory_timing true true true = true := by constructor <;> rfl
+theorem tax_cgt_a1_compulsory_timing_rejecting_assignment :
+    tax_cgt_a1_compulsory_timing false false false = false := rfl
+
+/- Reviewed on 2026-12-17. C2 requires ownership of an intangible CGT asset to end by one of the listed means. The last two routes require an option or convertible interest respectively.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ C — End of a CGT asset / section 104-25 Cancellation, surrender and similar endings: CGT event C2 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438. -/
+def tax_cgt_c2_event (intangibleCGTAsset ownershipEnds redeemedOrCancelled releasedDischargedOrSatisfied expired abandonedSurrenderedOrForfeited optionExercised convertibleInterestConverted : Bool) : Bool :=
+  (intangibleCGTAsset && ownershipEnds && (redeemedOrCancelled || releasedDischargedOrSatisfied || expired || abandonedSurrenderedOrForfeited || optionExercised || convertibleInterestConverted))
+theorem tax_cgt_c2_event_satisfying_assignment :
+    tax_cgt_c2_event true true false false false false false true = true := rfl
+theorem tax_cgt_c2_event_depends_on_intangibleCGTAsset :
+    (tax_cgt_c2_event false true false false false false false true = false) ∧
+      tax_cgt_c2_event true true false false false false false true = true := by constructor <;> rfl
+theorem tax_cgt_c2_event_depends_on_ownershipEnds :
+    (tax_cgt_c2_event true false false false false false false true = false) ∧
+      tax_cgt_c2_event true true false false false false false true = true := by constructor <;> rfl
+theorem tax_cgt_c2_event_depends_on_redeemedOrCancelled :
+    (tax_cgt_c2_event true true false false false false false false = false) ∧
+      tax_cgt_c2_event true true true false false false false false = true := by constructor <;> rfl
+theorem tax_cgt_c2_event_depends_on_releasedDischargedOrSatisfied :
+    (tax_cgt_c2_event true true false false false false false false = false) ∧
+      tax_cgt_c2_event true true false true false false false false = true := by constructor <;> rfl
+theorem tax_cgt_c2_event_depends_on_expired :
+    (tax_cgt_c2_event true true false false false false false false = false) ∧
+      tax_cgt_c2_event true true false false true false false false = true := by constructor <;> rfl
+theorem tax_cgt_c2_event_depends_on_abandonedSurrenderedOrForfeited :
+    (tax_cgt_c2_event true true false false false false false false = false) ∧
+      tax_cgt_c2_event true true false false false true false false = true := by constructor <;> rfl
+theorem tax_cgt_c2_event_depends_on_optionExercised :
+    (tax_cgt_c2_event true true false false false false false false = false) ∧
+      tax_cgt_c2_event true true false false false false true false = true := by constructor <;> rfl
+theorem tax_cgt_c2_event_depends_on_convertibleInterestConverted :
+    (tax_cgt_c2_event true true false false false false false false = false) ∧
+      tax_cgt_c2_event true true false false false false false true = true := by constructor <;> rfl
+theorem tax_cgt_c2_event_rejecting_assignment :
+    tax_cgt_c2_event false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed pre-20 September 1985 acquisition or lease-grant or last-renewal conditions disregard the gain or loss.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ C — End of a CGT asset / section 104-25 Cancellation, surrender and similar endings: CGT event C2 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: c76d36b0f16ed129499f32b65aab092e3cbbac1cd60b03fbde0da67b34258438. -/
+def tax_cgt_c2_disregard (acquiredBeforeCutoff leaseGrantedByYou grantedBeforeCutoff lastRenewalStartedBeforeCutoff : Bool) : Bool :=
+  (acquiredBeforeCutoff || (leaseGrantedByYou && (grantedBeforeCutoff || lastRenewalStartedBeforeCutoff)))
+theorem tax_cgt_c2_disregard_satisfying_assignment :
+    tax_cgt_c2_disregard false true false true = true := rfl
+theorem tax_cgt_c2_disregard_depends_on_acquiredBeforeCutoff :
+    (tax_cgt_c2_disregard false false false false = false) ∧
+      tax_cgt_c2_disregard true false false false = true := by constructor <;> rfl
+theorem tax_cgt_c2_disregard_depends_on_leaseGrantedByYou :
+    (tax_cgt_c2_disregard false false false true = false) ∧
+      tax_cgt_c2_disregard false true false true = true := by constructor <;> rfl
+theorem tax_cgt_c2_disregard_depends_on_grantedBeforeCutoff :
+    (tax_cgt_c2_disregard false true false false = false) ∧
+      tax_cgt_c2_disregard false true true false = true := by constructor <;> rfl
+theorem tax_cgt_c2_disregard_depends_on_lastRenewalStartedBeforeCutoff :
+    (tax_cgt_c2_disregard false true false false = false) ∧
+      tax_cgt_c2_disregard false true false true = true := by constructor <;> rfl
+theorem tax_cgt_c2_disregard_rejecting_assignment :
+    tax_cgt_c2_disregard false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. D1 concerns creating a contractual or other legal or equitable right in another entity.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-35 Creating contractual or other rights: CGT event D1 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510. -/
+def tax_cgt_d1_right (contractualRightInAnother otherLegalOrEquitableRightInAnother : Bool) : Bool :=
+  (contractualRightInAnother || otherLegalOrEquitableRightInAnother)
+theorem tax_cgt_d1_right_satisfying_assignment :
+    tax_cgt_d1_right false true = true := rfl
+theorem tax_cgt_d1_right_depends_on_contractualRightInAnother :
+    (tax_cgt_d1_right false false = false) ∧
+      tax_cgt_d1_right true false = true := by constructor <;> rfl
+theorem tax_cgt_d1_right_depends_on_otherLegalOrEquitableRightInAnother :
+    (tax_cgt_d1_right false false = false) ∧
+      tax_cgt_d1_right false true = true := by constructor <;> rfl
+theorem tax_cgt_d1_right_rejecting_assignment :
+    tax_cgt_d1_right false false = false := rfl
+
+/- Reviewed on 2026-12-17. D1 does not happen in any of the seven paragraph (5) cases. Each input includes its paragraph-specific qualifications.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ D — Bringing into existence a CGT asset / section 104-35 Creating contractual or other rights: CGT event D1 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 59a24b6dc0434729d9d83f476678642c706ad217a99e423c73874bb1ce74d510. -/
+def tax_cgt_d1_exclusion (borrowingOrCredit otherCGTEventForYou companyIssuesEquityOrNonEquity trusteeIssuesUnits companyGrantsSpecifiedOption trusteeGrantsSpecifiedOption farmInFarmOutExplorationRight : Bool) : Bool :=
+  (borrowingOrCredit || otherCGTEventForYou || companyIssuesEquityOrNonEquity || trusteeIssuesUnits || companyGrantsSpecifiedOption || trusteeGrantsSpecifiedOption || farmInFarmOutExplorationRight)
+theorem tax_cgt_d1_exclusion_satisfying_assignment :
+    tax_cgt_d1_exclusion false false false false false false true = true := rfl
+theorem tax_cgt_d1_exclusion_depends_on_borrowingOrCredit :
+    (tax_cgt_d1_exclusion false false false false false false false = false) ∧
+      tax_cgt_d1_exclusion true false false false false false false = true := by constructor <;> rfl
+theorem tax_cgt_d1_exclusion_depends_on_otherCGTEventForYou :
+    (tax_cgt_d1_exclusion false false false false false false false = false) ∧
+      tax_cgt_d1_exclusion false true false false false false false = true := by constructor <;> rfl
+theorem tax_cgt_d1_exclusion_depends_on_companyIssuesEquityOrNonEquity :
+    (tax_cgt_d1_exclusion false false false false false false false = false) ∧
+      tax_cgt_d1_exclusion false false true false false false false = true := by constructor <;> rfl
+theorem tax_cgt_d1_exclusion_depends_on_trusteeIssuesUnits :
+    (tax_cgt_d1_exclusion false false false false false false false = false) ∧
+      tax_cgt_d1_exclusion false false false true false false false = true := by constructor <;> rfl
+theorem tax_cgt_d1_exclusion_depends_on_companyGrantsSpecifiedOption :
+    (tax_cgt_d1_exclusion false false false false false false false = false) ∧
+      tax_cgt_d1_exclusion false false false false true false false = true := by constructor <;> rfl
+theorem tax_cgt_d1_exclusion_depends_on_trusteeGrantsSpecifiedOption :
+    (tax_cgt_d1_exclusion false false false false false false false = false) ∧
+      tax_cgt_d1_exclusion false false false false false true false = true := by constructor <;> rfl
+theorem tax_cgt_d1_exclusion_depends_on_farmInFarmOutExplorationRight :
+    (tax_cgt_d1_exclusion false false false false false false false = false) ∧
+      tax_cgt_d1_exclusion false false false false false false true = true := by constructor <;> rfl
+theorem tax_cgt_d1_exclusion_rejecting_assignment :
+    tax_cgt_d1_exclusion false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. E1 concerns creating a trust over a CGT asset by declaration or settlement.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be. -/
+def tax_cgt_e1_creation (cgtAsset trustCreatedByDeclarationOrSettlement : Bool) : Bool :=
+  (cgtAsset && trustCreatedByDeclarationOrSettlement)
+theorem tax_cgt_e1_creation_satisfying_assignment :
+    tax_cgt_e1_creation true true = true := rfl
+theorem tax_cgt_e1_creation_depends_on_cgtAsset :
+    (tax_cgt_e1_creation false true = false) ∧
+      tax_cgt_e1_creation true true = true := by constructor <;> rfl
+theorem tax_cgt_e1_creation_depends_on_trustCreatedByDeclarationOrSettlement :
+    (tax_cgt_e1_creation true false = false) ∧
+      tax_cgt_e1_creation true true = true := by constructor <;> rfl
+theorem tax_cgt_e1_creation_rejecting_assignment :
+    tax_cgt_e1_creation false false = false := rfl
+
+/- Reviewed on 2026-12-17. E1 does not happen for a sole beneficiary absolutely entitled against the trustee, disregarding legal disability, where the trust is not a unit trust.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be. -/
+def tax_cgt_e1_exclusion (soleBeneficiary absolutelyEntitled notUnitTrust : Bool) : Bool :=
+  (soleBeneficiary && absolutelyEntitled && notUnitTrust)
+theorem tax_cgt_e1_exclusion_satisfying_assignment :
+    tax_cgt_e1_exclusion true true true = true := rfl
+theorem tax_cgt_e1_exclusion_depends_on_soleBeneficiary :
+    (tax_cgt_e1_exclusion false true true = false) ∧
+      tax_cgt_e1_exclusion true true true = true := by constructor <;> rfl
+theorem tax_cgt_e1_exclusion_depends_on_absolutelyEntitled :
+    (tax_cgt_e1_exclusion true false true = false) ∧
+      tax_cgt_e1_exclusion true true true = true := by constructor <;> rfl
+theorem tax_cgt_e1_exclusion_depends_on_notUnitTrust :
+    (tax_cgt_e1_exclusion true true false = false) ∧
+      tax_cgt_e1_exclusion true true true = true := by constructor <;> rfl
+theorem tax_cgt_e1_exclusion_rejecting_assignment :
+    tax_cgt_e1_exclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For the trustee, absent a beneficiary absolutely entitled against the trustee, the first element of both bases is market value at creation.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be. -/
+def tax_cgt_e1_market_value (isTrustee noBeneficiaryAbsolutelyEntitled : Bool) : Bool :=
+  (isTrustee && noBeneficiaryAbsolutelyEntitled)
+theorem tax_cgt_e1_market_value_satisfying_assignment :
+    tax_cgt_e1_market_value true true = true := rfl
+theorem tax_cgt_e1_market_value_depends_on_isTrustee :
+    (tax_cgt_e1_market_value false true = false) ∧
+      tax_cgt_e1_market_value true true = true := by constructor <;> rfl
+theorem tax_cgt_e1_market_value_depends_on_noBeneficiaryAbsolutelyEntitled :
+    (tax_cgt_e1_market_value true false = false) ∧
+      tax_cgt_e1_market_value true true = true := by constructor <;> rfl
+theorem tax_cgt_e1_market_value_rejecting_assignment :
+    tax_cgt_e1_market_value false false = false := rfl
+
+/- Reviewed on 2026-12-17. A gain or loss is disregarded if the asset was acquired before 20 September 1985.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ E — Trusts / section 104-55 Creating a trust over a CGT asset: CGT event E1 / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be. -/
+def tax_cgt_e1_disregard (acquiredBeforeCutoff : Bool) : Bool :=
+  acquiredBeforeCutoff
+theorem tax_cgt_e1_disregard_satisfying_assignment :
+    tax_cgt_e1_disregard true = true := rfl
+theorem tax_cgt_e1_disregard_depends_on_acquiredBeforeCutoff :
+    (tax_cgt_e1_disregard false = false) ∧
+      tax_cgt_e1_disregard true = true := by constructor <;> rfl
+theorem tax_cgt_e1_disregard_rejecting_assignment :
+    tax_cgt_e1_disregard false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -2815,5 +3112,173 @@ theorem tax_s25_5_capital_input_assignments_are_distinct : (booleanAssignments 1
 theorem tax_s25_5_capital_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem tax_s25_5_capital_truth_table_true_count : booleanTrueCount tax_s25_5_capital_truth_table = 1 := by decide
 theorem tax_s25_5_capital_truth_table_false_count : booleanFalseCount tax_s25_5_capital_truth_table = 1 := by decide
+
+def tax_no_cgt_event_gain_loss_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [cgtEventHappens] =>
+        tax_no_cgt_event_gain_loss_bar cgtEventHappens
+    | _ => false)
+theorem tax_no_cgt_event_gain_loss_bar_truth_table_row_count : tax_no_cgt_event_gain_loss_bar_truth_table.length = 2 := by simp [tax_no_cgt_event_gain_loss_bar_truth_table, booleanAssignments_length]
+theorem tax_no_cgt_event_gain_loss_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_no_cgt_event_gain_loss_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_no_cgt_event_gain_loss_bar_truth_table_true_count : booleanTrueCount tax_no_cgt_event_gain_loss_bar_truth_table = 1 := by decide
+theorem tax_no_cgt_event_gain_loss_bar_truth_table_false_count : booleanFalseCount tax_no_cgt_event_gain_loss_bar_truth_table = 1 := by decide
+
+def tax_net_capital_loss_deduction_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [netCapitalLoss] =>
+        tax_net_capital_loss_deduction_bar netCapitalLoss
+    | _ => false)
+theorem tax_net_capital_loss_deduction_bar_truth_table_row_count : tax_net_capital_loss_deduction_bar_truth_table.length = 2 := by simp [tax_net_capital_loss_deduction_bar_truth_table, booleanAssignments_length]
+theorem tax_net_capital_loss_deduction_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_net_capital_loss_deduction_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_net_capital_loss_deduction_bar_truth_table_true_count : booleanTrueCount tax_net_capital_loss_deduction_bar_truth_table = 1 := by decide
+theorem tax_net_capital_loss_deduction_bar_truth_table_false_count : booleanFalseCount tax_net_capital_loss_deduction_bar_truth_table = 1 := by decide
+
+def tax_cgt_a1_disposal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ownershipChangeFromYouToAnother, ceasesLegalOwnership, continuesBeneficialOwnership] =>
+        tax_cgt_a1_disposal ownershipChangeFromYouToAnother ceasesLegalOwnership continuesBeneficialOwnership
+    | _ => false)
+theorem tax_cgt_a1_disposal_truth_table_row_count : tax_cgt_a1_disposal_truth_table.length = 8 := by simp [tax_cgt_a1_disposal_truth_table, booleanAssignments_length]
+theorem tax_cgt_a1_disposal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_cgt_a1_disposal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_cgt_a1_disposal_truth_table_true_count : booleanTrueCount tax_cgt_a1_disposal_truth_table = 3 := by decide
+theorem tax_cgt_a1_disposal_truth_table_false_count : booleanFalseCount tax_cgt_a1_disposal_truth_table = 5 := by decide
+
+def tax_cgt_a1_event_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [cgtAsset, disposal] =>
+        tax_cgt_a1_event cgtAsset disposal
+    | _ => false)
+theorem tax_cgt_a1_event_truth_table_row_count : tax_cgt_a1_event_truth_table.length = 4 := by simp [tax_cgt_a1_event_truth_table, booleanAssignments_length]
+theorem tax_cgt_a1_event_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_cgt_a1_event_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_cgt_a1_event_truth_table_true_count : booleanTrueCount tax_cgt_a1_event_truth_table = 1 := by decide
+theorem tax_cgt_a1_event_truth_table_false_count : booleanFalseCount tax_cgt_a1_event_truth_table = 3 := by decide
+
+def tax_cgt_a1_disregard_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [acquiredBeforeCutoff, leaseGrantedByYou, grantedBeforeCutoff, lastRenewalStartedBeforeCutoff] =>
+        tax_cgt_a1_disregard acquiredBeforeCutoff leaseGrantedByYou grantedBeforeCutoff lastRenewalStartedBeforeCutoff
+    | _ => false)
+theorem tax_cgt_a1_disregard_truth_table_row_count : tax_cgt_a1_disregard_truth_table.length = 16 := by simp [tax_cgt_a1_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_a1_disregard_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_cgt_a1_disregard_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_cgt_a1_disregard_truth_table_true_count : booleanTrueCount tax_cgt_a1_disregard_truth_table = 11 := by decide
+theorem tax_cgt_a1_disregard_truth_table_false_count : booleanFalseCount tax_cgt_a1_disregard_truth_table = 5 := by decide
+
+def tax_cgt_a1_compulsory_timing_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [acquiredFromYou, acquisitionByEntity, underAustralianOrForeignLawPower] =>
+        tax_cgt_a1_compulsory_timing acquiredFromYou acquisitionByEntity underAustralianOrForeignLawPower
+    | _ => false)
+theorem tax_cgt_a1_compulsory_timing_truth_table_row_count : tax_cgt_a1_compulsory_timing_truth_table.length = 8 := by simp [tax_cgt_a1_compulsory_timing_truth_table, booleanAssignments_length]
+theorem tax_cgt_a1_compulsory_timing_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_cgt_a1_compulsory_timing_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_cgt_a1_compulsory_timing_truth_table_true_count : booleanTrueCount tax_cgt_a1_compulsory_timing_truth_table = 1 := by decide
+theorem tax_cgt_a1_compulsory_timing_truth_table_false_count : booleanFalseCount tax_cgt_a1_compulsory_timing_truth_table = 7 := by decide
+
+def tax_cgt_c2_event_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [intangibleCGTAsset, ownershipEnds, redeemedOrCancelled, releasedDischargedOrSatisfied, expired, abandonedSurrenderedOrForfeited, optionExercised, convertibleInterestConverted] =>
+        tax_cgt_c2_event intangibleCGTAsset ownershipEnds redeemedOrCancelled releasedDischargedOrSatisfied expired abandonedSurrenderedOrForfeited optionExercised convertibleInterestConverted
+    | _ => false)
+theorem tax_cgt_c2_event_truth_table_row_count : tax_cgt_c2_event_truth_table.length = 256 := by simp [tax_cgt_c2_event_truth_table, booleanAssignments_length]
+theorem tax_cgt_c2_event_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem tax_cgt_c2_event_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem tax_cgt_c2_event_truth_table_true_count : booleanTrueCount tax_cgt_c2_event_truth_table = 63 := by decide
+theorem tax_cgt_c2_event_truth_table_false_count : booleanFalseCount tax_cgt_c2_event_truth_table = 193 := by decide
+
+def tax_cgt_c2_disregard_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [acquiredBeforeCutoff, leaseGrantedByYou, grantedBeforeCutoff, lastRenewalStartedBeforeCutoff] =>
+        tax_cgt_c2_disregard acquiredBeforeCutoff leaseGrantedByYou grantedBeforeCutoff lastRenewalStartedBeforeCutoff
+    | _ => false)
+theorem tax_cgt_c2_disregard_truth_table_row_count : tax_cgt_c2_disregard_truth_table.length = 16 := by simp [tax_cgt_c2_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_c2_disregard_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_cgt_c2_disregard_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_cgt_c2_disregard_truth_table_true_count : booleanTrueCount tax_cgt_c2_disregard_truth_table = 11 := by decide
+theorem tax_cgt_c2_disregard_truth_table_false_count : booleanFalseCount tax_cgt_c2_disregard_truth_table = 5 := by decide
+
+def tax_cgt_d1_right_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contractualRightInAnother, otherLegalOrEquitableRightInAnother] =>
+        tax_cgt_d1_right contractualRightInAnother otherLegalOrEquitableRightInAnother
+    | _ => false)
+theorem tax_cgt_d1_right_truth_table_row_count : tax_cgt_d1_right_truth_table.length = 4 := by simp [tax_cgt_d1_right_truth_table, booleanAssignments_length]
+theorem tax_cgt_d1_right_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_cgt_d1_right_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_cgt_d1_right_truth_table_true_count : booleanTrueCount tax_cgt_d1_right_truth_table = 3 := by decide
+theorem tax_cgt_d1_right_truth_table_false_count : booleanFalseCount tax_cgt_d1_right_truth_table = 1 := by decide
+
+def tax_cgt_d1_exclusion_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [borrowingOrCredit, otherCGTEventForYou, companyIssuesEquityOrNonEquity, trusteeIssuesUnits, companyGrantsSpecifiedOption, trusteeGrantsSpecifiedOption, farmInFarmOutExplorationRight] =>
+        tax_cgt_d1_exclusion borrowingOrCredit otherCGTEventForYou companyIssuesEquityOrNonEquity trusteeIssuesUnits companyGrantsSpecifiedOption trusteeGrantsSpecifiedOption farmInFarmOutExplorationRight
+    | _ => false)
+theorem tax_cgt_d1_exclusion_truth_table_row_count : tax_cgt_d1_exclusion_truth_table.length = 128 := by simp [tax_cgt_d1_exclusion_truth_table, booleanAssignments_length]
+theorem tax_cgt_d1_exclusion_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem tax_cgt_d1_exclusion_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem tax_cgt_d1_exclusion_truth_table_true_count : booleanTrueCount tax_cgt_d1_exclusion_truth_table = 127 := by decide
+theorem tax_cgt_d1_exclusion_truth_table_false_count : booleanFalseCount tax_cgt_d1_exclusion_truth_table = 1 := by decide
+
+def tax_cgt_e1_creation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [cgtAsset, trustCreatedByDeclarationOrSettlement] =>
+        tax_cgt_e1_creation cgtAsset trustCreatedByDeclarationOrSettlement
+    | _ => false)
+theorem tax_cgt_e1_creation_truth_table_row_count : tax_cgt_e1_creation_truth_table.length = 4 := by simp [tax_cgt_e1_creation_truth_table, booleanAssignments_length]
+theorem tax_cgt_e1_creation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_cgt_e1_creation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_cgt_e1_creation_truth_table_true_count : booleanTrueCount tax_cgt_e1_creation_truth_table = 1 := by decide
+theorem tax_cgt_e1_creation_truth_table_false_count : booleanFalseCount tax_cgt_e1_creation_truth_table = 3 := by decide
+
+def tax_cgt_e1_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [soleBeneficiary, absolutelyEntitled, notUnitTrust] =>
+        tax_cgt_e1_exclusion soleBeneficiary absolutelyEntitled notUnitTrust
+    | _ => false)
+theorem tax_cgt_e1_exclusion_truth_table_row_count : tax_cgt_e1_exclusion_truth_table.length = 8 := by simp [tax_cgt_e1_exclusion_truth_table, booleanAssignments_length]
+theorem tax_cgt_e1_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_cgt_e1_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_cgt_e1_exclusion_truth_table_true_count : booleanTrueCount tax_cgt_e1_exclusion_truth_table = 1 := by decide
+theorem tax_cgt_e1_exclusion_truth_table_false_count : booleanFalseCount tax_cgt_e1_exclusion_truth_table = 7 := by decide
+
+def tax_cgt_e1_market_value_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [isTrustee, noBeneficiaryAbsolutelyEntitled] =>
+        tax_cgt_e1_market_value isTrustee noBeneficiaryAbsolutelyEntitled
+    | _ => false)
+theorem tax_cgt_e1_market_value_truth_table_row_count : tax_cgt_e1_market_value_truth_table.length = 4 := by simp [tax_cgt_e1_market_value_truth_table, booleanAssignments_length]
+theorem tax_cgt_e1_market_value_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_cgt_e1_market_value_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_cgt_e1_market_value_truth_table_true_count : booleanTrueCount tax_cgt_e1_market_value_truth_table = 1 := by decide
+theorem tax_cgt_e1_market_value_truth_table_false_count : booleanFalseCount tax_cgt_e1_market_value_truth_table = 3 := by decide
+
+def tax_cgt_e1_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [acquiredBeforeCutoff] =>
+        tax_cgt_e1_disregard acquiredBeforeCutoff
+    | _ => false)
+theorem tax_cgt_e1_disregard_truth_table_row_count : tax_cgt_e1_disregard_truth_table.length = 2 := by simp [tax_cgt_e1_disregard_truth_table, booleanAssignments_length]
+theorem tax_cgt_e1_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_cgt_e1_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_cgt_e1_disregard_truth_table_true_count : booleanTrueCount tax_cgt_e1_disregard_truth_table = 1 := by decide
+theorem tax_cgt_e1_disregard_truth_table_false_count : booleanFalseCount tax_cgt_e1_disregard_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

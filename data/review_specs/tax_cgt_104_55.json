@@ -1,0 +1,136 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-55",
+  "provision_key": "v3:5e0401ca358421252e1352b84b129415ba5f06bde86eb2e30766719a06a3df79",
+  "provision_sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-55": {
+      "start": 0,
+      "end": 1316,
+      "sha256": "9c1c519be29a7c6073cc689d58dcfafad54f4ff131206c392918be5f210f65be"
+    },
+    "104-55(1)": {
+      "start": 57,
+      "end": 152,
+      "sha256": "40c2ac46e66b703ccef84aeb376ad15d7d2d6062fc22dd824aebf973c855f4dd"
+    },
+    "104-55(2)": {
+      "start": 389,
+      "end": 459,
+      "sha256": "e23b9539b8f2e56a64b8c97cd3bc41c49ccb219899df5aaadf026dd55ba34e91"
+    },
+    "104-55(3)": {
+      "start": 460,
+      "end": 682,
+      "sha256": "5fb05930fc727927266b65a8be489d4257b67203f116d845621f3ba2ec107a20"
+    },
+    "104-55(4)": {
+      "start": 683,
+      "end": 972,
+      "sha256": "5bfa87929f65e12beb4aa9fc57bf2c6eeeac96e20dce1e6315d1bebbc1b27874"
+    },
+    "104-55(5)": {
+      "start": 973,
+      "end": 1199,
+      "sha256": "acbe11408e429ffce1995fcd0dc28b49ebbaa3cf30fc5d86c25142b5a1d36ecf"
+    },
+    "104-55(6)": {
+      "start": 1200,
+      "end": 1316,
+      "sha256": "2138bdac1458f4157c9ae2140b9e9471dbe3546d5bac825830771059111ce181"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_cgt_e1_creation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cgtAsset",
+        "trustCreatedByDeclarationOrSettlement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cgtAsset"
+          },
+          {
+            "var": "trustCreatedByDeclarationOrSettlement"
+          }
+        ]
+      },
+      "review_note": "E1 concerns creating a trust over a CGT asset by declaration or settlement.",
+      "passage_ids": [
+        "104-55(1)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e1_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "soleBeneficiary",
+        "absolutelyEntitled",
+        "notUnitTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "soleBeneficiary"
+          },
+          {
+            "var": "absolutelyEntitled"
+          },
+          {
+            "var": "notUnitTrust"
+          }
+        ]
+      },
+      "review_note": "E1 does not happen for a sole beneficiary absolutely entitled against the trustee, disregarding legal disability, where the trust is not a unit trust.",
+      "passage_ids": [
+        "104-55(5)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e1_market_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "isTrustee",
+        "noBeneficiaryAbsolutelyEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isTrustee"
+          },
+          {
+            "var": "noBeneficiaryAbsolutelyEntitled"
+          }
+        ]
+      },
+      "review_note": "For the trustee, absent a beneficiary absolutely entitled against the trustee, the first element of both bases is market value at creation.",
+      "passage_ids": [
+        "104-55(4)"
+      ]
+    },
+    {
+      "id": "tax_cgt_e1_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "acquiredBeforeCutoff"
+      ],
+      "formula": {
+        "var": "acquiredBeforeCutoff"
+      },
+      "review_note": "A gain or loss is disregarded if the asset was acquired before 20 September 1985.",
+      "passage_ids": [
+        "104-55(6)"
+      ]
+    }
+  ]
+}

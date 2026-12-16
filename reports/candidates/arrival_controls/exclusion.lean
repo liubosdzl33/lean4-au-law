@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_exclusion_from_arrival_control_determination (arg_spouse_of_australian_citizen arg_spouse_of_permanent_visa_holder arg_spouse_of_usually_resident arg_parent_of_child_under_18_in_australia arg_subject_of_permitted_travel_certificate : Bool) : Bool :=
+  ((arg_spouse_of_australian_citizen && arg_spouse_of_permanent_visa_holder && arg_spouse_of_usually_resident) || arg_parent_of_child_under_18_in_australia || arg_subject_of_permitted_travel_certificate)
+theorem candidate_exclusion_from_arrival_control_determination_has_true_case : candidate_exclusion_from_arrival_control_determination false false false false true = true := by decide
+theorem candidate_exclusion_from_arrival_control_determination_has_false_case : candidate_exclusion_from_arrival_control_determination false false false false false = false := by decide
+end LeanAuLawCandidate

@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:06:40.123021+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "200C",
+  "provision_key": "v3:3221cc42a942617b177552dc8223c005155b51dbda76ecc9bf5ebd472a037821",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200C Benefits on transfer of undertaking or property need membership approval",
+  "extractor_version": 5,
+  "provision_sha256": "fc3c7c2d9914160a8486491cdf9b949014bcd7e5d8021d19f17aef83df4c1dc3",
+  "focus": "1",
+  "focus_span": {
+    "start": 78,
+    "end": 714,
+    "sha256": "0baadb43723ea32f5eb357adc85318204e11025e2a68738a22db1339982fe089"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a transfer benefit prohibited? Name the rule transfer.",
+  "usage": {
+    "elapsed_ms": 2509.35,
+    "prompt_sha256": "ae2fb3ab9df3d34a23b06baed1c392e62b1e5a49e1c04a11faf114c71a3b4827",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 473,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 234,
+    "load_duration_ns": 130762918
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2509.35,
+        "prompt_sha256": "ae2fb3ab9df3d34a23b06baed1c392e62b1e5a49e1c04a11faf114c71a3b4827",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 473,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 234,
+        "load_duration_ns": 130762918
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "transfer",
+    "meaning": "true means the benefit is prohibited when the recipient is a managerial or executive officer, spouse, relative, or associate of such a person in connection with the transfer of the company's undertaking or property.",
+    "inputs": [
+      "benefit_given",
+      "recipient_is_manager_or_executive",
+      "recipient_is_spouse",
+      "recipient_is_relative",
+      "recipient_is_associate"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "benefit_given",
+          "value": true
+        },
+        {
+          "input": "recipient_is_manager_or_executive",
+          "value": true
+        },
+        {
+          "input": "recipient_is_spouse",
+          "value": true
+        },
+        {
+          "input": "recipient_is_relative",
+          "value": true
+        },
+        {
+          "input": "recipient_is_associate",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific nature of the benefit",
+      "does not model the requirement for membership approval",
+      "does not model the exception for CCIVs"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "benefit_given"
+      },
+      {
+        "var": "recipient_is_manager_or_executive"
+      },
+      {
+        "var": "recipient_is_spouse"
+      },
+      {
+        "var": "recipient_is_relative"
+      },
+      {
+        "var": "recipient_is_associate"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 78,
+    "end": 131,
+    "sha256": "6ce508879ca01b8536ada741a59f6909a817de09e54dae7fa12f6dafa6ae770d"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -6110,6 +6110,553 @@
       },
       "expect": "overlap",
       "interpretation": "Other cessation provisions remain operative. This overlap is a logical possibility, not a finding about a particular visa."
+    },
+    {
+      "id": "retirement-approval-bar",
+      "variables": [
+        "companyOrRelatedOffice",
+        "coveredEntity",
+        "exceptionApplies",
+        "managerialOffice",
+        "managerialWithinThreeYears",
+        "memberApproval",
+        "retirementConnected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_retirement_approval_bar",
+          "inputs": {
+            "coveredEntity": {
+              "var": "coveredEntity"
+            },
+            "retirementConnected": {
+              "var": "retirementConnected"
+            },
+            "companyOrRelatedOffice": {
+              "var": "companyOrRelatedOffice"
+            },
+            "managerialOffice": {
+              "var": "managerialOffice"
+            },
+            "managerialWithinThreeYears": {
+              "var": "managerialWithinThreeYears"
+            },
+            "memberApproval": {
+              "var": "memberApproval"
+            },
+            "exceptionApplies": {
+              "var": "exceptionApplies"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "memberApproval"
+      },
+      "expect": "disjoint",
+      "interpretation": "Member approval removes the section 200B(1) prohibition to the extent approved."
+    },
+    {
+      "id": "transfer-approval-bar",
+      "variables": [
+        "associateOrSpouseOfAssociate",
+        "currentOrFormerManagerial",
+        "givingBenefit",
+        "memberApproval",
+        "relativeOfManagerialOrSpouse",
+        "spouseOfManagerial",
+        "transferConnection"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_transfer_benefit_bar",
+          "inputs": {
+            "givingBenefit": {
+              "var": "givingBenefit"
+            },
+            "transferConnection": {
+              "var": "transferConnection"
+            },
+            "currentOrFormerManagerial": {
+              "var": "currentOrFormerManagerial"
+            },
+            "spouseOfManagerial": {
+              "var": "spouseOfManagerial"
+            },
+            "relativeOfManagerialOrSpouse": {
+              "var": "relativeOfManagerialOrSpouse"
+            },
+            "associateOrSpouseOfAssociate": {
+              "var": "associateOrSpouseOfAssociate"
+            },
+            "memberApproval": {
+              "var": "memberApproval"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "memberApproval"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 200C(3) disapplies the prohibition to the extent of approval."
+    },
+    {
+      "id": "benefit-excluded",
+      "variables": [
+        "legalOrEquitableRight",
+        "paymentOrConsideration",
+        "prescribedExcluded",
+        "prescribedIncluded",
+        "property",
+        "propertyInterest"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "corp_benefit_included",
+              "inputs": {
+                "paymentOrConsideration": {
+                  "var": "paymentOrConsideration"
+                },
+                "property": {
+                  "var": "property"
+                },
+                "propertyInterest": {
+                  "var": "propertyInterest"
+                },
+                "legalOrEquitableRight": {
+                  "var": "legalOrEquitableRight"
+                },
+                "prescribedIncluded": {
+                  "var": "prescribedIncluded"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "corp_benefit_excluded",
+                "inputs": {
+                  "prescribedExcluded": {
+                    "var": "prescribedExcluded"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_benefit_excluded",
+          "inputs": {
+            "prescribedExcluded": {
+              "var": "prescribedExcluded"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A prescribed exclusion overrides the inclusive benefit list."
+    },
+    {
+      "id": "counselling-exception",
+      "variables": [
+        "allPartiesConsent",
+        "attendedCounselling",
+        "courtNotPracticable",
+        "courtUrgentOrSpecial",
+        "orderUntilFurtherOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_counselling_exception",
+          "inputs": {
+            "allPartiesConsent": {
+              "var": "allPartiesConsent"
+            },
+            "orderUntilFurtherOrder": {
+              "var": "orderUntilFurtherOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "family_counselling_gate",
+            "inputs": {
+              "attendedCounselling": {
+                "var": "attendedCounselling"
+              },
+              "courtUrgentOrSpecial": {
+                "var": "courtUrgentOrSpecial"
+              },
+              "courtNotPracticable": {
+                "var": "courtNotPracticable"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Consent or an order until further order can disapply the counselling requirement even when the ordinary gate fails."
+    },
+    {
+      "id": "parenting-procedure-validity",
+      "variables": [
+        "failureUnderSection",
+        "makingParentingOrder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_order_particulars",
+          "inputs": {
+            "makingParentingOrder": {
+              "var": "makingParentingOrder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_order_validity_preserved",
+          "inputs": {
+            "failureUnderSection": {
+              "var": "failureUnderSection"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A duty to include particulars can coexist with the rule preserving validity after noncompliance."
+    },
+    {
+      "id": "processing-family-exception",
+      "variables": [
+        "australianCitizen",
+        "beforeResumptionDay",
+        "implementPriorDecision",
+        "instrumentInForce",
+        "ordinarilyResidentUnlimited",
+        "permanentVisaInEffect",
+        "qualifyingFamilyRelationship",
+        "specifiedClass"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_processing_bar",
+          "inputs": {
+            "instrumentInForce": {
+              "var": "instrumentInForce"
+            },
+            "specifiedClass": {
+              "var": "specifiedClass"
+            },
+            "beforeResumptionDay": {
+              "var": "beforeResumptionDay"
+            },
+            "familyException": {
+              "rule": {
+                "id": "migration_family_exception",
+                "inputs": {
+                  "qualifyingFamilyRelationship": {
+                    "var": "qualifyingFamilyRelationship"
+                  },
+                  "australianCitizen": {
+                    "var": "australianCitizen"
+                  },
+                  "permanentVisaInEffect": {
+                    "var": "permanentVisaInEffect"
+                  },
+                  "ordinarilyResidentUnlimited": {
+                    "var": "ordinarilyResidentUnlimited"
+                  }
+                }
+              }
+            },
+            "implementPriorDecision": {
+              "var": "implementPriorDecision"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_family_exception",
+          "inputs": {
+            "qualifyingFamilyRelationship": {
+              "var": "qualifyingFamilyRelationship"
+            },
+            "australianCitizen": {
+              "var": "australianCitizen"
+            },
+            "permanentVisaInEffect": {
+              "var": "permanentVisaInEffect"
+            },
+            "ordinarilyResidentUnlimited": {
+              "var": "ordinarilyResidentUnlimited"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying family application is outside the suspension bar."
+    },
+    {
+      "id": "processing-prior-decision",
+      "variables": [
+        "beforeResumptionDay",
+        "familyException",
+        "implementPriorDecision",
+        "instrumentInForce",
+        "specifiedClass"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_processing_bar",
+          "inputs": {
+            "instrumentInForce": {
+              "var": "instrumentInForce"
+            },
+            "specifiedClass": {
+              "var": "specifiedClass"
+            },
+            "beforeResumptionDay": {
+              "var": "beforeResumptionDay"
+            },
+            "familyException": {
+              "var": "familyException"
+            },
+            "implementPriorDecision": {
+              "var": "implementPriorDecision"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "implementPriorDecision"
+      },
+      "expect": "disjoint",
+      "interpretation": "Implementation of a prior decision is not stopped by the processing suspension."
+    },
+    {
+      "id": "certificate-revocation-in-zone",
+      "variables": [
+        "inMigrationZone",
+        "minister",
+        "revocationWritten"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_certificate_revoke",
+          "inputs": {
+            "minister": {
+              "var": "minister"
+            },
+            "revocationWritten": {
+              "var": "revocationWritten"
+            },
+            "inMigrationZone": {
+              "var": "inMigrationZone"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "inMigrationZone"
+      },
+      "expect": "disjoint",
+      "interpretation": "A certificate cannot be revoked while the person is in the migration zone."
+    },
+    {
+      "id": "arrival-visa-exclusion",
+      "variables": [
+        "classMatches",
+        "familyOrCertificateExclusion",
+        "heldTemporaryVisa",
+        "inForce",
+        "presentAtCommencement",
+        "visaExclusion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_arrival_visa_ceases",
+          "inputs": {
+            "heldTemporaryVisa": {
+              "var": "heldTemporaryVisa"
+            },
+            "applicableDeterminationInForce": {
+              "and": [
+                {
+                  "var": "inForce"
+                },
+                {
+                  "var": "classMatches"
+                },
+                {
+                  "not": {
+                    "rule": {
+                      "id": "migration_arrival_override",
+                      "inputs": {
+                        "visaExclusion": {
+                          "var": "visaExclusion"
+                        },
+                        "presentAtCommencement": {
+                          "var": "presentAtCommencement"
+                        },
+                        "familyOrCertificateExclusion": {
+                          "var": "familyOrCertificateExclusion"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_arrival_override",
+          "inputs": {
+            "visaExclusion": {
+              "var": "visaExclusion"
+            },
+            "presentAtCommencement": {
+              "var": "presentAtCommencement"
+            },
+            "familyOrCertificateExclusion": {
+              "var": "familyOrCertificateExclusion"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A statutory exclusion prevents application of the determination."
+    },
+    {
+      "id": "arrival-no-resume-outside-period",
+      "variables": [
+        "ceasedUnderOne",
+        "determinationEnded",
+        "leftSpecifiedClass",
+        "nowExcluded",
+        "withinVisaPeriod"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_arrival_visa_resumes",
+          "inputs": {
+            "ceasedUnderOne": {
+              "var": "ceasedUnderOne"
+            },
+            "withinVisaPeriod": {
+              "var": "withinVisaPeriod"
+            },
+            "determinationEnded": {
+              "var": "determinationEnded"
+            },
+            "leftSpecifiedClass": {
+              "var": "leftSpecifiedClass"
+            },
+            "nowExcluded": {
+              "var": "nowExcluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "withinVisaPeriod"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Resumption under section 84E(2) is limited to the visa period."
+    },
+    {
+      "id": "arrival-table-validity",
+      "variables": [
+        "failureToTable",
+        "withinTwoSittingDaysAfterMaking"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_arrival_validity",
+          "inputs": {
+            "failureToTable": {
+              "var": "failureToTable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "withinTwoSittingDaysAfterMaking"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Failure to table on time does not itself affect the determination’s validity."
+    },
+    {
+      "id": "arrival-repeal-endpoints",
+      "variables": [
+        "sixMonthsFromDayAfterCommencementEnded",
+        "specifiedPeriodEnded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_arrival_repeal",
+          "inputs": {
+            "specifiedPeriodEnded": {
+              "var": "specifiedPeriodEnded"
+            },
+            "sixMonthsFromDayAfterCommencementEnded": {
+              "var": "sixMonthsFromDayAfterCommencementEnded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "specifiedPeriodEnded"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The six-month endpoint may occur before the specified endpoint, absent earlier revocation."
+    },
+    {
+      "id": "arrival-repeat-single-active",
+      "variables": [
+        "moreThanOneActiveForClass",
+        "sameEventOrClass"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_arrival_repeat",
+          "inputs": {
+            "sameEventOrClass": {
+              "var": "sameEventOrClass"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_arrival_single_active",
+          "inputs": {
+            "moreThanOneActiveForClass": {
+              "var": "moreThanOneActiveForClass"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Repeat making is permitted while concurrent determinations for the same class are constrained."
     }
   ]
 }

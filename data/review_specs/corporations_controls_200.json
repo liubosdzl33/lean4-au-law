@@ -1,0 +1,48 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200",
+  "provision_key": "v3:8347ad9a4f33b899c4670fbdeae342f1cd7b5c6b78a7ed7931c1c1d3f7553978",
+  "provision_sha256": "ce25fb78ba58690114d5ce0e20d31707186b62dbde99d58d7d14726de13d4ff3",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200": {
+      "start": 0,
+      "end": 310,
+      "sha256": "ce25fb78ba58690114d5ce0e20d31707186b62dbde99d58d7d14726de13d4ff3"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_benefit_broad",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "benefitInquiry"
+      ],
+      "formula": {
+        "var": "benefitInquiry"
+      },
+      "review_note": "Benefit is interpreted broadly even where criminal or civil penalties may be involved.",
+      "passage_ids": [
+        "200"
+      ]
+    },
+    {
+      "id": "corp_benefit_substance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "economicCommercialSubstanceDiffersFromForm"
+      ],
+      "formula": {
+        "var": "economicCommercialSubstanceDiffersFromForm"
+      },
+      "review_note": "Economic and commercial substance prevails over legal form for the benefit inquiry.",
+      "passage_ids": [
+        "200"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "83",
+  "provision_key": "v3:c58af48d18320ead4d6cfebe877aca1ce24fa27969ca0632e785eee84cf94888",
+  "provision_sha256": "c0e89484c83410004a07f40035cc51a9a11ebbf641396f9b3c81139883318a98",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "83": {
+      "start": 0,
+      "end": 1732,
+      "sha256": "c0e89484c83410004a07f40035cc51a9a11ebbf641396f9b3c81139883318a98"
+    },
+    "83(1)": {
+      "start": 85,
+      "end": 1015,
+      "sha256": "c0b56d7f89b55bc44c799da79d4b6a0b873be0da50d25308230a1afc0b3102ac"
+    },
+    "83(2)": {
+      "start": 1015,
+      "end": 1732,
+      "sha256": "8ab6a118c7c3d0256649c2721a858172010d34ff0b3521113682ba3081d160f8"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_spouse_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "nameInIdentityDocument",
+        "accompaniesSpouseOrPartner",
+        "nameInVisaEndorsement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nameInIdentityDocument"
+          },
+          {
+            "var": "accompaniesSpouseOrPartner"
+          },
+          {
+            "var": "nameInVisaEndorsement"
+          }
+        ]
+      },
+      "review_note": "A spouse or de facto partner is included in the endorsed visa if the stated identity, accompaniment and endorsement conditions hold. Pre-July 2009 visas require historical definitions.",
+      "passage_ids": [
+        "83(1)"
+      ]
+    },
+    {
+      "id": "migration_child_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "nameInParentIdentityDocument",
+        "accompaniesParent",
+        "nameInVisaEndorsement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nameInParentIdentityDocument"
+          },
+          {
+            "var": "accompaniesParent"
+          },
+          {
+            "var": "nameInVisaEndorsement"
+          }
+        ]
+      },
+      "review_note": "A child is included in the parent’s endorsed visa if the stated conditions hold. Historical definitions may apply.",
+      "passage_ids": [
+        "83(2)"
+      ]
+    }
+  ]
+}

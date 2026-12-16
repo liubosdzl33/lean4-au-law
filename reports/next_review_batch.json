@@ -15,8 +15,8 @@
     {
       "source_key": "corporations-act-2001",
       "version_id": "C2026C00545",
-      "unmatched_headings": 4313,
-      "matched_headings": 42
+      "unmatched_headings": 4307,
+      "matched_headings": 48
     },
     {
       "source_key": "corporations-regulations-2001",
@@ -45,8 +45,8 @@
     {
       "source_key": "family-law-act-1975",
       "version_id": "C2025C00341",
-      "unmatched_headings": 694,
-      "matched_headings": 26
+      "unmatched_headings": 691,
+      "matched_headings": 29
     },
     {
       "source_key": "governor-general-act-1974",
@@ -63,8 +63,8 @@
     {
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
-      "unmatched_headings": 937,
-      "matched_headings": 22
+      "unmatched_headings": 929,
+      "matched_headings": 30
     },
     {
       "source_key": "migration-regulations-1994",
@@ -125,15 +125,15 @@
       "status": "no_matching_rule"
     },
     {
-      "id": "1310bdf120bbf502a832bd19b9a80ab9396c299f164d70bafacb72a5dfc2f039",
+      "id": "610eeb916f7e274b0bc54662aca645d4ddde13d53f0dedf293eb31c5e9df0a6f",
       "source_key": "corporations-act-2001",
       "version_id": "C2026C00545",
       "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
       "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
-      "provision": "200",
-      "provision_key": "v3:8347ad9a4f33b899c4670fbdeae342f1cd7b5c6b78a7ed7931c1c1d3f7553978",
-      "provision_sha256": "ce25fb78ba58690114d5ce0e20d31707186b62dbde99d58d7d14726de13d4ff3",
-      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200 Interpreting this Division",
+      "provision": "200D",
+      "provision_key": "v3:9ca63ebdef1ff6ac37c406729cf5791d1fd189d7c6a753b30d6984d9dd28742e",
+      "provision_sha256": "70950e3f964863eae96bf1e83eed7944b4238d0a6269d68d8c408f507d39d748",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200D Contravention to receive benefit without member approval",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -190,15 +190,15 @@
       "status": "no_matching_rule"
     },
     {
-      "id": "4c4d428177288a5b86cabc6471b0958a50a52dcd6e191286a13bbfed6404e726",
+      "id": "6b651a5603a5dc55209b6bf50ea6cdef80ff8b3022d7264a43bd2cd77e88ec61",
       "source_key": "family-law-act-1975",
       "version_id": "C2025C00341",
       "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
       "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
-      "provision": "65DAB",
-      "provision_key": "v3:33ff595d22208c40f1bfedb61970475b7bca7624db0727d33e09e53f2cb4f396",
-      "provision_sha256": "7616d98dcc4e78e0c4b1f29967ef63b923eb6508420b0724b05e314a520b12ee",
-      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DAB Court to have regard to parenting plans",
+      "provision": "65G",
+      "provision_key": "v3:9e1c83391059a8475bff69e443d2b7da0d9ef4c732a4029ff473ed035af7b132",
+      "provision_sha256": "680b58bacd33b8204b763761361e692f976d20f61240f169e9d85c6702717455",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65G Special conditions for making parenting order about whom a child lives with or the allocation of parental responsibility by consent in favour of non ‑ parent",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -229,15 +229,15 @@
       "status": "no_matching_rule"
     },
     {
-      "id": "a4c3126939a0fa89cd37e36a127e85a9ad56463c8f9b719a404ccb78b9ccebe4",
+      "id": "d022e23804de56332d74d314617533c4d14ff634b1d517ee5a275d037c0bd4cf",
       "source_key": "migration-act-1958",
       "version_id": "C2026C00522",
       "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
       "source_url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
-      "provision": "83",
-      "provision_key": "v3:c58af48d18320ead4d6cfebe877aca1ce24fa27969ca0632e785eee84cf94888",
-      "provision_sha256": "c0e89484c83410004a07f40035cc51a9a11ebbf641396f9b3c81139883318a98",
-      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 83 Certain persons taken to be included in spouse, de facto partner or parent’s visa",
+      "provision": "85",
+      "provision_key": "v3:cff7875170a469ea3514307286d98e257b593663e2df06a6fb9a877b7e1053a2",
+      "provision_sha256": "988ba1884367be5cbc2063862f62ae8b637c5b6b4ff62d58d869ede10b93d0c6",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AH — Limit on visas / section 85 Limit on visas",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -333,15 +333,15 @@
       "status": "no_matching_rule"
     },
     {
-      "id": "72de5fafd707b69b47b4a64aa8f50997253e4f1e42dcceda7a435e18f85ec636",
+      "id": "5f9f7b63ad6034d09aa2a2ce615ec63a34ddaa3276951724463fbcfe69ce06a1",
       "source_key": "corporations-act-2001",
       "version_id": "C2026C00545",
       "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
       "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
-      "provision": "200AA",
-      "provision_key": "v3:b0839daafc63f72dbf840ee063a753a83edec1c4aedbfc1b4a6b332cd7b9537b",
-      "provision_sha256": "cc628a7a6e0b8c212b9096296a4fde276a78ec9078f37a1a284fe78bd7eb9474",
-      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AA Meaning of managerial or executive office",
+      "provision": "200E",
+      "provision_key": "v3:addc0cc9608330ffbc4d331e1fdb17407d36a8ea9a68b06159f35e4beaccb2e4",
+      "provision_sha256": "34590f5ffbe641f83b038ee4f31b2bcc1bf48c2035839013491a30b1c4cc536b",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200E Approval by members",
       "matching_rule_ids": [],
       "status": "no_matching_rule"
     },
@@ -361,18 +361,18 @@
   ],
   "extractor_version": 5,
   "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
-  "ledger_sha256": "500892c98fa615adb635f9e1227bc674990c0344663577d4c910ae376d8caf5e",
+  "ledger_sha256": "f51392eb2f4715b6e2506f4c7fee5b79a98e13af814e0611457881d0031f14a4",
   "preferred": {
     "corporations-act-2001": [
-      "200",
-      "200AA"
+      "200D",
+      "200E",
+      "200F"
     ],
     "family-law-act-1975": [
-      "65DAB"
+      "65G"
     ],
     "migration-act-1958": [
-      "83",
-      "84"
+      "85"
     ]
   },
   "limits": "Matching rules do not establish complete legal coverage. Review each provision and its context."

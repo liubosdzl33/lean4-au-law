@@ -1,0 +1,132 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:06:54.166954+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "65F",
+  "provision_key": "v3:e926ce11bfb3e1f6a599a134cc0389f76b4c3cbbb95cae729b7138f6300b4cd4",
+  "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65F General requirements for counselling before parenting order made",
+  "extractor_version": 5,
+  "provision_sha256": "20c02020de65597f732a1c5323940bacea616b6401cebaa7627b0216f150ba69",
+  "focus": "2",
+  "focus_span": {
+    "start": 69,
+    "end": 751,
+    "sha256": "54819e5f40e669aad64a509f9daae0f1d290fa9d7f458eb2a338afe1d62a213b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the counselling gate satisfied? Name the rule counselling.",
+  "usage": {
+    "elapsed_ms": 2408.1,
+    "prompt_sha256": "470ae586e933b55c466d02d17a04a36a501620b4ac7417a45e9d89ca6164eaed",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 643,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 218,
+    "load_duration_ns": 129096104
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2296.57,
+        "prompt_sha256": "eb7d1028844fc19fdd594b476972b978ebc3103d17dc3ad9ddea17b2ab371ebe",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 433,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 224,
+        "load_duration_ns": 132699754
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2408.1,
+        "prompt_sha256": "470ae586e933b55c466d02d17a04a36a501620b4ac7417a45e9d89ca6164eaed",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 643,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 218,
+        "load_duration_ns": 129096104
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "counselling",
+    "meaning": "true means the court may make a parenting order if the parties have attended family counselling, or there is an urgent need, or a special circumstance, or it is not practicable to require counselling",
+    "inputs": [
+      "counselling_attended",
+      "urgent_need",
+      "special_circumstance",
+      "not_practicable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "counselling_attended",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "urgent_need",
+          "value": true
+        },
+        {
+          "input": "special_circumstance",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "not_practicable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the court's satisfaction process",
+      "does not model the definition of family violence or other special circumstances",
+      "does not model the conditions under which counselling is considered",
+      "does not model the interaction with subsection (3)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "counselling_attended"
+      },
+      {
+        "and": [
+          {
+            "var": "urgent_need"
+          },
+          {
+            "var": "special_circumstance"
+          }
+        ]
+      },
+      {
+        "var": "not_practicable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 171,
+    "end": 296,
+    "sha256": "cfc92972154f39b33821a9eb70747917fbbbfc3ede5a90b9fee770bc908454f8"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 13,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

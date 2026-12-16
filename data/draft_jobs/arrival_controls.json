@@ -1,0 +1,74 @@
+{
+  "jobs": [
+    {
+      "name": "retirement",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:ea95229a5ee07469659d187586a17947bff2a509669e3950a296aee6b07dde0d",
+      "focus": "1",
+      "task": "When is member approval required for a retirement benefit? Name the rule retirement."
+    },
+    {
+      "name": "transfer",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:3221cc42a942617b177552dc8223c005155b51dbda76ecc9bf5ebd472a037821",
+      "focus": "1",
+      "task": "When is a transfer benefit prohibited? Name the rule transfer."
+    },
+    {
+      "name": "plan",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:33ff595d22208c40f1bfedb61970475b7bca7624db0727d33e09e53f2cb4f396",
+      "focus": "",
+      "task": "When must a court consider a parenting plan? Name the rule plan."
+    },
+    {
+      "name": "counselling",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:e926ce11bfb3e1f6a599a134cc0389f76b4c3cbbb95cae729b7138f6300b4cd4",
+      "focus": "2",
+      "task": "When is the counselling gate satisfied? Name the rule counselling."
+    },
+    {
+      "name": "processing",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+      "focus": "2",
+      "task": "When must visa processing stop? Name the rule processing."
+    },
+    {
+      "name": "prerequisites",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "focus": "2",
+      "task": "What findings are required before an arrival determination? Name the rule prerequisites."
+    },
+    {
+      "name": "exclusion",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+      "focus": "4",
+      "task": "When is a non-citizen excluded from a determination? Name the rule exclusion."
+    },
+    {
+      "name": "revoke",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "focus": "5",
+      "task": "When may a permitted travel certificate be revoked? Name the rule revoke."
+    },
+    {
+      "name": "resume",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:c7c05616fd50bbf03842ba8c54db154d41a24086d5899ad67f7a52b8c3ac0f31",
+      "focus": "2",
+      "task": "When does a temporary visa resume? Name the rule resume."
+    },
+    {
+      "name": "validity",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:690789d51adc73cf78d77287082796ada79884c7c201e557c9f5f321b136b71f",
+      "focus": "3",
+      "task": "Does failure to table affect validity? Name the rule validity."
+    }
+  ]
+}

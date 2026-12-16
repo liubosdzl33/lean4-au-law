@@ -1,0 +1,59 @@
+{
+  "updated_at_utc": "2026-12-16T16:07:22.398567+00:00",
+  "jobs_sha256": "09321ca9c9e96c693234aa0581101cdf4cf9be3b3b29be0e1a385c074c346967",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "retirement",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 370, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 337, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/arrival_controls/retirement.arrival_controls_drafts.09321ca9c9e9.failure.json",
+      "failure_report_sha256": "2b60948fa65375aa62df3eb9a8685f3c252ca61fc81672f0194d95094f41c146"
+    },
+    {
+      "name": "transfer",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c518a2e55b27f6385f7b2eaf343e83919802aafc85f8c1daa29ea51a52938a57"
+    },
+    {
+      "name": "plan",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "91bc859e075172dc22898f9e5f23c492210baa0fad68919c19fc1cb9877689a0"
+    },
+    {
+      "name": "counselling",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f2005aa68630c613a9c00880ca82caf82c6c8968dd07e94ef3ad8e82a7ff37b5"
+    },
+    {
+      "name": "processing",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d3d4d8e1779d8d6459fcf069e1b1bb219280ae6d42cdd9c6bf7d9d17dee7e8cb"
+    },
+    {
+      "name": "prerequisites",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "55696c3178e4526bcfc0f36b9f9b31763ac5a013b4835efef26d644ad84089a7"
+    },
+    {
+      "name": "exclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f4542e34e9b5e962d57bfdde2eec6e337533a690c344560f37adad93a8c9d5a0"
+    },
+    {
+      "name": "revoke",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "208dfea77cf932dc113ae9c5fa7d7d8d9eff11718dd2c1bad95484033c9d8ea5"
+    },
+    {
+      "name": "resume",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5102af2d6eb87351a6495ea3e8a8611cd54450fdab01e6bccf24abb9c4733e4a"
+    },
+    {
+      "name": "validity",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "50f6f20aa2da38a72ab574a0922974972767168fda9fefadfef0aa429b3cac10"
+    }
+  ]
+}

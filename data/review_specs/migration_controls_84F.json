@@ -1,0 +1,86 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "84F",
+  "provision_key": "v3:690789d51adc73cf78d77287082796ada79884c7c201e557c9f5f321b136b71f",
+  "provision_sha256": "1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "84F": {
+      "start": 0,
+      "end": 585,
+      "sha256": "1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063"
+    },
+    "84F(1)": {
+      "start": 90,
+      "end": 331,
+      "sha256": "a3fc0d080491d78ad2345fc71d89982f3dbb80188525b432f11df1cb3385a087"
+    },
+    "84F(2)": {
+      "start": 331,
+      "end": 484,
+      "sha256": "ebb764c38d7e7252347c450a9568e6007363825489428cff154ab9802b8c98cb"
+    },
+    "84F(3)": {
+      "start": 484,
+      "end": 585,
+      "sha256": "037b416b20e9a6377eeec3f533668890d6f05152721a2938f1b9cb42c5e3db39"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_arrival_table",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "determinationMade"
+      ],
+      "formula": {
+        "var": "determinationMade"
+      },
+      "review_note": "The Minister must table a copy and reasons in each House.",
+      "passage_ids": [
+        "84F(1)"
+      ]
+    },
+    {
+      "id": "migration_arrival_table_timely",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "determinationMade",
+        "withinTwoSittingDaysAfterMaking"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationMade"
+          },
+          {
+            "var": "withinTwoSittingDaysAfterMaking"
+          }
+        ]
+      },
+      "review_note": "The tabling duty must be met within two sitting days of each House after the day of making.",
+      "passage_ids": [
+        "84F(2)"
+      ]
+    },
+    {
+      "id": "migration_arrival_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "failureToTable"
+      ],
+      "formula": {
+        "var": "failureToTable"
+      },
+      "review_note": "Failure to comply with tabling requirements does not affect validity.",
+      "passage_ids": [
+        "84F(3)"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "bf10dd1194191e65915618ee3b972c851d5544c8e44e7647a21e5cca2cb5033a",
+  "scenarios_sha256": "bc84855b53f958974dd2a605cda1dc2d149c7b926818fad9c6cb4cd2dd3449f6",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -3650,6 +3650,331 @@
           "source_key": "migration-act-1958",
           "provision": "82",
           "sha256": "dbb29a108fc945a28bf9130440b64d4b60004156751a97bc5f0b7fb4b211e000"
+        }
+      ]
+    },
+    {
+      "id": "retirement-approval-bar",
+      "interpretation": "Member approval removes the section 200B(1) prohibition to the extent approved.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_retirement_approval_bar",
+          "source_key": "corporations-act-2001",
+          "provision": "200B",
+          "sha256": "9ed00fd0e6773271c01142c4c53b3efe74893ce1e6170dbc5f3ef1f190768a1d"
+        }
+      ]
+    },
+    {
+      "id": "transfer-approval-bar",
+      "interpretation": "Section 200C(3) disapplies the prohibition to the extent of approval.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 15,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_transfer_benefit_bar",
+          "source_key": "corporations-act-2001",
+          "provision": "200C",
+          "sha256": "3ed529f5b5d3e35200c8429cbf8eff12efe064652c2ef81529dced427e136cf8"
+        }
+      ]
+    },
+    {
+      "id": "benefit-excluded",
+      "interpretation": "A prescribed exclusion overrides the inclusive benefit list.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 31,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_benefit_excluded",
+          "source_key": "corporations-act-2001",
+          "provision": "200AB",
+          "sha256": "b4c4a415e9ef5c737b169fd437e194e532aaebd838dc9d1addd45b7733b23860"
+        },
+        {
+          "id": "corp_benefit_included",
+          "source_key": "corporations-act-2001",
+          "provision": "200AB",
+          "sha256": "af588291babb84f3b222d32d9273e5cd760adf5c07b4b570843e6a03183f11ab"
+        }
+      ]
+    },
+    {
+      "id": "counselling-exception",
+      "interpretation": "Consent or an order until further order can disapply the counselling requirement even when the ordinary gate fails.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 24,
+      "barred": 4,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "allPartiesConsent": false,
+          "attendedCounselling": false,
+          "courtNotPracticable": false,
+          "courtUrgentOrSpecial": false,
+          "orderUntilFurtherOrder": true
+        },
+        {
+          "allPartiesConsent": true,
+          "attendedCounselling": false,
+          "courtNotPracticable": false,
+          "courtUrgentOrSpecial": false,
+          "orderUntilFurtherOrder": false
+        },
+        {
+          "allPartiesConsent": true,
+          "attendedCounselling": false,
+          "courtNotPracticable": false,
+          "courtUrgentOrSpecial": false,
+          "orderUntilFurtherOrder": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_counselling_exception",
+          "source_key": "family-law-act-1975",
+          "provision": "65F",
+          "sha256": "58335ef63b6e4d3db29d19b237708e695b1259ac21ccb24f0a93cc3723b275d3"
+        },
+        {
+          "id": "family_counselling_gate",
+          "source_key": "family-law-act-1975",
+          "provision": "65F",
+          "sha256": "a9ffb932b9dbe5804fa51162d45a725c2469af7e117dce531c8ac26667e30f2d"
+        }
+      ]
+    },
+    {
+      "id": "parenting-procedure-validity",
+      "interpretation": "A duty to include particulars can coexist with the rule preserving validity after noncompliance.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "failureUnderSection": true,
+          "makingParentingOrder": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_order_particulars",
+          "source_key": "family-law-act-1975",
+          "provision": "65DA",
+          "sha256": "28f3d15362d445e9e7443547c1d548c5bdf7ae1f6b18a37a51168e6d353415fe"
+        },
+        {
+          "id": "family_order_validity_preserved",
+          "source_key": "family-law-act-1975",
+          "provision": "65DA",
+          "sha256": "30c70c4fe406b33b945397d860e53ebd7f71bf761766c6dbd278ef20694c7136"
+        }
+      ]
+    },
+    {
+      "id": "processing-family-exception",
+      "interpretation": "A qualifying family application is outside the suspension bar.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 9,
+      "barred": 112,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_family_exception",
+          "source_key": "migration-act-1958",
+          "provision": "84",
+          "sha256": "bd6388856f4f95974279d2d6482d3250bd9b5ee4b4871e65d4f1eb7efe7fedeb"
+        },
+        {
+          "id": "migration_processing_bar",
+          "source_key": "migration-act-1958",
+          "provision": "84",
+          "sha256": "365ae8948b473734b0049d10427d65cfd477eaac3f27a94a94fd018448f81d4f"
+        }
+      ]
+    },
+    {
+      "id": "processing-prior-decision",
+      "interpretation": "Implementation of a prior decision is not stopped by the processing suspension.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_processing_bar",
+          "source_key": "migration-act-1958",
+          "provision": "84",
+          "sha256": "365ae8948b473734b0049d10427d65cfd477eaac3f27a94a94fd018448f81d4f"
+        }
+      ]
+    },
+    {
+      "id": "certificate-revocation-in-zone",
+      "interpretation": "A certificate cannot be revoked while the person is in the migration zone.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_certificate_revoke",
+          "source_key": "migration-act-1958",
+          "provision": "84D",
+          "sha256": "5c125f9cbcb020039c2f7f88392f5cb7434fae615d5f830208e7a015a208c6db"
+        }
+      ]
+    },
+    {
+      "id": "arrival-visa-exclusion",
+      "interpretation": "A statutory exclusion prevents application of the determination.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 56,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_arrival_override",
+          "source_key": "migration-act-1958",
+          "provision": "84C",
+          "sha256": "fd31e3947da71ef845068f4c5074e1b38dc4879a0390ab34a779bc48a9081132"
+        },
+        {
+          "id": "migration_arrival_visa_ceases",
+          "source_key": "migration-act-1958",
+          "provision": "84E",
+          "sha256": "ca3ce9c6e278b97f04aa4ec1f34f78e63ccdfd0072f61abf22e6c33296901e38"
+        }
+      ]
+    },
+    {
+      "id": "arrival-no-resume-outside-period",
+      "interpretation": "Resumption under section 84E(2) is limited to the visa period.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_arrival_visa_resumes",
+          "source_key": "migration-act-1958",
+          "provision": "84E",
+          "sha256": "942bcdb7bb1a09e2ab3f658e60b6a1c8586e93fa616d856542f36f8e54e8bd2c"
+        }
+      ]
+    },
+    {
+      "id": "arrival-table-validity",
+      "interpretation": "Failure to table on time does not itself affect the determination’s validity.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "failureToTable": true,
+          "withinTwoSittingDaysAfterMaking": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_arrival_validity",
+          "source_key": "migration-act-1958",
+          "provision": "84F",
+          "sha256": "683b9c42525ca498d4ba8e86d4128d8a54d8f9188615d4f49f880ab935247c43"
+        }
+      ]
+    },
+    {
+      "id": "arrival-repeal-endpoints",
+      "interpretation": "The six-month endpoint may occur before the specified endpoint, absent earlier revocation.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "sixMonthsFromDayAfterCommencementEnded": true,
+          "specifiedPeriodEnded": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_arrival_repeal",
+          "source_key": "migration-act-1958",
+          "provision": "84B",
+          "sha256": "98e2b259730b6e036fb69525e7a21862136ed503e83560e15163d879ac09f48d"
+        }
+      ]
+    },
+    {
+      "id": "arrival-repeat-single-active",
+      "interpretation": "Repeat making is permitted while concurrent determinations for the same class are constrained.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "moreThanOneActiveForClass": true,
+          "sameEventOrClass": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_arrival_repeat",
+          "source_key": "migration-act-1958",
+          "provision": "84B",
+          "sha256": "9a0d720ccff934f7c88990311aedafd07ed0f4da098d1844c3a88f3777748261"
+        },
+        {
+          "id": "migration_arrival_single_active",
+          "source_key": "migration-act-1958",
+          "provision": "84B",
+          "sha256": "48188f718007b0906cd267403eee46f7883a86f6b8fbe2de4fdf042b7d8c0ffd"
         }
       ]
     }

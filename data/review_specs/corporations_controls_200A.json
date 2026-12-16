@@ -1,0 +1,186 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200A",
+  "provision_key": "v3:8dec2d7593ebe23ed62d8472307b5f3e65b90bd8e63a722b7219c320e1747fff",
+  "provision_sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200A": {
+      "start": 0,
+      "end": 2313,
+      "sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3"
+    },
+    "200A(1)": {
+      "start": 95,
+      "end": 1517,
+      "sha256": "2a43f5ae36fdd7662b8dcd4d0f0342029078a6550b612378d71ab3b1f98c4cf7"
+    },
+    "200A(1A)": {
+      "start": 1517,
+      "end": 1852,
+      "sha256": "1120520994121bfb574ebf13b4231b010217f64b4fa106ca7d10dda9335c0b58"
+    },
+    "200A(2)": {
+      "start": 1852,
+      "end": 2313,
+      "sha256": "9f4285e0ad406743fdabb234c0341864a77f791d9632f92c923f197dcdeb9f28"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_retirement_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "compensationOrLossConnection",
+        "retirementConnection"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "compensationOrLossConnection"
+          },
+          {
+            "var": "retirementConnection"
+          }
+        ]
+      },
+      "review_note": "A benefit connected to loss or retirement falls within the general connection rule.",
+      "passage_ids": [
+        "200A(1)"
+      ]
+    },
+    {
+      "id": "corp_giving_benefit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "paymentMade",
+        "propertyInterestTransferred",
+        "otherBenefitGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "paymentMade"
+          },
+          {
+            "var": "propertyInterestTransferred"
+          },
+          {
+            "var": "otherBenefitGiven"
+          }
+        ]
+      },
+      "review_note": "Making a payment and transferring an interest are included in giving a benefit.",
+      "passage_ids": [
+        "200A(1)"
+      ]
+    },
+    {
+      "id": "corp_contract_benefit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "benefitGiven",
+        "contractRequiresBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitGiven"
+          },
+          {
+            "var": "contractRequiresBenefit"
+          }
+        ]
+      },
+      "review_note": "A contractual obligation does not prevent a person giving a benefit.",
+      "passage_ids": [
+        "200A(1)"
+      ]
+    },
+    {
+      "id": "corp_retirement_includes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "loss",
+        "resignation",
+        "deathWhileHoldingOffice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "loss"
+          },
+          {
+            "var": "resignation"
+          },
+          {
+            "var": "deathWhileHoldingOffice"
+          }
+        ]
+      },
+      "review_note": "Retirement includes loss, resignation and death while holding the office. Report inclusion is disregarded for determining retirement.",
+      "passage_ids": [
+        "200A(1)"
+      ]
+    },
+    {
+      "id": "corp_retirement_report_disregarded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "determiningRetirement"
+      ],
+      "formula": {
+        "var": "determiningRetirement"
+      },
+      "review_note": "Report inclusion is disregarded when determining whether a person has retired.",
+      "passage_ids": [
+        "200A(1)"
+      ]
+    },
+    {
+      "id": "corp_retirement_regulated",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "prescribedCircumstances"
+      ],
+      "formula": {
+        "var": "prescribedCircumstances"
+      },
+      "review_note": "Circumstances specified in regulations also connect a benefit with retirement.",
+      "passage_ids": [
+        "200A(1A)"
+      ]
+    },
+    {
+      "id": "corp_related_retirement_benefit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "benefitGiven",
+        "purposeIncludesEnablingRetirementBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitGiven"
+          },
+          {
+            "var": "purposeIncludesEnablingRetirementBenefit"
+          }
+        ]
+      },
+      "review_note": "A benefit enabling or assisting another retirement benefit is treated as connected to retirement.",
+      "passage_ids": [
+        "200A(2)"
+      ]
+    }
+  ]
+}

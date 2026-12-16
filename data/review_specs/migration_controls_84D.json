@@ -1,0 +1,230 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "84D",
+  "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+  "provision_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "84D": {
+      "start": 0,
+      "end": 2168,
+      "sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c"
+    },
+    "84D(1)": {
+      "start": 117,
+      "end": 499,
+      "sha256": "dd39880b5a0d13de40a9a8d3d69888c8388c71742046a342dadcdb22ac9e267c"
+    },
+    "84D(2)": {
+      "start": 499,
+      "end": 697,
+      "sha256": "649878f8448e0c46aa814c15fd7aafd850441d2f496e3b0f793a76ebb434dca5"
+    },
+    "84D(3)": {
+      "start": 697,
+      "end": 1101,
+      "sha256": "50bb8f448cecfde2add48b5b746aba22cb1ee027d7aee25d50212e023f7628ad"
+    },
+    "84D(4)": {
+      "start": 1101,
+      "end": 1156,
+      "sha256": "e5fb2b3d8e654ca0865e38aa579fe436644ca7d2d382985fb36b79ccf3383b17"
+    },
+    "84D(5)": {
+      "start": 1156,
+      "end": 1358,
+      "sha256": "2a8d3f4da2659379cdcb7da89a9e77570c2fc032885dbf4804875c52b45b4f0f"
+    },
+    "84D(6)": {
+      "start": 1358,
+      "end": 1492,
+      "sha256": "c89eb025f6952536ebb6569f760524b8f4aca605566d05839bc03129198f02a9"
+    },
+    "84D(7)": {
+      "start": 1492,
+      "end": 1591,
+      "sha256": "335298110b2944c737af62c6e6be8af363879abb565f8021496fd1f98267836b"
+    },
+    "84D(8)": {
+      "start": 1591,
+      "end": 1871,
+      "sha256": "abd256af6412cbdfe4735ec735ec4734983631d8e2668f00f36bb5795fb42688"
+    },
+    "84D(9)": {
+      "start": 1871,
+      "end": 2168,
+      "sha256": "044acdbd59089735b5c4c73d09cedddcc5add9bb502cdf3fa505efd2bdbe0d63"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_certificate_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ministerSatisfiedAppropriate"
+      ],
+      "formula": {
+        "var": "ministerSatisfiedAppropriate"
+      },
+      "review_note": "The Minister may issue a certificate if satisfied it is appropriate, whether requested or not.",
+      "passage_ids": [
+        "84D(1)"
+      ]
+    },
+    {
+      "id": "migration_certificate_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "nonCitizenOrAuthorised",
+        "requestWritten"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizenOrAuthorised"
+          },
+          {
+            "var": "requestWritten"
+          }
+        ]
+      },
+      "review_note": "A non-citizen or authorised representative may request a certificate in writing.",
+      "passage_ids": [
+        "84D(2)"
+      ]
+    },
+    {
+      "id": "migration_certificate_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "certificateIssued"
+      ],
+      "formula": {
+        "var": "certificateIssued"
+      },
+      "review_note": "An issued certificate prevails over the determination.",
+      "passage_ids": [
+        "84D(3)"
+      ]
+    },
+    {
+      "id": "migration_certificate_form_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "certificateIssued",
+        "inWriting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certificateIssued"
+          },
+          {
+            "not": {
+              "var": "inWriting"
+            }
+          }
+        ]
+      },
+      "review_note": "A certificate must be in writing; this predicate identifies a form failure.",
+      "passage_ids": [
+        "84D(4)"
+      ]
+    },
+    {
+      "id": "migration_certificate_revoke",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "minister",
+        "revocationWritten",
+        "inMigrationZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "var": "revocationWritten"
+          },
+          {
+            "not": {
+              "var": "inMigrationZone"
+            }
+          }
+        ]
+      },
+      "review_note": "The Minister may revoke in writing only while the person is outside the migration zone.",
+      "passage_ids": [
+        "84D(5)"
+      ]
+    },
+    {
+      "id": "migration_certificate_noninstrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "certificateOrRevocation"
+      ],
+      "formula": {
+        "var": "certificateOrRevocation"
+      },
+      "review_note": "A certificate and its revocation are not legislative instruments.",
+      "passage_ids": [
+        "84D(6)"
+      ]
+    },
+    {
+      "id": "migration_certificate_no_natural_justice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "issueOrRevocation"
+      ],
+      "formula": {
+        "var": "issueOrRevocation"
+      },
+      "review_note": "Natural justice rules do not apply to issue or revocation.",
+      "passage_ids": [
+        "84D(7)"
+      ]
+    },
+    {
+      "id": "migration_certificate_no_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "considerIssue"
+      ],
+      "formula": {
+        "var": "considerIssue"
+      },
+      "review_note": "There is no duty to consider issuing a certificate even on request.",
+      "passage_ids": [
+        "84D(8)"
+      ]
+    },
+    {
+      "id": "migration_certificate_report",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "halfYearEnded"
+      ],
+      "formula": {
+        "var": "halfYearEnded"
+      },
+      "review_note": "A report of the number issued is to be laid before each House as soon as practicable after each half-year.",
+      "passage_ids": [
+        "84D(9)"
+      ]
+    }
+  ]
+}

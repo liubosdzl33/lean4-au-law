@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:06:58.575816+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "84",
+  "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications",
+  "extractor_version": 5,
+  "provision_sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8",
+  "focus": "2",
+  "focus_span": {
+    "start": 306,
+    "end": 496,
+    "sha256": "ce909175e729b53880d9990dad40819e3d958ac7d156caf469952afc975b6df8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must visa processing stop? Name the rule processing.",
+  "usage": {
+    "elapsed_ms": 1586.26,
+    "prompt_sha256": "927217a4b7c28b084255299bef83faec6741476daa8665389d8ccdbd11592e19",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 325,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 127,
+    "load_duration_ns": 142392111
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1586.26,
+        "prompt_sha256": "927217a4b7c28b084255299bef83faec6741476daa8665389d8ccdbd11592e19",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 325,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 127,
+        "load_duration_ns": 142392111
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "visa_processing_stop_rule",
+    "meaning": "true means visa processing must stop on and after the commencement of an instrument under subsection (1)",
+    "inputs": [
+      "instrument_made_under_subsection_1",
+      "resumption_day_not_reached"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "instrument_made_under_subsection_1",
+          "value": true
+        },
+        {
+          "input": "resumption_day_not_reached",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific visa class is not modeled",
+      "the resumption day mechanism is not fully modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "instrument_made_under_subsection_1"
+      },
+      {
+        "not": {
+          "var": "resumption_day_not_reached"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 306,
+    "end": 495,
+    "sha256": "a1fa899409094fbf928942a9c6a2681667b90a98e15568fbac7e298a3fea8e4d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

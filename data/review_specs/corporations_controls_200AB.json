@@ -1,0 +1,78 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200AB",
+  "provision_key": "v3:25fc846b66ce34682e25c8b8d40c186a3e22ab9ca3dcfeb9f8df4782d75c4b1f",
+  "provision_sha256": "c8fbddf18a45c71998c0762c29b5360c0eae15f16d6ead7898c2e44cb76ba601",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200AB": {
+      "start": 0,
+      "end": 702,
+      "sha256": "c8fbddf18a45c71998c0762c29b5360c0eae15f16d6ead7898c2e44cb76ba601"
+    },
+    "200AB(1)": {
+      "start": 25,
+      "end": 468,
+      "sha256": "4e737b1a803426f1d2cb2139eb8daea929b8673b243468456bff89e8eeb6d1d0"
+    },
+    "200AB(2)": {
+      "start": 468,
+      "end": 702,
+      "sha256": "a28cdacd6c18e81a2475f14e4d18e37dd500db5073a189e47d92d7edb6fcf104"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_benefit_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "paymentOrConsideration",
+        "property",
+        "propertyInterest",
+        "legalOrEquitableRight",
+        "prescribedIncluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "paymentOrConsideration"
+          },
+          {
+            "var": "property"
+          },
+          {
+            "var": "propertyInterest"
+          },
+          {
+            "var": "legalOrEquitableRight"
+          },
+          {
+            "var": "prescribedIncluded"
+          }
+        ]
+      },
+      "review_note": "The inclusive list covers consideration, property, interests, rights and prescribed things.",
+      "passage_ids": [
+        "200AB(1)"
+      ]
+    },
+    {
+      "id": "corp_benefit_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prescribedExcluded"
+      ],
+      "formula": {
+        "var": "prescribedExcluded"
+      },
+      "review_note": "Regulations may exclude a thing from the definition.",
+      "passage_ids": [
+        "200AB(2)"
+      ]
+    }
+  ]
+}

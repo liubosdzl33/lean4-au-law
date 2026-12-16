@@ -1,0 +1,236 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "84",
+  "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+  "provision_sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "84": {
+      "start": 0,
+      "end": 1567,
+      "sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8"
+    },
+    "84(1)": {
+      "start": 56,
+      "end": 306,
+      "sha256": "4adcc6b4480bb894e26cd9f0ecdcd7b65f88e53a3e8f3509af4d58e216a2f438"
+    },
+    "84(2)": {
+      "start": 306,
+      "end": 496,
+      "sha256": "ce909175e729b53880d9990dad40819e3d958ac7d156caf469952afc975b6df8"
+    },
+    "84(3)": {
+      "start": 496,
+      "end": 939,
+      "sha256": "2f44caf47c39a486ffef613f6aa6b32c26c30ffd1fe001fa9d01096c2ba6cb91"
+    },
+    "84(4)": {
+      "start": 939,
+      "end": 1134,
+      "sha256": "d3739120a255b3aa6f67745038c513139cd738144f354e7ebff1f2ef41ef95a1"
+    },
+    "84(5)": {
+      "start": 1134,
+      "end": 1434,
+      "sha256": "5a4657accdf62fbac2c0d3c5833ba249735b06d6b462a4d4fe505e02e56e7b06"
+    },
+    "84(6)": {
+      "start": 1434,
+      "end": 1567,
+      "sha256": "866d0528d6160ec21d7ee75368c027399109fa1ae5dfa7028ea3ba0449c7b369"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_suspend_processing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "validInstrument",
+        "specifiedClass",
+        "beforeResumptionDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validInstrument"
+          },
+          {
+            "var": "specifiedClass"
+          },
+          {
+            "var": "beforeResumptionDay"
+          }
+        ]
+      },
+      "review_note": "A legislative instrument may stop dealing with applications of a specified class until the resumption day.",
+      "passage_ids": [
+        "84(1)"
+      ]
+    },
+    {
+      "id": "migration_processing_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "instrumentInForce",
+        "specifiedClass",
+        "beforeResumptionDay",
+        "familyException",
+        "implementPriorDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentInForce"
+          },
+          {
+            "var": "specifiedClass"
+          },
+          {
+            "var": "beforeResumptionDay"
+          },
+          {
+            "not": {
+              "var": "familyException"
+            }
+          },
+          {
+            "not": {
+              "var": "implementPriorDecision"
+            }
+          }
+        ]
+      },
+      "review_note": "No act is to be done on an application within the suspension, subject to subsections (3) and (4).",
+      "passage_ids": [
+        "84(2)"
+      ]
+    },
+    {
+      "id": "migration_family_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "qualifyingFamilyRelationship",
+        "australianCitizen",
+        "permanentVisaInEffect",
+        "ordinarilyResidentUnlimited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingFamilyRelationship"
+          },
+          {
+            "or": [
+              {
+                "var": "australianCitizen"
+              },
+              {
+                "var": "permanentVisaInEffect"
+              },
+              {
+                "var": "ordinarilyResidentUnlimited"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The listed family applications are unaffected by the determination.",
+      "passage_ids": [
+        "84(3)"
+      ]
+    },
+    {
+      "id": "migration_implement_prior",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "decisionBeforeDetermination",
+        "implementingDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decisionBeforeDetermination"
+          },
+          {
+            "var": "implementingDecision"
+          }
+        ]
+      },
+      "review_note": "Acts implementing a prior grant or refusal decision are not prevented.",
+      "passage_ids": [
+        "84(4)"
+      ]
+    },
+    {
+      "id": "migration_dependent_child",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "spouseOrPartner",
+        "underEighteen",
+        "age18To20",
+        "financialAndPsychological",
+        "physicalSupport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "spouseOrPartner"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "underEighteen"
+              },
+              {
+                "and": [
+                  {
+                    "var": "age18To20"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "financialAndPsychological"
+                      },
+                      {
+                        "var": "physicalSupport"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A dependent child has no spouse or de facto partner and meets an age and support condition.",
+      "passage_ids": [
+        "84(5)"
+      ]
+    },
+    {
+      "id": "migration_act_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "connectedWithActFunctionsOrPowers"
+      ],
+      "formula": {
+        "var": "connectedWithActFunctionsOrPowers"
+      },
+      "review_note": "An act includes an act connected with performing functions or exercising powers for this Act.",
+      "passage_ids": [
+        "84(6)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/arrival_controls/transfer.json",
+      "reviewed_rule": "corp_transfer_benefit_bar",
+      "variables": [
+        "given",
+        "manager",
+        "spouse",
+        "relative",
+        "associate"
+      ],
+      "candidate_bindings": {
+        "benefit_given": {
+          "var": "given"
+        },
+        "recipient_is_manager_or_executive": {
+          "var": "manager"
+        },
+        "recipient_is_spouse": {
+          "var": "spouse"
+        },
+        "recipient_is_relative": {
+          "var": "relative"
+        },
+        "recipient_is_associate": {
+          "var": "associate"
+        }
+      },
+      "reviewed_bindings": {
+        "givingBenefit": {
+          "var": "given"
+        },
+        "transferConnection": true,
+        "currentOrFormerManagerial": {
+          "var": "manager"
+        },
+        "spouseOfManagerial": {
+          "var": "spouse"
+        },
+        "relativeOfManagerialOrSpouse": {
+          "var": "relative"
+        },
+        "associateOrSpouseOfAssociate": {
+          "var": "associate"
+        },
+        "memberApproval": false
+      },
+      "assumptions": "Assume transfer connection and no approval. Recipient categories are alternatives and include the related persons specified in section 200C."
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/plan.json",
+      "reviewed_rule": "family_consider_recent_plan",
+      "variables": [
+        "exists",
+        "relates",
+        "best"
+      ],
+      "candidate_bindings": {
+        "parenting_plan_exists": {
+          "var": "exists"
+        },
+        "best_interests_child": {
+          "var": "best"
+        }
+      },
+      "reviewed_bindings": {
+        "makingParentingOrder": true,
+        "mostRecentPlanBetweenParents": {
+          "var": "exists"
+        },
+        "relatesToChild": {
+          "var": "relates"
+        },
+        "regardInBestInterests": {
+          "var": "best"
+        }
+      },
+      "assumptions": "Assume an order is being made and the plan is the most recent between the parents. Relation to the child remains a separate condition."
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/counselling.json",
+      "reviewed_rule": "family_counselling_gate",
+      "variables": [
+        "attended",
+        "urgent",
+        "special",
+        "impracticable"
+      ],
+      "candidate_bindings": {
+        "counselling_attended": {
+          "var": "attended"
+        },
+        "urgent_need": {
+          "var": "urgent"
+        },
+        "special_circumstance": {
+          "var": "special"
+        },
+        "not_practicable": {
+          "var": "impracticable"
+        }
+      },
+      "reviewed_bindings": {
+        "attendedCounselling": {
+          "var": "attended"
+        },
+        "courtUrgentOrSpecial": {
+          "or": [
+            {
+              "var": "urgent"
+            },
+            {
+              "var": "special"
+            }
+          ]
+        },
+        "courtNotPracticable": {
+          "var": "impracticable"
+        }
+      },
+      "assumptions": "Assume subsection (3) does not apply and the court is satisfied of the relevant urgent or special circumstances."
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/processing.json",
+      "reviewed_rule": "migration_processing_bar",
+      "variables": [
+        "instrument",
+        "before"
+      ],
+      "candidate_bindings": {
+        "instrument_made_under_subsection_1": {
+          "var": "instrument"
+        },
+        "resumption_day_not_reached": {
+          "var": "before"
+        }
+      },
+      "reviewed_bindings": {
+        "instrumentInForce": {
+          "var": "instrument"
+        },
+        "specifiedClass": true,
+        "beforeResumptionDay": {
+          "var": "before"
+        },
+        "familyException": false,
+        "implementPriorDecision": false
+      },
+      "assumptions": "Assume the instrument is in force, the application class matches and neither exception applies. Before denotes before resumption."
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/prerequisites.json",
+      "reviewed_rule": "migration_arrival_prerequisites",
+      "variables": [
+        "event",
+        "satisfied",
+        "i",
+        "ii",
+        "interest"
+      ],
+      "candidate_bindings": {
+        "event_occurred_outside_australia": {
+          "var": "event"
+        },
+        "condition_i_applies": {
+          "var": "i"
+        },
+        "condition_ii_applies": {
+          "var": "ii"
+        },
+        "national_interest_satisfied": {
+          "var": "interest"
+        }
+      },
+      "reviewed_bindings": {
+        "reasonablySatisfiedOutsideEvent": {
+          "var": "satisfied"
+        },
+        "riskRemain": {
+          "var": "i"
+        },
+        "visaMightNotGranted": {
+          "var": "ii"
+        },
+        "nationalInterest": {
+          "var": "interest"
+        }
+      },
+      "assumptions": "An event occurring is distinct from the Minister being reasonably satisfied of the external event. Risk routes and national interest require the Minister’s assessment."
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/exclusion.json",
+      "reviewed_rule": "migration_arrival_family_exclusion",
+      "variables": [
+        "citizen",
+        "permanent",
+        "resident",
+        "parent",
+        "certificate"
+      ],
+      "candidate_bindings": {
+        "spouse_of_australian_citizen": {
+          "var": "citizen"
+        },
+        "spouse_of_permanent_visa_holder": {
+          "var": "permanent"
+        },
+        "spouse_of_usually_resident": {
+          "var": "resident"
+        },
+        "parent_of_child_under_18_in_australia": {
+          "var": "parent"
+        },
+        "subject_of_permitted_travel_certificate": {
+          "var": "certificate"
+        }
+      },
+      "reviewed_bindings": {
+        "qualifyingFamilyRelationship": {
+          "or": [
+            {
+              "var": "citizen"
+            },
+            {
+              "var": "permanent"
+            },
+            {
+              "var": "resident"
+            }
+          ]
+        },
+        "parentOfChildUnder18InAustralia": {
+          "var": "parent"
+        },
+        "certificateInForce": {
+          "var": "certificate"
+        }
+      },
+      "assumptions": "Assume the described spouses meet the statutory sponsor conditions and the certificate is in force. Other qualifying family relationships are outside this binding."
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/revoke.json",
+      "reviewed_rule": "migration_certificate_revoke",
+      "variables": [
+        "outside",
+        "minister",
+        "written"
+      ],
+      "candidate_bindings": {
+        "non_citizen_not_in_migration_zone": {
+          "var": "outside"
+        }
+      },
+      "reviewed_bindings": {
+        "minister": {
+          "var": "minister"
+        },
+        "revocationWritten": {
+          "var": "written"
+        },
+        "inMigrationZone": {
+          "not": {
+            "var": "outside"
+          }
+        }
+      },
+      "assumptions": "The draft only considers location. Ministerial action and written revocation are separate requirements."
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/resume.json",
+      "reviewed_rule": "migration_arrival_visa_resumes",
+      "variables": [
+        "revoked",
+        "left",
+        "excluded",
+        "ceased",
+        "period"
+      ],
+      "candidate_bindings": {
+        "determination_revoked": {
+          "var": "revoked"
+        },
+        "class_ceased": {
+          "var": "left"
+        },
+        "non_citizen_becomes_subject": {
+          "var": "excluded"
+        }
+      },
+      "reviewed_bindings": {
+        "ceasedUnderOne": {
+          "var": "ceased"
+        },
+        "withinVisaPeriod": {
+          "var": "period"
+        },
+        "determinationEnded": {
+          "var": "revoked"
+        },
+        "leftSpecifiedClass": {
+          "var": "left"
+        },
+        "nowExcluded": {
+          "var": "excluded"
+        }
+      },
+      "assumptions": "Interpret the ambiguous draft phrase as becoming subject to an exclusion. Revocation is one way a determination ends. Prior cessation and the visa period are independent prerequisites."
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/validity.json",
+      "reviewed_rule": "migration_arrival_validity",
+      "variables": [
+        "failure"
+      ],
+      "candidate_bindings": {
+        "comply_sub1_or_sub2": {
+          "not": {
+            "var": "failure"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "failureToTable": {
+          "var": "failure"
+        }
+      },
+      "assumptions": "Interpret the draft as identifying failure to comply, the trigger for the statutory validity saving."
+    }
+  ]
+}

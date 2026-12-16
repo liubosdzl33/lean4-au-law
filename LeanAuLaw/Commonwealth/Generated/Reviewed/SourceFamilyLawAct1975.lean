@@ -1267,6 +1267,177 @@ theorem family_change_parenting_order_depends_on_changesEarlierOrder :
 theorem family_change_parenting_order_rejecting_assignment :
     family_change_parenting_order false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The order must set out obligations and possible consequences of contravention.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099. -/
+def family_order_particulars (makingParentingOrder : Bool) : Bool :=
+  makingParentingOrder
+theorem family_order_particulars_satisfying_assignment :
+    family_order_particulars true = true := rfl
+theorem family_order_particulars_depends_on_makingParentingOrder :
+    (family_order_particulars false = false) ∧
+      family_order_particulars true = true := by constructor <;> rfl
+theorem family_order_particulars_rejecting_assignment :
+    family_order_particulars false = false := rfl
+
+/- Reviewed on 2026-12-17. The court must explain available programs and location and recovery orders to unrepresented directed persons.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099. -/
+def family_explain_unrepresented (makingParentingOrder directedPersonUnrepresented : Bool) : Bool :=
+  (makingParentingOrder && directedPersonUnrepresented)
+theorem family_explain_unrepresented_satisfying_assignment :
+    family_explain_unrepresented true true = true := rfl
+theorem family_explain_unrepresented_depends_on_makingParentingOrder :
+    (family_explain_unrepresented false true = false) ∧
+      family_explain_unrepresented true true = true := by constructor <;> rfl
+theorem family_explain_unrepresented_depends_on_directedPersonUnrepresented :
+    (family_explain_unrepresented true false = false) ∧
+      family_explain_unrepresented true true = true := by constructor <;> rfl
+theorem family_explain_unrepresented_rejecting_assignment :
+    family_explain_unrepresented false false = false := rfl
+
+/- Reviewed on 2026-12-17. The court may provide a document about the subsection (3) matters.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099. -/
+def family_explanation_document (makingParentingOrder : Bool) : Bool :=
+  makingParentingOrder
+theorem family_explanation_document_satisfying_assignment :
+    family_explanation_document true = true := rfl
+theorem family_explanation_document_depends_on_makingParentingOrder :
+    (family_explanation_document false = false) ∧
+      family_explanation_document true = true := by constructor <;> rfl
+theorem family_explanation_document_rejecting_assignment :
+    family_explanation_document false = false := rfl
+
+/- Reviewed on 2026-12-17. The court may request the practitioner to explain the specified matters.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099. -/
+def family_request_practitioner (directedPersonRepresented : Bool) : Bool :=
+  directedPersonRepresented
+theorem family_request_practitioner_satisfying_assignment :
+    family_request_practitioner true = true := rfl
+theorem family_request_practitioner_depends_on_directedPersonRepresented :
+    (family_request_practitioner false = false) ∧
+      family_request_practitioner true = true := by constructor <;> rfl
+theorem family_request_practitioner_rejecting_assignment :
+    family_request_practitioner false = false := rfl
+
+/- Reviewed on 2026-12-17. The practitioner must comply with the court’s request.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099. -/
+def family_practitioner_duty (requestUnderSubsection5 : Bool) : Bool :=
+  requestUnderSubsection5
+theorem family_practitioner_duty_satisfying_assignment :
+    family_practitioner_duty true = true := rfl
+theorem family_practitioner_duty_depends_on_requestUnderSubsection5 :
+    (family_practitioner_duty false = false) ∧
+      family_practitioner_duty true = true := by constructor <;> rfl
+theorem family_practitioner_duty_rejecting_assignment :
+    family_practitioner_duty false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to comply does not affect the parenting order’s validity.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099. -/
+def family_order_validity_preserved (failureUnderSection : Bool) : Bool :=
+  failureUnderSection
+theorem family_order_validity_preserved_satisfying_assignment :
+    family_order_validity_preserved true = true := rfl
+theorem family_order_validity_preserved_depends_on_failureUnderSection :
+    (family_order_validity_preserved false = false) ∧
+      family_order_validity_preserved true = true := by constructor <;> rfl
+theorem family_order_validity_preserved_rejecting_assignment :
+    family_order_validity_preserved false = false := rfl
+
+/- Reviewed on 2026-12-17. Required material must be expressed in language likely to be readily understood by the recipient.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099. -/
+def family_plain_language (requiredParticularsOrExplanation : Bool) : Bool :=
+  requiredParticularsOrExplanation
+theorem family_plain_language_satisfying_assignment :
+    family_plain_language true = true := rfl
+theorem family_plain_language_depends_on_requiredParticularsOrExplanation :
+    (family_plain_language false = false) ∧
+      family_plain_language true = true := by constructor <;> rfl
+theorem family_plain_language_rejecting_assignment :
+    family_plain_language false = false := rfl
+
+/- Reviewed on 2026-12-17. When making an order, the court is to have regard to the most recent relevant plan if doing so is in the child’s best interests.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DAB Court to have regard to parenting plans.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 7616d98dcc4e78e0c4b1f29967ef63b923eb6508420b0724b05e314a520b12ee. -/
+def family_consider_recent_plan (makingParentingOrder mostRecentPlanBetweenParents relatesToChild regardInBestInterests : Bool) : Bool :=
+  (makingParentingOrder && mostRecentPlanBetweenParents && relatesToChild && regardInBestInterests)
+theorem family_consider_recent_plan_satisfying_assignment :
+    family_consider_recent_plan true true true true = true := rfl
+theorem family_consider_recent_plan_depends_on_makingParentingOrder :
+    (family_consider_recent_plan false true true true = false) ∧
+      family_consider_recent_plan true true true true = true := by constructor <;> rfl
+theorem family_consider_recent_plan_depends_on_mostRecentPlanBetweenParents :
+    (family_consider_recent_plan true false true true = false) ∧
+      family_consider_recent_plan true true true true = true := by constructor <;> rfl
+theorem family_consider_recent_plan_depends_on_relatesToChild :
+    (family_consider_recent_plan true true false true = false) ∧
+      family_consider_recent_plan true true true true = true := by constructor <;> rfl
+theorem family_consider_recent_plan_depends_on_regardInBestInterests :
+    (family_consider_recent_plan true true true false = false) ∧
+      family_consider_recent_plan true true true true = true := by constructor <;> rfl
+theorem family_consider_recent_plan_rejecting_assignment :
+    family_consider_recent_plan false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The counselling requirement has urgent or special circumstance and impracticability alternatives, subject to subsection (3).
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65F General requirements for counselling before parenting order made / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 20c02020de65597f732a1c5323940bacea616b6401cebaa7627b0216f150ba69. -/
+def family_counselling_gate (attendedCounselling courtUrgentOrSpecial courtNotPracticable : Bool) : Bool :=
+  (attendedCounselling || courtUrgentOrSpecial || courtNotPracticable)
+theorem family_counselling_gate_satisfying_assignment :
+    family_counselling_gate false false true = true := rfl
+theorem family_counselling_gate_depends_on_attendedCounselling :
+    (family_counselling_gate false false false = false) ∧
+      family_counselling_gate true false false = true := by constructor <;> rfl
+theorem family_counselling_gate_depends_on_courtUrgentOrSpecial :
+    (family_counselling_gate false false false = false) ∧
+      family_counselling_gate false true false = true := by constructor <;> rfl
+theorem family_counselling_gate_depends_on_courtNotPracticable :
+    (family_counselling_gate false false false = false) ∧
+      family_counselling_gate false false true = true := by constructor <;> rfl
+theorem family_counselling_gate_rejecting_assignment :
+    family_counselling_gate false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) does not apply to consent orders or orders until further order.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65F General requirements for counselling before parenting order made / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 20c02020de65597f732a1c5323940bacea616b6401cebaa7627b0216f150ba69. -/
+def family_counselling_exception (allPartiesConsent orderUntilFurtherOrder : Bool) : Bool :=
+  (allPartiesConsent || orderUntilFurtherOrder)
+theorem family_counselling_exception_satisfying_assignment :
+    family_counselling_exception false true = true := rfl
+theorem family_counselling_exception_depends_on_allPartiesConsent :
+    (family_counselling_exception false false = false) ∧
+      family_counselling_exception true false = true := by constructor <;> rfl
+theorem family_counselling_exception_depends_on_orderUntilFurtherOrder :
+    (family_counselling_exception false false = false) ∧
+      family_counselling_exception false true = true := by constructor <;> rfl
+theorem family_counselling_exception_rejecting_assignment :
+    family_counselling_exception false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -2046,5 +2217,125 @@ theorem family_change_parenting_order_input_assignments_are_distinct : (booleanA
 theorem family_change_parenting_order_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem family_change_parenting_order_truth_table_true_count : booleanTrueCount family_change_parenting_order_truth_table = 1 := by decide
 theorem family_change_parenting_order_truth_table_false_count : booleanFalseCount family_change_parenting_order_truth_table = 7 := by decide
+
+def family_order_particulars_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [makingParentingOrder] =>
+        family_order_particulars makingParentingOrder
+    | _ => false)
+theorem family_order_particulars_truth_table_row_count : family_order_particulars_truth_table.length = 2 := by simp [family_order_particulars_truth_table, booleanAssignments_length]
+theorem family_order_particulars_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_order_particulars_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_order_particulars_truth_table_true_count : booleanTrueCount family_order_particulars_truth_table = 1 := by decide
+theorem family_order_particulars_truth_table_false_count : booleanFalseCount family_order_particulars_truth_table = 1 := by decide
+
+def family_explain_unrepresented_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [makingParentingOrder, directedPersonUnrepresented] =>
+        family_explain_unrepresented makingParentingOrder directedPersonUnrepresented
+    | _ => false)
+theorem family_explain_unrepresented_truth_table_row_count : family_explain_unrepresented_truth_table.length = 4 := by simp [family_explain_unrepresented_truth_table, booleanAssignments_length]
+theorem family_explain_unrepresented_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_explain_unrepresented_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_explain_unrepresented_truth_table_true_count : booleanTrueCount family_explain_unrepresented_truth_table = 1 := by decide
+theorem family_explain_unrepresented_truth_table_false_count : booleanFalseCount family_explain_unrepresented_truth_table = 3 := by decide
+
+def family_explanation_document_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [makingParentingOrder] =>
+        family_explanation_document makingParentingOrder
+    | _ => false)
+theorem family_explanation_document_truth_table_row_count : family_explanation_document_truth_table.length = 2 := by simp [family_explanation_document_truth_table, booleanAssignments_length]
+theorem family_explanation_document_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_explanation_document_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_explanation_document_truth_table_true_count : booleanTrueCount family_explanation_document_truth_table = 1 := by decide
+theorem family_explanation_document_truth_table_false_count : booleanFalseCount family_explanation_document_truth_table = 1 := by decide
+
+def family_request_practitioner_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [directedPersonRepresented] =>
+        family_request_practitioner directedPersonRepresented
+    | _ => false)
+theorem family_request_practitioner_truth_table_row_count : family_request_practitioner_truth_table.length = 2 := by simp [family_request_practitioner_truth_table, booleanAssignments_length]
+theorem family_request_practitioner_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_request_practitioner_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_request_practitioner_truth_table_true_count : booleanTrueCount family_request_practitioner_truth_table = 1 := by decide
+theorem family_request_practitioner_truth_table_false_count : booleanFalseCount family_request_practitioner_truth_table = 1 := by decide
+
+def family_practitioner_duty_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [requestUnderSubsection5] =>
+        family_practitioner_duty requestUnderSubsection5
+    | _ => false)
+theorem family_practitioner_duty_truth_table_row_count : family_practitioner_duty_truth_table.length = 2 := by simp [family_practitioner_duty_truth_table, booleanAssignments_length]
+theorem family_practitioner_duty_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_practitioner_duty_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_practitioner_duty_truth_table_true_count : booleanTrueCount family_practitioner_duty_truth_table = 1 := by decide
+theorem family_practitioner_duty_truth_table_false_count : booleanFalseCount family_practitioner_duty_truth_table = 1 := by decide
+
+def family_order_validity_preserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [failureUnderSection] =>
+        family_order_validity_preserved failureUnderSection
+    | _ => false)
+theorem family_order_validity_preserved_truth_table_row_count : family_order_validity_preserved_truth_table.length = 2 := by simp [family_order_validity_preserved_truth_table, booleanAssignments_length]
+theorem family_order_validity_preserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_order_validity_preserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_order_validity_preserved_truth_table_true_count : booleanTrueCount family_order_validity_preserved_truth_table = 1 := by decide
+theorem family_order_validity_preserved_truth_table_false_count : booleanFalseCount family_order_validity_preserved_truth_table = 1 := by decide
+
+def family_plain_language_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [requiredParticularsOrExplanation] =>
+        family_plain_language requiredParticularsOrExplanation
+    | _ => false)
+theorem family_plain_language_truth_table_row_count : family_plain_language_truth_table.length = 2 := by simp [family_plain_language_truth_table, booleanAssignments_length]
+theorem family_plain_language_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_plain_language_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_plain_language_truth_table_true_count : booleanTrueCount family_plain_language_truth_table = 1 := by decide
+theorem family_plain_language_truth_table_false_count : booleanFalseCount family_plain_language_truth_table = 1 := by decide
+
+def family_consider_recent_plan_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [makingParentingOrder, mostRecentPlanBetweenParents, relatesToChild, regardInBestInterests] =>
+        family_consider_recent_plan makingParentingOrder mostRecentPlanBetweenParents relatesToChild regardInBestInterests
+    | _ => false)
+theorem family_consider_recent_plan_truth_table_row_count : family_consider_recent_plan_truth_table.length = 16 := by simp [family_consider_recent_plan_truth_table, booleanAssignments_length]
+theorem family_consider_recent_plan_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_consider_recent_plan_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_consider_recent_plan_truth_table_true_count : booleanTrueCount family_consider_recent_plan_truth_table = 1 := by decide
+theorem family_consider_recent_plan_truth_table_false_count : booleanFalseCount family_consider_recent_plan_truth_table = 15 := by decide
+
+def family_counselling_gate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [attendedCounselling, courtUrgentOrSpecial, courtNotPracticable] =>
+        family_counselling_gate attendedCounselling courtUrgentOrSpecial courtNotPracticable
+    | _ => false)
+theorem family_counselling_gate_truth_table_row_count : family_counselling_gate_truth_table.length = 8 := by simp [family_counselling_gate_truth_table, booleanAssignments_length]
+theorem family_counselling_gate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_counselling_gate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_counselling_gate_truth_table_true_count : booleanTrueCount family_counselling_gate_truth_table = 7 := by decide
+theorem family_counselling_gate_truth_table_false_count : booleanFalseCount family_counselling_gate_truth_table = 1 := by decide
+
+def family_counselling_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [allPartiesConsent, orderUntilFurtherOrder] =>
+        family_counselling_exception allPartiesConsent orderUntilFurtherOrder
+    | _ => false)
+theorem family_counselling_exception_truth_table_row_count : family_counselling_exception_truth_table.length = 4 := by simp [family_counselling_exception_truth_table, booleanAssignments_length]
+theorem family_counselling_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_counselling_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_counselling_exception_truth_table_true_count : booleanTrueCount family_counselling_exception_truth_table = 3 := by decide
+theorem family_counselling_exception_truth_table_false_count : booleanFalseCount family_counselling_exception_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

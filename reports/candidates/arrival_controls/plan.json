@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:06:48.651348+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "65DAB",
+  "provision_key": "v3:33ff595d22208c40f1bfedb61970475b7bca7624db0727d33e09e53f2cb4f396",
+  "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DAB Court to have regard to parenting plans",
+  "extractor_version": 5,
+  "provision_sha256": "7616d98dcc4e78e0c4b1f29967ef63b923eb6508420b0724b05e314a520b12ee",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 351,
+    "sha256": "7616d98dcc4e78e0c4b1f29967ef63b923eb6508420b0724b05e314a520b12ee"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must a court consider a parenting plan? Name the rule plan.",
+  "usage": {
+    "elapsed_ms": 1426.37,
+    "prompt_sha256": "330d0d0b6cb217f3ad67f47882dd5655991c2e497fc78d23af026d35fe601db8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 370,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 119,
+    "load_duration_ns": 132940378
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1426.37,
+        "prompt_sha256": "330d0d0b6cb217f3ad67f47882dd5655991c2e497fc78d23af026d35fe601db8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 370,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 119,
+        "load_duration_ns": 132940378
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_must_consider_plan",
+    "meaning": "true means the court must consider a parenting plan when making a parenting order",
+    "inputs": [
+      "parenting_plan_exists",
+      "best_interests_child"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "parenting_plan_exists",
+          "value": true
+        },
+        {
+          "input": "best_interests_child",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the court's discretion in applying the plan",
+      "the plan's relevance to the child",
+      "the plan's enforceability"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "parenting_plan_exists"
+      },
+      {
+        "var": "best_interests_child"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 46,
+    "end": 351,
+    "sha256": "7159e4f88a8afa0a9a7d7399a50a20d1770e50a4d39a7020cc2646bd7072c675"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

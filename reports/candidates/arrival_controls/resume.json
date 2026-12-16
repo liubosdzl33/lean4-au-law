@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:07:17.516859+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "84E",
+  "provision_key": "v3:c7c05616fd50bbf03842ba8c54db154d41a24086d5899ad67f7a52b8c3ac0f31",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84E Temporary visas of non ‑ citizens in class specified in arrival control determination cease to be in effect etc.",
+  "extractor_version": 5,
+  "provision_sha256": "ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4",
+  "focus": "2",
+  "focus_span": {
+    "start": 1108,
+    "end": 1735,
+    "sha256": "29191106d0f7e4eee4713ee6e2e07ab434c92cca783dc4c0628935069aaf557a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a temporary visa resume? Name the rule resume.",
+  "usage": {
+    "elapsed_ms": 1957.53,
+    "prompt_sha256": "f2aa5ebf56aff5ad89ab85bdfb90217b94206393e10ca827730ff5942e53aaf5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 455,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 130333511
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1957.53,
+        "prompt_sha256": "f2aa5ebf56aff5ad89ab85bdfb90217b94206393e10ca827730ff5942e53aaf5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 455,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 130333511
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "resume",
+    "meaning": "true means the temporary visa comes into effect again at a particular time during the visa period",
+    "inputs": [
+      "determination_revoked",
+      "class_ceased",
+      "non_citizen_becomes_subject"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "determination_revoked",
+          "value": true
+        },
+        {
+          "input": "class_ceased",
+          "value": true
+        },
+        {
+          "input": "non_citizen_becomes_subject",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the visa must have previously ceased to be in effect under subsection (1)",
+      "the particular time must be during the visa period",
+      "the cessation provisions not limited or otherwise affected are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "determination_revoked"
+      },
+      {
+        "var": "class_ceased"
+      },
+      {
+        "var": "non_citizen_becomes_subject"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1108,
+    "end": 1312,
+    "sha256": "d0d3ed5c869c13feb9d465f70e0e35ebd371b461fd34c977e833fe511adc4820"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

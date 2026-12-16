@@ -1,0 +1,354 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "84B",
+  "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+  "provision_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "84B": {
+      "start": 0,
+      "end": 3604,
+      "sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2"
+    },
+    "84B(1)": {
+      "start": 53,
+      "end": 557,
+      "sha256": "3e38634ec2a8d8c90d1ffd9d7a58168581f1a5a70a5424200571c5d027974bda"
+    },
+    "84B(2)": {
+      "start": 557,
+      "end": 1347,
+      "sha256": "a2e816b8b03f4aa7083be0a4b0ef5be61bce5a0ca55818126ddfd616acdbd6b1"
+    },
+    "84B(3)": {
+      "start": 1347,
+      "end": 1597,
+      "sha256": "7946633e9f2e963dfa07c1cef819a2d9d61bdce6309989e5b824ca40c321a06e"
+    },
+    "84B(4)": {
+      "start": 1597,
+      "end": 1760,
+      "sha256": "4f0ca2bc6ffcad92fe9a2acf217013fc11a12d24a86d7cbf4aef8c1c4ab6c41b"
+    },
+    "84B(5)": {
+      "start": 1760,
+      "end": 2148,
+      "sha256": "799c16c01a1ad75f4fb954e6cc0beab57374ebececf8af4bc91dc0caf22b9097"
+    },
+    "84B(6)": {
+      "start": 2148,
+      "end": 2476,
+      "sha256": "cac3c07c187996a76bc73fc191eb3e598c06fc6a1b1445e1a147141ab61681b0"
+    },
+    "84B(7)": {
+      "start": 2476,
+      "end": 2568,
+      "sha256": "668a4bf78d817e302fe82245e6ff7f2738318d23ff7c5a15432c6b893a08a80b"
+    },
+    "84B(8)": {
+      "start": 2568,
+      "end": 2667,
+      "sha256": "eaccc64bf9201394bacc88a585359c8e6edf5d8aa73abbef3b2668662029e0bc"
+    },
+    "84B(9)": {
+      "start": 2667,
+      "end": 2916,
+      "sha256": "faf0d5cfe3ce217ef0955781b3ba754331768ea3d4dc66b9c9fd13337ffe26cb"
+    },
+    "84B(10)": {
+      "start": 2916,
+      "end": 3115,
+      "sha256": "d863c7343f45fe3c9b8a34ef32cdc1fe474a5d9859d22584fe7f186a5cb77453"
+    },
+    "84B(11)": {
+      "start": 3115,
+      "end": 3235,
+      "sha256": "7c03dc2e351fb14455109d3fe4e71a72ca2c9d34be739e4edb6b3c09e0e941d6"
+    },
+    "84B(12)": {
+      "start": 3235,
+      "end": 3385,
+      "sha256": "0fbe39464025cafe5e714b9ffaccc83da389375cc86629e79c0aa180b33aca87"
+    },
+    "84B(13)": {
+      "start": 3385,
+      "end": 3604,
+      "sha256": "b5146bb7fe189b570c50efb9f6c81d36bd6c34abeb8c9031bd3b9daeb8dd135a"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_arrival_make",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ministerPersonally",
+        "instrument",
+        "specifiedClasses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerPersonally"
+          },
+          {
+            "var": "instrument"
+          },
+          {
+            "var": "specifiedClasses"
+          }
+        ]
+      },
+      "review_note": "The Minister personally may make a legislative instrument specifying application of section 84E to classes.",
+      "passage_ids": [
+        "84B(1)"
+      ]
+    },
+    {
+      "id": "migration_arrival_prerequisites",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reasonablySatisfiedOutsideEvent",
+        "riskRemain",
+        "visaMightNotGranted",
+        "nationalInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablySatisfiedOutsideEvent"
+          },
+          {
+            "or": [
+              {
+                "var": "riskRemain"
+              },
+              {
+                "var": "visaMightNotGranted"
+              }
+            ]
+          },
+          {
+            "var": "nationalInterest"
+          }
+        ]
+      },
+      "review_note": "The Minister must be reasonably satisfied of the external event, one risk route and national interest.",
+      "passage_ids": [
+        "84B(2)"
+      ]
+    },
+    {
+      "id": "migration_arrival_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "pmAgreesInWriting",
+        "diplomaticMinisterAgreesInWriting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pmAgreesInWriting"
+          },
+          {
+            "var": "diplomaticMinisterAgreesInWriting"
+          }
+        ]
+      },
+      "review_note": "Both specified Ministers must agree in writing before a determination is made.",
+      "passage_ids": [
+        "84B(3)"
+      ]
+    },
+    {
+      "id": "migration_arrival_revoke",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "ministerPersonally",
+        "instrument",
+        "existingDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerPersonally"
+          },
+          {
+            "var": "instrument"
+          },
+          {
+            "var": "existingDetermination"
+          }
+        ]
+      },
+      "review_note": "The Minister personally may revoke by legislative instrument.",
+      "passage_ids": [
+        "84B(4)"
+      ]
+    },
+    {
+      "id": "migration_arrival_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "periodSpecified",
+        "noLongerThanAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodSpecified"
+          },
+          {
+            "var": "noLongerThanAppropriate"
+          }
+        ]
+      },
+      "review_note": "The instrument must specify a period no longer than the Minister considers appropriate.",
+      "passage_ids": [
+        "84B(5)"
+      ]
+    },
+    {
+      "id": "migration_arrival_repeal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "specifiedPeriodEnded",
+        "sixMonthsFromDayAfterCommencementEnded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specifiedPeriodEnded"
+          },
+          {
+            "var": "sixMonthsFromDayAfterCommencementEnded"
+          }
+        ]
+      },
+      "review_note": "Unless revoked earlier, repeal occurs at the earlier of the two statutory endpoints.",
+      "passage_ids": [
+        "84B(6)"
+      ]
+    },
+    {
+      "id": "migration_arrival_personal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "makingOrRevoking",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingOrRevoking"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "review_note": "Only the Minister personally may make or revoke an arrival control determination.",
+      "passage_ids": [
+        "84B(7)"
+      ]
+    },
+    {
+      "id": "migration_arrival_no_natural_justice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "exerciseOfMakingOrRevoking"
+      ],
+      "formula": {
+        "var": "exerciseOfMakingOrRevoking"
+      },
+      "review_note": "Natural justice rules do not apply to making or revoking under this section.",
+      "passage_ids": [
+        "84B(8)"
+      ]
+    },
+    {
+      "id": "migration_arrival_no_variation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "proposedVariationUnder33_3"
+      ],
+      "formula": {
+        "var": "proposedVariationUnder33_3"
+      },
+      "review_note": "The general section 33(3) variation power does not apply to making a determination.",
+      "passage_ids": [
+        "84B(9)"
+      ]
+    },
+    {
+      "id": "migration_arrival_repeat",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "sameEventOrClass"
+      ],
+      "formula": {
+        "var": "sameEventOrClass"
+      },
+      "review_note": "The Act does not prevent repeat exercise for the same event or class.",
+      "passage_ids": [
+        "84B(10)"
+      ]
+    },
+    {
+      "id": "migration_arrival_different_classes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "11",
+      "boolean_inputs": [
+        "differentClassProvisions"
+      ],
+      "formula": {
+        "var": "differentClassProvisions"
+      },
+      "review_note": "A determination may make different provision for different classes.",
+      "passage_ids": [
+        "84B(11)"
+      ]
+    },
+    {
+      "id": "migration_arrival_single_active",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "12",
+      "boolean_inputs": [
+        "moreThanOneActiveForClass"
+      ],
+      "formula": {
+        "var": "moreThanOneActiveForClass"
+      },
+      "review_note": "The Minister must ensure only one determination is in force for a particular class at a time.",
+      "passage_ids": [
+        "84B(12)"
+      ]
+    },
+    {
+      "id": "migration_arrival_no_disallowance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "13",
+      "boolean_inputs": [
+        "determinationOrRevocation"
+      ],
+      "formula": {
+        "var": "determinationOrRevocation"
+      },
+      "review_note": "Legislation Act section 42 does not apply to a determination or its revocation.",
+      "passage_ids": [
+        "84B(13)"
+      ]
+    }
+  ]
+}

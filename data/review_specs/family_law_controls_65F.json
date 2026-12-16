@@ -1,0 +1,78 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65F",
+  "provision_key": "v3:e926ce11bfb3e1f6a599a134cc0389f76b4c3cbbb95cae729b7138f6300b4cd4",
+  "provision_sha256": "20c02020de65597f732a1c5323940bacea616b6401cebaa7627b0216f150ba69",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65F": {
+      "start": 0,
+      "end": 937,
+      "sha256": "20c02020de65597f732a1c5323940bacea616b6401cebaa7627b0216f150ba69"
+    },
+    "65F(2)": {
+      "start": 69,
+      "end": 751,
+      "sha256": "54819e5f40e669aad64a509f9daae0f1d290fa9d7f458eb2a338afe1d62a213b"
+    },
+    "65F(3)": {
+      "start": 751,
+      "end": 937,
+      "sha256": "b1575781b509d35ba35a20e466844cb458d06b4daab75a50155f427695f8ad93"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_counselling_gate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "attendedCounselling",
+        "courtUrgentOrSpecial",
+        "courtNotPracticable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "attendedCounselling"
+          },
+          {
+            "var": "courtUrgentOrSpecial"
+          },
+          {
+            "var": "courtNotPracticable"
+          }
+        ]
+      },
+      "review_note": "The counselling requirement has urgent or special circumstance and impracticability alternatives, subject to subsection (3).",
+      "passage_ids": [
+        "65F(2)"
+      ]
+    },
+    {
+      "id": "family_counselling_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "allPartiesConsent",
+        "orderUntilFurtherOrder"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "allPartiesConsent"
+          },
+          {
+            "var": "orderUntilFurtherOrder"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) does not apply to consent orders or orders until further order.",
+      "passage_ids": [
+        "65F(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:07:12.108981+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "84D",
+  "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen",
+  "extractor_version": 5,
+  "provision_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+  "focus": "5",
+  "focus_span": {
+    "start": 1156,
+    "end": 1358,
+    "sha256": "2a8d3f4da2659379cdcb7da89a9e77570c2fc032885dbf4804875c52b45b4f0f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a permitted travel certificate be revoked? Name the rule revoke.",
+  "usage": {
+    "elapsed_ms": 1637.06,
+    "prompt_sha256": "d6c4d2a044dc9cc391fef9aef298b1be5d4b185e99ff694a66df442e485ad38e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 351,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 147,
+    "load_duration_ns": 134477373
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1637.06,
+        "prompt_sha256": "d6c4d2a044dc9cc391fef9aef298b1be5d4b185e99ff694a66df442e485ad38e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 134477373
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "revoke",
+    "meaning": "true means the Minister may revoke the permitted travel certificate",
+    "inputs": [
+      "non_citizen_not_in_migration_zone"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "non_citizen_not_in_migration_zone",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the revocation is subject to the Minister's discretion",
+      "the certificate must be revoked in writing",
+      "the non-citizen must be at a particular time",
+      "the certificate must be in relation to a non-citizen"
+    ]
+  },
+  "formula": {
+    "var": "non_citizen_not_in_migration_zone"
+  },
+  "evidence_span": {
+    "start": 1156,
+    "end": 1343,
+    "sha256": "779bd8a63e59b68cff6528b045067275abf2ce2acd7579e7ab9d6d09245294de"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

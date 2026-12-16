@@ -3144,6 +3144,435 @@ theorem corp_contravening_indemnity_void_depends_on_contravenes199AOr199B :
 theorem corp_contravening_indemnity_void_rejecting_assignment :
     corp_contravening_indemnity_void false false = false := rfl
 
+/- Reviewed on 2026-12-17. Benefit is interpreted broadly even where criminal or civil penalties may be involved.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200 Interpreting this Division.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce25fb78ba58690114d5ce0e20d31707186b62dbde99d58d7d14726de13d4ff3. -/
+def corp_benefit_broad (benefitInquiry : Bool) : Bool :=
+  benefitInquiry
+theorem corp_benefit_broad_satisfying_assignment :
+    corp_benefit_broad true = true := rfl
+theorem corp_benefit_broad_depends_on_benefitInquiry :
+    (corp_benefit_broad false = false) ∧
+      corp_benefit_broad true = true := by constructor <;> rfl
+theorem corp_benefit_broad_rejecting_assignment :
+    corp_benefit_broad false = false := rfl
+
+/- Reviewed on 2026-12-17. Economic and commercial substance prevails over legal form for the benefit inquiry.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200 Interpreting this Division.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ce25fb78ba58690114d5ce0e20d31707186b62dbde99d58d7d14726de13d4ff3. -/
+def corp_benefit_substance (economicCommercialSubstanceDiffersFromForm : Bool) : Bool :=
+  economicCommercialSubstanceDiffersFromForm
+theorem corp_benefit_substance_satisfying_assignment :
+    corp_benefit_substance true = true := rfl
+theorem corp_benefit_substance_depends_on_economicCommercialSubstanceDiffersFromForm :
+    (corp_benefit_substance false = false) ∧
+      corp_benefit_substance true = true := by constructor <;> rfl
+theorem corp_benefit_substance_rejecting_assignment :
+    corp_benefit_substance false = false := rfl
+
+/- Reviewed on 2026-12-17. A benefit connected to loss or retirement falls within the general connection rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3. -/
+def corp_retirement_connection (compensationOrLossConnection retirementConnection : Bool) : Bool :=
+  (compensationOrLossConnection || retirementConnection)
+theorem corp_retirement_connection_satisfying_assignment :
+    corp_retirement_connection false true = true := rfl
+theorem corp_retirement_connection_depends_on_compensationOrLossConnection :
+    (corp_retirement_connection false false = false) ∧
+      corp_retirement_connection true false = true := by constructor <;> rfl
+theorem corp_retirement_connection_depends_on_retirementConnection :
+    (corp_retirement_connection false false = false) ∧
+      corp_retirement_connection false true = true := by constructor <;> rfl
+theorem corp_retirement_connection_rejecting_assignment :
+    corp_retirement_connection false false = false := rfl
+
+/- Reviewed on 2026-12-17. Making a payment and transferring an interest are included in giving a benefit.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3. -/
+def corp_giving_benefit (paymentMade propertyInterestTransferred otherBenefitGiven : Bool) : Bool :=
+  (paymentMade || propertyInterestTransferred || otherBenefitGiven)
+theorem corp_giving_benefit_satisfying_assignment :
+    corp_giving_benefit false false true = true := rfl
+theorem corp_giving_benefit_depends_on_paymentMade :
+    (corp_giving_benefit false false false = false) ∧
+      corp_giving_benefit true false false = true := by constructor <;> rfl
+theorem corp_giving_benefit_depends_on_propertyInterestTransferred :
+    (corp_giving_benefit false false false = false) ∧
+      corp_giving_benefit false true false = true := by constructor <;> rfl
+theorem corp_giving_benefit_depends_on_otherBenefitGiven :
+    (corp_giving_benefit false false false = false) ∧
+      corp_giving_benefit false false true = true := by constructor <;> rfl
+theorem corp_giving_benefit_rejecting_assignment :
+    corp_giving_benefit false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A contractual obligation does not prevent a person giving a benefit.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3. -/
+def corp_contract_benefit (benefitGiven contractRequiresBenefit : Bool) : Bool :=
+  (benefitGiven && contractRequiresBenefit)
+theorem corp_contract_benefit_satisfying_assignment :
+    corp_contract_benefit true true = true := rfl
+theorem corp_contract_benefit_depends_on_benefitGiven :
+    (corp_contract_benefit false true = false) ∧
+      corp_contract_benefit true true = true := by constructor <;> rfl
+theorem corp_contract_benefit_depends_on_contractRequiresBenefit :
+    (corp_contract_benefit true false = false) ∧
+      corp_contract_benefit true true = true := by constructor <;> rfl
+theorem corp_contract_benefit_rejecting_assignment :
+    corp_contract_benefit false false = false := rfl
+
+/- Reviewed on 2026-12-17. Retirement includes loss, resignation and death while holding the office. Report inclusion is disregarded for determining retirement.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3. -/
+def corp_retirement_includes (loss resignation deathWhileHoldingOffice : Bool) : Bool :=
+  (loss || resignation || deathWhileHoldingOffice)
+theorem corp_retirement_includes_satisfying_assignment :
+    corp_retirement_includes false false true = true := rfl
+theorem corp_retirement_includes_depends_on_loss :
+    (corp_retirement_includes false false false = false) ∧
+      corp_retirement_includes true false false = true := by constructor <;> rfl
+theorem corp_retirement_includes_depends_on_resignation :
+    (corp_retirement_includes false false false = false) ∧
+      corp_retirement_includes false true false = true := by constructor <;> rfl
+theorem corp_retirement_includes_depends_on_deathWhileHoldingOffice :
+    (corp_retirement_includes false false false = false) ∧
+      corp_retirement_includes false false true = true := by constructor <;> rfl
+theorem corp_retirement_includes_rejecting_assignment :
+    corp_retirement_includes false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Report inclusion is disregarded when determining whether a person has retired.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3. -/
+def corp_retirement_report_disregarded (determiningRetirement : Bool) : Bool :=
+  determiningRetirement
+theorem corp_retirement_report_disregarded_satisfying_assignment :
+    corp_retirement_report_disregarded true = true := rfl
+theorem corp_retirement_report_disregarded_depends_on_determiningRetirement :
+    (corp_retirement_report_disregarded false = false) ∧
+      corp_retirement_report_disregarded true = true := by constructor <;> rfl
+theorem corp_retirement_report_disregarded_rejecting_assignment :
+    corp_retirement_report_disregarded false = false := rfl
+
+/- Reviewed on 2026-12-17. Circumstances specified in regulations also connect a benefit with retirement.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3. -/
+def corp_retirement_regulated (prescribedCircumstances : Bool) : Bool :=
+  prescribedCircumstances
+theorem corp_retirement_regulated_satisfying_assignment :
+    corp_retirement_regulated true = true := rfl
+theorem corp_retirement_regulated_depends_on_prescribedCircumstances :
+    (corp_retirement_regulated false = false) ∧
+      corp_retirement_regulated true = true := by constructor <;> rfl
+theorem corp_retirement_regulated_rejecting_assignment :
+    corp_retirement_regulated false = false := rfl
+
+/- Reviewed on 2026-12-17. A benefit enabling or assisting another retirement benefit is treated as connected to retirement.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3. -/
+def corp_related_retirement_benefit (benefitGiven purposeIncludesEnablingRetirementBenefit : Bool) : Bool :=
+  (benefitGiven && purposeIncludesEnablingRetirementBenefit)
+theorem corp_related_retirement_benefit_satisfying_assignment :
+    corp_related_retirement_benefit true true = true := rfl
+theorem corp_related_retirement_benefit_depends_on_benefitGiven :
+    (corp_related_retirement_benefit false true = false) ∧
+      corp_related_retirement_benefit true true = true := by constructor <;> rfl
+theorem corp_related_retirement_benefit_depends_on_purposeIncludesEnablingRetirementBenefit :
+    (corp_related_retirement_benefit true false = false) ∧
+      corp_related_retirement_benefit true true = true := by constructor <;> rfl
+theorem corp_related_retirement_benefit_rejecting_assignment :
+    corp_related_retirement_benefit false false = false := rfl
+
+/- Reviewed on 2026-12-17. For the relevant disclosing company, the previous report inclusion identifies the office for the current year.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AA Meaning of managerial or executive office / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cc628a7a6e0b8c212b9096296a4fde276a78ec9078f37a1a284fe78bd7eb9474. -/
+def corp_managerial_reported (disclosingEntity section300AAppliedPrevious detailsInPreviousReport : Bool) : Bool :=
+  (disclosingEntity && section300AAppliedPrevious && detailsInPreviousReport)
+theorem corp_managerial_reported_satisfying_assignment :
+    corp_managerial_reported true true true = true := rfl
+theorem corp_managerial_reported_depends_on_disclosingEntity :
+    (corp_managerial_reported false true true = false) ∧
+      corp_managerial_reported true true true = true := by constructor <;> rfl
+theorem corp_managerial_reported_depends_on_section300AAppliedPrevious :
+    (corp_managerial_reported true false true = false) ∧
+      corp_managerial_reported true true true = true := by constructor <;> rfl
+theorem corp_managerial_reported_depends_on_detailsInPreviousReport :
+    (corp_managerial_reported true true false = false) ∧
+      corp_managerial_reported true true true = true := by constructor <;> rfl
+theorem corp_managerial_reported_rejecting_assignment :
+    corp_managerial_reported false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The office is taken to be held for the year unless and until retirement. A time-specific model is needed for part-year retirement.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AA Meaning of managerial or executive office / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cc628a7a6e0b8c212b9096296a4fde276a78ec9078f37a1a284fe78bd7eb9474. -/
+def corp_managerial_year (heldUnderSubsection1 retiredBeforeYearEnd : Bool) : Bool :=
+  (heldUnderSubsection1 && (!retiredBeforeYearEnd))
+theorem corp_managerial_year_satisfying_assignment :
+    corp_managerial_year true false = true := rfl
+theorem corp_managerial_year_depends_on_heldUnderSubsection1 :
+    (corp_managerial_year false false = false) ∧
+      corp_managerial_year true false = true := by constructor <;> rfl
+theorem corp_managerial_year_depends_on_retiredBeforeYearEnd :
+    (corp_managerial_year true false = true) ∧
+      corp_managerial_year true true = false := by constructor <;> rfl
+theorem corp_managerial_year_rejecting_assignment :
+    corp_managerial_year false false = false := rfl
+
+/- Reviewed on 2026-12-17. For other bodies, the definition includes directors and specified management offices held by directors.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AA Meaning of managerial or executive office / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: cc628a7a6e0b8c212b9096296a4fde276a78ec9078f37a1a284fe78bd7eb9474. -/
+def corp_managerial_other (coveredBySubsection1 directorOffice managementOffice alsoDirectorOfBodyOrRelated : Bool) : Bool :=
+  ((!coveredBySubsection1) && (directorOffice || (managementOffice && alsoDirectorOfBodyOrRelated)))
+theorem corp_managerial_other_satisfying_assignment :
+    corp_managerial_other false false true true = true := rfl
+theorem corp_managerial_other_depends_on_coveredBySubsection1 :
+    (corp_managerial_other false false true true = true) ∧
+      corp_managerial_other true false true true = false := by constructor <;> rfl
+theorem corp_managerial_other_depends_on_directorOffice :
+    (corp_managerial_other false false false false = false) ∧
+      corp_managerial_other false true false false = true := by constructor <;> rfl
+theorem corp_managerial_other_depends_on_managementOffice :
+    (corp_managerial_other false false false true = false) ∧
+      corp_managerial_other false false true true = true := by constructor <;> rfl
+theorem corp_managerial_other_depends_on_alsoDirectorOfBodyOrRelated :
+    (corp_managerial_other false false true false = false) ∧
+      corp_managerial_other false false true true = true := by constructor <;> rfl
+theorem corp_managerial_other_rejecting_assignment :
+    corp_managerial_other false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The inclusive list covers consideration, property, interests, rights and prescribed things.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AB Meaning of benefit / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c8fbddf18a45c71998c0762c29b5360c0eae15f16d6ead7898c2e44cb76ba601. -/
+def corp_benefit_included (paymentOrConsideration property propertyInterest legalOrEquitableRight prescribedIncluded : Bool) : Bool :=
+  (paymentOrConsideration || property || propertyInterest || legalOrEquitableRight || prescribedIncluded)
+theorem corp_benefit_included_satisfying_assignment :
+    corp_benefit_included false false false false true = true := rfl
+theorem corp_benefit_included_depends_on_paymentOrConsideration :
+    (corp_benefit_included false false false false false = false) ∧
+      corp_benefit_included true false false false false = true := by constructor <;> rfl
+theorem corp_benefit_included_depends_on_property :
+    (corp_benefit_included false false false false false = false) ∧
+      corp_benefit_included false true false false false = true := by constructor <;> rfl
+theorem corp_benefit_included_depends_on_propertyInterest :
+    (corp_benefit_included false false false false false = false) ∧
+      corp_benefit_included false false true false false = true := by constructor <;> rfl
+theorem corp_benefit_included_depends_on_legalOrEquitableRight :
+    (corp_benefit_included false false false false false = false) ∧
+      corp_benefit_included false false false true false = true := by constructor <;> rfl
+theorem corp_benefit_included_depends_on_prescribedIncluded :
+    (corp_benefit_included false false false false false = false) ∧
+      corp_benefit_included false false false false true = true := by constructor <;> rfl
+theorem corp_benefit_included_rejecting_assignment :
+    corp_benefit_included false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Regulations may exclude a thing from the definition.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AB Meaning of benefit / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c8fbddf18a45c71998c0762c29b5360c0eae15f16d6ead7898c2e44cb76ba601. -/
+def corp_benefit_excluded (prescribedExcluded : Bool) : Bool :=
+  prescribedExcluded
+theorem corp_benefit_excluded_satisfying_assignment :
+    corp_benefit_excluded true = true := rfl
+theorem corp_benefit_excluded_depends_on_prescribedExcluded :
+    (corp_benefit_excluded false = false) ∧
+      corp_benefit_excluded true = true := by constructor <;> rfl
+theorem corp_benefit_excluded_rejecting_assignment :
+    corp_benefit_excluded false = false := rfl
+
+/- Reviewed on 2026-12-17. Covered entities must not give the specified retirement benefit without approval, subject to statutory exceptions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b. -/
+def corp_retirement_approval_bar (coveredEntity retirementConnected companyOrRelatedOffice managerialOffice managerialWithinThreeYears memberApproval exceptionApplies : Bool) : Bool :=
+  (coveredEntity && retirementConnected && companyOrRelatedOffice && (managerialOffice || managerialWithinThreeYears) && (!memberApproval) && (!exceptionApplies))
+theorem corp_retirement_approval_bar_satisfying_assignment :
+    corp_retirement_approval_bar true true true false true false false = true := rfl
+theorem corp_retirement_approval_bar_depends_on_coveredEntity :
+    (corp_retirement_approval_bar false true true false true false false = false) ∧
+      corp_retirement_approval_bar true true true false true false false = true := by constructor <;> rfl
+theorem corp_retirement_approval_bar_depends_on_retirementConnected :
+    (corp_retirement_approval_bar true false true false true false false = false) ∧
+      corp_retirement_approval_bar true true true false true false false = true := by constructor <;> rfl
+theorem corp_retirement_approval_bar_depends_on_companyOrRelatedOffice :
+    (corp_retirement_approval_bar true true false false true false false = false) ∧
+      corp_retirement_approval_bar true true true false true false false = true := by constructor <;> rfl
+theorem corp_retirement_approval_bar_depends_on_managerialOffice :
+    (corp_retirement_approval_bar true true true false false false false = false) ∧
+      corp_retirement_approval_bar true true true true false false false = true := by constructor <;> rfl
+theorem corp_retirement_approval_bar_depends_on_managerialWithinThreeYears :
+    (corp_retirement_approval_bar true true true false false false false = false) ∧
+      corp_retirement_approval_bar true true true false true false false = true := by constructor <;> rfl
+theorem corp_retirement_approval_bar_depends_on_memberApproval :
+    (corp_retirement_approval_bar true true true false true false false = true) ∧
+      corp_retirement_approval_bar true true true false true true false = false := by constructor <;> rfl
+theorem corp_retirement_approval_bar_depends_on_exceptionApplies :
+    (corp_retirement_approval_bar true true true false true false false = true) ∧
+      corp_retirement_approval_bar true true true false true false true = false := by constructor <;> rfl
+theorem corp_retirement_approval_bar_rejecting_assignment :
+    corp_retirement_approval_bar false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company, a covered associate or prescribed superannuation fund is an entity for subsection (1).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (1AA).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b. -/
+def corp_retirement_entity (company coveredAssociate prescribedSuperFund : Bool) : Bool :=
+  (company || coveredAssociate || prescribedSuperFund)
+theorem corp_retirement_entity_satisfying_assignment :
+    corp_retirement_entity false false true = true := rfl
+theorem corp_retirement_entity_depends_on_company :
+    (corp_retirement_entity false false false = false) ∧
+      corp_retirement_entity true false false = true := by constructor <;> rfl
+theorem corp_retirement_entity_depends_on_coveredAssociate :
+    (corp_retirement_entity false false false = false) ∧
+      corp_retirement_entity false true false = true := by constructor <;> rfl
+theorem corp_retirement_entity_depends_on_prescribedSuperFund :
+    (corp_retirement_entity false false false = false) ∧
+      corp_retirement_entity false false true = true := by constructor <;> rfl
+theorem corp_retirement_entity_rejecting_assignment :
+    corp_retirement_entity false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Strict liability applies to the retirement-connection circumstance.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b. -/
+def corp_retirement_strict (offenceBasedOnSubsection1 : Bool) : Bool :=
+  offenceBasedOnSubsection1
+theorem corp_retirement_strict_satisfying_assignment :
+    corp_retirement_strict true = true := rfl
+theorem corp_retirement_strict_depends_on_offenceBasedOnSubsection1 :
+    (corp_retirement_strict false = false) ∧
+      corp_retirement_strict true = true := by constructor <;> rfl
+theorem corp_retirement_strict_rejecting_assignment :
+    corp_retirement_strict false = false := rfl
+
+/- Reviewed on 2026-12-17. A qualifying transfer can make a fund prescribed in relation to the company.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b. -/
+def corp_prescribed_fund (companyOrAssociateTransferInPrescribedCircumstances prescribedFundTransferInPrescribedCircumstances : Bool) : Bool :=
+  (companyOrAssociateTransferInPrescribedCircumstances || prescribedFundTransferInPrescribedCircumstances)
+theorem corp_prescribed_fund_satisfying_assignment :
+    corp_prescribed_fund false true = true := rfl
+theorem corp_prescribed_fund_depends_on_companyOrAssociateTransferInPrescribedCircumstances :
+    (corp_prescribed_fund false false = false) ∧
+      corp_prescribed_fund true false = true := by constructor <;> rfl
+theorem corp_prescribed_fund_depends_on_prescribedFundTransferInPrescribedCircumstances :
+    (corp_prescribed_fund false false = false) ∧
+      corp_prescribed_fund false true = true := by constructor <;> rfl
+theorem corp_prescribed_fund_rejecting_assignment :
+    corp_prescribed_fund false false = false := rfl
+
+/- Reviewed on 2026-12-17. The prescribed circumstances require the sole purpose of enabling or assisting the retirement benefit.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b. -/
+def corp_prescribed_fund_circumstances (qualifyingFundTransfer solelyToEnableRetirementBenefit : Bool) : Bool :=
+  (qualifyingFundTransfer && solelyToEnableRetirementBenefit)
+theorem corp_prescribed_fund_circumstances_satisfying_assignment :
+    corp_prescribed_fund_circumstances true true = true := rfl
+theorem corp_prescribed_fund_circumstances_depends_on_qualifyingFundTransfer :
+    (corp_prescribed_fund_circumstances false true = false) ∧
+      corp_prescribed_fund_circumstances true true = true := by constructor <;> rfl
+theorem corp_prescribed_fund_circumstances_depends_on_solelyToEnableRetirementBenefit :
+    (corp_prescribed_fund_circumstances true false = false) ∧
+      corp_prescribed_fund_circumstances true true = true := by constructor <;> rfl
+theorem corp_prescribed_fund_circumstances_rejecting_assignment :
+    corp_prescribed_fund_circumstances false false = false := rfl
+
+/- Reviewed on 2026-12-17. The prohibition for transfer-connected benefits covers the specified persons, subject to member approval under subsection (3).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200C Benefits on transfer of undertaking or property need membership approval / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fc3c7c2d9914160a8486491cdf9b949014bcd7e5d8021d19f17aef83df4c1dc3. -/
+def corp_transfer_benefit_bar (givingBenefit transferConnection currentOrFormerManagerial spouseOfManagerial relativeOfManagerialOrSpouse associateOrSpouseOfAssociate memberApproval : Bool) : Bool :=
+  (givingBenefit && transferConnection && (currentOrFormerManagerial || spouseOfManagerial || relativeOfManagerialOrSpouse || associateOrSpouseOfAssociate) && (!memberApproval))
+theorem corp_transfer_benefit_bar_satisfying_assignment :
+    corp_transfer_benefit_bar true true false false false true false = true := rfl
+theorem corp_transfer_benefit_bar_depends_on_givingBenefit :
+    (corp_transfer_benefit_bar false true false false false true false = false) ∧
+      corp_transfer_benefit_bar true true false false false true false = true := by constructor <;> rfl
+theorem corp_transfer_benefit_bar_depends_on_transferConnection :
+    (corp_transfer_benefit_bar true false false false false true false = false) ∧
+      corp_transfer_benefit_bar true true false false false true false = true := by constructor <;> rfl
+theorem corp_transfer_benefit_bar_depends_on_currentOrFormerManagerial :
+    (corp_transfer_benefit_bar true true false false false false false = false) ∧
+      corp_transfer_benefit_bar true true true false false false false = true := by constructor <;> rfl
+theorem corp_transfer_benefit_bar_depends_on_spouseOfManagerial :
+    (corp_transfer_benefit_bar true true false false false false false = false) ∧
+      corp_transfer_benefit_bar true true false true false false false = true := by constructor <;> rfl
+theorem corp_transfer_benefit_bar_depends_on_relativeOfManagerialOrSpouse :
+    (corp_transfer_benefit_bar true true false false false false false = false) ∧
+      corp_transfer_benefit_bar true true false false true false false = true := by constructor <;> rfl
+theorem corp_transfer_benefit_bar_depends_on_associateOrSpouseOfAssociate :
+    (corp_transfer_benefit_bar true true false false false false false = false) ∧
+      corp_transfer_benefit_bar true true false false false true false = true := by constructor <;> rfl
+theorem corp_transfer_benefit_bar_depends_on_memberApproval :
+    (corp_transfer_benefit_bar true true false false false true false = true) ∧
+      corp_transfer_benefit_bar true true false false false true true = false := by constructor <;> rfl
+theorem corp_transfer_benefit_bar_rejecting_assignment :
+    corp_transfer_benefit_bar false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Strict liability applies to the undertaking or property transfer circumstance.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200C Benefits on transfer of undertaking or property need membership approval / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fc3c7c2d9914160a8486491cdf9b949014bcd7e5d8021d19f17aef83df4c1dc3. -/
+def corp_transfer_strict (offenceBasedOnSubsection1 : Bool) : Bool :=
+  offenceBasedOnSubsection1
+theorem corp_transfer_strict_satisfying_assignment :
+    corp_transfer_strict true = true := rfl
+theorem corp_transfer_strict_depends_on_offenceBasedOnSubsection1 :
+    (corp_transfer_strict false = false) ∧
+      corp_transfer_strict true = true := by constructor <;> rfl
+theorem corp_transfer_strict_rejecting_assignment :
+    corp_transfer_strict false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) does not apply to the extent of member approval under section 200E.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200C Benefits on transfer of undertaking or property need membership approval / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fc3c7c2d9914160a8486491cdf9b949014bcd7e5d8021d19f17aef83df4c1dc3. -/
+def corp_transfer_approval_exception (memberApproval : Bool) : Bool :=
+  memberApproval
+theorem corp_transfer_approval_exception_satisfying_assignment :
+    corp_transfer_approval_exception true = true := rfl
+theorem corp_transfer_approval_exception_depends_on_memberApproval :
+    (corp_transfer_approval_exception false = false) ∧
+      corp_transfer_approval_exception true = true := by constructor <;> rfl
+theorem corp_transfer_approval_exception_rejecting_assignment :
+    corp_transfer_approval_exception false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -5075,5 +5504,269 @@ theorem corp_contravening_indemnity_void_input_assignments_are_distinct : (boole
 theorem corp_contravening_indemnity_void_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_contravening_indemnity_void_truth_table_true_count : booleanTrueCount corp_contravening_indemnity_void_truth_table = 1 := by decide
 theorem corp_contravening_indemnity_void_truth_table_false_count : booleanFalseCount corp_contravening_indemnity_void_truth_table = 3 := by decide
+
+def corp_benefit_broad_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [benefitInquiry] =>
+        corp_benefit_broad benefitInquiry
+    | _ => false)
+theorem corp_benefit_broad_truth_table_row_count : corp_benefit_broad_truth_table.length = 2 := by simp [corp_benefit_broad_truth_table, booleanAssignments_length]
+theorem corp_benefit_broad_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_benefit_broad_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_benefit_broad_truth_table_true_count : booleanTrueCount corp_benefit_broad_truth_table = 1 := by decide
+theorem corp_benefit_broad_truth_table_false_count : booleanFalseCount corp_benefit_broad_truth_table = 1 := by decide
+
+def corp_benefit_substance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [economicCommercialSubstanceDiffersFromForm] =>
+        corp_benefit_substance economicCommercialSubstanceDiffersFromForm
+    | _ => false)
+theorem corp_benefit_substance_truth_table_row_count : corp_benefit_substance_truth_table.length = 2 := by simp [corp_benefit_substance_truth_table, booleanAssignments_length]
+theorem corp_benefit_substance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_benefit_substance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_benefit_substance_truth_table_true_count : booleanTrueCount corp_benefit_substance_truth_table = 1 := by decide
+theorem corp_benefit_substance_truth_table_false_count : booleanFalseCount corp_benefit_substance_truth_table = 1 := by decide
+
+def corp_retirement_connection_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [compensationOrLossConnection, retirementConnection] =>
+        corp_retirement_connection compensationOrLossConnection retirementConnection
+    | _ => false)
+theorem corp_retirement_connection_truth_table_row_count : corp_retirement_connection_truth_table.length = 4 := by simp [corp_retirement_connection_truth_table, booleanAssignments_length]
+theorem corp_retirement_connection_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_retirement_connection_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_retirement_connection_truth_table_true_count : booleanTrueCount corp_retirement_connection_truth_table = 3 := by decide
+theorem corp_retirement_connection_truth_table_false_count : booleanFalseCount corp_retirement_connection_truth_table = 1 := by decide
+
+def corp_giving_benefit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [paymentMade, propertyInterestTransferred, otherBenefitGiven] =>
+        corp_giving_benefit paymentMade propertyInterestTransferred otherBenefitGiven
+    | _ => false)
+theorem corp_giving_benefit_truth_table_row_count : corp_giving_benefit_truth_table.length = 8 := by simp [corp_giving_benefit_truth_table, booleanAssignments_length]
+theorem corp_giving_benefit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_giving_benefit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_giving_benefit_truth_table_true_count : booleanTrueCount corp_giving_benefit_truth_table = 7 := by decide
+theorem corp_giving_benefit_truth_table_false_count : booleanFalseCount corp_giving_benefit_truth_table = 1 := by decide
+
+def corp_contract_benefit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [benefitGiven, contractRequiresBenefit] =>
+        corp_contract_benefit benefitGiven contractRequiresBenefit
+    | _ => false)
+theorem corp_contract_benefit_truth_table_row_count : corp_contract_benefit_truth_table.length = 4 := by simp [corp_contract_benefit_truth_table, booleanAssignments_length]
+theorem corp_contract_benefit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_contract_benefit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_contract_benefit_truth_table_true_count : booleanTrueCount corp_contract_benefit_truth_table = 1 := by decide
+theorem corp_contract_benefit_truth_table_false_count : booleanFalseCount corp_contract_benefit_truth_table = 3 := by decide
+
+def corp_retirement_includes_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [loss, resignation, deathWhileHoldingOffice] =>
+        corp_retirement_includes loss resignation deathWhileHoldingOffice
+    | _ => false)
+theorem corp_retirement_includes_truth_table_row_count : corp_retirement_includes_truth_table.length = 8 := by simp [corp_retirement_includes_truth_table, booleanAssignments_length]
+theorem corp_retirement_includes_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_retirement_includes_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_retirement_includes_truth_table_true_count : booleanTrueCount corp_retirement_includes_truth_table = 7 := by decide
+theorem corp_retirement_includes_truth_table_false_count : booleanFalseCount corp_retirement_includes_truth_table = 1 := by decide
+
+def corp_retirement_report_disregarded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determiningRetirement] =>
+        corp_retirement_report_disregarded determiningRetirement
+    | _ => false)
+theorem corp_retirement_report_disregarded_truth_table_row_count : corp_retirement_report_disregarded_truth_table.length = 2 := by simp [corp_retirement_report_disregarded_truth_table, booleanAssignments_length]
+theorem corp_retirement_report_disregarded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_retirement_report_disregarded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_retirement_report_disregarded_truth_table_true_count : booleanTrueCount corp_retirement_report_disregarded_truth_table = 1 := by decide
+theorem corp_retirement_report_disregarded_truth_table_false_count : booleanFalseCount corp_retirement_report_disregarded_truth_table = 1 := by decide
+
+def corp_retirement_regulated_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribedCircumstances] =>
+        corp_retirement_regulated prescribedCircumstances
+    | _ => false)
+theorem corp_retirement_regulated_truth_table_row_count : corp_retirement_regulated_truth_table.length = 2 := by simp [corp_retirement_regulated_truth_table, booleanAssignments_length]
+theorem corp_retirement_regulated_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_retirement_regulated_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_retirement_regulated_truth_table_true_count : booleanTrueCount corp_retirement_regulated_truth_table = 1 := by decide
+theorem corp_retirement_regulated_truth_table_false_count : booleanFalseCount corp_retirement_regulated_truth_table = 1 := by decide
+
+def corp_related_retirement_benefit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [benefitGiven, purposeIncludesEnablingRetirementBenefit] =>
+        corp_related_retirement_benefit benefitGiven purposeIncludesEnablingRetirementBenefit
+    | _ => false)
+theorem corp_related_retirement_benefit_truth_table_row_count : corp_related_retirement_benefit_truth_table.length = 4 := by simp [corp_related_retirement_benefit_truth_table, booleanAssignments_length]
+theorem corp_related_retirement_benefit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_related_retirement_benefit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_related_retirement_benefit_truth_table_true_count : booleanTrueCount corp_related_retirement_benefit_truth_table = 1 := by decide
+theorem corp_related_retirement_benefit_truth_table_false_count : booleanFalseCount corp_related_retirement_benefit_truth_table = 3 := by decide
+
+def corp_managerial_reported_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disclosingEntity, section300AAppliedPrevious, detailsInPreviousReport] =>
+        corp_managerial_reported disclosingEntity section300AAppliedPrevious detailsInPreviousReport
+    | _ => false)
+theorem corp_managerial_reported_truth_table_row_count : corp_managerial_reported_truth_table.length = 8 := by simp [corp_managerial_reported_truth_table, booleanAssignments_length]
+theorem corp_managerial_reported_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_managerial_reported_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_managerial_reported_truth_table_true_count : booleanTrueCount corp_managerial_reported_truth_table = 1 := by decide
+theorem corp_managerial_reported_truth_table_false_count : booleanFalseCount corp_managerial_reported_truth_table = 7 := by decide
+
+def corp_managerial_year_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [heldUnderSubsection1, retiredBeforeYearEnd] =>
+        corp_managerial_year heldUnderSubsection1 retiredBeforeYearEnd
+    | _ => false)
+theorem corp_managerial_year_truth_table_row_count : corp_managerial_year_truth_table.length = 4 := by simp [corp_managerial_year_truth_table, booleanAssignments_length]
+theorem corp_managerial_year_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_managerial_year_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_managerial_year_truth_table_true_count : booleanTrueCount corp_managerial_year_truth_table = 1 := by decide
+theorem corp_managerial_year_truth_table_false_count : booleanFalseCount corp_managerial_year_truth_table = 3 := by decide
+
+def corp_managerial_other_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [coveredBySubsection1, directorOffice, managementOffice, alsoDirectorOfBodyOrRelated] =>
+        corp_managerial_other coveredBySubsection1 directorOffice managementOffice alsoDirectorOfBodyOrRelated
+    | _ => false)
+theorem corp_managerial_other_truth_table_row_count : corp_managerial_other_truth_table.length = 16 := by simp [corp_managerial_other_truth_table, booleanAssignments_length]
+theorem corp_managerial_other_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_managerial_other_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_managerial_other_truth_table_true_count : booleanTrueCount corp_managerial_other_truth_table = 5 := by decide
+theorem corp_managerial_other_truth_table_false_count : booleanFalseCount corp_managerial_other_truth_table = 11 := by decide
+
+def corp_benefit_included_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [paymentOrConsideration, property, propertyInterest, legalOrEquitableRight, prescribedIncluded] =>
+        corp_benefit_included paymentOrConsideration property propertyInterest legalOrEquitableRight prescribedIncluded
+    | _ => false)
+theorem corp_benefit_included_truth_table_row_count : corp_benefit_included_truth_table.length = 32 := by simp [corp_benefit_included_truth_table, booleanAssignments_length]
+theorem corp_benefit_included_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_benefit_included_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_benefit_included_truth_table_true_count : booleanTrueCount corp_benefit_included_truth_table = 31 := by decide
+theorem corp_benefit_included_truth_table_false_count : booleanFalseCount corp_benefit_included_truth_table = 1 := by decide
+
+def corp_benefit_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribedExcluded] =>
+        corp_benefit_excluded prescribedExcluded
+    | _ => false)
+theorem corp_benefit_excluded_truth_table_row_count : corp_benefit_excluded_truth_table.length = 2 := by simp [corp_benefit_excluded_truth_table, booleanAssignments_length]
+theorem corp_benefit_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_benefit_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_benefit_excluded_truth_table_true_count : booleanTrueCount corp_benefit_excluded_truth_table = 1 := by decide
+theorem corp_benefit_excluded_truth_table_false_count : booleanFalseCount corp_benefit_excluded_truth_table = 1 := by decide
+
+def corp_retirement_approval_bar_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [coveredEntity, retirementConnected, companyOrRelatedOffice, managerialOffice, managerialWithinThreeYears, memberApproval, exceptionApplies] =>
+        corp_retirement_approval_bar coveredEntity retirementConnected companyOrRelatedOffice managerialOffice managerialWithinThreeYears memberApproval exceptionApplies
+    | _ => false)
+theorem corp_retirement_approval_bar_truth_table_row_count : corp_retirement_approval_bar_truth_table.length = 128 := by simp [corp_retirement_approval_bar_truth_table, booleanAssignments_length]
+theorem corp_retirement_approval_bar_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_retirement_approval_bar_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_retirement_approval_bar_truth_table_true_count : booleanTrueCount corp_retirement_approval_bar_truth_table = 3 := by decide
+theorem corp_retirement_approval_bar_truth_table_false_count : booleanFalseCount corp_retirement_approval_bar_truth_table = 125 := by decide
+
+def corp_retirement_entity_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [company, coveredAssociate, prescribedSuperFund] =>
+        corp_retirement_entity company coveredAssociate prescribedSuperFund
+    | _ => false)
+theorem corp_retirement_entity_truth_table_row_count : corp_retirement_entity_truth_table.length = 8 := by simp [corp_retirement_entity_truth_table, booleanAssignments_length]
+theorem corp_retirement_entity_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_retirement_entity_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_retirement_entity_truth_table_true_count : booleanTrueCount corp_retirement_entity_truth_table = 7 := by decide
+theorem corp_retirement_entity_truth_table_false_count : booleanFalseCount corp_retirement_entity_truth_table = 1 := by decide
+
+def corp_retirement_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsection1] =>
+        corp_retirement_strict offenceBasedOnSubsection1
+    | _ => false)
+theorem corp_retirement_strict_truth_table_row_count : corp_retirement_strict_truth_table.length = 2 := by simp [corp_retirement_strict_truth_table, booleanAssignments_length]
+theorem corp_retirement_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_retirement_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_retirement_strict_truth_table_true_count : booleanTrueCount corp_retirement_strict_truth_table = 1 := by decide
+theorem corp_retirement_strict_truth_table_false_count : booleanFalseCount corp_retirement_strict_truth_table = 1 := by decide
+
+def corp_prescribed_fund_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [companyOrAssociateTransferInPrescribedCircumstances, prescribedFundTransferInPrescribedCircumstances] =>
+        corp_prescribed_fund companyOrAssociateTransferInPrescribedCircumstances prescribedFundTransferInPrescribedCircumstances
+    | _ => false)
+theorem corp_prescribed_fund_truth_table_row_count : corp_prescribed_fund_truth_table.length = 4 := by simp [corp_prescribed_fund_truth_table, booleanAssignments_length]
+theorem corp_prescribed_fund_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_prescribed_fund_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_prescribed_fund_truth_table_true_count : booleanTrueCount corp_prescribed_fund_truth_table = 3 := by decide
+theorem corp_prescribed_fund_truth_table_false_count : booleanFalseCount corp_prescribed_fund_truth_table = 1 := by decide
+
+def corp_prescribed_fund_circumstances_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [qualifyingFundTransfer, solelyToEnableRetirementBenefit] =>
+        corp_prescribed_fund_circumstances qualifyingFundTransfer solelyToEnableRetirementBenefit
+    | _ => false)
+theorem corp_prescribed_fund_circumstances_truth_table_row_count : corp_prescribed_fund_circumstances_truth_table.length = 4 := by simp [corp_prescribed_fund_circumstances_truth_table, booleanAssignments_length]
+theorem corp_prescribed_fund_circumstances_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_prescribed_fund_circumstances_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_prescribed_fund_circumstances_truth_table_true_count : booleanTrueCount corp_prescribed_fund_circumstances_truth_table = 1 := by decide
+theorem corp_prescribed_fund_circumstances_truth_table_false_count : booleanFalseCount corp_prescribed_fund_circumstances_truth_table = 3 := by decide
+
+def corp_transfer_benefit_bar_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [givingBenefit, transferConnection, currentOrFormerManagerial, spouseOfManagerial, relativeOfManagerialOrSpouse, associateOrSpouseOfAssociate, memberApproval] =>
+        corp_transfer_benefit_bar givingBenefit transferConnection currentOrFormerManagerial spouseOfManagerial relativeOfManagerialOrSpouse associateOrSpouseOfAssociate memberApproval
+    | _ => false)
+theorem corp_transfer_benefit_bar_truth_table_row_count : corp_transfer_benefit_bar_truth_table.length = 128 := by simp [corp_transfer_benefit_bar_truth_table, booleanAssignments_length]
+theorem corp_transfer_benefit_bar_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_transfer_benefit_bar_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_transfer_benefit_bar_truth_table_true_count : booleanTrueCount corp_transfer_benefit_bar_truth_table = 15 := by decide
+theorem corp_transfer_benefit_bar_truth_table_false_count : booleanFalseCount corp_transfer_benefit_bar_truth_table = 113 := by decide
+
+def corp_transfer_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsection1] =>
+        corp_transfer_strict offenceBasedOnSubsection1
+    | _ => false)
+theorem corp_transfer_strict_truth_table_row_count : corp_transfer_strict_truth_table.length = 2 := by simp [corp_transfer_strict_truth_table, booleanAssignments_length]
+theorem corp_transfer_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_transfer_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_transfer_strict_truth_table_true_count : booleanTrueCount corp_transfer_strict_truth_table = 1 := by decide
+theorem corp_transfer_strict_truth_table_false_count : booleanFalseCount corp_transfer_strict_truth_table = 1 := by decide
+
+def corp_transfer_approval_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [memberApproval] =>
+        corp_transfer_approval_exception memberApproval
+    | _ => false)
+theorem corp_transfer_approval_exception_truth_table_row_count : corp_transfer_approval_exception_truth_table.length = 2 := by simp [corp_transfer_approval_exception_truth_table, booleanAssignments_length]
+theorem corp_transfer_approval_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_transfer_approval_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_transfer_approval_exception_truth_table_true_count : booleanTrueCount corp_transfer_approval_exception_truth_table = 1 := by decide
+theorem corp_transfer_approval_exception_truth_table_false_count : booleanFalseCount corp_transfer_approval_exception_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

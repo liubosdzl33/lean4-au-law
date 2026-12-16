@@ -1,9 +1,20 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the visa cessation and parenting review
+**Prepared:** 17 December 2026, after the arrival control and retirement review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Arrival control, retirement benefits and parenting duties
+
+The [new models](../docs/ARRIVAL_RETIREMENT_CONTROLS.md) add thirteen
+interaction scenarios. The section 84C exclusions block section 84E
+cessation, and a certificate cannot be revoked while the person is in the
+migration zone. Repeat determinations remain subject to the single-active
+constraint. Procedural noncompliance can coexist with a statutory validity
+saving. These checks do not establish a contradiction in the law.
+The [local comparisons](arrival_controls_bindings.json) differ for eight
+of nine checked drafts under the supplied bindings. One job failed.
 
 ## Visa cessation and parenting orders
 
@@ -154,7 +165,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate one hundred and twenty-six
+The [automated interaction checks](rule_conflict_checks.json) enumerate one hundred and thirty-nine
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

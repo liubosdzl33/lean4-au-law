@@ -1,0 +1,49 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65DAB",
+  "provision_key": "v3:33ff595d22208c40f1bfedb61970475b7bca7624db0727d33e09e53f2cb4f396",
+  "provision_sha256": "7616d98dcc4e78e0c4b1f29967ef63b923eb6508420b0724b05e314a520b12ee",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65DAB": {
+      "start": 0,
+      "end": 351,
+      "sha256": "7616d98dcc4e78e0c4b1f29967ef63b923eb6508420b0724b05e314a520b12ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_consider_recent_plan",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "makingParentingOrder",
+        "mostRecentPlanBetweenParents",
+        "relatesToChild",
+        "regardInBestInterests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingParentingOrder"
+          },
+          {
+            "var": "mostRecentPlanBetweenParents"
+          },
+          {
+            "var": "relatesToChild"
+          },
+          {
+            "var": "regardInBestInterests"
+          }
+        ]
+      },
+      "review_note": "When making an order, the court is to have regard to the most recent relevant plan if doing so is in the child’s best interests.",
+      "passage_ids": [
+        "65DAB"
+      ]
+    }
+  ]
+}

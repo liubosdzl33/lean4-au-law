@@ -94256,6 +94256,1906 @@
       "excerpt_sha256": "9cf483628769100d9a048ef05460c4b31d4dddbabda2413d69439312d22c0273",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 82 When visas cease to be in effect / subsection (10)"
+    },
+    {
+      "id": "corp_benefit_broad",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Benefit is interpreted broadly even where criminal or civil penalties may be involved.",
+      "boolean_inputs": [
+        "benefitInquiry"
+      ],
+      "formula": {
+        "var": "benefitInquiry"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200",
+      "provision_key": "v3:8347ad9a4f33b899c4670fbdeae342f1cd7b5c6b78a7ed7931c1c1d3f7553978",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce25fb78ba58690114d5ce0e20d31707186b62dbde99d58d7d14726de13d4ff3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200 Interpreting this Division"
+    },
+    {
+      "id": "corp_benefit_substance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Economic and commercial substance prevails over legal form for the benefit inquiry.",
+      "boolean_inputs": [
+        "economicCommercialSubstanceDiffersFromForm"
+      ],
+      "formula": {
+        "var": "economicCommercialSubstanceDiffersFromForm"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200",
+      "provision_key": "v3:8347ad9a4f33b899c4670fbdeae342f1cd7b5c6b78a7ed7931c1c1d3f7553978",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce25fb78ba58690114d5ce0e20d31707186b62dbde99d58d7d14726de13d4ff3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200 Interpreting this Division"
+    },
+    {
+      "id": "corp_retirement_connection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A benefit connected to loss or retirement falls within the general connection rule.",
+      "boolean_inputs": [
+        "compensationOrLossConnection",
+        "retirementConnection"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "compensationOrLossConnection"
+          },
+          {
+            "var": "retirementConnection"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200A",
+      "provision_key": "v3:8dec2d7593ebe23ed62d8472307b5f3e65b90bd8e63a722b7219c320e1747fff",
+      "extractor_version": 5,
+      "excerpt_sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1)"
+    },
+    {
+      "id": "corp_giving_benefit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Making a payment and transferring an interest are included in giving a benefit.",
+      "boolean_inputs": [
+        "paymentMade",
+        "propertyInterestTransferred",
+        "otherBenefitGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "paymentMade"
+          },
+          {
+            "var": "propertyInterestTransferred"
+          },
+          {
+            "var": "otherBenefitGiven"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200A",
+      "provision_key": "v3:8dec2d7593ebe23ed62d8472307b5f3e65b90bd8e63a722b7219c320e1747fff",
+      "extractor_version": 5,
+      "excerpt_sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1)"
+    },
+    {
+      "id": "corp_contract_benefit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A contractual obligation does not prevent a person giving a benefit.",
+      "boolean_inputs": [
+        "benefitGiven",
+        "contractRequiresBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitGiven"
+          },
+          {
+            "var": "contractRequiresBenefit"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200A",
+      "provision_key": "v3:8dec2d7593ebe23ed62d8472307b5f3e65b90bd8e63a722b7219c320e1747fff",
+      "extractor_version": 5,
+      "excerpt_sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1)"
+    },
+    {
+      "id": "corp_retirement_includes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Retirement includes loss, resignation and death while holding the office. Report inclusion is disregarded for determining retirement.",
+      "boolean_inputs": [
+        "loss",
+        "resignation",
+        "deathWhileHoldingOffice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "loss"
+          },
+          {
+            "var": "resignation"
+          },
+          {
+            "var": "deathWhileHoldingOffice"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200A",
+      "provision_key": "v3:8dec2d7593ebe23ed62d8472307b5f3e65b90bd8e63a722b7219c320e1747fff",
+      "extractor_version": 5,
+      "excerpt_sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1)"
+    },
+    {
+      "id": "corp_retirement_report_disregarded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Report inclusion is disregarded when determining whether a person has retired.",
+      "boolean_inputs": [
+        "determiningRetirement"
+      ],
+      "formula": {
+        "var": "determiningRetirement"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200A",
+      "provision_key": "v3:8dec2d7593ebe23ed62d8472307b5f3e65b90bd8e63a722b7219c320e1747fff",
+      "extractor_version": 5,
+      "excerpt_sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1)"
+    },
+    {
+      "id": "corp_retirement_regulated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Circumstances specified in regulations also connect a benefit with retirement.",
+      "boolean_inputs": [
+        "prescribedCircumstances"
+      ],
+      "formula": {
+        "var": "prescribedCircumstances"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200A",
+      "provision_key": "v3:8dec2d7593ebe23ed62d8472307b5f3e65b90bd8e63a722b7219c320e1747fff",
+      "extractor_version": 5,
+      "excerpt_sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (1A)"
+    },
+    {
+      "id": "corp_related_retirement_benefit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A benefit enabling or assisting another retirement benefit is treated as connected to retirement.",
+      "boolean_inputs": [
+        "benefitGiven",
+        "purposeIncludesEnablingRetirementBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitGiven"
+          },
+          {
+            "var": "purposeIncludesEnablingRetirementBenefit"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200A",
+      "provision_key": "v3:8dec2d7593ebe23ed62d8472307b5f3e65b90bd8e63a722b7219c320e1747fff",
+      "extractor_version": 5,
+      "excerpt_sha256": "864f7e591da3dd2c95c0e1dcc8e38871caef18779e13ce683d6cec5b5dde3fd3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200A When benefit given in connection with retirement from an office or position / subsection (2)"
+    },
+    {
+      "id": "corp_managerial_reported",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the relevant disclosing company, the previous report inclusion identifies the office for the current year.",
+      "boolean_inputs": [
+        "disclosingEntity",
+        "section300AAppliedPrevious",
+        "detailsInPreviousReport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosingEntity"
+          },
+          {
+            "var": "section300AAppliedPrevious"
+          },
+          {
+            "var": "detailsInPreviousReport"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200AA",
+      "provision_key": "v3:b0839daafc63f72dbf840ee063a753a83edec1c4aedbfc1b4a6b332cd7b9537b",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc628a7a6e0b8c212b9096296a4fde276a78ec9078f37a1a284fe78bd7eb9474",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AA Meaning of managerial or executive office / subsection (1)"
+    },
+    {
+      "id": "corp_managerial_year",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The office is taken to be held for the year unless and until retirement. A time-specific model is needed for part-year retirement.",
+      "boolean_inputs": [
+        "heldUnderSubsection1",
+        "retiredBeforeYearEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldUnderSubsection1"
+          },
+          {
+            "not": {
+              "var": "retiredBeforeYearEnd"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200AA",
+      "provision_key": "v3:b0839daafc63f72dbf840ee063a753a83edec1c4aedbfc1b4a6b332cd7b9537b",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc628a7a6e0b8c212b9096296a4fde276a78ec9078f37a1a284fe78bd7eb9474",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AA Meaning of managerial or executive office / subsection (2)"
+    },
+    {
+      "id": "corp_managerial_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For other bodies, the definition includes directors and specified management offices held by directors.",
+      "boolean_inputs": [
+        "coveredBySubsection1",
+        "directorOffice",
+        "managementOffice",
+        "alsoDirectorOfBodyOrRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "coveredBySubsection1"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "directorOffice"
+              },
+              {
+                "and": [
+                  {
+                    "var": "managementOffice"
+                  },
+                  {
+                    "var": "alsoDirectorOfBodyOrRelated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200AA",
+      "provision_key": "v3:b0839daafc63f72dbf840ee063a753a83edec1c4aedbfc1b4a6b332cd7b9537b",
+      "extractor_version": 5,
+      "excerpt_sha256": "cc628a7a6e0b8c212b9096296a4fde276a78ec9078f37a1a284fe78bd7eb9474",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AA Meaning of managerial or executive office / subsection (3)"
+    },
+    {
+      "id": "corp_benefit_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The inclusive list covers consideration, property, interests, rights and prescribed things.",
+      "boolean_inputs": [
+        "paymentOrConsideration",
+        "property",
+        "propertyInterest",
+        "legalOrEquitableRight",
+        "prescribedIncluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "paymentOrConsideration"
+          },
+          {
+            "var": "property"
+          },
+          {
+            "var": "propertyInterest"
+          },
+          {
+            "var": "legalOrEquitableRight"
+          },
+          {
+            "var": "prescribedIncluded"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200AB",
+      "provision_key": "v3:25fc846b66ce34682e25c8b8d40c186a3e22ab9ca3dcfeb9f8df4782d75c4b1f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c8fbddf18a45c71998c0762c29b5360c0eae15f16d6ead7898c2e44cb76ba601",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AB Meaning of benefit / subsection (1)"
+    },
+    {
+      "id": "corp_benefit_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may exclude a thing from the definition.",
+      "boolean_inputs": [
+        "prescribedExcluded"
+      ],
+      "formula": {
+        "var": "prescribedExcluded"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200AB",
+      "provision_key": "v3:25fc846b66ce34682e25c8b8d40c186a3e22ab9ca3dcfeb9f8df4782d75c4b1f",
+      "extractor_version": 5,
+      "excerpt_sha256": "c8fbddf18a45c71998c0762c29b5360c0eae15f16d6ead7898c2e44cb76ba601",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200AB Meaning of benefit / subsection (2)"
+    },
+    {
+      "id": "corp_retirement_approval_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Covered entities must not give the specified retirement benefit without approval, subject to statutory exceptions.",
+      "boolean_inputs": [
+        "coveredEntity",
+        "retirementConnected",
+        "companyOrRelatedOffice",
+        "managerialOffice",
+        "managerialWithinThreeYears",
+        "memberApproval",
+        "exceptionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredEntity"
+          },
+          {
+            "var": "retirementConnected"
+          },
+          {
+            "var": "companyOrRelatedOffice"
+          },
+          {
+            "or": [
+              {
+                "var": "managerialOffice"
+              },
+              {
+                "var": "managerialWithinThreeYears"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "memberApproval"
+            }
+          },
+          {
+            "not": {
+              "var": "exceptionApplies"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200B",
+      "provision_key": "v3:ea95229a5ee07469659d187586a17947bff2a509669e3950a296aee6b07dde0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (1)"
+    },
+    {
+      "id": "corp_retirement_entity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company, a covered associate or prescribed superannuation fund is an entity for subsection (1).",
+      "boolean_inputs": [
+        "company",
+        "coveredAssociate",
+        "prescribedSuperFund"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "coveredAssociate"
+          },
+          {
+            "var": "prescribedSuperFund"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200B",
+      "provision_key": "v3:ea95229a5ee07469659d187586a17947bff2a509669e3950a296aee6b07dde0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (1AA)"
+    },
+    {
+      "id": "corp_retirement_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Strict liability applies to the retirement-connection circumstance.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200B",
+      "provision_key": "v3:ea95229a5ee07469659d187586a17947bff2a509669e3950a296aee6b07dde0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (1A)"
+    },
+    {
+      "id": "corp_prescribed_fund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A qualifying transfer can make a fund prescribed in relation to the company.",
+      "boolean_inputs": [
+        "companyOrAssociateTransferInPrescribedCircumstances",
+        "prescribedFundTransferInPrescribedCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "companyOrAssociateTransferInPrescribedCircumstances"
+          },
+          {
+            "var": "prescribedFundTransferInPrescribedCircumstances"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200B",
+      "provision_key": "v3:ea95229a5ee07469659d187586a17947bff2a509669e3950a296aee6b07dde0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (2)"
+    },
+    {
+      "id": "corp_prescribed_fund_circumstances",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prescribed circumstances require the sole purpose of enabling or assisting the retirement benefit.",
+      "boolean_inputs": [
+        "qualifyingFundTransfer",
+        "solelyToEnableRetirementBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingFundTransfer"
+          },
+          {
+            "var": "solelyToEnableRetirementBenefit"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200B",
+      "provision_key": "v3:ea95229a5ee07469659d187586a17947bff2a509669e3950a296aee6b07dde0d",
+      "extractor_version": 5,
+      "excerpt_sha256": "68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200B Retirement benefits generally need membership approval / subsection (3)"
+    },
+    {
+      "id": "corp_transfer_benefit_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prohibition for transfer-connected benefits covers the specified persons, subject to member approval under subsection (3).",
+      "boolean_inputs": [
+        "givingBenefit",
+        "transferConnection",
+        "currentOrFormerManagerial",
+        "spouseOfManagerial",
+        "relativeOfManagerialOrSpouse",
+        "associateOrSpouseOfAssociate",
+        "memberApproval"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givingBenefit"
+          },
+          {
+            "var": "transferConnection"
+          },
+          {
+            "or": [
+              {
+                "var": "currentOrFormerManagerial"
+              },
+              {
+                "var": "spouseOfManagerial"
+              },
+              {
+                "var": "relativeOfManagerialOrSpouse"
+              },
+              {
+                "var": "associateOrSpouseOfAssociate"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "memberApproval"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200C",
+      "provision_key": "v3:3221cc42a942617b177552dc8223c005155b51dbda76ecc9bf5ebd472a037821",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc3c7c2d9914160a8486491cdf9b949014bcd7e5d8021d19f17aef83df4c1dc3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200C Benefits on transfer of undertaking or property need membership approval / subsection (1)"
+    },
+    {
+      "id": "corp_transfer_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Strict liability applies to the undertaking or property transfer circumstance.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200C",
+      "provision_key": "v3:3221cc42a942617b177552dc8223c005155b51dbda76ecc9bf5ebd472a037821",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc3c7c2d9914160a8486491cdf9b949014bcd7e5d8021d19f17aef83df4c1dc3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200C Benefits on transfer of undertaking or property need membership approval / subsection (2)"
+    },
+    {
+      "id": "corp_transfer_approval_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) does not apply to the extent of member approval under section 200E.",
+      "boolean_inputs": [
+        "memberApproval"
+      ],
+      "formula": {
+        "var": "memberApproval"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "200C",
+      "provision_key": "v3:3221cc42a942617b177552dc8223c005155b51dbda76ecc9bf5ebd472a037821",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc3c7c2d9914160a8486491cdf9b949014bcd7e5d8021d19f17aef83df4c1dc3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.2 — Restrictions on indemnities, insurance and termination payments / Division 2 — Termination payments / section 200C Benefits on transfer of undertaking or property need membership approval / subsection (3)"
+    },
+    {
+      "id": "family_order_particulars",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The order must set out obligations and possible consequences of contravention.",
+      "boolean_inputs": [
+        "makingParentingOrder"
+      ],
+      "formula": {
+        "var": "makingParentingOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65DA",
+      "provision_key": "v3:344455f5c7650ce55dfc586a3a06d68f135047dc36a1ec5c52c19729bd02028d",
+      "extractor_version": 5,
+      "excerpt_sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (2)"
+    },
+    {
+      "id": "family_explain_unrepresented",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must explain available programs and location and recovery orders to unrepresented directed persons.",
+      "boolean_inputs": [
+        "makingParentingOrder",
+        "directedPersonUnrepresented"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingParentingOrder"
+          },
+          {
+            "var": "directedPersonUnrepresented"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65DA",
+      "provision_key": "v3:344455f5c7650ce55dfc586a3a06d68f135047dc36a1ec5c52c19729bd02028d",
+      "extractor_version": 5,
+      "excerpt_sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (3)"
+    },
+    {
+      "id": "family_explanation_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may provide a document about the subsection (3) matters.",
+      "boolean_inputs": [
+        "makingParentingOrder"
+      ],
+      "formula": {
+        "var": "makingParentingOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65DA",
+      "provision_key": "v3:344455f5c7650ce55dfc586a3a06d68f135047dc36a1ec5c52c19729bd02028d",
+      "extractor_version": 5,
+      "excerpt_sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (4)"
+    },
+    {
+      "id": "family_request_practitioner",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may request the practitioner to explain the specified matters.",
+      "boolean_inputs": [
+        "directedPersonRepresented"
+      ],
+      "formula": {
+        "var": "directedPersonRepresented"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65DA",
+      "provision_key": "v3:344455f5c7650ce55dfc586a3a06d68f135047dc36a1ec5c52c19729bd02028d",
+      "extractor_version": 5,
+      "excerpt_sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (5)"
+    },
+    {
+      "id": "family_practitioner_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The practitioner must comply with the court’s request.",
+      "boolean_inputs": [
+        "requestUnderSubsection5"
+      ],
+      "formula": {
+        "var": "requestUnderSubsection5"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65DA",
+      "provision_key": "v3:344455f5c7650ce55dfc586a3a06d68f135047dc36a1ec5c52c19729bd02028d",
+      "extractor_version": 5,
+      "excerpt_sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (6)"
+    },
+    {
+      "id": "family_order_validity_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to comply does not affect the parenting order’s validity.",
+      "boolean_inputs": [
+        "failureUnderSection"
+      ],
+      "formula": {
+        "var": "failureUnderSection"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65DA",
+      "provision_key": "v3:344455f5c7650ce55dfc586a3a06d68f135047dc36a1ec5c52c19729bd02028d",
+      "extractor_version": 5,
+      "excerpt_sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (7)"
+    },
+    {
+      "id": "family_plain_language",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Required material must be expressed in language likely to be readily understood by the recipient.",
+      "boolean_inputs": [
+        "requiredParticularsOrExplanation"
+      ],
+      "formula": {
+        "var": "requiredParticularsOrExplanation"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65DA",
+      "provision_key": "v3:344455f5c7650ce55dfc586a3a06d68f135047dc36a1ec5c52c19729bd02028d",
+      "extractor_version": 5,
+      "excerpt_sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DA Parenting orders / subsection (8)"
+    },
+    {
+      "id": "family_consider_recent_plan",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When making an order, the court is to have regard to the most recent relevant plan if doing so is in the child’s best interests.",
+      "boolean_inputs": [
+        "makingParentingOrder",
+        "mostRecentPlanBetweenParents",
+        "relatesToChild",
+        "regardInBestInterests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingParentingOrder"
+          },
+          {
+            "var": "mostRecentPlanBetweenParents"
+          },
+          {
+            "var": "relatesToChild"
+          },
+          {
+            "var": "regardInBestInterests"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65DAB",
+      "provision_key": "v3:33ff595d22208c40f1bfedb61970475b7bca7624db0727d33e09e53f2cb4f396",
+      "extractor_version": 5,
+      "excerpt_sha256": "7616d98dcc4e78e0c4b1f29967ef63b923eb6508420b0724b05e314a520b12ee",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65DAB Court to have regard to parenting plans"
+    },
+    {
+      "id": "family_counselling_gate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The counselling requirement has urgent or special circumstance and impracticability alternatives, subject to subsection (3).",
+      "boolean_inputs": [
+        "attendedCounselling",
+        "courtUrgentOrSpecial",
+        "courtNotPracticable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "attendedCounselling"
+          },
+          {
+            "var": "courtUrgentOrSpecial"
+          },
+          {
+            "var": "courtNotPracticable"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65F",
+      "provision_key": "v3:e926ce11bfb3e1f6a599a134cc0389f76b4c3cbbb95cae729b7138f6300b4cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "20c02020de65597f732a1c5323940bacea616b6401cebaa7627b0216f150ba69",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65F General requirements for counselling before parenting order made / subsection (2)"
+    },
+    {
+      "id": "family_counselling_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) does not apply to consent orders or orders until further order.",
+      "boolean_inputs": [
+        "allPartiesConsent",
+        "orderUntilFurtherOrder"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "allPartiesConsent"
+          },
+          {
+            "var": "orderUntilFurtherOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "65F",
+      "provision_key": "v3:e926ce11bfb3e1f6a599a134cc0389f76b4c3cbbb95cae729b7138f6300b4cd4",
+      "extractor_version": 5,
+      "excerpt_sha256": "20c02020de65597f732a1c5323940bacea616b6401cebaa7627b0216f150ba69",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 6 — Parenting orders other than child maintenance orders / Subdivision B — Applying for and making parenting orders / section 65F General requirements for counselling before parenting order made / subsection (3)"
+    },
+    {
+      "id": "migration_spouse_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A spouse or de facto partner is included in the endorsed visa if the stated identity, accompaniment and endorsement conditions hold. Pre-July 2009 visas require historical definitions.",
+      "boolean_inputs": [
+        "nameInIdentityDocument",
+        "accompaniesSpouseOrPartner",
+        "nameInVisaEndorsement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nameInIdentityDocument"
+          },
+          {
+            "var": "accompaniesSpouseOrPartner"
+          },
+          {
+            "var": "nameInVisaEndorsement"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "83",
+      "provision_key": "v3:c58af48d18320ead4d6cfebe877aca1ce24fa27969ca0632e785eee84cf94888",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0e89484c83410004a07f40035cc51a9a11ebbf641396f9b3c81139883318a98",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 83 Certain persons taken to be included in spouse, de facto partner or parent’s visa / subsection (1)"
+    },
+    {
+      "id": "migration_child_included",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A child is included in the parent’s endorsed visa if the stated conditions hold. Historical definitions may apply.",
+      "boolean_inputs": [
+        "nameInParentIdentityDocument",
+        "accompaniesParent",
+        "nameInVisaEndorsement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nameInParentIdentityDocument"
+          },
+          {
+            "var": "accompaniesParent"
+          },
+          {
+            "var": "nameInVisaEndorsement"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "83",
+      "provision_key": "v3:c58af48d18320ead4d6cfebe877aca1ce24fa27969ca0632e785eee84cf94888",
+      "extractor_version": 5,
+      "excerpt_sha256": "c0e89484c83410004a07f40035cc51a9a11ebbf641396f9b3c81139883318a98",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 83 Certain persons taken to be included in spouse, de facto partner or parent’s visa / subsection (2)"
+    },
+    {
+      "id": "migration_suspend_processing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A legislative instrument may stop dealing with applications of a specified class until the resumption day.",
+      "boolean_inputs": [
+        "validInstrument",
+        "specifiedClass",
+        "beforeResumptionDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "validInstrument"
+          },
+          {
+            "var": "specifiedClass"
+          },
+          {
+            "var": "beforeResumptionDay"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84",
+      "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+      "extractor_version": 5,
+      "excerpt_sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (1)"
+    },
+    {
+      "id": "migration_processing_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "No act is to be done on an application within the suspension, subject to subsections (3) and (4).",
+      "boolean_inputs": [
+        "instrumentInForce",
+        "specifiedClass",
+        "beforeResumptionDay",
+        "familyException",
+        "implementPriorDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentInForce"
+          },
+          {
+            "var": "specifiedClass"
+          },
+          {
+            "var": "beforeResumptionDay"
+          },
+          {
+            "not": {
+              "var": "familyException"
+            }
+          },
+          {
+            "not": {
+              "var": "implementPriorDecision"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84",
+      "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+      "extractor_version": 5,
+      "excerpt_sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (2)"
+    },
+    {
+      "id": "migration_family_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed family applications are unaffected by the determination.",
+      "boolean_inputs": [
+        "qualifyingFamilyRelationship",
+        "australianCitizen",
+        "permanentVisaInEffect",
+        "ordinarilyResidentUnlimited"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingFamilyRelationship"
+          },
+          {
+            "or": [
+              {
+                "var": "australianCitizen"
+              },
+              {
+                "var": "permanentVisaInEffect"
+              },
+              {
+                "var": "ordinarilyResidentUnlimited"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84",
+      "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+      "extractor_version": 5,
+      "excerpt_sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (3)"
+    },
+    {
+      "id": "migration_implement_prior",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acts implementing a prior grant or refusal decision are not prevented.",
+      "boolean_inputs": [
+        "decisionBeforeDetermination",
+        "implementingDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decisionBeforeDetermination"
+          },
+          {
+            "var": "implementingDecision"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84",
+      "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+      "extractor_version": 5,
+      "excerpt_sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (4)"
+    },
+    {
+      "id": "migration_dependent_child",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A dependent child has no spouse or de facto partner and meets an age and support condition.",
+      "boolean_inputs": [
+        "spouseOrPartner",
+        "underEighteen",
+        "age18To20",
+        "financialAndPsychological",
+        "physicalSupport"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "spouseOrPartner"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "underEighteen"
+              },
+              {
+                "and": [
+                  {
+                    "var": "age18To20"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "financialAndPsychological"
+                      },
+                      {
+                        "var": "physicalSupport"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84",
+      "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+      "extractor_version": 5,
+      "excerpt_sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (5)"
+    },
+    {
+      "id": "migration_act_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An act includes an act connected with performing functions or exercising powers for this Act.",
+      "boolean_inputs": [
+        "connectedWithActFunctionsOrPowers"
+      ],
+      "formula": {
+        "var": "connectedWithActFunctionsOrPowers"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84",
+      "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+      "extractor_version": 5,
+      "excerpt_sha256": "8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (6)"
+    },
+    {
+      "id": "migration_arrival_object",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subdivision aims to protect integrity and sustainability of the immigration system through necessary temporary restrictions.",
+      "boolean_inputs": [
+        "temporaryRestrictionNecessaryForSystem"
+      ],
+      "formula": {
+        "var": "temporaryRestrictionNecessaryForSystem"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84A",
+      "provision_key": "v3:859dda1481d5ef1475123b82d1ee8813e0da16ecd261ecb03cce564fe86b5926",
+      "extractor_version": 5,
+      "excerpt_sha256": "8c082874deffcd426a72b934f30dd4c4064a3ae0198adf0f2616287a74b02b93",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84A Object of Subdivision"
+    },
+    {
+      "id": "migration_arrival_make",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister personally may make a legislative instrument specifying application of section 84E to classes.",
+      "boolean_inputs": [
+        "ministerPersonally",
+        "instrument",
+        "specifiedClasses"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerPersonally"
+          },
+          {
+            "var": "instrument"
+          },
+          {
+            "var": "specifiedClasses"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (1)"
+    },
+    {
+      "id": "migration_arrival_prerequisites",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must be reasonably satisfied of the external event, one risk route and national interest.",
+      "boolean_inputs": [
+        "reasonablySatisfiedOutsideEvent",
+        "riskRemain",
+        "visaMightNotGranted",
+        "nationalInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablySatisfiedOutsideEvent"
+          },
+          {
+            "or": [
+              {
+                "var": "riskRemain"
+              },
+              {
+                "var": "visaMightNotGranted"
+              }
+            ]
+          },
+          {
+            "var": "nationalInterest"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (2)"
+    },
+    {
+      "id": "migration_arrival_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both specified Ministers must agree in writing before a determination is made.",
+      "boolean_inputs": [
+        "pmAgreesInWriting",
+        "diplomaticMinisterAgreesInWriting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pmAgreesInWriting"
+          },
+          {
+            "var": "diplomaticMinisterAgreesInWriting"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (3)"
+    },
+    {
+      "id": "migration_arrival_revoke",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister personally may revoke by legislative instrument.",
+      "boolean_inputs": [
+        "ministerPersonally",
+        "instrument",
+        "existingDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerPersonally"
+          },
+          {
+            "var": "instrument"
+          },
+          {
+            "var": "existingDetermination"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (4)"
+    },
+    {
+      "id": "migration_arrival_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The instrument must specify a period no longer than the Minister considers appropriate.",
+      "boolean_inputs": [
+        "periodSpecified",
+        "noLongerThanAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "periodSpecified"
+          },
+          {
+            "var": "noLongerThanAppropriate"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (5)"
+    },
+    {
+      "id": "migration_arrival_repeal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unless revoked earlier, repeal occurs at the earlier of the two statutory endpoints.",
+      "boolean_inputs": [
+        "specifiedPeriodEnded",
+        "sixMonthsFromDayAfterCommencementEnded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specifiedPeriodEnded"
+          },
+          {
+            "var": "sixMonthsFromDayAfterCommencementEnded"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (6)"
+    },
+    {
+      "id": "migration_arrival_personal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only the Minister personally may make or revoke an arrival control determination.",
+      "boolean_inputs": [
+        "makingOrRevoking",
+        "ministerPersonally"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingOrRevoking"
+          },
+          {
+            "var": "ministerPersonally"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (7)"
+    },
+    {
+      "id": "migration_arrival_no_natural_justice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Natural justice rules do not apply to making or revoking under this section.",
+      "boolean_inputs": [
+        "exerciseOfMakingOrRevoking"
+      ],
+      "formula": {
+        "var": "exerciseOfMakingOrRevoking"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (8)"
+    },
+    {
+      "id": "migration_arrival_no_variation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The general section 33(3) variation power does not apply to making a determination.",
+      "boolean_inputs": [
+        "proposedVariationUnder33_3"
+      ],
+      "formula": {
+        "var": "proposedVariationUnder33_3"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (9)"
+    },
+    {
+      "id": "migration_arrival_repeat",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Act does not prevent repeat exercise for the same event or class.",
+      "boolean_inputs": [
+        "sameEventOrClass"
+      ],
+      "formula": {
+        "var": "sameEventOrClass"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (10)"
+    },
+    {
+      "id": "migration_arrival_different_classes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A determination may make different provision for different classes.",
+      "boolean_inputs": [
+        "differentClassProvisions"
+      ],
+      "formula": {
+        "var": "differentClassProvisions"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (11)"
+    },
+    {
+      "id": "migration_arrival_single_active",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must ensure only one determination is in force for a particular class at a time.",
+      "boolean_inputs": [
+        "moreThanOneActiveForClass"
+      ],
+      "formula": {
+        "var": "moreThanOneActiveForClass"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (12)"
+    },
+    {
+      "id": "migration_arrival_no_disallowance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Legislation Act section 42 does not apply to a determination or its revocation.",
+      "boolean_inputs": [
+        "determinationOrRevocation"
+      ],
+      "formula": {
+        "var": "determinationOrRevocation"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84B",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (13)"
+    },
+    {
+      "id": "migration_arrival_visa_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed visas exclude application of the determination at the relevant time.",
+      "boolean_inputs": [
+        "temporaryProtection",
+        "temporarySafeHaven",
+        "classUO",
+        "bridgeFromExcludedApplication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "temporaryProtection"
+          },
+          {
+            "var": "temporarySafeHaven"
+          },
+          {
+            "var": "classUO"
+          },
+          {
+            "var": "bridgeFromExcludedApplication"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84C",
+      "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (1)"
+    },
+    {
+      "id": "migration_arrival_grant_time_irrelevant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection (1) exclusion applies regardless of when the visa was granted.",
+      "boolean_inputs": [
+        "holdsExcludedVisa"
+      ],
+      "formula": {
+        "var": "holdsExcludedVisa"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84C",
+      "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (2)"
+    },
+    {
+      "id": "migration_arrival_present_at_start",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person in the migration zone at commencement is excluded at all times.",
+      "boolean_inputs": [
+        "inZoneAtCommencement"
+      ],
+      "formula": {
+        "var": "inZoneAtCommencement"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84C",
+      "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (3)"
+    },
+    {
+      "id": "migration_arrival_family_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed family, parent and certificate grounds exclude application at the relevant time.",
+      "boolean_inputs": [
+        "qualifyingFamilyRelationship",
+        "parentOfChildUnder18InAustralia",
+        "certificateInForce"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "qualifyingFamilyRelationship"
+          },
+          {
+            "var": "parentOfChildUnder18InAustralia"
+          },
+          {
+            "var": "certificateInForce"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84C",
+      "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (4)"
+    },
+    {
+      "id": "migration_arrival_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statutory exclusions prevail over contrary determination terms.",
+      "boolean_inputs": [
+        "visaExclusion",
+        "presentAtCommencement",
+        "familyOrCertificateExclusion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "visaExclusion"
+          },
+          {
+            "var": "presentAtCommencement"
+          },
+          {
+            "var": "familyOrCertificateExclusion"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84C",
+      "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (5)"
+    },
+    {
+      "id": "migration_certificate_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may issue a certificate if satisfied it is appropriate, whether requested or not.",
+      "boolean_inputs": [
+        "ministerSatisfiedAppropriate"
+      ],
+      "formula": {
+        "var": "ministerSatisfiedAppropriate"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (1)"
+    },
+    {
+      "id": "migration_certificate_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-citizen or authorised representative may request a certificate in writing.",
+      "boolean_inputs": [
+        "nonCitizenOrAuthorised",
+        "requestWritten"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCitizenOrAuthorised"
+          },
+          {
+            "var": "requestWritten"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (2)"
+    },
+    {
+      "id": "migration_certificate_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An issued certificate prevails over the determination.",
+      "boolean_inputs": [
+        "certificateIssued"
+      ],
+      "formula": {
+        "var": "certificateIssued"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (3)"
+    },
+    {
+      "id": "migration_certificate_form_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A certificate must be in writing; this predicate identifies a form failure.",
+      "boolean_inputs": [
+        "certificateIssued",
+        "inWriting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "certificateIssued"
+          },
+          {
+            "not": {
+              "var": "inWriting"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (4)"
+    },
+    {
+      "id": "migration_certificate_revoke",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may revoke in writing only while the person is outside the migration zone.",
+      "boolean_inputs": [
+        "minister",
+        "revocationWritten",
+        "inMigrationZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "var": "revocationWritten"
+          },
+          {
+            "not": {
+              "var": "inMigrationZone"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (5)"
+    },
+    {
+      "id": "migration_certificate_noninstrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A certificate and its revocation are not legislative instruments.",
+      "boolean_inputs": [
+        "certificateOrRevocation"
+      ],
+      "formula": {
+        "var": "certificateOrRevocation"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (6)"
+    },
+    {
+      "id": "migration_certificate_no_natural_justice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Natural justice rules do not apply to issue or revocation.",
+      "boolean_inputs": [
+        "issueOrRevocation"
+      ],
+      "formula": {
+        "var": "issueOrRevocation"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (7)"
+    },
+    {
+      "id": "migration_certificate_no_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "There is no duty to consider issuing a certificate even on request.",
+      "boolean_inputs": [
+        "considerIssue"
+      ],
+      "formula": {
+        "var": "considerIssue"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (8)"
+    },
+    {
+      "id": "migration_certificate_report",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A report of the number issued is to be laid before each House as soon as practicable after each half-year.",
+      "boolean_inputs": [
+        "halfYearEnded"
+      ],
+      "formula": {
+        "var": "halfYearEnded"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84D",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "extractor_version": 5,
+      "excerpt_sha256": "42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (9)"
+    },
+    {
+      "id": "migration_arrival_visa_ceases",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A temporary visa ceases if an in-force arrival determination applies to its holder.",
+      "boolean_inputs": [
+        "heldTemporaryVisa",
+        "applicableDeterminationInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldTemporaryVisa"
+          },
+          {
+            "var": "applicableDeterminationInForce"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84E",
+      "provision_key": "v3:c7c05616fd50bbf03842ba8c54db154d41a24086d5899ad67f7a52b8c3ac0f31",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84E Temporary visas of non ‑ citizens in class specified in arrival control determination cease to be in effect etc. / subsection (1)"
+    },
+    {
+      "id": "migration_arrival_visa_resumes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A visa ceased under subsection (1) resumes during its period when the determination ends or ceases to apply.",
+      "boolean_inputs": [
+        "ceasedUnderOne",
+        "withinVisaPeriod",
+        "determinationEnded",
+        "leftSpecifiedClass",
+        "nowExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ceasedUnderOne"
+          },
+          {
+            "var": "withinVisaPeriod"
+          },
+          {
+            "or": [
+              {
+                "var": "determinationEnded"
+              },
+              {
+                "var": "leftSpecifiedClass"
+              },
+              {
+                "var": "nowExcluded"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84E",
+      "provision_key": "v3:c7c05616fd50bbf03842ba8c54db154d41a24086d5899ad67f7a52b8c3ac0f31",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84E Temporary visas of non ‑ citizens in class specified in arrival control determination cease to be in effect etc. / subsection (2)"
+    },
+    {
+      "id": "migration_arrival_other_cessation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subdivision leaves other visa cessation provisions operating.",
+      "boolean_inputs": [
+        "otherCessationProvision"
+      ],
+      "formula": {
+        "var": "otherCessationProvision"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84E",
+      "provision_key": "v3:c7c05616fd50bbf03842ba8c54db154d41a24086d5899ad67f7a52b8c3ac0f31",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84E Temporary visas of non ‑ citizens in class specified in arrival control determination cease to be in effect etc. / subsection (3)"
+    },
+    {
+      "id": "migration_arrival_table",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister must table a copy and reasons in each House.",
+      "boolean_inputs": [
+        "determinationMade"
+      ],
+      "formula": {
+        "var": "determinationMade"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84F",
+      "provision_key": "v3:690789d51adc73cf78d77287082796ada79884c7c201e557c9f5f321b136b71f",
+      "extractor_version": 5,
+      "excerpt_sha256": "1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84F Statement relating to arrival control determination etc. to be laid before Parliament / subsection (1)"
+    },
+    {
+      "id": "migration_arrival_table_timely",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The tabling duty must be met within two sitting days of each House after the day of making.",
+      "boolean_inputs": [
+        "determinationMade",
+        "withinTwoSittingDaysAfterMaking"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "determinationMade"
+          },
+          {
+            "var": "withinTwoSittingDaysAfterMaking"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84F",
+      "provision_key": "v3:690789d51adc73cf78d77287082796ada79884c7c201e557c9f5f321b136b71f",
+      "extractor_version": 5,
+      "excerpt_sha256": "1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84F Statement relating to arrival control determination etc. to be laid before Parliament / subsection (2)"
+    },
+    {
+      "id": "migration_arrival_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to comply with tabling requirements does not affect validity.",
+      "boolean_inputs": [
+        "failureToTable"
+      ],
+      "formula": {
+        "var": "failureToTable"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "84F",
+      "provision_key": "v3:690789d51adc73cf78d77287082796ada79884c7c201e557c9f5f321b136b71f",
+      "extractor_version": 5,
+      "excerpt_sha256": "1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84F Statement relating to arrival control determination etc. to be laid before Parliament / subsection (3)"
     }
   ]
 }

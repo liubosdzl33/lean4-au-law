@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:07:22.383589+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "84F",
+  "provision_key": "v3:690789d51adc73cf78d77287082796ada79884c7c201e557c9f5f321b136b71f",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84F Statement relating to arrival control determination etc. to be laid before Parliament",
+  "extractor_version": 5,
+  "provision_sha256": "1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063",
+  "focus": "3",
+  "focus_span": {
+    "start": 484,
+    "end": 585,
+    "sha256": "037b416b20e9a6377eeec3f533668890d6f05152721a2938f1b9cb42c5e3db39"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does failure to table affect validity? Name the rule validity.",
+  "usage": {
+    "elapsed_ms": 1326.28,
+    "prompt_sha256": "6a6279fa408ca3cdb3a811e1fb9627ae10cc877c1c94c5e9e82b0cf80e31d53f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 448,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 101,
+    "load_duration_ns": 130024524
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1233.07,
+        "prompt_sha256": "f3d78cce1f71efe5ef8aea552ee912c093d073493013a701ba22ab21bde35c9b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 319,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 107,
+        "load_duration_ns": 130413607
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1326.28,
+        "prompt_sha256": "6a6279fa408ca3cdb3a811e1fb9627ae10cc877c1c94c5e9e82b0cf80e31d53f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 448,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 101,
+        "load_duration_ns": 130024524
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "validity",
+    "meaning": "true means the determination remains valid despite non-compliance",
+    "inputs": [
+      "comply_sub1_or_sub2"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "comply_sub1_or_sub2",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not model the specific content of subsections (1) or (2) or what constitutes compliance"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "comply_sub1_or_sub2"
+    }
+  },
+  "evidence_span": {
+    "start": 484,
+    "end": 585,
+    "sha256": "037b416b20e9a6377eeec3f533668890d6f05152721a2938f1b9cb42c5e3db39"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

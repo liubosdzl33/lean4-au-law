@@ -1,0 +1,33 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "84A",
+  "provision_key": "v3:859dda1481d5ef1475123b82d1ee8813e0da16ecd261ecb03cce564fe86b5926",
+  "provision_sha256": "8c082874deffcd426a72b934f30dd4c4064a3ae0198adf0f2616287a74b02b93",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "84A": {
+      "start": 0,
+      "end": 475,
+      "sha256": "8c082874deffcd426a72b934f30dd4c4064a3ae0198adf0f2616287a74b02b93"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_arrival_object",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "temporaryRestrictionNecessaryForSystem"
+      ],
+      "formula": {
+        "var": "temporaryRestrictionNecessaryForSystem"
+      },
+      "review_note": "The subdivision aims to protect integrity and sustainability of the immigration system through necessary temporary restrictions.",
+      "passage_ids": [
+        "84A"
+      ]
+    }
+  ]
+}

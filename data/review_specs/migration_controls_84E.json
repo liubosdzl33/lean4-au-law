@@ -1,0 +1,110 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "84E",
+  "provision_key": "v3:c7c05616fd50bbf03842ba8c54db154d41a24086d5899ad67f7a52b8c3ac0f31",
+  "provision_sha256": "ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "84E": {
+      "start": 0,
+      "end": 2152,
+      "sha256": "ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4"
+    },
+    "84E(1)": {
+      "start": 198,
+      "end": 1108,
+      "sha256": "6ff912f6b9b767a35bbac8f39b13a97c3c75f498c579197a9a6334731f249ab2"
+    },
+    "84E(2)": {
+      "start": 1108,
+      "end": 1735,
+      "sha256": "29191106d0f7e4eee4713ee6e2e07ab434c92cca783dc4c0628935069aaf557a"
+    },
+    "84E(3)": {
+      "start": 1735,
+      "end": 2152,
+      "sha256": "4b945e0b153413e1f66a3f0b8cbb97665d6f555dca9610831135777a7873561f"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_arrival_visa_ceases",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "heldTemporaryVisa",
+        "applicableDeterminationInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "heldTemporaryVisa"
+          },
+          {
+            "var": "applicableDeterminationInForce"
+          }
+        ]
+      },
+      "review_note": "A temporary visa ceases if an in-force arrival determination applies to its holder.",
+      "passage_ids": [
+        "84E(1)"
+      ]
+    },
+    {
+      "id": "migration_arrival_visa_resumes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ceasedUnderOne",
+        "withinVisaPeriod",
+        "determinationEnded",
+        "leftSpecifiedClass",
+        "nowExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ceasedUnderOne"
+          },
+          {
+            "var": "withinVisaPeriod"
+          },
+          {
+            "or": [
+              {
+                "var": "determinationEnded"
+              },
+              {
+                "var": "leftSpecifiedClass"
+              },
+              {
+                "var": "nowExcluded"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A visa ceased under subsection (1) resumes during its period when the determination ends or ceases to apply.",
+      "passage_ids": [
+        "84E(2)"
+      ]
+    },
+    {
+      "id": "migration_arrival_other_cessation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "otherCessationProvision"
+      ],
+      "formula": {
+        "var": "otherCessationProvision"
+      },
+      "review_note": "The subdivision leaves other visa cessation provisions operating.",
+      "passage_ids": [
+        "84E(3)"
+      ]
+    }
+  ]
+}

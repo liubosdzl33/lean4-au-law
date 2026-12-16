@@ -1,0 +1,182 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "200B",
+  "provision_key": "v3:ea95229a5ee07469659d187586a17947bff2a509669e3950a296aee6b07dde0d",
+  "provision_sha256": "68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "200B": {
+      "start": 0,
+      "end": 3002,
+      "sha256": "68d49bbb02189b325a7f06e19207971c7d534ed80221be507d24035090c7ec9b"
+    },
+    "200B(1)": {
+      "start": 151,
+      "end": 1109,
+      "sha256": "821be719ebab8ac89e8be4dd45bf38d5ad304403e36a5b91ebebaae6b54a1806"
+    },
+    "200B(1AA)": {
+      "start": 1109,
+      "end": 1344,
+      "sha256": "3cb299dcf08dd4916159109fd683c1e0c3474e371f2eb19fe95cecb6ac17a5f2"
+    },
+    "200B(1A)": {
+      "start": 1344,
+      "end": 1620,
+      "sha256": "3fd027e81b23ad15cdc26dcf3024c4bd0596f54c7bc7fc8366e18e9b1b3be03c"
+    },
+    "200B(2)": {
+      "start": 1620,
+      "end": 2153,
+      "sha256": "8219e5c56b6f48ac06e1edd2ecaa3d36c645960b1cd677d476083813532b77b6"
+    },
+    "200B(3)": {
+      "start": 2153,
+      "end": 2899,
+      "sha256": "8990ffaf92bd6104256cda37e68523a0b9f46a9686ab082932291b22e1adfe33"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_retirement_approval_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredEntity",
+        "retirementConnected",
+        "companyOrRelatedOffice",
+        "managerialOffice",
+        "managerialWithinThreeYears",
+        "memberApproval",
+        "exceptionApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredEntity"
+          },
+          {
+            "var": "retirementConnected"
+          },
+          {
+            "var": "companyOrRelatedOffice"
+          },
+          {
+            "or": [
+              {
+                "var": "managerialOffice"
+              },
+              {
+                "var": "managerialWithinThreeYears"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "memberApproval"
+            }
+          },
+          {
+            "not": {
+              "var": "exceptionApplies"
+            }
+          }
+        ]
+      },
+      "review_note": "Covered entities must not give the specified retirement benefit without approval, subject to statutory exceptions.",
+      "passage_ids": [
+        "200B(1)"
+      ]
+    },
+    {
+      "id": "corp_retirement_entity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AA",
+      "boolean_inputs": [
+        "company",
+        "coveredAssociate",
+        "prescribedSuperFund"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "company"
+          },
+          {
+            "var": "coveredAssociate"
+          },
+          {
+            "var": "prescribedSuperFund"
+          }
+        ]
+      },
+      "review_note": "The company, a covered associate or prescribed superannuation fund is an entity for subsection (1).",
+      "passage_ids": [
+        "200B(1AA)"
+      ]
+    },
+    {
+      "id": "corp_retirement_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "review_note": "Strict liability applies to the retirement-connection circumstance.",
+      "passage_ids": [
+        "200B(1A)"
+      ]
+    },
+    {
+      "id": "corp_prescribed_fund",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "companyOrAssociateTransferInPrescribedCircumstances",
+        "prescribedFundTransferInPrescribedCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "companyOrAssociateTransferInPrescribedCircumstances"
+          },
+          {
+            "var": "prescribedFundTransferInPrescribedCircumstances"
+          }
+        ]
+      },
+      "review_note": "A qualifying transfer can make a fund prescribed in relation to the company.",
+      "passage_ids": [
+        "200B(2)"
+      ]
+    },
+    {
+      "id": "corp_prescribed_fund_circumstances",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "qualifyingFundTransfer",
+        "solelyToEnableRetirementBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingFundTransfer"
+          },
+          {
+            "var": "solelyToEnableRetirementBenefit"
+          }
+        ]
+      },
+      "review_note": "The prescribed circumstances require the sole purpose of enabling or assisting the retirement benefit.",
+      "passage_ids": [
+        "200B(3)"
+      ]
+    }
+  ]
+}

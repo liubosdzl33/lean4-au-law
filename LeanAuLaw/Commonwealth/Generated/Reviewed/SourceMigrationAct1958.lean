@@ -1556,6 +1556,774 @@ theorem migration_extended_date_depends_on_specifiedStatusCeasesDate :
 theorem migration_extended_date_rejecting_assignment :
     migration_extended_date false false = false := rfl
 
+/- Reviewed on 2026-12-17. A spouse or de facto partner is included in the endorsed visa if the stated identity, accompaniment and endorsement conditions hold. Pre-July 2009 visas require historical definitions.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 83 Certain persons taken to be included in spouse, de facto partner or parent’s visa / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: c0e89484c83410004a07f40035cc51a9a11ebbf641396f9b3c81139883318a98. -/
+def migration_spouse_included (nameInIdentityDocument accompaniesSpouseOrPartner nameInVisaEndorsement : Bool) : Bool :=
+  (nameInIdentityDocument && accompaniesSpouseOrPartner && nameInVisaEndorsement)
+theorem migration_spouse_included_satisfying_assignment :
+    migration_spouse_included true true true = true := rfl
+theorem migration_spouse_included_depends_on_nameInIdentityDocument :
+    (migration_spouse_included false true true = false) ∧
+      migration_spouse_included true true true = true := by constructor <;> rfl
+theorem migration_spouse_included_depends_on_accompaniesSpouseOrPartner :
+    (migration_spouse_included true false true = false) ∧
+      migration_spouse_included true true true = true := by constructor <;> rfl
+theorem migration_spouse_included_depends_on_nameInVisaEndorsement :
+    (migration_spouse_included true true false = false) ∧
+      migration_spouse_included true true true = true := by constructor <;> rfl
+theorem migration_spouse_included_rejecting_assignment :
+    migration_spouse_included false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A child is included in the parent’s endorsed visa if the stated conditions hold. Historical definitions may apply.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 83 Certain persons taken to be included in spouse, de facto partner or parent’s visa / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: c0e89484c83410004a07f40035cc51a9a11ebbf641396f9b3c81139883318a98. -/
+def migration_child_included (nameInParentIdentityDocument accompaniesParent nameInVisaEndorsement : Bool) : Bool :=
+  (nameInParentIdentityDocument && accompaniesParent && nameInVisaEndorsement)
+theorem migration_child_included_satisfying_assignment :
+    migration_child_included true true true = true := rfl
+theorem migration_child_included_depends_on_nameInParentIdentityDocument :
+    (migration_child_included false true true = false) ∧
+      migration_child_included true true true = true := by constructor <;> rfl
+theorem migration_child_included_depends_on_accompaniesParent :
+    (migration_child_included true false true = false) ∧
+      migration_child_included true true true = true := by constructor <;> rfl
+theorem migration_child_included_depends_on_nameInVisaEndorsement :
+    (migration_child_included true true false = false) ∧
+      migration_child_included true true true = true := by constructor <;> rfl
+theorem migration_child_included_rejecting_assignment :
+    migration_child_included false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A legislative instrument may stop dealing with applications of a specified class until the resumption day.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8. -/
+def migration_suspend_processing (validInstrument specifiedClass beforeResumptionDay : Bool) : Bool :=
+  (validInstrument && specifiedClass && beforeResumptionDay)
+theorem migration_suspend_processing_satisfying_assignment :
+    migration_suspend_processing true true true = true := rfl
+theorem migration_suspend_processing_depends_on_validInstrument :
+    (migration_suspend_processing false true true = false) ∧
+      migration_suspend_processing true true true = true := by constructor <;> rfl
+theorem migration_suspend_processing_depends_on_specifiedClass :
+    (migration_suspend_processing true false true = false) ∧
+      migration_suspend_processing true true true = true := by constructor <;> rfl
+theorem migration_suspend_processing_depends_on_beforeResumptionDay :
+    (migration_suspend_processing true true false = false) ∧
+      migration_suspend_processing true true true = true := by constructor <;> rfl
+theorem migration_suspend_processing_rejecting_assignment :
+    migration_suspend_processing false false false = false := rfl
+
+/- Reviewed on 2026-12-17. No act is to be done on an application within the suspension, subject to subsections (3) and (4).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8. -/
+def migration_processing_bar (instrumentInForce specifiedClass beforeResumptionDay familyException implementPriorDecision : Bool) : Bool :=
+  (instrumentInForce && specifiedClass && beforeResumptionDay && (!familyException) && (!implementPriorDecision))
+theorem migration_processing_bar_satisfying_assignment :
+    migration_processing_bar true true true false false = true := rfl
+theorem migration_processing_bar_depends_on_instrumentInForce :
+    (migration_processing_bar false true true false false = false) ∧
+      migration_processing_bar true true true false false = true := by constructor <;> rfl
+theorem migration_processing_bar_depends_on_specifiedClass :
+    (migration_processing_bar true false true false false = false) ∧
+      migration_processing_bar true true true false false = true := by constructor <;> rfl
+theorem migration_processing_bar_depends_on_beforeResumptionDay :
+    (migration_processing_bar true true false false false = false) ∧
+      migration_processing_bar true true true false false = true := by constructor <;> rfl
+theorem migration_processing_bar_depends_on_familyException :
+    (migration_processing_bar true true true false false = true) ∧
+      migration_processing_bar true true true true false = false := by constructor <;> rfl
+theorem migration_processing_bar_depends_on_implementPriorDecision :
+    (migration_processing_bar true true true false false = true) ∧
+      migration_processing_bar true true true false true = false := by constructor <;> rfl
+theorem migration_processing_bar_rejecting_assignment :
+    migration_processing_bar false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed family applications are unaffected by the determination.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8. -/
+def migration_family_exception (qualifyingFamilyRelationship australianCitizen permanentVisaInEffect ordinarilyResidentUnlimited : Bool) : Bool :=
+  (qualifyingFamilyRelationship && (australianCitizen || permanentVisaInEffect || ordinarilyResidentUnlimited))
+theorem migration_family_exception_satisfying_assignment :
+    migration_family_exception true false false true = true := rfl
+theorem migration_family_exception_depends_on_qualifyingFamilyRelationship :
+    (migration_family_exception false false false true = false) ∧
+      migration_family_exception true false false true = true := by constructor <;> rfl
+theorem migration_family_exception_depends_on_australianCitizen :
+    (migration_family_exception true false false false = false) ∧
+      migration_family_exception true true false false = true := by constructor <;> rfl
+theorem migration_family_exception_depends_on_permanentVisaInEffect :
+    (migration_family_exception true false false false = false) ∧
+      migration_family_exception true false true false = true := by constructor <;> rfl
+theorem migration_family_exception_depends_on_ordinarilyResidentUnlimited :
+    (migration_family_exception true false false false = false) ∧
+      migration_family_exception true false false true = true := by constructor <;> rfl
+theorem migration_family_exception_rejecting_assignment :
+    migration_family_exception false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Acts implementing a prior grant or refusal decision are not prevented.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8. -/
+def migration_implement_prior (decisionBeforeDetermination implementingDecision : Bool) : Bool :=
+  (decisionBeforeDetermination && implementingDecision)
+theorem migration_implement_prior_satisfying_assignment :
+    migration_implement_prior true true = true := rfl
+theorem migration_implement_prior_depends_on_decisionBeforeDetermination :
+    (migration_implement_prior false true = false) ∧
+      migration_implement_prior true true = true := by constructor <;> rfl
+theorem migration_implement_prior_depends_on_implementingDecision :
+    (migration_implement_prior true false = false) ∧
+      migration_implement_prior true true = true := by constructor <;> rfl
+theorem migration_implement_prior_rejecting_assignment :
+    migration_implement_prior false false = false := rfl
+
+/- Reviewed on 2026-12-17. A dependent child has no spouse or de facto partner and meets an age and support condition.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8. -/
+def migration_dependent_child (spouseOrPartner underEighteen age18To20 financialAndPsychological physicalSupport : Bool) : Bool :=
+  ((!spouseOrPartner) && (underEighteen || (age18To20 && (financialAndPsychological || physicalSupport))))
+theorem migration_dependent_child_satisfying_assignment :
+    migration_dependent_child false false true false true = true := rfl
+theorem migration_dependent_child_depends_on_spouseOrPartner :
+    (migration_dependent_child false false true false true = true) ∧
+      migration_dependent_child true false true false true = false := by constructor <;> rfl
+theorem migration_dependent_child_depends_on_underEighteen :
+    (migration_dependent_child false false false false false = false) ∧
+      migration_dependent_child false true false false false = true := by constructor <;> rfl
+theorem migration_dependent_child_depends_on_age18To20 :
+    (migration_dependent_child false false false false true = false) ∧
+      migration_dependent_child false false true false true = true := by constructor <;> rfl
+theorem migration_dependent_child_depends_on_financialAndPsychological :
+    (migration_dependent_child false false true false false = false) ∧
+      migration_dependent_child false false true true false = true := by constructor <;> rfl
+theorem migration_dependent_child_depends_on_physicalSupport :
+    (migration_dependent_child false false true false false = false) ∧
+      migration_dependent_child false false true false true = true := by constructor <;> rfl
+theorem migration_dependent_child_rejecting_assignment :
+    migration_dependent_child false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An act includes an act connected with performing functions or exercising powers for this Act.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AG — Other provisions about visas / section 84 Minister may suspend processing of visa applications / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8cc3c3dca183e364841a34f23b41372eb39f857f741c6de4ca75183742ba50e8. -/
+def migration_act_scope (connectedWithActFunctionsOrPowers : Bool) : Bool :=
+  connectedWithActFunctionsOrPowers
+theorem migration_act_scope_satisfying_assignment :
+    migration_act_scope true = true := rfl
+theorem migration_act_scope_depends_on_connectedWithActFunctionsOrPowers :
+    (migration_act_scope false = false) ∧
+      migration_act_scope true = true := by constructor <;> rfl
+theorem migration_act_scope_rejecting_assignment :
+    migration_act_scope false = false := rfl
+
+/- Reviewed on 2026-12-17. The subdivision aims to protect integrity and sustainability of the immigration system through necessary temporary restrictions.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84A Object of Subdivision.
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 8c082874deffcd426a72b934f30dd4c4064a3ae0198adf0f2616287a74b02b93. -/
+def migration_arrival_object (temporaryRestrictionNecessaryForSystem : Bool) : Bool :=
+  temporaryRestrictionNecessaryForSystem
+theorem migration_arrival_object_satisfying_assignment :
+    migration_arrival_object true = true := rfl
+theorem migration_arrival_object_depends_on_temporaryRestrictionNecessaryForSystem :
+    (migration_arrival_object false = false) ∧
+      migration_arrival_object true = true := by constructor <;> rfl
+theorem migration_arrival_object_rejecting_assignment :
+    migration_arrival_object false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister personally may make a legislative instrument specifying application of section 84E to classes.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_make (ministerPersonally instrument specifiedClasses : Bool) : Bool :=
+  (ministerPersonally && instrument && specifiedClasses)
+theorem migration_arrival_make_satisfying_assignment :
+    migration_arrival_make true true true = true := rfl
+theorem migration_arrival_make_depends_on_ministerPersonally :
+    (migration_arrival_make false true true = false) ∧
+      migration_arrival_make true true true = true := by constructor <;> rfl
+theorem migration_arrival_make_depends_on_instrument :
+    (migration_arrival_make true false true = false) ∧
+      migration_arrival_make true true true = true := by constructor <;> rfl
+theorem migration_arrival_make_depends_on_specifiedClasses :
+    (migration_arrival_make true true false = false) ∧
+      migration_arrival_make true true true = true := by constructor <;> rfl
+theorem migration_arrival_make_rejecting_assignment :
+    migration_arrival_make false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must be reasonably satisfied of the external event, one risk route and national interest.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_prerequisites (reasonablySatisfiedOutsideEvent riskRemain visaMightNotGranted nationalInterest : Bool) : Bool :=
+  (reasonablySatisfiedOutsideEvent && (riskRemain || visaMightNotGranted) && nationalInterest)
+theorem migration_arrival_prerequisites_satisfying_assignment :
+    migration_arrival_prerequisites true false true true = true := rfl
+theorem migration_arrival_prerequisites_depends_on_reasonablySatisfiedOutsideEvent :
+    (migration_arrival_prerequisites false false true true = false) ∧
+      migration_arrival_prerequisites true false true true = true := by constructor <;> rfl
+theorem migration_arrival_prerequisites_depends_on_riskRemain :
+    (migration_arrival_prerequisites true false false true = false) ∧
+      migration_arrival_prerequisites true true false true = true := by constructor <;> rfl
+theorem migration_arrival_prerequisites_depends_on_visaMightNotGranted :
+    (migration_arrival_prerequisites true false false true = false) ∧
+      migration_arrival_prerequisites true false true true = true := by constructor <;> rfl
+theorem migration_arrival_prerequisites_depends_on_nationalInterest :
+    (migration_arrival_prerequisites true false true false = false) ∧
+      migration_arrival_prerequisites true false true true = true := by constructor <;> rfl
+theorem migration_arrival_prerequisites_rejecting_assignment :
+    migration_arrival_prerequisites false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Both specified Ministers must agree in writing before a determination is made.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_agreement (pmAgreesInWriting diplomaticMinisterAgreesInWriting : Bool) : Bool :=
+  (pmAgreesInWriting && diplomaticMinisterAgreesInWriting)
+theorem migration_arrival_agreement_satisfying_assignment :
+    migration_arrival_agreement true true = true := rfl
+theorem migration_arrival_agreement_depends_on_pmAgreesInWriting :
+    (migration_arrival_agreement false true = false) ∧
+      migration_arrival_agreement true true = true := by constructor <;> rfl
+theorem migration_arrival_agreement_depends_on_diplomaticMinisterAgreesInWriting :
+    (migration_arrival_agreement true false = false) ∧
+      migration_arrival_agreement true true = true := by constructor <;> rfl
+theorem migration_arrival_agreement_rejecting_assignment :
+    migration_arrival_agreement false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister personally may revoke by legislative instrument.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_revoke (ministerPersonally instrument existingDetermination : Bool) : Bool :=
+  (ministerPersonally && instrument && existingDetermination)
+theorem migration_arrival_revoke_satisfying_assignment :
+    migration_arrival_revoke true true true = true := rfl
+theorem migration_arrival_revoke_depends_on_ministerPersonally :
+    (migration_arrival_revoke false true true = false) ∧
+      migration_arrival_revoke true true true = true := by constructor <;> rfl
+theorem migration_arrival_revoke_depends_on_instrument :
+    (migration_arrival_revoke true false true = false) ∧
+      migration_arrival_revoke true true true = true := by constructor <;> rfl
+theorem migration_arrival_revoke_depends_on_existingDetermination :
+    (migration_arrival_revoke true true false = false) ∧
+      migration_arrival_revoke true true true = true := by constructor <;> rfl
+theorem migration_arrival_revoke_rejecting_assignment :
+    migration_arrival_revoke false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The instrument must specify a period no longer than the Minister considers appropriate.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_period (periodSpecified noLongerThanAppropriate : Bool) : Bool :=
+  (periodSpecified && noLongerThanAppropriate)
+theorem migration_arrival_period_satisfying_assignment :
+    migration_arrival_period true true = true := rfl
+theorem migration_arrival_period_depends_on_periodSpecified :
+    (migration_arrival_period false true = false) ∧
+      migration_arrival_period true true = true := by constructor <;> rfl
+theorem migration_arrival_period_depends_on_noLongerThanAppropriate :
+    (migration_arrival_period true false = false) ∧
+      migration_arrival_period true true = true := by constructor <;> rfl
+theorem migration_arrival_period_rejecting_assignment :
+    migration_arrival_period false false = false := rfl
+
+/- Reviewed on 2026-12-17. Unless revoked earlier, repeal occurs at the earlier of the two statutory endpoints.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_repeal (specifiedPeriodEnded sixMonthsFromDayAfterCommencementEnded : Bool) : Bool :=
+  (specifiedPeriodEnded || sixMonthsFromDayAfterCommencementEnded)
+theorem migration_arrival_repeal_satisfying_assignment :
+    migration_arrival_repeal false true = true := rfl
+theorem migration_arrival_repeal_depends_on_specifiedPeriodEnded :
+    (migration_arrival_repeal false false = false) ∧
+      migration_arrival_repeal true false = true := by constructor <;> rfl
+theorem migration_arrival_repeal_depends_on_sixMonthsFromDayAfterCommencementEnded :
+    (migration_arrival_repeal false false = false) ∧
+      migration_arrival_repeal false true = true := by constructor <;> rfl
+theorem migration_arrival_repeal_rejecting_assignment :
+    migration_arrival_repeal false false = false := rfl
+
+/- Reviewed on 2026-12-17. Only the Minister personally may make or revoke an arrival control determination.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_personal (makingOrRevoking ministerPersonally : Bool) : Bool :=
+  (makingOrRevoking && ministerPersonally)
+theorem migration_arrival_personal_satisfying_assignment :
+    migration_arrival_personal true true = true := rfl
+theorem migration_arrival_personal_depends_on_makingOrRevoking :
+    (migration_arrival_personal false true = false) ∧
+      migration_arrival_personal true true = true := by constructor <;> rfl
+theorem migration_arrival_personal_depends_on_ministerPersonally :
+    (migration_arrival_personal true false = false) ∧
+      migration_arrival_personal true true = true := by constructor <;> rfl
+theorem migration_arrival_personal_rejecting_assignment :
+    migration_arrival_personal false false = false := rfl
+
+/- Reviewed on 2026-12-17. Natural justice rules do not apply to making or revoking under this section.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_no_natural_justice (exerciseOfMakingOrRevoking : Bool) : Bool :=
+  exerciseOfMakingOrRevoking
+theorem migration_arrival_no_natural_justice_satisfying_assignment :
+    migration_arrival_no_natural_justice true = true := rfl
+theorem migration_arrival_no_natural_justice_depends_on_exerciseOfMakingOrRevoking :
+    (migration_arrival_no_natural_justice false = false) ∧
+      migration_arrival_no_natural_justice true = true := by constructor <;> rfl
+theorem migration_arrival_no_natural_justice_rejecting_assignment :
+    migration_arrival_no_natural_justice false = false := rfl
+
+/- Reviewed on 2026-12-17. The general section 33(3) variation power does not apply to making a determination.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (9).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_no_variation (proposedVariationUnder33_3 : Bool) : Bool :=
+  proposedVariationUnder33_3
+theorem migration_arrival_no_variation_satisfying_assignment :
+    migration_arrival_no_variation true = true := rfl
+theorem migration_arrival_no_variation_depends_on_proposedVariationUnder33_3 :
+    (migration_arrival_no_variation false = false) ∧
+      migration_arrival_no_variation true = true := by constructor <;> rfl
+theorem migration_arrival_no_variation_rejecting_assignment :
+    migration_arrival_no_variation false = false := rfl
+
+/- Reviewed on 2026-12-17. The Act does not prevent repeat exercise for the same event or class.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (10).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_repeat (sameEventOrClass : Bool) : Bool :=
+  sameEventOrClass
+theorem migration_arrival_repeat_satisfying_assignment :
+    migration_arrival_repeat true = true := rfl
+theorem migration_arrival_repeat_depends_on_sameEventOrClass :
+    (migration_arrival_repeat false = false) ∧
+      migration_arrival_repeat true = true := by constructor <;> rfl
+theorem migration_arrival_repeat_rejecting_assignment :
+    migration_arrival_repeat false = false := rfl
+
+/- Reviewed on 2026-12-17. A determination may make different provision for different classes.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (11).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_different_classes (differentClassProvisions : Bool) : Bool :=
+  differentClassProvisions
+theorem migration_arrival_different_classes_satisfying_assignment :
+    migration_arrival_different_classes true = true := rfl
+theorem migration_arrival_different_classes_depends_on_differentClassProvisions :
+    (migration_arrival_different_classes false = false) ∧
+      migration_arrival_different_classes true = true := by constructor <;> rfl
+theorem migration_arrival_different_classes_rejecting_assignment :
+    migration_arrival_different_classes false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must ensure only one determination is in force for a particular class at a time.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (12).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_single_active (moreThanOneActiveForClass : Bool) : Bool :=
+  moreThanOneActiveForClass
+theorem migration_arrival_single_active_satisfying_assignment :
+    migration_arrival_single_active true = true := rfl
+theorem migration_arrival_single_active_depends_on_moreThanOneActiveForClass :
+    (migration_arrival_single_active false = false) ∧
+      migration_arrival_single_active true = true := by constructor <;> rfl
+theorem migration_arrival_single_active_rejecting_assignment :
+    migration_arrival_single_active false = false := rfl
+
+/- Reviewed on 2026-12-17. Legislation Act section 42 does not apply to a determination or its revocation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations / subsection (13).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2. -/
+def migration_arrival_no_disallowance (determinationOrRevocation : Bool) : Bool :=
+  determinationOrRevocation
+theorem migration_arrival_no_disallowance_satisfying_assignment :
+    migration_arrival_no_disallowance true = true := rfl
+theorem migration_arrival_no_disallowance_depends_on_determinationOrRevocation :
+    (migration_arrival_no_disallowance false = false) ∧
+      migration_arrival_no_disallowance true = true := by constructor <;> rfl
+theorem migration_arrival_no_disallowance_rejecting_assignment :
+    migration_arrival_no_disallowance false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed visas exclude application of the determination at the relevant time.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69. -/
+def migration_arrival_visa_exclusion (temporaryProtection temporarySafeHaven classUO bridgeFromExcludedApplication : Bool) : Bool :=
+  (temporaryProtection || temporarySafeHaven || classUO || bridgeFromExcludedApplication)
+theorem migration_arrival_visa_exclusion_satisfying_assignment :
+    migration_arrival_visa_exclusion false false false true = true := rfl
+theorem migration_arrival_visa_exclusion_depends_on_temporaryProtection :
+    (migration_arrival_visa_exclusion false false false false = false) ∧
+      migration_arrival_visa_exclusion true false false false = true := by constructor <;> rfl
+theorem migration_arrival_visa_exclusion_depends_on_temporarySafeHaven :
+    (migration_arrival_visa_exclusion false false false false = false) ∧
+      migration_arrival_visa_exclusion false true false false = true := by constructor <;> rfl
+theorem migration_arrival_visa_exclusion_depends_on_classUO :
+    (migration_arrival_visa_exclusion false false false false = false) ∧
+      migration_arrival_visa_exclusion false false true false = true := by constructor <;> rfl
+theorem migration_arrival_visa_exclusion_depends_on_bridgeFromExcludedApplication :
+    (migration_arrival_visa_exclusion false false false false = false) ∧
+      migration_arrival_visa_exclusion false false false true = true := by constructor <;> rfl
+theorem migration_arrival_visa_exclusion_rejecting_assignment :
+    migration_arrival_visa_exclusion false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The subsection (1) exclusion applies regardless of when the visa was granted.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69. -/
+def migration_arrival_grant_time_irrelevant (holdsExcludedVisa : Bool) : Bool :=
+  holdsExcludedVisa
+theorem migration_arrival_grant_time_irrelevant_satisfying_assignment :
+    migration_arrival_grant_time_irrelevant true = true := rfl
+theorem migration_arrival_grant_time_irrelevant_depends_on_holdsExcludedVisa :
+    (migration_arrival_grant_time_irrelevant false = false) ∧
+      migration_arrival_grant_time_irrelevant true = true := by constructor <;> rfl
+theorem migration_arrival_grant_time_irrelevant_rejecting_assignment :
+    migration_arrival_grant_time_irrelevant false = false := rfl
+
+/- Reviewed on 2026-12-17. A person in the migration zone at commencement is excluded at all times.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69. -/
+def migration_arrival_present_at_start (inZoneAtCommencement : Bool) : Bool :=
+  inZoneAtCommencement
+theorem migration_arrival_present_at_start_satisfying_assignment :
+    migration_arrival_present_at_start true = true := rfl
+theorem migration_arrival_present_at_start_depends_on_inZoneAtCommencement :
+    (migration_arrival_present_at_start false = false) ∧
+      migration_arrival_present_at_start true = true := by constructor <;> rfl
+theorem migration_arrival_present_at_start_rejecting_assignment :
+    migration_arrival_present_at_start false = false := rfl
+
+/- Reviewed on 2026-12-17. The listed family, parent and certificate grounds exclude application at the relevant time.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69. -/
+def migration_arrival_family_exclusion (qualifyingFamilyRelationship parentOfChildUnder18InAustralia certificateInForce : Bool) : Bool :=
+  (qualifyingFamilyRelationship || parentOfChildUnder18InAustralia || certificateInForce)
+theorem migration_arrival_family_exclusion_satisfying_assignment :
+    migration_arrival_family_exclusion false false true = true := rfl
+theorem migration_arrival_family_exclusion_depends_on_qualifyingFamilyRelationship :
+    (migration_arrival_family_exclusion false false false = false) ∧
+      migration_arrival_family_exclusion true false false = true := by constructor <;> rfl
+theorem migration_arrival_family_exclusion_depends_on_parentOfChildUnder18InAustralia :
+    (migration_arrival_family_exclusion false false false = false) ∧
+      migration_arrival_family_exclusion false true false = true := by constructor <;> rfl
+theorem migration_arrival_family_exclusion_depends_on_certificateInForce :
+    (migration_arrival_family_exclusion false false false = false) ∧
+      migration_arrival_family_exclusion false false true = true := by constructor <;> rfl
+theorem migration_arrival_family_exclusion_rejecting_assignment :
+    migration_arrival_family_exclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The statutory exclusions prevail over contrary determination terms.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69. -/
+def migration_arrival_override (visaExclusion presentAtCommencement familyOrCertificateExclusion : Bool) : Bool :=
+  (visaExclusion || presentAtCommencement || familyOrCertificateExclusion)
+theorem migration_arrival_override_satisfying_assignment :
+    migration_arrival_override false false true = true := rfl
+theorem migration_arrival_override_depends_on_visaExclusion :
+    (migration_arrival_override false false false = false) ∧
+      migration_arrival_override true false false = true := by constructor <;> rfl
+theorem migration_arrival_override_depends_on_presentAtCommencement :
+    (migration_arrival_override false false false = false) ∧
+      migration_arrival_override false true false = true := by constructor <;> rfl
+theorem migration_arrival_override_depends_on_familyOrCertificateExclusion :
+    (migration_arrival_override false false false = false) ∧
+      migration_arrival_override false false true = true := by constructor <;> rfl
+theorem migration_arrival_override_rejecting_assignment :
+    migration_arrival_override false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may issue a certificate if satisfied it is appropriate, whether requested or not.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_issue (ministerSatisfiedAppropriate : Bool) : Bool :=
+  ministerSatisfiedAppropriate
+theorem migration_certificate_issue_satisfying_assignment :
+    migration_certificate_issue true = true := rfl
+theorem migration_certificate_issue_depends_on_ministerSatisfiedAppropriate :
+    (migration_certificate_issue false = false) ∧
+      migration_certificate_issue true = true := by constructor <;> rfl
+theorem migration_certificate_issue_rejecting_assignment :
+    migration_certificate_issue false = false := rfl
+
+/- Reviewed on 2026-12-17. A non-citizen or authorised representative may request a certificate in writing.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_request (nonCitizenOrAuthorised requestWritten : Bool) : Bool :=
+  (nonCitizenOrAuthorised && requestWritten)
+theorem migration_certificate_request_satisfying_assignment :
+    migration_certificate_request true true = true := rfl
+theorem migration_certificate_request_depends_on_nonCitizenOrAuthorised :
+    (migration_certificate_request false true = false) ∧
+      migration_certificate_request true true = true := by constructor <;> rfl
+theorem migration_certificate_request_depends_on_requestWritten :
+    (migration_certificate_request true false = false) ∧
+      migration_certificate_request true true = true := by constructor <;> rfl
+theorem migration_certificate_request_rejecting_assignment :
+    migration_certificate_request false false = false := rfl
+
+/- Reviewed on 2026-12-17. An issued certificate prevails over the determination.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_effect (certificateIssued : Bool) : Bool :=
+  certificateIssued
+theorem migration_certificate_effect_satisfying_assignment :
+    migration_certificate_effect true = true := rfl
+theorem migration_certificate_effect_depends_on_certificateIssued :
+    (migration_certificate_effect false = false) ∧
+      migration_certificate_effect true = true := by constructor <;> rfl
+theorem migration_certificate_effect_rejecting_assignment :
+    migration_certificate_effect false = false := rfl
+
+/- Reviewed on 2026-12-17. A certificate must be in writing; this predicate identifies a form failure.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_form_failure (certificateIssued inWriting : Bool) : Bool :=
+  (certificateIssued && (!inWriting))
+theorem migration_certificate_form_failure_satisfying_assignment :
+    migration_certificate_form_failure true false = true := rfl
+theorem migration_certificate_form_failure_depends_on_certificateIssued :
+    (migration_certificate_form_failure false false = false) ∧
+      migration_certificate_form_failure true false = true := by constructor <;> rfl
+theorem migration_certificate_form_failure_depends_on_inWriting :
+    (migration_certificate_form_failure true false = true) ∧
+      migration_certificate_form_failure true true = false := by constructor <;> rfl
+theorem migration_certificate_form_failure_rejecting_assignment :
+    migration_certificate_form_failure false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may revoke in writing only while the person is outside the migration zone.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_revoke (minister revocationWritten inMigrationZone : Bool) : Bool :=
+  (minister && revocationWritten && (!inMigrationZone))
+theorem migration_certificate_revoke_satisfying_assignment :
+    migration_certificate_revoke true true false = true := rfl
+theorem migration_certificate_revoke_depends_on_minister :
+    (migration_certificate_revoke false true false = false) ∧
+      migration_certificate_revoke true true false = true := by constructor <;> rfl
+theorem migration_certificate_revoke_depends_on_revocationWritten :
+    (migration_certificate_revoke true false false = false) ∧
+      migration_certificate_revoke true true false = true := by constructor <;> rfl
+theorem migration_certificate_revoke_depends_on_inMigrationZone :
+    (migration_certificate_revoke true true false = true) ∧
+      migration_certificate_revoke true true true = false := by constructor <;> rfl
+theorem migration_certificate_revoke_rejecting_assignment :
+    migration_certificate_revoke false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A certificate and its revocation are not legislative instruments.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (6).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_noninstrument (certificateOrRevocation : Bool) : Bool :=
+  certificateOrRevocation
+theorem migration_certificate_noninstrument_satisfying_assignment :
+    migration_certificate_noninstrument true = true := rfl
+theorem migration_certificate_noninstrument_depends_on_certificateOrRevocation :
+    (migration_certificate_noninstrument false = false) ∧
+      migration_certificate_noninstrument true = true := by constructor <;> rfl
+theorem migration_certificate_noninstrument_rejecting_assignment :
+    migration_certificate_noninstrument false = false := rfl
+
+/- Reviewed on 2026-12-17. Natural justice rules do not apply to issue or revocation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (7).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_no_natural_justice (issueOrRevocation : Bool) : Bool :=
+  issueOrRevocation
+theorem migration_certificate_no_natural_justice_satisfying_assignment :
+    migration_certificate_no_natural_justice true = true := rfl
+theorem migration_certificate_no_natural_justice_depends_on_issueOrRevocation :
+    (migration_certificate_no_natural_justice false = false) ∧
+      migration_certificate_no_natural_justice true = true := by constructor <;> rfl
+theorem migration_certificate_no_natural_justice_rejecting_assignment :
+    migration_certificate_no_natural_justice false = false := rfl
+
+/- Reviewed on 2026-12-17. There is no duty to consider issuing a certificate even on request.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (8).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_no_duty (considerIssue : Bool) : Bool :=
+  considerIssue
+theorem migration_certificate_no_duty_satisfying_assignment :
+    migration_certificate_no_duty true = true := rfl
+theorem migration_certificate_no_duty_depends_on_considerIssue :
+    (migration_certificate_no_duty false = false) ∧
+      migration_certificate_no_duty true = true := by constructor <;> rfl
+theorem migration_certificate_no_duty_rejecting_assignment :
+    migration_certificate_no_duty false = false := rfl
+
+/- Reviewed on 2026-12-17. A report of the number issued is to be laid before each House as soon as practicable after each half-year.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84D Minister may certify that arrival control determination does not apply in relation to a particular non ‑ citizen / subsection (9).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 42c10d96980d4119c06d3fc240603fd940f212423e18d825d833c5be0d63533c. -/
+def migration_certificate_report (halfYearEnded : Bool) : Bool :=
+  halfYearEnded
+theorem migration_certificate_report_satisfying_assignment :
+    migration_certificate_report true = true := rfl
+theorem migration_certificate_report_depends_on_halfYearEnded :
+    (migration_certificate_report false = false) ∧
+      migration_certificate_report true = true := by constructor <;> rfl
+theorem migration_certificate_report_rejecting_assignment :
+    migration_certificate_report false = false := rfl
+
+/- Reviewed on 2026-12-17. A temporary visa ceases if an in-force arrival determination applies to its holder.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84E Temporary visas of non ‑ citizens in class specified in arrival control determination cease to be in effect etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4. -/
+def migration_arrival_visa_ceases (heldTemporaryVisa applicableDeterminationInForce : Bool) : Bool :=
+  (heldTemporaryVisa && applicableDeterminationInForce)
+theorem migration_arrival_visa_ceases_satisfying_assignment :
+    migration_arrival_visa_ceases true true = true := rfl
+theorem migration_arrival_visa_ceases_depends_on_heldTemporaryVisa :
+    (migration_arrival_visa_ceases false true = false) ∧
+      migration_arrival_visa_ceases true true = true := by constructor <;> rfl
+theorem migration_arrival_visa_ceases_depends_on_applicableDeterminationInForce :
+    (migration_arrival_visa_ceases true false = false) ∧
+      migration_arrival_visa_ceases true true = true := by constructor <;> rfl
+theorem migration_arrival_visa_ceases_rejecting_assignment :
+    migration_arrival_visa_ceases false false = false := rfl
+
+/- Reviewed on 2026-12-17. A visa ceased under subsection (1) resumes during its period when the determination ends or ceases to apply.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84E Temporary visas of non ‑ citizens in class specified in arrival control determination cease to be in effect etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4. -/
+def migration_arrival_visa_resumes (ceasedUnderOne withinVisaPeriod determinationEnded leftSpecifiedClass nowExcluded : Bool) : Bool :=
+  (ceasedUnderOne && withinVisaPeriod && (determinationEnded || leftSpecifiedClass || nowExcluded))
+theorem migration_arrival_visa_resumes_satisfying_assignment :
+    migration_arrival_visa_resumes true true false false true = true := rfl
+theorem migration_arrival_visa_resumes_depends_on_ceasedUnderOne :
+    (migration_arrival_visa_resumes false true false false true = false) ∧
+      migration_arrival_visa_resumes true true false false true = true := by constructor <;> rfl
+theorem migration_arrival_visa_resumes_depends_on_withinVisaPeriod :
+    (migration_arrival_visa_resumes true false false false true = false) ∧
+      migration_arrival_visa_resumes true true false false true = true := by constructor <;> rfl
+theorem migration_arrival_visa_resumes_depends_on_determinationEnded :
+    (migration_arrival_visa_resumes true true false false false = false) ∧
+      migration_arrival_visa_resumes true true true false false = true := by constructor <;> rfl
+theorem migration_arrival_visa_resumes_depends_on_leftSpecifiedClass :
+    (migration_arrival_visa_resumes true true false false false = false) ∧
+      migration_arrival_visa_resumes true true false true false = true := by constructor <;> rfl
+theorem migration_arrival_visa_resumes_depends_on_nowExcluded :
+    (migration_arrival_visa_resumes true true false false false = false) ∧
+      migration_arrival_visa_resumes true true false false true = true := by constructor <;> rfl
+theorem migration_arrival_visa_resumes_rejecting_assignment :
+    migration_arrival_visa_resumes false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The subdivision leaves other visa cessation provisions operating.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84E Temporary visas of non ‑ citizens in class specified in arrival control determination cease to be in effect etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: ca13f6be2a8d50bbf66ce5cbbc5e95c0ba46d0346432785994df5c21438befe4. -/
+def migration_arrival_other_cessation (otherCessationProvision : Bool) : Bool :=
+  otherCessationProvision
+theorem migration_arrival_other_cessation_satisfying_assignment :
+    migration_arrival_other_cessation true = true := rfl
+theorem migration_arrival_other_cessation_depends_on_otherCessationProvision :
+    (migration_arrival_other_cessation false = false) ∧
+      migration_arrival_other_cessation true = true := by constructor <;> rfl
+theorem migration_arrival_other_cessation_rejecting_assignment :
+    migration_arrival_other_cessation false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister must table a copy and reasons in each House.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84F Statement relating to arrival control determination etc. to be laid before Parliament / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063. -/
+def migration_arrival_table (determinationMade : Bool) : Bool :=
+  determinationMade
+theorem migration_arrival_table_satisfying_assignment :
+    migration_arrival_table true = true := rfl
+theorem migration_arrival_table_depends_on_determinationMade :
+    (migration_arrival_table false = false) ∧
+      migration_arrival_table true = true := by constructor <;> rfl
+theorem migration_arrival_table_rejecting_assignment :
+    migration_arrival_table false = false := rfl
+
+/- Reviewed on 2026-12-17. The tabling duty must be met within two sitting days of each House after the day of making.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84F Statement relating to arrival control determination etc. to be laid before Parliament / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063. -/
+def migration_arrival_table_timely (determinationMade withinTwoSittingDaysAfterMaking : Bool) : Bool :=
+  (determinationMade && withinTwoSittingDaysAfterMaking)
+theorem migration_arrival_table_timely_satisfying_assignment :
+    migration_arrival_table_timely true true = true := rfl
+theorem migration_arrival_table_timely_depends_on_determinationMade :
+    (migration_arrival_table_timely false true = false) ∧
+      migration_arrival_table_timely true true = true := by constructor <;> rfl
+theorem migration_arrival_table_timely_depends_on_withinTwoSittingDaysAfterMaking :
+    (migration_arrival_table_timely true false = false) ∧
+      migration_arrival_table_timely true true = true := by constructor <;> rfl
+theorem migration_arrival_table_timely_rejecting_assignment :
+    migration_arrival_table_timely false false = false := rfl
+
+/- Reviewed on 2026-12-17. Failure to comply with tabling requirements does not affect validity.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84F Statement relating to arrival control determination etc. to be laid before Parliament / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 1533a8fd526790c4271f9ffca3583b3c948792b2aa73eb8fda89a23b00c99063. -/
+def migration_arrival_validity (failureToTable : Bool) : Bool :=
+  failureToTable
+theorem migration_arrival_validity_satisfying_assignment :
+    migration_arrival_validity true = true := rfl
+theorem migration_arrival_validity_depends_on_failureToTable :
+    (migration_arrival_validity false = false) ∧
+      migration_arrival_validity true = true := by constructor <;> rfl
+theorem migration_arrival_validity_rejecting_assignment :
+    migration_arrival_validity false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -2543,5 +3311,509 @@ theorem migration_extended_date_input_assignments_are_distinct : (booleanAssignm
 theorem migration_extended_date_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem migration_extended_date_truth_table_true_count : booleanTrueCount migration_extended_date_truth_table = 3 := by decide
 theorem migration_extended_date_truth_table_false_count : booleanFalseCount migration_extended_date_truth_table = 1 := by decide
+
+def migration_spouse_included_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nameInIdentityDocument, accompaniesSpouseOrPartner, nameInVisaEndorsement] =>
+        migration_spouse_included nameInIdentityDocument accompaniesSpouseOrPartner nameInVisaEndorsement
+    | _ => false)
+theorem migration_spouse_included_truth_table_row_count : migration_spouse_included_truth_table.length = 8 := by simp [migration_spouse_included_truth_table, booleanAssignments_length]
+theorem migration_spouse_included_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_spouse_included_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_spouse_included_truth_table_true_count : booleanTrueCount migration_spouse_included_truth_table = 1 := by decide
+theorem migration_spouse_included_truth_table_false_count : booleanFalseCount migration_spouse_included_truth_table = 7 := by decide
+
+def migration_child_included_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [nameInParentIdentityDocument, accompaniesParent, nameInVisaEndorsement] =>
+        migration_child_included nameInParentIdentityDocument accompaniesParent nameInVisaEndorsement
+    | _ => false)
+theorem migration_child_included_truth_table_row_count : migration_child_included_truth_table.length = 8 := by simp [migration_child_included_truth_table, booleanAssignments_length]
+theorem migration_child_included_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_child_included_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_child_included_truth_table_true_count : booleanTrueCount migration_child_included_truth_table = 1 := by decide
+theorem migration_child_included_truth_table_false_count : booleanFalseCount migration_child_included_truth_table = 7 := by decide
+
+def migration_suspend_processing_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [validInstrument, specifiedClass, beforeResumptionDay] =>
+        migration_suspend_processing validInstrument specifiedClass beforeResumptionDay
+    | _ => false)
+theorem migration_suspend_processing_truth_table_row_count : migration_suspend_processing_truth_table.length = 8 := by simp [migration_suspend_processing_truth_table, booleanAssignments_length]
+theorem migration_suspend_processing_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_suspend_processing_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_suspend_processing_truth_table_true_count : booleanTrueCount migration_suspend_processing_truth_table = 1 := by decide
+theorem migration_suspend_processing_truth_table_false_count : booleanFalseCount migration_suspend_processing_truth_table = 7 := by decide
+
+def migration_processing_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [instrumentInForce, specifiedClass, beforeResumptionDay, familyException, implementPriorDecision] =>
+        migration_processing_bar instrumentInForce specifiedClass beforeResumptionDay familyException implementPriorDecision
+    | _ => false)
+theorem migration_processing_bar_truth_table_row_count : migration_processing_bar_truth_table.length = 32 := by simp [migration_processing_bar_truth_table, booleanAssignments_length]
+theorem migration_processing_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_processing_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_processing_bar_truth_table_true_count : booleanTrueCount migration_processing_bar_truth_table = 1 := by decide
+theorem migration_processing_bar_truth_table_false_count : booleanFalseCount migration_processing_bar_truth_table = 31 := by decide
+
+def migration_family_exception_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [qualifyingFamilyRelationship, australianCitizen, permanentVisaInEffect, ordinarilyResidentUnlimited] =>
+        migration_family_exception qualifyingFamilyRelationship australianCitizen permanentVisaInEffect ordinarilyResidentUnlimited
+    | _ => false)
+theorem migration_family_exception_truth_table_row_count : migration_family_exception_truth_table.length = 16 := by simp [migration_family_exception_truth_table, booleanAssignments_length]
+theorem migration_family_exception_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_family_exception_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_family_exception_truth_table_true_count : booleanTrueCount migration_family_exception_truth_table = 7 := by decide
+theorem migration_family_exception_truth_table_false_count : booleanFalseCount migration_family_exception_truth_table = 9 := by decide
+
+def migration_implement_prior_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [decisionBeforeDetermination, implementingDecision] =>
+        migration_implement_prior decisionBeforeDetermination implementingDecision
+    | _ => false)
+theorem migration_implement_prior_truth_table_row_count : migration_implement_prior_truth_table.length = 4 := by simp [migration_implement_prior_truth_table, booleanAssignments_length]
+theorem migration_implement_prior_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_implement_prior_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_implement_prior_truth_table_true_count : booleanTrueCount migration_implement_prior_truth_table = 1 := by decide
+theorem migration_implement_prior_truth_table_false_count : booleanFalseCount migration_implement_prior_truth_table = 3 := by decide
+
+def migration_dependent_child_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [spouseOrPartner, underEighteen, age18To20, financialAndPsychological, physicalSupport] =>
+        migration_dependent_child spouseOrPartner underEighteen age18To20 financialAndPsychological physicalSupport
+    | _ => false)
+theorem migration_dependent_child_truth_table_row_count : migration_dependent_child_truth_table.length = 32 := by simp [migration_dependent_child_truth_table, booleanAssignments_length]
+theorem migration_dependent_child_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_dependent_child_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_dependent_child_truth_table_true_count : booleanTrueCount migration_dependent_child_truth_table = 11 := by decide
+theorem migration_dependent_child_truth_table_false_count : booleanFalseCount migration_dependent_child_truth_table = 21 := by decide
+
+def migration_act_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [connectedWithActFunctionsOrPowers] =>
+        migration_act_scope connectedWithActFunctionsOrPowers
+    | _ => false)
+theorem migration_act_scope_truth_table_row_count : migration_act_scope_truth_table.length = 2 := by simp [migration_act_scope_truth_table, booleanAssignments_length]
+theorem migration_act_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_act_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_act_scope_truth_table_true_count : booleanTrueCount migration_act_scope_truth_table = 1 := by decide
+theorem migration_act_scope_truth_table_false_count : booleanFalseCount migration_act_scope_truth_table = 1 := by decide
+
+def migration_arrival_object_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [temporaryRestrictionNecessaryForSystem] =>
+        migration_arrival_object temporaryRestrictionNecessaryForSystem
+    | _ => false)
+theorem migration_arrival_object_truth_table_row_count : migration_arrival_object_truth_table.length = 2 := by simp [migration_arrival_object_truth_table, booleanAssignments_length]
+theorem migration_arrival_object_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_object_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_object_truth_table_true_count : booleanTrueCount migration_arrival_object_truth_table = 1 := by decide
+theorem migration_arrival_object_truth_table_false_count : booleanFalseCount migration_arrival_object_truth_table = 1 := by decide
+
+def migration_arrival_make_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ministerPersonally, instrument, specifiedClasses] =>
+        migration_arrival_make ministerPersonally instrument specifiedClasses
+    | _ => false)
+theorem migration_arrival_make_truth_table_row_count : migration_arrival_make_truth_table.length = 8 := by simp [migration_arrival_make_truth_table, booleanAssignments_length]
+theorem migration_arrival_make_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_arrival_make_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_arrival_make_truth_table_true_count : booleanTrueCount migration_arrival_make_truth_table = 1 := by decide
+theorem migration_arrival_make_truth_table_false_count : booleanFalseCount migration_arrival_make_truth_table = 7 := by decide
+
+def migration_arrival_prerequisites_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reasonablySatisfiedOutsideEvent, riskRemain, visaMightNotGranted, nationalInterest] =>
+        migration_arrival_prerequisites reasonablySatisfiedOutsideEvent riskRemain visaMightNotGranted nationalInterest
+    | _ => false)
+theorem migration_arrival_prerequisites_truth_table_row_count : migration_arrival_prerequisites_truth_table.length = 16 := by simp [migration_arrival_prerequisites_truth_table, booleanAssignments_length]
+theorem migration_arrival_prerequisites_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_arrival_prerequisites_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_arrival_prerequisites_truth_table_true_count : booleanTrueCount migration_arrival_prerequisites_truth_table = 3 := by decide
+theorem migration_arrival_prerequisites_truth_table_false_count : booleanFalseCount migration_arrival_prerequisites_truth_table = 13 := by decide
+
+def migration_arrival_agreement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [pmAgreesInWriting, diplomaticMinisterAgreesInWriting] =>
+        migration_arrival_agreement pmAgreesInWriting diplomaticMinisterAgreesInWriting
+    | _ => false)
+theorem migration_arrival_agreement_truth_table_row_count : migration_arrival_agreement_truth_table.length = 4 := by simp [migration_arrival_agreement_truth_table, booleanAssignments_length]
+theorem migration_arrival_agreement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_arrival_agreement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_arrival_agreement_truth_table_true_count : booleanTrueCount migration_arrival_agreement_truth_table = 1 := by decide
+theorem migration_arrival_agreement_truth_table_false_count : booleanFalseCount migration_arrival_agreement_truth_table = 3 := by decide
+
+def migration_arrival_revoke_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ministerPersonally, instrument, existingDetermination] =>
+        migration_arrival_revoke ministerPersonally instrument existingDetermination
+    | _ => false)
+theorem migration_arrival_revoke_truth_table_row_count : migration_arrival_revoke_truth_table.length = 8 := by simp [migration_arrival_revoke_truth_table, booleanAssignments_length]
+theorem migration_arrival_revoke_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_arrival_revoke_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_arrival_revoke_truth_table_true_count : booleanTrueCount migration_arrival_revoke_truth_table = 1 := by decide
+theorem migration_arrival_revoke_truth_table_false_count : booleanFalseCount migration_arrival_revoke_truth_table = 7 := by decide
+
+def migration_arrival_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [periodSpecified, noLongerThanAppropriate] =>
+        migration_arrival_period periodSpecified noLongerThanAppropriate
+    | _ => false)
+theorem migration_arrival_period_truth_table_row_count : migration_arrival_period_truth_table.length = 4 := by simp [migration_arrival_period_truth_table, booleanAssignments_length]
+theorem migration_arrival_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_arrival_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_arrival_period_truth_table_true_count : booleanTrueCount migration_arrival_period_truth_table = 1 := by decide
+theorem migration_arrival_period_truth_table_false_count : booleanFalseCount migration_arrival_period_truth_table = 3 := by decide
+
+def migration_arrival_repeal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedPeriodEnded, sixMonthsFromDayAfterCommencementEnded] =>
+        migration_arrival_repeal specifiedPeriodEnded sixMonthsFromDayAfterCommencementEnded
+    | _ => false)
+theorem migration_arrival_repeal_truth_table_row_count : migration_arrival_repeal_truth_table.length = 4 := by simp [migration_arrival_repeal_truth_table, booleanAssignments_length]
+theorem migration_arrival_repeal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_arrival_repeal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_arrival_repeal_truth_table_true_count : booleanTrueCount migration_arrival_repeal_truth_table = 3 := by decide
+theorem migration_arrival_repeal_truth_table_false_count : booleanFalseCount migration_arrival_repeal_truth_table = 1 := by decide
+
+def migration_arrival_personal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [makingOrRevoking, ministerPersonally] =>
+        migration_arrival_personal makingOrRevoking ministerPersonally
+    | _ => false)
+theorem migration_arrival_personal_truth_table_row_count : migration_arrival_personal_truth_table.length = 4 := by simp [migration_arrival_personal_truth_table, booleanAssignments_length]
+theorem migration_arrival_personal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_arrival_personal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_arrival_personal_truth_table_true_count : booleanTrueCount migration_arrival_personal_truth_table = 1 := by decide
+theorem migration_arrival_personal_truth_table_false_count : booleanFalseCount migration_arrival_personal_truth_table = 3 := by decide
+
+def migration_arrival_no_natural_justice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exerciseOfMakingOrRevoking] =>
+        migration_arrival_no_natural_justice exerciseOfMakingOrRevoking
+    | _ => false)
+theorem migration_arrival_no_natural_justice_truth_table_row_count : migration_arrival_no_natural_justice_truth_table.length = 2 := by simp [migration_arrival_no_natural_justice_truth_table, booleanAssignments_length]
+theorem migration_arrival_no_natural_justice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_no_natural_justice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_no_natural_justice_truth_table_true_count : booleanTrueCount migration_arrival_no_natural_justice_truth_table = 1 := by decide
+theorem migration_arrival_no_natural_justice_truth_table_false_count : booleanFalseCount migration_arrival_no_natural_justice_truth_table = 1 := by decide
+
+def migration_arrival_no_variation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [proposedVariationUnder33_3] =>
+        migration_arrival_no_variation proposedVariationUnder33_3
+    | _ => false)
+theorem migration_arrival_no_variation_truth_table_row_count : migration_arrival_no_variation_truth_table.length = 2 := by simp [migration_arrival_no_variation_truth_table, booleanAssignments_length]
+theorem migration_arrival_no_variation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_no_variation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_no_variation_truth_table_true_count : booleanTrueCount migration_arrival_no_variation_truth_table = 1 := by decide
+theorem migration_arrival_no_variation_truth_table_false_count : booleanFalseCount migration_arrival_no_variation_truth_table = 1 := by decide
+
+def migration_arrival_repeat_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sameEventOrClass] =>
+        migration_arrival_repeat sameEventOrClass
+    | _ => false)
+theorem migration_arrival_repeat_truth_table_row_count : migration_arrival_repeat_truth_table.length = 2 := by simp [migration_arrival_repeat_truth_table, booleanAssignments_length]
+theorem migration_arrival_repeat_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_repeat_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_repeat_truth_table_true_count : booleanTrueCount migration_arrival_repeat_truth_table = 1 := by decide
+theorem migration_arrival_repeat_truth_table_false_count : booleanFalseCount migration_arrival_repeat_truth_table = 1 := by decide
+
+def migration_arrival_different_classes_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [differentClassProvisions] =>
+        migration_arrival_different_classes differentClassProvisions
+    | _ => false)
+theorem migration_arrival_different_classes_truth_table_row_count : migration_arrival_different_classes_truth_table.length = 2 := by simp [migration_arrival_different_classes_truth_table, booleanAssignments_length]
+theorem migration_arrival_different_classes_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_different_classes_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_different_classes_truth_table_true_count : booleanTrueCount migration_arrival_different_classes_truth_table = 1 := by decide
+theorem migration_arrival_different_classes_truth_table_false_count : booleanFalseCount migration_arrival_different_classes_truth_table = 1 := by decide
+
+def migration_arrival_single_active_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [moreThanOneActiveForClass] =>
+        migration_arrival_single_active moreThanOneActiveForClass
+    | _ => false)
+theorem migration_arrival_single_active_truth_table_row_count : migration_arrival_single_active_truth_table.length = 2 := by simp [migration_arrival_single_active_truth_table, booleanAssignments_length]
+theorem migration_arrival_single_active_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_single_active_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_single_active_truth_table_true_count : booleanTrueCount migration_arrival_single_active_truth_table = 1 := by decide
+theorem migration_arrival_single_active_truth_table_false_count : booleanFalseCount migration_arrival_single_active_truth_table = 1 := by decide
+
+def migration_arrival_no_disallowance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationOrRevocation] =>
+        migration_arrival_no_disallowance determinationOrRevocation
+    | _ => false)
+theorem migration_arrival_no_disallowance_truth_table_row_count : migration_arrival_no_disallowance_truth_table.length = 2 := by simp [migration_arrival_no_disallowance_truth_table, booleanAssignments_length]
+theorem migration_arrival_no_disallowance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_no_disallowance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_no_disallowance_truth_table_true_count : booleanTrueCount migration_arrival_no_disallowance_truth_table = 1 := by decide
+theorem migration_arrival_no_disallowance_truth_table_false_count : booleanFalseCount migration_arrival_no_disallowance_truth_table = 1 := by decide
+
+def migration_arrival_visa_exclusion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [temporaryProtection, temporarySafeHaven, classUO, bridgeFromExcludedApplication] =>
+        migration_arrival_visa_exclusion temporaryProtection temporarySafeHaven classUO bridgeFromExcludedApplication
+    | _ => false)
+theorem migration_arrival_visa_exclusion_truth_table_row_count : migration_arrival_visa_exclusion_truth_table.length = 16 := by simp [migration_arrival_visa_exclusion_truth_table, booleanAssignments_length]
+theorem migration_arrival_visa_exclusion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_arrival_visa_exclusion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_arrival_visa_exclusion_truth_table_true_count : booleanTrueCount migration_arrival_visa_exclusion_truth_table = 15 := by decide
+theorem migration_arrival_visa_exclusion_truth_table_false_count : booleanFalseCount migration_arrival_visa_exclusion_truth_table = 1 := by decide
+
+def migration_arrival_grant_time_irrelevant_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [holdsExcludedVisa] =>
+        migration_arrival_grant_time_irrelevant holdsExcludedVisa
+    | _ => false)
+theorem migration_arrival_grant_time_irrelevant_truth_table_row_count : migration_arrival_grant_time_irrelevant_truth_table.length = 2 := by simp [migration_arrival_grant_time_irrelevant_truth_table, booleanAssignments_length]
+theorem migration_arrival_grant_time_irrelevant_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_grant_time_irrelevant_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_grant_time_irrelevant_truth_table_true_count : booleanTrueCount migration_arrival_grant_time_irrelevant_truth_table = 1 := by decide
+theorem migration_arrival_grant_time_irrelevant_truth_table_false_count : booleanFalseCount migration_arrival_grant_time_irrelevant_truth_table = 1 := by decide
+
+def migration_arrival_present_at_start_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [inZoneAtCommencement] =>
+        migration_arrival_present_at_start inZoneAtCommencement
+    | _ => false)
+theorem migration_arrival_present_at_start_truth_table_row_count : migration_arrival_present_at_start_truth_table.length = 2 := by simp [migration_arrival_present_at_start_truth_table, booleanAssignments_length]
+theorem migration_arrival_present_at_start_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_present_at_start_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_present_at_start_truth_table_true_count : booleanTrueCount migration_arrival_present_at_start_truth_table = 1 := by decide
+theorem migration_arrival_present_at_start_truth_table_false_count : booleanFalseCount migration_arrival_present_at_start_truth_table = 1 := by decide
+
+def migration_arrival_family_exclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [qualifyingFamilyRelationship, parentOfChildUnder18InAustralia, certificateInForce] =>
+        migration_arrival_family_exclusion qualifyingFamilyRelationship parentOfChildUnder18InAustralia certificateInForce
+    | _ => false)
+theorem migration_arrival_family_exclusion_truth_table_row_count : migration_arrival_family_exclusion_truth_table.length = 8 := by simp [migration_arrival_family_exclusion_truth_table, booleanAssignments_length]
+theorem migration_arrival_family_exclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_arrival_family_exclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_arrival_family_exclusion_truth_table_true_count : booleanTrueCount migration_arrival_family_exclusion_truth_table = 7 := by decide
+theorem migration_arrival_family_exclusion_truth_table_false_count : booleanFalseCount migration_arrival_family_exclusion_truth_table = 1 := by decide
+
+def migration_arrival_override_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [visaExclusion, presentAtCommencement, familyOrCertificateExclusion] =>
+        migration_arrival_override visaExclusion presentAtCommencement familyOrCertificateExclusion
+    | _ => false)
+theorem migration_arrival_override_truth_table_row_count : migration_arrival_override_truth_table.length = 8 := by simp [migration_arrival_override_truth_table, booleanAssignments_length]
+theorem migration_arrival_override_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_arrival_override_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_arrival_override_truth_table_true_count : booleanTrueCount migration_arrival_override_truth_table = 7 := by decide
+theorem migration_arrival_override_truth_table_false_count : booleanFalseCount migration_arrival_override_truth_table = 1 := by decide
+
+def migration_certificate_issue_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ministerSatisfiedAppropriate] =>
+        migration_certificate_issue ministerSatisfiedAppropriate
+    | _ => false)
+theorem migration_certificate_issue_truth_table_row_count : migration_certificate_issue_truth_table.length = 2 := by simp [migration_certificate_issue_truth_table, booleanAssignments_length]
+theorem migration_certificate_issue_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_certificate_issue_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_certificate_issue_truth_table_true_count : booleanTrueCount migration_certificate_issue_truth_table = 1 := by decide
+theorem migration_certificate_issue_truth_table_false_count : booleanFalseCount migration_certificate_issue_truth_table = 1 := by decide
+
+def migration_certificate_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [nonCitizenOrAuthorised, requestWritten] =>
+        migration_certificate_request nonCitizenOrAuthorised requestWritten
+    | _ => false)
+theorem migration_certificate_request_truth_table_row_count : migration_certificate_request_truth_table.length = 4 := by simp [migration_certificate_request_truth_table, booleanAssignments_length]
+theorem migration_certificate_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_certificate_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_certificate_request_truth_table_true_count : booleanTrueCount migration_certificate_request_truth_table = 1 := by decide
+theorem migration_certificate_request_truth_table_false_count : booleanFalseCount migration_certificate_request_truth_table = 3 := by decide
+
+def migration_certificate_effect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [certificateIssued] =>
+        migration_certificate_effect certificateIssued
+    | _ => false)
+theorem migration_certificate_effect_truth_table_row_count : migration_certificate_effect_truth_table.length = 2 := by simp [migration_certificate_effect_truth_table, booleanAssignments_length]
+theorem migration_certificate_effect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_certificate_effect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_certificate_effect_truth_table_true_count : booleanTrueCount migration_certificate_effect_truth_table = 1 := by decide
+theorem migration_certificate_effect_truth_table_false_count : booleanFalseCount migration_certificate_effect_truth_table = 1 := by decide
+
+def migration_certificate_form_failure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [certificateIssued, inWriting] =>
+        migration_certificate_form_failure certificateIssued inWriting
+    | _ => false)
+theorem migration_certificate_form_failure_truth_table_row_count : migration_certificate_form_failure_truth_table.length = 4 := by simp [migration_certificate_form_failure_truth_table, booleanAssignments_length]
+theorem migration_certificate_form_failure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_certificate_form_failure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_certificate_form_failure_truth_table_true_count : booleanTrueCount migration_certificate_form_failure_truth_table = 1 := by decide
+theorem migration_certificate_form_failure_truth_table_false_count : booleanFalseCount migration_certificate_form_failure_truth_table = 3 := by decide
+
+def migration_certificate_revoke_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [minister, revocationWritten, inMigrationZone] =>
+        migration_certificate_revoke minister revocationWritten inMigrationZone
+    | _ => false)
+theorem migration_certificate_revoke_truth_table_row_count : migration_certificate_revoke_truth_table.length = 8 := by simp [migration_certificate_revoke_truth_table, booleanAssignments_length]
+theorem migration_certificate_revoke_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_certificate_revoke_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_certificate_revoke_truth_table_true_count : booleanTrueCount migration_certificate_revoke_truth_table = 1 := by decide
+theorem migration_certificate_revoke_truth_table_false_count : booleanFalseCount migration_certificate_revoke_truth_table = 7 := by decide
+
+def migration_certificate_noninstrument_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [certificateOrRevocation] =>
+        migration_certificate_noninstrument certificateOrRevocation
+    | _ => false)
+theorem migration_certificate_noninstrument_truth_table_row_count : migration_certificate_noninstrument_truth_table.length = 2 := by simp [migration_certificate_noninstrument_truth_table, booleanAssignments_length]
+theorem migration_certificate_noninstrument_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_certificate_noninstrument_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_certificate_noninstrument_truth_table_true_count : booleanTrueCount migration_certificate_noninstrument_truth_table = 1 := by decide
+theorem migration_certificate_noninstrument_truth_table_false_count : booleanFalseCount migration_certificate_noninstrument_truth_table = 1 := by decide
+
+def migration_certificate_no_natural_justice_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [issueOrRevocation] =>
+        migration_certificate_no_natural_justice issueOrRevocation
+    | _ => false)
+theorem migration_certificate_no_natural_justice_truth_table_row_count : migration_certificate_no_natural_justice_truth_table.length = 2 := by simp [migration_certificate_no_natural_justice_truth_table, booleanAssignments_length]
+theorem migration_certificate_no_natural_justice_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_certificate_no_natural_justice_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_certificate_no_natural_justice_truth_table_true_count : booleanTrueCount migration_certificate_no_natural_justice_truth_table = 1 := by decide
+theorem migration_certificate_no_natural_justice_truth_table_false_count : booleanFalseCount migration_certificate_no_natural_justice_truth_table = 1 := by decide
+
+def migration_certificate_no_duty_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [considerIssue] =>
+        migration_certificate_no_duty considerIssue
+    | _ => false)
+theorem migration_certificate_no_duty_truth_table_row_count : migration_certificate_no_duty_truth_table.length = 2 := by simp [migration_certificate_no_duty_truth_table, booleanAssignments_length]
+theorem migration_certificate_no_duty_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_certificate_no_duty_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_certificate_no_duty_truth_table_true_count : booleanTrueCount migration_certificate_no_duty_truth_table = 1 := by decide
+theorem migration_certificate_no_duty_truth_table_false_count : booleanFalseCount migration_certificate_no_duty_truth_table = 1 := by decide
+
+def migration_certificate_report_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [halfYearEnded] =>
+        migration_certificate_report halfYearEnded
+    | _ => false)
+theorem migration_certificate_report_truth_table_row_count : migration_certificate_report_truth_table.length = 2 := by simp [migration_certificate_report_truth_table, booleanAssignments_length]
+theorem migration_certificate_report_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_certificate_report_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_certificate_report_truth_table_true_count : booleanTrueCount migration_certificate_report_truth_table = 1 := by decide
+theorem migration_certificate_report_truth_table_false_count : booleanFalseCount migration_certificate_report_truth_table = 1 := by decide
+
+def migration_arrival_visa_ceases_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [heldTemporaryVisa, applicableDeterminationInForce] =>
+        migration_arrival_visa_ceases heldTemporaryVisa applicableDeterminationInForce
+    | _ => false)
+theorem migration_arrival_visa_ceases_truth_table_row_count : migration_arrival_visa_ceases_truth_table.length = 4 := by simp [migration_arrival_visa_ceases_truth_table, booleanAssignments_length]
+theorem migration_arrival_visa_ceases_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_arrival_visa_ceases_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_arrival_visa_ceases_truth_table_true_count : booleanTrueCount migration_arrival_visa_ceases_truth_table = 1 := by decide
+theorem migration_arrival_visa_ceases_truth_table_false_count : booleanFalseCount migration_arrival_visa_ceases_truth_table = 3 := by decide
+
+def migration_arrival_visa_resumes_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [ceasedUnderOne, withinVisaPeriod, determinationEnded, leftSpecifiedClass, nowExcluded] =>
+        migration_arrival_visa_resumes ceasedUnderOne withinVisaPeriod determinationEnded leftSpecifiedClass nowExcluded
+    | _ => false)
+theorem migration_arrival_visa_resumes_truth_table_row_count : migration_arrival_visa_resumes_truth_table.length = 32 := by simp [migration_arrival_visa_resumes_truth_table, booleanAssignments_length]
+theorem migration_arrival_visa_resumes_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_arrival_visa_resumes_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_arrival_visa_resumes_truth_table_true_count : booleanTrueCount migration_arrival_visa_resumes_truth_table = 7 := by decide
+theorem migration_arrival_visa_resumes_truth_table_false_count : booleanFalseCount migration_arrival_visa_resumes_truth_table = 25 := by decide
+
+def migration_arrival_other_cessation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherCessationProvision] =>
+        migration_arrival_other_cessation otherCessationProvision
+    | _ => false)
+theorem migration_arrival_other_cessation_truth_table_row_count : migration_arrival_other_cessation_truth_table.length = 2 := by simp [migration_arrival_other_cessation_truth_table, booleanAssignments_length]
+theorem migration_arrival_other_cessation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_other_cessation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_other_cessation_truth_table_true_count : booleanTrueCount migration_arrival_other_cessation_truth_table = 1 := by decide
+theorem migration_arrival_other_cessation_truth_table_false_count : booleanFalseCount migration_arrival_other_cessation_truth_table = 1 := by decide
+
+def migration_arrival_table_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [determinationMade] =>
+        migration_arrival_table determinationMade
+    | _ => false)
+theorem migration_arrival_table_truth_table_row_count : migration_arrival_table_truth_table.length = 2 := by simp [migration_arrival_table_truth_table, booleanAssignments_length]
+theorem migration_arrival_table_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_table_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_table_truth_table_true_count : booleanTrueCount migration_arrival_table_truth_table = 1 := by decide
+theorem migration_arrival_table_truth_table_false_count : booleanFalseCount migration_arrival_table_truth_table = 1 := by decide
+
+def migration_arrival_table_timely_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [determinationMade, withinTwoSittingDaysAfterMaking] =>
+        migration_arrival_table_timely determinationMade withinTwoSittingDaysAfterMaking
+    | _ => false)
+theorem migration_arrival_table_timely_truth_table_row_count : migration_arrival_table_timely_truth_table.length = 4 := by simp [migration_arrival_table_timely_truth_table, booleanAssignments_length]
+theorem migration_arrival_table_timely_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_arrival_table_timely_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_arrival_table_timely_truth_table_true_count : booleanTrueCount migration_arrival_table_timely_truth_table = 1 := by decide
+theorem migration_arrival_table_timely_truth_table_false_count : booleanFalseCount migration_arrival_table_timely_truth_table = 3 := by decide
+
+def migration_arrival_validity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [failureToTable] =>
+        migration_arrival_validity failureToTable
+    | _ => false)
+theorem migration_arrival_validity_truth_table_row_count : migration_arrival_validity_truth_table.length = 2 := by simp [migration_arrival_validity_truth_table, booleanAssignments_length]
+theorem migration_arrival_validity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_arrival_validity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_arrival_validity_truth_table_true_count : booleanTrueCount migration_arrival_validity_truth_table = 1 := by decide
+theorem migration_arrival_validity_truth_table_false_count : booleanFalseCount migration_arrival_validity_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

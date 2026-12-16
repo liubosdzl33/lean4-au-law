@@ -1,0 +1,166 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "65DA",
+  "provision_key": "v3:344455f5c7650ce55dfc586a3a06d68f135047dc36a1ec5c52c19729bd02028d",
+  "provision_sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65DA": {
+      "start": 0,
+      "end": 1781,
+      "sha256": "64189369a26e0b36252ba84e438e808be2a0a1c26fc59c937ec618a57a36a099"
+    },
+    "65DA(2)": {
+      "start": 85,
+      "end": 277,
+      "sha256": "8bd7f5c17827240846c038bd97a9d5098efd3a16a9b891e6e316a99449dc91c7"
+    },
+    "65DA(3)": {
+      "start": 277,
+      "end": 688,
+      "sha256": "256e059752b3f87955c14078e74d6446c61e6dbaf6ef52e85027a5e344035dd9"
+    },
+    "65DA(4)": {
+      "start": 688,
+      "end": 878,
+      "sha256": "1f3e9e1d0db88b37280513aa38c56b219e1ceb07a4cab53306e7cee5da6de3ef"
+    },
+    "65DA(5)": {
+      "start": 878,
+      "end": 1183,
+      "sha256": "d7c5914d9f5324ecbdb29e1cd5cdc08be6b116085945e38f1cecd840a431d5bc"
+    },
+    "65DA(6)": {
+      "start": 1183,
+      "end": 1339,
+      "sha256": "57677feb7319ea7946d8a3fec0efac6f5e3e8028aa8439028d0e0ac1b99f0f66"
+    },
+    "65DA(7)": {
+      "start": 1339,
+      "end": 1478,
+      "sha256": "5b19d94a1068600b332f51af6e7be3d52c5d6cbb3532a21ed0274fde0a989687"
+    },
+    "65DA(8)": {
+      "start": 1478,
+      "end": 1781,
+      "sha256": "269933f0b9f3d7ef09bea17387cf84af25e1dd13c01dd7f1aef95f0e3e03aa5b"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_order_particulars",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "makingParentingOrder"
+      ],
+      "formula": {
+        "var": "makingParentingOrder"
+      },
+      "review_note": "The order must set out obligations and possible consequences of contravention.",
+      "passage_ids": [
+        "65DA(2)"
+      ]
+    },
+    {
+      "id": "family_explain_unrepresented",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "makingParentingOrder",
+        "directedPersonUnrepresented"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingParentingOrder"
+          },
+          {
+            "var": "directedPersonUnrepresented"
+          }
+        ]
+      },
+      "review_note": "The court must explain available programs and location and recovery orders to unrepresented directed persons.",
+      "passage_ids": [
+        "65DA(3)"
+      ]
+    },
+    {
+      "id": "family_explanation_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "makingParentingOrder"
+      ],
+      "formula": {
+        "var": "makingParentingOrder"
+      },
+      "review_note": "The court may provide a document about the subsection (3) matters.",
+      "passage_ids": [
+        "65DA(4)"
+      ]
+    },
+    {
+      "id": "family_request_practitioner",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "directedPersonRepresented"
+      ],
+      "formula": {
+        "var": "directedPersonRepresented"
+      },
+      "review_note": "The court may request the practitioner to explain the specified matters.",
+      "passage_ids": [
+        "65DA(5)"
+      ]
+    },
+    {
+      "id": "family_practitioner_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "requestUnderSubsection5"
+      ],
+      "formula": {
+        "var": "requestUnderSubsection5"
+      },
+      "review_note": "The practitioner must comply with the court’s request.",
+      "passage_ids": [
+        "65DA(6)"
+      ]
+    },
+    {
+      "id": "family_order_validity_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "failureUnderSection"
+      ],
+      "formula": {
+        "var": "failureUnderSection"
+      },
+      "review_note": "Failure to comply does not affect the parenting order’s validity.",
+      "passage_ids": [
+        "65DA(7)"
+      ]
+    },
+    {
+      "id": "family_plain_language",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "requiredParticularsOrExplanation"
+      ],
+      "formula": {
+        "var": "requiredParticularsOrExplanation"
+      },
+      "review_note": "Required material must be expressed in language likely to be readily understood by the recipient.",
+      "passage_ids": [
+        "65DA(8)"
+      ]
+    }
+  ]
+}

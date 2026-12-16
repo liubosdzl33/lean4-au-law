@@ -1,0 +1,141 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:07:03.086711+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "84B",
+  "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84B Minister may make arrival control determinations",
+  "extractor_version": 5,
+  "provision_sha256": "1c1eb0314de87840efcbbb3be1e7d5b4c5066a267a9578af5ca352301abce4b2",
+  "focus": "2",
+  "focus_span": {
+    "start": 557,
+    "end": 1347,
+    "sha256": "a2e816b8b03f4aa7083be0a4b0ef5be61bce5a0ca55818126ddfd616acdbd6b1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What findings are required before an arrival determination? Name the rule prerequisites.",
+  "usage": {
+    "elapsed_ms": 2662.81,
+    "prompt_sha256": "6645c59bb5df79eb337bc10c92b7b52d98328b5248ef7305f17784074d76502b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 479,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 258,
+    "load_duration_ns": 132513155
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2662.81,
+        "prompt_sha256": "6645c59bb5df79eb337bc10c92b7b52d98328b5248ef7305f17784074d76502b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 479,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 258,
+        "load_duration_ns": 132513155
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "arrival_determination_prerequisites",
+    "meaning": "true means all conditions in any_of are satisfied",
+    "inputs": [
+      "event_occurred_outside_australia",
+      "condition_i_applies",
+      "condition_ii_applies",
+      "national_interest_satisfied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "event_occurred_outside_australia",
+          "value": true
+        },
+        {
+          "input": "condition_i_applies",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "event_occurred_outside_australia",
+          "value": true
+        },
+        {
+          "input": "condition_ii_applies",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "event_occurred_outside_australia",
+          "value": true
+        },
+        {
+          "input": "national_interest_satisfied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness is not modeled as a separate input",
+      "interpretation of 'non-citizens of a kind' is not modeled",
+      "the object of this Subdivision is not explicitly modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "event_occurred_outside_australia"
+          },
+          {
+            "var": "condition_i_applies"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "event_occurred_outside_australia"
+          },
+          {
+            "var": "condition_ii_applies"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "event_occurred_outside_australia"
+          },
+          {
+            "var": "national_interest_satisfied"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 557,
+    "end": 656,
+    "sha256": "9375e6e0586e69e12e3d83e3c71df3e5e00c9b87e3663c7555956571f1a9db16"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

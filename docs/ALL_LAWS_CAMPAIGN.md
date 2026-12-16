@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [arrival control and retirement increment](ARRIVAL_RETIREMENT_CONTROLS.md) adds 74 rules across 17 headings. The ledger has 2,619 rules and the pinned-source audit matches 677 headings, with 20,924 unmatched.
+
 The [visa cessation and parenting increment](VISA_CESSATION_PARENTING.md) adds 32 rules across 12 headings. The ledger has 2,545 rules and the pinned-source audit matches 660 headings, with 20,941 unmatched.
 
 The [company, parenting and bridging increment](COMPANY_PARENTING_BRIDGING.md) adds 46 rules across 15 headings. The ledger has 2,513 rules and the pinned-source audit matches 648 headings, with 20,953 unmatched.

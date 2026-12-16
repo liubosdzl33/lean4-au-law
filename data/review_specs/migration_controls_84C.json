@@ -1,0 +1,158 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "84C",
+  "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+  "provision_sha256": "3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "84C": {
+      "start": 0,
+      "end": 2502,
+      "sha256": "3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69"
+    },
+    "84C(1)": {
+      "start": 96,
+      "end": 1131,
+      "sha256": "08efd07bb50fdc4a17641e43d5acac04fbfad2717cdcab1df611a4c5750cf4e9"
+    },
+    "84C(2)": {
+      "start": 1131,
+      "end": 1297,
+      "sha256": "857f0ccd46dbd71a6f1d2e3ba7916af5c46658feef42388ce79d433f0148e758"
+    },
+    "84C(3)": {
+      "start": 1297,
+      "end": 1479,
+      "sha256": "009d200d66437bebf4e1f63244cb719f18fa07b7161668d584d1183a81f6c65d"
+    },
+    "84C(4)": {
+      "start": 1479,
+      "end": 2410,
+      "sha256": "c89320b23eb1f38c80cd4f23051fb3e09a36bfcae4ad922a2142e36aac966910"
+    },
+    "84C(5)": {
+      "start": 2410,
+      "end": 2502,
+      "sha256": "c0f2af1887a64d6aa00758af0f8f0b35a2091d8b1a140be5b8e5ae1823406730"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_arrival_visa_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "temporaryProtection",
+        "temporarySafeHaven",
+        "classUO",
+        "bridgeFromExcludedApplication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "temporaryProtection"
+          },
+          {
+            "var": "temporarySafeHaven"
+          },
+          {
+            "var": "classUO"
+          },
+          {
+            "var": "bridgeFromExcludedApplication"
+          }
+        ]
+      },
+      "review_note": "The listed visas exclude application of the determination at the relevant time.",
+      "passage_ids": [
+        "84C(1)"
+      ]
+    },
+    {
+      "id": "migration_arrival_grant_time_irrelevant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "holdsExcludedVisa"
+      ],
+      "formula": {
+        "var": "holdsExcludedVisa"
+      },
+      "review_note": "The subsection (1) exclusion applies regardless of when the visa was granted.",
+      "passage_ids": [
+        "84C(2)"
+      ]
+    },
+    {
+      "id": "migration_arrival_present_at_start",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "inZoneAtCommencement"
+      ],
+      "formula": {
+        "var": "inZoneAtCommencement"
+      },
+      "review_note": "A person in the migration zone at commencement is excluded at all times.",
+      "passage_ids": [
+        "84C(3)"
+      ]
+    },
+    {
+      "id": "migration_arrival_family_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "qualifyingFamilyRelationship",
+        "parentOfChildUnder18InAustralia",
+        "certificateInForce"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "qualifyingFamilyRelationship"
+          },
+          {
+            "var": "parentOfChildUnder18InAustralia"
+          },
+          {
+            "var": "certificateInForce"
+          }
+        ]
+      },
+      "review_note": "The listed family, parent and certificate grounds exclude application at the relevant time.",
+      "passage_ids": [
+        "84C(4)"
+      ]
+    },
+    {
+      "id": "migration_arrival_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "visaExclusion",
+        "presentAtCommencement",
+        "familyOrCertificateExclusion"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "visaExclusion"
+          },
+          {
+            "var": "presentAtCommencement"
+          },
+          {
+            "var": "familyOrCertificateExclusion"
+          }
+        ]
+      },
+      "review_note": "The statutory exclusions prevail over contrary determination terms.",
+      "passage_ids": [
+        "84C(5)"
+      ]
+    }
+  ]
+}

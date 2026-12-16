@@ -1,0 +1,127 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T16:07:08.445890+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "84C",
+  "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision AGA — Arrival control determinations / section 84C Arrival control determination does not apply in relation to certain kinds of non ‑ citizens",
+  "extractor_version": 5,
+  "provision_sha256": "3f843d4846e2d0b35ed65546bdae961221186e65d118993b89c90fc216e26d69",
+  "focus": "4",
+  "focus_span": {
+    "start": 1479,
+    "end": 2410,
+    "sha256": "c89320b23eb1f38c80cd4f23051fb3e09a36bfcae4ad922a2142e36aac966910"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a non-citizen excluded from a determination? Name the rule exclusion.",
+  "usage": {
+    "elapsed_ms": 2878.16,
+    "prompt_sha256": "53ef6a048cbf2dbb07cbd49b5facde91045f0d9c3c7f606e78a1ff59f1bff2ac",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 543,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 275,
+    "load_duration_ns": 131958828
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2878.16,
+        "prompt_sha256": "53ef6a048cbf2dbb07cbd49b5facde91045f0d9c3c7f606e78a1ff59f1bff2ac",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 543,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 275,
+        "load_duration_ns": 131958828
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exclusion_from_arrival_control_determination",
+    "meaning": "true means the non-citizen is excluded from an arrival control determination",
+    "inputs": [
+      "spouse_of_australian_citizen",
+      "spouse_of_permanent_visa_holder",
+      "spouse_of_usually_resident",
+      "parent_of_child_under_18_in_australia",
+      "subject_of_permitted_travel_certificate"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "spouse_of_australian_citizen",
+          "value": true
+        },
+        {
+          "input": "spouse_of_permanent_visa_holder",
+          "value": true
+        },
+        {
+          "input": "spouse_of_usually_resident",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "parent_of_child_under_18_in_australia",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "subject_of_permitted_travel_certificate",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the revocation of permitted travel certificates",
+      "does not model the conditions under which a permitted travel certificate may be issued",
+      "does not model the definition of 'migration zone'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "spouse_of_australian_citizen"
+          },
+          {
+            "var": "spouse_of_permanent_visa_holder"
+          },
+          {
+            "var": "spouse_of_usually_resident"
+          }
+        ]
+      },
+      {
+        "var": "parent_of_child_under_18_in_australia"
+      },
+      {
+        "var": "subject_of_permitted_travel_certificate"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1479,
+    "end": 1622,
+    "sha256": "fd8a2690d425b39c2a37b7bd5e260a1ea41395061a30e685730598458d09e6f5"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 25,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

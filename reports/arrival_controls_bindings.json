@@ -1,0 +1,1345 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/arrival_controls/transfer.json",
+      "candidate_sha256": "c518a2e55b27f6385f7b2eaf343e83919802aafc85f8c1daa29ea51a52938a57",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:3221cc42a942617b177552dc8223c005155b51dbda76ecc9bf5ebd472a037821",
+      "reviewed_rule": "corp_transfer_benefit_bar",
+      "reviewed_formula_sha256": "068800ccb8f1e19784e58cec8a4fe09d977c002d05a6d8b32c26fd74b57d3e8b",
+      "assumptions": "Assume transfer connection and no approval. Recipient categories are alternatives and include the related persons specified in section 200C.",
+      "assignments": 32,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "assignment": {
+            "given": true,
+            "manager": false,
+            "spouse": false,
+            "relative": false,
+            "associate": true
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": false,
+            "recipient_is_spouse": false,
+            "recipient_is_relative": false,
+            "recipient_is_associate": true
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": false,
+            "spouseOfManagerial": false,
+            "relativeOfManagerialOrSpouse": false,
+            "associateOrSpouseOfAssociate": true,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": false,
+            "spouse": false,
+            "relative": true,
+            "associate": false
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": false,
+            "recipient_is_spouse": false,
+            "recipient_is_relative": true,
+            "recipient_is_associate": false
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": false,
+            "spouseOfManagerial": false,
+            "relativeOfManagerialOrSpouse": true,
+            "associateOrSpouseOfAssociate": false,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": false,
+            "spouse": false,
+            "relative": true,
+            "associate": true
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": false,
+            "recipient_is_spouse": false,
+            "recipient_is_relative": true,
+            "recipient_is_associate": true
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": false,
+            "spouseOfManagerial": false,
+            "relativeOfManagerialOrSpouse": true,
+            "associateOrSpouseOfAssociate": true,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": false,
+            "spouse": true,
+            "relative": false,
+            "associate": false
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": false,
+            "recipient_is_spouse": true,
+            "recipient_is_relative": false,
+            "recipient_is_associate": false
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": false,
+            "spouseOfManagerial": true,
+            "relativeOfManagerialOrSpouse": false,
+            "associateOrSpouseOfAssociate": false,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": false,
+            "spouse": true,
+            "relative": false,
+            "associate": true
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": false,
+            "recipient_is_spouse": true,
+            "recipient_is_relative": false,
+            "recipient_is_associate": true
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": false,
+            "spouseOfManagerial": true,
+            "relativeOfManagerialOrSpouse": false,
+            "associateOrSpouseOfAssociate": true,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": false,
+            "spouse": true,
+            "relative": true,
+            "associate": false
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": false,
+            "recipient_is_spouse": true,
+            "recipient_is_relative": true,
+            "recipient_is_associate": false
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": false,
+            "spouseOfManagerial": true,
+            "relativeOfManagerialOrSpouse": true,
+            "associateOrSpouseOfAssociate": false,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": false,
+            "spouse": true,
+            "relative": true,
+            "associate": true
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": false,
+            "recipient_is_spouse": true,
+            "recipient_is_relative": true,
+            "recipient_is_associate": true
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": false,
+            "spouseOfManagerial": true,
+            "relativeOfManagerialOrSpouse": true,
+            "associateOrSpouseOfAssociate": true,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": true,
+            "spouse": false,
+            "relative": false,
+            "associate": false
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": true,
+            "recipient_is_spouse": false,
+            "recipient_is_relative": false,
+            "recipient_is_associate": false
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": true,
+            "spouseOfManagerial": false,
+            "relativeOfManagerialOrSpouse": false,
+            "associateOrSpouseOfAssociate": false,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": true,
+            "spouse": false,
+            "relative": false,
+            "associate": true
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": true,
+            "recipient_is_spouse": false,
+            "recipient_is_relative": false,
+            "recipient_is_associate": true
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": true,
+            "spouseOfManagerial": false,
+            "relativeOfManagerialOrSpouse": false,
+            "associateOrSpouseOfAssociate": true,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": true,
+            "spouse": false,
+            "relative": true,
+            "associate": false
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": true,
+            "recipient_is_spouse": false,
+            "recipient_is_relative": true,
+            "recipient_is_associate": false
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": true,
+            "spouseOfManagerial": false,
+            "relativeOfManagerialOrSpouse": true,
+            "associateOrSpouseOfAssociate": false,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": true,
+            "spouse": false,
+            "relative": true,
+            "associate": true
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": true,
+            "recipient_is_spouse": false,
+            "recipient_is_relative": true,
+            "recipient_is_associate": true
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": true,
+            "spouseOfManagerial": false,
+            "relativeOfManagerialOrSpouse": true,
+            "associateOrSpouseOfAssociate": true,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": true,
+            "spouse": true,
+            "relative": false,
+            "associate": false
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": true,
+            "recipient_is_spouse": true,
+            "recipient_is_relative": false,
+            "recipient_is_associate": false
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": true,
+            "spouseOfManagerial": true,
+            "relativeOfManagerialOrSpouse": false,
+            "associateOrSpouseOfAssociate": false,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": true,
+            "spouse": true,
+            "relative": false,
+            "associate": true
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": true,
+            "recipient_is_spouse": true,
+            "recipient_is_relative": false,
+            "recipient_is_associate": true
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": true,
+            "spouseOfManagerial": true,
+            "relativeOfManagerialOrSpouse": false,
+            "associateOrSpouseOfAssociate": true,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "given": true,
+            "manager": true,
+            "spouse": true,
+            "relative": true,
+            "associate": false
+          },
+          "candidate_inputs": {
+            "benefit_given": true,
+            "recipient_is_manager_or_executive": true,
+            "recipient_is_spouse": true,
+            "recipient_is_relative": true,
+            "recipient_is_associate": false
+          },
+          "reviewed_inputs": {
+            "givingBenefit": true,
+            "transferConnection": true,
+            "currentOrFormerManagerial": true,
+            "spouseOfManagerial": true,
+            "relativeOfManagerialOrSpouse": true,
+            "associateOrSpouseOfAssociate": false,
+            "memberApproval": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/plan.json",
+      "candidate_sha256": "91bc859e075172dc22898f9e5f23c492210baa0fad68919c19fc1cb9877689a0",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:33ff595d22208c40f1bfedb61970475b7bca7624db0727d33e09e53f2cb4f396",
+      "reviewed_rule": "family_consider_recent_plan",
+      "reviewed_formula_sha256": "31734b41bb4fc45bf3950f7b1efbec0b4cd60bc922aebfc9920b58e0f6537051",
+      "assumptions": "Assume an order is being made and the plan is the most recent between the parents. Relation to the child remains a separate condition.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exists": true,
+            "relates": false,
+            "best": true
+          },
+          "candidate_inputs": {
+            "parenting_plan_exists": true,
+            "best_interests_child": true
+          },
+          "reviewed_inputs": {
+            "makingParentingOrder": true,
+            "mostRecentPlanBetweenParents": true,
+            "relatesToChild": false,
+            "regardInBestInterests": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/counselling.json",
+      "candidate_sha256": "f2005aa68630c613a9c00880ca82caf82c6c8968dd07e94ef3ad8e82a7ff37b5",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:e926ce11bfb3e1f6a599a134cc0389f76b4c3cbbb95cae729b7138f6300b4cd4",
+      "reviewed_rule": "family_counselling_gate",
+      "reviewed_formula_sha256": "ccb7383970fdbdac89595ba9e584aff74bad2f503348a3dcddfd4bb0186e92f0",
+      "assumptions": "Assume subsection (3) does not apply and the court is satisfied of the relevant urgent or special circumstances.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "attended": false,
+            "urgent": false,
+            "special": true,
+            "impracticable": false
+          },
+          "candidate_inputs": {
+            "counselling_attended": false,
+            "urgent_need": false,
+            "special_circumstance": true,
+            "not_practicable": false
+          },
+          "reviewed_inputs": {
+            "attendedCounselling": false,
+            "courtUrgentOrSpecial": true,
+            "courtNotPracticable": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "attended": false,
+            "urgent": true,
+            "special": false,
+            "impracticable": false
+          },
+          "candidate_inputs": {
+            "counselling_attended": false,
+            "urgent_need": true,
+            "special_circumstance": false,
+            "not_practicable": false
+          },
+          "reviewed_inputs": {
+            "attendedCounselling": false,
+            "courtUrgentOrSpecial": true,
+            "courtNotPracticable": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/processing.json",
+      "candidate_sha256": "d3d4d8e1779d8d6459fcf069e1b1bb219280ae6d42cdd9c6bf7d9d17dee7e8cb",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:b71d96c75dfa663fabc4eea6558fba971434967140abf233cddb00dfae0d3c04",
+      "reviewed_rule": "migration_processing_bar",
+      "reviewed_formula_sha256": "70d41e0ed71a3febbab57acb64dead27e795b2e97aad4337e2abf94292627862",
+      "assumptions": "Assume the instrument is in force, the application class matches and neither exception applies. Before denotes before resumption.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "instrument": true,
+            "before": false
+          },
+          "candidate_inputs": {
+            "instrument_made_under_subsection_1": true,
+            "resumption_day_not_reached": false
+          },
+          "reviewed_inputs": {
+            "instrumentInForce": true,
+            "specifiedClass": true,
+            "beforeResumptionDay": false,
+            "familyException": false,
+            "implementPriorDecision": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "instrument": true,
+            "before": true
+          },
+          "candidate_inputs": {
+            "instrument_made_under_subsection_1": true,
+            "resumption_day_not_reached": true
+          },
+          "reviewed_inputs": {
+            "instrumentInForce": true,
+            "specifiedClass": true,
+            "beforeResumptionDay": true,
+            "familyException": false,
+            "implementPriorDecision": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/prerequisites.json",
+      "candidate_sha256": "55696c3178e4526bcfc0f36b9f9b31763ac5a013b4835efef26d644ad84089a7",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:cd1314c10cf6e8cd58c84e36e1e82bab7368b5d7df6035f92c7c762804dc0d1e",
+      "reviewed_rule": "migration_arrival_prerequisites",
+      "reviewed_formula_sha256": "0ec14b23f2240c0c83e0723860537c84c799ebcc9998c644cd1c3675cc19cc60",
+      "assumptions": "An event occurring is distinct from the Minister being reasonably satisfied of the external event. Risk routes and national interest require the Minister’s assessment.",
+      "assignments": 32,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "assignment": {
+            "event": false,
+            "satisfied": true,
+            "i": false,
+            "ii": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": false,
+            "condition_i_applies": false,
+            "condition_ii_applies": true,
+            "national_interest_satisfied": true
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": true,
+            "riskRemain": false,
+            "visaMightNotGranted": true,
+            "nationalInterest": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "event": false,
+            "satisfied": true,
+            "i": true,
+            "ii": false,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": false,
+            "condition_i_applies": true,
+            "condition_ii_applies": false,
+            "national_interest_satisfied": true
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": true,
+            "riskRemain": true,
+            "visaMightNotGranted": false,
+            "nationalInterest": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "event": false,
+            "satisfied": true,
+            "i": true,
+            "ii": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": false,
+            "condition_i_applies": true,
+            "condition_ii_applies": true,
+            "national_interest_satisfied": true
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": true,
+            "riskRemain": true,
+            "visaMightNotGranted": true,
+            "nationalInterest": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": false,
+            "i": false,
+            "ii": false,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": false,
+            "condition_ii_applies": false,
+            "national_interest_satisfied": true
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": false,
+            "riskRemain": false,
+            "visaMightNotGranted": false,
+            "nationalInterest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": false,
+            "i": false,
+            "ii": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": false,
+            "condition_ii_applies": true,
+            "national_interest_satisfied": false
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": false,
+            "riskRemain": false,
+            "visaMightNotGranted": true,
+            "nationalInterest": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": false,
+            "i": false,
+            "ii": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": false,
+            "condition_ii_applies": true,
+            "national_interest_satisfied": true
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": false,
+            "riskRemain": false,
+            "visaMightNotGranted": true,
+            "nationalInterest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": false,
+            "i": true,
+            "ii": false,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": true,
+            "condition_ii_applies": false,
+            "national_interest_satisfied": false
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": false,
+            "riskRemain": true,
+            "visaMightNotGranted": false,
+            "nationalInterest": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": false,
+            "i": true,
+            "ii": false,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": true,
+            "condition_ii_applies": false,
+            "national_interest_satisfied": true
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": false,
+            "riskRemain": true,
+            "visaMightNotGranted": false,
+            "nationalInterest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": false,
+            "i": true,
+            "ii": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": true,
+            "condition_ii_applies": true,
+            "national_interest_satisfied": false
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": false,
+            "riskRemain": true,
+            "visaMightNotGranted": true,
+            "nationalInterest": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": false,
+            "i": true,
+            "ii": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": true,
+            "condition_ii_applies": true,
+            "national_interest_satisfied": true
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": false,
+            "riskRemain": true,
+            "visaMightNotGranted": true,
+            "nationalInterest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": true,
+            "i": false,
+            "ii": false,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": false,
+            "condition_ii_applies": false,
+            "national_interest_satisfied": true
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": true,
+            "riskRemain": false,
+            "visaMightNotGranted": false,
+            "nationalInterest": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": true,
+            "i": false,
+            "ii": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": false,
+            "condition_ii_applies": true,
+            "national_interest_satisfied": false
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": true,
+            "riskRemain": false,
+            "visaMightNotGranted": true,
+            "nationalInterest": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": true,
+            "i": true,
+            "ii": false,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": true,
+            "condition_ii_applies": false,
+            "national_interest_satisfied": false
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": true,
+            "riskRemain": true,
+            "visaMightNotGranted": false,
+            "nationalInterest": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "event": true,
+            "satisfied": true,
+            "i": true,
+            "ii": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "event_occurred_outside_australia": true,
+            "condition_i_applies": true,
+            "condition_ii_applies": true,
+            "national_interest_satisfied": false
+          },
+          "reviewed_inputs": {
+            "reasonablySatisfiedOutsideEvent": true,
+            "riskRemain": true,
+            "visaMightNotGranted": true,
+            "nationalInterest": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/exclusion.json",
+      "candidate_sha256": "f4542e34e9b5e962d57bfdde2eec6e337533a690c344560f37adad93a8c9d5a0",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:23929cb665bc89691318546cf5d70280349f4ca30f73793eacf977903c42bbe4",
+      "reviewed_rule": "migration_arrival_family_exclusion",
+      "reviewed_formula_sha256": "ff5f2aab8a210670594bc8cbee3cb61de0cf812116374a2b25a538d0d91ce35e",
+      "assumptions": "Assume the described spouses meet the statutory sponsor conditions and the certificate is in force. Other qualifying family relationships are outside this binding.",
+      "assignments": 32,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "citizen": false,
+            "permanent": false,
+            "resident": true,
+            "parent": false,
+            "certificate": false
+          },
+          "candidate_inputs": {
+            "spouse_of_australian_citizen": false,
+            "spouse_of_permanent_visa_holder": false,
+            "spouse_of_usually_resident": true,
+            "parent_of_child_under_18_in_australia": false,
+            "subject_of_permitted_travel_certificate": false
+          },
+          "reviewed_inputs": {
+            "qualifyingFamilyRelationship": true,
+            "parentOfChildUnder18InAustralia": false,
+            "certificateInForce": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "citizen": false,
+            "permanent": true,
+            "resident": false,
+            "parent": false,
+            "certificate": false
+          },
+          "candidate_inputs": {
+            "spouse_of_australian_citizen": false,
+            "spouse_of_permanent_visa_holder": true,
+            "spouse_of_usually_resident": false,
+            "parent_of_child_under_18_in_australia": false,
+            "subject_of_permitted_travel_certificate": false
+          },
+          "reviewed_inputs": {
+            "qualifyingFamilyRelationship": true,
+            "parentOfChildUnder18InAustralia": false,
+            "certificateInForce": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "citizen": false,
+            "permanent": true,
+            "resident": true,
+            "parent": false,
+            "certificate": false
+          },
+          "candidate_inputs": {
+            "spouse_of_australian_citizen": false,
+            "spouse_of_permanent_visa_holder": true,
+            "spouse_of_usually_resident": true,
+            "parent_of_child_under_18_in_australia": false,
+            "subject_of_permitted_travel_certificate": false
+          },
+          "reviewed_inputs": {
+            "qualifyingFamilyRelationship": true,
+            "parentOfChildUnder18InAustralia": false,
+            "certificateInForce": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "citizen": true,
+            "permanent": false,
+            "resident": false,
+            "parent": false,
+            "certificate": false
+          },
+          "candidate_inputs": {
+            "spouse_of_australian_citizen": true,
+            "spouse_of_permanent_visa_holder": false,
+            "spouse_of_usually_resident": false,
+            "parent_of_child_under_18_in_australia": false,
+            "subject_of_permitted_travel_certificate": false
+          },
+          "reviewed_inputs": {
+            "qualifyingFamilyRelationship": true,
+            "parentOfChildUnder18InAustralia": false,
+            "certificateInForce": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "citizen": true,
+            "permanent": false,
+            "resident": true,
+            "parent": false,
+            "certificate": false
+          },
+          "candidate_inputs": {
+            "spouse_of_australian_citizen": true,
+            "spouse_of_permanent_visa_holder": false,
+            "spouse_of_usually_resident": true,
+            "parent_of_child_under_18_in_australia": false,
+            "subject_of_permitted_travel_certificate": false
+          },
+          "reviewed_inputs": {
+            "qualifyingFamilyRelationship": true,
+            "parentOfChildUnder18InAustralia": false,
+            "certificateInForce": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "citizen": true,
+            "permanent": true,
+            "resident": false,
+            "parent": false,
+            "certificate": false
+          },
+          "candidate_inputs": {
+            "spouse_of_australian_citizen": true,
+            "spouse_of_permanent_visa_holder": true,
+            "spouse_of_usually_resident": false,
+            "parent_of_child_under_18_in_australia": false,
+            "subject_of_permitted_travel_certificate": false
+          },
+          "reviewed_inputs": {
+            "qualifyingFamilyRelationship": true,
+            "parentOfChildUnder18InAustralia": false,
+            "certificateInForce": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/revoke.json",
+      "candidate_sha256": "208dfea77cf932dc113ae9c5fa7d7d8d9eff11718dd2c1bad95484033c9d8ea5",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:cbc224a13305da5d5b642478a7168fd65b3b5073a8e502d4d9e1410f590d4564",
+      "reviewed_rule": "migration_certificate_revoke",
+      "reviewed_formula_sha256": "b84c7a7a8993f4efaea012528e7ad6275b6f87a80eb285eca273b9e8b0a91d1c",
+      "assumptions": "The draft only considers location. Ministerial action and written revocation are separate requirements.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "outside": true,
+            "minister": false,
+            "written": false
+          },
+          "candidate_inputs": {
+            "non_citizen_not_in_migration_zone": true
+          },
+          "reviewed_inputs": {
+            "minister": false,
+            "revocationWritten": false,
+            "inMigrationZone": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "outside": true,
+            "minister": false,
+            "written": true
+          },
+          "candidate_inputs": {
+            "non_citizen_not_in_migration_zone": true
+          },
+          "reviewed_inputs": {
+            "minister": false,
+            "revocationWritten": true,
+            "inMigrationZone": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "outside": true,
+            "minister": true,
+            "written": false
+          },
+          "candidate_inputs": {
+            "non_citizen_not_in_migration_zone": true
+          },
+          "reviewed_inputs": {
+            "minister": true,
+            "revocationWritten": false,
+            "inMigrationZone": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/resume.json",
+      "candidate_sha256": "5102af2d6eb87351a6495ea3e8a8611cd54450fdab01e6bccf24abb9c4733e4a",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:c7c05616fd50bbf03842ba8c54db154d41a24086d5899ad67f7a52b8c3ac0f31",
+      "reviewed_rule": "migration_arrival_visa_resumes",
+      "reviewed_formula_sha256": "83149152f3e177185fcb5e66033fe2c98550f70ff12ea164fa764baa83f6a700",
+      "assumptions": "Interpret the ambiguous draft phrase as becoming subject to an exclusion. Revocation is one way a determination ends. Prior cessation and the visa period are independent prerequisites.",
+      "assignments": 32,
+      "differences": 9,
+      "counterexamples": [
+        {
+          "assignment": {
+            "revoked": false,
+            "left": false,
+            "excluded": true,
+            "ceased": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "determination_revoked": false,
+            "class_ceased": false,
+            "non_citizen_becomes_subject": true
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": true,
+            "withinVisaPeriod": true,
+            "determinationEnded": false,
+            "leftSpecifiedClass": false,
+            "nowExcluded": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "revoked": false,
+            "left": true,
+            "excluded": false,
+            "ceased": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "determination_revoked": false,
+            "class_ceased": true,
+            "non_citizen_becomes_subject": false
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": true,
+            "withinVisaPeriod": true,
+            "determinationEnded": false,
+            "leftSpecifiedClass": true,
+            "nowExcluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "revoked": false,
+            "left": true,
+            "excluded": true,
+            "ceased": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "determination_revoked": false,
+            "class_ceased": true,
+            "non_citizen_becomes_subject": true
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": true,
+            "withinVisaPeriod": true,
+            "determinationEnded": false,
+            "leftSpecifiedClass": true,
+            "nowExcluded": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "revoked": true,
+            "left": false,
+            "excluded": false,
+            "ceased": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "determination_revoked": true,
+            "class_ceased": false,
+            "non_citizen_becomes_subject": false
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": true,
+            "withinVisaPeriod": true,
+            "determinationEnded": true,
+            "leftSpecifiedClass": false,
+            "nowExcluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "revoked": true,
+            "left": false,
+            "excluded": true,
+            "ceased": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "determination_revoked": true,
+            "class_ceased": false,
+            "non_citizen_becomes_subject": true
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": true,
+            "withinVisaPeriod": true,
+            "determinationEnded": true,
+            "leftSpecifiedClass": false,
+            "nowExcluded": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "revoked": true,
+            "left": true,
+            "excluded": false,
+            "ceased": true,
+            "period": true
+          },
+          "candidate_inputs": {
+            "determination_revoked": true,
+            "class_ceased": true,
+            "non_citizen_becomes_subject": false
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": true,
+            "withinVisaPeriod": true,
+            "determinationEnded": true,
+            "leftSpecifiedClass": true,
+            "nowExcluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "revoked": true,
+            "left": true,
+            "excluded": true,
+            "ceased": false,
+            "period": false
+          },
+          "candidate_inputs": {
+            "determination_revoked": true,
+            "class_ceased": true,
+            "non_citizen_becomes_subject": true
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": false,
+            "withinVisaPeriod": false,
+            "determinationEnded": true,
+            "leftSpecifiedClass": true,
+            "nowExcluded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "revoked": true,
+            "left": true,
+            "excluded": true,
+            "ceased": false,
+            "period": true
+          },
+          "candidate_inputs": {
+            "determination_revoked": true,
+            "class_ceased": true,
+            "non_citizen_becomes_subject": true
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": false,
+            "withinVisaPeriod": true,
+            "determinationEnded": true,
+            "leftSpecifiedClass": true,
+            "nowExcluded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "revoked": true,
+            "left": true,
+            "excluded": true,
+            "ceased": true,
+            "period": false
+          },
+          "candidate_inputs": {
+            "determination_revoked": true,
+            "class_ceased": true,
+            "non_citizen_becomes_subject": true
+          },
+          "reviewed_inputs": {
+            "ceasedUnderOne": true,
+            "withinVisaPeriod": false,
+            "determinationEnded": true,
+            "leftSpecifiedClass": true,
+            "nowExcluded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/arrival_controls/validity.json",
+      "candidate_sha256": "50f6f20aa2da38a72ab574a0922974972767168fda9fefadfef0aa429b3cac10",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:690789d51adc73cf78d77287082796ada79884c7c201e557c9f5f321b136b71f",
+      "reviewed_rule": "migration_arrival_validity",
+      "reviewed_formula_sha256": "db867f676e6ffec215846627b970551f24d932f8a86001f288d08a8287cdbffe",
+      "assumptions": "Interpret the draft as identifying failure to comply, the trigger for the statutory validity saving.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "37a7b8a7580d990510fdc10dde831a1d6cd096c5575dbe0ce68642fc89307cdf"
+}

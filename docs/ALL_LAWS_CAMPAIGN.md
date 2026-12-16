@@ -1,5 +1,13 @@
 # Australia-wide legislation campaign
 
+## General protections — 16 December 2026
+
+ACL sections 18–22A add 18 net records, including the migrated section 18
+predicate. The ledger contains 1,920 records across 494 title-section pairs.
+The generator checks 1,782 Boolean tables over 110,962 assignments, including
+78,194 Lean rows. Passage checks verified 903 links across 990 passages.
+See [the increment](GENERAL_PROTECTIONS.md).
+
 ## Western Australian subsidiary legislation
 
 The [WA increment](WESTERN_AUSTRALIA_SUBSIDIARY_LEGISLATION.md) extends

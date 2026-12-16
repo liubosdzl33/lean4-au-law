@@ -1,0 +1,173 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:33:04.630452+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "21",
+  "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services",
+  "extractor_version": 5,
+  "provision_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+  "focus": "1",
+  "focus_span": {
+    "start": 63,
+    "end": 348,
+    "sha256": "952c600e6da1d5ba727f79cb6c493fd6295d077f51265574453074f9b88c0678"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is unconscionable conduct in connection with goods or services prohibited?",
+  "usage": {
+    "elapsed_ms": 2749.02,
+    "prompt_tokens": 361,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 226,
+    "load_duration_ns": 140148373
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2949.82,
+        "prompt_tokens": 344,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 290,
+        "load_duration_ns": 135465211
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2749.02,
+        "prompt_tokens": 361,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 140148373
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "unconscionable_conduct_prohibited",
+    "meaning": "true means the conduct is unconscionable in all the circumstances",
+    "inputs": [
+      "notice_given",
+      "power_abused",
+      "unfair_advantage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "power_abused",
+          "value": true
+        },
+        {
+          "input": "unfair_advantage",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "power_abused",
+          "value": false
+        },
+        {
+          "input": "unfair_advantage",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "power_abused",
+          "value": true
+        },
+        {
+          "input": "unfair_advantage",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the definition of unconscionable conduct is not fully modeled",
+      "the context of trade or commerce is not explicitly captured",
+      "the 'all the circumstances' test is not fully represented"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "var": "power_abused"
+          },
+          {
+            "var": "unfair_advantage"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "not": {
+              "var": "power_abused"
+            }
+          },
+          {
+            "var": "unfair_advantage"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "power_abused"
+          },
+          {
+            "not": {
+              "var": "unfair_advantage"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 279,
+    "end": 347,
+    "sha256": "8d23cde0fbeea4a5e30225966316cdeb3dc9993673ffad7e097d29e846276a96"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

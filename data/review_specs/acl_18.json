@@ -1,0 +1,55 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "18",
+  "provision_key": "v3:3a5d5f4296d4fe4e2690cce573be47374ce3a0608aa33004118e07daf3158e4b",
+  "provision_sha256": "df2771c0afa592d6a6432ee8434ba6fa2b6f141a6869828867779911001cbfe9",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "18": {
+      "start": 0,
+      "end": 361,
+      "sha256": "df2771c0afa592d6a6432ee8434ba6fa2b6f141a6869828867779911001cbfe9"
+    },
+    "18(1)": {
+      "start": 35,
+      "end": 165,
+      "sha256": "fb7e9c184a21e34df14283028a0104d03822d92754d76d080fa606702886fa72"
+    },
+    "18(2)": {
+      "start": 166,
+      "end": 361,
+      "sha256": "f6dde360c087e5c2a8caedfd6e542e2a9db868e97b760932ca8a3e183589ba38"
+    }
+  },
+  "rules": [
+    {
+      "id": "competition_consumer_act_acl_section18_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "conductOccurs",
+        "inTradeOrCommerce",
+        "misleadingOrLikelyToMislead"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conductOccurs"
+          },
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "var": "misleadingOrLikelyToMislead"
+          }
+        ]
+      },
+      "review_note": "Conduct in trade or commerce must be misleading or deceptive or likely to mislead or deceive. Section 18(2) prevents an implied limitation from Part 3-1.",
+      "passage_ids": [
+        "18(1)"
+      ]
+    }
+  ]
+}

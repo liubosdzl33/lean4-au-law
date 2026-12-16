@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:33:21.661038+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "22",
+  "provision_key": "v3:5dc59708425c2c00cea0082eff7fd20853889dc9553554c67f2c986390d47ef1",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21",
+  "extractor_version": 5,
+  "provision_sha256": "d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367",
+  "focus": "1",
+  "focus_span": {
+    "start": 71,
+    "end": 2869,
+    "sha256": "15f6b184b97fcad09f8f13b38d976ca0f27afb778bfd7775271cd37b293d762f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an industry code be considered in a supply case?",
+  "usage": {
+    "elapsed_ms": 2091.62,
+    "prompt_tokens": 905,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 172,
+    "load_duration_ns": 128376127
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2091.62,
+        "prompt_tokens": 905,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 128376127
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "industry_code_considered",
+    "meaning": "true means the court may have regard to the requirements of any applicable industry code",
+    "inputs": [
+      "industry_code_applicable",
+      "court_may_have_regard"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "industry_code_applicable",
+          "value": true
+        },
+        {
+          "input": "court_may_have_regard",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L8",
+    "limitations": [
+      "the specific content of the industry code is not modeled",
+      "the court's discretion in weighing the code is not modeled",
+      "the relationship between the code and the conduct in question is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "industry_code_applicable"
+      },
+      {
+        "var": "court_may_have_regard"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1465,
+    "end": 1522,
+    "sha256": "28d1894d97b188cb9e31b78a41c7efa699413c0d2880c4fc0766ca67c76a94d1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -669,22 +669,6 @@
       "review_note": "Models subsection (1) recording and subsection (2) ordering and without-regard requirements, conditional on the process applying. Each Boolean records whether the specified procedural step occurred; this does not assess the substance of the Minister’s findings."
     },
     {
-      "id": "competition_consumer_act_acl_section18_scope",
-      "kind": "acl_s18_scope",
-      "source_key": "competition-consumer-act-2010",
-      "provision": "18",
-      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 18 Misleading or deceptive conduct",
-      "provision_key": "v3:3a5d5f4296d4fe4e2690cce573be47374ce3a0608aa33004118e07daf3158e4b",
-      "extractor_version": 3,
-      "excerpt_sha256": "df2771c0afa592d6a6432ee8434ba6fa2b6f141a6869828867779911001cbfe9",
-      "boolean_inputs": [
-        "conductOccurs",
-        "inTradeOrCommerce",
-        "misleadingOrLikelyToMislead"
-      ],
-      "review_note": "Source-reviewed Schedule 2 Australian Consumer Law section 18(1) as a narrow condition predicate: conduct occurs, the conduct is in trade or commerce, and it is misleading or deceptive or likely to mislead or deceive. Subsection 18(2) says Part 3-1 does not limit subsection (1) by implication. Classification of the inputs, other ACL provisions, remedies, and liability are outside this model."
-    },
-    {
       "id": "income_tax_assessment_act_1997_section_25_10_repair_deduction_scope",
       "kind": "reviewed_boolean_formula",
       "source_key": "income-tax-assessment-act-1997",
@@ -75415,6 +75399,573 @@
       "excerpt_sha256": "4c01cb08cf7396e9004c487cdb8bd030f1355fb2dd7b8d74f4ac15670ae80182",
       "reviewed_on": "2026-12-16",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 3 — Specific protections / Part 3 ‑ 1 — Unfair practices / Division 5 — Other unfair practices / section 50 Harassment and coercion / subsection (1)"
+    },
+    {
+      "id": "competition_consumer_act_acl_section18_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct in trade or commerce must be misleading or deceptive or likely to mislead or deceive. Section 18(2) prevents an implied limitation from Part 3-1.",
+      "boolean_inputs": [
+        "conductOccurs",
+        "inTradeOrCommerce",
+        "misleadingOrLikelyToMislead"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conductOccurs"
+          },
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "var": "misleadingOrLikelyToMislead"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "18",
+      "provision_key": "v3:3a5d5f4296d4fe4e2690cce573be47374ce3a0608aa33004118e07daf3158e4b",
+      "extractor_version": 5,
+      "excerpt_sha256": "df2771c0afa592d6a6432ee8434ba6fa2b6f141a6869828867779911001cbfe9",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 18 Misleading or deceptive conduct / subsection (1)"
+    },
+    {
+      "id": "acl_s19_provider_publication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers qualifying information business publications or qualifying broadcasts. The exceptions in (2)–(4) must be assessed separately.",
+      "boolean_inputs": [
+        "informationProvider",
+        "businessOfProvidingInformation",
+        "publicationInCourseOfBusiness",
+        "specifiedBroadcaster",
+        "radioOrTelevisionBroadcast"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "informationProvider"
+              },
+              {
+                "var": "businessOfProvidingInformation"
+              },
+              {
+                "var": "publicationInCourseOfBusiness"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "informationProvider"
+              },
+              {
+                "var": "specifiedBroadcaster"
+              },
+              {
+                "var": "radioOrTelevisionBroadcast"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "19",
+      "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+      "extractor_version": 5,
+      "excerpt_sha256": "39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (1)"
+    },
+    {
+      "id": "acl_s19_advertisement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An advertisement cannot rely on subsection (1).",
+      "boolean_inputs": [
+        "publicationIsAdvertisement"
+      ],
+      "formula": {
+        "var": "publicationIsAdvertisement"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "19",
+      "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+      "extractor_version": 5,
+      "excerpt_sha256": "39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (2)"
+    },
+    {
+      "id": "acl_s19_goods_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) displaces the exclusion for connected goods or services publications in the listed supply and relationship cases.",
+      "boolean_inputs": [
+        "connectedToPublicisedGoodsOrServices",
+        "providerOrRelatedBodySuppliesSameKind",
+        "publicationForSameKindSupplier",
+        "publicationForRelatedBodyOfSameKindSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "connectedToPublicisedGoodsOrServices"
+          },
+          {
+            "or": [
+              {
+                "var": "providerOrRelatedBodySuppliesSameKind"
+              },
+              {
+                "var": "publicationForSameKindSupplier"
+              },
+              {
+                "var": "publicationForRelatedBodyOfSameKindSupplier"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "19",
+      "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+      "extractor_version": 5,
+      "excerpt_sha256": "39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (3)"
+    },
+    {
+      "id": "acl_s19_land_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) displaces the exclusion for connected land publications in the listed cases.",
+      "boolean_inputs": [
+        "connectedToPublicisedLandInterests",
+        "providerOrRelatedBodyDealsSameKind",
+        "publicationForSameKindLandDealer",
+        "publicationForRelatedBodyOfSameKindLandDealer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "connectedToPublicisedLandInterests"
+          },
+          {
+            "or": [
+              {
+                "var": "providerOrRelatedBodyDealsSameKind"
+              },
+              {
+                "var": "publicationForSameKindLandDealer"
+              },
+              {
+                "var": "publicationForRelatedBodyOfSameKindLandDealer"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "19",
+      "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+      "extractor_version": 5,
+      "excerpt_sha256": "39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (4)"
+    },
+    {
+      "id": "acl_s19_provider_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person carrying on an information business is an information provider. Subsection (6) includes specified broadcasters.",
+      "boolean_inputs": [
+        "carriesOnBusinessOfProvidingInformation"
+      ],
+      "formula": {
+        "var": "carriesOnBusinessOfProvidingInformation"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "19",
+      "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+      "extractor_version": 5,
+      "excerpt_sha256": "39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (5)"
+    },
+    {
+      "id": "acl_s20_unwritten",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prohibition concerns unconscionability under the unwritten law from time to time, subject to subsection (2).",
+      "boolean_inputs": [
+        "inTradeOrCommerce",
+        "unconscionableUnderUnwrittenLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "var": "unconscionableUnderUnwrittenLaw"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "20",
+      "provision_key": "v3:e6f5a852ad0bfdf22ebdca3a3a237e204d48c79a6b8bd9738e02f76337111597",
+      "extractor_version": 5,
+      "excerpt_sha256": "5203f00079988bcda641d798e33863a4bb299f970742ea114f15439879260f3b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 20 Unconscionable conduct within the meaning of the unwritten law / subsection (1)"
+    },
+    {
+      "id": "acl_s20_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 20 does not apply to conduct prohibited by section 21.",
+      "boolean_inputs": [
+        "inTradeOrCommerce",
+        "unconscionableUnderUnwrittenLaw",
+        "prohibitedBySection21"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "var": "unconscionableUnderUnwrittenLaw"
+          },
+          {
+            "not": {
+              "var": "prohibitedBySection21"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "20",
+      "provision_key": "v3:e6f5a852ad0bfdf22ebdca3a3a237e204d48c79a6b8bd9738e02f76337111597",
+      "extractor_version": 5,
+      "excerpt_sha256": "5203f00079988bcda641d798e33863a4bb299f970742ea114f15439879260f3b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 20 Unconscionable conduct within the meaning of the unwritten law / subsection (2)"
+    },
+    {
+      "id": "acl_s21_connection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The connection may concern supply to or acquisition from a person. Unconscionability is a supplied legal finding.",
+      "boolean_inputs": [
+        "inTradeOrCommerce",
+        "supplyOrPossibleSupply",
+        "acquisitionOrPossibleAcquisition",
+        "unconscionableInAllCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "or": [
+              {
+                "var": "supplyOrPossibleSupply"
+              },
+              {
+                "var": "acquisitionOrPossibleAcquisition"
+              }
+            ]
+          },
+          {
+            "var": "unconscionableInAllCircumstances"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "21",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "extractor_version": 5,
+      "excerpt_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (1)"
+    },
+    {
+      "id": "acl_s21_proceedings_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes conduct engaged in only because of the specified proceedings or arbitration.",
+      "boolean_inputs": [
+        "conductOnlyBecauseInstitutesRelatedProceedings",
+        "conductOnlyBecauseRefersRelatedDisputeToArbitration"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "conductOnlyBecauseInstitutesRelatedProceedings"
+          },
+          {
+            "var": "conductOnlyBecauseRefersRelatedDisputeToArbitration"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "21",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "extractor_version": 5,
+      "excerpt_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (2)"
+    },
+    {
+      "id": "acl_s21_foreseeable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Circumstances not reasonably foreseeable at the time cannot be considered under (3)(a). Earlier conduct may be considered under (3)(b).",
+      "boolean_inputs": [
+        "reasonablyForeseeableAtAllegedContravention"
+      ],
+      "formula": {
+        "var": "reasonablyForeseeableAtAllegedContravention"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "21",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "extractor_version": 5,
+      "excerpt_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (3)"
+    },
+    {
+      "id": "acl_s21_system",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 21 can apply to a system or pattern without identifying a disadvantaged individual.",
+      "boolean_inputs": [
+        "systemOfConductOrPattern"
+      ],
+      "formula": {
+        "var": "systemOfConductOrPattern"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "21",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "extractor_version": 5,
+      "excerpt_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (4)"
+    },
+    {
+      "id": "acl_s21_contract",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may consider terms and performance as well as formation circumstances.",
+      "boolean_inputs": [
+        "contractTerms",
+        "mannerOrExtentOfPerformance",
+        "formationCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contractTerms"
+          },
+          {
+            "var": "mannerOrExtentOfPerformance"
+          },
+          {
+            "var": "formationCircumstances"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "21",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "extractor_version": 5,
+      "excerpt_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (4)"
+    },
+    {
+      "id": "acl_s22_supply_code",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (1)(g)–(h) identify applicable codes and other codes where the customer acted on a reasonable belief that the supplier would comply.",
+      "boolean_inputs": [
+        "supplyOrPossibleSupply",
+        "applicableCode",
+        "otherCode",
+        "customerActedOnReasonableBeliefSupplierWouldComply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyOrPossibleSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "applicableCode"
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherCode"
+                  },
+                  {
+                    "var": "customerActedOnReasonableBeliefSupplierWouldComply"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "22",
+      "provision_key": "v3:5dc59708425c2c00cea0082eff7fd20853889dc9553554c67f2c986390d47ef1",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21 / subsection (1)"
+    },
+    {
+      "id": "acl_s22_supply_contract",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (1)(j)–(k) permit consideration of contract matters and unilateral variation.",
+      "boolean_inputs": [
+        "supplyOrPossibleSupply",
+        "contractExists"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyOrPossibleSupply"
+          },
+          {
+            "var": "contractExists"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "22",
+      "provision_key": "v3:5dc59708425c2c00cea0082eff7fd20853889dc9553554c67f2c986390d47ef1",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21 / subsection (1)"
+    },
+    {
+      "id": "acl_s22_acquisition_code",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (2)(g)–(h) identify codes in the acquisition setting.",
+      "boolean_inputs": [
+        "acquisitionOrPossibleAcquisition",
+        "applicableCode",
+        "otherCode",
+        "supplierActedOnReasonableBeliefAcquirerWouldComply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquisitionOrPossibleAcquisition"
+          },
+          {
+            "or": [
+              {
+                "var": "applicableCode"
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherCode"
+                  },
+                  {
+                    "var": "supplierActedOnReasonableBeliefAcquirerWouldComply"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "22",
+      "provision_key": "v3:5dc59708425c2c00cea0082eff7fd20853889dc9553554c67f2c986390d47ef1",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21 / subsection (2)"
+    },
+    {
+      "id": "acl_s22_acquisition_contract",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (2)(j)–(k) permit consideration of contract matters and unilateral variation.",
+      "boolean_inputs": [
+        "acquisitionOrPossibleAcquisition",
+        "contractExists"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquisitionOrPossibleAcquisition"
+          },
+          {
+            "var": "contractExists"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "22",
+      "provision_key": "v3:5dc59708425c2c00cea0082eff7fd20853889dc9553554c67f2c986390d47ef1",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21 / subsection (2)"
+    },
+    {
+      "id": "acl_s22a_section4_applies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 4 applies for sections 21 and 22 in the same way as for Division 1 of Part 3-1.",
+      "boolean_inputs": [
+        "forSection21",
+        "forSection22"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "forSection21"
+          },
+          {
+            "var": "forSection22"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "22A",
+      "provision_key": "v3:bcdb46ea33d4cbec7416f657df9a675a44ca48d4137ecadd7cd245017d92f1b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "63d1b0ea1e25953a14928620073af7b9af57814acdd991dd7435e4264676fb9d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22A Presumptions relating to whether representations are misleading"
+    },
+    {
+      "id": "acl_s21_pre_commencement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 21(3)(b) permits consideration of earlier conduct or earlier circumstances, subject to the foreseeability restriction in (3)(a).",
+      "boolean_inputs": [
+        "conductBeforeCommencement",
+        "circumstancesBeforeCommencement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "conductBeforeCommencement"
+          },
+          {
+            "var": "circumstancesBeforeCommencement"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "21",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "extractor_version": 5,
+      "excerpt_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (3)"
     }
   ]
 }

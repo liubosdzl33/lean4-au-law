@@ -1,0 +1,80 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "20",
+  "provision_key": "v3:e6f5a852ad0bfdf22ebdca3a3a237e204d48c79a6b8bd9738e02f76337111597",
+  "provision_sha256": "5203f00079988bcda641d798e33863a4bb299f970742ea114f15439879260f3b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "20": {
+      "start": 0,
+      "end": 369,
+      "sha256": "5203f00079988bcda641d798e33863a4bb299f970742ea114f15439879260f3b"
+    },
+    "20(1)": {
+      "start": 66,
+      "end": 292,
+      "sha256": "d986661af3a6ab56c1bdfd6ae7c705bca043f27a534353f01849954b276ef891"
+    },
+    "20(2)": {
+      "start": 293,
+      "end": 369,
+      "sha256": "f7a2373116904e336196c3ff0c74234a175ea65deb0ff4f933701fe5aa33f789"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s20_unwritten",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "inTradeOrCommerce",
+        "unconscionableUnderUnwrittenLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "var": "unconscionableUnderUnwrittenLaw"
+          }
+        ]
+      },
+      "review_note": "The prohibition concerns unconscionability under the unwritten law from time to time, subject to subsection (2).",
+      "passage_ids": [
+        "20(1)"
+      ]
+    },
+    {
+      "id": "acl_s20_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inTradeOrCommerce",
+        "unconscionableUnderUnwrittenLaw",
+        "prohibitedBySection21"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "var": "unconscionableUnderUnwrittenLaw"
+          },
+          {
+            "not": {
+              "var": "prohibitedBySection21"
+            }
+          }
+        ]
+      },
+      "review_note": "Section 20 does not apply to conduct prohibited by section 21.",
+      "passage_ids": [
+        "20(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,634 @@
+{
+  "method": "Selected cases with explicit assumptions. For section 20 the candidate result is negated.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/general_protections/acl-general-18-1.json",
+      "candidate_sha256": "2f45d8aa380391cd245154498c74788b27df67d89974655f319c59b9fa46d497",
+      "reviewed_rule": "competition_consumer_act_acl_section18_scope",
+      "reviewed_formula_sha256": "86687f6b43cda9d08f31602503c53ef638a41a7d44ddada678d8ef0424b10a9d",
+      "findings": "The draft requires both qualities in each alternative. Trade and conduct are assumed.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "conduct_misleading": false,
+            "conduct_deceptive": false,
+            "likely_to_mislead": false,
+            "likely_to_deceive": false
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": false,
+            "conduct_deceptive": false,
+            "likely_to_mislead": false,
+            "likely_to_deceive": true
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": false,
+            "conduct_deceptive": false,
+            "likely_to_mislead": true,
+            "likely_to_deceive": false
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": false,
+            "conduct_deceptive": false,
+            "likely_to_mislead": true,
+            "likely_to_deceive": true
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": false,
+            "conduct_deceptive": true,
+            "likely_to_mislead": false,
+            "likely_to_deceive": false
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": false,
+            "conduct_deceptive": true,
+            "likely_to_mislead": false,
+            "likely_to_deceive": true
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": false,
+            "conduct_deceptive": true,
+            "likely_to_mislead": true,
+            "likely_to_deceive": false
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": false,
+            "conduct_deceptive": true,
+            "likely_to_mislead": true,
+            "likely_to_deceive": true
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": true,
+            "conduct_deceptive": false,
+            "likely_to_mislead": false,
+            "likely_to_deceive": false
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": true,
+            "conduct_deceptive": false,
+            "likely_to_mislead": false,
+            "likely_to_deceive": true
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": true,
+            "conduct_deceptive": false,
+            "likely_to_mislead": true,
+            "likely_to_deceive": false
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": true,
+            "conduct_deceptive": false,
+            "likely_to_mislead": true,
+            "likely_to_deceive": true
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": true,
+            "conduct_deceptive": true,
+            "likely_to_mislead": false,
+            "likely_to_deceive": false
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": true,
+            "conduct_deceptive": true,
+            "likely_to_mislead": false,
+            "likely_to_deceive": true
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": true,
+            "conduct_deceptive": true,
+            "likely_to_mislead": true,
+            "likely_to_deceive": false
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_misleading": true,
+            "conduct_deceptive": true,
+            "likely_to_mislead": true,
+            "likely_to_deceive": true
+          },
+          "reviewed_inputs": {
+            "conductOccurs": true,
+            "inTradeOrCommerce": true,
+            "misleadingOrLikelyToMislead": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/general_protections/acl-general-19-1.json",
+      "candidate_sha256": "e5f01a8a96434218fff6f1e6eb9206eaf9d428da16b04d2b11105513939eb65b",
+      "reviewed_rule": "acl_s19_provider_publication",
+      "reviewed_formula_sha256": "3a8532fafadd64bab10970e17632f8ce12f785b459551ed8fcbd8f83c655a5d4",
+      "findings": "The draft omits publication in the course of the business and the other specified broadcasters. Exceptions in (2)\u2013(4) are assumed absent.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "business_of_providing_information": true,
+            "abcmember": false,
+            "broadcast_medium": false
+          },
+          "reviewed_inputs": {
+            "informationProvider": true,
+            "businessOfProvidingInformation": true,
+            "publicationInCourseOfBusiness": true,
+            "specifiedBroadcaster": false,
+            "radioOrTelevisionBroadcast": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "business_of_providing_information": true,
+            "abcmember": false,
+            "broadcast_medium": false
+          },
+          "reviewed_inputs": {
+            "informationProvider": true,
+            "businessOfProvidingInformation": true,
+            "publicationInCourseOfBusiness": false,
+            "specifiedBroadcaster": false,
+            "radioOrTelevisionBroadcast": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "business_of_providing_information": false,
+            "abcmember": true,
+            "broadcast_medium": true
+          },
+          "reviewed_inputs": {
+            "informationProvider": true,
+            "businessOfProvidingInformation": false,
+            "publicationInCourseOfBusiness": false,
+            "specifiedBroadcaster": true,
+            "radioOrTelevisionBroadcast": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "business_of_providing_information": false,
+            "abcmember": false,
+            "broadcast_medium": true
+          },
+          "reviewed_inputs": {
+            "informationProvider": true,
+            "businessOfProvidingInformation": false,
+            "publicationInCourseOfBusiness": false,
+            "specifiedBroadcaster": true,
+            "radioOrTelevisionBroadcast": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "business_of_providing_information": false,
+            "abcmember": true,
+            "broadcast_medium": false
+          },
+          "reviewed_inputs": {
+            "informationProvider": true,
+            "businessOfProvidingInformation": false,
+            "publicationInCourseOfBusiness": false,
+            "specifiedBroadcaster": true,
+            "radioOrTelevisionBroadcast": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/general_protections/acl-general-20-2.json",
+      "candidate_sha256": "309635b65e484a252525a469593430999eeb60c4f0fcc7bd42bd7db645a85d42",
+      "reviewed_rule": "acl_s20_scope",
+      "reviewed_formula_sha256": "0d96a2e3d03edf2fe109f2c9b67c82e4548091cb6e2f853e003e9521fa274710",
+      "findings": "The draft expresses the exclusion. Trade and unwritten-law unconscionability are assumed, and its result is negated to compare scope.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "prohibited_by_section_21": false
+          },
+          "reviewed_inputs": {
+            "inTradeOrCommerce": true,
+            "unconscionableUnderUnwrittenLaw": true,
+            "prohibitedBySection21": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "prohibited_by_section_21": true
+          },
+          "reviewed_inputs": {
+            "inTradeOrCommerce": true,
+            "unconscionableUnderUnwrittenLaw": true,
+            "prohibitedBySection21": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ],
+      "reviewed_rules": {
+        "acl_s20_scope": "0d96a2e3d03edf2fe109f2c9b67c82e4548091cb6e2f853e003e9521fa274710"
+      },
+      "reference_variables": [
+        "acl_s20_scope"
+      ],
+      "reference_formula": {
+        "not": {
+          "var": "acl_s20_scope"
+        }
+      }
+    },
+    {
+      "candidate": "reports/candidates/general_protections/acl-general-21-2.json",
+      "candidate_sha256": "de77d8b75e98042fb1d586eb4fb308de874b2b58f0e49546b083fc1db5f88605",
+      "reviewed_rule": "acl_s21_proceedings_exception",
+      "reviewed_formula_sha256": "29ff4a9c87d79dc5d75497b9165fcb71f7147c8188f00997739230b0862b377d",
+      "findings": "Each action is assumed to be the sole reason for the conduct. Either action suffices.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "institutes_legal_proceedings": false,
+            "refers_to_arbitration": false
+          },
+          "reviewed_inputs": {
+            "conductOnlyBecauseInstitutesRelatedProceedings": false,
+            "conductOnlyBecauseRefersRelatedDisputeToArbitration": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "institutes_legal_proceedings": false,
+            "refers_to_arbitration": true
+          },
+          "reviewed_inputs": {
+            "conductOnlyBecauseInstitutesRelatedProceedings": false,
+            "conductOnlyBecauseRefersRelatedDisputeToArbitration": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "institutes_legal_proceedings": true,
+            "refers_to_arbitration": false
+          },
+          "reviewed_inputs": {
+            "conductOnlyBecauseInstitutesRelatedProceedings": true,
+            "conductOnlyBecauseRefersRelatedDisputeToArbitration": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "institutes_legal_proceedings": true,
+            "refers_to_arbitration": true
+          },
+          "reviewed_inputs": {
+            "conductOnlyBecauseInstitutesRelatedProceedings": true,
+            "conductOnlyBecauseRefersRelatedDisputeToArbitration": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/general_protections/acl-general-21-3.json",
+      "candidate_sha256": "29637dfe1544fe0593bade091d5f2133b53805fe51cbf5a8e39ac77f7fa9f491",
+      "reviewed_rule": "acl_s21_pre_commencement",
+      "reviewed_formula_sha256": "84e999d9032afe3ff0ae1f63da66a4700bb4729e567f06ce4586041990939205",
+      "findings": "Earlier conduct or circumstances may be considered. Foreseeability remains a separate restriction.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "conduct_engaged_in_before_commencement": false,
+            "circumstances_existing_before_commencement": false
+          },
+          "reviewed_inputs": {
+            "conductBeforeCommencement": false,
+            "circumstancesBeforeCommencement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "conduct_engaged_in_before_commencement": false,
+            "circumstances_existing_before_commencement": true
+          },
+          "reviewed_inputs": {
+            "conductBeforeCommencement": false,
+            "circumstancesBeforeCommencement": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_engaged_in_before_commencement": true,
+            "circumstances_existing_before_commencement": false
+          },
+          "reviewed_inputs": {
+            "conductBeforeCommencement": true,
+            "circumstancesBeforeCommencement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "conduct_engaged_in_before_commencement": true,
+            "circumstances_existing_before_commencement": true
+          },
+          "reviewed_inputs": {
+            "conductBeforeCommencement": true,
+            "circumstancesBeforeCommencement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/general_protections/acl-general-22-1.json",
+      "candidate_sha256": "e9619d180651eb3005760ec16b80e554a094a53a76c24432272d527e75d612b3",
+      "reviewed_rule": "acl_s22_supply_code",
+      "reviewed_formula_sha256": "805b6367770dfafb8325b963b3ee191e205f73bd35a2ece936f5177cf9774813",
+      "findings": "A supply context is assumed. The draft omits the other-code and reasonable-belief alternative.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "industry_code_applicable": false,
+            "court_may_have_regard": true
+          },
+          "reviewed_inputs": {
+            "supplyOrPossibleSupply": true,
+            "applicableCode": false,
+            "otherCode": false,
+            "customerActedOnReasonableBeliefSupplierWouldComply": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "industry_code_applicable": false,
+            "court_may_have_regard": true
+          },
+          "reviewed_inputs": {
+            "supplyOrPossibleSupply": true,
+            "applicableCode": false,
+            "otherCode": false,
+            "customerActedOnReasonableBeliefSupplierWouldComply": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "industry_code_applicable": false,
+            "court_may_have_regard": true
+          },
+          "reviewed_inputs": {
+            "supplyOrPossibleSupply": true,
+            "applicableCode": false,
+            "otherCode": true,
+            "customerActedOnReasonableBeliefSupplierWouldComply": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "industry_code_applicable": false,
+            "court_may_have_regard": true
+          },
+          "reviewed_inputs": {
+            "supplyOrPossibleSupply": true,
+            "applicableCode": false,
+            "otherCode": true,
+            "customerActedOnReasonableBeliefSupplierWouldComply": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "industry_code_applicable": true,
+            "court_may_have_regard": true
+          },
+          "reviewed_inputs": {
+            "supplyOrPossibleSupply": true,
+            "applicableCode": true,
+            "otherCode": false,
+            "customerActedOnReasonableBeliefSupplierWouldComply": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "industry_code_applicable": true,
+            "court_may_have_regard": true
+          },
+          "reviewed_inputs": {
+            "supplyOrPossibleSupply": true,
+            "applicableCode": true,
+            "otherCode": false,
+            "customerActedOnReasonableBeliefSupplierWouldComply": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "industry_code_applicable": true,
+            "court_may_have_regard": true
+          },
+          "reviewed_inputs": {
+            "supplyOrPossibleSupply": true,
+            "applicableCode": true,
+            "otherCode": true,
+            "customerActedOnReasonableBeliefSupplierWouldComply": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "industry_code_applicable": true,
+            "court_may_have_regard": true
+          },
+          "reviewed_inputs": {
+            "supplyOrPossibleSupply": true,
+            "applicableCode": true,
+            "otherCode": true,
+            "customerActedOnReasonableBeliefSupplierWouldComply": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ],
+  "unmapped": [
+    {
+      "candidate": "reports/candidates/general_protections/acl-general-21-1.json",
+      "candidate_sha256": "94a2be79461dc9a8c97f95f05716e7b068f68c718eb2aef4b5ff3917dfe6599a",
+      "reason": "Notice, abuse of power and advantage do not represent the all-circumstances legal finding or statutory connection."
+    },
+    {
+      "candidate": "reports/candidates/general_protections/acl-general-22a.json",
+      "candidate_sha256": "364a35a1a375975f48605657d5176a3c744fd5c2c2f66d2e2dbcab0ba6b728ec",
+      "reason": "A single assertion about both sections cannot distinguish the separate statutory purposes or section 4's operation."
+    }
+  ]
+}

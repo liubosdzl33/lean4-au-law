@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "acl-general-18-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:3a5d5f4296d4fe4e2690cce573be47374ce3a0608aa33004118e07daf3158e4b",
+      "focus": "1",
+      "task": "When does the prohibition on misleading or deceptive conduct apply?"
+    },
+    {
+      "name": "acl-general-19-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+      "focus": "1",
+      "task": "When is an information provider publication excluded?"
+    },
+    {
+      "name": "acl-general-19-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+      "focus": "3",
+      "task": "When does the goods or services exception displace the information provider exclusion?"
+    },
+    {
+      "name": "acl-general-20-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:e6f5a852ad0bfdf22ebdca3a3a237e204d48c79a6b8bd9738e02f76337111597",
+      "focus": "2",
+      "task": "When does section 20 not apply?"
+    },
+    {
+      "name": "acl-general-21-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "focus": "1",
+      "task": "When is unconscionable conduct in connection with goods or services prohibited?"
+    },
+    {
+      "name": "acl-general-21-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "focus": "2",
+      "task": "When does section 21 exclude proceedings or arbitration conduct?"
+    },
+    {
+      "name": "acl-general-21-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+      "focus": "3",
+      "task": "What circumstances may the court consider in determining contravention?"
+    },
+    {
+      "name": "acl-general-22-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:5dc59708425c2c00cea0082eff7fd20853889dc9553554c67f2c986390d47ef1",
+      "focus": "1",
+      "task": "When may an industry code be considered in a supply case?"
+    },
+    {
+      "name": "acl-general-22a",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:bcdb46ea33d4cbec7416f657df9a675a44ca48d4137ecadd7cd245017d92f1b9",
+      "focus": "",
+      "task": "How does section 4 apply to sections 21 and 22?"
+    }
+  ]
+}

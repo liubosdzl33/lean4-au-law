@@ -47,3 +47,5 @@ import LeanAuLaw.Commonwealth.UnsolicitedSupply
 import LeanAuLaw.Commonwealth.PyramidAndPricing
 
 import LeanAuLaw.WesternAustralia.SubsidiaryLegislation
+
+import LeanAuLaw.Commonwealth.GeneralProtections

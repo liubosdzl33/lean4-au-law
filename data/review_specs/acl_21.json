@@ -1,0 +1,176 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "21",
+  "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+  "provision_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "21": {
+      "start": 0,
+      "end": 1798,
+      "sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d"
+    },
+    "21(1)": {
+      "start": 63,
+      "end": 347,
+      "sha256": "989c8270793c49895afcf0fabd509b5916193b287d53056fb4839881f3ef0ca1"
+    },
+    "21(2)": {
+      "start": 348,
+      "end": 749,
+      "sha256": "398fba03d3e07b4ee02e78ca8e208f203ce75d540f1ae8d1e525e54fffc48028"
+    },
+    "21(3)": {
+      "start": 750,
+      "end": 1093,
+      "sha256": "535e327522971c2fc930d55cdfd322b18119c2fb5f2af538e6de856519e4a9c5"
+    },
+    "21(4)": {
+      "start": 1094,
+      "end": 1798,
+      "sha256": "ce9f6dbf90c6903a43477021fe9aa58d79504212812e1cefd9f466c20ed83432"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s21_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "inTradeOrCommerce",
+        "supplyOrPossibleSupply",
+        "acquisitionOrPossibleAcquisition",
+        "unconscionableInAllCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inTradeOrCommerce"
+          },
+          {
+            "or": [
+              {
+                "var": "supplyOrPossibleSupply"
+              },
+              {
+                "var": "acquisitionOrPossibleAcquisition"
+              }
+            ]
+          },
+          {
+            "var": "unconscionableInAllCircumstances"
+          }
+        ]
+      },
+      "review_note": "The connection may concern supply to or acquisition from a person. Unconscionability is a supplied legal finding.",
+      "passage_ids": [
+        "21(1)"
+      ]
+    },
+    {
+      "id": "acl_s21_proceedings_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "conductOnlyBecauseInstitutesRelatedProceedings",
+        "conductOnlyBecauseRefersRelatedDisputeToArbitration"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "conductOnlyBecauseInstitutesRelatedProceedings"
+          },
+          {
+            "var": "conductOnlyBecauseRefersRelatedDisputeToArbitration"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes conduct engaged in only because of the specified proceedings or arbitration.",
+      "passage_ids": [
+        "21(2)"
+      ]
+    },
+    {
+      "id": "acl_s21_foreseeable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reasonablyForeseeableAtAllegedContravention"
+      ],
+      "formula": {
+        "var": "reasonablyForeseeableAtAllegedContravention"
+      },
+      "review_note": "Circumstances not reasonably foreseeable at the time cannot be considered under (3)(a). Earlier conduct may be considered under (3)(b).",
+      "passage_ids": [
+        "21(3)"
+      ]
+    },
+    {
+      "id": "acl_s21_system",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "systemOfConductOrPattern"
+      ],
+      "formula": {
+        "var": "systemOfConductOrPattern"
+      },
+      "review_note": "Section 21 can apply to a system or pattern without identifying a disadvantaged individual.",
+      "passage_ids": [
+        "21(4)"
+      ]
+    },
+    {
+      "id": "acl_s21_contract",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "contractTerms",
+        "mannerOrExtentOfPerformance",
+        "formationCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "contractTerms"
+          },
+          {
+            "var": "mannerOrExtentOfPerformance"
+          },
+          {
+            "var": "formationCircumstances"
+          }
+        ]
+      },
+      "review_note": "The court may consider terms and performance as well as formation circumstances.",
+      "passage_ids": [
+        "21(4)"
+      ]
+    },
+    {
+      "id": "acl_s21_pre_commencement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "conductBeforeCommencement",
+        "circumstancesBeforeCommencement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "conductBeforeCommencement"
+          },
+          {
+            "var": "circumstancesBeforeCommencement"
+          }
+        ]
+      },
+      "review_note": "Section 21(3)(b) permits consideration of earlier conduct or earlier circumstances, subject to the foreseeability restriction in (3)(a).",
+      "passage_ids": [
+        "21(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:32:52.532358+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "20",
+  "provision_key": "v3:e6f5a852ad0bfdf22ebdca3a3a237e204d48c79a6b8bd9738e02f76337111597",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 20 Unconscionable conduct within the meaning of the unwritten law",
+  "extractor_version": 5,
+  "provision_sha256": "5203f00079988bcda641d798e33863a4bb299f970742ea114f15439879260f3b",
+  "focus": "2",
+  "focus_span": {
+    "start": 293,
+    "end": 369,
+    "sha256": "f7a2373116904e336196c3ff0c74234a175ea65deb0ff4f933701fe5aa33f789"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 20 not apply?",
+  "usage": {
+    "elapsed_ms": 1660.24,
+    "prompt_tokens": 283,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 149,
+    "load_duration_ns": 132276743
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1660.24,
+        "prompt_tokens": 283,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 149,
+        "load_duration_ns": 132276743
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_20_does_not_apply",
+    "meaning": "true means the conduct is prohibited by section 21",
+    "inputs": [
+      "prohibited_by_section_21"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "prohibited_by_section_21",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the absence of other conditions that may affect applicability",
+      "the interpretation of 'unconscionable conduct' not explicitly modeled",
+      "the scope of 'prohibited by section 21' not fully detailed"
+    ]
+  },
+  "formula": {
+    "var": "prohibited_by_section_21"
+  },
+  "evidence_span": {
+    "start": 293,
+    "end": 369,
+    "sha256": "f7a2373116904e336196c3ff0c74234a175ea65deb0ff4f933701fe5aa33f789"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

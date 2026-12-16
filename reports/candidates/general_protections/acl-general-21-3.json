@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:33:17.070180+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "21",
+  "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services",
+  "extractor_version": 5,
+  "provision_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+  "focus": "3",
+  "focus_span": {
+    "start": 750,
+    "end": 1094,
+    "sha256": "0bf02b2da639e03555fca51e1e9665ecaba11d5b8d0137dd796a17c2780fcedf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What circumstances may the court consider in determining contravention?",
+  "usage": {
+    "elapsed_ms": 1955.47,
+    "prompt_tokens": 343,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 182,
+    "load_duration_ns": 132052363
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1955.47,
+        "prompt_tokens": 343,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 182,
+        "load_duration_ns": 132052363
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_considers_circumstances",
+    "meaning": "true means the court may have regard to conduct engaged in, or circumstances existing, before the commencement of this section",
+    "inputs": [
+      "conduct_engaged_in_before_commencement",
+      "circumstances_existing_before_commencement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "conduct_engaged_in_before_commencement",
+          "value": true
+        },
+        {
+          "input": "circumstances_existing_before_commencement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the requirement that the court must not have regard to any circumstances not reasonably foreseeable (covered by a separate gate)",
+      "does not model the legal standard of 'reasonably foreseeable'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "conduct_engaged_in_before_commencement"
+      },
+      {
+        "var": "circumstances_existing_before_commencement"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 973,
+    "end": 1093,
+    "sha256": "46fe80fba67650a9520f551fe67abf356c49a9e3fe3d3dcc23b2a3803ab89df3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

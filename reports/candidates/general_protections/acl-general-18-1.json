@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:32:19.831425+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "18",
+  "provision_key": "v3:3a5d5f4296d4fe4e2690cce573be47374ce3a0608aa33004118e07daf3158e4b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 18 Misleading or deceptive conduct",
+  "extractor_version": 5,
+  "provision_sha256": "df2771c0afa592d6a6432ee8434ba6fa2b6f141a6869828867779911001cbfe9",
+  "focus": "1",
+  "focus_span": {
+    "start": 35,
+    "end": 166,
+    "sha256": "dfc634a0f74027fc9bb49acd434771513cce6d255e259841f5ff7cc079b90abe"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the prohibition on misleading or deceptive conduct apply?",
+  "usage": {
+    "elapsed_ms": 2173.06,
+    "prompt_tokens": 286,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 130973578
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2173.06,
+        "prompt_tokens": 286,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 130973578
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "misleading_conduct_prohibited",
+    "meaning": "true means the conduct is misleading or deceptive, or likely to mislead or deceive",
+    "inputs": [
+      "conduct_misleading",
+      "conduct_deceptive",
+      "likely_to_mislead",
+      "likely_to_deceive"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "conduct_misleading",
+          "value": true
+        },
+        {
+          "input": "conduct_deceptive",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "likely_to_mislead",
+          "value": true
+        },
+        {
+          "input": "likely_to_deceive",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "context_of_trade_or_commerce_not_modeled",
+      "intent_of_the_person_not_modeled",
+      "consequences_of_the_conduct_not_modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "conduct_misleading"
+          },
+          {
+            "var": "conduct_deceptive"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "likely_to_mislead"
+          },
+          {
+            "var": "likely_to_deceive"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 35,
+    "end": 165,
+    "sha256": "fb7e9c184a21e34df14283028a0104d03822d92754d76d080fa606702886fa72"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

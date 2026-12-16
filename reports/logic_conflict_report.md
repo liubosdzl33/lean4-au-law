@@ -1,6 +1,6 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the pricing and WA subsidiary-legislation review
+**Prepared:** 16 December 2026, after the general-protections review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
@@ -16,6 +16,24 @@ counterexamples across eleven cases; two drafts failed validation.
 
 ## Current check
 
+The ledger contains 1,920 source-bound records across 494 title-section
+pairs. The generator checks 1,782 Boolean tables over 110,962 assignments.
+Lean checks 1,781 tables over 78,194 rows. The build and axiom audit passed
+for 19,267 public theorem declarations. The 32,768-row Migration Act
+section 46 table is checked in Python with Lean precedence examples.
+
+The ACL sections 18–22A model proves that sections 20 and 21 cannot both
+apply when they use the same section 21 finding. It keeps the court's
+evaluative findings explicit. The [draft comparisons](general_protections_comparisons.json)
+found 15 differing outcomes in 39 cases across six drafts. Two compiled drafts
+could not be mapped faithfully and one job failed validation. These are
+differences in model proposals under stated assumptions. No contradiction
+in the legislation was established by these checks.
+
+See the [model notes](../docs/GENERAL_PROTECTIONS.md) for scope and commands.
+
+## Previous snapshot — pricing and WA subsidiary legislation
+
 The current ledger has 1,902 source-bound records across 489 title-section
 pairs. The generator checks 1,764 Boolean tables over 110,802 assignments.
 Lean checks 1,763 tables over 78,034 rows. The build and axiom audit passed
@@ -29,7 +47,7 @@ counterexamples in five compared drafts. Two other drafts could not be
 faithfully mapped. The [model notes](../docs/PYRAMID_AND_PRICING.md) identify
 the unresolved interpretation of prices below every displayed price.
 
-## Previous check
+## Previous snapshot — unsolicited supply
 
 The current ledger has 1,872 source-bound records across 481 title-section
 pairs. The generator checks 1,734 Boolean tables over 110,220 assignments.

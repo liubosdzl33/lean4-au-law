@@ -336,7 +336,8 @@ classification, and its misleading-or-deceptive-or-likely-to-mislead
 classification. The inputs are not derived by Lean; subsection 18(2), other
 ACL rules, remedies, and liability remain outside this small model. The rule
 was reviewed against the source directly; it does not use a model proposal as
-legal meaning. The parser collision check is documented in
+legal meaning. The predicate now uses the passage-bound schema documented in
+[general protections](GENERAL_PROTECTIONS.md). The parser collision check is documented in
 [`parser_v3_validation.md`](../reports/parser_v3_validation.md).
 
 Regenerate the reviewed rules with the schedule-aware manifest and paced source

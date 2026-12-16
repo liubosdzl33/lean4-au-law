@@ -1,0 +1,194 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "19",
+  "provision_key": "v3:ce427712d60a2a9785ed1be51c814e3267db7e47f30ee2c7ee8bd8e6ecba9900",
+  "provision_sha256": "39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "19": {
+      "start": 0,
+      "end": 2899,
+      "sha256": "39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a"
+    },
+    "19(1)": {
+      "start": 53,
+      "end": 559,
+      "sha256": "7222c4a949aa59b12e80d450c6c6def0122404e5ea401d35d67a7950f10af479"
+    },
+    "19(2)": {
+      "start": 560,
+      "end": 631,
+      "sha256": "a2c31272210e505cf68b824e6f5ad4a936bba2664f2b6cecde93c976d9d90525"
+    },
+    "19(3)": {
+      "start": 632,
+      "end": 1533,
+      "sha256": "93540c1fb30a670e1397d63be84dfae1fe26d7b9f5dd66dce3836cb3e7059e29"
+    },
+    "19(4)": {
+      "start": 1534,
+      "end": 2448,
+      "sha256": "657cf35fd0d9d5d75df3a53c771ebc739835fd437411cc6b42e9ce4e740c4784"
+    },
+    "19(5)": {
+      "start": 2449,
+      "end": 2540,
+      "sha256": "58b125eb815dd4fda6cd7f978795c72b5a2225df793d8a98a3a6bc12deeada28"
+    },
+    "19(6)": {
+      "start": 2541,
+      "end": 2899,
+      "sha256": "7f013148f3bf9ea5a9b73e0a83a8bed010d78193298090e46e7e23984a487d30"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s19_provider_publication",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "informationProvider",
+        "businessOfProvidingInformation",
+        "publicationInCourseOfBusiness",
+        "specifiedBroadcaster",
+        "radioOrTelevisionBroadcast"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "informationProvider"
+              },
+              {
+                "var": "businessOfProvidingInformation"
+              },
+              {
+                "var": "publicationInCourseOfBusiness"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "informationProvider"
+              },
+              {
+                "var": "specifiedBroadcaster"
+              },
+              {
+                "var": "radioOrTelevisionBroadcast"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers qualifying information business publications or qualifying broadcasts. The exceptions in (2)–(4) must be assessed separately.",
+      "passage_ids": [
+        "19(1)"
+      ]
+    },
+    {
+      "id": "acl_s19_advertisement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "publicationIsAdvertisement"
+      ],
+      "formula": {
+        "var": "publicationIsAdvertisement"
+      },
+      "review_note": "An advertisement cannot rely on subsection (1).",
+      "passage_ids": [
+        "19(2)"
+      ]
+    },
+    {
+      "id": "acl_s19_goods_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "connectedToPublicisedGoodsOrServices",
+        "providerOrRelatedBodySuppliesSameKind",
+        "publicationForSameKindSupplier",
+        "publicationForRelatedBodyOfSameKindSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "connectedToPublicisedGoodsOrServices"
+          },
+          {
+            "or": [
+              {
+                "var": "providerOrRelatedBodySuppliesSameKind"
+              },
+              {
+                "var": "publicationForSameKindSupplier"
+              },
+              {
+                "var": "publicationForRelatedBodyOfSameKindSupplier"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (3) displaces the exclusion for connected goods or services publications in the listed supply and relationship cases.",
+      "passage_ids": [
+        "19(3)"
+      ]
+    },
+    {
+      "id": "acl_s19_land_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "connectedToPublicisedLandInterests",
+        "providerOrRelatedBodyDealsSameKind",
+        "publicationForSameKindLandDealer",
+        "publicationForRelatedBodyOfSameKindLandDealer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "connectedToPublicisedLandInterests"
+          },
+          {
+            "or": [
+              {
+                "var": "providerOrRelatedBodyDealsSameKind"
+              },
+              {
+                "var": "publicationForSameKindLandDealer"
+              },
+              {
+                "var": "publicationForRelatedBodyOfSameKindLandDealer"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (4) displaces the exclusion for connected land publications in the listed cases.",
+      "passage_ids": [
+        "19(4)"
+      ]
+    },
+    {
+      "id": "acl_s19_provider_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "carriesOnBusinessOfProvidingInformation"
+      ],
+      "formula": {
+        "var": "carriesOnBusinessOfProvidingInformation"
+      },
+      "review_note": "A person carrying on an information business is an information provider. Subsection (6) includes specified broadcasters.",
+      "passage_ids": [
+        "19(5)"
+      ]
+    }
+  ]
+}

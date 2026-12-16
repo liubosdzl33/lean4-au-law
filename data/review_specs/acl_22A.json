@@ -1,0 +1,41 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "22A",
+  "provision_key": "v3:bcdb46ea33d4cbec7416f657df9a675a44ca48d4137ecadd7cd245017d92f1b9",
+  "provision_sha256": "63d1b0ea1e25953a14928620073af7b9af57814acdd991dd7435e4264676fb9d",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "22A": {
+      "start": 0,
+      "end": 200,
+      "sha256": "63d1b0ea1e25953a14928620073af7b9af57814acdd991dd7435e4264676fb9d"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s22a_section4_applies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "forSection21",
+        "forSection22"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "forSection21"
+          },
+          {
+            "var": "forSection22"
+          }
+        ]
+      },
+      "review_note": "Section 4 applies for sections 21 and 22 in the same way as for Division 1 of Part 3-1.",
+      "passage_ids": [
+        "22A"
+      ]
+    }
+  ]
+}

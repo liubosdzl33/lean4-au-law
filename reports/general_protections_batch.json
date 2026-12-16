@@ -1,0 +1,54 @@
+{
+  "updated_at_utc": "2026-12-16T10:33:25.927913+00:00",
+  "jobs_sha256": "9be8cce960387856963b63ce03e960731d590135823022889ad39d781307fc97",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-general-18-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2f45d8aa380391cd245154498c74788b27df67d89974655f319c59b9fa46d497"
+    },
+    {
+      "name": "acl-general-19-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e5f01a8a96434218fff6f1e6eb9206eaf9d428da16b04d2b11105513939eb65b"
+    },
+    {
+      "name": "acl-general-19-3",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 326, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 293, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/general_protections/acl-general-19-3.failure.json",
+      "failure_report_sha256": "53f0a6fd98464b91fd196587f6bee0cfe2c6054c44d5a8d3f9ea44416644ca76"
+    },
+    {
+      "name": "acl-general-20-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "309635b65e484a252525a469593430999eeb60c4f0fcc7bd42bd7db645a85d42"
+    },
+    {
+      "name": "acl-general-21-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "94a2be79461dc9a8c97f95f05716e7b068f68c718eb2aef4b5ff3917dfe6599a"
+    },
+    {
+      "name": "acl-general-21-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "de77d8b75e98042fb1d586eb4fb308de874b2b58f0e49546b083fc1db5f88605"
+    },
+    {
+      "name": "acl-general-21-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "29637dfe1544fe0593bade091d5f2133b53805fe51cbf5a8e39ac77f7fa9f491"
+    },
+    {
+      "name": "acl-general-22-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e9619d180651eb3005760ec16b80e554a094a53a76c24432272d527e75d612b3"
+    },
+    {
+      "name": "acl-general-22a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "364a35a1a375975f48605657d5176a3c744fd5c2c2f66d2e2dbcab0ba6b728ec"
+    }
+  ]
+}

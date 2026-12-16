@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T10:33:12.242448+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "21",
+  "provision_key": "v3:b7e61e437774661f89a73c0d00e74a095f964be9fd4a0e4b280cb04e92e93072",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services",
+  "extractor_version": 5,
+  "provision_sha256": "487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d",
+  "focus": "2",
+  "focus_span": {
+    "start": 348,
+    "end": 750,
+    "sha256": "df82df2022953fd054c5754979cc57755391d00e45b29139fc46c098fd273c74"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 21 exclude proceedings or arbitration conduct?",
+  "usage": {
+    "elapsed_ms": 2128.22,
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 127093575
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2128.22,
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 127093575
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excludes_proceedings_or_arbitration_conduct",
+    "meaning": "true means the conduct is engaged in only because the person institutes legal proceedings or refers to arbitration, as defined in the source text",
+    "inputs": [
+      "institutes_legal_proceedings",
+      "refers_to_arbitration"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "institutes_legal_proceedings",
+          "value": true
+        },
+        {
+          "input": "refers_to_arbitration",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the context of 'supply or possible supply' or 'acquisition or possible acquisition'",
+      "does not model the exclusions for 'only because' the conduct is engaged in",
+      "does not model the relationship between the conduct and the legal proceedings or arbitration"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "institutes_legal_proceedings"
+      },
+      {
+        "var": "refers_to_arbitration"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 348,
+    "end": 458,
+    "sha256": "581a87f9b12329dab183a2057a342f7ff5a6b278978dbed905ef73c11ac81f96"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

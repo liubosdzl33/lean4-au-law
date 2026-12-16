@@ -4,22 +4,6 @@ set_option maxRecDepth 10000
 
 namespace LeanAuLaw.Commonwealth.Generated.ReviewedRules
 
-/- Reviewed on 2026-12-16. Source-reviewed Schedule 2 Australian Consumer Law section 18(1) as a narrow condition predicate: conduct occurs, the conduct is in trade or commerce, and it is misleading or deceptive or likely to mislead or deceive. Subsection 18(2) says Part 3-1 does not limit subsection (1) by implication. Classification of the inputs, other ACL provisions, remedies, and liability are outside this model.
-   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 18 Misleading or deceptive conduct.
-   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
-   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
-   Extracted provision SHA-256: df2771c0afa592d6a6432ee8434ba6fa2b6f141a6869828867779911001cbfe9. -/
-def competition_consumer_act_acl_section18_scope (conductOccurs inTradeOrCommerce misleadingOrLikelyToMislead : Bool) : Bool :=
-  conductOccurs && inTradeOrCommerce && misleadingOrLikelyToMislead
-theorem competition_consumer_act_acl_section18_scope_all_section18_conditions_apply :
-    competition_consumer_act_acl_section18_scope true true true = true := rfl
-theorem competition_consumer_act_acl_section18_scope_conduct_outside_trade_or_commerce_is_outside_scope :
-    competition_consumer_act_acl_section18_scope true false true = false := rfl
-theorem competition_consumer_act_acl_section18_scope_no_misleading_quality_is_outside_scope :
-    competition_consumer_act_acl_section18_scope true true false = false := rfl
-theorem competition_consumer_act_acl_section18_scope_no_conduct_is_outside_scope :
-    competition_consumer_act_acl_section18_scope false true true = false := rfl
-
 /- Reviewed on 2026-12-16. Goods qualify by price, ordinary household kind, or a vehicle or trailer principally for road transport of goods, subject to subsection (2).
    Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 1 — Introduction / section 3 Meaning of consumer / subsection (1).
    Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
@@ -3890,17 +3874,383 @@ theorem acl_s50_conduct_depends_on_land_payment :
 theorem acl_s50_conduct_rejecting_assignment :
     acl_s50_conduct false false false false false false = false := rfl
 
-def competition_consumer_act_acl_section18_scope_truth_table : List Bool :=
-  (booleanAssignments 3).map (fun inputs =>
-    match inputs with
-    | [conductOccurs, inTradeOrCommerce, misleadingOrLikelyToMislead] =>
-        competition_consumer_act_acl_section18_scope conductOccurs inTradeOrCommerce misleadingOrLikelyToMislead
-    | _ => false)
-theorem competition_consumer_act_acl_section18_scope_truth_table_row_count : competition_consumer_act_acl_section18_scope_truth_table.length = 8 := by simp [competition_consumer_act_acl_section18_scope_truth_table, booleanAssignments_length]
-theorem competition_consumer_act_acl_section18_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
-theorem competition_consumer_act_acl_section18_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
-theorem competition_consumer_act_acl_section18_scope_truth_table_true_count : booleanTrueCount competition_consumer_act_acl_section18_scope_truth_table = 1 := by decide
-theorem competition_consumer_act_acl_section18_scope_truth_table_false_count : booleanFalseCount competition_consumer_act_acl_section18_scope_truth_table = 7 := by decide
+/- Reviewed on 2026-12-16. Conduct in trade or commerce must be misleading or deceptive or likely to mislead or deceive. Section 18(2) prevents an implied limitation from Part 3-1.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 18 Misleading or deceptive conduct / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: df2771c0afa592d6a6432ee8434ba6fa2b6f141a6869828867779911001cbfe9. -/
+def competition_consumer_act_acl_section18_scope (conductOccurs inTradeOrCommerce misleadingOrLikelyToMislead : Bool) : Bool :=
+  (conductOccurs && inTradeOrCommerce && misleadingOrLikelyToMislead)
+theorem competition_consumer_act_acl_section18_scope_satisfying_assignment :
+    competition_consumer_act_acl_section18_scope true true true = true := rfl
+theorem competition_consumer_act_acl_section18_scope_depends_on_conductOccurs :
+    (competition_consumer_act_acl_section18_scope false true true = false) ∧
+      competition_consumer_act_acl_section18_scope true true true = true := by constructor <;> rfl
+theorem competition_consumer_act_acl_section18_scope_depends_on_inTradeOrCommerce :
+    (competition_consumer_act_acl_section18_scope true false true = false) ∧
+      competition_consumer_act_acl_section18_scope true true true = true := by constructor <;> rfl
+theorem competition_consumer_act_acl_section18_scope_depends_on_misleadingOrLikelyToMislead :
+    (competition_consumer_act_acl_section18_scope true true false = false) ∧
+      competition_consumer_act_acl_section18_scope true true true = true := by constructor <;> rfl
+theorem competition_consumer_act_acl_section18_scope_rejecting_assignment :
+    competition_consumer_act_acl_section18_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (1) covers qualifying information business publications or qualifying broadcasts. The exceptions in (2)–(4) must be assessed separately.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a. -/
+def acl_s19_provider_publication (informationProvider businessOfProvidingInformation publicationInCourseOfBusiness specifiedBroadcaster radioOrTelevisionBroadcast : Bool) : Bool :=
+  ((informationProvider && businessOfProvidingInformation && publicationInCourseOfBusiness) || (informationProvider && specifiedBroadcaster && radioOrTelevisionBroadcast))
+theorem acl_s19_provider_publication_satisfying_assignment :
+    acl_s19_provider_publication true false false true true = true := rfl
+theorem acl_s19_provider_publication_depends_on_informationProvider :
+    (acl_s19_provider_publication false false false true true = false) ∧
+      acl_s19_provider_publication true false false true true = true := by constructor <;> rfl
+theorem acl_s19_provider_publication_depends_on_businessOfProvidingInformation :
+    (acl_s19_provider_publication true false true false false = false) ∧
+      acl_s19_provider_publication true true true false false = true := by constructor <;> rfl
+theorem acl_s19_provider_publication_depends_on_publicationInCourseOfBusiness :
+    (acl_s19_provider_publication true true false false false = false) ∧
+      acl_s19_provider_publication true true true false false = true := by constructor <;> rfl
+theorem acl_s19_provider_publication_depends_on_specifiedBroadcaster :
+    (acl_s19_provider_publication true false false false true = false) ∧
+      acl_s19_provider_publication true false false true true = true := by constructor <;> rfl
+theorem acl_s19_provider_publication_depends_on_radioOrTelevisionBroadcast :
+    (acl_s19_provider_publication true false false true false = false) ∧
+      acl_s19_provider_publication true false false true true = true := by constructor <;> rfl
+theorem acl_s19_provider_publication_rejecting_assignment :
+    acl_s19_provider_publication false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An advertisement cannot rely on subsection (1).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a. -/
+def acl_s19_advertisement (publicationIsAdvertisement : Bool) : Bool :=
+  publicationIsAdvertisement
+theorem acl_s19_advertisement_satisfying_assignment :
+    acl_s19_advertisement true = true := rfl
+theorem acl_s19_advertisement_depends_on_publicationIsAdvertisement :
+    (acl_s19_advertisement false = false) ∧
+      acl_s19_advertisement true = true := by constructor <;> rfl
+theorem acl_s19_advertisement_rejecting_assignment :
+    acl_s19_advertisement false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (3) displaces the exclusion for connected goods or services publications in the listed supply and relationship cases.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a. -/
+def acl_s19_goods_exclusion (connectedToPublicisedGoodsOrServices providerOrRelatedBodySuppliesSameKind publicationForSameKindSupplier publicationForRelatedBodyOfSameKindSupplier : Bool) : Bool :=
+  (connectedToPublicisedGoodsOrServices && (providerOrRelatedBodySuppliesSameKind || publicationForSameKindSupplier || publicationForRelatedBodyOfSameKindSupplier))
+theorem acl_s19_goods_exclusion_satisfying_assignment :
+    acl_s19_goods_exclusion true false false true = true := rfl
+theorem acl_s19_goods_exclusion_depends_on_connectedToPublicisedGoodsOrServices :
+    (acl_s19_goods_exclusion false false false true = false) ∧
+      acl_s19_goods_exclusion true false false true = true := by constructor <;> rfl
+theorem acl_s19_goods_exclusion_depends_on_providerOrRelatedBodySuppliesSameKind :
+    (acl_s19_goods_exclusion true false false false = false) ∧
+      acl_s19_goods_exclusion true true false false = true := by constructor <;> rfl
+theorem acl_s19_goods_exclusion_depends_on_publicationForSameKindSupplier :
+    (acl_s19_goods_exclusion true false false false = false) ∧
+      acl_s19_goods_exclusion true false true false = true := by constructor <;> rfl
+theorem acl_s19_goods_exclusion_depends_on_publicationForRelatedBodyOfSameKindSupplier :
+    (acl_s19_goods_exclusion true false false false = false) ∧
+      acl_s19_goods_exclusion true false false true = true := by constructor <;> rfl
+theorem acl_s19_goods_exclusion_rejecting_assignment :
+    acl_s19_goods_exclusion false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (4) displaces the exclusion for connected land publications in the listed cases.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a. -/
+def acl_s19_land_exclusion (connectedToPublicisedLandInterests providerOrRelatedBodyDealsSameKind publicationForSameKindLandDealer publicationForRelatedBodyOfSameKindLandDealer : Bool) : Bool :=
+  (connectedToPublicisedLandInterests && (providerOrRelatedBodyDealsSameKind || publicationForSameKindLandDealer || publicationForRelatedBodyOfSameKindLandDealer))
+theorem acl_s19_land_exclusion_satisfying_assignment :
+    acl_s19_land_exclusion true false false true = true := rfl
+theorem acl_s19_land_exclusion_depends_on_connectedToPublicisedLandInterests :
+    (acl_s19_land_exclusion false false false true = false) ∧
+      acl_s19_land_exclusion true false false true = true := by constructor <;> rfl
+theorem acl_s19_land_exclusion_depends_on_providerOrRelatedBodyDealsSameKind :
+    (acl_s19_land_exclusion true false false false = false) ∧
+      acl_s19_land_exclusion true true false false = true := by constructor <;> rfl
+theorem acl_s19_land_exclusion_depends_on_publicationForSameKindLandDealer :
+    (acl_s19_land_exclusion true false false false = false) ∧
+      acl_s19_land_exclusion true false true false = true := by constructor <;> rfl
+theorem acl_s19_land_exclusion_depends_on_publicationForRelatedBodyOfSameKindLandDealer :
+    (acl_s19_land_exclusion true false false false = false) ∧
+      acl_s19_land_exclusion true false false true = true := by constructor <;> rfl
+theorem acl_s19_land_exclusion_rejecting_assignment :
+    acl_s19_land_exclusion false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. A person carrying on an information business is an information provider. Subsection (6) includes specified broadcasters.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 1 — Misleading or deceptive conduct / section 19 Application of this Part to information providers / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 39ffc9698cc8927e94d8c67574ae51407fbd46e711167258e4388db166ed673a. -/
+def acl_s19_provider_definition (carriesOnBusinessOfProvidingInformation : Bool) : Bool :=
+  carriesOnBusinessOfProvidingInformation
+theorem acl_s19_provider_definition_satisfying_assignment :
+    acl_s19_provider_definition true = true := rfl
+theorem acl_s19_provider_definition_depends_on_carriesOnBusinessOfProvidingInformation :
+    (acl_s19_provider_definition false = false) ∧
+      acl_s19_provider_definition true = true := by constructor <;> rfl
+theorem acl_s19_provider_definition_rejecting_assignment :
+    acl_s19_provider_definition false = false := rfl
+
+/- Reviewed on 2026-12-16. The prohibition concerns unconscionability under the unwritten law from time to time, subject to subsection (2).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 20 Unconscionable conduct within the meaning of the unwritten law / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5203f00079988bcda641d798e33863a4bb299f970742ea114f15439879260f3b. -/
+def acl_s20_unwritten (inTradeOrCommerce unconscionableUnderUnwrittenLaw : Bool) : Bool :=
+  (inTradeOrCommerce && unconscionableUnderUnwrittenLaw)
+theorem acl_s20_unwritten_satisfying_assignment :
+    acl_s20_unwritten true true = true := rfl
+theorem acl_s20_unwritten_depends_on_inTradeOrCommerce :
+    (acl_s20_unwritten false true = false) ∧
+      acl_s20_unwritten true true = true := by constructor <;> rfl
+theorem acl_s20_unwritten_depends_on_unconscionableUnderUnwrittenLaw :
+    (acl_s20_unwritten true false = false) ∧
+      acl_s20_unwritten true true = true := by constructor <;> rfl
+theorem acl_s20_unwritten_rejecting_assignment :
+    acl_s20_unwritten false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 20 does not apply to conduct prohibited by section 21.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 20 Unconscionable conduct within the meaning of the unwritten law / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5203f00079988bcda641d798e33863a4bb299f970742ea114f15439879260f3b. -/
+def acl_s20_scope (inTradeOrCommerce unconscionableUnderUnwrittenLaw prohibitedBySection21 : Bool) : Bool :=
+  (inTradeOrCommerce && unconscionableUnderUnwrittenLaw && (!prohibitedBySection21))
+theorem acl_s20_scope_satisfying_assignment :
+    acl_s20_scope true true false = true := rfl
+theorem acl_s20_scope_depends_on_inTradeOrCommerce :
+    (acl_s20_scope false true false = false) ∧
+      acl_s20_scope true true false = true := by constructor <;> rfl
+theorem acl_s20_scope_depends_on_unconscionableUnderUnwrittenLaw :
+    (acl_s20_scope true false false = false) ∧
+      acl_s20_scope true true false = true := by constructor <;> rfl
+theorem acl_s20_scope_depends_on_prohibitedBySection21 :
+    (acl_s20_scope true true false = true) ∧
+      acl_s20_scope true true true = false := by constructor <;> rfl
+theorem acl_s20_scope_rejecting_assignment :
+    acl_s20_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. The connection may concern supply to or acquisition from a person. Unconscionability is a supplied legal finding.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d. -/
+def acl_s21_connection (inTradeOrCommerce supplyOrPossibleSupply acquisitionOrPossibleAcquisition unconscionableInAllCircumstances : Bool) : Bool :=
+  (inTradeOrCommerce && (supplyOrPossibleSupply || acquisitionOrPossibleAcquisition) && unconscionableInAllCircumstances)
+theorem acl_s21_connection_satisfying_assignment :
+    acl_s21_connection true false true true = true := rfl
+theorem acl_s21_connection_depends_on_inTradeOrCommerce :
+    (acl_s21_connection false false true true = false) ∧
+      acl_s21_connection true false true true = true := by constructor <;> rfl
+theorem acl_s21_connection_depends_on_supplyOrPossibleSupply :
+    (acl_s21_connection true false false true = false) ∧
+      acl_s21_connection true true false true = true := by constructor <;> rfl
+theorem acl_s21_connection_depends_on_acquisitionOrPossibleAcquisition :
+    (acl_s21_connection true false false true = false) ∧
+      acl_s21_connection true false true true = true := by constructor <;> rfl
+theorem acl_s21_connection_depends_on_unconscionableInAllCircumstances :
+    (acl_s21_connection true false true false = false) ∧
+      acl_s21_connection true false true true = true := by constructor <;> rfl
+theorem acl_s21_connection_rejecting_assignment :
+    acl_s21_connection false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Subsection (2) excludes conduct engaged in only because of the specified proceedings or arbitration.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d. -/
+def acl_s21_proceedings_exception (conductOnlyBecauseInstitutesRelatedProceedings conductOnlyBecauseRefersRelatedDisputeToArbitration : Bool) : Bool :=
+  (conductOnlyBecauseInstitutesRelatedProceedings || conductOnlyBecauseRefersRelatedDisputeToArbitration)
+theorem acl_s21_proceedings_exception_satisfying_assignment :
+    acl_s21_proceedings_exception false true = true := rfl
+theorem acl_s21_proceedings_exception_depends_on_conductOnlyBecauseInstitutesRelatedProceedings :
+    (acl_s21_proceedings_exception false false = false) ∧
+      acl_s21_proceedings_exception true false = true := by constructor <;> rfl
+theorem acl_s21_proceedings_exception_depends_on_conductOnlyBecauseRefersRelatedDisputeToArbitration :
+    (acl_s21_proceedings_exception false false = false) ∧
+      acl_s21_proceedings_exception false true = true := by constructor <;> rfl
+theorem acl_s21_proceedings_exception_rejecting_assignment :
+    acl_s21_proceedings_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. Circumstances not reasonably foreseeable at the time cannot be considered under (3)(a). Earlier conduct may be considered under (3)(b).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d. -/
+def acl_s21_foreseeable (reasonablyForeseeableAtAllegedContravention : Bool) : Bool :=
+  reasonablyForeseeableAtAllegedContravention
+theorem acl_s21_foreseeable_satisfying_assignment :
+    acl_s21_foreseeable true = true := rfl
+theorem acl_s21_foreseeable_depends_on_reasonablyForeseeableAtAllegedContravention :
+    (acl_s21_foreseeable false = false) ∧
+      acl_s21_foreseeable true = true := by constructor <;> rfl
+theorem acl_s21_foreseeable_rejecting_assignment :
+    acl_s21_foreseeable false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 21 can apply to a system or pattern without identifying a disadvantaged individual.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d. -/
+def acl_s21_system (systemOfConductOrPattern : Bool) : Bool :=
+  systemOfConductOrPattern
+theorem acl_s21_system_satisfying_assignment :
+    acl_s21_system true = true := rfl
+theorem acl_s21_system_depends_on_systemOfConductOrPattern :
+    (acl_s21_system false = false) ∧
+      acl_s21_system true = true := by constructor <;> rfl
+theorem acl_s21_system_rejecting_assignment :
+    acl_s21_system false = false := rfl
+
+/- Reviewed on 2026-12-16. The court may consider terms and performance as well as formation circumstances.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d. -/
+def acl_s21_contract (contractTerms mannerOrExtentOfPerformance formationCircumstances : Bool) : Bool :=
+  (contractTerms || mannerOrExtentOfPerformance || formationCircumstances)
+theorem acl_s21_contract_satisfying_assignment :
+    acl_s21_contract false false true = true := rfl
+theorem acl_s21_contract_depends_on_contractTerms :
+    (acl_s21_contract false false false = false) ∧
+      acl_s21_contract true false false = true := by constructor <;> rfl
+theorem acl_s21_contract_depends_on_mannerOrExtentOfPerformance :
+    (acl_s21_contract false false false = false) ∧
+      acl_s21_contract false true false = true := by constructor <;> rfl
+theorem acl_s21_contract_depends_on_formationCircumstances :
+    (acl_s21_contract false false false = false) ∧
+      acl_s21_contract false false true = true := by constructor <;> rfl
+theorem acl_s21_contract_rejecting_assignment :
+    acl_s21_contract false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraphs (1)(g)–(h) identify applicable codes and other codes where the customer acted on a reasonable belief that the supplier would comply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367. -/
+def acl_s22_supply_code (supplyOrPossibleSupply applicableCode otherCode customerActedOnReasonableBeliefSupplierWouldComply : Bool) : Bool :=
+  (supplyOrPossibleSupply && (applicableCode || (otherCode && customerActedOnReasonableBeliefSupplierWouldComply)))
+theorem acl_s22_supply_code_satisfying_assignment :
+    acl_s22_supply_code true false true true = true := rfl
+theorem acl_s22_supply_code_depends_on_supplyOrPossibleSupply :
+    (acl_s22_supply_code false false true true = false) ∧
+      acl_s22_supply_code true false true true = true := by constructor <;> rfl
+theorem acl_s22_supply_code_depends_on_applicableCode :
+    (acl_s22_supply_code true false false false = false) ∧
+      acl_s22_supply_code true true false false = true := by constructor <;> rfl
+theorem acl_s22_supply_code_depends_on_otherCode :
+    (acl_s22_supply_code true false false true = false) ∧
+      acl_s22_supply_code true false true true = true := by constructor <;> rfl
+theorem acl_s22_supply_code_depends_on_customerActedOnReasonableBeliefSupplierWouldComply :
+    (acl_s22_supply_code true false true false = false) ∧
+      acl_s22_supply_code true false true true = true := by constructor <;> rfl
+theorem acl_s22_supply_code_rejecting_assignment :
+    acl_s22_supply_code false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraphs (1)(j)–(k) permit consideration of contract matters and unilateral variation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367. -/
+def acl_s22_supply_contract (supplyOrPossibleSupply contractExists : Bool) : Bool :=
+  (supplyOrPossibleSupply && contractExists)
+theorem acl_s22_supply_contract_satisfying_assignment :
+    acl_s22_supply_contract true true = true := rfl
+theorem acl_s22_supply_contract_depends_on_supplyOrPossibleSupply :
+    (acl_s22_supply_contract false true = false) ∧
+      acl_s22_supply_contract true true = true := by constructor <;> rfl
+theorem acl_s22_supply_contract_depends_on_contractExists :
+    (acl_s22_supply_contract true false = false) ∧
+      acl_s22_supply_contract true true = true := by constructor <;> rfl
+theorem acl_s22_supply_contract_rejecting_assignment :
+    acl_s22_supply_contract false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraphs (2)(g)–(h) identify codes in the acquisition setting.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367. -/
+def acl_s22_acquisition_code (acquisitionOrPossibleAcquisition applicableCode otherCode supplierActedOnReasonableBeliefAcquirerWouldComply : Bool) : Bool :=
+  (acquisitionOrPossibleAcquisition && (applicableCode || (otherCode && supplierActedOnReasonableBeliefAcquirerWouldComply)))
+theorem acl_s22_acquisition_code_satisfying_assignment :
+    acl_s22_acquisition_code true false true true = true := rfl
+theorem acl_s22_acquisition_code_depends_on_acquisitionOrPossibleAcquisition :
+    (acl_s22_acquisition_code false false true true = false) ∧
+      acl_s22_acquisition_code true false true true = true := by constructor <;> rfl
+theorem acl_s22_acquisition_code_depends_on_applicableCode :
+    (acl_s22_acquisition_code true false false false = false) ∧
+      acl_s22_acquisition_code true true false false = true := by constructor <;> rfl
+theorem acl_s22_acquisition_code_depends_on_otherCode :
+    (acl_s22_acquisition_code true false false true = false) ∧
+      acl_s22_acquisition_code true false true true = true := by constructor <;> rfl
+theorem acl_s22_acquisition_code_depends_on_supplierActedOnReasonableBeliefAcquirerWouldComply :
+    (acl_s22_acquisition_code true false true false = false) ∧
+      acl_s22_acquisition_code true false true true = true := by constructor <;> rfl
+theorem acl_s22_acquisition_code_rejecting_assignment :
+    acl_s22_acquisition_code false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paragraphs (2)(j)–(k) permit consideration of contract matters and unilateral variation.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22 Matters the court may have regard to for the purposes of section 21 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367. -/
+def acl_s22_acquisition_contract (acquisitionOrPossibleAcquisition contractExists : Bool) : Bool :=
+  (acquisitionOrPossibleAcquisition && contractExists)
+theorem acl_s22_acquisition_contract_satisfying_assignment :
+    acl_s22_acquisition_contract true true = true := rfl
+theorem acl_s22_acquisition_contract_depends_on_acquisitionOrPossibleAcquisition :
+    (acl_s22_acquisition_contract false true = false) ∧
+      acl_s22_acquisition_contract true true = true := by constructor <;> rfl
+theorem acl_s22_acquisition_contract_depends_on_contractExists :
+    (acl_s22_acquisition_contract true false = false) ∧
+      acl_s22_acquisition_contract true true = true := by constructor <;> rfl
+theorem acl_s22_acquisition_contract_rejecting_assignment :
+    acl_s22_acquisition_contract false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 4 applies for sections 21 and 22 in the same way as for Division 1 of Part 3-1.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 22A Presumptions relating to whether representations are misleading.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 63d1b0ea1e25953a14928620073af7b9af57814acdd991dd7435e4264676fb9d. -/
+def acl_s22a_section4_applies (forSection21 forSection22 : Bool) : Bool :=
+  (forSection21 || forSection22)
+theorem acl_s22a_section4_applies_satisfying_assignment :
+    acl_s22a_section4_applies false true = true := rfl
+theorem acl_s22a_section4_applies_depends_on_forSection21 :
+    (acl_s22a_section4_applies false false = false) ∧
+      acl_s22a_section4_applies true false = true := by constructor <;> rfl
+theorem acl_s22a_section4_applies_depends_on_forSection22 :
+    (acl_s22a_section4_applies false false = false) ∧
+      acl_s22a_section4_applies false true = true := by constructor <;> rfl
+theorem acl_s22a_section4_applies_rejecting_assignment :
+    acl_s22a_section4_applies false false = false := rfl
+
+/- Reviewed on 2026-12-16. Section 21(3)(b) permits consideration of earlier conduct or earlier circumstances, subject to the foreseeability restriction in (3)(a).
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 2 — General protections / Part 2 ‑ 2 — Unconscionable conduct / section 21 Unconscionable conduct in connection with goods or services / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 487db9580023f3c77eb585128431a34bd65831e0e8a3bfe416cd9671aad1634d. -/
+def acl_s21_pre_commencement (conductBeforeCommencement circumstancesBeforeCommencement : Bool) : Bool :=
+  (conductBeforeCommencement || circumstancesBeforeCommencement)
+theorem acl_s21_pre_commencement_satisfying_assignment :
+    acl_s21_pre_commencement false true = true := rfl
+theorem acl_s21_pre_commencement_depends_on_conductBeforeCommencement :
+    (acl_s21_pre_commencement false false = false) ∧
+      acl_s21_pre_commencement true false = true := by constructor <;> rfl
+theorem acl_s21_pre_commencement_depends_on_circumstancesBeforeCommencement :
+    (acl_s21_pre_commencement false false = false) ∧
+      acl_s21_pre_commencement false true = true := by constructor <;> rfl
+theorem acl_s21_pre_commencement_rejecting_assignment :
+    acl_s21_pre_commencement false false = false := rfl
 
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
@@ -6205,5 +6555,233 @@ theorem acl_s50_conduct_input_assignments_are_distinct : (booleanAssignments 6).
 theorem acl_s50_conduct_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
 theorem acl_s50_conduct_truth_table_true_count : booleanTrueCount acl_s50_conduct_truth_table = 45 := by decide
 theorem acl_s50_conduct_truth_table_false_count : booleanFalseCount acl_s50_conduct_truth_table = 19 := by decide
+
+def competition_consumer_act_acl_section18_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [conductOccurs, inTradeOrCommerce, misleadingOrLikelyToMislead] =>
+        competition_consumer_act_acl_section18_scope conductOccurs inTradeOrCommerce misleadingOrLikelyToMislead
+    | _ => false)
+theorem competition_consumer_act_acl_section18_scope_truth_table_row_count : competition_consumer_act_acl_section18_scope_truth_table.length = 8 := by simp [competition_consumer_act_acl_section18_scope_truth_table, booleanAssignments_length]
+theorem competition_consumer_act_acl_section18_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem competition_consumer_act_acl_section18_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem competition_consumer_act_acl_section18_scope_truth_table_true_count : booleanTrueCount competition_consumer_act_acl_section18_scope_truth_table = 1 := by decide
+theorem competition_consumer_act_acl_section18_scope_truth_table_false_count : booleanFalseCount competition_consumer_act_acl_section18_scope_truth_table = 7 := by decide
+
+def acl_s19_provider_publication_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [informationProvider, businessOfProvidingInformation, publicationInCourseOfBusiness, specifiedBroadcaster, radioOrTelevisionBroadcast] =>
+        acl_s19_provider_publication informationProvider businessOfProvidingInformation publicationInCourseOfBusiness specifiedBroadcaster radioOrTelevisionBroadcast
+    | _ => false)
+theorem acl_s19_provider_publication_truth_table_row_count : acl_s19_provider_publication_truth_table.length = 32 := by simp [acl_s19_provider_publication_truth_table, booleanAssignments_length]
+theorem acl_s19_provider_publication_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_s19_provider_publication_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_s19_provider_publication_truth_table_true_count : booleanTrueCount acl_s19_provider_publication_truth_table = 7 := by decide
+theorem acl_s19_provider_publication_truth_table_false_count : booleanFalseCount acl_s19_provider_publication_truth_table = 25 := by decide
+
+def acl_s19_advertisement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [publicationIsAdvertisement] =>
+        acl_s19_advertisement publicationIsAdvertisement
+    | _ => false)
+theorem acl_s19_advertisement_truth_table_row_count : acl_s19_advertisement_truth_table.length = 2 := by simp [acl_s19_advertisement_truth_table, booleanAssignments_length]
+theorem acl_s19_advertisement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s19_advertisement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s19_advertisement_truth_table_true_count : booleanTrueCount acl_s19_advertisement_truth_table = 1 := by decide
+theorem acl_s19_advertisement_truth_table_false_count : booleanFalseCount acl_s19_advertisement_truth_table = 1 := by decide
+
+def acl_s19_goods_exclusion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [connectedToPublicisedGoodsOrServices, providerOrRelatedBodySuppliesSameKind, publicationForSameKindSupplier, publicationForRelatedBodyOfSameKindSupplier] =>
+        acl_s19_goods_exclusion connectedToPublicisedGoodsOrServices providerOrRelatedBodySuppliesSameKind publicationForSameKindSupplier publicationForRelatedBodyOfSameKindSupplier
+    | _ => false)
+theorem acl_s19_goods_exclusion_truth_table_row_count : acl_s19_goods_exclusion_truth_table.length = 16 := by simp [acl_s19_goods_exclusion_truth_table, booleanAssignments_length]
+theorem acl_s19_goods_exclusion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s19_goods_exclusion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s19_goods_exclusion_truth_table_true_count : booleanTrueCount acl_s19_goods_exclusion_truth_table = 7 := by decide
+theorem acl_s19_goods_exclusion_truth_table_false_count : booleanFalseCount acl_s19_goods_exclusion_truth_table = 9 := by decide
+
+def acl_s19_land_exclusion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [connectedToPublicisedLandInterests, providerOrRelatedBodyDealsSameKind, publicationForSameKindLandDealer, publicationForRelatedBodyOfSameKindLandDealer] =>
+        acl_s19_land_exclusion connectedToPublicisedLandInterests providerOrRelatedBodyDealsSameKind publicationForSameKindLandDealer publicationForRelatedBodyOfSameKindLandDealer
+    | _ => false)
+theorem acl_s19_land_exclusion_truth_table_row_count : acl_s19_land_exclusion_truth_table.length = 16 := by simp [acl_s19_land_exclusion_truth_table, booleanAssignments_length]
+theorem acl_s19_land_exclusion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s19_land_exclusion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s19_land_exclusion_truth_table_true_count : booleanTrueCount acl_s19_land_exclusion_truth_table = 7 := by decide
+theorem acl_s19_land_exclusion_truth_table_false_count : booleanFalseCount acl_s19_land_exclusion_truth_table = 9 := by decide
+
+def acl_s19_provider_definition_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [carriesOnBusinessOfProvidingInformation] =>
+        acl_s19_provider_definition carriesOnBusinessOfProvidingInformation
+    | _ => false)
+theorem acl_s19_provider_definition_truth_table_row_count : acl_s19_provider_definition_truth_table.length = 2 := by simp [acl_s19_provider_definition_truth_table, booleanAssignments_length]
+theorem acl_s19_provider_definition_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s19_provider_definition_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s19_provider_definition_truth_table_true_count : booleanTrueCount acl_s19_provider_definition_truth_table = 1 := by decide
+theorem acl_s19_provider_definition_truth_table_false_count : booleanFalseCount acl_s19_provider_definition_truth_table = 1 := by decide
+
+def acl_s20_unwritten_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inTradeOrCommerce, unconscionableUnderUnwrittenLaw] =>
+        acl_s20_unwritten inTradeOrCommerce unconscionableUnderUnwrittenLaw
+    | _ => false)
+theorem acl_s20_unwritten_truth_table_row_count : acl_s20_unwritten_truth_table.length = 4 := by simp [acl_s20_unwritten_truth_table, booleanAssignments_length]
+theorem acl_s20_unwritten_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s20_unwritten_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s20_unwritten_truth_table_true_count : booleanTrueCount acl_s20_unwritten_truth_table = 1 := by decide
+theorem acl_s20_unwritten_truth_table_false_count : booleanFalseCount acl_s20_unwritten_truth_table = 3 := by decide
+
+def acl_s20_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [inTradeOrCommerce, unconscionableUnderUnwrittenLaw, prohibitedBySection21] =>
+        acl_s20_scope inTradeOrCommerce unconscionableUnderUnwrittenLaw prohibitedBySection21
+    | _ => false)
+theorem acl_s20_scope_truth_table_row_count : acl_s20_scope_truth_table.length = 8 := by simp [acl_s20_scope_truth_table, booleanAssignments_length]
+theorem acl_s20_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s20_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s20_scope_truth_table_true_count : booleanTrueCount acl_s20_scope_truth_table = 1 := by decide
+theorem acl_s20_scope_truth_table_false_count : booleanFalseCount acl_s20_scope_truth_table = 7 := by decide
+
+def acl_s21_connection_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [inTradeOrCommerce, supplyOrPossibleSupply, acquisitionOrPossibleAcquisition, unconscionableInAllCircumstances] =>
+        acl_s21_connection inTradeOrCommerce supplyOrPossibleSupply acquisitionOrPossibleAcquisition unconscionableInAllCircumstances
+    | _ => false)
+theorem acl_s21_connection_truth_table_row_count : acl_s21_connection_truth_table.length = 16 := by simp [acl_s21_connection_truth_table, booleanAssignments_length]
+theorem acl_s21_connection_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s21_connection_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s21_connection_truth_table_true_count : booleanTrueCount acl_s21_connection_truth_table = 3 := by decide
+theorem acl_s21_connection_truth_table_false_count : booleanFalseCount acl_s21_connection_truth_table = 13 := by decide
+
+def acl_s21_proceedings_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conductOnlyBecauseInstitutesRelatedProceedings, conductOnlyBecauseRefersRelatedDisputeToArbitration] =>
+        acl_s21_proceedings_exception conductOnlyBecauseInstitutesRelatedProceedings conductOnlyBecauseRefersRelatedDisputeToArbitration
+    | _ => false)
+theorem acl_s21_proceedings_exception_truth_table_row_count : acl_s21_proceedings_exception_truth_table.length = 4 := by simp [acl_s21_proceedings_exception_truth_table, booleanAssignments_length]
+theorem acl_s21_proceedings_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s21_proceedings_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s21_proceedings_exception_truth_table_true_count : booleanTrueCount acl_s21_proceedings_exception_truth_table = 3 := by decide
+theorem acl_s21_proceedings_exception_truth_table_false_count : booleanFalseCount acl_s21_proceedings_exception_truth_table = 1 := by decide
+
+def acl_s21_foreseeable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonablyForeseeableAtAllegedContravention] =>
+        acl_s21_foreseeable reasonablyForeseeableAtAllegedContravention
+    | _ => false)
+theorem acl_s21_foreseeable_truth_table_row_count : acl_s21_foreseeable_truth_table.length = 2 := by simp [acl_s21_foreseeable_truth_table, booleanAssignments_length]
+theorem acl_s21_foreseeable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s21_foreseeable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s21_foreseeable_truth_table_true_count : booleanTrueCount acl_s21_foreseeable_truth_table = 1 := by decide
+theorem acl_s21_foreseeable_truth_table_false_count : booleanFalseCount acl_s21_foreseeable_truth_table = 1 := by decide
+
+def acl_s21_system_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [systemOfConductOrPattern] =>
+        acl_s21_system systemOfConductOrPattern
+    | _ => false)
+theorem acl_s21_system_truth_table_row_count : acl_s21_system_truth_table.length = 2 := by simp [acl_s21_system_truth_table, booleanAssignments_length]
+theorem acl_s21_system_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_s21_system_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_s21_system_truth_table_true_count : booleanTrueCount acl_s21_system_truth_table = 1 := by decide
+theorem acl_s21_system_truth_table_false_count : booleanFalseCount acl_s21_system_truth_table = 1 := by decide
+
+def acl_s21_contract_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [contractTerms, mannerOrExtentOfPerformance, formationCircumstances] =>
+        acl_s21_contract contractTerms mannerOrExtentOfPerformance formationCircumstances
+    | _ => false)
+theorem acl_s21_contract_truth_table_row_count : acl_s21_contract_truth_table.length = 8 := by simp [acl_s21_contract_truth_table, booleanAssignments_length]
+theorem acl_s21_contract_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_s21_contract_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_s21_contract_truth_table_true_count : booleanTrueCount acl_s21_contract_truth_table = 7 := by decide
+theorem acl_s21_contract_truth_table_false_count : booleanFalseCount acl_s21_contract_truth_table = 1 := by decide
+
+def acl_s22_supply_code_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [supplyOrPossibleSupply, applicableCode, otherCode, customerActedOnReasonableBeliefSupplierWouldComply] =>
+        acl_s22_supply_code supplyOrPossibleSupply applicableCode otherCode customerActedOnReasonableBeliefSupplierWouldComply
+    | _ => false)
+theorem acl_s22_supply_code_truth_table_row_count : acl_s22_supply_code_truth_table.length = 16 := by simp [acl_s22_supply_code_truth_table, booleanAssignments_length]
+theorem acl_s22_supply_code_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s22_supply_code_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s22_supply_code_truth_table_true_count : booleanTrueCount acl_s22_supply_code_truth_table = 5 := by decide
+theorem acl_s22_supply_code_truth_table_false_count : booleanFalseCount acl_s22_supply_code_truth_table = 11 := by decide
+
+def acl_s22_supply_contract_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [supplyOrPossibleSupply, contractExists] =>
+        acl_s22_supply_contract supplyOrPossibleSupply contractExists
+    | _ => false)
+theorem acl_s22_supply_contract_truth_table_row_count : acl_s22_supply_contract_truth_table.length = 4 := by simp [acl_s22_supply_contract_truth_table, booleanAssignments_length]
+theorem acl_s22_supply_contract_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s22_supply_contract_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s22_supply_contract_truth_table_true_count : booleanTrueCount acl_s22_supply_contract_truth_table = 1 := by decide
+theorem acl_s22_supply_contract_truth_table_false_count : booleanFalseCount acl_s22_supply_contract_truth_table = 3 := by decide
+
+def acl_s22_acquisition_code_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [acquisitionOrPossibleAcquisition, applicableCode, otherCode, supplierActedOnReasonableBeliefAcquirerWouldComply] =>
+        acl_s22_acquisition_code acquisitionOrPossibleAcquisition applicableCode otherCode supplierActedOnReasonableBeliefAcquirerWouldComply
+    | _ => false)
+theorem acl_s22_acquisition_code_truth_table_row_count : acl_s22_acquisition_code_truth_table.length = 16 := by simp [acl_s22_acquisition_code_truth_table, booleanAssignments_length]
+theorem acl_s22_acquisition_code_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_s22_acquisition_code_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_s22_acquisition_code_truth_table_true_count : booleanTrueCount acl_s22_acquisition_code_truth_table = 5 := by decide
+theorem acl_s22_acquisition_code_truth_table_false_count : booleanFalseCount acl_s22_acquisition_code_truth_table = 11 := by decide
+
+def acl_s22_acquisition_contract_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [acquisitionOrPossibleAcquisition, contractExists] =>
+        acl_s22_acquisition_contract acquisitionOrPossibleAcquisition contractExists
+    | _ => false)
+theorem acl_s22_acquisition_contract_truth_table_row_count : acl_s22_acquisition_contract_truth_table.length = 4 := by simp [acl_s22_acquisition_contract_truth_table, booleanAssignments_length]
+theorem acl_s22_acquisition_contract_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s22_acquisition_contract_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s22_acquisition_contract_truth_table_true_count : booleanTrueCount acl_s22_acquisition_contract_truth_table = 1 := by decide
+theorem acl_s22_acquisition_contract_truth_table_false_count : booleanFalseCount acl_s22_acquisition_contract_truth_table = 3 := by decide
+
+def acl_s22a_section4_applies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [forSection21, forSection22] =>
+        acl_s22a_section4_applies forSection21 forSection22
+    | _ => false)
+theorem acl_s22a_section4_applies_truth_table_row_count : acl_s22a_section4_applies_truth_table.length = 4 := by simp [acl_s22a_section4_applies_truth_table, booleanAssignments_length]
+theorem acl_s22a_section4_applies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s22a_section4_applies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s22a_section4_applies_truth_table_true_count : booleanTrueCount acl_s22a_section4_applies_truth_table = 3 := by decide
+theorem acl_s22a_section4_applies_truth_table_false_count : booleanFalseCount acl_s22a_section4_applies_truth_table = 1 := by decide
+
+def acl_s21_pre_commencement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [conductBeforeCommencement, circumstancesBeforeCommencement] =>
+        acl_s21_pre_commencement conductBeforeCommencement circumstancesBeforeCommencement
+    | _ => false)
+theorem acl_s21_pre_commencement_truth_table_row_count : acl_s21_pre_commencement_truth_table.length = 4 := by simp [acl_s21_pre_commencement_truth_table, booleanAssignments_length]
+theorem acl_s21_pre_commencement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_s21_pre_commencement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_s21_pre_commencement_truth_table_true_count : booleanTrueCount acl_s21_pre_commencement_truth_table = 3 := by decide
+theorem acl_s21_pre_commencement_truth_table_false_count : booleanFalseCount acl_s21_pre_commencement_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

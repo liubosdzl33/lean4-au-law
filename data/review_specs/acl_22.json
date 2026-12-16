@@ -1,0 +1,152 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "22",
+  "provision_key": "v3:5dc59708425c2c00cea0082eff7fd20853889dc9553554c67f2c986390d47ef1",
+  "provision_sha256": "d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "22": {
+      "start": 0,
+      "end": 5703,
+      "sha256": "d8a4f2951bda7dfa3275f1ff17da3e5a360c9305116bf15c71abae1441036367"
+    },
+    "22(1)": {
+      "start": 71,
+      "end": 2868,
+      "sha256": "d777808f58aa37f741622b12154d39ef83cdbb0edaa365a99626f41d7833b68c"
+    },
+    "22(2)": {
+      "start": 2869,
+      "end": 5703,
+      "sha256": "7804b07878ccf0f3e716bec2320b9305ac44ae568c555c2cb0a25aea7980ccb5"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_s22_supply_code",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplyOrPossibleSupply",
+        "applicableCode",
+        "otherCode",
+        "customerActedOnReasonableBeliefSupplierWouldComply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyOrPossibleSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "applicableCode"
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherCode"
+                  },
+                  {
+                    "var": "customerActedOnReasonableBeliefSupplierWouldComply"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraphs (1)(g)–(h) identify applicable codes and other codes where the customer acted on a reasonable belief that the supplier would comply.",
+      "passage_ids": [
+        "22(1)"
+      ]
+    },
+    {
+      "id": "acl_s22_supply_contract",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "supplyOrPossibleSupply",
+        "contractExists"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "supplyOrPossibleSupply"
+          },
+          {
+            "var": "contractExists"
+          }
+        ]
+      },
+      "review_note": "Paragraphs (1)(j)–(k) permit consideration of contract matters and unilateral variation.",
+      "passage_ids": [
+        "22(1)"
+      ]
+    },
+    {
+      "id": "acl_s22_acquisition_code",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "acquisitionOrPossibleAcquisition",
+        "applicableCode",
+        "otherCode",
+        "supplierActedOnReasonableBeliefAcquirerWouldComply"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquisitionOrPossibleAcquisition"
+          },
+          {
+            "or": [
+              {
+                "var": "applicableCode"
+              },
+              {
+                "and": [
+                  {
+                    "var": "otherCode"
+                  },
+                  {
+                    "var": "supplierActedOnReasonableBeliefAcquirerWouldComply"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraphs (2)(g)–(h) identify codes in the acquisition setting.",
+      "passage_ids": [
+        "22(2)"
+      ]
+    },
+    {
+      "id": "acl_s22_acquisition_contract",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "acquisitionOrPossibleAcquisition",
+        "contractExists"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acquisitionOrPossibleAcquisition"
+          },
+          {
+            "var": "contractExists"
+          }
+        ]
+      },
+      "review_note": "Paragraphs (2)(j)–(k) permit consideration of contract matters and unilateral variation.",
+      "passage_ids": [
+        "22(2)"
+      ]
+    }
+  ]
+}

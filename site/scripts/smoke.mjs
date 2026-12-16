@@ -1,0 +1,71 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync } from 'node:fs';
+import { setTimeout as delay } from 'node:timers/promises';
+import assert from 'node:assert/strict';
+
+const port = 4173;
+const base = 'http://127.0.0.1:' + port + '/lean4-au-law/';
+const server = spawn(process.execPath, [
+  'node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1',
+  '--port', String(port), '--strictPort', '--base', '/lean4-au-law/',
+], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'pipe'] });
+let serverLog = '';
+server.stdout.on('data', b => { serverLog += b; });
+server.stderr.on('data', b => { serverLog += b; });
+let browser;
+try {
+  let ready = false;
+  for (let i = 0; i < 60; i++) {
+    if (server.exitCode !== null) throw new Error('Preview exited: ' + serverLog);
+    try { if ((await fetch(base)).ok) { ready = true; break; } } catch {}
+    await delay(250);
+  }
+  assert.ok(ready, 'preview did not start: ' + serverLog);
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ||
+    (!process.env.CI && existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
+  browser = await chromium.launch({ headless: true, executablePath });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
+  await page.goto(base);
+  await page.getByRole('heading', { name: 'Australian law, in Lean 4.' }).waitFor();
+  await page.locator('.art-frame img').evaluate(img => img.decode());
+  if (process.env.PORTAL_SCREENSHOT) {
+    mkdirSync(process.env.PORTAL_SCREENSHOT, { recursive: true });
+    await page.screenshot({ path: process.env.PORTAL_SCREENSHOT + '/home.png', fullPage: true });
+  }
+  await page.getByRole('button', { name: 'Search documentation' }).click();
+  await page.getByRole('textbox', { name: 'Search project documentation' }).fill('Capital gains events');
+  await page.getByRole('dialog').getByRole('link', { name: /Capital gains events/ }).click();
+  await page.getByRole('heading', { name: 'Capital gains events', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Local drafts' }).waitFor();
+  assert.match(page.url(), /#\/docs\/capital_gains_events/);
+  await page.getByRole('button', { name: 'Use dark theme' }).click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  await page.getByRole('button', { name: 'Use light theme' }).click();
+  await page.goto(base + '#/benchmarks');
+  await page.getByRole('heading', { name: 'Model benchmarks' }).waitFor();
+  await page.getByRole('button', { name: 'Valid JSON' }).click();
+  assert.equal(await page.locator('tbody tr').count(), 14);
+  await page.goto(base + '#/coverage');
+  await page.getByRole('heading', { name: 'Coverage explorer' }).waitFor();
+  assert.equal(await page.locator('.source-row').count(), 16);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Documentation' }).click();
+  await page.getByRole('button', { name: 'Documentation index' }).click();
+  await page.getByRole('textbox', { name: 'Filter documents' }).fill('business records');
+  await page.getByRole('complementary').getByRole('link', { name: 'Business records', exact: true }).click();
+  await page.getByRole('heading', { name: 'Business records', exact: true }).waitFor();
+  if (process.env.PORTAL_SCREENSHOT) {
+    await page.goto(base);
+    await page.screenshot({ path: process.env.PORTAL_SCREENSHOT + '/mobile.png', fullPage: true });
+  }
+  assert.deepEqual(errors, []);
+  console.log('Portal smoke checks passed at a GitHub Pages project subpath.');
+} finally {
+  await browser?.close();
+  server.kill();
+}

@@ -1,0 +1,63 @@
+import documents from './generated-docs.json';
+import gap from '../../reports/formalization_gap.json';
+import matrix from '../../reports/local_matrix_summary.json';
+import comparison from '../../reports/luna_local_comparison.json';
+import manifest from '../../data/manifest_reviewed_rules.json';
+
+export type Doc = (typeof documents)[number];
+export const docs = documents;
+export const docById = new Map(docs.map(d => [d.id, d]));
+export const docByPath = new Map(docs.map(d => [d.path, d]));
+export const repo = 'https://github.com/liubosdzl33/lean4-au-law';
+export const sourceTitles = new Map(manifest.sources.map(s => [s.key, s.title]));
+export { gap, matrix, comparison };
+
+export function asset(path: string): string {
+  return new URL(path, document.baseURI).href;
+}
+
+export function docHref(id: string, section?: string): string {
+  return '#/docs/' + encodeURIComponent(id) +
+    (section ? '?section=' + encodeURIComponent(section) : '');
+}
+
+export function slug(text: string): string {
+  return text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .trim().replace(/\s+/g, '-');
+}
+
+export function resolveLink(path: string, href: string): string {
+  if (/^(https?:|mailto:)/i.test(href)) return href;
+  if (/^[a-z][a-z\d+.-]*:/i.test(href)) return '#/docs';
+  if (href.startsWith('#')) {
+    const doc = docByPath.get(path);
+    return doc ? docHref(doc.id, href.slice(1)) : '#/docs';
+  }
+  const url = new URL(href, 'https://repo.invalid/' + path);
+  const target = decodeURIComponent(url.pathname.slice(1));
+  const doc = docByPath.get(target);
+  if (doc) return docHref(doc.id, url.hash.slice(1));
+  return repo + (target.endsWith('/') ? '/tree/main/' : '/blob/main/') + target.split('/').map(encodeURIComponent).join('/') + url.hash;
+}
+
+export function resolveImage(path: string, src: string): string {
+  if (/^https:\/\//i.test(src)) return src;
+  const url = new URL(src, 'https://repo.invalid/' + path);
+  const target = decodeURIComponent(url.pathname.slice(1));
+  if (target.startsWith('docs/posters/')) return asset('content/' + target);
+  return 'https://raw.githubusercontent.com/liubosdzl33/lean4-au-law/main/' + target;
+}
+
+export function searchDocs(query: string, fullText?: Record<string, string>): Doc[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const words = q.split(/\s+/);
+  return docs.map(doc => {
+    const title = doc.title.toLowerCase();
+    const searchable = (doc.path + ' ' + doc.title + ' ' + doc.summary + ' ' + (fullText?.[doc.path] || '')).toLowerCase();
+    const score = words.every(w => searchable.includes(w))
+      ? (title.includes(q) ? 3 : doc.path.toLowerCase().includes(q) ? 2 : 1) : 0;
+    return { doc, score };
+  }).filter(x => x.score).sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title))
+    .map(x => x.doc);
+}

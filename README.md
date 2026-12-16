@@ -17,6 +17,10 @@ relevant state or territory register for authoritative texts.
 
 ## Start here
 
+Explore the [research portal](https://liubosdzl33.github.io/lean4-au-law/) for
+searchable documentation, benchmarks and coverage. The [portal guide](site/README.md)
+explains local development and deployment.
+
 | If you want to… | Go to |
 | --- | --- |
 | Understand the workflow visually | [Project posters](docs/posters/README.md) |

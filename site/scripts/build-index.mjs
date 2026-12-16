@@ -1,0 +1,64 @@
+import { mkdir, readdir, readFile, writeFile, rm, copyFile } from 'node:fs/promises';
+import { dirname, join, relative, basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const site = dirname(dirname(fileURLToPath(import.meta.url)));
+const root = dirname(site);
+const content = join(site, 'public/content');
+const curated = {
+  'README.md': ['Start here', 'Project overview', 'The project, its purpose and the quick start.'],
+  'CONTRIBUTING.md': ['Start here', 'Contributing', 'Set up the project and propose a source-linked rule.'],
+  'docs/PROJECT_ROADMAP.md': ['Start here', 'Project roadmap', 'The national research plan and its milestones.'],
+  'docs/ALL_LAWS_CAMPAIGN.md': ['Start here', 'National campaign', 'Progress across the legislation campaign.'],
+  'reports/logic_conflict_report.md': ['Methods & evidence', 'Logic conflict report', 'Recorded interactions, draft differences and review findings.'],
+  'reports/campaign_coverage_audit.md': ['Methods & evidence', 'Campaign coverage audit', 'Proposal checkpoint coverage for pinned sources.'],
+  'docs/REPRODUCE.md': ['Start here', 'Reproduce the build', 'Run the source, model and Lean checks.'],
+  'docs/FORMALIZATION_GAP.md': ['Methods & evidence', 'Coverage methodology', 'How pinned headings are matched to reviewed rules.'],
+  'docs/CONFLICT_CHECKS.md': ['Methods & evidence', 'Conflict checks', 'Check interactions between explicitly bound rules.'],
+  'docs/BENCHMARK.md': ['Methods & evidence', 'Model benchmark', 'The ten-source local and Luna comparison.'],
+  'docs/RELATED_WORK.md': ['Methods & evidence', 'Related work', 'Reference projects and their contributions.'],
+  'docs/SOURCES.md': ['Methods & evidence', 'Sources and attribution', 'Official sources and reuse terms.'],
+  'docs/BOOLEAN_DRAFT_WORKFLOW.md': ['Methods & evidence', 'Boolean drafting', 'From local proposals to reviewed rules.'],
+  'docs/SEGMENT_CAMPAIGN.md': ['Project operations', 'Segment campaign', 'Process large source documents in bounded segments.'],
+  'docs/CONTINUOUS_QUEUE.md': ['Project operations', 'Local proposal queue', 'Operate and inspect the resumable local worker.'],
+  'docs/CAPITAL_GAINS_EVENTS.md': ['Legal models', 'Capital gains events', 'A1, C2, D1 and E1 event screens.'],
+  'docs/BUSINESS_RECORDS.md': ['Legal models', 'Business records', 'Evidence Act business records and metadata.'],
+  'docs/CIVIL_HEARSAY.md': ['Legal models', 'Civil hearsay', 'Selected exceptions and notice requirements.'],
+};
+function describe(path, text) {
+  if (curated[path]) return curated[path];
+  const title = text.match(/^#\s+(.+)$/m)?.[1]?.trim() ||
+    basename(path, '.md').replaceAll('_', ' ');
+  const group = path.includes('HISTORY') ? 'Archive' :
+    /BENCHMARK|AUDIT|SOURCE|REVIEW|WORKFLOW|GAP|CONFLICT|RELATED/.test(path) ? 'Methods & evidence' :
+    /QUEUE|CAMPAIGN|OPERAT|PIPELINE/.test(path) ? 'Project operations' : 'Legal models';
+  return [group, title, ''];
+}
+
+await rm(content, { recursive: true, force: true });
+const paths = ['README.md', 'CONTRIBUTING.md'];
+for (const item of await readdir(join(root, 'docs'), { withFileTypes: true })) {
+  if (item.isFile() && item.name.endsWith('.md')) paths.push('docs/' + item.name);
+}
+paths.push('docs/posters/README.md');
+for (const item of await readdir(join(root, 'reports'), { withFileTypes: true })) {
+  if (item.isFile() && item.name.endsWith('.md')) paths.push('reports/' + item.name);
+}
+const docs = [];
+const searchIndex = {};
+for (const path of paths.sort()) {
+  const text = await readFile(join(root, path), 'utf8');
+  const [group, title, summary] = describe(path, text);
+  const id = path.replace(/^docs\//, '').replace(/\.md$/, '').toLowerCase().replaceAll('/', '-');
+  docs.push({ id, path, group, title, summary });
+  searchIndex[path] = text.toLowerCase();
+  const destination = join(content, path);
+  await mkdir(dirname(destination), { recursive: true });
+  await writeFile(destination, text);
+}
+for (const file of await readdir(join(root, 'docs/posters'))) {
+  if (file.endsWith('.svg')) await copyFile(join(root, 'docs/posters', file), join(content, 'docs/posters', file));
+}
+await writeFile(join(content, 'search-index.json'), JSON.stringify(searchIndex));
+await writeFile(join(site, 'src/generated-docs.json'), JSON.stringify(docs));
+console.log('Indexed ' + docs.length + ' project documents');

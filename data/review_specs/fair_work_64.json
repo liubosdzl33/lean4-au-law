@@ -1,0 +1,126 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "64",
+  "provision_key": "v3:06b867bf993e9d180e33796048919264bd150eb3244917dbebecf337640a601c",
+  "provision_sha256": "cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "64(1)": {
+      "start": 65,
+      "end": 509,
+      "sha256": "3464b3c45c1a2d2395c578aa88c7fe6369401b9c4bb89175131aee273cab26a0"
+    },
+    "64(1)(a)": {
+      "start": 325,
+      "end": 368,
+      "sha256": "fdf283da0c5d69c2348f29af1e2f948b51a7afc39bfb4ef6d428f23eced9e5ee"
+    },
+    "64(1)(b)": {
+      "start": 369,
+      "end": 509,
+      "sha256": "eab4710350cf4733e6dec47bf1103dab94d86b7793fa1e3a1edd74e7f6015f9f"
+    },
+    "64(1)(b)(i)": {
+      "start": 438,
+      "end": 455,
+      "sha256": "26d3a798fa87995a3fe5ad840a193ba0dfa38188dfde074b6944a3534047eb6e"
+    },
+    "64(1)(b)(ii)": {
+      "start": 456,
+      "end": 509,
+      "sha256": "1dc26d1f9daa08ada89c3ab9e0198b540f4d0f5895a464881c10c307c013fd98"
+    },
+    "64(2)": {
+      "start": 510,
+      "end": 1126,
+      "sha256": "e2d7165b49c3a10945f4a494f535cf564db58f2da5d7c0654b56fd0c3275cd4d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s64_agreement_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer_and_employee_agree",
+        "employee_award_agreement_free",
+        "agreement_in_writing",
+        "specified_period",
+        "period_at_most_26_weeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_and_employee_agree"
+          },
+          {
+            "var": "employee_award_agreement_free"
+          },
+          {
+            "var": "agreement_in_writing"
+          },
+          {
+            "var": "specified_period"
+          },
+          {
+            "var": "period_at_most_26_weeks"
+          }
+        ]
+      },
+      "review_note": "The parties may agree in writing to average over a specified period of at most 26 weeks where the employee is award/agreement free. The average cap and excess exception remain separate.",
+      "passage_ids": [
+        "64(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s64_excess_average_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "average_exceeds_threshold",
+        "excess_hours_reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "average_exceeds_threshold"
+          },
+          {
+            "var": "excess_hours_reasonable"
+          }
+        ]
+      },
+      "review_note": "An agreed averaging arrangement may exceed the subsection 1 average threshold if the excess hours are reasonable for subsection 62(1). This does not waive the period or writing requirements.",
+      "passage_ids": [
+        "64(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s64_full_time_hours",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 38,
+      "unit": "hours",
+      "review_note": "Full-time threshold is 38 hours per week on average. Other employees use the lesser of 38 and ordinary weekly hours.",
+      "passage_ids": [
+        "64(1)(a)",
+        "64(1)(b)",
+        "64(1)(b)(i)",
+        "64(1)(b)(ii)"
+      ]
+    },
+    {
+      "id": "fair_work_s64_maximum_period_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 26,
+      "unit": "weeks",
+      "review_note": "A specified averaging period under subsection 1 must not exceed 26 weeks.",
+      "passage_ids": [
+        "64(1)"
+      ]
+    }
+  ]
+}

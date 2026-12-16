@@ -1,12 +1,21 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026. The ledger covers 1,220
-Commonwealth rule records across 326 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026. The ledger covers 1,227
+Commonwealth rule records across 328 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
 The scenarios below are conditional workload arithmetic, not a promised finish
 date.
+
+## Fair Work averaging
+
+Sections 63 and 64 add seven records. Four local drafts were checked and
+compared with the source. The build passed with 13,032 public theorems
+audited and 208 passage links verified. The model checks the period and average boundaries,
+including the distinction between weekly excess and averaging permission.
+These examples do not establish a national completion date.
+See [averaging hours](FAIR_WORK_AVERAGING.md).
 
 ## Fair Work section 62 and local drafting
 

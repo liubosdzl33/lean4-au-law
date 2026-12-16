@@ -1,0 +1,237 @@
+{
+  "method": "Source comparison with explicit input interpretations and composed reviewed rules.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/averaging/fair-work-63-1.json",
+      "candidate_sha256": "74384c1a3f1edfdacaad89699b3411b29903b2dbbce2a7083c6dd7af585df16c",
+      "reviewed_rules": {
+        "fair_work_s63_averaging_terms_scope": "26c1ad5089ad315c24e7508b55180cbd74cfdd4522ce682d5280cc54ab1c412e",
+        "fair_work_s63_excess_average_exception": "691829a39a815000b441e9133699a244c7a38fe3e6de1c05d364c39992345f21"
+      },
+      "reference_formula": {
+        "and": [
+          {
+            "var": "fair_work_s63_averaging_terms_scope"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "average_exceeds_threshold"
+                }
+              },
+              {
+                "var": "fair_work_s63_excess_average_exception"
+              }
+            ]
+          }
+        ]
+      },
+      "reference_variables": [
+        "fair_work_s63_averaging_terms_scope",
+        "average_exceeds_threshold",
+        "fair_work_s63_excess_average_exception"
+      ],
+      "findings": "The draft describes the ordinary cap but omits the reasonable-excess route under subsection 2.",
+      "assumptions": "The draft’s instrument-exists input is read as terms in a modern award or enterprise agreement.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "modern_award_or_enterprise_agreement_exists": true,
+            "specified_period_defined": true,
+            "average_weekly_hours_not_exceeding_limit": false
+          },
+          "reviewed_inputs": {
+            "modern_award_or_enterprise_agreement": true,
+            "specified_period": true,
+            "average_exceeds_threshold": true,
+            "excess_hours_reasonable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "modern_award_or_enterprise_agreement_exists": true,
+            "specified_period_defined": true,
+            "average_weekly_hours_not_exceeding_limit": true
+          },
+          "reviewed_inputs": {
+            "modern_award_or_enterprise_agreement": true,
+            "specified_period": true,
+            "average_exceeds_threshold": false,
+            "excess_hours_reasonable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/averaging/fair-work-63-2.json",
+      "candidate_sha256": "1622aa51e66a63950eee2765e672021b13d72371048c56c46791e75239cfd1c6",
+      "reviewed_rules": {
+        "fair_work_s63_excess_average_exception": "691829a39a815000b441e9133699a244c7a38fe3e6de1c05d364c39992345f21"
+      },
+      "reference_formula": {
+        "var": "fair_work_s63_excess_average_exception"
+      },
+      "reference_variables": [
+        "fair_work_s63_excess_average_exception"
+      ],
+      "findings": "The draft uses assessment and determination inputs without stating the required findings of excess and reasonableness.",
+      "assumptions": "The example reads the two draft inputs as assessments having occurred, which does not establish either finding.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "excess_hours_assessed_externally": true,
+            "reasonableness_determined": true
+          },
+          "reviewed_inputs": {
+            "average_exceeds_threshold": true,
+            "excess_hours_reasonable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "excess_hours_assessed_externally": true,
+            "reasonableness_determined": true
+          },
+          "reviewed_inputs": {
+            "average_exceeds_threshold": false,
+            "excess_hours_reasonable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/averaging/fair-work-64-1.json",
+      "candidate_sha256": "1cc69ec89326cd69fe2514f4c90a215cef7236ddd0fdf30df57a7865cc9d1240",
+      "reviewed_rules": {
+        "fair_work_s64_agreement_scope": "587824d3aa99fe3fb6154034525d4443b323ac3f67a83aad2b9d2e7b022df98a",
+        "fair_work_s64_excess_average_exception": "691829a39a815000b441e9133699a244c7a38fe3e6de1c05d364c39992345f21"
+      },
+      "reference_formula": {
+        "and": [
+          {
+            "var": "fair_work_s64_agreement_scope"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "average_exceeds_threshold"
+                }
+              },
+              {
+                "var": "fair_work_s64_excess_average_exception"
+              }
+            ]
+          }
+        ]
+      },
+      "reference_variables": [
+        "fair_work_s64_agreement_scope",
+        "average_exceeds_threshold",
+        "fair_work_s64_excess_average_exception"
+      ],
+      "findings": "The draft omits employee eligibility and excludes reasonable excess if read as the whole permission test.",
+      "assumptions": "The written-agreement input is read as party agreement in writing. The reviewed model retains separate eligibility and period conditions.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "written_agreement": true,
+            "specified_period_not_exceeding_26_weeks": true,
+            "average_weekly_hours_not_exceeding_limit": true
+          },
+          "reviewed_inputs": {
+            "employer_and_employee_agree": true,
+            "employee_award_agreement_free": false,
+            "agreement_in_writing": true,
+            "specified_period": true,
+            "period_at_most_26_weeks": true,
+            "average_exceeds_threshold": false,
+            "excess_hours_reasonable": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "written_agreement": true,
+            "specified_period_not_exceeding_26_weeks": true,
+            "average_weekly_hours_not_exceeding_limit": false
+          },
+          "reviewed_inputs": {
+            "employer_and_employee_agree": true,
+            "employee_award_agreement_free": true,
+            "agreement_in_writing": true,
+            "specified_period": true,
+            "period_at_most_26_weeks": true,
+            "average_exceeds_threshold": true,
+            "excess_hours_reasonable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/averaging/fair-work-64-2.json",
+      "candidate_sha256": "d2fc036a473f240f2fbfadf982aa3d2d7d0149dc7f654583bcefd25b0f587370",
+      "reviewed_rules": {
+        "fair_work_s64_excess_average_exception": "691829a39a815000b441e9133699a244c7a38fe3e6de1c05d364c39992345f21"
+      },
+      "reference_formula": {
+        "var": "fair_work_s64_excess_average_exception"
+      },
+      "reference_variables": [
+        "fair_work_s64_excess_average_exception"
+      ],
+      "findings": "The draft treats an agreed arrangement or reasonable excess as sufficient. The excess exception requires both excess and reasonableness, within the applicable agreement scope.",
+      "assumptions": "The comparison isolates subsection 2 after agreement scope is assumed.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "excess_hours_reasonable": false,
+            "agreed_averaging_arrangement": true
+          },
+          "reviewed_inputs": {
+            "average_exceeds_threshold": true,
+            "excess_hours_reasonable": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "excess_hours_reasonable": true,
+            "agreed_averaging_arrangement": true
+          },
+          "reviewed_inputs": {
+            "average_exceeds_threshold": false,
+            "excess_hours_reasonable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "excess_hours_reasonable": true,
+            "agreed_averaging_arrangement": true
+          },
+          "reviewed_inputs": {
+            "average_exceeds_threshold": true,
+            "excess_hours_reasonable": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ]
+}

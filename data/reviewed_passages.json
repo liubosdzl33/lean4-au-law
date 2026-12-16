@@ -2032,6 +2032,78 @@
               "sha256": "d6314e7ef8f20242184bf9b32b20de29a955f4ad32d4582cc88e6ee25d2e9904"
             }
           }
+        },
+        "63": {
+          "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+          "text_sha256": "893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f",
+          "passages": {
+            "63(1)": {
+              "start": 86,
+              "end": 459,
+              "sha256": "375de812903931c9595ae7ae6d7ea033a9ec820e46536e67e4f5fe6217c8fc81"
+            },
+            "63(1)(a)": {
+              "start": 275,
+              "end": 318,
+              "sha256": "fdf283da0c5d69c2348f29af1e2f948b51a7afc39bfb4ef6d428f23eced9e5ee"
+            },
+            "63(1)(b)": {
+              "start": 319,
+              "end": 459,
+              "sha256": "eab4710350cf4733e6dec47bf1103dab94d86b7793fa1e3a1edd74e7f6015f9f"
+            },
+            "63(1)(b)(i)": {
+              "start": 388,
+              "end": 405,
+              "sha256": "26d3a798fa87995a3fe5ad840a193ba0dfa38188dfde074b6944a3534047eb6e"
+            },
+            "63(1)(b)(ii)": {
+              "start": 406,
+              "end": 459,
+              "sha256": "1dc26d1f9daa08ada89c3ab9e0198b540f4d0f5895a464881c10c307c013fd98"
+            },
+            "63(2)": {
+              "start": 460,
+              "end": 1107,
+              "sha256": "2a642d8c5de8069b48ba9e427a20b8d52674d0c3be3a9862810b8a6558e3cbe1"
+            }
+          }
+        },
+        "64": {
+          "provision_key": "v3:06b867bf993e9d180e33796048919264bd150eb3244917dbebecf337640a601c",
+          "text_sha256": "cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0",
+          "passages": {
+            "64(1)": {
+              "start": 65,
+              "end": 509,
+              "sha256": "3464b3c45c1a2d2395c578aa88c7fe6369401b9c4bb89175131aee273cab26a0"
+            },
+            "64(1)(a)": {
+              "start": 325,
+              "end": 368,
+              "sha256": "fdf283da0c5d69c2348f29af1e2f948b51a7afc39bfb4ef6d428f23eced9e5ee"
+            },
+            "64(1)(b)": {
+              "start": 369,
+              "end": 509,
+              "sha256": "eab4710350cf4733e6dec47bf1103dab94d86b7793fa1e3a1edd74e7f6015f9f"
+            },
+            "64(1)(b)(i)": {
+              "start": 438,
+              "end": 455,
+              "sha256": "26d3a798fa87995a3fe5ad840a193ba0dfa38188dfde074b6944a3534047eb6e"
+            },
+            "64(1)(b)(ii)": {
+              "start": 456,
+              "end": 509,
+              "sha256": "1dc26d1f9daa08ada89c3ab9e0198b540f4d0f5895a464881c10c307c013fd98"
+            },
+            "64(2)": {
+              "start": 510,
+              "end": 1126,
+              "sha256": "e2d7165b49c3a10945f4a494f535cf564db58f2da5d7c0654b56fd0c3275cd4d"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -2081,6 +2153,33 @@
         "fair_work_s62_full_time_hours": [
           "62(1)(a)",
           "62(1)(b)"
+        ],
+        "fair_work_s63_averaging_terms_scope": [
+          "63(1)"
+        ],
+        "fair_work_s63_excess_average_exception": [
+          "63(2)"
+        ],
+        "fair_work_s63_full_time_hours": [
+          "63(1)(a)",
+          "63(1)(b)",
+          "63(1)(b)(i)",
+          "63(1)(b)(ii)"
+        ],
+        "fair_work_s64_agreement_scope": [
+          "64(1)"
+        ],
+        "fair_work_s64_excess_average_exception": [
+          "64(2)"
+        ],
+        "fair_work_s64_full_time_hours": [
+          "64(1)(a)",
+          "64(1)(b)",
+          "64(1)(b)(i)",
+          "64(1)(b)(ii)"
+        ],
+        "fair_work_s64_maximum_period_weeks": [
+          "64(1)"
         ]
       }
     }

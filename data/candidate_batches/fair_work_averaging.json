@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-63-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+      "focus": "1",
+      "task": "Whether a modern award or enterprise agreement is within the scope to include averaging terms for a specified period."
+    },
+    {
+      "name": "fair-work-63-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+      "focus": "2",
+      "task": "Whether the excess-average-hours exception applies to terms under subsection 2, using externally assessed excess and reasonableness."
+    },
+    {
+      "name": "fair-work-64-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:06b867bf993e9d180e33796048919264bd150eb3244917dbebecf337640a601c",
+      "focus": "1",
+      "task": "Whether the parties and written specified-period agreement meet the subsection 1 averaging arrangement prerequisites, including the 26-week limit."
+    },
+    {
+      "name": "fair-work-64-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:06b867bf993e9d180e33796048919264bd150eb3244917dbebecf337640a601c",
+      "focus": "2",
+      "task": "Whether the excess-average-hours exception applies to an agreed averaging arrangement under subsection 2, using externally assessed excess and reasonableness."
+    }
+  ]
+}

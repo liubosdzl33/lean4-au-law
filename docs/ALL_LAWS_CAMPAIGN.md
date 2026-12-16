@@ -4,7 +4,17 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Latest drafting and Fair Work increment — 16 December 2026
+## Latest averaging increment — 16 December 2026
+
+Sections 63 and 64 add seven records. The ledger now contains 1,227 records
+across 328 title-section pairs. The generator checks 1,141 Boolean tables
+over 104,076 assignments, including 71,308 rows in 1,140 Lean tables and
+32,768 Python rows. The 48-job build passed with 13,032 public theorems
+audited. The passage check verified 208 links across 238 passages.
+The local batch produced four checked drafts and source
+comparison recorded their limitations. See [averaging hours](FAIR_WORK_AVERAGING.md).
+
+## Earlier drafting and Fair Work increment — 16 December 2026
 
 Section 62 adds six records. The ledger contains 1,220 records across 326
 title-section pairs. The generator checks 1,137 Boolean tables over 104,032

@@ -1,24 +1,32 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the Fair Work section 62 review
+**Prepared:** 16 December 2026, after the Fair Work sections 62–64 review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,220 source-reviewed
-Commonwealth rule records across 326 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,227 source-reviewed
+Commonwealth rule records across 328 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-The generator checks 1,137 Boolean truth tables. Lean's kernel checks 1,136
-exhaustive tables over 71,264 rows. The 15-input Migration Act section 46
+The generator checks 1,141 Boolean truth tables. Lean's kernel checks 1,140
+exhaustive tables over 71,308 rows. The 15-input Migration Act section 46
 table is enumerated in Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-The build passed and 12,980 public theorem declarations were audited.
-Together the tables cover 104,032 assignments. Each table has at least one
+The build passed and 13,032 public theorem declarations were audited.
+Together the tables cover 104,076 assignments. Each table has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
+Sections 63 and 64 now check averaging scope, reasonable excess, and the
+26-week limit. A composed example allows an average while section 62 still
+prohibits an unreasonable weekly request. Another shows that an invalid
+averaging arrangement can still identify additional hours under the notes.
+The [draft comparisons](averaging_candidate_comparisons.json) record missing
+or ambiguous conditions in the local proposals. These checks leave factual
+and legal classifications as inputs.
+
 Fair Work Act section 62 checks the threshold, request prohibition,
 refusal permission and authorised absence. The composed Lean theorem shows
 that a prohibited request and a permitted refusal agree when the supplied

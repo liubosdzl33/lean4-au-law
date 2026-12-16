@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Recompute recorded draft-versus-reviewed counterexamples and sample cases."""
+import argparse
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -8,16 +9,20 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.generate_reviewed_rules import evaluate_boolean_formula  # noqa: E402
+from tools.generate_reviewed_rules import evaluate_boolean_formula, validate_boolean_formula  # noqa: E402
 
 
 def digest(data: bytes) -> str:
     return sha256(data).hexdigest()
 
 
-def main() -> None:
+def formula_digest(formula: dict) -> str:
+    return digest(json.dumps(formula, sort_keys=True, separators=(",", ":")).encode())
+
+
+def verify(report: Path) -> tuple[int, int]:
     rules = {r["id"]: r for r in json.loads((ROOT / "data/reviewed_rules.json").read_text())["rules"]}
-    comparisons = json.loads((ROOT / "reports/candidate_comparisons.json").read_text())["comparisons"]
+    comparisons = json.loads(report.read_text())["comparisons"]
     count = 0
     for comparison in comparisons:
         path = (ROOT / comparison["candidate"]).resolve()
@@ -27,22 +32,43 @@ def main() -> None:
         if digest(data) != comparison["candidate_sha256"]:
             raise ValueError(f"candidate hash changed: {path}")
         candidate = json.loads(data)
-        rule = rules[comparison["reviewed_rule"]]
-        formula_hash = digest(json.dumps(rule["formula"], sort_keys=True, separators=(",", ":")).encode())
-        if formula_hash != comparison["reviewed_formula_sha256"]:
-            raise ValueError(f"reviewed formula changed: {rule['id']}")
-        if (candidate["source"]["key"] != rule["source_key"] or candidate["provision"] != rule["provision"]
-                or candidate["provision_sha256"] != rule["excerpt_sha256"]):
-            raise ValueError("candidate and reviewed rule have different source bindings")
+        bindings = comparison.get("reviewed_rules")
+        if bindings is None:
+            bindings = {comparison["reviewed_rule"]: comparison["reviewed_formula_sha256"]}
+        selected = {}
+        for name, expected_hash in bindings.items():
+            rule = rules[name]
+            if formula_digest(rule["formula"]) != expected_hash:
+                raise ValueError(f"reviewed formula changed: {name}")
+            if (candidate["source"]["key"] != rule["source_key"] or candidate["provision"] != rule["provision"]
+                    or candidate["provision_sha256"] != rule["excerpt_sha256"]):
+                raise ValueError("candidate and reviewed rule have different source bindings")
+            selected[name] = rule
         for case in comparison["cases"]:
-            for label, formula in (("candidate", candidate["formula"]), ("reviewed", rule["formula"])):
-                values = case[label + "_inputs"]
-                if any(type(v) is not bool for v in values.values()):
-                    raise ValueError("comparison input must be Boolean")
-                if evaluate_boolean_formula(formula, values) != case[label + "_result"]:
-                    raise ValueError(f"incorrect {label} result for {rule['id']}")
+            ci, ri = case["candidate_inputs"], case["reviewed_inputs"]
+            if any(type(v) is not bool for v in [*ci.values(), *ri.values()]):
+                raise ValueError("comparison input must be Boolean")
+            actual = evaluate_boolean_formula(candidate["formula"], ci)
+            if "reference_formula" in comparison:
+                values = dict(ri)
+                for name, rule in selected.items():
+                    values[name] = evaluate_boolean_formula(rule["formula"], ri)
+                validate_boolean_formula(comparison["reference_formula"], set(comparison["reference_variables"]))
+                expected = evaluate_boolean_formula(comparison["reference_formula"], values)
+            else:
+                expected = evaluate_boolean_formula(next(iter(selected.values()))["formula"], ri)
+            if actual != case["candidate_result"] or expected != case["reviewed_result"]:
+                raise ValueError(f"incorrect comparison result for {path}")
             count += 1
-    print(f"PASS: {len(comparisons)} source-bound comparisons, {count} cases")
+    return len(comparisons), count
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--report", type=Path, default=ROOT / "reports/candidate_comparisons.json")
+    args = parser.parse_args()
+    comparisons, cases = verify(args.report)
+    print(f"PASS: {comparisons} source-bound comparisons, {cases} cases")
 
 
 if __name__ == "__main__":

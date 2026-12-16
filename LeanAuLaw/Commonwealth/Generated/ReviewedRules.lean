@@ -27591,6 +27591,114 @@ theorem fair_work_s62_absence_counted_rejecting_assignment :
 def fair_work_s62_full_time_hours : Nat := 38
 theorem fair_work_s62_full_time_hours_equals_38 : fair_work_s62_full_time_hours = 38 := rfl
 
+/- Reviewed on 2026-12-16. Subsection 1 concerns averaging terms in a modern award or enterprise agreement over a specified period. The average cap and subsection 2 exception are separate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 63 Modern awards and enterprise agreements may provide for averaging of hours of work / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f. -/
+def fair_work_s63_averaging_terms_scope (modern_award_or_enterprise_agreement specified_period : Bool) : Bool :=
+  (modern_award_or_enterprise_agreement && specified_period)
+theorem fair_work_s63_averaging_terms_scope_satisfying_assignment :
+    fair_work_s63_averaging_terms_scope true true = true := rfl
+theorem fair_work_s63_averaging_terms_scope_depends_on_modern_award_or_enterprise_agreement :
+    (fair_work_s63_averaging_terms_scope false true = false) ∧
+      fair_work_s63_averaging_terms_scope true true = true := by constructor <;> rfl
+theorem fair_work_s63_averaging_terms_scope_depends_on_specified_period :
+    (fair_work_s63_averaging_terms_scope true false = false) ∧
+      fair_work_s63_averaging_terms_scope true true = true := by constructor <;> rfl
+theorem fair_work_s63_averaging_terms_scope_rejecting_assignment :
+    fair_work_s63_averaging_terms_scope false false = false := rfl
+
+/- Reviewed on 2026-12-16. Within the terms covered by subsection 1, subsection 2 allows an excess average if the excess hours are reasonable for subsection 62(1).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 63 Modern awards and enterprise agreements may provide for averaging of hours of work / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f. -/
+def fair_work_s63_excess_average_exception (average_exceeds_threshold excess_hours_reasonable : Bool) : Bool :=
+  (average_exceeds_threshold && excess_hours_reasonable)
+theorem fair_work_s63_excess_average_exception_satisfying_assignment :
+    fair_work_s63_excess_average_exception true true = true := rfl
+theorem fair_work_s63_excess_average_exception_depends_on_average_exceeds_threshold :
+    (fair_work_s63_excess_average_exception false true = false) ∧
+      fair_work_s63_excess_average_exception true true = true := by constructor <;> rfl
+theorem fair_work_s63_excess_average_exception_depends_on_excess_hours_reasonable :
+    (fair_work_s63_excess_average_exception true false = false) ∧
+      fair_work_s63_excess_average_exception true true = true := by constructor <;> rfl
+theorem fair_work_s63_excess_average_exception_rejecting_assignment :
+    fair_work_s63_excess_average_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. Full-time threshold is 38 hours per week on average. Other employees use the lesser of 38 and ordinary weekly hours.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 63 Modern awards and enterprise agreements may provide for averaging of hours of work / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f. -/
+/-- The source amount is expressed in hours. -/
+def fair_work_s63_full_time_hours : Nat := 38
+theorem fair_work_s63_full_time_hours_equals_38 : fair_work_s63_full_time_hours = 38 := rfl
+
+/- Reviewed on 2026-12-16. The parties may agree in writing to average over a specified period of at most 26 weeks where the employee is award/agreement free. The average cap and excess exception remain separate.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 64 Averaging of hours of work for award/agreement free employees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0. -/
+def fair_work_s64_agreement_scope (employer_and_employee_agree employee_award_agreement_free agreement_in_writing specified_period period_at_most_26_weeks : Bool) : Bool :=
+  (employer_and_employee_agree && employee_award_agreement_free && agreement_in_writing && specified_period && period_at_most_26_weeks)
+theorem fair_work_s64_agreement_scope_satisfying_assignment :
+    fair_work_s64_agreement_scope true true true true true = true := rfl
+theorem fair_work_s64_agreement_scope_depends_on_employer_and_employee_agree :
+    (fair_work_s64_agreement_scope false true true true true = false) ∧
+      fair_work_s64_agreement_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s64_agreement_scope_depends_on_employee_award_agreement_free :
+    (fair_work_s64_agreement_scope true false true true true = false) ∧
+      fair_work_s64_agreement_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s64_agreement_scope_depends_on_agreement_in_writing :
+    (fair_work_s64_agreement_scope true true false true true = false) ∧
+      fair_work_s64_agreement_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s64_agreement_scope_depends_on_specified_period :
+    (fair_work_s64_agreement_scope true true true false true = false) ∧
+      fair_work_s64_agreement_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s64_agreement_scope_depends_on_period_at_most_26_weeks :
+    (fair_work_s64_agreement_scope true true true true false = false) ∧
+      fair_work_s64_agreement_scope true true true true true = true := by constructor <;> rfl
+theorem fair_work_s64_agreement_scope_rejecting_assignment :
+    fair_work_s64_agreement_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. An agreed averaging arrangement may exceed the subsection 1 average threshold if the excess hours are reasonable for subsection 62(1). This does not waive the period or writing requirements.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 64 Averaging of hours of work for award/agreement free employees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0. -/
+def fair_work_s64_excess_average_exception (average_exceeds_threshold excess_hours_reasonable : Bool) : Bool :=
+  (average_exceeds_threshold && excess_hours_reasonable)
+theorem fair_work_s64_excess_average_exception_satisfying_assignment :
+    fair_work_s64_excess_average_exception true true = true := rfl
+theorem fair_work_s64_excess_average_exception_depends_on_average_exceeds_threshold :
+    (fair_work_s64_excess_average_exception false true = false) ∧
+      fair_work_s64_excess_average_exception true true = true := by constructor <;> rfl
+theorem fair_work_s64_excess_average_exception_depends_on_excess_hours_reasonable :
+    (fair_work_s64_excess_average_exception true false = false) ∧
+      fair_work_s64_excess_average_exception true true = true := by constructor <;> rfl
+theorem fair_work_s64_excess_average_exception_rejecting_assignment :
+    fair_work_s64_excess_average_exception false false = false := rfl
+
+/- Reviewed on 2026-12-16. Full-time threshold is 38 hours per week on average. Other employees use the lesser of 38 and ordinary weekly hours.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 64 Averaging of hours of work for award/agreement free employees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0. -/
+/-- The source amount is expressed in hours. -/
+def fair_work_s64_full_time_hours : Nat := 38
+theorem fair_work_s64_full_time_hours_equals_38 : fair_work_s64_full_time_hours = 38 := rfl
+
+/- Reviewed on 2026-12-16. A specified averaging period under subsection 1 must not exceed 26 weeks.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 64 Averaging of hours of work for award/agreement free employees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s64_maximum_period_weeks : Nat := 26
+theorem fair_work_s64_maximum_period_weeks_equals_26 : fair_work_s64_maximum_period_weeks = 26 := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -41230,6 +41338,54 @@ theorem fair_work_s62_absence_counted_input_assignments_are_distinct : (booleanA
 theorem fair_work_s62_absence_counted_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fair_work_s62_absence_counted_truth_table_true_count : booleanTrueCount fair_work_s62_absence_counted_truth_table = 1 := by decide
 theorem fair_work_s62_absence_counted_truth_table_false_count : booleanFalseCount fair_work_s62_absence_counted_truth_table = 3 := by decide
+
+def fair_work_s63_averaging_terms_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [modern_award_or_enterprise_agreement, specified_period] =>
+        fair_work_s63_averaging_terms_scope modern_award_or_enterprise_agreement specified_period
+    | _ => false)
+theorem fair_work_s63_averaging_terms_scope_truth_table_row_count : fair_work_s63_averaging_terms_scope_truth_table.length = 4 := by simp [fair_work_s63_averaging_terms_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s63_averaging_terms_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s63_averaging_terms_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s63_averaging_terms_scope_truth_table_true_count : booleanTrueCount fair_work_s63_averaging_terms_scope_truth_table = 1 := by decide
+theorem fair_work_s63_averaging_terms_scope_truth_table_false_count : booleanFalseCount fair_work_s63_averaging_terms_scope_truth_table = 3 := by decide
+
+def fair_work_s63_excess_average_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [average_exceeds_threshold, excess_hours_reasonable] =>
+        fair_work_s63_excess_average_exception average_exceeds_threshold excess_hours_reasonable
+    | _ => false)
+theorem fair_work_s63_excess_average_exception_truth_table_row_count : fair_work_s63_excess_average_exception_truth_table.length = 4 := by simp [fair_work_s63_excess_average_exception_truth_table, booleanAssignments_length]
+theorem fair_work_s63_excess_average_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s63_excess_average_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s63_excess_average_exception_truth_table_true_count : booleanTrueCount fair_work_s63_excess_average_exception_truth_table = 1 := by decide
+theorem fair_work_s63_excess_average_exception_truth_table_false_count : booleanFalseCount fair_work_s63_excess_average_exception_truth_table = 3 := by decide
+
+def fair_work_s64_agreement_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employer_and_employee_agree, employee_award_agreement_free, agreement_in_writing, specified_period, period_at_most_26_weeks] =>
+        fair_work_s64_agreement_scope employer_and_employee_agree employee_award_agreement_free agreement_in_writing specified_period period_at_most_26_weeks
+    | _ => false)
+theorem fair_work_s64_agreement_scope_truth_table_row_count : fair_work_s64_agreement_scope_truth_table.length = 32 := by simp [fair_work_s64_agreement_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s64_agreement_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_s64_agreement_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_s64_agreement_scope_truth_table_true_count : booleanTrueCount fair_work_s64_agreement_scope_truth_table = 1 := by decide
+theorem fair_work_s64_agreement_scope_truth_table_false_count : booleanFalseCount fair_work_s64_agreement_scope_truth_table = 31 := by decide
+
+def fair_work_s64_excess_average_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [average_exceeds_threshold, excess_hours_reasonable] =>
+        fair_work_s64_excess_average_exception average_exceeds_threshold excess_hours_reasonable
+    | _ => false)
+theorem fair_work_s64_excess_average_exception_truth_table_row_count : fair_work_s64_excess_average_exception_truth_table.length = 4 := by simp [fair_work_s64_excess_average_exception_truth_table, booleanAssignments_length]
+theorem fair_work_s64_excess_average_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s64_excess_average_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s64_excess_average_exception_truth_table_true_count : booleanTrueCount fair_work_s64_excess_average_exception_truth_table = 1 := by decide
+theorem fair_work_s64_excess_average_exception_truth_table_false_count : booleanFalseCount fair_work_s64_excess_average_exception_truth_table = 3 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

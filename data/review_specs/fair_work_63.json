@@ -1,0 +1,103 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "63",
+  "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+  "provision_sha256": "893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "63(1)": {
+      "start": 86,
+      "end": 459,
+      "sha256": "375de812903931c9595ae7ae6d7ea033a9ec820e46536e67e4f5fe6217c8fc81"
+    },
+    "63(1)(a)": {
+      "start": 275,
+      "end": 318,
+      "sha256": "fdf283da0c5d69c2348f29af1e2f948b51a7afc39bfb4ef6d428f23eced9e5ee"
+    },
+    "63(1)(b)": {
+      "start": 319,
+      "end": 459,
+      "sha256": "eab4710350cf4733e6dec47bf1103dab94d86b7793fa1e3a1edd74e7f6015f9f"
+    },
+    "63(1)(b)(i)": {
+      "start": 388,
+      "end": 405,
+      "sha256": "26d3a798fa87995a3fe5ad840a193ba0dfa38188dfde074b6944a3534047eb6e"
+    },
+    "63(1)(b)(ii)": {
+      "start": 406,
+      "end": 459,
+      "sha256": "1dc26d1f9daa08ada89c3ab9e0198b540f4d0f5895a464881c10c307c013fd98"
+    },
+    "63(2)": {
+      "start": 460,
+      "end": 1107,
+      "sha256": "2a642d8c5de8069b48ba9e427a20b8d52674d0c3be3a9862810b8a6558e3cbe1"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s63_averaging_terms_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "modern_award_or_enterprise_agreement",
+        "specified_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "modern_award_or_enterprise_agreement"
+          },
+          {
+            "var": "specified_period"
+          }
+        ]
+      },
+      "review_note": "Subsection 1 concerns averaging terms in a modern award or enterprise agreement over a specified period. The average cap and subsection 2 exception are separate.",
+      "passage_ids": [
+        "63(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s63_excess_average_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "average_exceeds_threshold",
+        "excess_hours_reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "average_exceeds_threshold"
+          },
+          {
+            "var": "excess_hours_reasonable"
+          }
+        ]
+      },
+      "review_note": "Within the terms covered by subsection 1, subsection 2 allows an excess average if the excess hours are reasonable for subsection 62(1).",
+      "passage_ids": [
+        "63(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s63_full_time_hours",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 38,
+      "unit": "hours",
+      "review_note": "Full-time threshold is 38 hours per week on average. Other employees use the lesser of 38 and ordinary weekly hours.",
+      "passage_ids": [
+        "63(1)(a)",
+        "63(1)(b)",
+        "63(1)(b)(i)",
+        "63(1)(b)(ii)"
+      ]
+    }
+  ]
+}

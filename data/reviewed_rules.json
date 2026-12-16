@@ -57241,6 +57241,164 @@
       "value": 38,
       "unit": "hours",
       "review_note": "The full-time weekly threshold is 38 hours. For other employees the threshold is the lesser of 38 hours and ordinary weekly hours."
+    },
+    {
+      "id": "fair_work_s63_averaging_terms_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 1 concerns averaging terms in a modern award or enterprise agreement over a specified period. The average cap and subsection 2 exception are separate.",
+      "boolean_inputs": [
+        "modern_award_or_enterprise_agreement",
+        "specified_period"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "modern_award_or_enterprise_agreement"
+          },
+          {
+            "var": "specified_period"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "63",
+      "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+      "extractor_version": 5,
+      "excerpt_sha256": "893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 63 Modern awards and enterprise agreements may provide for averaging of hours of work / subsection (1)"
+    },
+    {
+      "id": "fair_work_s63_excess_average_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within the terms covered by subsection 1, subsection 2 allows an excess average if the excess hours are reasonable for subsection 62(1).",
+      "boolean_inputs": [
+        "average_exceeds_threshold",
+        "excess_hours_reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "average_exceeds_threshold"
+          },
+          {
+            "var": "excess_hours_reasonable"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "63",
+      "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+      "extractor_version": 5,
+      "excerpt_sha256": "893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 63 Modern awards and enterprise agreements may provide for averaging of hours of work / subsection (2)"
+    },
+    {
+      "id": "fair_work_s63_full_time_hours",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Full-time threshold is 38 hours per week on average. Other employees use the lesser of 38 and ordinary weekly hours.",
+      "unit": "hours",
+      "value": 38,
+      "source_key": "fair-work-act-2009",
+      "provision": "63",
+      "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+      "extractor_version": 5,
+      "excerpt_sha256": "893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 63 Modern awards and enterprise agreements may provide for averaging of hours of work / subsection (1)"
+    },
+    {
+      "id": "fair_work_s64_agreement_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The parties may agree in writing to average over a specified period of at most 26 weeks where the employee is award/agreement free. The average cap and excess exception remain separate.",
+      "boolean_inputs": [
+        "employer_and_employee_agree",
+        "employee_award_agreement_free",
+        "agreement_in_writing",
+        "specified_period",
+        "period_at_most_26_weeks"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_and_employee_agree"
+          },
+          {
+            "var": "employee_award_agreement_free"
+          },
+          {
+            "var": "agreement_in_writing"
+          },
+          {
+            "var": "specified_period"
+          },
+          {
+            "var": "period_at_most_26_weeks"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "64",
+      "provision_key": "v3:06b867bf993e9d180e33796048919264bd150eb3244917dbebecf337640a601c",
+      "extractor_version": 5,
+      "excerpt_sha256": "cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 64 Averaging of hours of work for award/agreement free employees / subsection (1)"
+    },
+    {
+      "id": "fair_work_s64_excess_average_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreed averaging arrangement may exceed the subsection 1 average threshold if the excess hours are reasonable for subsection 62(1). This does not waive the period or writing requirements.",
+      "boolean_inputs": [
+        "average_exceeds_threshold",
+        "excess_hours_reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "average_exceeds_threshold"
+          },
+          {
+            "var": "excess_hours_reasonable"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "64",
+      "provision_key": "v3:06b867bf993e9d180e33796048919264bd150eb3244917dbebecf337640a601c",
+      "extractor_version": 5,
+      "excerpt_sha256": "cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 64 Averaging of hours of work for award/agreement free employees / subsection (2)"
+    },
+    {
+      "id": "fair_work_s64_full_time_hours",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Full-time threshold is 38 hours per week on average. Other employees use the lesser of 38 and ordinary weekly hours.",
+      "unit": "hours",
+      "value": 38,
+      "source_key": "fair-work-act-2009",
+      "provision": "64",
+      "provision_key": "v3:06b867bf993e9d180e33796048919264bd150eb3244917dbebecf337640a601c",
+      "extractor_version": 5,
+      "excerpt_sha256": "cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 64 Averaging of hours of work for award/agreement free employees / subsection (1)"
+    },
+    {
+      "id": "fair_work_s64_maximum_period_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A specified averaging period under subsection 1 must not exceed 26 weeks.",
+      "unit": "weeks",
+      "value": 26,
+      "source_key": "fair-work-act-2009",
+      "provision": "64",
+      "provision_key": "v3:06b867bf993e9d180e33796048919264bd150eb3244917dbebecf337640a601c",
+      "extractor_version": 5,
+      "excerpt_sha256": "cccb8fea2f5482fd15b917ddcdc1adbe7352895b3dd622436792800de5efb7a0",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 64 Averaging of hours of work for award/agreement free employees / subsection (1)"
     }
   ]
 }

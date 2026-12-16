@@ -1,0 +1,99 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:10:32.889688+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "63",
+  "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 63 Modern awards and enterprise agreements may provide for averaging of hours of work",
+  "extractor_version": 5,
+  "provision_sha256": "893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f",
+  "focus": "1",
+  "focus_span": {
+    "start": 86,
+    "end": 460,
+    "sha256": "b2cbc8cbdadf441105ac3b62b6c096298a52f04a121431bd97da2d924e74ce13"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a modern award or enterprise agreement is within the scope to include averaging terms for a specified period.",
+  "usage": {
+    "elapsed_ms": 2140.62,
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 202,
+    "load_duration_ns": 137032424
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2140.62,
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 137032424
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "averaging_terms_allowed",
+    "meaning": "true means the modern award or enterprise agreement is within the scope to include averaging terms for a specified period",
+    "inputs": [
+      "modern_award_or_enterprise_agreement_exists",
+      "specified_period_defined",
+      "average_weekly_hours_not_exceeding_limit"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "modern_award_or_enterprise_agreement_exists",
+          "value": true
+        },
+        {
+          "input": "specified_period_defined",
+          "value": true
+        },
+        {
+          "input": "average_weekly_hours_not_exceeding_limit",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the distinction between full-time and part-time employees",
+      "does not model the calculation of ordinary hours of work",
+      "does not model the specific limits for full-time and part-time employees"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "modern_award_or_enterprise_agreement_exists"
+      },
+      {
+        "var": "specified_period_defined"
+      },
+      {
+        "var": "average_weekly_hours_not_exceeding_limit"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 86,
+    "end": 274,
+    "sha256": "82c2271cb910db4a84e7b93b57aba6f5d866788654517f97e171c237119e0d36"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

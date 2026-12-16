@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T07:10:36.036220+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "63",
+  "provision_key": "v3:4c95e05bf1a63f3cb6a4f630e3384632ff07106eed6d9f37a6e1365eb5799dce",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 3 — Maximum weekly hours / section 63 Modern awards and enterprise agreements may provide for averaging of hours of work",
+  "extractor_version": 5,
+  "provision_sha256": "893d695226d861ccc1e926aaa1edcffc0eb9333bb41975b82f477cce92ef2b9f",
+  "focus": "2",
+  "focus_span": {
+    "start": 460,
+    "end": 1107,
+    "sha256": "2a642d8c5de8069b48ba9e427a20b8d52674d0c3be3a9862810b8a6558e3cbe1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the excess-average-hours exception applies to terms under subsection 2, using externally assessed excess and reasonableness.",
+  "usage": {
+    "elapsed_ms": 2008.0,
+    "prompt_tokens": 424,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 131724309
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2008.0,
+        "prompt_tokens": 424,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 131724309
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "excess_average_hours_exception_applies",
+    "meaning": "true means the excess hours are reasonable for the purposes of subsection 62(1) under the Fair Work Act 2009",
+    "inputs": [
+      "excess_hours_assessed_externally",
+      "reasonableness_determined"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "excess_hours_assessed_externally",
+          "value": true
+        },
+        {
+          "input": "reasonableness_determined",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific criteria for reasonableness are not modeled",
+      "the external assessment process is not detailed",
+      "the connection to section 62 is not fully modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "excess_hours_assessed_externally"
+      },
+      {
+        "var": "reasonableness_determined"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 460,
+    "end": 686,
+    "sha256": "eda1a45c2b9e0b868033fee0defd08b483c9df88ab2fbfe9bb7a73c28186ec30"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

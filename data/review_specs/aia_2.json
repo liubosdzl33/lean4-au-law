@@ -1,0 +1,53 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "2",
+  "provision_key": "v3:91eabf1148abedcb4b7bed26b9c47c7ef84f65d539affa1002fc7bc27ab69e1c",
+  "provision_sha256": "14f305cba2c31cd879e8c33c3a8cd795f81710f4aa0292020d98f01cbd98d64d",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "2": {
+      "start": 0,
+      "end": 399,
+      "sha256": "14f305cba2c31cd879e8c33c3a8cd795f81710f4aa0292020d98f01cbd98d64d"
+    },
+    "2(1)": {
+      "start": 21,
+      "end": 260,
+      "sha256": "961d4750984061b80bfa1b79e0e57b6240995d6285a254fcb668783b39412bf0"
+    },
+    "2(2)": {
+      "start": 261,
+      "end": 399,
+      "sha256": "7d596555d1f5193d96cb88d08b2810ea460320478b5c5ddca472a1b2f400c539"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "isAct",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isAct"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "review_note": "The application rule is subject to contrary intention.",
+      "passage_ids": [
+        "2(2)"
+      ]
+    }
+  ]
+}

@@ -79618,6 +79618,120 @@
       "excerpt_sha256": "e579dba861d9c0cea78d0ee2b32dc41b106d4bbec65582357548efdca3937029",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3 — Definitions relating to the meanings of employee, employer etc. / section 15AB Individual may elect that section 15AA does not apply / subsection (4)"
+    },
+    {
+      "id": "aia_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The application rule is subject to contrary intention.",
+      "boolean_inputs": [
+        "isAct",
+        "contraryIntention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "isAct"
+          },
+          {
+            "not": {
+              "var": "contraryIntention"
+            }
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "2",
+      "provision_key": "v3:91eabf1148abedcb4b7bed26b9c47c7ef84f65d539affa1002fc7bc27ab69e1c",
+      "extractor_version": 5,
+      "excerpt_sha256": "14f305cba2c31cd879e8c33c3a8cd795f81710f4aa0292020d98f01cbd98d64d",
+      "reviewed_on": "2026-12-16",
+      "locator": "Part 1 — Preliminary / section 2 Application of Act / subsection (2)"
+    },
+    {
+      "id": "aia_time_extension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The office closure limb applies where the act is to be or may be done at that office or place. The extension is to the next open day.",
+      "boolean_inputs": [
+        "actRequiresOrAllows",
+        "lastDaySaturday",
+        "lastDaySunday",
+        "publicHolidayAtPlace",
+        "applicableOfficeClosedAllDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actRequiresOrAllows"
+          },
+          {
+            "or": [
+              {
+                "var": "lastDaySaturday"
+              },
+              {
+                "var": "lastDaySunday"
+              },
+              {
+                "var": "publicHolidayAtPlace"
+              },
+              {
+                "var": "applicableOfficeClosedAllDay"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "36",
+      "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78",
+      "reviewed_on": "2026-12-16",
+      "locator": "Part 8 — Distance, time and age / section 36 Calculating time / subsection (2)"
+    },
+    {
+      "id": "aia_time_holiday",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Current section 36 defines holiday by place and applicable whole-day closure.",
+      "boolean_inputs": [
+        "publicHolidayAtPlace",
+        "applicableOfficeClosedAllDay"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "publicHolidayAtPlace"
+          },
+          {
+            "var": "applicableOfficeClosedAllDay"
+          }
+        ]
+      },
+      "source_key": "acts-interpretation-act-1901",
+      "provision": "36",
+      "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+      "extractor_version": 5,
+      "excerpt_sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78",
+      "reviewed_on": "2026-12-16",
+      "locator": "Part 8 — Distance, time and age / section 36 Calculating time / subsection (3)"
+    },
+    {
+      "id": "fwa_interpretation_amendment_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Fair Work Act applies the Acts Interpretation Act as in force on 25 June 2009; later amendments do not apply.",
+      "boolean_inputs": [
+        "amendmentAfter25June2009"
+      ],
+      "formula": {
+        "var": "amendmentAfter25June2009"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "40A",
+      "provision_key": "v3:e0ad77c181a43282e826b1352d68dcc49f60f16a9d2e043bcfa0d8f34f3fadf8",
+      "extractor_version": 5,
+      "excerpt_sha256": "94c7eee6d95478f0658ad95bc3b1e4d9326d5119dc57fdce50f84c24adb6f19c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 4 — Miscellaneous / section 40A Application of the Acts Interpretation Act 1901 / subsection (2)"
     }
   ]
 }

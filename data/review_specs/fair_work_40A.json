@@ -1,0 +1,43 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "40A",
+  "provision_key": "v3:e0ad77c181a43282e826b1352d68dcc49f60f16a9d2e043bcfa0d8f34f3fadf8",
+  "provision_sha256": "94c7eee6d95478f0658ad95bc3b1e4d9326d5119dc57fdce50f84c24adb6f19c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "40A": {
+      "start": 0,
+      "end": 237,
+      "sha256": "94c7eee6d95478f0658ad95bc3b1e4d9326d5119dc57fdce50f84c24adb6f19c"
+    },
+    "40A(1)": {
+      "start": 52,
+      "end": 140,
+      "sha256": "c01af5a78d98e62e4a14aef12a4c1908bb5f244cb0daf67a5de27b940ad15cc5"
+    },
+    "40A(2)": {
+      "start": 141,
+      "end": 237,
+      "sha256": "a8becc12255f2864ff3491c2e217c767d900328a9e123491b5c42af91d456cd0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fwa_interpretation_amendment_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "amendmentAfter25June2009"
+      ],
+      "formula": {
+        "var": "amendmentAfter25June2009"
+      },
+      "review_note": "The Fair Work Act applies the Acts Interpretation Act as in force on 25 June 2009; later amendments do not apply.",
+      "passage_ids": [
+        "40A(2)"
+      ]
+    }
+  ]
+}

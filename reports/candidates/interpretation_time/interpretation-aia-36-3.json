@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:40:09.490750+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "36",
+  "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+  "locator": "Part 8 — Distance, time and age / section 36 Calculating time",
+  "extractor_version": 5,
+  "provision_sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78",
+  "focus": "3",
+  "focus_span": {
+    "start": 2222,
+    "end": 2541,
+    "sha256": "e9cf8febc18eeca7699b9bd229dd27e6375788da0ad06cde187aeaa85854a2ea"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What qualifies as a holiday for section 36?",
+  "usage": {
+    "elapsed_ms": 2288.41,
+    "prompt_sha256": "538bfa24340e66d96783cec01552b5d283e1f5d2375d0c98190be975e6909449",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 351,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 215,
+    "load_duration_ns": 138574784
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2288.41,
+        "prompt_sha256": "538bfa24340e66d96783cec01552b5d283e1f5d2375d0c98190be975e6909449",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 215,
+        "load_duration_ns": 138574784
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "holiday_for_section_36",
+    "meaning": "true means the day is a public holiday in the place where the thing is to be or may be done, or if the thing is to be or may be done at a particular office or other place, the day is when the place or office is closed for the whole day.",
+    "inputs": [
+      "public_holiday_in_place",
+      "place_closed_for_whole_day"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "public_holiday_in_place",
+          "value": true
+        },
+        {
+          "input": "place_closed_for_whole_day",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the definition of 'public holiday' or 'place or office is closed for the whole day' beyond the conditions stated",
+      "does not model the determination of the 'place in which the thing is to be or may be done'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "public_holiday_in_place"
+      },
+      {
+        "var": "place_closed_for_whole_day"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2243,
+    "end": 2302,
+    "sha256": "1060c6b0712cc62a501a8f71711765b23d77d958ec18aa2a16f42ea666858aa9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

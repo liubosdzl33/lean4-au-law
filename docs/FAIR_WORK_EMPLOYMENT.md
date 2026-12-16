@@ -24,7 +24,8 @@ hashes. The source is C2026C00355.
   The opt-out timing check uses a qualifying person notice and a 21-day
   interval, or the no-notice route after commencement of section 15AB.
   The individual must state the election and their consideration of earnings.
-  The one-notice limit is separate.
+  The one-notice limit is separate. The [historical interpretation rules](INTERPRETATION_TIME.md)
+  can extend the nominal deadline for weekends and local holidays.
 - Sections 15AC and 15AD govern suspension and restoration of section 15AA.
   Valid notice dates are supplied. Same-day ordering and commencement timing
   are supplied where day ordinals alone cannot resolve them. A qualifying

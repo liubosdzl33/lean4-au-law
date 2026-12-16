@@ -1,4 +1,5 @@
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceFairWorkAct2009
+import LeanAuLaw.Commonwealth.InterpretationTime
 
 /-!
 # Ordinary employment, casual employment and opt-out notices
@@ -42,13 +43,30 @@ def personMayGiveNotice (beforeCommencement written statesMayOptOut
 
 /-- `noticeDay` is present only for a qualifying notice under section 15AB(2) or (3).
 `afterPersonNotice` distinguishes ordering on the same day. -/
-def optOutValid (previousOptOut statesElection statesEarningsAtNotice : Bool)
+def optOutNominal (previousOptOut statesElection statesEarningsAtNotice : Bool)
     (noticeDay : Option Nat) (optDay : Nat) (afterPersonNotice afterSectionCommencement : Bool) : Bool :=
   let timing := match noticeDay with
     | some day => afterPersonNotice && day ≤ optDay && optDay ≤ day + 21
     | none => afterSectionCommencement
   fwa_opt_out_once previousOptOut && statesElection &&
     fwa_opt_out_earnings_statement statesEarningsAtNotice && timing
+
+/-- Section 40A incorporates the 2009 interpretation rules. `closed` uses
+historical weekends and local public or bank holidays. `extensionApplies`
+supplies the absence of a contrary intention. `none` means search exhaustion. -/
+def optOutWithCalendar (previousOptOut statesElection statesEarningsAtNotice : Bool)
+    (noticeDay : Option Nat) (optDay : Nat) (afterPersonNotice afterSectionCommencement : Bool)
+    (sameDayPermitted : Bool) (closed : Nat → Bool) (extensionApplies : Bool) (fuel : Nat) : Option Bool :=
+  if previousOptOut || !statesElection || !statesEarningsAtNotice then some false
+  else match noticeDay with
+    | none => some afterSectionCommencement
+    | some day =>
+      if !afterPersonNotice || optDay < day || (optDay == day && !sameDayPermitted) then some false
+      else if optDay ≤ day + 21 then some true
+      else if !extensionApplies then some false
+      else match InterpretationTime.adjustedLastDay closed (day + 21) fuel with
+        | none => none
+        | some deadline => some (optDay ≤ deadline)
 
 def revocationValid (previousOptOut afterOptOut writtenToPerson elects15AA previousRevocation : Bool) : Bool :=
   fwa_revocation_notice_requirements previousOptOut afterOptOut writtenToPerson elects15AA previousRevocation
@@ -98,13 +116,13 @@ theorem alternativeWorkMustCommence : casualStatusChange false false false true 
 theorem exceptionBarsInitialNecessaryConditions :
     initialCasualNecessary true true false true true true true false false = false := rfl
 
-theorem optOutAtDay21 (day : Nat) :
-    optOutValid false true true (some day) (day + 21) true false = true := by
-  simp [optOutValid, fwa_opt_out_once, fwa_opt_out_earnings_statement]
+theorem nominalOptOutAtDay21 (day : Nat) :
+    optOutNominal false true true (some day) (day + 21) true false = true := by
+  simp [optOutNominal, fwa_opt_out_once, fwa_opt_out_earnings_statement]
 
-theorem optOutAfterDay21 (day : Nat) :
-    optOutValid false true true (some day) (day + 22) true false = false := by
-  simp [optOutValid, fwa_opt_out_once, fwa_opt_out_earnings_statement]
+theorem nominalOptOutAfterDay21 (day : Nat) :
+    optOutNominal false true true (some day) (day + 22) true false = false := by
+  simp [optOutNominal, fwa_opt_out_once, fwa_opt_out_earnings_statement]
 
 theorem ordinaryScopeAndExclusionCannotOverlap (purpose ordinary division part : Bool) :
     (ordinaryMeaningScope purpose ordinary division part && fwa_ordinary_meaning_excluded division part) = false := by
@@ -143,7 +161,13 @@ theorem missingAssessmentHasNoFinding (a : Assessment) (finding : Option Bool)
   simp [ordinaryEmployeeFinding, h]
 
 example : personMayGiveNotice true true true true false false = false := rfl
-example : optOutValid true true true none 100 true true = false := rfl
+example : optOutNominal true true true none 100 true true = false := rfl
+example : optOutWithCalendar false true true (some 100) 123 true false
+    true (fun n => n == 121 || n == 122) true 2 = some true := rfl
+example : optOutWithCalendar false true true (some 100) 124 true false
+    true (fun n => n == 121 || n == 122) true 2 = some false := rfl
+example : optOutWithCalendar false true true (some 100) 124 true false
+    true (fun _ => true) true 2 = none := rfl
 example : section15AAActive 100 110 (some 105) (some 110) = true := rfl
 
 end LeanAuLaw.Commonwealth.EmploymentClassification

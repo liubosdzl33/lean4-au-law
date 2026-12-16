@@ -1,0 +1,65 @@
+{
+  "sources": [
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision": "2",
+      "provision_key": "v3:91eabf1148abedcb4b7bed26b9c47c7ef84f65d539affa1002fc7bc27ab69e1c",
+      "text_sha256": "14f305cba2c31cd879e8c33c3a8cd795f81710f4aa0292020d98f01cbd98d64d",
+      "locator": "Part 1 — Preliminary / section 2 Application of Act",
+      "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub"
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision": "36",
+      "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+      "text_sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78",
+      "locator": "Part 8 — Distance, time and age / section 36 Calculating time",
+      "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub"
+    },
+    {
+      "manifest": "data/manifest_historical_interpretation.json",
+      "source_key": "acts-interpretation-act-1901-2008",
+      "version_id": "C2008C00640",
+      "source_sha256": "d8b9a480bd962fe142204a372966774fdb5f1b7d52b0aab0b51ac484c716496d",
+      "provision": "2",
+      "provision_key": "v3:8b525191be6dd7770a4968620315e68849d51f16465ce5ea928c9b7250b096f4",
+      "text_sha256": "252f12dc33afcd0b64eecd600736771fb4259ef62c4efff822c83c751164a9d5",
+      "locator": "Part I — Preliminary / section 2 Application of Act",
+      "url": "https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub"
+    },
+    {
+      "manifest": "data/manifest_historical_interpretation.json",
+      "source_key": "acts-interpretation-act-1901-2008",
+      "version_id": "C2008C00640",
+      "source_sha256": "d8b9a480bd962fe142204a372966774fdb5f1b7d52b0aab0b51ac484c716496d",
+      "provision": "36",
+      "provision_key": "v3:2091401d048743293d02cd04bc428056bdcd345d69dd3911f587d6b12a1cea19",
+      "text_sha256": "a334c218c995442b7830a13fa7c9e297b153c155e2eea73179cdcaf735ea049a",
+      "locator": "Part VIII — Distance and time / section 36 Reckoning of time",
+      "url": "https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub"
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision": "40A",
+      "provision_key": "v3:e0ad77c181a43282e826b1352d68dcc49f60f16a9d2e043bcfa0d8f34f3fadf8",
+      "text_sha256": "94c7eee6d95478f0658ad95bc3b1e4d9326d5119dc57fdce50f84c24adb6f19c",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 4 — Miscellaneous / section 40A Application of the Acts Interpretation Act 1901",
+      "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub"
+    }
+  ],
+  "lean_module_sha256": {
+    "LeanAuLaw/Commonwealth/InterpretationTime.lean": "3becc01c59f6edf27cb98540628d5e2c6e7916ed84a8cb57b047be3c026568e5",
+    "LeanAuLaw/Commonwealth/EmploymentClassification.lean": "7a6dd819e5c829a7c565416b79de1c2a596c35088974a6c7bf7c310ffd1c49f2",
+    "LeanAuLaw/Commonwealth/InterpretationApplication.lean": "e008e01857004d1cd6b97a12ac952b56b239290f1e758ddc531285f8e064dc0a"
+  },
+  "limits": "Source and module identities are checked. Legal interpretation and local holiday findings remain supplied."
+}

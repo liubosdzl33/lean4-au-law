@@ -1,0 +1,95 @@
+{
+  "source_key": "acts-interpretation-act-1901",
+  "version_id": "C2026C00117",
+  "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+  "provision": "36",
+  "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+  "provision_sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "36": {
+      "start": 0,
+      "end": 2541,
+      "sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78"
+    },
+    "36(1)": {
+      "start": 20,
+      "end": 1856,
+      "sha256": "da4d9057309e7a859dfee980864b775154a3fabb99852447b82a87224b3cf7b8"
+    },
+    "36(2)": {
+      "start": 1857,
+      "end": 2221,
+      "sha256": "ed8c0b9e0524cd289e99261d579827b389a9d3daf57f3926deed7afdb969444e"
+    },
+    "36(3)": {
+      "start": 2222,
+      "end": 2541,
+      "sha256": "e9cf8febc18eeca7699b9bd229dd27e6375788da0ad06cde187aeaa85854a2ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "aia_time_extension",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "actRequiresOrAllows",
+        "lastDaySaturday",
+        "lastDaySunday",
+        "publicHolidayAtPlace",
+        "applicableOfficeClosedAllDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actRequiresOrAllows"
+          },
+          {
+            "or": [
+              {
+                "var": "lastDaySaturday"
+              },
+              {
+                "var": "lastDaySunday"
+              },
+              {
+                "var": "publicHolidayAtPlace"
+              },
+              {
+                "var": "applicableOfficeClosedAllDay"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The office closure limb applies where the act is to be or may be done at that office or place. The extension is to the next open day.",
+      "passage_ids": [
+        "36(2)"
+      ]
+    },
+    {
+      "id": "aia_time_holiday",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "publicHolidayAtPlace",
+        "applicableOfficeClosedAllDay"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "publicHolidayAtPlace"
+          },
+          {
+            "var": "applicableOfficeClosedAllDay"
+          }
+        ]
+      },
+      "review_note": "Current section 36 defines holiday by place and applicable whole-day closure.",
+      "passage_ids": [
+        "36(3)"
+      ]
+    }
+  ]
+}

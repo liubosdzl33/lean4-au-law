@@ -6461,6 +6461,21 @@ theorem fwa_notice_prohibited_for_earnings_depends_on_considersEarningsExceedAtN
 theorem fwa_notice_prohibited_for_earnings_rejecting_assignment :
     fwa_notice_prohibited_for_earnings true = false := rfl
 
+/- Reviewed on 2026-12-16. The Fair Work Act applies the Acts Interpretation Act as in force on 25 June 2009; later amendments do not apply.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 4 — Miscellaneous / section 40A Application of the Acts Interpretation Act 1901 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 94c7eee6d95478f0658ad95bc3b1e4d9326d5119dc57fdce50f84c24adb6f19c. -/
+def fwa_interpretation_amendment_excluded (amendmentAfter25June2009 : Bool) : Bool :=
+  amendmentAfter25June2009
+theorem fwa_interpretation_amendment_excluded_satisfying_assignment :
+    fwa_interpretation_amendment_excluded true = true := rfl
+theorem fwa_interpretation_amendment_excluded_depends_on_amendmentAfter25June2009 :
+    (fwa_interpretation_amendment_excluded false = false) ∧
+      fwa_interpretation_amendment_excluded true = true := by constructor <;> rfl
+theorem fwa_interpretation_amendment_excluded_rejecting_assignment :
+    fwa_interpretation_amendment_excluded false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -10264,5 +10279,17 @@ theorem fwa_notice_prohibited_for_earnings_input_assignments_are_distinct : (boo
 theorem fwa_notice_prohibited_for_earnings_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fwa_notice_prohibited_for_earnings_truth_table_true_count : booleanTrueCount fwa_notice_prohibited_for_earnings_truth_table = 1 := by decide
 theorem fwa_notice_prohibited_for_earnings_truth_table_false_count : booleanFalseCount fwa_notice_prohibited_for_earnings_truth_table = 1 := by decide
+
+def fwa_interpretation_amendment_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [amendmentAfter25June2009] =>
+        fwa_interpretation_amendment_excluded amendmentAfter25June2009
+    | _ => false)
+theorem fwa_interpretation_amendment_excluded_truth_table_row_count : fwa_interpretation_amendment_excluded_truth_table.length = 2 := by simp [fwa_interpretation_amendment_excluded_truth_table, booleanAssignments_length]
+theorem fwa_interpretation_amendment_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fwa_interpretation_amendment_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fwa_interpretation_amendment_excluded_truth_table_true_count : booleanTrueCount fwa_interpretation_amendment_excluded_truth_table = 1 := by decide
+theorem fwa_interpretation_amendment_excluded_truth_table_false_count : booleanFalseCount fwa_interpretation_amendment_excluded_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

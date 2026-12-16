@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "interpretation-aia-2-2",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:91eabf1148abedcb4b7bed26b9c47c7ef84f65d539affa1002fc7bc27ab69e1c",
+      "focus": "2",
+      "task": "When does the Act apply despite a contrary intention?"
+    },
+    {
+      "name": "interpretation-aia-36-2",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+      "focus": "2",
+      "task": "When may a thing be done on the next open day?"
+    },
+    {
+      "name": "interpretation-aia-36-3",
+      "source_key": "acts-interpretation-act-1901",
+      "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+      "focus": "3",
+      "task": "What qualifies as a holiday for section 36?"
+    },
+    {
+      "name": "interpretation-fair-work-40a-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:e0ad77c181a43282e826b1352d68dcc49f60f16a9d2e043bcfa0d8f34f3fadf8",
+      "focus": "2",
+      "task": "Which amendments to the Acts Interpretation Act are excluded?"
+    }
+  ]
+}

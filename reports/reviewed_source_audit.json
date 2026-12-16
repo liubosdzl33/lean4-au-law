@@ -1,18 +1,18 @@
 {
-  "created_at_utc": "2026-12-16T11:31:54.805599+00:00",
-  "ledger_sha256": "dabb38286eec0285f5e7219cd2e0032115c95da99d241dda0e9881976861c3f3",
+  "created_at_utc": "2026-12-16T11:40:53.008342+00:00",
+  "ledger_sha256": "59dd02a0d1e77e653c46a9ce73a39da180b8f2fccce8437e1ec381e811141779",
   "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
   "checked_in_lean_sha256": "95c500b0d8dca1ad26182c4ebecc49ee5e38100a5adda94e9e807fa8a1847ba2",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
-    "Reviewed/SourceActsInterpretationAct1901.lean": "90a899d7968600e606fc0637cce6f3eb2ac61e52f8674ccb52d0ffce3fb6865c",
+    "Reviewed/SourceActsInterpretationAct1901.lean": "628b7884b221c959e22b9c5d92e455fd30d5ba43938467de1e34eb8851b121f5",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
     "Reviewed/SourceCompetitionConsumerAct2010.lean": "36a6d73e3971872b72350ced6a7c2ed052cbac5e30b56a09d51b48239bf246c5",
     "Reviewed/SourceCorporationsAct2001.lean": "234dbb29fe98431736dbaa1a0a3eab875e27868024884ac5d460b7aba93b4c58",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "4139e7b90ac8b5b9832f371767ee62c542180cd38d55df7bf40cc5cbb0e90b87",
     "Reviewed/SourceEvidenceAct1995.lean": "40b43194c2867375e506091e33dcb7120da3085dcae0caf2bcab158fa8d4019a",
-    "Reviewed/SourceFairWorkAct2009.lean": "2eb08d148fa5f03ff5395457d05e99bf8fe40ef9f6f98f000e657dac03504f73",
+    "Reviewed/SourceFairWorkAct2009.lean": "d0e46b04135ba658ec8e358db093cdb3457c907d7eb2e1428d3ddf6417ab2eee",
     "Reviewed/SourceFamilyLawAct1975.lean": "48b8e52f25f5918fd1c7aaaf81a19dcad3953ffb6133854d651ba9b0e5dd90e7",
     "Reviewed/SourceGovernorGeneralAct1974.lean": "532a609082ffd24f821e401acb85ded3a17694e0b6de40a2ff6f868cccbcfcd5",
     "Reviewed/SourceIncomeTaxAssessmentAct1997.lean": "1b6e73ecdae14f7d80b954c52d79f961c4d43a543342be3973cdd9d71afdacd9",
@@ -23,8 +23,8 @@
     "Reviewed/SourceSocialSecurityAct1991.lean": "6326eb80a22dcd6646cf9582f893d22fe59a966eeb8657f12bcfd1d734ebe5f9",
     "ReviewedRules.lean": "95c500b0d8dca1ad26182c4ebecc49ee5e38100a5adda94e9e807fa8a1847ba2"
   },
-  "rule_count": 2033,
-  "title_section_pairs": 514,
+  "rule_count": 2037,
+  "title_section_pairs": 517,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -109,6 +109,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 36.239,
+  "elapsed_seconds": 36.302,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

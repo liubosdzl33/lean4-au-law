@@ -1,0 +1,20 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation",
+  "checked_at": "2026-12-16",
+  "purpose": "Historical interpretation rules incorporated by Fair Work Act 2009 section 40A.",
+  "sources": [
+    {
+      "key": "acts-interpretation-act-1901-2008",
+      "title": "Acts Interpretation Act 1901",
+      "series_id": "C1901A00002",
+      "version_id": "C2008C00640",
+      "version_date": "2008-12-04",
+      "status": "historical",
+      "status_as_at": "2009-06-25",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub",
+      "sha256": "d8b9a480bd962fe142204a372966774fdb5f1b7d52b0aab0b51ac484c716496d"
+    }
+  ]
+}

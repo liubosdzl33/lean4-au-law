@@ -11,6 +11,9 @@ Selected ACL definitions and their source-bound coverage are documented in
 Fair Work classification and opt-out modeling is documented in
 [`docs/FAIR_WORK_EMPLOYMENT.md`](docs/FAIR_WORK_EMPLOYMENT.md).
 
+Version-specific deadline handling is documented in
+[`docs/INTERPRETATION_TIME.md`](docs/INTERPRETATION_TIME.md).
+
 ## Evidence standard
 
 - Pin each official source by title, compilation/version, in-force status, date, format, URL, SHA-256, and applicable

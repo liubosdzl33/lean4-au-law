@@ -1,6 +1,6 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the employment-classification review
+**Prepared:** 16 December 2026, after the interpretation-time review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
@@ -13,6 +13,21 @@ A cessation event preserves the status of prior acts and omissions. Calendar
 and parliamentary counts are supplied findings. The
 [WA draft comparisons](wa_interpretation_comparisons.json) identify four
 counterexamples across eleven cases; two drafts failed validation.
+
+## Version-specific deadlines
+
+Fair Work section 40A fixes the Acts Interpretation Act version at
+25 June 2009. The [time model](../docs/INTERPRETATION_TIME.md) uses the
+historical section 36 calendar extension for the opt-out route. A nominal
+21-day cutoff alone can reject an otherwise timely notice when the last day
+is a weekend or local holiday. The model supplies holiday and contrary-intention
+findings and reports search exhaustion as unknown.
+
+The [local comparisons](interpretation_time_bindings.json) found two of four
+assignments differ for the current holiday definition. The other three
+comparisons agree on their stated domains. The historical and current holiday
+rules also differ on a bank-only holiday. These are version and model
+boundaries, not a statutory contradiction.
 
 ## Fair Work employment classification
 
@@ -46,10 +61,10 @@ and 6/12 differences under their stated bindings.
 
 ## Current check
 
-The ledger contains 2,033 source-bound records across 514 title-section
-pairs. The generator checks 1,895 Boolean tables over 115,492 assignments.
-Lean checks 1,894 tables over 82,724 rows. The build and axiom audit passed
-for 20,445 public theorem declarations. The 32,768-row Migration Act
+The ledger contains 2,037 source-bound records across 517 title-section
+pairs. The generator checks 1,899 Boolean tables over 115,534 assignments.
+Lean checks 1,898 tables over 82,766 rows. The build and axiom audit passed
+for 20,488 public theorem declarations. The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.
 
 The ACL interpretation model connects future representations to section 18

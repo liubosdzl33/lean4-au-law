@@ -4960,6 +4960,27 @@
               "sha256": "2462ce047fc525ef61305f4595eaffb44f3e9367da8b6005df0f4a97ee8a32c3"
             }
           }
+        },
+        "40A": {
+          "provision_key": "v3:e0ad77c181a43282e826b1352d68dcc49f60f16a9d2e043bcfa0d8f34f3fadf8",
+          "text_sha256": "94c7eee6d95478f0658ad95bc3b1e4d9326d5119dc57fdce50f84c24adb6f19c",
+          "passages": {
+            "40A": {
+              "start": 0,
+              "end": 237,
+              "sha256": "94c7eee6d95478f0658ad95bc3b1e4d9326d5119dc57fdce50f84c24adb6f19c"
+            },
+            "40A(1)": {
+              "start": 52,
+              "end": 140,
+              "sha256": "c01af5a78d98e62e4a14aef12a4c1908bb5f244cb0daf67a5de27b940ad15cc5"
+            },
+            "40A(2)": {
+              "start": 141,
+              "end": 237,
+              "sha256": "a8becc12255f2864ff3491c2e217c767d900328a9e123491b5c42af91d456cd0"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -6087,6 +6108,9 @@
         ],
         "fwa_notice_prohibited_for_earnings": [
           "15AB(4)"
+        ],
+        "fwa_interpretation_amendment_excluded": [
+          "40A(2)"
         ]
       }
     },
@@ -9909,6 +9933,53 @@
               "sha256": "769fd461fedc54790b1b159c9d5c1912cd4bf3c98428f4df5a17058281a4e686"
             }
           }
+        },
+        "2": {
+          "provision_key": "v3:91eabf1148abedcb4b7bed26b9c47c7ef84f65d539affa1002fc7bc27ab69e1c",
+          "text_sha256": "14f305cba2c31cd879e8c33c3a8cd795f81710f4aa0292020d98f01cbd98d64d",
+          "passages": {
+            "2": {
+              "start": 0,
+              "end": 399,
+              "sha256": "14f305cba2c31cd879e8c33c3a8cd795f81710f4aa0292020d98f01cbd98d64d"
+            },
+            "2(1)": {
+              "start": 21,
+              "end": 260,
+              "sha256": "961d4750984061b80bfa1b79e0e57b6240995d6285a254fcb668783b39412bf0"
+            },
+            "2(2)": {
+              "start": 261,
+              "end": 399,
+              "sha256": "7d596555d1f5193d96cb88d08b2810ea460320478b5c5ddca472a1b2f400c539"
+            }
+          }
+        },
+        "36": {
+          "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+          "text_sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78",
+          "passages": {
+            "36": {
+              "start": 0,
+              "end": 2541,
+              "sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78"
+            },
+            "36(1)": {
+              "start": 20,
+              "end": 1856,
+              "sha256": "da4d9057309e7a859dfee980864b775154a3fabb99852447b82a87224b3cf7b8"
+            },
+            "36(2)": {
+              "start": 1857,
+              "end": 2221,
+              "sha256": "ed8c0b9e0524cd289e99261d579827b389a9d3daf57f3926deed7afdb969444e"
+            },
+            "36(3)": {
+              "start": 2222,
+              "end": 2541,
+              "sha256": "e9cf8febc18eeca7699b9bd229dd27e6375788da0ad06cde187aeaa85854a2ea"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -9923,6 +9994,15 @@
         ],
         "aia_s2g_multiple_month_end": [
           "2G(2)"
+        ],
+        "aia_application": [
+          "2(2)"
+        ],
+        "aia_time_extension": [
+          "36(2)"
+        ],
+        "aia_time_holiday": [
+          "36(3)"
         ]
       }
     }

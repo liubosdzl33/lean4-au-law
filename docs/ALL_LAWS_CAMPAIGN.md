@@ -1,10 +1,13 @@
 # Australia-wide legislation campaign
 
+
+The [interpretation-time increment](INTERPRETATION_TIME.md) adds four rules
+and distinguishes historical Fair Work deadlines from current rules.
 Fair Work sections 15A and 15AA–15AD add 20 rules across five sections.
 See [employment classification](FAIR_WORK_EMPLOYMENT.md).
 
 The latest section 2 increment links 46 of 131 indexed ACL terms to 48 rules and adds one typed model.
-The ledger now has 2,033 records across 514 title-section pairs. See
+The ledger now has 2,037 records across 517 title-section pairs. See
 [the definition review](ACL_DEFINITIONS.md). National coverage remains incomplete.
 
 ## Consumer interpretation — 16 December 2026

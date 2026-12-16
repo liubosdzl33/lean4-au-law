@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T11:40:04.160526+00:00",
+  "source": {
+    "key": "acts-interpretation-act-1901",
+    "title": "Acts Interpretation Act 1901",
+    "version_id": "C2026C00117",
+    "url": "https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub",
+    "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+  },
+  "provision": "36",
+  "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+  "locator": "Part 8 — Distance, time and age / section 36 Calculating time",
+  "extractor_version": 5,
+  "provision_sha256": "dcd3e1bb55d7243a28c9384dc221b0fe22d31dfb5b34b54e7d0b28259cd2fa78",
+  "focus": "2",
+  "focus_span": {
+    "start": 1857,
+    "end": 2222,
+    "sha256": "29a942d6e71fef3381c0c0c10a5a4ef353118ff1164abab4a8ea8771c1eb8d60"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a thing be done on the next open day?",
+  "usage": {
+    "elapsed_ms": 1675.93,
+    "prompt_sha256": "108b9f93eded8790afa90cc82ef8546c2d2dac03bb99e1a397a2249d6e1db4e0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 370,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 150528515
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1675.93,
+        "prompt_sha256": "108b9f93eded8790afa90cc82ef8546c2d2dac03bb99e1a397a2249d6e1db4e0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 370,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 150528515
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_be_done_on_next_open_day",
+    "meaning": "true means the thing may be done on the next day that is not a Saturday, a Sunday or a holiday",
+    "inputs": [
+      "act_requires_or_allows_thing",
+      "last_day_is_saturday_sunday_or_holiday"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "act_requires_or_allows_thing",
+          "value": true
+        },
+        {
+          "input": "last_day_is_saturday_sunday_or_holiday",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the next day must not be a Saturday, a Sunday or a holiday",
+      "the calculation of the next open day is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "act_requires_or_allows_thing"
+      },
+      {
+        "var": "last_day_is_saturday_sunday_or_holiday"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1994,
+    "end": 2083,
+    "sha256": "a8b3d175949dacffba48252a2ac6cde6d9d83a8ac1837096b32da6430a6b992c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

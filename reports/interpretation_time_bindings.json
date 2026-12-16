@@ -1,0 +1,100 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/interpretation_time/interpretation-aia-2-2.json",
+      "candidate_sha256": "532bc8ac10cdd5d335d6acfa18d07fbc6f93840581cce37efa6ad20730bce218",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:91eabf1148abedcb4b7bed26b9c47c7ef84f65d539affa1002fc7bc27ab69e1c",
+      "reviewed_rule": "aia_application",
+      "reviewed_formula_sha256": "c51ebae000951d463793341ee076aae8862e9ec5ee942d68d137914b0211313a",
+      "assumptions": "The target is an Act. The draft formula follows the default rule, but its meaning statement incorrectly says despite a contrary intention.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/interpretation_time/interpretation-aia-36-2.json",
+      "candidate_sha256": "986141f5cb76a6a2111efacf02610039093624eb03fc9d19e02073900ecf6e28",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+      "reviewed_rule": "aia_time_extension",
+      "reviewed_formula_sha256": "9e39b4ae6c8c6983c3a62796bfef5f5816f4ba5361b34f02246173c4374427d3",
+      "assumptions": "Office closure is for the whole day at a place where the act may be done. The comparison concerns extension availability only.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/interpretation_time/interpretation-aia-36-3.json",
+      "candidate_sha256": "faa721e669c2b0443977eaf47fec425c3dbd25b2df422ca657ecf962964e9b64",
+      "source_key": "acts-interpretation-act-1901",
+      "version_id": "C2026C00117",
+      "source_sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d",
+      "provision_key": "v3:d0f1ada3ab9e9a1f02ca81678151218cd9f5acfa17d696a1191d1694c8d75606",
+      "reviewed_rule": "aia_time_holiday",
+      "reviewed_formula_sha256": "b29fde1aeba1ed0074e9b53d64a26fa62421dc3dd085f09a15a16028501fcb17",
+      "assumptions": "The office is applicable to the place of performance. Either limb can establish a holiday.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "publicHoliday": false,
+            "officeClosed": true
+          },
+          "candidate_inputs": {
+            "public_holiday_in_place": false,
+            "place_closed_for_whole_day": true
+          },
+          "reviewed_inputs": {
+            "publicHolidayAtPlace": false,
+            "applicableOfficeClosedAllDay": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "publicHoliday": true,
+            "officeClosed": false
+          },
+          "candidate_inputs": {
+            "public_holiday_in_place": true,
+            "place_closed_for_whole_day": false
+          },
+          "reviewed_inputs": {
+            "publicHolidayAtPlace": true,
+            "applicableOfficeClosedAllDay": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/interpretation_time/interpretation-fair-work-40a-2.json",
+      "candidate_sha256": "8c1714ba55598878195206437de72d530e3c982927698b6cbbcb5947844fe965",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:e0ad77c181a43282e826b1352d68dcc49f60f16a9d2e043bcfa0d8f34f3fadf8",
+      "reviewed_rule": "fwa_interpretation_amendment_excluded",
+      "reviewed_formula_sha256": "e21e94d88b8a010015ca1e1ea0b414dc4bf72da0b541d846a2f2280f3cb49008",
+      "assumptions": "The amendment concerns the Acts Interpretation Act and application to the Fair Work Act.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "343e08b8a7fd28a6c246761df4a01c4122b9fa3d728473c6f6ac550718f5c92e"
+}

@@ -1,0 +1,116 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/interpretation_time/interpretation-aia-2-2.json",
+      "reviewed_rule": "aia_application",
+      "variables": [
+        "contrary"
+      ],
+      "candidate_bindings": {
+        "contrary_intention": {
+          "var": "contrary"
+        }
+      },
+      "reviewed_bindings": {
+        "isAct": true,
+        "contraryIntention": {
+          "var": "contrary"
+        }
+      },
+      "assumptions": "The target is an Act. The draft formula follows the default rule, but its meaning statement incorrectly says despite a contrary intention."
+    },
+    {
+      "candidate": "reports/candidates/interpretation_time/interpretation-aia-36-2.json",
+      "reviewed_rule": "aia_time_extension",
+      "variables": [
+        "allowed",
+        "sat",
+        "sun",
+        "publicHoliday",
+        "officeClosed"
+      ],
+      "candidate_bindings": {
+        "act_requires_or_allows_thing": {
+          "var": "allowed"
+        },
+        "last_day_is_saturday_sunday_or_holiday": {
+          "or": [
+            {
+              "var": "sat"
+            },
+            {
+              "var": "sun"
+            },
+            {
+              "var": "publicHoliday"
+            },
+            {
+              "var": "officeClosed"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "actRequiresOrAllows": {
+          "var": "allowed"
+        },
+        "lastDaySaturday": {
+          "var": "sat"
+        },
+        "lastDaySunday": {
+          "var": "sun"
+        },
+        "publicHolidayAtPlace": {
+          "var": "publicHoliday"
+        },
+        "applicableOfficeClosedAllDay": {
+          "var": "officeClosed"
+        }
+      },
+      "assumptions": "Office closure is for the whole day at a place where the act may be done. The comparison concerns extension availability only."
+    },
+    {
+      "candidate": "reports/candidates/interpretation_time/interpretation-aia-36-3.json",
+      "reviewed_rule": "aia_time_holiday",
+      "variables": [
+        "publicHoliday",
+        "officeClosed"
+      ],
+      "candidate_bindings": {
+        "public_holiday_in_place": {
+          "var": "publicHoliday"
+        },
+        "place_closed_for_whole_day": {
+          "var": "officeClosed"
+        }
+      },
+      "reviewed_bindings": {
+        "publicHolidayAtPlace": {
+          "var": "publicHoliday"
+        },
+        "applicableOfficeClosedAllDay": {
+          "var": "officeClosed"
+        }
+      },
+      "assumptions": "The office is applicable to the place of performance. Either limb can establish a holiday."
+    },
+    {
+      "candidate": "reports/candidates/interpretation_time/interpretation-fair-work-40a-2.json",
+      "reviewed_rule": "fwa_interpretation_amendment_excluded",
+      "variables": [
+        "after"
+      ],
+      "candidate_bindings": {
+        "amendment_date_after_that_day": {
+          "var": "after"
+        }
+      },
+      "reviewed_bindings": {
+        "amendmentAfter25June2009": {
+          "var": "after"
+        }
+      },
+      "assumptions": "The amendment concerns the Acts Interpretation Act and application to the Fair Work Act."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "92",
+  "provision_key": "v3:2172663ec3cdf3807d8018dd675985bc7288f8094a75aa45a03f40208b998840",
+  "provision_sha256": "29d7e9234a9d5a3063547a033bae14e611ef8d3da338dbf629c4c4ca005fbffd",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "92": {
+      "start": 0,
+      "end": 358,
+      "sha256": "29d7e9234a9d5a3063547a033bae14e611ef8d3da338dbf629c4c4ca005fbffd"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s92_cashout_only_permitted",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "award_or_agreement_terms_93",
+        "free_employee_agreement_94"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "award_or_agreement_terms_93"
+          },
+          {
+            "var": "free_employee_agreement_94"
+          }
+        ]
+      },
+      "review_note": "Annual leave may only be cashed out under permitted instrument terms or an agreement under 94(1).",
+      "passage_ids": [
+        "92"
+      ]
+    }
+  ]
+}

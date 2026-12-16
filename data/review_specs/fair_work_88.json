@@ -1,0 +1,66 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "88",
+  "provision_key": "v3:b8279d105517cff72b2e0d0827ade4b59f7c2779518b83e5faaf3d25832a60e2",
+  "provision_sha256": "b17b39e1afc8c416994857531c0378918eb4d4c95bc8a35d32b410856cc30119",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "88": {
+      "start": 0,
+      "end": 238,
+      "sha256": "b17b39e1afc8c416994857531c0378918eb4d4c95bc8a35d32b410856cc30119"
+    },
+    "88(1)": {
+      "start": 28,
+      "end": 127,
+      "sha256": "134ab3ede998f0990bc8a282b96a6ca111a13d8016e22e12e377055f0a441b72"
+    },
+    "88(2)": {
+      "start": 128,
+      "end": 238,
+      "sha256": "cd4bb718d220d29a287bf2d7a4fb1ac727fa7c05d30f7e29049f760c27889858"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s88_agreed_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employee_employer_agree"
+      ],
+      "formula": {
+        "var": "employee_employer_agree"
+      },
+      "review_note": "Paid annual leave may be taken for an agreed period.",
+      "passage_ids": [
+        "88(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s88_unreasonable_refusal_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employer_refuses",
+        "unreasonable_refusal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_refuses"
+          },
+          {
+            "var": "unreasonable_refusal"
+          }
+        ]
+      },
+      "review_note": "An employer must not unreasonably refuse a request to take paid annual leave.",
+      "passage_ids": [
+        "88(2)"
+      ]
+    }
+  ]
+}

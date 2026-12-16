@@ -1,0 +1,92 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:03:56.934267+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "90",
+  "provision_key": "v3:2ec81a817d73a702828985480bb14ff12f7f1fd10aff70ab16f0c736fa43e572",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 90 Payment for annual leave",
+  "extractor_version": 5,
+  "provision_sha256": "df7d72c0bfea0101695257d4a5cddf4edc871ebf0f96c0a71bd3fa69b77ef533",
+  "focus": "2",
+  "focus_span": {
+    "start": 246,
+    "end": 486,
+    "sha256": "5940514afb03eb5f988653cb6ce65968e83a6c9386c6cfcb445fe6c1169fa6a9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether a termination payment is due.",
+  "usage": {
+    "elapsed_ms": 1993.22,
+    "prompt_tokens": 300,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 193,
+    "load_duration_ns": 128477462
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1993.22,
+        "prompt_tokens": 300,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 193,
+        "load_duration_ns": 128477462
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "termination_payment_due",
+    "meaning": "true means the employer must pay the employee the amount that would have been payable had the employee taken the untaken paid annual leave.",
+    "inputs": [
+      "employment_ended",
+      "untaken_paid_annual_leave_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employment_ended",
+          "value": true
+        },
+        {
+          "input": "untaken_paid_annual_leave_exists",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the calculation of the amount to be paid",
+      "does not model the conditions under which the untaken paid annual leave arises",
+      "does not model the timing of when the employment ended",
+      "does not model the employee's entitlement to annual leave"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "employment_ended"
+      },
+      {
+        "var": "untaken_paid_annual_leave_exists"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 246,
+    "end": 486,
+    "sha256": "5940514afb03eb5f988653cb6ce65968e83a6c9386c6cfcb445fe6c1169fa6a9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

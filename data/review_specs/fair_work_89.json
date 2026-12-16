@@ -1,0 +1,76 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "89",
+  "provision_key": "v3:ce6f4b33b6cf1c3008c62dac27af50f9ed9062d1a6f94eb32db4f8162278d9a7",
+  "provision_sha256": "996804ceeb8e10a9803256b2a7281f85efe84d2854cd3458c23b8962ff3fa444",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "89": {
+      "start": 0,
+      "end": 718,
+      "sha256": "996804ceeb8e10a9803256b2a7281f85efe84d2854cd3458c23b8962ff3fa444"
+    },
+    "89(1)": {
+      "start": 82,
+      "end": 362,
+      "sha256": "b8ff0279a4c8bcb7a98cf0b934f940cf3db5332a2a472c5af28c51ddc36bf5c8"
+    },
+    "89(2)": {
+      "start": 363,
+      "end": 718,
+      "sha256": "dac8a570d9eab75d3609031e5c3c9dfa18385340c8c87d2e0edc8caae79469f5"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s89_public_holiday_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "public_holiday_at_work_base"
+      ],
+      "formula": {
+        "var": "public_holiday_at_work_base"
+      },
+      "review_note": "A public holiday day or part-day in the place where the employee is based for work is not annual leave.",
+      "passage_ids": [
+        "89(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s89_other_leave_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "other_part_leave",
+        "community_service_absence",
+        "unpaid_parental"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "other_part_leave"
+              },
+              {
+                "not": {
+                  "var": "unpaid_parental"
+                }
+              }
+            ]
+          },
+          {
+            "var": "community_service_absence"
+          }
+        ]
+      },
+      "review_note": "Other Part leave except unpaid parental leave, and Division 8 absence, are not annual leave.",
+      "passage_ids": [
+        "89(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "90",
+  "provision_key": "v3:2ec81a817d73a702828985480bb14ff12f7f1fd10aff70ab16f0c736fa43e572",
+  "provision_sha256": "df7d72c0bfea0101695257d4a5cddf4edc871ebf0f96c0a71bd3fa69b77ef533",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "90": {
+      "start": 0,
+      "end": 486,
+      "sha256": "df7d72c0bfea0101695257d4a5cddf4edc871ebf0f96c0a71bd3fa69b77ef533"
+    },
+    "90(1)": {
+      "start": 28,
+      "end": 245,
+      "sha256": "1f4320a0b55b1ddfb9e99e78472171e7c679155b6e5b56b96a9a697a77ef1610"
+    },
+    "90(2)": {
+      "start": 246,
+      "end": 486,
+      "sha256": "5940514afb03eb5f988653cb6ce65968e83a6c9386c6cfcb445fe6c1169fa6a9"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s90_pay_taken",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "leave_in_accordance"
+      ],
+      "formula": {
+        "var": "leave_in_accordance"
+      },
+      "review_note": "Annual leave taken in accordance with the Division is paid at base rate for ordinary hours in the period.",
+      "passage_ids": [
+        "90(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s90_termination_payment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employment_ends",
+        "untaken_annual_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employment_ends"
+          },
+          {
+            "var": "untaken_annual_leave"
+          }
+        ]
+      },
+      "review_note": "At termination, pay the amount that would have been payable had the untaken leave been taken, subject to section 91.",
+      "passage_ids": [
+        "90(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "method": "Source-bound comparisons with explicit interpretations of candidate inputs.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/annual/fair-work-87-1.json",
+      "candidate_sha256": "c3e6d1c94c809dda0b6c46cd6bd312cc252d7e211c74199d99c7e46c72330c2a",
+      "reviewed_rules": {
+        "fair_work_s87_award_shift": "e3694076e9b0dd739cc20dc3218d35855b1ab3be2f7c56d046514d3a8eff6346",
+        "fair_work_s87_agreement_shift": "72b2f06013cc89589c981fe8604a08b43dc320c8909b4cc296e7eed69868852d",
+        "fair_work_s87_free_shift": "485ace3903c84e9bfff87947c99e8f9d6c79dea6ec0df16acaca220c9c6e57dd"
+      },
+      "reference_formula": {
+        "or": [
+          {
+            "var": "fair_work_s87_award_shift"
+          },
+          {
+            "var": "fair_work_s87_agreement_shift"
+          },
+          {
+            "var": "fair_work_s87_free_shift"
+          }
+        ]
+      },
+      "reference_variables": [
+        "fair_work_s87_award_shift",
+        "fair_work_s87_agreement_shift",
+        "fair_work_s87_free_shift"
+      ],
+      "findings": "The draft requires both instruments and does not require an applicable instrument to define the employee as a shiftworker.",
+      "assumptions": "The free-shift input means qualification under subsection 3, including subsection 4.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "modern_award_applies": true,
+            "enterprise_agreement_applies": false,
+            "qualifies_for_shiftworker_entitlement": false
+          },
+          "reviewed_inputs": {
+            "modern_award_applies": true,
+            "award_defines_as_shiftworker": true,
+            "enterprise_agreement_applies": false,
+            "agreement_defines_as_shiftworker": true,
+            "award_agreement_free": false,
+            "prescribed_excluded": false,
+            "continuously_rostered_24_7": false,
+            "regularly_rostered": false,
+            "regularly_sundays_and_public_holidays": false,
+            "prescribed_included": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "modern_award_applies": false,
+            "enterprise_agreement_applies": true,
+            "qualifies_for_shiftworker_entitlement": false
+          },
+          "reviewed_inputs": {
+            "modern_award_applies": false,
+            "award_defines_as_shiftworker": true,
+            "enterprise_agreement_applies": true,
+            "agreement_defines_as_shiftworker": true,
+            "award_agreement_free": false,
+            "prescribed_excluded": false,
+            "continuously_rostered_24_7": false,
+            "regularly_rostered": false,
+            "regularly_sundays_and_public_holidays": false,
+            "prescribed_included": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "modern_award_applies": false,
+            "enterprise_agreement_applies": false,
+            "qualifies_for_shiftworker_entitlement": false
+          },
+          "reviewed_inputs": {
+            "modern_award_applies": false,
+            "award_defines_as_shiftworker": true,
+            "enterprise_agreement_applies": false,
+            "agreement_defines_as_shiftworker": true,
+            "award_agreement_free": false,
+            "prescribed_excluded": false,
+            "continuously_rostered_24_7": false,
+            "regularly_rostered": false,
+            "regularly_sundays_and_public_holidays": false,
+            "prescribed_included": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "modern_award_applies": true,
+            "enterprise_agreement_applies": true,
+            "qualifies_for_shiftworker_entitlement": false
+          },
+          "reviewed_inputs": {
+            "modern_award_applies": true,
+            "award_defines_as_shiftworker": true,
+            "enterprise_agreement_applies": true,
+            "agreement_defines_as_shiftworker": true,
+            "award_agreement_free": false,
+            "prescribed_excluded": false,
+            "continuously_rostered_24_7": false,
+            "regularly_rostered": false,
+            "regularly_sundays_and_public_holidays": false,
+            "prescribed_included": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/annual/fair-work-87-3.json",
+      "candidate_sha256": "8fb71b420f6ce3ec636c4af222ed7098b1ce237d3531546f46ffe03ca9962c7d",
+      "reviewed_rules": {
+        "fair_work_s87_free_shift": "485ace3903c84e9bfff87947c99e8f9d6c79dea6ec0df16acaca220c9c6e57dd"
+      },
+      "reference_formula": {
+        "var": "fair_work_s87_free_shift"
+      },
+      "reference_variables": [
+        "fair_work_s87_free_shift"
+      ],
+      "findings": "The draft omits award/agreement-free status and the prescribed exclusion under subsection 4.",
+      "assumptions": "The prescribed class input denotes inclusion under subsection 3(b).",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "shifts_rostered_24_7": true,
+            "regularly_rostered": true,
+            "regularly_works_sundays_holidays": true,
+            "prescribed_shiftworker_class": false
+          },
+          "reviewed_inputs": {
+            "award_agreement_free": true,
+            "continuously_rostered_24_7": true,
+            "regularly_rostered": true,
+            "regularly_sundays_and_public_holidays": true,
+            "prescribed_included": false,
+            "prescribed_excluded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "shifts_rostered_24_7": true,
+            "regularly_rostered": true,
+            "regularly_works_sundays_holidays": true,
+            "prescribed_shiftworker_class": false
+          },
+          "reviewed_inputs": {
+            "award_agreement_free": false,
+            "continuously_rostered_24_7": true,
+            "regularly_rostered": true,
+            "regularly_sundays_and_public_holidays": true,
+            "prescribed_included": false,
+            "prescribed_excluded": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "shifts_rostered_24_7": true,
+            "regularly_rostered": true,
+            "regularly_works_sundays_holidays": true,
+            "prescribed_shiftworker_class": false
+          },
+          "reviewed_inputs": {
+            "award_agreement_free": true,
+            "continuously_rostered_24_7": true,
+            "regularly_rostered": true,
+            "regularly_sundays_and_public_holidays": true,
+            "prescribed_included": false,
+            "prescribed_excluded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/annual/fair-work-88-2.json",
+      "candidate_sha256": "812d83e6b4c516b4920de5b0c1ef622a548b61561949eb677146f141efb06b42",
+      "reviewed_rules": {
+        "fair_work_s88_unreasonable_refusal_prohibited": "7eea333f981dfd6c2233d4a36f31059edbd033f50186d512025859750c6d63c5"
+      },
+      "reference_formula": {
+        "var": "fair_work_s88_unreasonable_refusal_prohibited"
+      },
+      "reference_variables": [
+        "fair_work_s88_unreasonable_refusal_prohibited"
+      ],
+      "findings": "The draft uses exclusive alternatives for unreasonable refusal and an evidence requirement. Evidence is not a condition of this prohibition.",
+      "assumptions": "An employer has refused an annual-leave request. The draft unreasonable_refusal is the reasonableness finding.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "unreasonable_refusal": true,
+            "evidence_required": true
+          },
+          "reviewed_inputs": {
+            "employer_refuses": true,
+            "unreasonable_refusal": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "unreasonable_refusal": false,
+            "evidence_required": true
+          },
+          "reviewed_inputs": {
+            "employer_refuses": true,
+            "unreasonable_refusal": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "unreasonable_refusal": true,
+            "evidence_required": false
+          },
+          "reviewed_inputs": {
+            "employer_refuses": true,
+            "unreasonable_refusal": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "unreasonable_refusal": false,
+            "evidence_required": false
+          },
+          "reviewed_inputs": {
+            "employer_refuses": true,
+            "unreasonable_refusal": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/annual/fair-work-89-2.json",
+      "candidate_sha256": "7e41aeb5f23b212aab30425483ecf75db9c7d17f573b3a7edebca2f2e02bd223",
+      "reviewed_rules": {
+        "fair_work_s89_other_leave_excluded": "208ceca209081714bed2f6d143faa6f433e1936b2615f12a9f60f87883942c38"
+      },
+      "reference_formula": {
+        "var": "fair_work_s89_other_leave_excluded"
+      },
+      "reference_variables": [
+        "fair_work_s89_other_leave_excluded"
+      ],
+      "findings": "The draft requires both another leave period and an absence, and omits the unpaid-parental exception.",
+      "assumptions": "The absence input is a Division 8 absence; the other leave input is leave under this Part.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "other_leave_period": true,
+            "absence_period": false
+          },
+          "reviewed_inputs": {
+            "other_part_leave": true,
+            "community_service_absence": false,
+            "unpaid_parental": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "other_leave_period": false,
+            "absence_period": true
+          },
+          "reviewed_inputs": {
+            "other_part_leave": false,
+            "community_service_absence": true,
+            "unpaid_parental": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "other_leave_period": true,
+            "absence_period": false
+          },
+          "reviewed_inputs": {
+            "other_part_leave": true,
+            "community_service_absence": false,
+            "unpaid_parental": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "other_leave_period": false,
+            "absence_period": false
+          },
+          "reviewed_inputs": {
+            "other_part_leave": false,
+            "community_service_absence": false,
+            "unpaid_parental": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/annual/fair-work-90-2.json",
+      "candidate_sha256": "1d30596e9b87a7af111eba917d36cc570ce285e1762c28c18b153c933ce4e2a1",
+      "reviewed_rules": {
+        "fair_work_s90_termination_payment": "b23886b2e6ecd77338142cd5f734634308f88175c305967c843bbca095ccf5cf"
+      },
+      "reference_formula": {
+        "and": [
+          {
+            "var": "fair_work_s90_termination_payment"
+          },
+          {
+            "not": {
+              "var": "service_counts_with_second"
+            }
+          }
+        ]
+      },
+      "reference_variables": [
+        "fair_work_s90_termination_payment",
+        "service_counts_with_second"
+      ],
+      "findings": "The draft omits the section 91(2) exclusion where service counts with the second employer.",
+      "assumptions": "The transfer is one to which section 91(2) applies if service_counts_with_second is true.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "employment_ended": true,
+            "untaken_paid_annual_leave_exists": true
+          },
+          "reviewed_inputs": {
+            "employment_ends": true,
+            "untaken_annual_leave": true,
+            "service_counts_with_second": false
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        },
+        {
+          "candidate_inputs": {
+            "employment_ended": true,
+            "untaken_paid_annual_leave_exists": true
+          },
+          "reviewed_inputs": {
+            "employment_ends": true,
+            "untaken_annual_leave": true,
+            "service_counts_with_second": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/annual/fair-work-91-2.json",
+      "candidate_sha256": "e311bdfd45e6082dea78d851adaf887ad24e969f076b63e78bc54af052ef80a2",
+      "reviewed_rules": {
+        "fair_work_s91_termination_exclusion": "2e8606374254bb37834d30cbc6da9f2ef014567926591e1af2c5431f6975a993"
+      },
+      "reference_formula": {
+        "var": "fair_work_s91_termination_exclusion"
+      },
+      "reference_variables": [
+        "fair_work_s91_termination_exclusion"
+      ],
+      "findings": "The draft matches when subsection 22(5) applies for this Division.",
+      "assumptions": "The candidate input is read as application for this Division, not merely general application.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "subsection_22_5_applies": false
+          },
+          "reviewed_inputs": {
+            "section_22_5_applies_for_division": false
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "subsection_22_5_applies": true
+          },
+          "reviewed_inputs": {
+            "section_22_5_applies_for_division": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/annual/fair-work-93-2-balance.json",
+      "candidate_sha256": "48927dfcb6969a708b461c500d71d3ae126a944068e8b6195df626ce0a4fb0db",
+      "reviewed_rules": {
+        "fair_work_s93_cashout_terms": "2fce7145f22e98fd77299362b4347d3afcce55a292f4f3b62917ba06085ba351"
+      },
+      "reference_formula": {
+        "not": {
+          "var": "fair_work_s93_cashout_terms"
+        }
+      },
+      "reference_variables": [
+        "fair_work_s93_cashout_terms"
+      ],
+      "findings": "The draft isolates a below-floor result. It does not establish compliance with all cashout terms.",
+      "assumptions": "Cashing out is proposed. Separate writing and full payment are required and included in the terms.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "cashing_out": true,
+            "remaining_accrued_entitlement_less_than_4_weeks": false
+          },
+          "reviewed_inputs": {
+            "remaining_at_least_four_weeks": true,
+            "separate_written_agreement": true,
+            "at_least_full_amount": true
+          },
+          "candidate_result": false,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "cashing_out": true,
+            "remaining_accrued_entitlement_less_than_4_weeks": true
+          },
+          "reviewed_inputs": {
+            "remaining_at_least_four_weeks": false,
+            "separate_written_agreement": true,
+            "at_least_full_amount": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/annual/fair-work-94-2.json",
+      "candidate_sha256": "c0ba4dd5e1a63de1c642baffbc646b2cf1bdadef1bf5134c6c80b242d4cc048c",
+      "reviewed_rules": {
+        "fair_work_s94_cashout_conditions": "382f21fd18f49e6867277c2add3d5ffd46b0cd6d895d4223d640140662c57767"
+      },
+      "reference_formula": {
+        "var": "fair_work_s94_cashout_conditions"
+      },
+      "reference_variables": [
+        "fair_work_s94_cashout_conditions"
+      ],
+      "findings": "The draft does not compare the remaining entitlement with four weeks.",
+      "assumptions": "The candidate entitlement_remaining means some balance remains, which need not reach four weeks.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "agreement_made": true,
+            "entitlement_remaining": true
+          },
+          "reviewed_inputs": {
+            "remaining_at_least_four_weeks": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "agreement_made": true,
+            "entitlement_remaining": true
+          },
+          "reviewed_inputs": {
+            "remaining_at_least_four_weeks": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    },
+    {
+      "candidate": "reports/candidates/annual/fair-work-94-5.json",
+      "candidate_sha256": "91401a1ab61ed7fc7b87677fdb8b9f7955839f8c514377a6eeec41c548ed56f7",
+      "reviewed_rules": {
+        "fair_work_s94_require_leave": "6e20ed0f03ab50f23d80f6b779c510bf077d83e04c6b52edc788c861a3f64b7b"
+      },
+      "reference_formula": {
+        "var": "fair_work_s94_require_leave"
+      },
+      "reference_variables": [
+        "fair_work_s94_require_leave"
+      ],
+      "findings": "The draft matches only if award/agreement-free status is assumed.",
+      "assumptions": "The reasonableness input is the statutory finding.",
+      "cases": [
+        {
+          "candidate_inputs": {
+            "reasonableness_of_requirement": true
+          },
+          "reviewed_inputs": {
+            "award_agreement_free": false,
+            "reasonable_requirement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "candidate_inputs": {
+            "reasonableness_of_requirement": true
+          },
+          "reviewed_inputs": {
+            "award_agreement_free": true,
+            "reasonable_requirement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": true
+        }
+      ]
+    }
+  ]
+}

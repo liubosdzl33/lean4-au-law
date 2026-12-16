@@ -1,0 +1,33 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "86",
+  "provision_key": "v3:969bead98797a9a870b0af716e7e249c59709a7995dfc8f47a8eecabc11dde56",
+  "provision_sha256": "d8cc9ca31eb4a1ec4402d9cca848124543e842b5f89b9c0840988989971cbb65",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "86": {
+      "start": 0,
+      "end": 125,
+      "sha256": "d8cc9ca31eb4a1ec4402d9cca848124543e842b5f89b9c0840988989971cbb65"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s86_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noncasual"
+      ],
+      "formula": {
+        "var": "noncasual"
+      },
+      "review_note": "The annual-leave Division applies to employees other than casual employees.",
+      "passage_ids": [
+        "86"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-93-2-balance",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+      "focus": "2",
+      "task": "Assess only the minimum remaining balance condition in paragraph (a)."
+    }
+  ]
+}

@@ -62656,6 +62656,696 @@
       "excerpt_sha256": "42cb73c6cd09585f3855b20556daed625e04134ef5c70c542d64d064fe8dcb07",
       "reviewed_on": "2026-12-16",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 5 — Parental leave and related entitlements / Subdivision C — Other entitlements / section 85 Unpaid pre ‑ adoption leave / subsection (7)"
+    },
+    {
+      "id": "fair_work_s86_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The annual-leave Division applies to employees other than casual employees.",
+      "boolean_inputs": [
+        "noncasual"
+      ],
+      "formula": {
+        "var": "noncasual"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "86",
+      "provision_key": "v3:969bead98797a9a870b0af716e7e249c59709a7995dfc8f47a8eecabc11dde56",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8cc9ca31eb4a1ec4402d9cca848124543e842b5f89b9c0840988989971cbb65",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 86 Division applies to employees other than casual employees"
+    },
+    {
+      "id": "fair_work_s87_ordinary_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Four weeks of paid annual leave accrue per year of service for a non-casual employee.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "87",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s87_shift_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Five weeks apply to an employee qualifying for the shiftworker entitlement.",
+      "unit": "weeks",
+      "value": 5,
+      "source_key": "fair-work-act-2009",
+      "provision": "87",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s87_award_shift",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An applicable modern award must define or describe the employee as a shiftworker for the NES.",
+      "boolean_inputs": [
+        "modern_award_applies",
+        "award_defines_as_shiftworker"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "modern_award_applies"
+          },
+          {
+            "var": "award_defines_as_shiftworker"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "87",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s87_agreement_shift",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An applicable enterprise agreement must define or describe the employee as a shiftworker for the NES.",
+      "boolean_inputs": [
+        "enterprise_agreement_applies",
+        "agreement_defines_as_shiftworker"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enterprise_agreement_applies"
+          },
+          {
+            "var": "agreement_defines_as_shiftworker"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "87",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s87_free_shift",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For award/agreement free employees, the roster test or prescribed inclusion qualifies unless a prescribed exclusion applies under subsection 4.",
+      "boolean_inputs": [
+        "award_agreement_free",
+        "continuously_rostered_24_7",
+        "regularly_rostered",
+        "regularly_sundays_and_public_holidays",
+        "prescribed_included",
+        "prescribed_excluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "not": {
+              "var": "prescribed_excluded"
+            }
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "continuously_rostered_24_7"
+                  },
+                  {
+                    "var": "regularly_rostered"
+                  },
+                  {
+                    "var": "regularly_sundays_and_public_holidays"
+                  }
+                ]
+              },
+              {
+                "var": "prescribed_included"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "87",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s87_accrual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Annual leave accrues progressively according to ordinary hours during non-casual service and accumulates year to year.",
+      "boolean_inputs": [
+        "noncasual_service",
+        "ordinary_hours_of_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual_service"
+          },
+          {
+            "var": "ordinary_hours_of_work"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "87",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s87_prescribed_class_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These are non-exhaustive examples of ways regulations may describe a class.",
+      "boolean_inputs": [
+        "industry_or_part",
+        "kind_of_work",
+        "type_of_employment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "industry_or_part"
+          },
+          {
+            "var": "kind_of_work"
+          },
+          {
+            "var": "type_of_employment"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "87",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "extractor_version": 5,
+      "excerpt_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (5)"
+    },
+    {
+      "id": "fair_work_s88_agreed_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paid annual leave may be taken for an agreed period.",
+      "boolean_inputs": [
+        "employee_employer_agree"
+      ],
+      "formula": {
+        "var": "employee_employer_agree"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "88",
+      "provision_key": "v3:b8279d105517cff72b2e0d0827ade4b59f7c2779518b83e5faaf3d25832a60e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "b17b39e1afc8c416994857531c0378918eb4d4c95bc8a35d32b410856cc30119",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 88 Taking paid annual leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s88_unreasonable_refusal_prohibited",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employer must not unreasonably refuse a request to take paid annual leave.",
+      "boolean_inputs": [
+        "employer_refuses",
+        "unreasonable_refusal"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer_refuses"
+          },
+          {
+            "var": "unreasonable_refusal"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "88",
+      "provision_key": "v3:b8279d105517cff72b2e0d0827ade4b59f7c2779518b83e5faaf3d25832a60e2",
+      "extractor_version": 5,
+      "excerpt_sha256": "b17b39e1afc8c416994857531c0378918eb4d4c95bc8a35d32b410856cc30119",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 88 Taking paid annual leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s89_public_holiday_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public holiday day or part-day in the place where the employee is based for work is not annual leave.",
+      "boolean_inputs": [
+        "public_holiday_at_work_base"
+      ],
+      "formula": {
+        "var": "public_holiday_at_work_base"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "89",
+      "provision_key": "v3:ce6f4b33b6cf1c3008c62dac27af50f9ed9062d1a6f94eb32db4f8162278d9a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "996804ceeb8e10a9803256b2a7281f85efe84d2854cd3458c23b8962ff3fa444",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 89 Employee not taken to be on paid annual leave at certain times / subsection (1)"
+    },
+    {
+      "id": "fair_work_s89_other_leave_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other Part leave except unpaid parental leave, and Division 8 absence, are not annual leave.",
+      "boolean_inputs": [
+        "other_part_leave",
+        "community_service_absence",
+        "unpaid_parental"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "other_part_leave"
+              },
+              {
+                "not": {
+                  "var": "unpaid_parental"
+                }
+              }
+            ]
+          },
+          {
+            "var": "community_service_absence"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "89",
+      "provision_key": "v3:ce6f4b33b6cf1c3008c62dac27af50f9ed9062d1a6f94eb32db4f8162278d9a7",
+      "extractor_version": 5,
+      "excerpt_sha256": "996804ceeb8e10a9803256b2a7281f85efe84d2854cd3458c23b8962ff3fa444",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 89 Employee not taken to be on paid annual leave at certain times / subsection (2)"
+    },
+    {
+      "id": "fair_work_s90_pay_taken",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Annual leave taken in accordance with the Division is paid at base rate for ordinary hours in the period.",
+      "boolean_inputs": [
+        "leave_in_accordance"
+      ],
+      "formula": {
+        "var": "leave_in_accordance"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "90",
+      "provision_key": "v3:2ec81a817d73a702828985480bb14ff12f7f1fd10aff70ab16f0c736fa43e572",
+      "extractor_version": 5,
+      "excerpt_sha256": "df7d72c0bfea0101695257d4a5cddf4edc871ebf0f96c0a71bd3fa69b77ef533",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 90 Payment for annual leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s90_termination_payment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At termination, pay the amount that would have been payable had the untaken leave been taken, subject to section 91.",
+      "boolean_inputs": [
+        "employment_ends",
+        "untaken_annual_leave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employment_ends"
+          },
+          {
+            "var": "untaken_annual_leave"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "90",
+      "provision_key": "v3:2ec81a817d73a702828985480bb14ff12f7f1fd10aff70ab16f0c736fa43e572",
+      "extractor_version": 5,
+      "excerpt_sha256": "df7d72c0bfea0101695257d4a5cddf4edc871ebf0f96c0a71bd3fa69b77ef533",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 90 Payment for annual leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s91_nonrecognition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For this Division, 22(5) does not apply to a non-associated transfer if the second employer elects not to recognise service.",
+      "boolean_inputs": [
+        "transfer",
+        "nonassociated_entities",
+        "second_decides_not_recognise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "nonassociated_entities"
+          },
+          {
+            "var": "second_decides_not_recognise"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "91",
+      "provision_key": "v3:8ebc79e6c9e0c3614dd1da9d47aca998f3cf133e77f00e147001efe6bd43e35e",
+      "extractor_version": 5,
+      "excerpt_sha256": "bb52d835b2eb5f9a8593e2e576375dddc73b6265edca499c14cae3cbc02e204b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 91 Transfer of employment situations that affect entitlement to payment for period of untaken paid annual leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s91_termination_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If service counts under 22(5) for this Division, the employee is not entitled to payment under 90(2).",
+      "boolean_inputs": [
+        "section_22_5_applies_for_division"
+      ],
+      "formula": {
+        "var": "section_22_5_applies_for_division"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "91",
+      "provision_key": "v3:8ebc79e6c9e0c3614dd1da9d47aca998f3cf133e77f00e147001efe6bd43e35e",
+      "extractor_version": 5,
+      "excerpt_sha256": "bb52d835b2eb5f9a8593e2e576375dddc73b6265edca499c14cae3cbc02e204b",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 91 Transfer of employment situations that affect entitlement to payment for period of untaken paid annual leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s92_cashout_only_permitted",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Annual leave may only be cashed out under permitted instrument terms or an agreement under 94(1).",
+      "boolean_inputs": [
+        "award_or_agreement_terms_93",
+        "free_employee_agreement_94"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "award_or_agreement_terms_93"
+          },
+          {
+            "var": "free_employee_agreement_94"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "92",
+      "provision_key": "v3:2172663ec3cdf3807d8018dd675985bc7288f8094a75aa45a03f40208b998840",
+      "extractor_version": 5,
+      "excerpt_sha256": "29d7e9234a9d5a3063547a033bae14e611ef8d3da338dbf629c4c4ca005fbffd",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 92 Paid annual leave must not be cashed out except in accordance with permitted cashing out terms"
+    },
+    {
+      "id": "fair_work_s93_instrument_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A modern award or enterprise agreement may include cashing-out terms.",
+      "boolean_inputs": [
+        "modern_award_or_enterprise_agreement"
+      ],
+      "formula": {
+        "var": "modern_award_or_enterprise_agreement"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "93",
+      "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (1)"
+    },
+    {
+      "id": "fair_work_s93_minimum_balance_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Terms must retain at least four weeks of accrued paid annual leave after cashing out.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "93",
+      "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s93_cashout_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Cashing-out terms must require the retained balance, a separate written agreement and at least the full amount payable on taking leave.",
+      "boolean_inputs": [
+        "remaining_at_least_four_weeks",
+        "separate_written_agreement",
+        "at_least_full_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remaining_at_least_four_weeks"
+          },
+          {
+            "var": "separate_written_agreement"
+          },
+          {
+            "var": "at_least_full_amount"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "93",
+      "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (2)"
+    },
+    {
+      "id": "fair_work_s93_require_leave_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Terms requiring or permitting a requirement to take leave must be reasonable.",
+      "boolean_inputs": [
+        "particular_circumstances",
+        "reasonable_requirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particular_circumstances"
+          },
+          {
+            "var": "reasonable_requirement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "93",
+      "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (3)"
+    },
+    {
+      "id": "fair_work_s93_taking_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A modern award or enterprise agreement may otherwise deal with taking annual leave.",
+      "boolean_inputs": [
+        "modern_award_or_enterprise_agreement"
+      ],
+      "formula": {
+        "var": "modern_award_or_enterprise_agreement"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "93",
+      "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (4)"
+    },
+    {
+      "id": "fair_work_s94_agreement_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employer and award/agreement free employee may agree to cash out a particular accrued amount.",
+      "boolean_inputs": [
+        "employer",
+        "award_agreement_free",
+        "particular_accrued_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "var": "particular_accrued_amount"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "94",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (1)"
+    },
+    {
+      "id": "fair_work_s94_minimum_balance_weeks",
+      "kind": "reviewed_natural_constant",
+      "review_note": "At least four weeks must remain after the agreed cashing out.",
+      "unit": "weeks",
+      "value": 4,
+      "source_key": "fair-work-act-2009",
+      "provision": "94",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (2)"
+    },
+    {
+      "id": "fair_work_s94_cashout_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An agreement must not reduce the remaining accrued entitlement below four weeks.",
+      "boolean_inputs": [
+        "remaining_at_least_four_weeks"
+      ],
+      "formula": {
+        "var": "remaining_at_least_four_weeks"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "94",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (2)"
+    },
+    {
+      "id": "fair_work_s94_separate_written",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each agreement must be separate and in writing.",
+      "boolean_inputs": [
+        "separate",
+        "written"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "separate"
+          },
+          {
+            "var": "written"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "94",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (3)"
+    },
+    {
+      "id": "fair_work_s94_pay_floor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The employer must pay at least the amount payable had the leave been taken.",
+      "boolean_inputs": [
+        "at_least_full_amount"
+      ],
+      "formula": {
+        "var": "at_least_full_amount"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "94",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (4)"
+    },
+    {
+      "id": "fair_work_s94_require_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An employer may require an award/agreement free employee to take leave only if the requirement is reasonable.",
+      "boolean_inputs": [
+        "award_agreement_free",
+        "reasonable_requirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "var": "reasonable_requirement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "94",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (5)"
+    },
+    {
+      "id": "fair_work_s94_taking_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The parties may agree when and how annual leave is taken for an award/agreement free employee.",
+      "boolean_inputs": [
+        "employer",
+        "award_agreement_free",
+        "agreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "var": "agreement"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "94",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
+      "reviewed_on": "2026-12-16",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (6)"
     }
   ]
 }

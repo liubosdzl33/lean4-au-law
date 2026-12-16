@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:03:53.792015+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "89",
+  "provision_key": "v3:ce6f4b33b6cf1c3008c62dac27af50f9ed9062d1a6f94eb32db4f8162278d9a7",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 89 Employee not taken to be on paid annual leave at certain times",
+  "extractor_version": 5,
+  "provision_sha256": "996804ceeb8e10a9803256b2a7281f85efe84d2854cd3458c23b8962ff3fa444",
+  "focus": "2",
+  "focus_span": {
+    "start": 363,
+    "end": 718,
+    "sha256": "dac8a570d9eab75d3609031e5c3c9dfa18385340c8c87d2e0edc8caae79469f5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether overlapping leave is excluded from annual leave.",
+  "usage": {
+    "elapsed_ms": 1742.38,
+    "prompt_tokens": 332,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 163,
+    "load_duration_ns": 128626701
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1742.38,
+        "prompt_tokens": 332,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 128626701
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "overlapping_leave_excluded_from_annual_leave",
+    "meaning": "true means the period of other leave or absence is not counted as paid annual leave",
+    "inputs": [
+      "other_leave_period",
+      "absence_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "other_leave_period",
+          "value": true
+        },
+        {
+          "input": "absence_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the type of other leave or absence",
+      "does not model the duration of the overlapping period",
+      "does not model the specific provisions of Division 8"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "other_leave_period"
+      },
+      {
+        "var": "absence_period"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 363,
+    "end": 718,
+    "sha256": "dac8a570d9eab75d3609031e5c3c9dfa18385340c8c87d2e0edc8caae79469f5"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

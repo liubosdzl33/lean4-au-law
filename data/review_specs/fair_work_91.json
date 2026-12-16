@@ -1,0 +1,70 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "91",
+  "provision_key": "v3:8ebc79e6c9e0c3614dd1da9d47aca998f3cf133e77f00e147001efe6bd43e35e",
+  "provision_sha256": "bb52d835b2eb5f9a8593e2e576375dddc73b6265edca499c14cae3cbc02e204b",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "91": {
+      "start": 0,
+      "end": 1054,
+      "sha256": "bb52d835b2eb5f9a8593e2e576375dddc73b6265edca499c14cae3cbc02e204b"
+    },
+    "91(1)": {
+      "start": 230,
+      "end": 652,
+      "sha256": "ed2cdc5b18eb4803556e4152c048ad8635793a9fe1175300e6defe1f45511a75"
+    },
+    "91(2)": {
+      "start": 653,
+      "end": 1054,
+      "sha256": "f9e95c3b8fc20be81371153c15dbcdaf85ba07d6ccf8ce085383cb906e1b2c60"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s91_nonrecognition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "transfer",
+        "nonassociated_entities",
+        "second_decides_not_recognise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transfer"
+          },
+          {
+            "var": "nonassociated_entities"
+          },
+          {
+            "var": "second_decides_not_recognise"
+          }
+        ]
+      },
+      "review_note": "For this Division, 22(5) does not apply to a non-associated transfer if the second employer elects not to recognise service.",
+      "passage_ids": [
+        "91(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s91_termination_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "section_22_5_applies_for_division"
+      ],
+      "formula": {
+        "var": "section_22_5_applies_for_division"
+      },
+      "review_note": "If service counts under 22(5) for this Division, the employee is not entitled to payment under 90(2).",
+      "passage_ids": [
+        "91(2)"
+      ]
+    }
+  ]
+}

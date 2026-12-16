@@ -1,0 +1,189 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "94",
+  "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+  "provision_sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "94": {
+      "start": 0,
+      "end": 1771,
+      "sha256": "4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55"
+    },
+    "94(1)": {
+      "start": 120,
+      "end": 275,
+      "sha256": "b6be06856800690370a7de8717f7f29eee115e093b730af60cc877e7312b50fd"
+    },
+    "94(2)": {
+      "start": 276,
+      "end": 507,
+      "sha256": "55714b098b7f40b33ed979b0b06dad628a6fe13e6f11f56ba60be9742d8b9d1b"
+    },
+    "94(3)": {
+      "start": 508,
+      "end": 620,
+      "sha256": "006e4bb96ea731e258b7224c4debb9d8b96188fa7ffbb8e8487bbad415ff4ae7"
+    },
+    "94(4)": {
+      "start": 621,
+      "end": 832,
+      "sha256": "61b40c1507b239b40d5143fa7d1c1067d82918ee57134bd5a36e1e087c43b449"
+    },
+    "94(5)": {
+      "start": 833,
+      "end": 1281,
+      "sha256": "58b85fe125752271b82e954cbf1a09aaee5773ded7c11586fac7a5ab88ea4048"
+    },
+    "94(6)": {
+      "start": 1282,
+      "end": 1771,
+      "sha256": "5c4593e4081659254cb66829ed64aaf9a0df433a1a416e018f10fce28cec7bc8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s94_agreement_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "employer",
+        "award_agreement_free",
+        "particular_accrued_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "var": "particular_accrued_amount"
+          }
+        ]
+      },
+      "review_note": "An employer and award/agreement free employee may agree to cash out a particular accrued amount.",
+      "passage_ids": [
+        "94(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s94_minimum_balance_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "At least four weeks must remain after the agreed cashing out.",
+      "passage_ids": [
+        "94(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s94_cashout_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "remaining_at_least_four_weeks"
+      ],
+      "formula": {
+        "var": "remaining_at_least_four_weeks"
+      },
+      "review_note": "An agreement must not reduce the remaining accrued entitlement below four weeks.",
+      "passage_ids": [
+        "94(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s94_separate_written",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "separate",
+        "written"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "separate"
+          },
+          {
+            "var": "written"
+          }
+        ]
+      },
+      "review_note": "Each agreement must be separate and in writing.",
+      "passage_ids": [
+        "94(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s94_pay_floor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "at_least_full_amount"
+      ],
+      "formula": {
+        "var": "at_least_full_amount"
+      },
+      "review_note": "The employer must pay at least the amount payable had the leave been taken.",
+      "passage_ids": [
+        "94(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s94_require_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "award_agreement_free",
+        "reasonable_requirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "var": "reasonable_requirement"
+          }
+        ]
+      },
+      "review_note": "An employer may require an award/agreement free employee to take leave only if the requirement is reasonable.",
+      "passage_ids": [
+        "94(5)"
+      ]
+    },
+    {
+      "id": "fair_work_s94_taking_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "employer",
+        "award_agreement_free",
+        "agreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employer"
+          },
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "var": "agreement"
+          }
+        ]
+      },
+      "review_note": "The parties may agree when and how annual leave is taken for an award/agreement free employee.",
+      "passage_ids": [
+        "94(6)"
+      ]
+    }
+  ]
+}

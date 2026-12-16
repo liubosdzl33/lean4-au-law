@@ -1,0 +1,124 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:03:44.115542+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "87",
+  "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave",
+  "extractor_version": 5,
+  "provision_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+  "focus": "1",
+  "focus_span": {
+    "start": 47,
+    "end": 1029,
+    "sha256": "f4d5770b0adf1739519984db1160d8c3a74589cfbadac949d59a7c43a5254a96"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the employee qualifies for five weeks of annual leave.",
+  "usage": {
+    "elapsed_ms": 1705.04,
+    "prompt_tokens": 499,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 161,
+    "load_duration_ns": 129485505
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2882.36,
+        "prompt_tokens": 482,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 278,
+        "load_duration_ns": 140606448
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2280.87,
+        "prompt_tokens": 502,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 221,
+        "load_duration_ns": 136863628
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1705.04,
+        "prompt_tokens": 499,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 161,
+        "load_duration_ns": 129485505
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "qualifies_for_five_weeks_annual_leave",
+    "meaning": "true means the employee is entitled to 5 weeks of paid annual leave under subsection (1)(b) of section 87",
+    "inputs": [
+      "modern_award_applies",
+      "enterprise_agreement_applies",
+      "qualifies_for_shiftworker_entitlement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "modern_award_applies",
+          "value": true
+        },
+        {
+          "input": "enterprise_agreement_applies",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "qualifies_for_shiftworker_entitlement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the definition of shiftworker is not modeled",
+      "the conditions for modern award and enterprise agreement application are not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "modern_award_applies"
+          },
+          {
+            "var": "enterprise_agreement_applies"
+          }
+        ]
+      },
+      {
+        "var": "qualifies_for_shiftworker_entitlement"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 231,
+    "end": 268,
+    "sha256": "80ee3b0983c5a6bae2bfd2d7291e30921a42cafce90f4c246b9c49b76453aabd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

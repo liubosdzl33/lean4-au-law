@@ -1,0 +1,79 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:03:59.983722+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "91",
+  "provision_key": "v3:8ebc79e6c9e0c3614dd1da9d47aca998f3cf133e77f00e147001efe6bd43e35e",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 91 Transfer of employment situations that affect entitlement to payment for period of untaken paid annual leave",
+  "extractor_version": 5,
+  "provision_sha256": "bb52d835b2eb5f9a8593e2e576375dddc73b6265edca499c14cae3cbc02e204b",
+  "focus": "2",
+  "focus_span": {
+    "start": 653,
+    "end": 1054,
+    "sha256": "f9e95c3b8fc20be81371153c15dbcdaf85ba07d6ccf8ce085383cb906e1b2c60"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether the transfer excludes a termination payment.",
+  "usage": {
+    "elapsed_ms": 1919.91,
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 127139507
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1919.91,
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 127139507
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "transfer_excludes_termination_payment",
+    "meaning": "true means the transfer excludes the entitlement to a termination payment under subsection 90(2) for untaken paid annual leave",
+    "inputs": [
+      "subsection_22_5_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "subsection_22_5_applies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the conditions under subsection 22(5) that determine when service with the first employer counts as service with the second employer",
+      "does not model the exact nature of the termination payment or its calculation",
+      "does not model the interaction with other subsections of section 91"
+    ]
+  },
+  "formula": {
+    "var": "subsection_22_5_applies"
+  },
+  "evidence_span": {
+    "start": 653,
+    "end": 891,
+    "sha256": "042b959383f3e9e75c63780dd332769c2e16943bee4d47343d221076e9d27738"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

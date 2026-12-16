@@ -1,0 +1,211 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "87",
+  "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+  "provision_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "87": {
+      "start": 0,
+      "end": 2554,
+      "sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c"
+    },
+    "87(1)": {
+      "start": 47,
+      "end": 1028,
+      "sha256": "c150c229405a4bc309f4b7827e7f466fe46f3d941488fb20841951c2fa4728ac"
+    },
+    "87(2)": {
+      "start": 1029,
+      "end": 1527,
+      "sha256": "47472c3b4b27d6a14f00cda9a4ee250efa6d2e27f987d6db9cda28821a9b8f70"
+    },
+    "87(3)": {
+      "start": 1528,
+      "end": 2009,
+      "sha256": "3eb79b1ae94befb950eaa463a5ce361b3beb5826a18f710d64c0d6a87e9af2b1"
+    },
+    "87(4)": {
+      "start": 2010,
+      "end": 2244,
+      "sha256": "eb4a8562df9bae9c071a81cb96abbb6d80248a5096bdf7f5202aabbe2f78482b"
+    },
+    "87(5)": {
+      "start": 2245,
+      "end": 2554,
+      "sha256": "052f419fd3466f7edfd30822ad0929d696c112389fb2032582d09464cf0c5075"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s87_ordinary_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "Four weeks of paid annual leave accrue per year of service for a non-casual employee.",
+      "passage_ids": [
+        "87(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s87_shift_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 5,
+      "unit": "weeks",
+      "review_note": "Five weeks apply to an employee qualifying for the shiftworker entitlement.",
+      "passage_ids": [
+        "87(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s87_award_shift",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "modern_award_applies",
+        "award_defines_as_shiftworker"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "modern_award_applies"
+          },
+          {
+            "var": "award_defines_as_shiftworker"
+          }
+        ]
+      },
+      "review_note": "An applicable modern award must define or describe the employee as a shiftworker for the NES.",
+      "passage_ids": [
+        "87(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s87_agreement_shift",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "enterprise_agreement_applies",
+        "agreement_defines_as_shiftworker"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enterprise_agreement_applies"
+          },
+          {
+            "var": "agreement_defines_as_shiftworker"
+          }
+        ]
+      },
+      "review_note": "An applicable enterprise agreement must define or describe the employee as a shiftworker for the NES.",
+      "passage_ids": [
+        "87(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s87_free_shift",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "award_agreement_free",
+        "continuously_rostered_24_7",
+        "regularly_rostered",
+        "regularly_sundays_and_public_holidays",
+        "prescribed_included",
+        "prescribed_excluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "award_agreement_free"
+          },
+          {
+            "not": {
+              "var": "prescribed_excluded"
+            }
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "continuously_rostered_24_7"
+                  },
+                  {
+                    "var": "regularly_rostered"
+                  },
+                  {
+                    "var": "regularly_sundays_and_public_holidays"
+                  }
+                ]
+              },
+              {
+                "var": "prescribed_included"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For award/agreement free employees, the roster test or prescribed inclusion qualifies unless a prescribed exclusion applies under subsection 4.",
+      "passage_ids": [
+        "87(3)",
+        "87(4)"
+      ]
+    },
+    {
+      "id": "fair_work_s87_accrual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noncasual_service",
+        "ordinary_hours_of_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noncasual_service"
+          },
+          {
+            "var": "ordinary_hours_of_work"
+          }
+        ]
+      },
+      "review_note": "Annual leave accrues progressively according to ordinary hours during non-casual service and accumulates year to year.",
+      "passage_ids": [
+        "87(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s87_prescribed_class_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "industry_or_part",
+        "kind_of_work",
+        "type_of_employment"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "industry_or_part"
+          },
+          {
+            "var": "kind_of_work"
+          },
+          {
+            "var": "type_of_employment"
+          }
+        ]
+      },
+      "review_note": "These are non-exhaustive examples of ways regulations may describe a class.",
+      "passage_ids": [
+        "87(5)"
+      ]
+    }
+  ]
+}

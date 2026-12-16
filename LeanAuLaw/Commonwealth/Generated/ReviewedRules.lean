@@ -31416,6 +31416,495 @@ theorem fair_work_s85_compliance_depends_on_child_meets_68 :
 theorem fair_work_s85_compliance_rejecting_assignment :
     fair_work_s85_compliance false false false = false := rfl
 
+/- Reviewed on 2026-12-16. The annual-leave Division applies to employees other than casual employees.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 86 Division applies to employees other than casual employees.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d8cc9ca31eb4a1ec4402d9cca848124543e842b5f89b9c0840988989971cbb65. -/
+def fair_work_s86_scope (noncasual : Bool) : Bool :=
+  noncasual
+theorem fair_work_s86_scope_satisfying_assignment :
+    fair_work_s86_scope true = true := rfl
+theorem fair_work_s86_scope_depends_on_noncasual :
+    (fair_work_s86_scope false = false) ∧
+      fair_work_s86_scope true = true := by constructor <;> rfl
+theorem fair_work_s86_scope_rejecting_assignment :
+    fair_work_s86_scope false = false := rfl
+
+/- Reviewed on 2026-12-16. Four weeks of paid annual leave accrue per year of service for a non-casual employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s87_ordinary_weeks : Nat := 4
+theorem fair_work_s87_ordinary_weeks_equals_4 : fair_work_s87_ordinary_weeks = 4 := rfl
+
+/- Reviewed on 2026-12-16. Five weeks apply to an employee qualifying for the shiftworker entitlement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s87_shift_weeks : Nat := 5
+theorem fair_work_s87_shift_weeks_equals_5 : fair_work_s87_shift_weeks = 5 := rfl
+
+/- Reviewed on 2026-12-16. An applicable modern award must define or describe the employee as a shiftworker for the NES.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c. -/
+def fair_work_s87_award_shift (modern_award_applies award_defines_as_shiftworker : Bool) : Bool :=
+  (modern_award_applies && award_defines_as_shiftworker)
+theorem fair_work_s87_award_shift_satisfying_assignment :
+    fair_work_s87_award_shift true true = true := rfl
+theorem fair_work_s87_award_shift_depends_on_modern_award_applies :
+    (fair_work_s87_award_shift false true = false) ∧
+      fair_work_s87_award_shift true true = true := by constructor <;> rfl
+theorem fair_work_s87_award_shift_depends_on_award_defines_as_shiftworker :
+    (fair_work_s87_award_shift true false = false) ∧
+      fair_work_s87_award_shift true true = true := by constructor <;> rfl
+theorem fair_work_s87_award_shift_rejecting_assignment :
+    fair_work_s87_award_shift false false = false := rfl
+
+/- Reviewed on 2026-12-16. An applicable enterprise agreement must define or describe the employee as a shiftworker for the NES.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c. -/
+def fair_work_s87_agreement_shift (enterprise_agreement_applies agreement_defines_as_shiftworker : Bool) : Bool :=
+  (enterprise_agreement_applies && agreement_defines_as_shiftworker)
+theorem fair_work_s87_agreement_shift_satisfying_assignment :
+    fair_work_s87_agreement_shift true true = true := rfl
+theorem fair_work_s87_agreement_shift_depends_on_enterprise_agreement_applies :
+    (fair_work_s87_agreement_shift false true = false) ∧
+      fair_work_s87_agreement_shift true true = true := by constructor <;> rfl
+theorem fair_work_s87_agreement_shift_depends_on_agreement_defines_as_shiftworker :
+    (fair_work_s87_agreement_shift true false = false) ∧
+      fair_work_s87_agreement_shift true true = true := by constructor <;> rfl
+theorem fair_work_s87_agreement_shift_rejecting_assignment :
+    fair_work_s87_agreement_shift false false = false := rfl
+
+/- Reviewed on 2026-12-16. For award/agreement free employees, the roster test or prescribed inclusion qualifies unless a prescribed exclusion applies under subsection 4.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c. -/
+def fair_work_s87_free_shift (award_agreement_free continuously_rostered_24_7 regularly_rostered regularly_sundays_and_public_holidays prescribed_included prescribed_excluded : Bool) : Bool :=
+  (award_agreement_free && (!prescribed_excluded) && ((continuously_rostered_24_7 && regularly_rostered && regularly_sundays_and_public_holidays) || prescribed_included))
+theorem fair_work_s87_free_shift_satisfying_assignment :
+    fair_work_s87_free_shift true false false false true false = true := rfl
+theorem fair_work_s87_free_shift_depends_on_award_agreement_free :
+    (fair_work_s87_free_shift false false false false true false = false) ∧
+      fair_work_s87_free_shift true false false false true false = true := by constructor <;> rfl
+theorem fair_work_s87_free_shift_depends_on_continuously_rostered_24_7 :
+    (fair_work_s87_free_shift true false true true false false = false) ∧
+      fair_work_s87_free_shift true true true true false false = true := by constructor <;> rfl
+theorem fair_work_s87_free_shift_depends_on_regularly_rostered :
+    (fair_work_s87_free_shift true true false true false false = false) ∧
+      fair_work_s87_free_shift true true true true false false = true := by constructor <;> rfl
+theorem fair_work_s87_free_shift_depends_on_regularly_sundays_and_public_holidays :
+    (fair_work_s87_free_shift true true true false false false = false) ∧
+      fair_work_s87_free_shift true true true true false false = true := by constructor <;> rfl
+theorem fair_work_s87_free_shift_depends_on_prescribed_included :
+    (fair_work_s87_free_shift true false false false false false = false) ∧
+      fair_work_s87_free_shift true false false false true false = true := by constructor <;> rfl
+theorem fair_work_s87_free_shift_depends_on_prescribed_excluded :
+    (fair_work_s87_free_shift true false false false true false = true) ∧
+      fair_work_s87_free_shift true false false false true true = false := by constructor <;> rfl
+theorem fair_work_s87_free_shift_rejecting_assignment :
+    fair_work_s87_free_shift false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Annual leave accrues progressively according to ordinary hours during non-casual service and accumulates year to year.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c. -/
+def fair_work_s87_accrual (noncasual_service ordinary_hours_of_work : Bool) : Bool :=
+  (noncasual_service && ordinary_hours_of_work)
+theorem fair_work_s87_accrual_satisfying_assignment :
+    fair_work_s87_accrual true true = true := rfl
+theorem fair_work_s87_accrual_depends_on_noncasual_service :
+    (fair_work_s87_accrual false true = false) ∧
+      fair_work_s87_accrual true true = true := by constructor <;> rfl
+theorem fair_work_s87_accrual_depends_on_ordinary_hours_of_work :
+    (fair_work_s87_accrual true false = false) ∧
+      fair_work_s87_accrual true true = true := by constructor <;> rfl
+theorem fair_work_s87_accrual_rejecting_assignment :
+    fair_work_s87_accrual false false = false := rfl
+
+/- Reviewed on 2026-12-16. These are non-exhaustive examples of ways regulations may describe a class.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c. -/
+def fair_work_s87_prescribed_class_examples (industry_or_part kind_of_work type_of_employment : Bool) : Bool :=
+  (industry_or_part || kind_of_work || type_of_employment)
+theorem fair_work_s87_prescribed_class_examples_satisfying_assignment :
+    fair_work_s87_prescribed_class_examples false false true = true := rfl
+theorem fair_work_s87_prescribed_class_examples_depends_on_industry_or_part :
+    (fair_work_s87_prescribed_class_examples false false false = false) ∧
+      fair_work_s87_prescribed_class_examples true false false = true := by constructor <;> rfl
+theorem fair_work_s87_prescribed_class_examples_depends_on_kind_of_work :
+    (fair_work_s87_prescribed_class_examples false false false = false) ∧
+      fair_work_s87_prescribed_class_examples false true false = true := by constructor <;> rfl
+theorem fair_work_s87_prescribed_class_examples_depends_on_type_of_employment :
+    (fair_work_s87_prescribed_class_examples false false false = false) ∧
+      fair_work_s87_prescribed_class_examples false false true = true := by constructor <;> rfl
+theorem fair_work_s87_prescribed_class_examples_rejecting_assignment :
+    fair_work_s87_prescribed_class_examples false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Paid annual leave may be taken for an agreed period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 88 Taking paid annual leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b17b39e1afc8c416994857531c0378918eb4d4c95bc8a35d32b410856cc30119. -/
+def fair_work_s88_agreed_period (employee_employer_agree : Bool) : Bool :=
+  employee_employer_agree
+theorem fair_work_s88_agreed_period_satisfying_assignment :
+    fair_work_s88_agreed_period true = true := rfl
+theorem fair_work_s88_agreed_period_depends_on_employee_employer_agree :
+    (fair_work_s88_agreed_period false = false) ∧
+      fair_work_s88_agreed_period true = true := by constructor <;> rfl
+theorem fair_work_s88_agreed_period_rejecting_assignment :
+    fair_work_s88_agreed_period false = false := rfl
+
+/- Reviewed on 2026-12-16. An employer must not unreasonably refuse a request to take paid annual leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 88 Taking paid annual leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b17b39e1afc8c416994857531c0378918eb4d4c95bc8a35d32b410856cc30119. -/
+def fair_work_s88_unreasonable_refusal_prohibited (employer_refuses unreasonable_refusal : Bool) : Bool :=
+  (employer_refuses && unreasonable_refusal)
+theorem fair_work_s88_unreasonable_refusal_prohibited_satisfying_assignment :
+    fair_work_s88_unreasonable_refusal_prohibited true true = true := rfl
+theorem fair_work_s88_unreasonable_refusal_prohibited_depends_on_employer_refuses :
+    (fair_work_s88_unreasonable_refusal_prohibited false true = false) ∧
+      fair_work_s88_unreasonable_refusal_prohibited true true = true := by constructor <;> rfl
+theorem fair_work_s88_unreasonable_refusal_prohibited_depends_on_unreasonable_refusal :
+    (fair_work_s88_unreasonable_refusal_prohibited true false = false) ∧
+      fair_work_s88_unreasonable_refusal_prohibited true true = true := by constructor <;> rfl
+theorem fair_work_s88_unreasonable_refusal_prohibited_rejecting_assignment :
+    fair_work_s88_unreasonable_refusal_prohibited false false = false := rfl
+
+/- Reviewed on 2026-12-16. A public holiday day or part-day in the place where the employee is based for work is not annual leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 89 Employee not taken to be on paid annual leave at certain times / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 996804ceeb8e10a9803256b2a7281f85efe84d2854cd3458c23b8962ff3fa444. -/
+def fair_work_s89_public_holiday_excluded (public_holiday_at_work_base : Bool) : Bool :=
+  public_holiday_at_work_base
+theorem fair_work_s89_public_holiday_excluded_satisfying_assignment :
+    fair_work_s89_public_holiday_excluded true = true := rfl
+theorem fair_work_s89_public_holiday_excluded_depends_on_public_holiday_at_work_base :
+    (fair_work_s89_public_holiday_excluded false = false) ∧
+      fair_work_s89_public_holiday_excluded true = true := by constructor <;> rfl
+theorem fair_work_s89_public_holiday_excluded_rejecting_assignment :
+    fair_work_s89_public_holiday_excluded false = false := rfl
+
+/- Reviewed on 2026-12-16. Other Part leave except unpaid parental leave, and Division 8 absence, are not annual leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 89 Employee not taken to be on paid annual leave at certain times / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 996804ceeb8e10a9803256b2a7281f85efe84d2854cd3458c23b8962ff3fa444. -/
+def fair_work_s89_other_leave_excluded (other_part_leave community_service_absence unpaid_parental : Bool) : Bool :=
+  ((other_part_leave && (!unpaid_parental)) || community_service_absence)
+theorem fair_work_s89_other_leave_excluded_satisfying_assignment :
+    fair_work_s89_other_leave_excluded false true false = true := rfl
+theorem fair_work_s89_other_leave_excluded_depends_on_other_part_leave :
+    (fair_work_s89_other_leave_excluded false false false = false) ∧
+      fair_work_s89_other_leave_excluded true false false = true := by constructor <;> rfl
+theorem fair_work_s89_other_leave_excluded_depends_on_community_service_absence :
+    (fair_work_s89_other_leave_excluded false false false = false) ∧
+      fair_work_s89_other_leave_excluded false true false = true := by constructor <;> rfl
+theorem fair_work_s89_other_leave_excluded_depends_on_unpaid_parental :
+    (fair_work_s89_other_leave_excluded true false false = true) ∧
+      fair_work_s89_other_leave_excluded true false true = false := by constructor <;> rfl
+theorem fair_work_s89_other_leave_excluded_rejecting_assignment :
+    fair_work_s89_other_leave_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Annual leave taken in accordance with the Division is paid at base rate for ordinary hours in the period.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 90 Payment for annual leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: df7d72c0bfea0101695257d4a5cddf4edc871ebf0f96c0a71bd3fa69b77ef533. -/
+def fair_work_s90_pay_taken (leave_in_accordance : Bool) : Bool :=
+  leave_in_accordance
+theorem fair_work_s90_pay_taken_satisfying_assignment :
+    fair_work_s90_pay_taken true = true := rfl
+theorem fair_work_s90_pay_taken_depends_on_leave_in_accordance :
+    (fair_work_s90_pay_taken false = false) ∧
+      fair_work_s90_pay_taken true = true := by constructor <;> rfl
+theorem fair_work_s90_pay_taken_rejecting_assignment :
+    fair_work_s90_pay_taken false = false := rfl
+
+/- Reviewed on 2026-12-16. At termination, pay the amount that would have been payable had the untaken leave been taken, subject to section 91.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 90 Payment for annual leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: df7d72c0bfea0101695257d4a5cddf4edc871ebf0f96c0a71bd3fa69b77ef533. -/
+def fair_work_s90_termination_payment (employment_ends untaken_annual_leave : Bool) : Bool :=
+  (employment_ends && untaken_annual_leave)
+theorem fair_work_s90_termination_payment_satisfying_assignment :
+    fair_work_s90_termination_payment true true = true := rfl
+theorem fair_work_s90_termination_payment_depends_on_employment_ends :
+    (fair_work_s90_termination_payment false true = false) ∧
+      fair_work_s90_termination_payment true true = true := by constructor <;> rfl
+theorem fair_work_s90_termination_payment_depends_on_untaken_annual_leave :
+    (fair_work_s90_termination_payment true false = false) ∧
+      fair_work_s90_termination_payment true true = true := by constructor <;> rfl
+theorem fair_work_s90_termination_payment_rejecting_assignment :
+    fair_work_s90_termination_payment false false = false := rfl
+
+/- Reviewed on 2026-12-16. For this Division, 22(5) does not apply to a non-associated transfer if the second employer elects not to recognise service.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 91 Transfer of employment situations that affect entitlement to payment for period of untaken paid annual leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bb52d835b2eb5f9a8593e2e576375dddc73b6265edca499c14cae3cbc02e204b. -/
+def fair_work_s91_nonrecognition (transfer nonassociated_entities second_decides_not_recognise : Bool) : Bool :=
+  (transfer && nonassociated_entities && second_decides_not_recognise)
+theorem fair_work_s91_nonrecognition_satisfying_assignment :
+    fair_work_s91_nonrecognition true true true = true := rfl
+theorem fair_work_s91_nonrecognition_depends_on_transfer :
+    (fair_work_s91_nonrecognition false true true = false) ∧
+      fair_work_s91_nonrecognition true true true = true := by constructor <;> rfl
+theorem fair_work_s91_nonrecognition_depends_on_nonassociated_entities :
+    (fair_work_s91_nonrecognition true false true = false) ∧
+      fair_work_s91_nonrecognition true true true = true := by constructor <;> rfl
+theorem fair_work_s91_nonrecognition_depends_on_second_decides_not_recognise :
+    (fair_work_s91_nonrecognition true true false = false) ∧
+      fair_work_s91_nonrecognition true true true = true := by constructor <;> rfl
+theorem fair_work_s91_nonrecognition_rejecting_assignment :
+    fair_work_s91_nonrecognition false false false = false := rfl
+
+/- Reviewed on 2026-12-16. If service counts under 22(5) for this Division, the employee is not entitled to payment under 90(2).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 91 Transfer of employment situations that affect entitlement to payment for period of untaken paid annual leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bb52d835b2eb5f9a8593e2e576375dddc73b6265edca499c14cae3cbc02e204b. -/
+def fair_work_s91_termination_exclusion (section_22_5_applies_for_division : Bool) : Bool :=
+  section_22_5_applies_for_division
+theorem fair_work_s91_termination_exclusion_satisfying_assignment :
+    fair_work_s91_termination_exclusion true = true := rfl
+theorem fair_work_s91_termination_exclusion_depends_on_section_22_5_applies_for_division :
+    (fair_work_s91_termination_exclusion false = false) ∧
+      fair_work_s91_termination_exclusion true = true := by constructor <;> rfl
+theorem fair_work_s91_termination_exclusion_rejecting_assignment :
+    fair_work_s91_termination_exclusion false = false := rfl
+
+/- Reviewed on 2026-12-16. Annual leave may only be cashed out under permitted instrument terms or an agreement under 94(1).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 92 Paid annual leave must not be cashed out except in accordance with permitted cashing out terms.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 29d7e9234a9d5a3063547a033bae14e611ef8d3da338dbf629c4c4ca005fbffd. -/
+def fair_work_s92_cashout_only_permitted (award_or_agreement_terms_93 free_employee_agreement_94 : Bool) : Bool :=
+  (award_or_agreement_terms_93 || free_employee_agreement_94)
+theorem fair_work_s92_cashout_only_permitted_satisfying_assignment :
+    fair_work_s92_cashout_only_permitted false true = true := rfl
+theorem fair_work_s92_cashout_only_permitted_depends_on_award_or_agreement_terms_93 :
+    (fair_work_s92_cashout_only_permitted false false = false) ∧
+      fair_work_s92_cashout_only_permitted true false = true := by constructor <;> rfl
+theorem fair_work_s92_cashout_only_permitted_depends_on_free_employee_agreement_94 :
+    (fair_work_s92_cashout_only_permitted false false = false) ∧
+      fair_work_s92_cashout_only_permitted false true = true := by constructor <;> rfl
+theorem fair_work_s92_cashout_only_permitted_rejecting_assignment :
+    fair_work_s92_cashout_only_permitted false false = false := rfl
+
+/- Reviewed on 2026-12-16. A modern award or enterprise agreement may include cashing-out terms.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46. -/
+def fair_work_s93_instrument_permission (modern_award_or_enterprise_agreement : Bool) : Bool :=
+  modern_award_or_enterprise_agreement
+theorem fair_work_s93_instrument_permission_satisfying_assignment :
+    fair_work_s93_instrument_permission true = true := rfl
+theorem fair_work_s93_instrument_permission_depends_on_modern_award_or_enterprise_agreement :
+    (fair_work_s93_instrument_permission false = false) ∧
+      fair_work_s93_instrument_permission true = true := by constructor <;> rfl
+theorem fair_work_s93_instrument_permission_rejecting_assignment :
+    fair_work_s93_instrument_permission false = false := rfl
+
+/- Reviewed on 2026-12-16. Terms must retain at least four weeks of accrued paid annual leave after cashing out.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s93_minimum_balance_weeks : Nat := 4
+theorem fair_work_s93_minimum_balance_weeks_equals_4 : fair_work_s93_minimum_balance_weeks = 4 := rfl
+
+/- Reviewed on 2026-12-16. Cashing-out terms must require the retained balance, a separate written agreement and at least the full amount payable on taking leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46. -/
+def fair_work_s93_cashout_terms (remaining_at_least_four_weeks separate_written_agreement at_least_full_amount : Bool) : Bool :=
+  (remaining_at_least_four_weeks && separate_written_agreement && at_least_full_amount)
+theorem fair_work_s93_cashout_terms_satisfying_assignment :
+    fair_work_s93_cashout_terms true true true = true := rfl
+theorem fair_work_s93_cashout_terms_depends_on_remaining_at_least_four_weeks :
+    (fair_work_s93_cashout_terms false true true = false) ∧
+      fair_work_s93_cashout_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s93_cashout_terms_depends_on_separate_written_agreement :
+    (fair_work_s93_cashout_terms true false true = false) ∧
+      fair_work_s93_cashout_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s93_cashout_terms_depends_on_at_least_full_amount :
+    (fair_work_s93_cashout_terms true true false = false) ∧
+      fair_work_s93_cashout_terms true true true = true := by constructor <;> rfl
+theorem fair_work_s93_cashout_terms_rejecting_assignment :
+    fair_work_s93_cashout_terms false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Terms requiring or permitting a requirement to take leave must be reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46. -/
+def fair_work_s93_require_leave_terms (particular_circumstances reasonable_requirement : Bool) : Bool :=
+  (particular_circumstances && reasonable_requirement)
+theorem fair_work_s93_require_leave_terms_satisfying_assignment :
+    fair_work_s93_require_leave_terms true true = true := rfl
+theorem fair_work_s93_require_leave_terms_depends_on_particular_circumstances :
+    (fair_work_s93_require_leave_terms false true = false) ∧
+      fair_work_s93_require_leave_terms true true = true := by constructor <;> rfl
+theorem fair_work_s93_require_leave_terms_depends_on_reasonable_requirement :
+    (fair_work_s93_require_leave_terms true false = false) ∧
+      fair_work_s93_require_leave_terms true true = true := by constructor <;> rfl
+theorem fair_work_s93_require_leave_terms_rejecting_assignment :
+    fair_work_s93_require_leave_terms false false = false := rfl
+
+/- Reviewed on 2026-12-16. A modern award or enterprise agreement may otherwise deal with taking annual leave.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46. -/
+def fair_work_s93_taking_terms (modern_award_or_enterprise_agreement : Bool) : Bool :=
+  modern_award_or_enterprise_agreement
+theorem fair_work_s93_taking_terms_satisfying_assignment :
+    fair_work_s93_taking_terms true = true := rfl
+theorem fair_work_s93_taking_terms_depends_on_modern_award_or_enterprise_agreement :
+    (fair_work_s93_taking_terms false = false) ∧
+      fair_work_s93_taking_terms true = true := by constructor <;> rfl
+theorem fair_work_s93_taking_terms_rejecting_assignment :
+    fair_work_s93_taking_terms false = false := rfl
+
+/- Reviewed on 2026-12-16. An employer and award/agreement free employee may agree to cash out a particular accrued amount.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55. -/
+def fair_work_s94_agreement_scope (employer award_agreement_free particular_accrued_amount : Bool) : Bool :=
+  (employer && award_agreement_free && particular_accrued_amount)
+theorem fair_work_s94_agreement_scope_satisfying_assignment :
+    fair_work_s94_agreement_scope true true true = true := rfl
+theorem fair_work_s94_agreement_scope_depends_on_employer :
+    (fair_work_s94_agreement_scope false true true = false) ∧
+      fair_work_s94_agreement_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s94_agreement_scope_depends_on_award_agreement_free :
+    (fair_work_s94_agreement_scope true false true = false) ∧
+      fair_work_s94_agreement_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s94_agreement_scope_depends_on_particular_accrued_amount :
+    (fair_work_s94_agreement_scope true true false = false) ∧
+      fair_work_s94_agreement_scope true true true = true := by constructor <;> rfl
+theorem fair_work_s94_agreement_scope_rejecting_assignment :
+    fair_work_s94_agreement_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-16. At least four weeks must remain after the agreed cashing out.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55. -/
+/-- The source amount is expressed in weeks. -/
+def fair_work_s94_minimum_balance_weeks : Nat := 4
+theorem fair_work_s94_minimum_balance_weeks_equals_4 : fair_work_s94_minimum_balance_weeks = 4 := rfl
+
+/- Reviewed on 2026-12-16. An agreement must not reduce the remaining accrued entitlement below four weeks.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55. -/
+def fair_work_s94_cashout_conditions (remaining_at_least_four_weeks : Bool) : Bool :=
+  remaining_at_least_four_weeks
+theorem fair_work_s94_cashout_conditions_satisfying_assignment :
+    fair_work_s94_cashout_conditions true = true := rfl
+theorem fair_work_s94_cashout_conditions_depends_on_remaining_at_least_four_weeks :
+    (fair_work_s94_cashout_conditions false = false) ∧
+      fair_work_s94_cashout_conditions true = true := by constructor <;> rfl
+theorem fair_work_s94_cashout_conditions_rejecting_assignment :
+    fair_work_s94_cashout_conditions false = false := rfl
+
+/- Reviewed on 2026-12-16. Each agreement must be separate and in writing.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55. -/
+def fair_work_s94_separate_written (separate written : Bool) : Bool :=
+  (separate && written)
+theorem fair_work_s94_separate_written_satisfying_assignment :
+    fair_work_s94_separate_written true true = true := rfl
+theorem fair_work_s94_separate_written_depends_on_separate :
+    (fair_work_s94_separate_written false true = false) ∧
+      fair_work_s94_separate_written true true = true := by constructor <;> rfl
+theorem fair_work_s94_separate_written_depends_on_written :
+    (fair_work_s94_separate_written true false = false) ∧
+      fair_work_s94_separate_written true true = true := by constructor <;> rfl
+theorem fair_work_s94_separate_written_rejecting_assignment :
+    fair_work_s94_separate_written false false = false := rfl
+
+/- Reviewed on 2026-12-16. The employer must pay at least the amount payable had the leave been taken.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55. -/
+def fair_work_s94_pay_floor (at_least_full_amount : Bool) : Bool :=
+  at_least_full_amount
+theorem fair_work_s94_pay_floor_satisfying_assignment :
+    fair_work_s94_pay_floor true = true := rfl
+theorem fair_work_s94_pay_floor_depends_on_at_least_full_amount :
+    (fair_work_s94_pay_floor false = false) ∧
+      fair_work_s94_pay_floor true = true := by constructor <;> rfl
+theorem fair_work_s94_pay_floor_rejecting_assignment :
+    fair_work_s94_pay_floor false = false := rfl
+
+/- Reviewed on 2026-12-16. An employer may require an award/agreement free employee to take leave only if the requirement is reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55. -/
+def fair_work_s94_require_leave (award_agreement_free reasonable_requirement : Bool) : Bool :=
+  (award_agreement_free && reasonable_requirement)
+theorem fair_work_s94_require_leave_satisfying_assignment :
+    fair_work_s94_require_leave true true = true := rfl
+theorem fair_work_s94_require_leave_depends_on_award_agreement_free :
+    (fair_work_s94_require_leave false true = false) ∧
+      fair_work_s94_require_leave true true = true := by constructor <;> rfl
+theorem fair_work_s94_require_leave_depends_on_reasonable_requirement :
+    (fair_work_s94_require_leave true false = false) ∧
+      fair_work_s94_require_leave true true = true := by constructor <;> rfl
+theorem fair_work_s94_require_leave_rejecting_assignment :
+    fair_work_s94_require_leave false false = false := rfl
+
+/- Reviewed on 2026-12-16. The parties may agree when and how annual leave is taken for an award/agreement free employee.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 94 Cashing out and taking paid annual leave for award/agreement free employees / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 4f62b99a5c8c7737f5fa4f7d5d655757efec03d5cd323ea8718647e49fa61d55. -/
+def fair_work_s94_taking_agreement (employer award_agreement_free agreement : Bool) : Bool :=
+  (employer && award_agreement_free && agreement)
+theorem fair_work_s94_taking_agreement_satisfying_assignment :
+    fair_work_s94_taking_agreement true true true = true := rfl
+theorem fair_work_s94_taking_agreement_depends_on_employer :
+    (fair_work_s94_taking_agreement false true true = false) ∧
+      fair_work_s94_taking_agreement true true true = true := by constructor <;> rfl
+theorem fair_work_s94_taking_agreement_depends_on_award_agreement_free :
+    (fair_work_s94_taking_agreement true false true = false) ∧
+      fair_work_s94_taking_agreement true true true = true := by constructor <;> rfl
+theorem fair_work_s94_taking_agreement_depends_on_agreement :
+    (fair_work_s94_taking_agreement true true false = false) ∧
+      fair_work_s94_taking_agreement true true true = true := by constructor <;> rfl
+theorem fair_work_s94_taking_agreement_rejecting_assignment :
+    fair_work_s94_taking_agreement false false false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -47287,6 +47776,306 @@ theorem fair_work_s85_compliance_input_assignments_are_distinct : (booleanAssign
 theorem fair_work_s85_compliance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem fair_work_s85_compliance_truth_table_true_count : booleanTrueCount fair_work_s85_compliance_truth_table = 1 := by decide
 theorem fair_work_s85_compliance_truth_table_false_count : booleanFalseCount fair_work_s85_compliance_truth_table = 7 := by decide
+
+def fair_work_s86_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noncasual] =>
+        fair_work_s86_scope noncasual
+    | _ => false)
+theorem fair_work_s86_scope_truth_table_row_count : fair_work_s86_scope_truth_table.length = 2 := by simp [fair_work_s86_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s86_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s86_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s86_scope_truth_table_true_count : booleanTrueCount fair_work_s86_scope_truth_table = 1 := by decide
+theorem fair_work_s86_scope_truth_table_false_count : booleanFalseCount fair_work_s86_scope_truth_table = 1 := by decide
+
+def fair_work_s87_award_shift_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [modern_award_applies, award_defines_as_shiftworker] =>
+        fair_work_s87_award_shift modern_award_applies award_defines_as_shiftworker
+    | _ => false)
+theorem fair_work_s87_award_shift_truth_table_row_count : fair_work_s87_award_shift_truth_table.length = 4 := by simp [fair_work_s87_award_shift_truth_table, booleanAssignments_length]
+theorem fair_work_s87_award_shift_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s87_award_shift_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s87_award_shift_truth_table_true_count : booleanTrueCount fair_work_s87_award_shift_truth_table = 1 := by decide
+theorem fair_work_s87_award_shift_truth_table_false_count : booleanFalseCount fair_work_s87_award_shift_truth_table = 3 := by decide
+
+def fair_work_s87_agreement_shift_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enterprise_agreement_applies, agreement_defines_as_shiftworker] =>
+        fair_work_s87_agreement_shift enterprise_agreement_applies agreement_defines_as_shiftworker
+    | _ => false)
+theorem fair_work_s87_agreement_shift_truth_table_row_count : fair_work_s87_agreement_shift_truth_table.length = 4 := by simp [fair_work_s87_agreement_shift_truth_table, booleanAssignments_length]
+theorem fair_work_s87_agreement_shift_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s87_agreement_shift_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s87_agreement_shift_truth_table_true_count : booleanTrueCount fair_work_s87_agreement_shift_truth_table = 1 := by decide
+theorem fair_work_s87_agreement_shift_truth_table_false_count : booleanFalseCount fair_work_s87_agreement_shift_truth_table = 3 := by decide
+
+def fair_work_s87_free_shift_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [award_agreement_free, continuously_rostered_24_7, regularly_rostered, regularly_sundays_and_public_holidays, prescribed_included, prescribed_excluded] =>
+        fair_work_s87_free_shift award_agreement_free continuously_rostered_24_7 regularly_rostered regularly_sundays_and_public_holidays prescribed_included prescribed_excluded
+    | _ => false)
+theorem fair_work_s87_free_shift_truth_table_row_count : fair_work_s87_free_shift_truth_table.length = 64 := by simp [fair_work_s87_free_shift_truth_table, booleanAssignments_length]
+theorem fair_work_s87_free_shift_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fair_work_s87_free_shift_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fair_work_s87_free_shift_truth_table_true_count : booleanTrueCount fair_work_s87_free_shift_truth_table = 9 := by decide
+theorem fair_work_s87_free_shift_truth_table_false_count : booleanFalseCount fair_work_s87_free_shift_truth_table = 55 := by decide
+
+def fair_work_s87_accrual_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noncasual_service, ordinary_hours_of_work] =>
+        fair_work_s87_accrual noncasual_service ordinary_hours_of_work
+    | _ => false)
+theorem fair_work_s87_accrual_truth_table_row_count : fair_work_s87_accrual_truth_table.length = 4 := by simp [fair_work_s87_accrual_truth_table, booleanAssignments_length]
+theorem fair_work_s87_accrual_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s87_accrual_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s87_accrual_truth_table_true_count : booleanTrueCount fair_work_s87_accrual_truth_table = 1 := by decide
+theorem fair_work_s87_accrual_truth_table_false_count : booleanFalseCount fair_work_s87_accrual_truth_table = 3 := by decide
+
+def fair_work_s87_prescribed_class_examples_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [industry_or_part, kind_of_work, type_of_employment] =>
+        fair_work_s87_prescribed_class_examples industry_or_part kind_of_work type_of_employment
+    | _ => false)
+theorem fair_work_s87_prescribed_class_examples_truth_table_row_count : fair_work_s87_prescribed_class_examples_truth_table.length = 8 := by simp [fair_work_s87_prescribed_class_examples_truth_table, booleanAssignments_length]
+theorem fair_work_s87_prescribed_class_examples_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s87_prescribed_class_examples_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s87_prescribed_class_examples_truth_table_true_count : booleanTrueCount fair_work_s87_prescribed_class_examples_truth_table = 7 := by decide
+theorem fair_work_s87_prescribed_class_examples_truth_table_false_count : booleanFalseCount fair_work_s87_prescribed_class_examples_truth_table = 1 := by decide
+
+def fair_work_s88_agreed_period_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [employee_employer_agree] =>
+        fair_work_s88_agreed_period employee_employer_agree
+    | _ => false)
+theorem fair_work_s88_agreed_period_truth_table_row_count : fair_work_s88_agreed_period_truth_table.length = 2 := by simp [fair_work_s88_agreed_period_truth_table, booleanAssignments_length]
+theorem fair_work_s88_agreed_period_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s88_agreed_period_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s88_agreed_period_truth_table_true_count : booleanTrueCount fair_work_s88_agreed_period_truth_table = 1 := by decide
+theorem fair_work_s88_agreed_period_truth_table_false_count : booleanFalseCount fair_work_s88_agreed_period_truth_table = 1 := by decide
+
+def fair_work_s88_unreasonable_refusal_prohibited_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employer_refuses, unreasonable_refusal] =>
+        fair_work_s88_unreasonable_refusal_prohibited employer_refuses unreasonable_refusal
+    | _ => false)
+theorem fair_work_s88_unreasonable_refusal_prohibited_truth_table_row_count : fair_work_s88_unreasonable_refusal_prohibited_truth_table.length = 4 := by simp [fair_work_s88_unreasonable_refusal_prohibited_truth_table, booleanAssignments_length]
+theorem fair_work_s88_unreasonable_refusal_prohibited_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s88_unreasonable_refusal_prohibited_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s88_unreasonable_refusal_prohibited_truth_table_true_count : booleanTrueCount fair_work_s88_unreasonable_refusal_prohibited_truth_table = 1 := by decide
+theorem fair_work_s88_unreasonable_refusal_prohibited_truth_table_false_count : booleanFalseCount fair_work_s88_unreasonable_refusal_prohibited_truth_table = 3 := by decide
+
+def fair_work_s89_public_holiday_excluded_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [public_holiday_at_work_base] =>
+        fair_work_s89_public_holiday_excluded public_holiday_at_work_base
+    | _ => false)
+theorem fair_work_s89_public_holiday_excluded_truth_table_row_count : fair_work_s89_public_holiday_excluded_truth_table.length = 2 := by simp [fair_work_s89_public_holiday_excluded_truth_table, booleanAssignments_length]
+theorem fair_work_s89_public_holiday_excluded_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s89_public_holiday_excluded_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s89_public_holiday_excluded_truth_table_true_count : booleanTrueCount fair_work_s89_public_holiday_excluded_truth_table = 1 := by decide
+theorem fair_work_s89_public_holiday_excluded_truth_table_false_count : booleanFalseCount fair_work_s89_public_holiday_excluded_truth_table = 1 := by decide
+
+def fair_work_s89_other_leave_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [other_part_leave, community_service_absence, unpaid_parental] =>
+        fair_work_s89_other_leave_excluded other_part_leave community_service_absence unpaid_parental
+    | _ => false)
+theorem fair_work_s89_other_leave_excluded_truth_table_row_count : fair_work_s89_other_leave_excluded_truth_table.length = 8 := by simp [fair_work_s89_other_leave_excluded_truth_table, booleanAssignments_length]
+theorem fair_work_s89_other_leave_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s89_other_leave_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s89_other_leave_excluded_truth_table_true_count : booleanTrueCount fair_work_s89_other_leave_excluded_truth_table = 5 := by decide
+theorem fair_work_s89_other_leave_excluded_truth_table_false_count : booleanFalseCount fair_work_s89_other_leave_excluded_truth_table = 3 := by decide
+
+def fair_work_s90_pay_taken_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [leave_in_accordance] =>
+        fair_work_s90_pay_taken leave_in_accordance
+    | _ => false)
+theorem fair_work_s90_pay_taken_truth_table_row_count : fair_work_s90_pay_taken_truth_table.length = 2 := by simp [fair_work_s90_pay_taken_truth_table, booleanAssignments_length]
+theorem fair_work_s90_pay_taken_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s90_pay_taken_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s90_pay_taken_truth_table_true_count : booleanTrueCount fair_work_s90_pay_taken_truth_table = 1 := by decide
+theorem fair_work_s90_pay_taken_truth_table_false_count : booleanFalseCount fair_work_s90_pay_taken_truth_table = 1 := by decide
+
+def fair_work_s90_termination_payment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employment_ends, untaken_annual_leave] =>
+        fair_work_s90_termination_payment employment_ends untaken_annual_leave
+    | _ => false)
+theorem fair_work_s90_termination_payment_truth_table_row_count : fair_work_s90_termination_payment_truth_table.length = 4 := by simp [fair_work_s90_termination_payment_truth_table, booleanAssignments_length]
+theorem fair_work_s90_termination_payment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s90_termination_payment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s90_termination_payment_truth_table_true_count : booleanTrueCount fair_work_s90_termination_payment_truth_table = 1 := by decide
+theorem fair_work_s90_termination_payment_truth_table_false_count : booleanFalseCount fair_work_s90_termination_payment_truth_table = 3 := by decide
+
+def fair_work_s91_nonrecognition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [transfer, nonassociated_entities, second_decides_not_recognise] =>
+        fair_work_s91_nonrecognition transfer nonassociated_entities second_decides_not_recognise
+    | _ => false)
+theorem fair_work_s91_nonrecognition_truth_table_row_count : fair_work_s91_nonrecognition_truth_table.length = 8 := by simp [fair_work_s91_nonrecognition_truth_table, booleanAssignments_length]
+theorem fair_work_s91_nonrecognition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s91_nonrecognition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s91_nonrecognition_truth_table_true_count : booleanTrueCount fair_work_s91_nonrecognition_truth_table = 1 := by decide
+theorem fair_work_s91_nonrecognition_truth_table_false_count : booleanFalseCount fair_work_s91_nonrecognition_truth_table = 7 := by decide
+
+def fair_work_s91_termination_exclusion_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section_22_5_applies_for_division] =>
+        fair_work_s91_termination_exclusion section_22_5_applies_for_division
+    | _ => false)
+theorem fair_work_s91_termination_exclusion_truth_table_row_count : fair_work_s91_termination_exclusion_truth_table.length = 2 := by simp [fair_work_s91_termination_exclusion_truth_table, booleanAssignments_length]
+theorem fair_work_s91_termination_exclusion_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s91_termination_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s91_termination_exclusion_truth_table_true_count : booleanTrueCount fair_work_s91_termination_exclusion_truth_table = 1 := by decide
+theorem fair_work_s91_termination_exclusion_truth_table_false_count : booleanFalseCount fair_work_s91_termination_exclusion_truth_table = 1 := by decide
+
+def fair_work_s92_cashout_only_permitted_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [award_or_agreement_terms_93, free_employee_agreement_94] =>
+        fair_work_s92_cashout_only_permitted award_or_agreement_terms_93 free_employee_agreement_94
+    | _ => false)
+theorem fair_work_s92_cashout_only_permitted_truth_table_row_count : fair_work_s92_cashout_only_permitted_truth_table.length = 4 := by simp [fair_work_s92_cashout_only_permitted_truth_table, booleanAssignments_length]
+theorem fair_work_s92_cashout_only_permitted_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s92_cashout_only_permitted_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s92_cashout_only_permitted_truth_table_true_count : booleanTrueCount fair_work_s92_cashout_only_permitted_truth_table = 3 := by decide
+theorem fair_work_s92_cashout_only_permitted_truth_table_false_count : booleanFalseCount fair_work_s92_cashout_only_permitted_truth_table = 1 := by decide
+
+def fair_work_s93_instrument_permission_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [modern_award_or_enterprise_agreement] =>
+        fair_work_s93_instrument_permission modern_award_or_enterprise_agreement
+    | _ => false)
+theorem fair_work_s93_instrument_permission_truth_table_row_count : fair_work_s93_instrument_permission_truth_table.length = 2 := by simp [fair_work_s93_instrument_permission_truth_table, booleanAssignments_length]
+theorem fair_work_s93_instrument_permission_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s93_instrument_permission_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s93_instrument_permission_truth_table_true_count : booleanTrueCount fair_work_s93_instrument_permission_truth_table = 1 := by decide
+theorem fair_work_s93_instrument_permission_truth_table_false_count : booleanFalseCount fair_work_s93_instrument_permission_truth_table = 1 := by decide
+
+def fair_work_s93_cashout_terms_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [remaining_at_least_four_weeks, separate_written_agreement, at_least_full_amount] =>
+        fair_work_s93_cashout_terms remaining_at_least_four_weeks separate_written_agreement at_least_full_amount
+    | _ => false)
+theorem fair_work_s93_cashout_terms_truth_table_row_count : fair_work_s93_cashout_terms_truth_table.length = 8 := by simp [fair_work_s93_cashout_terms_truth_table, booleanAssignments_length]
+theorem fair_work_s93_cashout_terms_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s93_cashout_terms_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s93_cashout_terms_truth_table_true_count : booleanTrueCount fair_work_s93_cashout_terms_truth_table = 1 := by decide
+theorem fair_work_s93_cashout_terms_truth_table_false_count : booleanFalseCount fair_work_s93_cashout_terms_truth_table = 7 := by decide
+
+def fair_work_s93_require_leave_terms_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [particular_circumstances, reasonable_requirement] =>
+        fair_work_s93_require_leave_terms particular_circumstances reasonable_requirement
+    | _ => false)
+theorem fair_work_s93_require_leave_terms_truth_table_row_count : fair_work_s93_require_leave_terms_truth_table.length = 4 := by simp [fair_work_s93_require_leave_terms_truth_table, booleanAssignments_length]
+theorem fair_work_s93_require_leave_terms_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s93_require_leave_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s93_require_leave_terms_truth_table_true_count : booleanTrueCount fair_work_s93_require_leave_terms_truth_table = 1 := by decide
+theorem fair_work_s93_require_leave_terms_truth_table_false_count : booleanFalseCount fair_work_s93_require_leave_terms_truth_table = 3 := by decide
+
+def fair_work_s93_taking_terms_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [modern_award_or_enterprise_agreement] =>
+        fair_work_s93_taking_terms modern_award_or_enterprise_agreement
+    | _ => false)
+theorem fair_work_s93_taking_terms_truth_table_row_count : fair_work_s93_taking_terms_truth_table.length = 2 := by simp [fair_work_s93_taking_terms_truth_table, booleanAssignments_length]
+theorem fair_work_s93_taking_terms_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s93_taking_terms_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s93_taking_terms_truth_table_true_count : booleanTrueCount fair_work_s93_taking_terms_truth_table = 1 := by decide
+theorem fair_work_s93_taking_terms_truth_table_false_count : booleanFalseCount fair_work_s93_taking_terms_truth_table = 1 := by decide
+
+def fair_work_s94_agreement_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employer, award_agreement_free, particular_accrued_amount] =>
+        fair_work_s94_agreement_scope employer award_agreement_free particular_accrued_amount
+    | _ => false)
+theorem fair_work_s94_agreement_scope_truth_table_row_count : fair_work_s94_agreement_scope_truth_table.length = 8 := by simp [fair_work_s94_agreement_scope_truth_table, booleanAssignments_length]
+theorem fair_work_s94_agreement_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s94_agreement_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s94_agreement_scope_truth_table_true_count : booleanTrueCount fair_work_s94_agreement_scope_truth_table = 1 := by decide
+theorem fair_work_s94_agreement_scope_truth_table_false_count : booleanFalseCount fair_work_s94_agreement_scope_truth_table = 7 := by decide
+
+def fair_work_s94_cashout_conditions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [remaining_at_least_four_weeks] =>
+        fair_work_s94_cashout_conditions remaining_at_least_four_weeks
+    | _ => false)
+theorem fair_work_s94_cashout_conditions_truth_table_row_count : fair_work_s94_cashout_conditions_truth_table.length = 2 := by simp [fair_work_s94_cashout_conditions_truth_table, booleanAssignments_length]
+theorem fair_work_s94_cashout_conditions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s94_cashout_conditions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s94_cashout_conditions_truth_table_true_count : booleanTrueCount fair_work_s94_cashout_conditions_truth_table = 1 := by decide
+theorem fair_work_s94_cashout_conditions_truth_table_false_count : booleanFalseCount fair_work_s94_cashout_conditions_truth_table = 1 := by decide
+
+def fair_work_s94_separate_written_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [separate, written] =>
+        fair_work_s94_separate_written separate written
+    | _ => false)
+theorem fair_work_s94_separate_written_truth_table_row_count : fair_work_s94_separate_written_truth_table.length = 4 := by simp [fair_work_s94_separate_written_truth_table, booleanAssignments_length]
+theorem fair_work_s94_separate_written_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s94_separate_written_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s94_separate_written_truth_table_true_count : booleanTrueCount fair_work_s94_separate_written_truth_table = 1 := by decide
+theorem fair_work_s94_separate_written_truth_table_false_count : booleanFalseCount fair_work_s94_separate_written_truth_table = 3 := by decide
+
+def fair_work_s94_pay_floor_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [at_least_full_amount] =>
+        fair_work_s94_pay_floor at_least_full_amount
+    | _ => false)
+theorem fair_work_s94_pay_floor_truth_table_row_count : fair_work_s94_pay_floor_truth_table.length = 2 := by simp [fair_work_s94_pay_floor_truth_table, booleanAssignments_length]
+theorem fair_work_s94_pay_floor_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fair_work_s94_pay_floor_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fair_work_s94_pay_floor_truth_table_true_count : booleanTrueCount fair_work_s94_pay_floor_truth_table = 1 := by decide
+theorem fair_work_s94_pay_floor_truth_table_false_count : booleanFalseCount fair_work_s94_pay_floor_truth_table = 1 := by decide
+
+def fair_work_s94_require_leave_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [award_agreement_free, reasonable_requirement] =>
+        fair_work_s94_require_leave award_agreement_free reasonable_requirement
+    | _ => false)
+theorem fair_work_s94_require_leave_truth_table_row_count : fair_work_s94_require_leave_truth_table.length = 4 := by simp [fair_work_s94_require_leave_truth_table, booleanAssignments_length]
+theorem fair_work_s94_require_leave_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_s94_require_leave_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_s94_require_leave_truth_table_true_count : booleanTrueCount fair_work_s94_require_leave_truth_table = 1 := by decide
+theorem fair_work_s94_require_leave_truth_table_false_count : booleanFalseCount fair_work_s94_require_leave_truth_table = 3 := by decide
+
+def fair_work_s94_taking_agreement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employer, award_agreement_free, agreement] =>
+        fair_work_s94_taking_agreement employer award_agreement_free agreement
+    | _ => false)
+theorem fair_work_s94_taking_agreement_truth_table_row_count : fair_work_s94_taking_agreement_truth_table.length = 8 := by simp [fair_work_s94_taking_agreement_truth_table, booleanAssignments_length]
+theorem fair_work_s94_taking_agreement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_s94_taking_agreement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_s94_taking_agreement_truth_table_true_count : booleanTrueCount fair_work_s94_taking_agreement_truth_table = 1 := by decide
+theorem fair_work_s94_taking_agreement_truth_table_false_count : booleanFalseCount fair_work_s94_taking_agreement_truth_table = 7 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

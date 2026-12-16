@@ -1,0 +1,91 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:04:47.780676+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "93",
+  "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 93 Modern awards and enterprise agreements may include terms relating to cashing out and taking paid annual leave",
+  "extractor_version": 5,
+  "provision_sha256": "1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46",
+  "focus": "2",
+  "focus_span": {
+    "start": 284,
+    "end": 858,
+    "sha256": "31b8a8ee9b689799907efe05f9624f33da8c1a7d15728538c8597d87f3d3ee8c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Assess only the minimum remaining balance condition in paragraph (a).",
+  "usage": {
+    "elapsed_ms": 2026.03,
+    "prompt_tokens": 404,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 130738598
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2026.03,
+        "prompt_tokens": 404,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 130738598
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "minimum_remaining_balance_condition",
+    "meaning": "true means the cashing out would result in the employee’s remaining accrued entitlement to paid annual leave being less than 4 weeks",
+    "inputs": [
+      "cashing_out",
+      "remaining_accrued_entitlement_less_than_4_weeks"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "cashing_out",
+          "value": true
+        },
+        {
+          "input": "remaining_accrued_entitlement_less_than_4_weeks",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the specific calculation of remaining accrued entitlement",
+      "does not model the context of when cashing out occurs",
+      "does not model the interaction with other subsections"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "cashing_out"
+      },
+      {
+        "var": "remaining_accrued_entitlement_less_than_4_weeks"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 317,
+    "end": 491,
+    "sha256": "02cb4a5e0ca90814462c524544bd5ceaa94b0842cebdb8356a8055773941873d"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

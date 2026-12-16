@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "fair-work-87-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "focus": "1",
+      "task": "Whether the employee qualifies for five weeks of annual leave."
+    },
+    {
+      "name": "fair-work-87-3",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+      "focus": "3",
+      "task": "Whether an award/agreement free employee qualifies as a shiftworker."
+    },
+    {
+      "name": "fair-work-88-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:b8279d105517cff72b2e0d0827ade4b59f7c2779518b83e5faaf3d25832a60e2",
+      "focus": "2",
+      "task": "Whether an employer refusal is prohibited."
+    },
+    {
+      "name": "fair-work-89-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:ce6f4b33b6cf1c3008c62dac27af50f9ed9062d1a6f94eb32db4f8162278d9a7",
+      "focus": "2",
+      "task": "Whether overlapping leave is excluded from annual leave."
+    },
+    {
+      "name": "fair-work-90-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:2ec81a817d73a702828985480bb14ff12f7f1fd10aff70ab16f0c736fa43e572",
+      "focus": "2",
+      "task": "Whether a termination payment is due."
+    },
+    {
+      "name": "fair-work-91-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8ebc79e6c9e0c3614dd1da9d47aca998f3cf133e77f00e147001efe6bd43e35e",
+      "focus": "2",
+      "task": "Whether the transfer excludes a termination payment."
+    },
+    {
+      "name": "fair-work-93-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+      "focus": "2",
+      "task": "Whether cashing-out terms meet all required safeguards."
+    },
+    {
+      "name": "fair-work-94-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "focus": "2",
+      "task": "Whether a cashout leaves the required minimum balance."
+    },
+    {
+      "name": "fair-work-94-5",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9b2540faa231fa5c2026bdb4012144b0f5c814f158d188db01e6dda204778163",
+      "focus": "5",
+      "task": "Whether an employer may require annual leave."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-16T08:04:47.799676+00:00",
+  "jobs_sha256": "374d1d8fd7ce2c8bf132f46d50af657acda68034527223d6b6716b45039b26b1",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-93-2-balance",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "48927dfcb6969a708b461c500d71d3ae126a944068e8b6195df626ce0a4fb0db"
+    }
+  ]
+}

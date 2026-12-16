@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:03:48.082403+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "87",
+  "provision_key": "v3:c5aaab6cf50d15f0ef6263483dc50814f2be6e13c4ae9115eeb78cb101ac08e0",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 87 Entitlement to annual leave",
+  "extractor_version": 5,
+  "provision_sha256": "7a69c5868a9774e9c913136b197ce54118777b3f5c10f334d07bfd17a35ce21c",
+  "focus": "3",
+  "focus_span": {
+    "start": 1528,
+    "end": 2010,
+    "sha256": "5b5acf1d90c62b51f39e1e6a24ed471577455dfa7748208f0072f962dd337cc5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether an award/agreement free employee qualifies as a shiftworker.",
+  "usage": {
+    "elapsed_ms": 2808.32,
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 273,
+    "load_duration_ns": 128128980
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2808.32,
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 273,
+        "load_duration_ns": 128128980
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "shiftworker_qualifies",
+    "meaning": "true means the employee meets the criteria to qualify for the shiftworker annual leave entitlement under subsection 3 of section 87.",
+    "inputs": [
+      "shifts_rostered_24_7",
+      "regularly_rostered",
+      "regularly_works_sundays_holidays",
+      "prescribed_shiftworker_class"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "shifts_rostered_24_7",
+          "value": true
+        },
+        {
+          "input": "regularly_rostered",
+          "value": true
+        },
+        {
+          "input": "regularly_works_sundays_holidays",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "prescribed_shiftworker_class",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the definition of 'enterprise' or 'shifts' in the context of rostering.",
+      "Does not model the definition of 'public holidays' or 'Sunday' in the context of work schedules.",
+      "Does not model the regulatory prescription process for shiftworker classes."
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "shifts_rostered_24_7"
+          },
+          {
+            "var": "regularly_rostered"
+          },
+          {
+            "var": "regularly_works_sundays_holidays"
+          }
+        ]
+      },
+      {
+        "var": "prescribed_shiftworker_class"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1528,
+    "end": 1623,
+    "sha256": "0621dc58ecbd118415573b192cecbb96dc39c7123975191faae6830ac8a94fe0"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

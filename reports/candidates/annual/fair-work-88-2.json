@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T08:03:50.934837+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "88",
+  "provision_key": "v3:b8279d105517cff72b2e0d0827ade4b59f7c2779518b83e5faaf3d25832a60e2",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 6 — Annual leave / section 88 Taking paid annual leave",
+  "extractor_version": 5,
+  "provision_sha256": "b17b39e1afc8c416994857531c0378918eb4d4c95bc8a35d32b410856cc30119",
+  "focus": "2",
+  "focus_span": {
+    "start": 128,
+    "end": 238,
+    "sha256": "cd4bb718d220d29a287bf2d7a4fb1ac727fa7c05d30f7e29049f760c27889858"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Whether an employer refusal is prohibited.",
+  "usage": {
+    "elapsed_ms": 1730.9,
+    "prompt_tokens": 275,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 135904242
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1730.9,
+        "prompt_tokens": 275,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 135904242
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "refusal_prohibited",
+    "meaning": "true means the employer's refusal to agree to the request is unreasonable",
+    "inputs": [
+      "unreasonable_refusal",
+      "evidence_required"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "unreasonable_refusal",
+          "value": true
+        },
+        {
+          "input": "evidence_required",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "unreasonable_refusal",
+          "value": false
+        },
+        {
+          "input": "evidence_required",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonableness is not explicitly defined in the text",
+      "the absence of evidence does not necessarily confirm reasonableness"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "unreasonable_refusal"
+          },
+          {
+            "not": {
+              "var": "evidence_required"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "unreasonable_refusal"
+            }
+          },
+          {
+            "var": "evidence_required"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 128,
+    "end": 238,
+    "sha256": "cd4bb718d220d29a287bf2d7a4fb1ac727fa7c05d30f7e29049f760c27889858"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 2,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

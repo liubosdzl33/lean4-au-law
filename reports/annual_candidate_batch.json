@@ -1,0 +1,52 @@
+{
+  "updated_at_utc": "2026-12-16T08:04:13.697805+00:00",
+  "jobs_sha256": "3bff3507cb6a3c9525a2230c384f843885ae6326a0abd48b78c64cabbc815846",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "fair-work-87-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c3e6d1c94c809dda0b6c46cd6bd312cc252d7e211c74199d99c7e46c72330c2a"
+    },
+    {
+      "name": "fair-work-87-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8fb71b420f6ce3ec636c4af222ed7098b1ce237d3531546f46ffe03ca9962c7d"
+    },
+    {
+      "name": "fair-work-88-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "812d83e6b4c516b4920de5b0c1ef622a548b61561949eb677146f141efb06b42"
+    },
+    {
+      "name": "fair-work-89-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7e41aeb5f23b212aab30425483ecf75db9c7d17f573b3a7edebca2f2e02bd223"
+    },
+    {
+      "name": "fair-work-90-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1d30596e9b87a7af111eba917d36cc570ce285e1762c28c18b153c933ce4e2a1"
+    },
+    {
+      "name": "fair-work-91-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e311bdfd45e6082dea78d851adaf887ad24e969f076b63e78bc54af052ef80a2"
+    },
+    {
+      "name": "fair-work-93-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 286, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 253, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n"
+    },
+    {
+      "name": "fair-work-94-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c0ba4dd5e1a63de1c642baffbc646b2cf1bdadef1bf5134c6c80b242d4cc048c"
+    },
+    {
+      "name": "fair-work-94-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "91401a1ab61ed7fc7b87677fdb8b9f7955839f8c514377a6eeec41c548ed56f7"
+    }
+  ]
+}

@@ -4,6 +4,15 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
+## Annual leave increment — 16 December 2026
+
+Sections 86–94 add 29 records across nine sections. The ledger contains
+1,473 records across 370 title-section pairs. The generator checks 1,348
+Boolean tables over 105,648 assignments, including 72,880 rows in 1,347
+Lean tables and 32,768 Python rows. The passage check verified 454 links
+across 453 passages. Nine saved drafts were compared in 25 cases.
+See [annual leave](FAIR_WORK_ANNUAL.md).
+
 ## Safe jobs and return increment — 16 December 2026
 
 Sections 80–85 add 33 records across eight sections. The ledger contains

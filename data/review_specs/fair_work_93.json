@@ -1,0 +1,129 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "93",
+  "provision_key": "v3:f04ca1c07ceeddb509fd2230fe9a71d0b6ab1c42904442b38401b1ccc34176f8",
+  "provision_sha256": "1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "93": {
+      "start": 0,
+      "end": 1237,
+      "sha256": "1a47cd20711f55bd1e6068b47aa2ed81e016eb114367823eb7295cd34aa1cf46"
+    },
+    "93(1)": {
+      "start": 156,
+      "end": 283,
+      "sha256": "cf76bdd4699049df1e5af6d38dbac69ab764e59558a8fc83d213a5574af076d5"
+    },
+    "93(2)": {
+      "start": 284,
+      "end": 857,
+      "sha256": "61d25d909947f564e6c0ce9def3fdd24232ff139d0d6665265fb7394c46a45fb"
+    },
+    "93(3)": {
+      "start": 858,
+      "end": 1120,
+      "sha256": "dea507cde5db99209e46e3e58916a49dfcc984e9b9b52c69971be1b4cd1d1b7a"
+    },
+    "93(4)": {
+      "start": 1121,
+      "end": 1237,
+      "sha256": "5b9706d60708dddb45c2b0f780df7b3b9561c7f79e9d53bf45af64f122c457a1"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_s93_instrument_permission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "modern_award_or_enterprise_agreement"
+      ],
+      "formula": {
+        "var": "modern_award_or_enterprise_agreement"
+      },
+      "review_note": "A modern award or enterprise agreement may include cashing-out terms.",
+      "passage_ids": [
+        "93(1)"
+      ]
+    },
+    {
+      "id": "fair_work_s93_minimum_balance_weeks",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 4,
+      "unit": "weeks",
+      "review_note": "Terms must retain at least four weeks of accrued paid annual leave after cashing out.",
+      "passage_ids": [
+        "93(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s93_cashout_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "remaining_at_least_four_weeks",
+        "separate_written_agreement",
+        "at_least_full_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "remaining_at_least_four_weeks"
+          },
+          {
+            "var": "separate_written_agreement"
+          },
+          {
+            "var": "at_least_full_amount"
+          }
+        ]
+      },
+      "review_note": "Cashing-out terms must require the retained balance, a separate written agreement and at least the full amount payable on taking leave.",
+      "passage_ids": [
+        "93(2)"
+      ]
+    },
+    {
+      "id": "fair_work_s93_require_leave_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "particular_circumstances",
+        "reasonable_requirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particular_circumstances"
+          },
+          {
+            "var": "reasonable_requirement"
+          }
+        ]
+      },
+      "review_note": "Terms requiring or permitting a requirement to take leave must be reasonable.",
+      "passage_ids": [
+        "93(3)"
+      ]
+    },
+    {
+      "id": "fair_work_s93_taking_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "modern_award_or_enterprise_agreement"
+      ],
+      "formula": {
+        "var": "modern_award_or_enterprise_agreement"
+      },
+      "review_note": "A modern award or enterprise agreement may otherwise deal with taking annual leave.",
+      "passage_ids": [
+        "93(4)"
+      ]
+    }
+  ]
+}

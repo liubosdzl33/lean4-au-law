@@ -104058,6 +104058,1038 @@
       "excerpt_sha256": "e5bbf92d1994978fed6990382f3e1bdceabf9129b160bb8c57a1a1801f60206e",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introductory / Part 1.2 — Definitions / section 9C Family law affected income streams"
+    },
+    {
+      "id": "corp_resign_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A director may resign by written notice to the company at its registered office where the replaceable rule applies.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "director",
+        "writtenNoticeAtRegisteredOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "director"
+          },
+          {
+            "var": "writtenNoticeAtRegisteredOffice"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203A",
+      "provision_key": "v3:dcf11e23e01a8832e6aa1b262b9b87f6df46ea54d6a8bb3da94515a9c482eae1",
+      "extractor_version": 5,
+      "excerpt_sha256": "0f7840a5a3e0f73dfd12ed654f60b6148fa7cae9f95490247930f3969a89fd24",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203A Director may resign by giving written notice to company (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_resign_timely",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Timely notification under the specified provisions uses the day the person stopped being a director.",
+      "boolean_inputs": [
+        "asicNotifiedUnder205",
+        "within28Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicNotifiedUnder205"
+          },
+          {
+            "var": "within28Days"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "extractor_version": 5,
+      "excerpt_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (1)"
+    },
+    {
+      "id": "corp_resign_late",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Otherwise the effective day is the day written notice is lodged with ASIC.",
+      "boolean_inputs": [
+        "asicNotifiedUnder205",
+        "within28Days",
+        "writtenNoticeLodged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "asicNotifiedUnder205"
+                },
+                {
+                  "var": "within28Days"
+                }
+              ]
+            }
+          },
+          {
+            "var": "writtenNoticeLodged"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "extractor_version": 5,
+      "excerpt_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (1)"
+    },
+    {
+      "id": "corp_resign_fix",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC or the Court may fix the actual resignation day on the specified application and showing.",
+      "boolean_inputs": [
+        "effectiveDayDiffers",
+        "applicationInAccordanceWith5",
+        "applicantSatisfiesActualDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "effectiveDayDiffers"
+          },
+          {
+            "var": "applicationInAccordanceWith5"
+          },
+          {
+            "var": "applicantSatisfiesActualDay"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "extractor_version": 5,
+      "excerpt_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (2)"
+    },
+    {
+      "id": "corp_resign_court_equitable_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court must not fix the day unless satisfied it is just and equitable.",
+      "boolean_inputs": [
+        "courtWouldFixDay",
+        "justAndEquitable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtWouldFixDay"
+          },
+          {
+            "not": {
+              "var": "justAndEquitable"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "extractor_version": 5,
+      "excerpt_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (3)"
+    },
+    {
+      "id": "corp_resign_asic_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must have regard to notification conduct and reasons for delay before fixing the day.",
+      "boolean_inputs": [
+        "asicWouldFixDay",
+        "conductConsidered",
+        "delayReasonsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicWouldFixDay"
+          },
+          {
+            "var": "conductConsidered"
+          },
+          {
+            "var": "delayReasonsConsidered"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "extractor_version": 5,
+      "excerpt_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (4)"
+    },
+    {
+      "id": "corp_resign_asic_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An application to ASIC must be timely and lodged in the prescribed form.",
+      "boolean_inputs": [
+        "applicationToAsic",
+        "within56Days",
+        "prescribedForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationToAsic"
+          },
+          {
+            "var": "within56Days"
+          },
+          {
+            "var": "prescribedForm"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "extractor_version": 5,
+      "excerpt_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (5)"
+    },
+    {
+      "id": "corp_resign_court_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A court application must be within 12 months or a longer period allowed by the Court.",
+      "boolean_inputs": [
+        "applicationToCourt",
+        "within12Months",
+        "longerPeriodAllowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationToCourt"
+          },
+          {
+            "or": [
+              {
+                "var": "within12Months"
+              },
+              {
+                "var": "longerPeriodAllowed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "extractor_version": 5,
+      "excerpt_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (5)"
+    },
+    {
+      "id": "corp_resign_order_lodgment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The applicant must lodge a copy of the order with ASIC within two business days.",
+      "boolean_inputs": [
+        "courtFixedDay"
+      ],
+      "formula": {
+        "var": "courtFixedDay"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "extractor_version": 5,
+      "excerpt_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (6)"
+    },
+    {
+      "id": "corp_last_director_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A resignation has no effect if no director remains at day end, subject to the winding-up exception.",
+      "boolean_inputs": [
+        "noDirectorAtEndOfDay",
+        "windingUpException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noDirectorAtEndOfDay"
+          },
+          {
+            "not": {
+              "var": "windingUpException"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AB",
+      "provision_key": "v3:f09eb10c7b29d02ba4c7f7d20d217d497837eaa583b3e2762cde7a3605f67e05",
+      "extractor_version": 5,
+      "excerpt_sha256": "06a351590dc8084fb7ff94046e931be884a5f5f7804a1f0edda7314b81adc5a9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AB Resignation of directors—resignation has no effect if company has no other directors / subsection (1)"
+    },
+    {
+      "id": "corp_resign_winding_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The last-director bar does not prevent a resignation effective on or after winding up begins.",
+      "boolean_inputs": [
+        "effectiveOnOrAfterWindingUpBegins"
+      ],
+      "formula": {
+        "var": "effectiveOnOrAfterWindingUpBegins"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203AB",
+      "provision_key": "v3:f09eb10c7b29d02ba4c7f7d20d217d497837eaa583b3e2762cde7a3605f67e05",
+      "extractor_version": 5,
+      "excerpt_sha256": "06a351590dc8084fb7ff94046e931be884a5f5f7804a1f0edda7314b81adc5a9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AB Resignation of directors—resignation has no effect if company has no other directors / subsection (2)"
+    },
+    {
+      "id": "corp_private_removal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proprietary company may remove a director by resolution under the replaceable rule.",
+      "boolean_inputs": [
+        "proprietaryCompany",
+        "resolutionPassed",
+        "replaceableRuleApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietaryCompany"
+          },
+          {
+            "var": "resolutionPassed"
+          },
+          {
+            "var": "replaceableRuleApplies"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203C",
+      "provision_key": "v3:ca6fa47714df8fd3fd2feeee897e57053bbad38276f2d364c7b03f8ce5d38dc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf2db04f00c68513560e55a748f974097d07ac1e8d48975320f8bb8594d7ae99",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203C Removal by members—proprietary companies (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_private_replacement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proprietary company may appoint another director instead by resolution.",
+      "boolean_inputs": [
+        "proprietaryCompany",
+        "replacementResolutionPassed",
+        "replaceableRuleApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietaryCompany"
+          },
+          {
+            "var": "replacementResolutionPassed"
+          },
+          {
+            "var": "replaceableRuleApplies"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203C",
+      "provision_key": "v3:ca6fa47714df8fd3fd2feeee897e57053bbad38276f2d364c7b03f8ce5d38dc5",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf2db04f00c68513560e55a748f974097d07ac1e8d48975320f8bb8594d7ae99",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203C Removal by members—proprietary companies (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_public_removal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A public company may remove a director by resolution, subject to the representative replacement rule.",
+      "boolean_inputs": [
+        "publicCompany",
+        "resolutionPassed",
+        "awaitingRepresentativeReplacement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "resolutionPassed"
+          },
+          {
+            "not": {
+              "var": "awaitingRepresentativeReplacement"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203D",
+      "provision_key": "v3:e098e5a9199c58706f2eb0986ecb0272b09fcd8dab9332c041609031d6675ae9",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (1)"
+    },
+    {
+      "id": "corp_representative_delay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Removal of the specified representative director does not take effect until a replacement is appointed.",
+      "boolean_inputs": [
+        "removalResolutionPassed",
+        "representsParticularInterests",
+        "replacementNotAppointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removalResolutionPassed"
+          },
+          {
+            "var": "representsParticularInterests"
+          },
+          {
+            "var": "replacementNotAppointed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203D",
+      "provision_key": "v3:e098e5a9199c58706f2eb0986ecb0272b09fcd8dab9332c041609031d6675ae9",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (1)"
+    },
+    {
+      "id": "corp_removal_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ordinary notice period is two months, with the specified later-called meeting exception.",
+      "boolean_inputs": [
+        "noticeOfIntentionGiven",
+        "atLeastTwoMonthsBefore",
+        "meetingCalledAfterNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeOfIntentionGiven"
+          },
+          {
+            "or": [
+              {
+                "var": "atLeastTwoMonthsBefore"
+              },
+              {
+                "var": "meetingCalledAfterNotice"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203D",
+      "provision_key": "v3:e098e5a9199c58706f2eb0986ecb0272b09fcd8dab9332c041609031d6675ae9",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (2)"
+    },
+    {
+      "id": "corp_removal_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must give the director a copy as soon as practicable.",
+      "boolean_inputs": [
+        "noticeReceived"
+      ],
+      "formula": {
+        "var": "noticeReceived"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203D",
+      "provision_key": "v3:e098e5a9199c58706f2eb0986ecb0272b09fcd8dab9332c041609031d6675ae9",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (3)"
+    },
+    {
+      "id": "corp_removal_speak",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The director may speak to the motion regardless of membership.",
+      "boolean_inputs": [
+        "removalMotion"
+      ],
+      "formula": {
+        "var": "removalMotion"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203D",
+      "provision_key": "v3:e098e5a9199c58706f2eb0986ecb0272b09fcd8dab9332c041609031d6675ae9",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (4)"
+    },
+    {
+      "id": "corp_removal_statement_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statement need not be circulated if it exceeds 1,000 words or is defamatory.",
+      "boolean_inputs": [
+        "overThousandWords",
+        "defamatory"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "overThousandWords"
+          },
+          {
+            "var": "defamatory"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "203D",
+      "provision_key": "v3:e098e5a9199c58706f2eb0986ecb0272b09fcd8dab9332c041609031d6675ae9",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (6)"
+    },
+    {
+      "id": "evidence_opinion_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Opinion evidence is inadmissible to prove the fact about which the opinion was expressed, subject to exceptions.",
+      "boolean_inputs": [
+        "opinionToProveFactExpressed",
+        "applicableException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "opinionToProveFactExpressed"
+          },
+          {
+            "not": {
+              "var": "applicableException"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "76",
+      "provision_key": "v3:261ab61e270a1e32dd9e0e663e3421194822d55f09f35a4531b7b776da1eae27",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce9b9ca2ceffaf014522bd2951492e3889a87575c9d52eabf84d4cc86eca4838",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 76 The opinion rule / subsection (1)"
+    },
+    {
+      "id": "evidence_opinion_certificate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The rule does not apply to the extent that the regulations give the document evidentiary effect.",
+      "boolean_inputs": [
+        "documentUnderOtherActRegulations",
+        "regulationsGiveEvidentiaryEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentUnderOtherActRegulations"
+          },
+          {
+            "var": "regulationsGiveEvidentiaryEffect"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "76",
+      "provision_key": "v3:261ab61e270a1e32dd9e0e663e3421194822d55f09f35a4531b7b776da1eae27",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce9b9ca2ceffaf014522bd2951492e3889a87575c9d52eabf84d4cc86eca4838",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 76 The opinion rule / subsection (2)"
+    },
+    {
+      "id": "evidence_opinion_other_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The opinion rule does not apply to an opinion admitted for another relevant purpose.",
+      "boolean_inputs": [
+        "admittedForOtherRelevantPurpose"
+      ],
+      "formula": {
+        "var": "admittedForOtherRelevantPurpose"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "77",
+      "provision_key": "v3:bc6372b9463f917a1e250eb2f7e8b977bd84dbe42c99ffc799fc4349cd64651e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ef1748a0415c64679869ac009ea41e9c594784810aa520a73dccfc2c69254429",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 77 Exception: evidence relevant otherwise than as opinion evidence"
+    },
+    {
+      "id": "evidence_lay_opinion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The opinion rule does not apply when both perception and necessity conditions hold.",
+      "boolean_inputs": [
+        "basedOnPerception",
+        "necessaryForAdequateAccount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "basedOnPerception"
+          },
+          {
+            "var": "necessaryForAdequateAccount"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "78",
+      "provision_key": "v3:49a09b446eddc914b099a9b0f410bd8316415caf6b0367c7f23c232c1e4e5929",
+      "extractor_version": 5,
+      "excerpt_sha256": "2edaa6d5b68eb52b8a5fa7c84a4994e7496253135208599a8b5c56bbd8cc8888",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 78 Exception: lay opinions"
+    },
+    {
+      "id": "evidence_traditional_opinion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The opinion rule does not apply to a group member’s opinion about the group’s traditional laws and customs.",
+      "boolean_inputs": [
+        "groupMember",
+        "opinionAboutGroupTraditionalLawsOrCustoms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groupMember"
+          },
+          {
+            "var": "opinionAboutGroupTraditionalLawsOrCustoms"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "78A",
+      "provision_key": "v3:6c930c705cf1d2d1f5edc1f7ee8a9de5dee5fb22bab48d2d0e234e288eac9efa",
+      "extractor_version": 5,
+      "excerpt_sha256": "29e94cb8930546a7496ce6fe2fc02634b6090df714a994e39df2f16f2ee10b45",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 78A Exception: Aboriginal and Torres Strait Islander traditional laws and customs"
+    },
+    {
+      "id": "evidence_expert_opinion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The opinion rule does not apply when the specified knowledge and connection requirements hold.",
+      "boolean_inputs": [
+        "specialisedKnowledgeFromTrainingStudyOrExperience",
+        "whollyOrSubstantiallyBasedOnKnowledge"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specialisedKnowledgeFromTrainingStudyOrExperience"
+          },
+          {
+            "var": "whollyOrSubstantiallyBasedOnKnowledge"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "79",
+      "provision_key": "v3:1df091faf7165a838c94e496bc4ddef3f588687d4c41b06010bedaca5292da62",
+      "extractor_version": 5,
+      "excerpt_sha256": "d0a223345e95b994817560d7993d7286fb0b43e083b7f9546b55519c66deffbc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 79 Exception: opinions based on specialised knowledge / subsection (1)"
+    },
+    {
+      "id": "evidence_child_development_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specialised child development and behaviour knowledge is included without limiting subsection (1).",
+      "boolean_inputs": [
+        "specialisedChildDevelopmentOrBehaviourKnowledge"
+      ],
+      "formula": {
+        "var": "specialisedChildDevelopmentOrBehaviourKnowledge"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "79",
+      "provision_key": "v3:1df091faf7165a838c94e496bc4ddef3f588687d4c41b06010bedaca5292da62",
+      "extractor_version": 5,
+      "excerpt_sha256": "d0a223345e95b994817560d7993d7286fb0b43e083b7f9546b55519c66deffbc",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 79 Exception: opinions based on specialised knowledge / subsection (2)"
+    },
+    {
+      "id": "evidence_ultimate_issue_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Opinion evidence is not inadmissible only because it concerns an ultimate issue or common knowledge.",
+      "boolean_inputs": [
+        "onlyReasonUltimateIssue",
+        "onlyReasonCommonKnowledge"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "onlyReasonUltimateIssue"
+          },
+          {
+            "var": "onlyReasonCommonKnowledge"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "80",
+      "provision_key": "v3:a9ebe02b9c8b8baa2cd14f443b6caf83066cd655a51bc308713343a719213287",
+      "extractor_version": 5,
+      "excerpt_sha256": "0e85a4141c1047103634ccdd3db7303d6114067e32e5646da6d9137b0d68e676",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 80 Ultimate issue and common knowledge rules abolished"
+    },
+    {
+      "id": "family_child_maintenance_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may make an appropriate child maintenance order subject to the Division and section 111AA.",
+      "boolean_inputs": [
+        "childMaintenanceProceedings",
+        "subjectToDivisionAnd111AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "childMaintenanceProceedings"
+          },
+          {
+            "var": "subjectToDivisionAnd111AA"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66G",
+      "provision_key": "v3:33e2b9e3f9bafee9004240095d6a2a7c871e7e378fa3656dc84674913bce8c89",
+      "extractor_version": 5,
+      "excerpt_sha256": "580276987890fac7a89ed75eca61a26e6be5f5b7ef44966c3168b6c0196eb812",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66G Court’s power to make child maintenance order"
+    },
+    {
+      "id": "family_maintenance_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider necessary financial support for the child.",
+      "boolean_inputs": [
+        "childMaintenanceOrderProceedings"
+      ],
+      "formula": {
+        "var": "childMaintenanceOrderProceedings"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66H",
+      "provision_key": "v3:d76cabd1e66218d13afdf3a0737db098f5ef174237421b43ef277fb1c9787c4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66H Approach to be taken in proceedings for child maintenance order"
+    },
+    {
+      "id": "family_maintenance_determine",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must determine the contributions that should be made by parties to the proceedings.",
+      "boolean_inputs": [
+        "childMaintenanceOrderProceedings"
+      ],
+      "formula": {
+        "var": "childMaintenanceOrderProceedings"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66H",
+      "provision_key": "v3:d76cabd1e66218d13afdf3a0737db098f5ef174237421b43ef277fb1c9787c4a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66H Approach to be taken in proceedings for child maintenance order"
+    },
+    {
+      "id": "family_maintenance_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These are the specified matters to consider in determining necessary support.",
+      "boolean_inputs": [
+        "matterIs66B",
+        "matterIsProperNeeds",
+        "matterIsChildResources"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "matterIs66B"
+          },
+          {
+            "var": "matterIsProperNeeds"
+          },
+          {
+            "var": "matterIsChildResources"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66J",
+      "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+      "extractor_version": 5,
+      "excerpt_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (1)"
+    },
+    {
+      "id": "family_needs_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Age, education or training and special needs are mandatory considerations for proper needs.",
+      "boolean_inputs": [
+        "ageConsidered",
+        "educationOrTrainingConsidered",
+        "specialNeedsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ageConsidered"
+          },
+          {
+            "var": "educationOrTrainingConsidered"
+          },
+          {
+            "var": "specialNeedsConsidered"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66J",
+      "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+      "extractor_version": 5,
+      "excerpt_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (2)"
+    },
+    {
+      "id": "family_needs_research",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may consider relevant published research to the extent it considers appropriate.",
+      "boolean_inputs": [
+        "relevantPublishedResearch",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantPublishedResearch"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66J",
+      "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+      "extractor_version": 5,
+      "excerpt_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (2)"
+    },
+    {
+      "id": "family_child_earning_capacity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must consider capacity to earn or derive income, including income-capable assets.",
+      "boolean_inputs": [
+        "childCapacityToEarnOrDeriveIncome"
+      ],
+      "formula": {
+        "var": "childCapacityToEarnOrDeriveIncome"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66J",
+      "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+      "extractor_version": 5,
+      "excerpt_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (3)"
+    },
+    {
+      "id": "family_other_resources_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other persons’ resources are disregarded unless special circumstances make consideration appropriate.",
+      "boolean_inputs": [
+        "otherPersonResources",
+        "specialCircumstancesAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherPersonResources"
+          },
+          {
+            "not": {
+              "var": "specialCircumstancesAppropriate"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66J",
+      "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+      "extractor_version": 5,
+      "excerpt_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (3)"
+    },
+    {
+      "id": "family_income_tested_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Entitlements to income-tested pensions, allowances or benefits are disregarded.",
+      "boolean_inputs": [
+        "incomeTestedPensionAllowanceOrBenefit"
+      ],
+      "formula": {
+        "var": "incomeTestedPensionAllowanceOrBenefit"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "66J",
+      "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+      "extractor_version": 5,
+      "excerpt_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (3)"
+    },
+    {
+      "id": "tax_amit_trustee_table",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The table identifies the AMIT trustee’s liability on specified attribution amounts.",
+      "boolean_inputs": [
+        "amitTrustee",
+        "underAttributedIncomeOrOverAttributedOffsets"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amitTrustee"
+          },
+          {
+            "var": "underAttributedIncomeOrOverAttributedOffsets"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "9-5",
+      "provision_key": "v3:6f55c148a429c8dd59db5b1b21853048cf6d796275029fd76195f6f4b15e4788",
+      "extractor_version": 5,
+      "excerpt_sha256": "90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-5 Entities that work out their income tax by reference to something other than taxable income / subsection (1)"
+    },
+    {
+      "id": "tax_super_provider_table",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The table identifies no-TFN contributions income as well as taxable income for the specified providers.",
+      "boolean_inputs": [
+        "superProvider",
+        "complyingFund",
+        "nonComplyingFund",
+        "noTfnContributionsIncome"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "superProvider"
+          },
+          {
+            "or": [
+              {
+                "var": "complyingFund"
+              },
+              {
+                "var": "nonComplyingFund"
+              }
+            ]
+          },
+          {
+            "var": "noTfnContributionsIncome"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "9-5",
+      "provision_key": "v3:6f55c148a429c8dd59db5b1b21853048cf6d796275029fd76195f6f4b15e4788",
+      "extractor_version": 5,
+      "excerpt_sha256": "90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-5 Entities that work out their income tax by reference to something other than taxable income / subsection (1)"
+    },
+    {
+      "id": "tax_table_previous_year",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a company or an entity in table item 2 or 3 the income year is the previous financial year, subject to the accounting-period rule.",
+      "boolean_inputs": [
+        "company",
+        "entityInTableItemTwoOrThree",
+        "differentAccountingPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "company"
+              },
+              {
+                "var": "entityInTableItemTwoOrThree"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "differentAccountingPeriod"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "9-5",
+      "provision_key": "v3:6f55c148a429c8dd59db5b1b21853048cf6d796275029fd76195f6f4b15e4788",
+      "extractor_version": 5,
+      "excerpt_sha256": "90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-5 Entities that work out their income tax by reference to something other than taxable income / subsection (2)"
     }
   ]
 }

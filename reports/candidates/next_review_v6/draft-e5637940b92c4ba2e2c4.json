@@ -1,0 +1,150 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:28:11.201869+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "78A",
+  "provision_key": "v3:6c930c705cf1d2d1f5edc1f7ee8a9de5dee5fb22bab48d2d0e234e288eac9efa",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 78A Exception: Aboriginal and Torres Strait Islander traditional laws and customs",
+  "extractor_version": 5,
+  "provision_sha256": "29e94cb8930546a7496ce6fe2fc02634b6090df714a994e39df2f16f2ee10b45",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 316,
+    "sha256": "29e94cb8930546a7496ce6fe2fc02634b6090df714a994e39df2f16f2ee10b45"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_e5637940b92c4ba2e2c4.",
+  "usage": {
+    "elapsed_ms": 3426.72,
+    "prompt_sha256": "57851283b0a3d4f6d57c8a5be4f5dde4debb265388dd4f2595bbc771c8ef62dd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 373,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 332,
+    "load_duration_ns": 130454054
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3426.72,
+        "prompt_sha256": "57851283b0a3d4f6d57c8a5be4f5dde4debb265388dd4f2595bbc771c8ef62dd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 373,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 332,
+        "load_duration_ns": 130454054
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_e5637940b92c4ba2e2c4",
+    "meaning": "true means the opinion of a member of an Aboriginal or Torres Strait Islander group about the existence or non-existence, or the content, of the traditional laws and customs of the group is admissible as evidence under section 78A Exception.",
+    "inputs": [
+      "opinion_expressed",
+      "member_of_group",
+      "about_traditional_laws",
+      "existence_or_non_existence",
+      "content_of_customs"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "opinion_expressed",
+          "value": true
+        },
+        {
+          "input": "member_of_group",
+          "value": true
+        },
+        {
+          "input": "about_traditional_laws",
+          "value": true
+        },
+        {
+          "input": "existence_or_non_existence",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "opinion_expressed",
+          "value": true
+        },
+        {
+          "input": "member_of_group",
+          "value": true
+        },
+        {
+          "input": "about_traditional_laws",
+          "value": true
+        },
+        {
+          "input": "content_of_customs",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not cover opinions about other matters not related to traditional laws and customs",
+      "does not cover non-members of Aboriginal or Torres Strait Islander groups",
+      "does not cover opinions not expressed by members of the group"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "opinion_expressed"
+          },
+          {
+            "var": "member_of_group"
+          },
+          {
+            "var": "about_traditional_laws"
+          },
+          {
+            "var": "existence_or_non_existence"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "opinion_expressed"
+          },
+          {
+            "var": "member_of_group"
+          },
+          {
+            "var": "about_traditional_laws"
+          },
+          {
+            "var": "content_of_customs"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 82,
+    "end": 316,
+    "sha256": "67432342f5d203542d54f5c1bddb63546677cac95c9cfa4f4e07aa36c6304c87"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

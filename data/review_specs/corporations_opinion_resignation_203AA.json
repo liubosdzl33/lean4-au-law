@@ -1,0 +1,256 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "203AA",
+  "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+  "provision_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "203AA": {
+      "start": 0,
+      "end": 2803,
+      "sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397"
+    },
+    "203AA(1)": {
+      "start": 91,
+      "end": 706,
+      "sha256": "2781e64a15aac96057db557e74dee88677a632e0014a8b84f50cfacb52612153"
+    },
+    "203AA(2)": {
+      "start": 706,
+      "end": 1384,
+      "sha256": "8f079aae57998bda27ee88ad67f550d51fe32cf3b1fd788c5bfdaa14527c26fc"
+    },
+    "203AA(3)": {
+      "start": 1384,
+      "end": 1543,
+      "sha256": "ebd8e48a768c82de72e99ec1614e74cf76cfc673dadbe57a3b410b26fe41b1ff"
+    },
+    "203AA(4)": {
+      "start": 1543,
+      "end": 1884,
+      "sha256": "f97b8de0f91bc604a4cb6f5fbd9ec946d52ab63de6b2da5a88fe9eb46c02d65f"
+    },
+    "203AA(5)": {
+      "start": 1884,
+      "end": 2310,
+      "sha256": "78dbe2375f9c2f1021e90d09d6505a72f18b07526577c56b8cae42826393f726"
+    },
+    "203AA(6)": {
+      "start": 2310,
+      "end": 2563,
+      "sha256": "39e7209af26d293926bfa7d03c390777a8ca5256b6cd6e24bc075d5ee34ce1b5"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_resign_timely",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicNotifiedUnder205",
+        "within28Days"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicNotifiedUnder205"
+          },
+          {
+            "var": "within28Days"
+          }
+        ]
+      },
+      "review_note": "Timely notification under the specified provisions uses the day the person stopped being a director.",
+      "passage_ids": [
+        "203AA(1)"
+      ]
+    },
+    {
+      "id": "corp_resign_late",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicNotifiedUnder205",
+        "within28Days",
+        "writtenNoticeLodged"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "asicNotifiedUnder205"
+                },
+                {
+                  "var": "within28Days"
+                }
+              ]
+            }
+          },
+          {
+            "var": "writtenNoticeLodged"
+          }
+        ]
+      },
+      "review_note": "Otherwise the effective day is the day written notice is lodged with ASIC.",
+      "passage_ids": [
+        "203AA(1)"
+      ]
+    },
+    {
+      "id": "corp_resign_fix",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "effectiveDayDiffers",
+        "applicationInAccordanceWith5",
+        "applicantSatisfiesActualDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "effectiveDayDiffers"
+          },
+          {
+            "var": "applicationInAccordanceWith5"
+          },
+          {
+            "var": "applicantSatisfiesActualDay"
+          }
+        ]
+      },
+      "review_note": "ASIC or the Court may fix the actual resignation day on the specified application and showing.",
+      "passage_ids": [
+        "203AA(2)"
+      ]
+    },
+    {
+      "id": "corp_resign_court_equitable_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "courtWouldFixDay",
+        "justAndEquitable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtWouldFixDay"
+          },
+          {
+            "not": {
+              "var": "justAndEquitable"
+            }
+          }
+        ]
+      },
+      "review_note": "The Court must not fix the day unless satisfied it is just and equitable.",
+      "passage_ids": [
+        "203AA(3)"
+      ]
+    },
+    {
+      "id": "corp_resign_asic_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "asicWouldFixDay",
+        "conductConsidered",
+        "delayReasonsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicWouldFixDay"
+          },
+          {
+            "var": "conductConsidered"
+          },
+          {
+            "var": "delayReasonsConsidered"
+          }
+        ]
+      },
+      "review_note": "ASIC must have regard to notification conduct and reasons for delay before fixing the day.",
+      "passage_ids": [
+        "203AA(4)"
+      ]
+    },
+    {
+      "id": "corp_resign_asic_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "applicationToAsic",
+        "within56Days",
+        "prescribedForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationToAsic"
+          },
+          {
+            "var": "within56Days"
+          },
+          {
+            "var": "prescribedForm"
+          }
+        ]
+      },
+      "review_note": "An application to ASIC must be timely and lodged in the prescribed form.",
+      "passage_ids": [
+        "203AA(5)"
+      ]
+    },
+    {
+      "id": "corp_resign_court_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "applicationToCourt",
+        "within12Months",
+        "longerPeriodAllowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationToCourt"
+          },
+          {
+            "or": [
+              {
+                "var": "within12Months"
+              },
+              {
+                "var": "longerPeriodAllowed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A court application must be within 12 months or a longer period allowed by the Court.",
+      "passage_ids": [
+        "203AA(5)"
+      ]
+    },
+    {
+      "id": "corp_resign_order_lodgment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "courtFixedDay"
+      ],
+      "formula": {
+        "var": "courtFixedDay"
+      },
+      "review_note": "The applicant must lodge a copy of the order with ASIC within two business days.",
+      "passage_ids": [
+        "203AA(6)"
+      ]
+    }
+  ]
+}

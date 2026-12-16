@@ -1,0 +1,183 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "203D",
+  "provision_key": "v3:e098e5a9199c58706f2eb0986ecb0272b09fcd8dab9332c041609031d6675ae9",
+  "provision_sha256": "3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "203D": {
+      "start": 0,
+      "end": 2695,
+      "sha256": "3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1"
+    },
+    "203D(1)": {
+      "start": 76,
+      "end": 821,
+      "sha256": "d9939cbcefa514043226f55de32824feed4f06c07e8b352f6ef6a5435b6aaba8"
+    },
+    "203D(2)": {
+      "start": 821,
+      "end": 1298,
+      "sha256": "e44302ce3129ed1313e2a3304e30b4b30fcbc3bbe27ab5227211ca3ffec7c6bf"
+    },
+    "203D(3)": {
+      "start": 1298,
+      "end": 1443,
+      "sha256": "51c20eb4eb2f0c6fc5ac88c6020927f1bff8ab9dd54479f93011c949a6aa2a6a"
+    },
+    "203D(4)": {
+      "start": 1443,
+      "end": 1710,
+      "sha256": "bb20ce65fa09c9c823fcd96628c92a1964556539ef1cff4b33dbbb1c796ee46f"
+    },
+    "203D(6)": {
+      "start": 2068,
+      "end": 2209,
+      "sha256": "9882d8bb016a83075d2cf65e2839c778769834f77ef94b44c92b975afd84c983"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_public_removal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "publicCompany",
+        "resolutionPassed",
+        "awaitingRepresentativeReplacement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "publicCompany"
+          },
+          {
+            "var": "resolutionPassed"
+          },
+          {
+            "not": {
+              "var": "awaitingRepresentativeReplacement"
+            }
+          }
+        ]
+      },
+      "review_note": "A public company may remove a director by resolution, subject to the representative replacement rule.",
+      "passage_ids": [
+        "203D(1)"
+      ]
+    },
+    {
+      "id": "corp_representative_delay",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "removalResolutionPassed",
+        "representsParticularInterests",
+        "replacementNotAppointed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removalResolutionPassed"
+          },
+          {
+            "var": "representsParticularInterests"
+          },
+          {
+            "var": "replacementNotAppointed"
+          }
+        ]
+      },
+      "review_note": "Removal of the specified representative director does not take effect until a replacement is appointed.",
+      "passage_ids": [
+        "203D(1)"
+      ]
+    },
+    {
+      "id": "corp_removal_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "noticeOfIntentionGiven",
+        "atLeastTwoMonthsBefore",
+        "meetingCalledAfterNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeOfIntentionGiven"
+          },
+          {
+            "or": [
+              {
+                "var": "atLeastTwoMonthsBefore"
+              },
+              {
+                "var": "meetingCalledAfterNotice"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The ordinary notice period is two months, with the specified later-called meeting exception.",
+      "passage_ids": [
+        "203D(2)"
+      ]
+    },
+    {
+      "id": "corp_removal_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "noticeReceived"
+      ],
+      "formula": {
+        "var": "noticeReceived"
+      },
+      "review_note": "The company must give the director a copy as soon as practicable.",
+      "passage_ids": [
+        "203D(3)"
+      ]
+    },
+    {
+      "id": "corp_removal_speak",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "removalMotion"
+      ],
+      "formula": {
+        "var": "removalMotion"
+      },
+      "review_note": "The director may speak to the motion regardless of membership.",
+      "passage_ids": [
+        "203D(4)"
+      ]
+    },
+    {
+      "id": "corp_removal_statement_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "overThousandWords",
+        "defamatory"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "overThousandWords"
+          },
+          {
+            "var": "defamatory"
+          }
+        ]
+      },
+      "review_note": "The statement need not be circulated if it exceeds 1,000 words or is defamatory.",
+      "passage_ids": [
+        "203D(6)"
+      ]
+    }
+  ]
+}

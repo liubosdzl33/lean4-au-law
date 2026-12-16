@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:26:54.350392+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "77",
+  "provision_key": "v3:bc6372b9463f917a1e250eb2f7e8b977bd84dbe42c99ffc799fc4349cd64651e",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 77 Exception: evidence relevant otherwise than as opinion evidence",
+  "extractor_version": 5,
+  "provision_sha256": "ef1748a0415c64679869ac009ea41e9c594784810aa520a73dccfc2c69254429",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 278,
+    "sha256": "ef1748a0415c64679869ac009ea41e9c594784810aa520a73dccfc2c69254429"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f9b071a473547f187650.",
+  "usage": {
+    "elapsed_ms": 2061.85,
+    "prompt_sha256": "98b89219d7235c1f7e63920c167566f9a396ad15ce7d89dd0301be096ae52b96",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 358,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 130358092
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2061.85,
+        "prompt_sha256": "98b89219d7235c1f7e63920c167566f9a396ad15ce7d89dd0301be096ae52b96",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 358,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 130358092
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_f9b071a473547f187650",
+    "meaning": "true means the opinion evidence is admitted for a purpose other than proof of the existence of a fact about which the opinion was expressed",
+    "inputs": [
+      "opinion_evidence_admitted",
+      "purpose_not_proof_of_fact_existence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "opinion_evidence_admitted",
+          "value": true
+        },
+        {
+          "input": "purpose_not_proof_of_fact_existence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the specific fact about which the opinion was expressed",
+      "does not model the nature of the purpose for which the evidence is admitted",
+      "does not model the scope of 'relevance' beyond the stated purpose"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "opinion_evidence_admitted"
+      },
+      {
+        "var": "purpose_not_proof_of_fact_existence"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 67,
+    "end": 278,
+    "sha256": "d7cc5f38e0cafa37ca7d1f51243d186694c8339706bee32d70e78e6e91a731bd"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

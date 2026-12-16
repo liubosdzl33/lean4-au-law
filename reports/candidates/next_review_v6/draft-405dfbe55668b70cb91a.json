@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:27:04.835588+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "66H",
+  "provision_key": "v3:d76cabd1e66218d13afdf3a0737db098f5ef174237421b43ef277fb1c9787c4a",
+  "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66H Approach to be taken in proceedings for child maintenance order",
+  "extractor_version": 5,
+  "provision_sha256": "c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 545,
+    "sha256": "c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_405dfbe55668b70cb91a.",
+  "usage": {
+    "elapsed_ms": 1765.85,
+    "prompt_sha256": "ca64a40d7305edb9f47859a31baf68429778725dba60dcaee6b78b3a080d3215",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 435,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 159,
+    "load_duration_ns": 130567865
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1765.85,
+        "prompt_sha256": "ca64a40d7305edb9f47859a31baf68429778725dba60dcaee6b78b3a080d3215",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 435,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 159,
+        "load_duration_ns": 130567865
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_405dfbe55668b70cb91a",
+    "meaning": "the court must consider the financial support necessary for the maintenance of the child",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the financial support necessary for the maintenance of the child is not explicitly defined in this subsection",
+      "the court's discretion in determining financial contributions is not modeled",
+      "the expansion in section 66J and 66K is not included in the rule"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 67,
+    "sha256": "0c99fd3c21f9e3c158b4b2e9cda66b55ba0535ed1da9b168d2f5c616cfd4233a"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

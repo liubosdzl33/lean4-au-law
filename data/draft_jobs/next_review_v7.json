@@ -1,0 +1,156 @@
+{
+  "jobs": [
+    {
+      "name": "draft-2f6b95228ef500c3ca96",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:68bd092c34e2532d55ed56225425c0b2d199da70a4865d53b5634c67bc70a463",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_2f6b95228ef500c3ca96."
+    },
+    {
+      "name": "draft-f9a445bc9f3201ef617f",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f9a445bc9f3201ef617f."
+    },
+    {
+      "name": "draft-89e7587bbe4c437f2a47",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:019e933aeb40742a2cc4b1355703d5f3af9f4547bba6844906dcf2870246a63d",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_89e7587bbe4c437f2a47."
+    },
+    {
+      "name": "draft-05e2d594457935d76659",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:211f89a9f7a2aa77cc4ff010240b3df3ac79d0fd4c1758c2c9f1e261e38f2443",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_05e2d594457935d76659."
+    },
+    {
+      "name": "draft-59a1e6814b289a27f71d",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:471b3044552f115d1ed38a3d6ad28892aa8ea7bf9c6b502e3a9b850a506b02e1",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_59a1e6814b289a27f71d."
+    },
+    {
+      "name": "draft-b3dbee889d36fda6b43a",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:48ccefd473ea6f7766bc48d622c0d6c9c6fd55161c35e10fa7cb5ccb60d5b4e5",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b3dbee889d36fda6b43a."
+    },
+    {
+      "name": "draft-0c6051309ee975bbddfd",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:afa512ed6643c2dbcf9bf8831ac77f0858378b403dcaf2fb42a863c6e8ec0610",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_0c6051309ee975bbddfd."
+    },
+    {
+      "name": "draft-e6968dad2ee6d7467211",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:2a6fd5fa740020e26321f22d64cd8d169ed200150025422a4cceb82cf756df02",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_e6968dad2ee6d7467211."
+    },
+    {
+      "name": "draft-8c4681869258f0eb5084",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:0ef722bf867a6a59f78a7fc2cad1dce9d62f7065dc4ebded20fd069e85b92393",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8c4681869258f0eb5084."
+    },
+    {
+      "name": "draft-717654812a756e3520d0",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:4b20635eaa64daf91373ccf02c9b663b3915c6b06fde8a140384bdebe1ac410a",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_717654812a756e3520d0."
+    },
+    {
+      "name": "draft-5a5b7a42b48f171ca42b",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:670b038487cc2ae008996d274118633480e56fa54b7c5df2cbe6a4909bc33313",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_5a5b7a42b48f171ca42b."
+    },
+    {
+      "name": "draft-f141f2cb1bc446512c94",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:7fd1c6817b5a9bde316f58fa0ec79f52aaec98483f69f1d7c362d9e3874613cd",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f141f2cb1bc446512c94."
+    },
+    {
+      "name": "draft-77a3e92a90fa918eb856",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:7fc0cddd9ec3d73783d17ea00acdcf396db2a03c265775312122bbc0c0eb414e",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_77a3e92a90fa918eb856."
+    },
+    {
+      "name": "draft-db57a2eac28cf78c722d",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:07a1f5e4cf64564894f6164b3540db70b79f454c4b2d1d6493512f1a336adf48",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_db57a2eac28cf78c722d."
+    },
+    {
+      "name": "draft-ba1943e301b27161275e",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:a3b9d7a9de54b7996fb7e6e19ef1e4fccaaddcfa36bf678a9cf82997f42ddee4",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_ba1943e301b27161275e."
+    },
+    {
+      "name": "draft-d24d2b6072f7380f7051",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:08502c0607f64e4475214ef6d80a1030f72faf84510e5ca482abeea4684e1633",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_d24d2b6072f7380f7051."
+    },
+    {
+      "name": "draft-5d253dc3e6bf0ebbd815",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:2b559f99ebd9df52266dc4242ebd1737af898bdb0b72113395ea459877bc5941",
+      "focus": "1",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_5d253dc3e6bf0ebbd815."
+    },
+    {
+      "name": "draft-b17f81ece6fb0897125e",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:fb193b639fa0cd08328b2b018263e25a3fa7828f42c87a6aa7ca14fab540efc5",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_b17f81ece6fb0897125e."
+    },
+    {
+      "name": "draft-9b5fe742bee96a852cc0",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:c72de1f5e782be31dc311b67431f36b8de6994183853b85e5286c4258e6b2e62",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_9b5fe742bee96a852cc0."
+    },
+    {
+      "name": "draft-09b36ef9f1a98fc335af",
+      "source_key": "evidence-act-1995",
+      "provision_key": "v3:d80ed7ec84a58360dfe0c86af5298cc58814acfe9f957b03a9718c040ad4a357",
+      "focus": "2",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_09b36ef9f1a98fc335af."
+    }
+  ],
+  "skipped": [
+    {
+      "item_id": "0b7b8fbf4c61d98a93cf5892c3a8cb2892c21730571a82af0aeccc1663f71041",
+      "focus": "",
+      "reason": "span exceeds model context limit"
+    }
+  ],
+  "offset": 0,
+  "total_jobs": 39,
+  "remaining_jobs": 19,
+  "limits": "Drafts are unreviewed. Review source context and cross-references before promotion.",
+  "worklist_sha256": "83406f66a13ad9dea19a9141d2e896913e5fa4fcd77b7ee43c479156b7ea03f6"
+}

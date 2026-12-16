@@ -1,0 +1,119 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "9-5",
+  "provision_key": "v3:6f55c148a429c8dd59db5b1b21853048cf6d796275029fd76195f6f4b15e4788",
+  "provision_sha256": "90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "9-5": {
+      "start": 0,
+      "end": 3499,
+      "sha256": "90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5"
+    },
+    "9-5(1)": {
+      "start": 98,
+      "end": 2679,
+      "sha256": "228c9a2ccacf7e09273108b94aa967adbfd5a8465012198b0f1c426d9fba2f13"
+    },
+    "9-5(2)": {
+      "start": 2679,
+      "end": 3499,
+      "sha256": "ab93bbfac734ec794869444bdbf6dafa2836910e381af7437333179b6ddfd823"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_amit_trustee_table",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "amitTrustee",
+        "underAttributedIncomeOrOverAttributedOffsets"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "amitTrustee"
+          },
+          {
+            "var": "underAttributedIncomeOrOverAttributedOffsets"
+          }
+        ]
+      },
+      "review_note": "The table identifies the AMIT trustee’s liability on specified attribution amounts.",
+      "passage_ids": [
+        "9-5(1)"
+      ]
+    },
+    {
+      "id": "tax_super_provider_table",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "superProvider",
+        "complyingFund",
+        "nonComplyingFund",
+        "noTfnContributionsIncome"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "superProvider"
+          },
+          {
+            "or": [
+              {
+                "var": "complyingFund"
+              },
+              {
+                "var": "nonComplyingFund"
+              }
+            ]
+          },
+          {
+            "var": "noTfnContributionsIncome"
+          }
+        ]
+      },
+      "review_note": "The table identifies no-TFN contributions income as well as taxable income for the specified providers.",
+      "passage_ids": [
+        "9-5(1)"
+      ]
+    },
+    {
+      "id": "tax_table_previous_year",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "company",
+        "entityInTableItemTwoOrThree",
+        "differentAccountingPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "company"
+              },
+              {
+                "var": "entityInTableItemTwoOrThree"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "differentAccountingPeriod"
+            }
+          }
+        ]
+      },
+      "review_note": "For a company or an entity in table item 2 or 3 the income year is the previous financial year, subject to the accounting-period rule.",
+      "passage_ids": [
+        "9-5(2)"
+      ]
+    }
+  ]
+}

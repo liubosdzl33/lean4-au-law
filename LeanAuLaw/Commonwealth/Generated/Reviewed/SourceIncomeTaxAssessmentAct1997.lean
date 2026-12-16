@@ -5005,6 +5005,69 @@ theorem tax_you_general_entities_depends_on_expresslyLimited :
 theorem tax_you_general_entities_rejecting_assignment :
     tax_you_general_entities false false = false := rfl
 
+/- Reviewed on 2026-12-17. The table identifies the AMIT trustee’s liability on specified attribution amounts.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-5 Entities that work out their income tax by reference to something other than taxable income / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5. -/
+def tax_amit_trustee_table (amitTrustee underAttributedIncomeOrOverAttributedOffsets : Bool) : Bool :=
+  (amitTrustee && underAttributedIncomeOrOverAttributedOffsets)
+theorem tax_amit_trustee_table_satisfying_assignment :
+    tax_amit_trustee_table true true = true := rfl
+theorem tax_amit_trustee_table_depends_on_amitTrustee :
+    (tax_amit_trustee_table false true = false) ∧
+      tax_amit_trustee_table true true = true := by constructor <;> rfl
+theorem tax_amit_trustee_table_depends_on_underAttributedIncomeOrOverAttributedOffsets :
+    (tax_amit_trustee_table true false = false) ∧
+      tax_amit_trustee_table true true = true := by constructor <;> rfl
+theorem tax_amit_trustee_table_rejecting_assignment :
+    tax_amit_trustee_table false false = false := rfl
+
+/- Reviewed on 2026-12-17. The table identifies no-TFN contributions income as well as taxable income for the specified providers.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-5 Entities that work out their income tax by reference to something other than taxable income / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5. -/
+def tax_super_provider_table (superProvider complyingFund nonComplyingFund noTfnContributionsIncome : Bool) : Bool :=
+  (superProvider && (complyingFund || nonComplyingFund) && noTfnContributionsIncome)
+theorem tax_super_provider_table_satisfying_assignment :
+    tax_super_provider_table true false true true = true := rfl
+theorem tax_super_provider_table_depends_on_superProvider :
+    (tax_super_provider_table false false true true = false) ∧
+      tax_super_provider_table true false true true = true := by constructor <;> rfl
+theorem tax_super_provider_table_depends_on_complyingFund :
+    (tax_super_provider_table true false false true = false) ∧
+      tax_super_provider_table true true false true = true := by constructor <;> rfl
+theorem tax_super_provider_table_depends_on_nonComplyingFund :
+    (tax_super_provider_table true false false true = false) ∧
+      tax_super_provider_table true false true true = true := by constructor <;> rfl
+theorem tax_super_provider_table_depends_on_noTfnContributionsIncome :
+    (tax_super_provider_table true false true false = false) ∧
+      tax_super_provider_table true false true true = true := by constructor <;> rfl
+theorem tax_super_provider_table_rejecting_assignment :
+    tax_super_provider_table false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a company or an entity in table item 2 or 3 the income year is the previous financial year, subject to the accounting-period rule.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-5 Entities that work out their income tax by reference to something other than taxable income / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 90b73d5e6b0f6a1bb2e64dd8a7e0f70dfe92ff3236e7ffcd76fe30756127f4a5. -/
+def tax_table_previous_year (company entityInTableItemTwoOrThree differentAccountingPeriod : Bool) : Bool :=
+  ((company || entityInTableItemTwoOrThree) && (!differentAccountingPeriod))
+theorem tax_table_previous_year_satisfying_assignment :
+    tax_table_previous_year false true false = true := rfl
+theorem tax_table_previous_year_depends_on_company :
+    (tax_table_previous_year false false false = false) ∧
+      tax_table_previous_year true false false = true := by constructor <;> rfl
+theorem tax_table_previous_year_depends_on_entityInTableItemTwoOrThree :
+    (tax_table_previous_year false false false = false) ∧
+      tax_table_previous_year false true false = true := by constructor <;> rfl
+theorem tax_table_previous_year_depends_on_differentAccountingPeriod :
+    (tax_table_previous_year false true false = true) ∧
+      tax_table_previous_year false true true = false := by constructor <;> rfl
+theorem tax_table_previous_year_rejecting_assignment :
+    tax_table_previous_year false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -7900,5 +7963,41 @@ theorem tax_you_general_entities_input_assignments_are_distinct : (booleanAssign
 theorem tax_you_general_entities_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_you_general_entities_truth_table_true_count : booleanTrueCount tax_you_general_entities_truth_table = 1 := by decide
 theorem tax_you_general_entities_truth_table_false_count : booleanFalseCount tax_you_general_entities_truth_table = 3 := by decide
+
+def tax_amit_trustee_table_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [amitTrustee, underAttributedIncomeOrOverAttributedOffsets] =>
+        tax_amit_trustee_table amitTrustee underAttributedIncomeOrOverAttributedOffsets
+    | _ => false)
+theorem tax_amit_trustee_table_truth_table_row_count : tax_amit_trustee_table_truth_table.length = 4 := by simp [tax_amit_trustee_table_truth_table, booleanAssignments_length]
+theorem tax_amit_trustee_table_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_amit_trustee_table_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_amit_trustee_table_truth_table_true_count : booleanTrueCount tax_amit_trustee_table_truth_table = 1 := by decide
+theorem tax_amit_trustee_table_truth_table_false_count : booleanFalseCount tax_amit_trustee_table_truth_table = 3 := by decide
+
+def tax_super_provider_table_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [superProvider, complyingFund, nonComplyingFund, noTfnContributionsIncome] =>
+        tax_super_provider_table superProvider complyingFund nonComplyingFund noTfnContributionsIncome
+    | _ => false)
+theorem tax_super_provider_table_truth_table_row_count : tax_super_provider_table_truth_table.length = 16 := by simp [tax_super_provider_table_truth_table, booleanAssignments_length]
+theorem tax_super_provider_table_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_super_provider_table_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_super_provider_table_truth_table_true_count : booleanTrueCount tax_super_provider_table_truth_table = 3 := by decide
+theorem tax_super_provider_table_truth_table_false_count : booleanFalseCount tax_super_provider_table_truth_table = 13 := by decide
+
+def tax_table_previous_year_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [company, entityInTableItemTwoOrThree, differentAccountingPeriod] =>
+        tax_table_previous_year company entityInTableItemTwoOrThree differentAccountingPeriod
+    | _ => false)
+theorem tax_table_previous_year_truth_table_row_count : tax_table_previous_year_truth_table.length = 8 := by simp [tax_table_previous_year_truth_table, booleanAssignments_length]
+theorem tax_table_previous_year_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_table_previous_year_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_table_previous_year_truth_table_true_count : booleanTrueCount tax_table_previous_year_truth_table = 3 := by decide
+theorem tax_table_previous_year_truth_table_false_count : booleanFalseCount tax_table_previous_year_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

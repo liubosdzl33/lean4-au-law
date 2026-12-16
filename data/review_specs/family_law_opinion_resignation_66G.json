@@ -1,0 +1,41 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66G",
+  "provision_key": "v3:33e2b9e3f9bafee9004240095d6a2a7c871e7e378fa3656dc84674913bce8c89",
+  "provision_sha256": "580276987890fac7a89ed75eca61a26e6be5f5b7ef44966c3168b6c0196eb812",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66G": {
+      "start": 0,
+      "end": 212,
+      "sha256": "580276987890fac7a89ed75eca61a26e6be5f5b7ef44966c3168b6c0196eb812"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_child_maintenance_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "childMaintenanceProceedings",
+        "subjectToDivisionAnd111AA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "childMaintenanceProceedings"
+          },
+          {
+            "var": "subjectToDivisionAnd111AA"
+          }
+        ]
+      },
+      "review_note": "The court may make an appropriate child maintenance order subject to the Division and section 111AA.",
+      "passage_ids": [
+        "66G"
+      ]
+    }
+  ]
+}

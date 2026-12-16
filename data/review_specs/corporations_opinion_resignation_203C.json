@@ -1,0 +1,72 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "203C",
+  "provision_key": "v3:ca6fa47714df8fd3fd2feeee897e57053bbad38276f2d364c7b03f8ce5d38dc5",
+  "provision_sha256": "bf2db04f00c68513560e55a748f974097d07ac1e8d48975320f8bb8594d7ae99",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "203C": {
+      "start": 0,
+      "end": 228,
+      "sha256": "bf2db04f00c68513560e55a748f974097d07ac1e8d48975320f8bb8594d7ae99"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_private_removal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "proprietaryCompany",
+        "resolutionPassed",
+        "replaceableRuleApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietaryCompany"
+          },
+          {
+            "var": "resolutionPassed"
+          },
+          {
+            "var": "replaceableRuleApplies"
+          }
+        ]
+      },
+      "review_note": "A proprietary company may remove a director by resolution under the replaceable rule.",
+      "passage_ids": [
+        "203C"
+      ]
+    },
+    {
+      "id": "corp_private_replacement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "proprietaryCompany",
+        "replacementResolutionPassed",
+        "replaceableRuleApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proprietaryCompany"
+          },
+          {
+            "var": "replacementResolutionPassed"
+          },
+          {
+            "var": "replaceableRuleApplies"
+          }
+        ]
+      },
+      "review_note": "The proprietary company may appoint another director instead by resolution.",
+      "passage_ids": [
+        "203C"
+      ]
+    }
+  ]
+}

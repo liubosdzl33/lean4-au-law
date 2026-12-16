@@ -1,0 +1,45 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "203A",
+  "provision_key": "v3:dcf11e23e01a8832e6aa1b262b9b87f6df46ea54d6a8bb3da94515a9c482eae1",
+  "provision_sha256": "0f7840a5a3e0f73dfd12ed654f60b6148fa7cae9f95490247930f3969a89fd24",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "203A": {
+      "start": 0,
+      "end": 242,
+      "sha256": "0f7840a5a3e0f73dfd12ed654f60b6148fa7cae9f95490247930f3969a89fd24"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_resign_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "director",
+        "writtenNoticeAtRegisteredOffice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "director"
+          },
+          {
+            "var": "writtenNoticeAtRegisteredOffice"
+          }
+        ]
+      },
+      "review_note": "A director may resign by written notice to the company at its registered office where the replaceable rule applies.",
+      "passage_ids": [
+        "203A"
+      ]
+    }
+  ]
+}

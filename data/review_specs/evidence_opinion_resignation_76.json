@@ -1,0 +1,76 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "76",
+  "provision_key": "v3:261ab61e270a1e32dd9e0e663e3421194822d55f09f35a4531b7b776da1eae27",
+  "provision_sha256": "ce9b9ca2ceffaf014522bd2951492e3889a87575c9d52eabf84d4cc86eca4838",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "76": {
+      "start": 0,
+      "end": 1113,
+      "sha256": "ce9b9ca2ceffaf014522bd2951492e3889a87575c9d52eabf84d4cc86eca4838"
+    },
+    "76(1)": {
+      "start": 594,
+      "end": 865,
+      "sha256": "d52ec5da9041dff45a63de00bfea7667361b7b6b660fb5fdeeaed74282fe2c89"
+    },
+    "76(2)": {
+      "start": 865,
+      "end": 1113,
+      "sha256": "55206cd017fb87f3598ecf8ebd3c61c76a67af0b34e66fd2d916f5a71098288d"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_opinion_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "opinionToProveFactExpressed",
+        "applicableException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "opinionToProveFactExpressed"
+          },
+          {
+            "not": {
+              "var": "applicableException"
+            }
+          }
+        ]
+      },
+      "review_note": "Opinion evidence is inadmissible to prove the fact about which the opinion was expressed, subject to exceptions.",
+      "passage_ids": [
+        "76(1)"
+      ]
+    },
+    {
+      "id": "evidence_opinion_certificate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "documentUnderOtherActRegulations",
+        "regulationsGiveEvidentiaryEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentUnderOtherActRegulations"
+          },
+          {
+            "var": "regulationsGiveEvidentiaryEffect"
+          }
+        ]
+      },
+      "review_note": "The rule does not apply to the extent that the regulations give the document evidentiary effect.",
+      "passage_ids": [
+        "76(2)"
+      ]
+    }
+  ]
+}

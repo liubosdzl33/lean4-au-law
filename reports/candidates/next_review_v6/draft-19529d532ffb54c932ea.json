@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:26:40.303126+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "9-1A",
+  "provision_key": "v3:075f2cd19d549c65507e89c0b1a4fe34d0a5edb3d63830a6844399f33514b13b",
+  "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-1A Effect of this Division",
+  "extractor_version": 5,
+  "provision_sha256": "ea0330547e6442399487e0b2c08e74507f6ab51f1a43b922f3a7f76a21e96dfc",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 58,
+    "sha256": "ea0330547e6442399487e0b2c08e74507f6ab51f1a43b922f3a7f76a21e96dfc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_19529d532ffb54c932ea.",
+  "usage": {
+    "elapsed_ms": 1552.51,
+    "prompt_sha256": "22d6d74dace9b032984354e2e0c1a3230480a6cc919449a2edb6956c52b880c9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 347,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 140,
+    "load_duration_ns": 135614161
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1552.51,
+        "prompt_sha256": "22d6d74dace9b032984354e2e0c1a3230480a6cc919449a2edb6956c52b880c9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 347,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 140,
+        "load_duration_ns": 135614161
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_19529d532ffb54c932ea",
+    "meaning": "true means the Division is a Guide",
+    "inputs": [
+      "division_is_guide"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "division_is_guide",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the purpose or application of the Guide",
+      "does not model the scope of the Guide",
+      "does not model the exceptions to the Guide's application"
+    ]
+  },
+  "formula": {
+    "var": "division_is_guide"
+  },
+  "evidence_span": {
+    "start": 31,
+    "end": 58,
+    "sha256": "8c525922c6dc99b6e3aae1bd008037238ca64ff2099615f204c3ee0ebaccb4f3"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

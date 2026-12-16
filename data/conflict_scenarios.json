@@ -10293,6 +10293,480 @@
       },
       "expect": "disjoint",
       "interpretation": "The military invalidity pathway requires that kind of income stream."
+    },
+    {
+      "id": "opinion-resignation-resign-timely-late",
+      "variables": [
+        "asicNotifiedUnder205",
+        "within28Days",
+        "writtenNoticeLodged"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_resign_timely",
+          "inputs": {
+            "asicNotifiedUnder205": {
+              "var": "asicNotifiedUnder205"
+            },
+            "within28Days": {
+              "var": "within28Days"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_resign_late",
+          "inputs": {
+            "asicNotifiedUnder205": {
+              "var": "asicNotifiedUnder205"
+            },
+            "within28Days": {
+              "var": "within28Days"
+            },
+            "writtenNoticeLodged": {
+              "var": "writtenNoticeLodged"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The timely and fallback effective-day paths are mutually exclusive."
+    },
+    {
+      "id": "opinion-resignation-resign-last-director",
+      "variables": [
+        "noDirectorAtEndOfDay",
+        "windingUpException"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_last_director_bar",
+          "inputs": {
+            "noDirectorAtEndOfDay": {
+              "var": "noDirectorAtEndOfDay"
+            },
+            "windingUpException": {
+              "var": "windingUpException"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "windingUpException"
+      },
+      "expect": "disjoint",
+      "interpretation": "The winding-up exception removes the last-director bar."
+    },
+    {
+      "id": "opinion-resignation-resign-asic-deadline",
+      "variables": [
+        "applicationToAsic",
+        "prescribedForm",
+        "within56Days"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_resign_asic_application",
+          "inputs": {
+            "applicationToAsic": {
+              "var": "applicationToAsic"
+            },
+            "within56Days": {
+              "var": "within56Days"
+            },
+            "prescribedForm": {
+              "var": "prescribedForm"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within56Days"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The ASIC application route requires the 56-day deadline."
+    },
+    {
+      "id": "opinion-resignation-resign-court-equity",
+      "variables": [
+        "courtWouldFixDay",
+        "justAndEquitable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_resign_court_equitable_bar",
+          "inputs": {
+            "courtWouldFixDay": {
+              "var": "courtWouldFixDay"
+            },
+            "justAndEquitable": {
+              "var": "justAndEquitable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "justAndEquitable"
+      },
+      "expect": "disjoint",
+      "interpretation": "The equitable bar applies when the Court lacks the required satisfaction."
+    },
+    {
+      "id": "opinion-resignation-removal-representative",
+      "variables": [
+        "publicCompany",
+        "removalResolutionPassed",
+        "replacementNotAppointed",
+        "representsParticularInterests"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_representative_delay",
+          "inputs": {
+            "removalResolutionPassed": {
+              "var": "removalResolutionPassed"
+            },
+            "representsParticularInterests": {
+              "var": "representsParticularInterests"
+            },
+            "replacementNotAppointed": {
+              "var": "replacementNotAppointed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_public_removal",
+          "inputs": {
+            "publicCompany": {
+              "var": "publicCompany"
+            },
+            "resolutionPassed": {
+              "var": "removalResolutionPassed"
+            },
+            "awaitingRepresentativeReplacement": {
+              "and": [
+                {
+                  "var": "representsParticularInterests"
+                },
+                {
+                  "var": "replacementNotAppointed"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A representative removal waits for the replacement appointment."
+    },
+    {
+      "id": "opinion-resignation-opinion-lay-exception",
+      "variables": [
+        "basedOnPerception",
+        "necessaryForAdequateAccount",
+        "opinionToProveFactExpressed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_opinion_exclusion",
+          "inputs": {
+            "opinionToProveFactExpressed": {
+              "var": "opinionToProveFactExpressed"
+            },
+            "applicableException": {
+              "rule": {
+                "id": "evidence_lay_opinion",
+                "inputs": {
+                  "basedOnPerception": {
+                    "var": "basedOnPerception"
+                  },
+                  "necessaryForAdequateAccount": {
+                    "var": "necessaryForAdequateAccount"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_lay_opinion",
+          "inputs": {
+            "basedOnPerception": {
+              "var": "basedOnPerception"
+            },
+            "necessaryForAdequateAccount": {
+              "var": "necessaryForAdequateAccount"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying lay opinion is outside the opinion-rule exclusion."
+    },
+    {
+      "id": "opinion-resignation-opinion-expert-exception",
+      "variables": [
+        "opinionToProveFactExpressed",
+        "specialisedKnowledgeFromTrainingStudyOrExperience",
+        "whollyOrSubstantiallyBasedOnKnowledge"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_opinion_exclusion",
+          "inputs": {
+            "opinionToProveFactExpressed": {
+              "var": "opinionToProveFactExpressed"
+            },
+            "applicableException": {
+              "rule": {
+                "id": "evidence_expert_opinion",
+                "inputs": {
+                  "specialisedKnowledgeFromTrainingStudyOrExperience": {
+                    "var": "specialisedKnowledgeFromTrainingStudyOrExperience"
+                  },
+                  "whollyOrSubstantiallyBasedOnKnowledge": {
+                    "var": "whollyOrSubstantiallyBasedOnKnowledge"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_expert_opinion",
+          "inputs": {
+            "specialisedKnowledgeFromTrainingStudyOrExperience": {
+              "var": "specialisedKnowledgeFromTrainingStudyOrExperience"
+            },
+            "whollyOrSubstantiallyBasedOnKnowledge": {
+              "var": "whollyOrSubstantiallyBasedOnKnowledge"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying specialised opinion is outside the opinion-rule exclusion."
+    },
+    {
+      "id": "opinion-resignation-opinion-certificate",
+      "variables": [
+        "documentUnderOtherActRegulations",
+        "opinionToProveFactExpressed",
+        "regulationsGiveEvidentiaryEffect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_opinion_exclusion",
+          "inputs": {
+            "opinionToProveFactExpressed": {
+              "var": "opinionToProveFactExpressed"
+            },
+            "applicableException": {
+              "rule": {
+                "id": "evidence_opinion_certificate",
+                "inputs": {
+                  "documentUnderOtherActRegulations": {
+                    "var": "documentUnderOtherActRegulations"
+                  },
+                  "regulationsGiveEvidentiaryEffect": {
+                    "var": "regulationsGiveEvidentiaryEffect"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "evidence_opinion_certificate",
+          "inputs": {
+            "documentUnderOtherActRegulations": {
+              "var": "documentUnderOtherActRegulations"
+            },
+            "regulationsGiveEvidentiaryEffect": {
+              "var": "regulationsGiveEvidentiaryEffect"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The certificate exception operates to the extent of its evidentiary effect."
+    },
+    {
+      "id": "opinion-resignation-opinion-lay-necessity",
+      "variables": [
+        "basedOnPerception",
+        "necessaryForAdequateAccount"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_lay_opinion",
+          "inputs": {
+            "basedOnPerception": {
+              "var": "basedOnPerception"
+            },
+            "necessaryForAdequateAccount": {
+              "var": "necessaryForAdequateAccount"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "necessaryForAdequateAccount"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The lay exception requires necessity for an adequate account or understanding."
+    },
+    {
+      "id": "opinion-resignation-opinion-expert-basis",
+      "variables": [
+        "specialisedKnowledgeFromTrainingStudyOrExperience",
+        "whollyOrSubstantiallyBasedOnKnowledge"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "evidence_expert_opinion",
+          "inputs": {
+            "specialisedKnowledgeFromTrainingStudyOrExperience": {
+              "var": "specialisedKnowledgeFromTrainingStudyOrExperience"
+            },
+            "whollyOrSubstantiallyBasedOnKnowledge": {
+              "var": "whollyOrSubstantiallyBasedOnKnowledge"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "whollyOrSubstantiallyBasedOnKnowledge"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Specialised knowledge must substantially ground the opinion."
+    },
+    {
+      "id": "opinion-resignation-child-resources-other",
+      "variables": [
+        "otherPersonResources",
+        "specialCircumstancesAppropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_other_resources_disregard",
+          "inputs": {
+            "otherPersonResources": {
+              "var": "otherPersonResources"
+            },
+            "specialCircumstancesAppropriate": {
+              "var": "specialCircumstancesAppropriate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "specialCircumstancesAppropriate"
+      },
+      "expect": "disjoint",
+      "interpretation": "Special circumstances may permit consideration of another person’s resources."
+    },
+    {
+      "id": "opinion-resignation-child-needs-factors",
+      "variables": [
+        "ageConsidered",
+        "educationOrTrainingConsidered",
+        "specialNeedsConsidered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_needs_mandatory",
+          "inputs": {
+            "ageConsidered": {
+              "var": "ageConsidered"
+            },
+            "educationOrTrainingConsidered": {
+              "var": "educationOrTrainingConsidered"
+            },
+            "specialNeedsConsidered": {
+              "var": "specialNeedsConsidered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "specialNeedsConsidered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The mandatory consideration screen includes special needs."
+    },
+    {
+      "id": "opinion-resignation-research-discretion",
+      "variables": [
+        "courtConsidersAppropriate",
+        "relevantPublishedResearch"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_needs_research",
+          "inputs": {
+            "relevantPublishedResearch": {
+              "var": "relevantPublishedResearch"
+            },
+            "courtConsidersAppropriate": {
+              "var": "courtConsidersAppropriate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "courtConsidersAppropriate"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Published research may be considered to the extent appropriate."
+    },
+    {
+      "id": "opinion-resignation-tax-accounting-period",
+      "variables": [
+        "company",
+        "differentAccountingPeriod",
+        "entityInTableItemTwoOrThree"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_table_previous_year",
+          "inputs": {
+            "company": {
+              "var": "company"
+            },
+            "entityInTableItemTwoOrThree": {
+              "var": "entityInTableItemTwoOrThree"
+            },
+            "differentAccountingPeriod": {
+              "var": "differentAccountingPeriod"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "differentAccountingPeriod"
+      },
+      "expect": "disjoint",
+      "interpretation": "The previous-financial-year screen excludes a different accounting period."
     }
   ]
 }

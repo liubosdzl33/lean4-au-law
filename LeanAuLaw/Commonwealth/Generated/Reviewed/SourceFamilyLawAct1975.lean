@@ -2488,6 +2488,162 @@ theorem family_maintenance_welfare_applicant_depends_on_relevantChildWelfareOffi
 theorem family_maintenance_welfare_applicant_rejecting_assignment :
     family_maintenance_welfare_applicant false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The court may make an appropriate child maintenance order subject to the Division and section 111AA.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66G Court’s power to make child maintenance order.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 580276987890fac7a89ed75eca61a26e6be5f5b7ef44966c3168b6c0196eb812. -/
+def family_child_maintenance_power (childMaintenanceProceedings subjectToDivisionAnd111AA : Bool) : Bool :=
+  (childMaintenanceProceedings && subjectToDivisionAnd111AA)
+theorem family_child_maintenance_power_satisfying_assignment :
+    family_child_maintenance_power true true = true := rfl
+theorem family_child_maintenance_power_depends_on_childMaintenanceProceedings :
+    (family_child_maintenance_power false true = false) ∧
+      family_child_maintenance_power true true = true := by constructor <;> rfl
+theorem family_child_maintenance_power_depends_on_subjectToDivisionAnd111AA :
+    (family_child_maintenance_power true false = false) ∧
+      family_child_maintenance_power true true = true := by constructor <;> rfl
+theorem family_child_maintenance_power_rejecting_assignment :
+    family_child_maintenance_power false false = false := rfl
+
+/- Reviewed on 2026-12-17. The court must consider necessary financial support for the child.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66H Approach to be taken in proceedings for child maintenance order.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7. -/
+def family_maintenance_consider (childMaintenanceOrderProceedings : Bool) : Bool :=
+  childMaintenanceOrderProceedings
+theorem family_maintenance_consider_satisfying_assignment :
+    family_maintenance_consider true = true := rfl
+theorem family_maintenance_consider_depends_on_childMaintenanceOrderProceedings :
+    (family_maintenance_consider false = false) ∧
+      family_maintenance_consider true = true := by constructor <;> rfl
+theorem family_maintenance_consider_rejecting_assignment :
+    family_maintenance_consider false = false := rfl
+
+/- Reviewed on 2026-12-17. The court must determine the contributions that should be made by parties to the proceedings.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66H Approach to be taken in proceedings for child maintenance order.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7. -/
+def family_maintenance_determine (childMaintenanceOrderProceedings : Bool) : Bool :=
+  childMaintenanceOrderProceedings
+theorem family_maintenance_determine_satisfying_assignment :
+    family_maintenance_determine true = true := rfl
+theorem family_maintenance_determine_depends_on_childMaintenanceOrderProceedings :
+    (family_maintenance_determine false = false) ∧
+      family_maintenance_determine true = true := by constructor <;> rfl
+theorem family_maintenance_determine_rejecting_assignment :
+    family_maintenance_determine false = false := rfl
+
+/- Reviewed on 2026-12-17. These are the specified matters to consider in determining necessary support.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8. -/
+def family_maintenance_factors (matterIs66B matterIsProperNeeds matterIsChildResources : Bool) : Bool :=
+  (matterIs66B || matterIsProperNeeds || matterIsChildResources)
+theorem family_maintenance_factors_satisfying_assignment :
+    family_maintenance_factors false false true = true := rfl
+theorem family_maintenance_factors_depends_on_matterIs66B :
+    (family_maintenance_factors false false false = false) ∧
+      family_maintenance_factors true false false = true := by constructor <;> rfl
+theorem family_maintenance_factors_depends_on_matterIsProperNeeds :
+    (family_maintenance_factors false false false = false) ∧
+      family_maintenance_factors false true false = true := by constructor <;> rfl
+theorem family_maintenance_factors_depends_on_matterIsChildResources :
+    (family_maintenance_factors false false false = false) ∧
+      family_maintenance_factors false false true = true := by constructor <;> rfl
+theorem family_maintenance_factors_rejecting_assignment :
+    family_maintenance_factors false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Age, education or training and special needs are mandatory considerations for proper needs.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8. -/
+def family_needs_mandatory (ageConsidered educationOrTrainingConsidered specialNeedsConsidered : Bool) : Bool :=
+  (ageConsidered && educationOrTrainingConsidered && specialNeedsConsidered)
+theorem family_needs_mandatory_satisfying_assignment :
+    family_needs_mandatory true true true = true := rfl
+theorem family_needs_mandatory_depends_on_ageConsidered :
+    (family_needs_mandatory false true true = false) ∧
+      family_needs_mandatory true true true = true := by constructor <;> rfl
+theorem family_needs_mandatory_depends_on_educationOrTrainingConsidered :
+    (family_needs_mandatory true false true = false) ∧
+      family_needs_mandatory true true true = true := by constructor <;> rfl
+theorem family_needs_mandatory_depends_on_specialNeedsConsidered :
+    (family_needs_mandatory true true false = false) ∧
+      family_needs_mandatory true true true = true := by constructor <;> rfl
+theorem family_needs_mandatory_rejecting_assignment :
+    family_needs_mandatory false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The court may consider relevant published research to the extent it considers appropriate.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8. -/
+def family_needs_research (relevantPublishedResearch courtConsidersAppropriate : Bool) : Bool :=
+  (relevantPublishedResearch && courtConsidersAppropriate)
+theorem family_needs_research_satisfying_assignment :
+    family_needs_research true true = true := rfl
+theorem family_needs_research_depends_on_relevantPublishedResearch :
+    (family_needs_research false true = false) ∧
+      family_needs_research true true = true := by constructor <;> rfl
+theorem family_needs_research_depends_on_courtConsidersAppropriate :
+    (family_needs_research true false = false) ∧
+      family_needs_research true true = true := by constructor <;> rfl
+theorem family_needs_research_rejecting_assignment :
+    family_needs_research false false = false := rfl
+
+/- Reviewed on 2026-12-17. The court must consider capacity to earn or derive income, including income-capable assets.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8. -/
+def family_child_earning_capacity (childCapacityToEarnOrDeriveIncome : Bool) : Bool :=
+  childCapacityToEarnOrDeriveIncome
+theorem family_child_earning_capacity_satisfying_assignment :
+    family_child_earning_capacity true = true := rfl
+theorem family_child_earning_capacity_depends_on_childCapacityToEarnOrDeriveIncome :
+    (family_child_earning_capacity false = false) ∧
+      family_child_earning_capacity true = true := by constructor <;> rfl
+theorem family_child_earning_capacity_rejecting_assignment :
+    family_child_earning_capacity false = false := rfl
+
+/- Reviewed on 2026-12-17. Other persons’ resources are disregarded unless special circumstances make consideration appropriate.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8. -/
+def family_other_resources_disregard (otherPersonResources specialCircumstancesAppropriate : Bool) : Bool :=
+  (otherPersonResources && (!specialCircumstancesAppropriate))
+theorem family_other_resources_disregard_satisfying_assignment :
+    family_other_resources_disregard true false = true := rfl
+theorem family_other_resources_disregard_depends_on_otherPersonResources :
+    (family_other_resources_disregard false false = false) ∧
+      family_other_resources_disregard true false = true := by constructor <;> rfl
+theorem family_other_resources_disregard_depends_on_specialCircumstancesAppropriate :
+    (family_other_resources_disregard true false = true) ∧
+      family_other_resources_disregard true true = false := by constructor <;> rfl
+theorem family_other_resources_disregard_rejecting_assignment :
+    family_other_resources_disregard false false = false := rfl
+
+/- Reviewed on 2026-12-17. Entitlements to income-tested pensions, allowances or benefits are disregarded.
+   Source: Family Law Act 1975, C2025C00341, Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8. -/
+def family_income_tested_disregard (incomeTestedPensionAllowanceOrBenefit : Bool) : Bool :=
+  incomeTestedPensionAllowanceOrBenefit
+theorem family_income_tested_disregard_satisfying_assignment :
+    family_income_tested_disregard true = true := rfl
+theorem family_income_tested_disregard_depends_on_incomeTestedPensionAllowanceOrBenefit :
+    (family_income_tested_disregard false = false) ∧
+      family_income_tested_disregard true = true := by constructor <;> rfl
+theorem family_income_tested_disregard_rejecting_assignment :
+    family_income_tested_disregard false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -3987,5 +4143,113 @@ theorem family_maintenance_welfare_applicant_input_assignments_are_distinct : (b
 theorem family_maintenance_welfare_applicant_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem family_maintenance_welfare_applicant_truth_table_true_count : booleanTrueCount family_maintenance_welfare_applicant_truth_table = 15 := by decide
 theorem family_maintenance_welfare_applicant_truth_table_false_count : booleanFalseCount family_maintenance_welfare_applicant_truth_table = 17 := by decide
+
+def family_child_maintenance_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [childMaintenanceProceedings, subjectToDivisionAnd111AA] =>
+        family_child_maintenance_power childMaintenanceProceedings subjectToDivisionAnd111AA
+    | _ => false)
+theorem family_child_maintenance_power_truth_table_row_count : family_child_maintenance_power_truth_table.length = 4 := by simp [family_child_maintenance_power_truth_table, booleanAssignments_length]
+theorem family_child_maintenance_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_child_maintenance_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_child_maintenance_power_truth_table_true_count : booleanTrueCount family_child_maintenance_power_truth_table = 1 := by decide
+theorem family_child_maintenance_power_truth_table_false_count : booleanFalseCount family_child_maintenance_power_truth_table = 3 := by decide
+
+def family_maintenance_consider_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [childMaintenanceOrderProceedings] =>
+        family_maintenance_consider childMaintenanceOrderProceedings
+    | _ => false)
+theorem family_maintenance_consider_truth_table_row_count : family_maintenance_consider_truth_table.length = 2 := by simp [family_maintenance_consider_truth_table, booleanAssignments_length]
+theorem family_maintenance_consider_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_maintenance_consider_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_maintenance_consider_truth_table_true_count : booleanTrueCount family_maintenance_consider_truth_table = 1 := by decide
+theorem family_maintenance_consider_truth_table_false_count : booleanFalseCount family_maintenance_consider_truth_table = 1 := by decide
+
+def family_maintenance_determine_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [childMaintenanceOrderProceedings] =>
+        family_maintenance_determine childMaintenanceOrderProceedings
+    | _ => false)
+theorem family_maintenance_determine_truth_table_row_count : family_maintenance_determine_truth_table.length = 2 := by simp [family_maintenance_determine_truth_table, booleanAssignments_length]
+theorem family_maintenance_determine_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_maintenance_determine_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_maintenance_determine_truth_table_true_count : booleanTrueCount family_maintenance_determine_truth_table = 1 := by decide
+theorem family_maintenance_determine_truth_table_false_count : booleanFalseCount family_maintenance_determine_truth_table = 1 := by decide
+
+def family_maintenance_factors_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [matterIs66B, matterIsProperNeeds, matterIsChildResources] =>
+        family_maintenance_factors matterIs66B matterIsProperNeeds matterIsChildResources
+    | _ => false)
+theorem family_maintenance_factors_truth_table_row_count : family_maintenance_factors_truth_table.length = 8 := by simp [family_maintenance_factors_truth_table, booleanAssignments_length]
+theorem family_maintenance_factors_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_maintenance_factors_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_maintenance_factors_truth_table_true_count : booleanTrueCount family_maintenance_factors_truth_table = 7 := by decide
+theorem family_maintenance_factors_truth_table_false_count : booleanFalseCount family_maintenance_factors_truth_table = 1 := by decide
+
+def family_needs_mandatory_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ageConsidered, educationOrTrainingConsidered, specialNeedsConsidered] =>
+        family_needs_mandatory ageConsidered educationOrTrainingConsidered specialNeedsConsidered
+    | _ => false)
+theorem family_needs_mandatory_truth_table_row_count : family_needs_mandatory_truth_table.length = 8 := by simp [family_needs_mandatory_truth_table, booleanAssignments_length]
+theorem family_needs_mandatory_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_needs_mandatory_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_needs_mandatory_truth_table_true_count : booleanTrueCount family_needs_mandatory_truth_table = 1 := by decide
+theorem family_needs_mandatory_truth_table_false_count : booleanFalseCount family_needs_mandatory_truth_table = 7 := by decide
+
+def family_needs_research_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevantPublishedResearch, courtConsidersAppropriate] =>
+        family_needs_research relevantPublishedResearch courtConsidersAppropriate
+    | _ => false)
+theorem family_needs_research_truth_table_row_count : family_needs_research_truth_table.length = 4 := by simp [family_needs_research_truth_table, booleanAssignments_length]
+theorem family_needs_research_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_needs_research_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_needs_research_truth_table_true_count : booleanTrueCount family_needs_research_truth_table = 1 := by decide
+theorem family_needs_research_truth_table_false_count : booleanFalseCount family_needs_research_truth_table = 3 := by decide
+
+def family_child_earning_capacity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [childCapacityToEarnOrDeriveIncome] =>
+        family_child_earning_capacity childCapacityToEarnOrDeriveIncome
+    | _ => false)
+theorem family_child_earning_capacity_truth_table_row_count : family_child_earning_capacity_truth_table.length = 2 := by simp [family_child_earning_capacity_truth_table, booleanAssignments_length]
+theorem family_child_earning_capacity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_child_earning_capacity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_child_earning_capacity_truth_table_true_count : booleanTrueCount family_child_earning_capacity_truth_table = 1 := by decide
+theorem family_child_earning_capacity_truth_table_false_count : booleanFalseCount family_child_earning_capacity_truth_table = 1 := by decide
+
+def family_other_resources_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherPersonResources, specialCircumstancesAppropriate] =>
+        family_other_resources_disregard otherPersonResources specialCircumstancesAppropriate
+    | _ => false)
+theorem family_other_resources_disregard_truth_table_row_count : family_other_resources_disregard_truth_table.length = 4 := by simp [family_other_resources_disregard_truth_table, booleanAssignments_length]
+theorem family_other_resources_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_other_resources_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_other_resources_disregard_truth_table_true_count : booleanTrueCount family_other_resources_disregard_truth_table = 1 := by decide
+theorem family_other_resources_disregard_truth_table_false_count : booleanFalseCount family_other_resources_disregard_truth_table = 3 := by decide
+
+def family_income_tested_disregard_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [incomeTestedPensionAllowanceOrBenefit] =>
+        family_income_tested_disregard incomeTestedPensionAllowanceOrBenefit
+    | _ => false)
+theorem family_income_tested_disregard_truth_table_row_count : family_income_tested_disregard_truth_table.length = 2 := by simp [family_income_tested_disregard_truth_table, booleanAssignments_length]
+theorem family_income_tested_disregard_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_income_tested_disregard_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_income_tested_disregard_truth_table_true_count : booleanTrueCount family_income_tested_disregard_truth_table = 1 := by decide
+theorem family_income_tested_disregard_truth_table_false_count : booleanFalseCount family_income_tested_disregard_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

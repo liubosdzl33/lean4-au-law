@@ -1,9 +1,15 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the leave and market-linked streams increment
+**Prepared:** 17 December 2026, after the opinion and resignation increment
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Opinion and resignation
+
+The [new increment](../docs/OPINION_AND_RESIGNATION.md) adds 14 checks for
+resignation timing, opinion-rule exceptions, child maintenance considerations
+and the tax accounting-period exception.
 
 ## Leave and market-linked streams
 

@@ -5047,6 +5047,144 @@ theorem evidence_electronic_metadata_depends_on_destinationOrAddressee :
 theorem evidence_electronic_metadata_rejecting_assignment :
     evidence_electronic_metadata false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Opinion evidence is inadmissible to prove the fact about which the opinion was expressed, subject to exceptions.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 76 The opinion rule / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: ce9b9ca2ceffaf014522bd2951492e3889a87575c9d52eabf84d4cc86eca4838. -/
+def evidence_opinion_exclusion (opinionToProveFactExpressed applicableException : Bool) : Bool :=
+  (opinionToProveFactExpressed && (!applicableException))
+theorem evidence_opinion_exclusion_satisfying_assignment :
+    evidence_opinion_exclusion true false = true := rfl
+theorem evidence_opinion_exclusion_depends_on_opinionToProveFactExpressed :
+    (evidence_opinion_exclusion false false = false) ∧
+      evidence_opinion_exclusion true false = true := by constructor <;> rfl
+theorem evidence_opinion_exclusion_depends_on_applicableException :
+    (evidence_opinion_exclusion true false = true) ∧
+      evidence_opinion_exclusion true true = false := by constructor <;> rfl
+theorem evidence_opinion_exclusion_rejecting_assignment :
+    evidence_opinion_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. The rule does not apply to the extent that the regulations give the document evidentiary effect.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 76 The opinion rule / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: ce9b9ca2ceffaf014522bd2951492e3889a87575c9d52eabf84d4cc86eca4838. -/
+def evidence_opinion_certificate (documentUnderOtherActRegulations regulationsGiveEvidentiaryEffect : Bool) : Bool :=
+  (documentUnderOtherActRegulations && regulationsGiveEvidentiaryEffect)
+theorem evidence_opinion_certificate_satisfying_assignment :
+    evidence_opinion_certificate true true = true := rfl
+theorem evidence_opinion_certificate_depends_on_documentUnderOtherActRegulations :
+    (evidence_opinion_certificate false true = false) ∧
+      evidence_opinion_certificate true true = true := by constructor <;> rfl
+theorem evidence_opinion_certificate_depends_on_regulationsGiveEvidentiaryEffect :
+    (evidence_opinion_certificate true false = false) ∧
+      evidence_opinion_certificate true true = true := by constructor <;> rfl
+theorem evidence_opinion_certificate_rejecting_assignment :
+    evidence_opinion_certificate false false = false := rfl
+
+/- Reviewed on 2026-12-17. The opinion rule does not apply to an opinion admitted for another relevant purpose.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 77 Exception: evidence relevant otherwise than as opinion evidence.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: ef1748a0415c64679869ac009ea41e9c594784810aa520a73dccfc2c69254429. -/
+def evidence_opinion_other_purpose (admittedForOtherRelevantPurpose : Bool) : Bool :=
+  admittedForOtherRelevantPurpose
+theorem evidence_opinion_other_purpose_satisfying_assignment :
+    evidence_opinion_other_purpose true = true := rfl
+theorem evidence_opinion_other_purpose_depends_on_admittedForOtherRelevantPurpose :
+    (evidence_opinion_other_purpose false = false) ∧
+      evidence_opinion_other_purpose true = true := by constructor <;> rfl
+theorem evidence_opinion_other_purpose_rejecting_assignment :
+    evidence_opinion_other_purpose false = false := rfl
+
+/- Reviewed on 2026-12-17. The opinion rule does not apply when both perception and necessity conditions hold.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 78 Exception: lay opinions.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 2edaa6d5b68eb52b8a5fa7c84a4994e7496253135208599a8b5c56bbd8cc8888. -/
+def evidence_lay_opinion (basedOnPerception necessaryForAdequateAccount : Bool) : Bool :=
+  (basedOnPerception && necessaryForAdequateAccount)
+theorem evidence_lay_opinion_satisfying_assignment :
+    evidence_lay_opinion true true = true := rfl
+theorem evidence_lay_opinion_depends_on_basedOnPerception :
+    (evidence_lay_opinion false true = false) ∧
+      evidence_lay_opinion true true = true := by constructor <;> rfl
+theorem evidence_lay_opinion_depends_on_necessaryForAdequateAccount :
+    (evidence_lay_opinion true false = false) ∧
+      evidence_lay_opinion true true = true := by constructor <;> rfl
+theorem evidence_lay_opinion_rejecting_assignment :
+    evidence_lay_opinion false false = false := rfl
+
+/- Reviewed on 2026-12-17. The opinion rule does not apply to a group member’s opinion about the group’s traditional laws and customs.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 78A Exception: Aboriginal and Torres Strait Islander traditional laws and customs.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 29e94cb8930546a7496ce6fe2fc02634b6090df714a994e39df2f16f2ee10b45. -/
+def evidence_traditional_opinion (groupMember opinionAboutGroupTraditionalLawsOrCustoms : Bool) : Bool :=
+  (groupMember && opinionAboutGroupTraditionalLawsOrCustoms)
+theorem evidence_traditional_opinion_satisfying_assignment :
+    evidence_traditional_opinion true true = true := rfl
+theorem evidence_traditional_opinion_depends_on_groupMember :
+    (evidence_traditional_opinion false true = false) ∧
+      evidence_traditional_opinion true true = true := by constructor <;> rfl
+theorem evidence_traditional_opinion_depends_on_opinionAboutGroupTraditionalLawsOrCustoms :
+    (evidence_traditional_opinion true false = false) ∧
+      evidence_traditional_opinion true true = true := by constructor <;> rfl
+theorem evidence_traditional_opinion_rejecting_assignment :
+    evidence_traditional_opinion false false = false := rfl
+
+/- Reviewed on 2026-12-17. The opinion rule does not apply when the specified knowledge and connection requirements hold.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 79 Exception: opinions based on specialised knowledge / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d0a223345e95b994817560d7993d7286fb0b43e083b7f9546b55519c66deffbc. -/
+def evidence_expert_opinion (specialisedKnowledgeFromTrainingStudyOrExperience whollyOrSubstantiallyBasedOnKnowledge : Bool) : Bool :=
+  (specialisedKnowledgeFromTrainingStudyOrExperience && whollyOrSubstantiallyBasedOnKnowledge)
+theorem evidence_expert_opinion_satisfying_assignment :
+    evidence_expert_opinion true true = true := rfl
+theorem evidence_expert_opinion_depends_on_specialisedKnowledgeFromTrainingStudyOrExperience :
+    (evidence_expert_opinion false true = false) ∧
+      evidence_expert_opinion true true = true := by constructor <;> rfl
+theorem evidence_expert_opinion_depends_on_whollyOrSubstantiallyBasedOnKnowledge :
+    (evidence_expert_opinion true false = false) ∧
+      evidence_expert_opinion true true = true := by constructor <;> rfl
+theorem evidence_expert_opinion_rejecting_assignment :
+    evidence_expert_opinion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Specialised child development and behaviour knowledge is included without limiting subsection (1).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 79 Exception: opinions based on specialised knowledge / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: d0a223345e95b994817560d7993d7286fb0b43e083b7f9546b55519c66deffbc. -/
+def evidence_child_development_knowledge (specialisedChildDevelopmentOrBehaviourKnowledge : Bool) : Bool :=
+  specialisedChildDevelopmentOrBehaviourKnowledge
+theorem evidence_child_development_knowledge_satisfying_assignment :
+    evidence_child_development_knowledge true = true := rfl
+theorem evidence_child_development_knowledge_depends_on_specialisedChildDevelopmentOrBehaviourKnowledge :
+    (evidence_child_development_knowledge false = false) ∧
+      evidence_child_development_knowledge true = true := by constructor <;> rfl
+theorem evidence_child_development_knowledge_rejecting_assignment :
+    evidence_child_development_knowledge false = false := rfl
+
+/- Reviewed on 2026-12-17. Opinion evidence is not inadmissible only because it concerns an ultimate issue or common knowledge.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 80 Ultimate issue and common knowledge rules abolished.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 0e85a4141c1047103634ccdd3db7303d6114067e32e5646da6d9137b0d68e676. -/
+def evidence_ultimate_issue_limit (onlyReasonUltimateIssue onlyReasonCommonKnowledge : Bool) : Bool :=
+  (onlyReasonUltimateIssue || onlyReasonCommonKnowledge)
+theorem evidence_ultimate_issue_limit_satisfying_assignment :
+    evidence_ultimate_issue_limit false true = true := rfl
+theorem evidence_ultimate_issue_limit_depends_on_onlyReasonUltimateIssue :
+    (evidence_ultimate_issue_limit false false = false) ∧
+      evidence_ultimate_issue_limit true false = true := by constructor <;> rfl
+theorem evidence_ultimate_issue_limit_depends_on_onlyReasonCommonKnowledge :
+    (evidence_ultimate_issue_limit false false = false) ∧
+      evidence_ultimate_issue_limit false true = true := by constructor <;> rfl
+theorem evidence_ultimate_issue_limit_rejecting_assignment :
+    evidence_ultimate_issue_limit false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -7662,5 +7800,101 @@ theorem evidence_electronic_metadata_input_assignments_are_distinct : (booleanAs
 theorem evidence_electronic_metadata_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem evidence_electronic_metadata_truth_table_true_count : booleanTrueCount evidence_electronic_metadata_truth_table = 7 := by decide
 theorem evidence_electronic_metadata_truth_table_false_count : booleanFalseCount evidence_electronic_metadata_truth_table = 9 := by decide
+
+def evidence_opinion_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [opinionToProveFactExpressed, applicableException] =>
+        evidence_opinion_exclusion opinionToProveFactExpressed applicableException
+    | _ => false)
+theorem evidence_opinion_exclusion_truth_table_row_count : evidence_opinion_exclusion_truth_table.length = 4 := by simp [evidence_opinion_exclusion_truth_table, booleanAssignments_length]
+theorem evidence_opinion_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_opinion_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_opinion_exclusion_truth_table_true_count : booleanTrueCount evidence_opinion_exclusion_truth_table = 1 := by decide
+theorem evidence_opinion_exclusion_truth_table_false_count : booleanFalseCount evidence_opinion_exclusion_truth_table = 3 := by decide
+
+def evidence_opinion_certificate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [documentUnderOtherActRegulations, regulationsGiveEvidentiaryEffect] =>
+        evidence_opinion_certificate documentUnderOtherActRegulations regulationsGiveEvidentiaryEffect
+    | _ => false)
+theorem evidence_opinion_certificate_truth_table_row_count : evidence_opinion_certificate_truth_table.length = 4 := by simp [evidence_opinion_certificate_truth_table, booleanAssignments_length]
+theorem evidence_opinion_certificate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_opinion_certificate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_opinion_certificate_truth_table_true_count : booleanTrueCount evidence_opinion_certificate_truth_table = 1 := by decide
+theorem evidence_opinion_certificate_truth_table_false_count : booleanFalseCount evidence_opinion_certificate_truth_table = 3 := by decide
+
+def evidence_opinion_other_purpose_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [admittedForOtherRelevantPurpose] =>
+        evidence_opinion_other_purpose admittedForOtherRelevantPurpose
+    | _ => false)
+theorem evidence_opinion_other_purpose_truth_table_row_count : evidence_opinion_other_purpose_truth_table.length = 2 := by simp [evidence_opinion_other_purpose_truth_table, booleanAssignments_length]
+theorem evidence_opinion_other_purpose_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_opinion_other_purpose_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_opinion_other_purpose_truth_table_true_count : booleanTrueCount evidence_opinion_other_purpose_truth_table = 1 := by decide
+theorem evidence_opinion_other_purpose_truth_table_false_count : booleanFalseCount evidence_opinion_other_purpose_truth_table = 1 := by decide
+
+def evidence_lay_opinion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [basedOnPerception, necessaryForAdequateAccount] =>
+        evidence_lay_opinion basedOnPerception necessaryForAdequateAccount
+    | _ => false)
+theorem evidence_lay_opinion_truth_table_row_count : evidence_lay_opinion_truth_table.length = 4 := by simp [evidence_lay_opinion_truth_table, booleanAssignments_length]
+theorem evidence_lay_opinion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_lay_opinion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_lay_opinion_truth_table_true_count : booleanTrueCount evidence_lay_opinion_truth_table = 1 := by decide
+theorem evidence_lay_opinion_truth_table_false_count : booleanFalseCount evidence_lay_opinion_truth_table = 3 := by decide
+
+def evidence_traditional_opinion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [groupMember, opinionAboutGroupTraditionalLawsOrCustoms] =>
+        evidence_traditional_opinion groupMember opinionAboutGroupTraditionalLawsOrCustoms
+    | _ => false)
+theorem evidence_traditional_opinion_truth_table_row_count : evidence_traditional_opinion_truth_table.length = 4 := by simp [evidence_traditional_opinion_truth_table, booleanAssignments_length]
+theorem evidence_traditional_opinion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_traditional_opinion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_traditional_opinion_truth_table_true_count : booleanTrueCount evidence_traditional_opinion_truth_table = 1 := by decide
+theorem evidence_traditional_opinion_truth_table_false_count : booleanFalseCount evidence_traditional_opinion_truth_table = 3 := by decide
+
+def evidence_expert_opinion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specialisedKnowledgeFromTrainingStudyOrExperience, whollyOrSubstantiallyBasedOnKnowledge] =>
+        evidence_expert_opinion specialisedKnowledgeFromTrainingStudyOrExperience whollyOrSubstantiallyBasedOnKnowledge
+    | _ => false)
+theorem evidence_expert_opinion_truth_table_row_count : evidence_expert_opinion_truth_table.length = 4 := by simp [evidence_expert_opinion_truth_table, booleanAssignments_length]
+theorem evidence_expert_opinion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_expert_opinion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_expert_opinion_truth_table_true_count : booleanTrueCount evidence_expert_opinion_truth_table = 1 := by decide
+theorem evidence_expert_opinion_truth_table_false_count : booleanFalseCount evidence_expert_opinion_truth_table = 3 := by decide
+
+def evidence_child_development_knowledge_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [specialisedChildDevelopmentOrBehaviourKnowledge] =>
+        evidence_child_development_knowledge specialisedChildDevelopmentOrBehaviourKnowledge
+    | _ => false)
+theorem evidence_child_development_knowledge_truth_table_row_count : evidence_child_development_knowledge_truth_table.length = 2 := by simp [evidence_child_development_knowledge_truth_table, booleanAssignments_length]
+theorem evidence_child_development_knowledge_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_child_development_knowledge_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_child_development_knowledge_truth_table_true_count : booleanTrueCount evidence_child_development_knowledge_truth_table = 1 := by decide
+theorem evidence_child_development_knowledge_truth_table_false_count : booleanFalseCount evidence_child_development_knowledge_truth_table = 1 := by decide
+
+def evidence_ultimate_issue_limit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onlyReasonUltimateIssue, onlyReasonCommonKnowledge] =>
+        evidence_ultimate_issue_limit onlyReasonUltimateIssue onlyReasonCommonKnowledge
+    | _ => false)
+theorem evidence_ultimate_issue_limit_truth_table_row_count : evidence_ultimate_issue_limit_truth_table.length = 4 := by simp [evidence_ultimate_issue_limit_truth_table, booleanAssignments_length]
+theorem evidence_ultimate_issue_limit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_ultimate_issue_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_ultimate_issue_limit_truth_table_true_count : booleanTrueCount evidence_ultimate_issue_limit_truth_table = 3 := by decide
+theorem evidence_ultimate_issue_limit_truth_table_false_count : booleanFalseCount evidence_ultimate_issue_limit_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

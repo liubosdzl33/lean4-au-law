@@ -1,0 +1,48 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66H",
+  "provision_key": "v3:d76cabd1e66218d13afdf3a0737db098f5ef174237421b43ef277fb1c9787c4a",
+  "provision_sha256": "c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66H": {
+      "start": 0,
+      "end": 545,
+      "sha256": "c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_maintenance_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "childMaintenanceOrderProceedings"
+      ],
+      "formula": {
+        "var": "childMaintenanceOrderProceedings"
+      },
+      "review_note": "The court must consider necessary financial support for the child.",
+      "passage_ids": [
+        "66H"
+      ]
+    },
+    {
+      "id": "family_maintenance_determine",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "childMaintenanceOrderProceedings"
+      ],
+      "formula": {
+        "var": "childMaintenanceOrderProceedings"
+      },
+      "review_note": "The court must determine the contributions that should be made by parties to the proceedings.",
+      "passage_ids": [
+        "66H"
+      ]
+    }
+  ]
+}

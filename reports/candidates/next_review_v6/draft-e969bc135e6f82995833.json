@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:25:50.377706+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "203A",
+  "provision_key": "v3:dcf11e23e01a8832e6aa1b262b9b87f6df46ea54d6a8bb3da94515a9c482eae1",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203A Director may resign by giving written notice to company (replaceable rule—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "0f7840a5a3e0f73dfd12ed654f60b6148fa7cae9f95490247930f3969a89fd24",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 242,
+    "sha256": "0f7840a5a3e0f73dfd12ed654f60b6148fa7cae9f95490247930f3969a89fd24"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_e969bc135e6f82995833.",
+  "usage": {
+    "elapsed_ms": 1771.78,
+    "prompt_sha256": "1c1c440a69d39e1d5deb3f62bbf1ee0f49516d8ac8073de47c18980ac2191a8c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 163,
+    "load_duration_ns": 134425804
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1771.78,
+        "prompt_sha256": "1c1c440a69d39e1d5deb3f62bbf1ee0f49516d8ac8073de47c18980ac2191a8c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 134425804
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_e969bc135e6f82995833",
+    "meaning": "A director may resign by giving written notice to the company.",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "Does not model the requirement for the notice to be given at the registered office.",
+      "Does not model the replaceable rule reference to section 135.",
+      "Does not model the exception for cases where the resignation is not valid under section 135."
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 96,
+    "end": 242,
+    "sha256": "cab18716e69b49c0985d95eba844b027d46598ab103211fd4fa8219be8c9e7f1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

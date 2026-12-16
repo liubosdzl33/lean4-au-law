@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:28:51.607194+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "79",
+  "provision_key": "v3:1df091faf7165a838c94e496bc4ddef3f588687d4c41b06010bedaca5292da62",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 79 Exception: opinions based on specialised knowledge",
+  "extractor_version": 5,
+  "provision_sha256": "d0a223345e95b994817560d7993d7286fb0b43e083b7f9546b55519c66deffbc",
+  "focus": "1",
+  "focus_span": {
+    "start": 54,
+    "end": 279,
+    "sha256": "e671259821ea1fe04a643494906251848b13b0cb0a508d639694b17d98c6a3a7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_60314bd26ffad83bed03.",
+  "usage": {
+    "elapsed_ms": 1837.19,
+    "prompt_sha256": "442476331f5bfc072c07791b75e3eb521a6263a44f5e066fae80e69e39754766",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 340,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 136707258
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1837.19,
+        "prompt_sha256": "442476331f5bfc072c07791b75e3eb521a6263a44f5e066fae80e69e39754766",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 340,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 136707258
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_60314bd26ffad83bed03",
+    "meaning": "true means the opinion evidence is exempt from the opinion rule",
+    "inputs": [
+      "specialised_knowledge",
+      "training_study_experience"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "specialised_knowledge",
+          "value": true
+        },
+        {
+          "input": "training_study_experience",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the opinion",
+      "does not model the threshold of 'wholly or substantially' based on knowledge",
+      "does not model the context of the opinion's use"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "specialised_knowledge"
+      },
+      {
+        "var": "training_study_experience"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 54,
+    "end": 278,
+    "sha256": "90fdde412041c9a44650c32e6dd81e3ec8f4cfbbaa7077c7ce9bbb9c986d1021"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [opinion and resignation increment](OPINION_AND_RESIGNATION.md) adds 39 rules across 15 headings. The ledger now has 2,951 rules and the pinned-source audit matches 800 headings, with 20,801 unmatched.
+
 The [leave and market-linked streams increment](LEAVE_AND_MARKET_STREAMS.md) adds 22 rules across eight headings. The ledger now has 2,912 rules and the pinned-source audit matches 785 headings, with 20,816 unmatched.
 
 The [joint ventures and employee choice increment](JOINT_VENTURES_AND_EMPLOYEE_CHOICE.md) adds 29 rules across nine headings. The ledger now has 2,890 rules and the pinned-source audit matches 777 headings, with 20,824 unmatched.

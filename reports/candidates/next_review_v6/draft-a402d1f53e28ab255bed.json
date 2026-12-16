@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:27:39.774365+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "78",
+  "provision_key": "v3:49a09b446eddc914b099a9b0f410bd8316415caf6b0367c7f23c232c1e4e5929",
+  "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 78 Exception: lay opinions",
+  "extractor_version": 5,
+  "provision_sha256": "2edaa6d5b68eb52b8a5fa7c84a4994e7496253135208599a8b5c56bbd8cc8888",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 356,
+    "sha256": "2edaa6d5b68eb52b8a5fa7c84a4994e7496253135208599a8b5c56bbd8cc8888"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_a402d1f53e28ab255bed.",
+  "usage": {
+    "elapsed_ms": 1866.63,
+    "prompt_sha256": "ca055ea6d0cce7154c54130a30b443f5bf09decba5690b537e54f60fd1690dc7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 380,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 171,
+    "load_duration_ns": 132941445
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1866.63,
+        "prompt_sha256": "ca055ea6d0cce7154c54130a30b443f5bf09decba5690b537e54f60fd1690dc7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 380,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 171,
+        "load_duration_ns": 132941445
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_a402d1f53e28ab255bed",
+    "meaning": "true means the opinion is based on perception and necessary for understanding",
+    "inputs": [
+      "opinion_based_on_perception",
+      "evidence_necessary_for_understanding"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "opinion_based_on_perception",
+          "value": true
+        },
+        {
+          "input": "evidence_necessary_for_understanding",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the nature of the matter or event",
+      "does not model the type of perception",
+      "does not model the adequacy of the account"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "opinion_based_on_perception"
+      },
+      {
+        "var": "evidence_necessary_for_understanding"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 26,
+    "sha256": "b973fa51939b5b4e84c6e01b830bbc9b9aafa7b938d93f8c1a41de88bacc8d9e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

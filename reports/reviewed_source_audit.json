@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-16T17:16:32.612096+00:00",
-  "ledger_sha256": "7d777e3c66174c282ad0b7d79417a4b9935616230abbf3b9a9e41fcab015e385",
+  "created_at_utc": "2026-12-16T17:29:19.382892+00:00",
+  "ledger_sha256": "9773f1b07f5e50e55df0c1141e5f5dd2704295218ca14d62e153400d1ad154e6",
   "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
   "checked_in_lean_sha256": "39d21eaaceb90505246b4b38d849fb1f009beeba4e7c34737fb781480986b17b",
   "checked_in_module_sha256": {
@@ -8,14 +8,14 @@
     "Reviewed/SourceActsInterpretationAct1901.lean": "628b7884b221c959e22b9c5d92e455fd30d5ba43938467de1e34eb8851b121f5",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "8f784a9ab39238dfa62f7e9345b1d39ae5af7af5d889b16ae4e175ae347ebb25",
     "Reviewed/SourceCompetitionConsumerAct2010.lean": "73c1f0c13cf27bedadace375c309254f0f3f99ea2b2d3c282f5fe21bab2ca148",
-    "Reviewed/SourceCorporationsAct2001.lean": "d4c4f7502e4c8f4e1edb8310f9e36ffe9428746341c1b421c937c9ec254a74f3",
+    "Reviewed/SourceCorporationsAct2001.lean": "8127e1cda8e378f444d36b1a8086a57ad00baf9f337c5f04d384ac6d55941998",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "b75227257ecc5a2f857ed205595d67b2e741aac90ab6b5dc384759e8dae63c1f",
-    "Reviewed/SourceEvidenceAct1995.lean": "9e861b308b7ed8a38b94d6738c255bb320854efb1d1257778b975054b9a01bed",
+    "Reviewed/SourceEvidenceAct1995.lean": "1ad8a2ad37691703ee1fc86fab0edcb7887e1a271bed6e1936d58e7eb4fdac24",
     "Reviewed/SourceFairWorkAct2009.lean": "8293442178e73680fef7473c2d4b3cc8743502e766c95b0668ba1d52a686686a",
-    "Reviewed/SourceFamilyLawAct1975.lean": "c3ab492c2e802609ae60e68bbe604a323aa4f7758233b4202995a8d1a141ae0d",
+    "Reviewed/SourceFamilyLawAct1975.lean": "cb3067744ad09c8c4b70956e47197585f3c1057f4cbdc95aaa260be83896c0b4",
     "Reviewed/SourceGovernorGeneralAct1974.lean": "532a609082ffd24f821e401acb85ded3a17694e0b6de40a2ff6f868cccbcfcd5",
-    "Reviewed/SourceIncomeTaxAssessmentAct1997.lean": "49530af06fc25bc9ec6d67186a54d6c1009df25a17c119085c63a52036810b72",
+    "Reviewed/SourceIncomeTaxAssessmentAct1997.lean": "c6c29bd070986843e03eb80c08328d113ba4d4a22b0e7bf8aaa5897019193002",
     "Reviewed/SourceMigrationAct1958.lean": "480fbb54ede7757f6ad1355afc4581764c99a2e0dc41d0855b5637119771200d",
     "Reviewed/SourceMigrationRegulations1994.lean": "1810090cc7f62a47259eddc27941b0a6118b98c6af135687c3bb8f45c8677d0b",
     "Reviewed/SourceNationalDisabilityInsuranceSchemeAct2013.lean": "6550e46f2cd4760053c83a4c3775810660297e5f02aacaf1568504793f7501a7",
@@ -23,8 +23,8 @@
     "Reviewed/SourceSocialSecurityAct1991.lean": "f88e0073be00d8c9af394f5950ed3236312d116000d94edf1df10eba469439b3",
     "ReviewedRules.lean": "39d21eaaceb90505246b4b38d849fb1f009beeba4e7c34737fb781480986b17b"
   },
-  "rule_count": 2912,
-  "title_section_pairs": 784,
+  "rule_count": 2951,
+  "title_section_pairs": 799,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -109,6 +109,6 @@
   ],
   "generator_exit_code": 0,
   "generated_lean_matches_after_header_normalization": true,
-  "elapsed_seconds": 36.401,
+  "elapsed_seconds": 37.239,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

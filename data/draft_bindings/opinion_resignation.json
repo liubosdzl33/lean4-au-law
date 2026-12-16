@@ -1,0 +1,201 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-a402d1f53e28ab255bed.json",
+      "reviewed_rule": "evidence_lay_opinion",
+      "variables": [
+        "perceived",
+        "necessary"
+      ],
+      "candidate_bindings": {
+        "opinion_based_on_perception": {
+          "var": "perceived"
+        },
+        "evidence_necessary_for_understanding": {
+          "var": "necessary"
+        }
+      },
+      "reviewed_bindings": {
+        "basedOnPerception": {
+          "var": "perceived"
+        },
+        "necessaryForAdequateAccount": {
+          "var": "necessary"
+        }
+      },
+      "assumptions": "Understanding is the adequate account or understanding of the relevant perception."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-f9b071a473547f187650.json",
+      "reviewed_rule": "evidence_opinion_other_purpose",
+      "variables": [
+        "admitted",
+        "otherPurpose"
+      ],
+      "candidate_bindings": {
+        "opinion_evidence_admitted": {
+          "var": "admitted"
+        },
+        "purpose_not_proof_of_fact_existence": {
+          "var": "otherPurpose"
+        }
+      },
+      "reviewed_bindings": {
+        "admittedForOtherRelevantPurpose": {
+          "and": [
+            {
+              "var": "admitted"
+            },
+            {
+              "var": "otherPurpose"
+            }
+          ]
+        }
+      },
+      "assumptions": "The other purpose is relevant to the proceeding."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-3961199537b9c4823ba8.json",
+      "reviewed_rule": "corp_last_director_bar",
+      "variables": [
+        "noneAtEnd",
+        "winding"
+      ],
+      "candidate_bindings": {
+        "has_at_least_one_director": {
+          "not": {
+            "var": "noneAtEnd"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "noDirectorAtEndOfDay": {
+          "var": "noneAtEnd"
+        },
+        "windingUpException": {
+          "var": "winding"
+        }
+      },
+      "assumptions": "Director count is evaluated at the end of the effective day. The draft does not include the winding-up exception."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-993ea6dfaaa14c2cf4c6.json",
+      "reviewed_rule": "corp_resign_timely",
+      "variables": [
+        "notice",
+        "timely",
+        "ceased"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "days_passed": {
+          "var": "timely"
+        },
+        "director_status": {
+          "var": "ceased"
+        }
+      },
+      "reviewed_bindings": {
+        "asicNotifiedUnder205": {
+          "var": "notice"
+        },
+        "within28Days": {
+          "var": "timely"
+        }
+      },
+      "domain": {
+        "var": "ceased"
+      },
+      "assumptions": "The person has ceased to be a director, notice is under section 205, and days_passed means within 28 days."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-e5637940b92c4ba2e2c4.json",
+      "reviewed_rule": "evidence_traditional_opinion",
+      "variables": [
+        "expressed",
+        "member",
+        "traditional",
+        "existence",
+        "content"
+      ],
+      "candidate_bindings": {
+        "opinion_expressed": {
+          "var": "expressed"
+        },
+        "member_of_group": {
+          "var": "member"
+        },
+        "about_traditional_laws": {
+          "var": "traditional"
+        },
+        "existence_or_non_existence": {
+          "var": "existence"
+        },
+        "content_of_customs": {
+          "var": "content"
+        }
+      },
+      "reviewed_bindings": {
+        "groupMember": {
+          "var": "member"
+        },
+        "opinionAboutGroupTraditionalLawsOrCustoms": {
+          "and": [
+            {
+              "var": "expressed"
+            },
+            {
+              "var": "traditional"
+            },
+            {
+              "or": [
+                {
+                  "var": "existence"
+                },
+                {
+                  "var": "content"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "The group is an Aboriginal or Torres Strait Islander group and the laws and customs are those of that group."
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-60314bd26ffad83bed03.json",
+      "reviewed_rule": "evidence_expert_opinion",
+      "variables": [
+        "knowledge",
+        "source",
+        "basis"
+      ],
+      "candidate_bindings": {
+        "specialised_knowledge": {
+          "var": "knowledge"
+        },
+        "training_study_experience": {
+          "var": "source"
+        }
+      },
+      "reviewed_bindings": {
+        "specialisedKnowledgeFromTrainingStudyOrExperience": {
+          "and": [
+            {
+              "var": "knowledge"
+            },
+            {
+              "var": "source"
+            }
+          ]
+        },
+        "whollyOrSubstantiallyBasedOnKnowledge": {
+          "var": "basis"
+        }
+      },
+      "assumptions": "The draft omits the requirement that the opinion be wholly or substantially based on the specialised knowledge."
+    }
+  ]
+}

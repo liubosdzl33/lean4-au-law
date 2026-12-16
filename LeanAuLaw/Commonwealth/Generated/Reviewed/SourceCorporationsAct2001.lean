@@ -4992,6 +4992,369 @@ theorem corp_board_no_offence_depends_on_contravention201P :
 theorem corp_board_no_offence_rejecting_assignment :
     corp_board_no_offence false = false := rfl
 
+/- Reviewed on 2026-12-17. A director may resign by written notice to the company at its registered office where the replaceable rule applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203A Director may resign by giving written notice to company (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 0f7840a5a3e0f73dfd12ed654f60b6148fa7cae9f95490247930f3969a89fd24. -/
+def corp_resign_notice (replaceableRuleApplies director writtenNoticeAtRegisteredOffice : Bool) : Bool :=
+  (replaceableRuleApplies && director && writtenNoticeAtRegisteredOffice)
+theorem corp_resign_notice_satisfying_assignment :
+    corp_resign_notice true true true = true := rfl
+theorem corp_resign_notice_depends_on_replaceableRuleApplies :
+    (corp_resign_notice false true true = false) ∧
+      corp_resign_notice true true true = true := by constructor <;> rfl
+theorem corp_resign_notice_depends_on_director :
+    (corp_resign_notice true false true = false) ∧
+      corp_resign_notice true true true = true := by constructor <;> rfl
+theorem corp_resign_notice_depends_on_writtenNoticeAtRegisteredOffice :
+    (corp_resign_notice true true false = false) ∧
+      corp_resign_notice true true true = true := by constructor <;> rfl
+theorem corp_resign_notice_rejecting_assignment :
+    corp_resign_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Timely notification under the specified provisions uses the day the person stopped being a director.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397. -/
+def corp_resign_timely (asicNotifiedUnder205 within28Days : Bool) : Bool :=
+  (asicNotifiedUnder205 && within28Days)
+theorem corp_resign_timely_satisfying_assignment :
+    corp_resign_timely true true = true := rfl
+theorem corp_resign_timely_depends_on_asicNotifiedUnder205 :
+    (corp_resign_timely false true = false) ∧
+      corp_resign_timely true true = true := by constructor <;> rfl
+theorem corp_resign_timely_depends_on_within28Days :
+    (corp_resign_timely true false = false) ∧
+      corp_resign_timely true true = true := by constructor <;> rfl
+theorem corp_resign_timely_rejecting_assignment :
+    corp_resign_timely false false = false := rfl
+
+/- Reviewed on 2026-12-17. Otherwise the effective day is the day written notice is lodged with ASIC.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397. -/
+def corp_resign_late (asicNotifiedUnder205 within28Days writtenNoticeLodged : Bool) : Bool :=
+  ((!(asicNotifiedUnder205 && within28Days)) && writtenNoticeLodged)
+theorem corp_resign_late_satisfying_assignment :
+    corp_resign_late false false true = true := rfl
+theorem corp_resign_late_depends_on_asicNotifiedUnder205 :
+    (corp_resign_late false true true = true) ∧
+      corp_resign_late true true true = false := by constructor <;> rfl
+theorem corp_resign_late_depends_on_within28Days :
+    (corp_resign_late true false true = true) ∧
+      corp_resign_late true true true = false := by constructor <;> rfl
+theorem corp_resign_late_depends_on_writtenNoticeLodged :
+    (corp_resign_late false false false = false) ∧
+      corp_resign_late false false true = true := by constructor <;> rfl
+theorem corp_resign_late_rejecting_assignment :
+    corp_resign_late false false false = false := rfl
+
+/- Reviewed on 2026-12-17. ASIC or the Court may fix the actual resignation day on the specified application and showing.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397. -/
+def corp_resign_fix (effectiveDayDiffers applicationInAccordanceWith5 applicantSatisfiesActualDay : Bool) : Bool :=
+  (effectiveDayDiffers && applicationInAccordanceWith5 && applicantSatisfiesActualDay)
+theorem corp_resign_fix_satisfying_assignment :
+    corp_resign_fix true true true = true := rfl
+theorem corp_resign_fix_depends_on_effectiveDayDiffers :
+    (corp_resign_fix false true true = false) ∧
+      corp_resign_fix true true true = true := by constructor <;> rfl
+theorem corp_resign_fix_depends_on_applicationInAccordanceWith5 :
+    (corp_resign_fix true false true = false) ∧
+      corp_resign_fix true true true = true := by constructor <;> rfl
+theorem corp_resign_fix_depends_on_applicantSatisfiesActualDay :
+    (corp_resign_fix true true false = false) ∧
+      corp_resign_fix true true true = true := by constructor <;> rfl
+theorem corp_resign_fix_rejecting_assignment :
+    corp_resign_fix false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Court must not fix the day unless satisfied it is just and equitable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397. -/
+def corp_resign_court_equitable_bar (courtWouldFixDay justAndEquitable : Bool) : Bool :=
+  (courtWouldFixDay && (!justAndEquitable))
+theorem corp_resign_court_equitable_bar_satisfying_assignment :
+    corp_resign_court_equitable_bar true false = true := rfl
+theorem corp_resign_court_equitable_bar_depends_on_courtWouldFixDay :
+    (corp_resign_court_equitable_bar false false = false) ∧
+      corp_resign_court_equitable_bar true false = true := by constructor <;> rfl
+theorem corp_resign_court_equitable_bar_depends_on_justAndEquitable :
+    (corp_resign_court_equitable_bar true false = true) ∧
+      corp_resign_court_equitable_bar true true = false := by constructor <;> rfl
+theorem corp_resign_court_equitable_bar_rejecting_assignment :
+    corp_resign_court_equitable_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. ASIC must have regard to notification conduct and reasons for delay before fixing the day.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397. -/
+def corp_resign_asic_consider (asicWouldFixDay conductConsidered delayReasonsConsidered : Bool) : Bool :=
+  (asicWouldFixDay && conductConsidered && delayReasonsConsidered)
+theorem corp_resign_asic_consider_satisfying_assignment :
+    corp_resign_asic_consider true true true = true := rfl
+theorem corp_resign_asic_consider_depends_on_asicWouldFixDay :
+    (corp_resign_asic_consider false true true = false) ∧
+      corp_resign_asic_consider true true true = true := by constructor <;> rfl
+theorem corp_resign_asic_consider_depends_on_conductConsidered :
+    (corp_resign_asic_consider true false true = false) ∧
+      corp_resign_asic_consider true true true = true := by constructor <;> rfl
+theorem corp_resign_asic_consider_depends_on_delayReasonsConsidered :
+    (corp_resign_asic_consider true true false = false) ∧
+      corp_resign_asic_consider true true true = true := by constructor <;> rfl
+theorem corp_resign_asic_consider_rejecting_assignment :
+    corp_resign_asic_consider false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An application to ASIC must be timely and lodged in the prescribed form.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397. -/
+def corp_resign_asic_application (applicationToAsic within56Days prescribedForm : Bool) : Bool :=
+  (applicationToAsic && within56Days && prescribedForm)
+theorem corp_resign_asic_application_satisfying_assignment :
+    corp_resign_asic_application true true true = true := rfl
+theorem corp_resign_asic_application_depends_on_applicationToAsic :
+    (corp_resign_asic_application false true true = false) ∧
+      corp_resign_asic_application true true true = true := by constructor <;> rfl
+theorem corp_resign_asic_application_depends_on_within56Days :
+    (corp_resign_asic_application true false true = false) ∧
+      corp_resign_asic_application true true true = true := by constructor <;> rfl
+theorem corp_resign_asic_application_depends_on_prescribedForm :
+    (corp_resign_asic_application true true false = false) ∧
+      corp_resign_asic_application true true true = true := by constructor <;> rfl
+theorem corp_resign_asic_application_rejecting_assignment :
+    corp_resign_asic_application false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A court application must be within 12 months or a longer period allowed by the Court.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397. -/
+def corp_resign_court_application (applicationToCourt within12Months longerPeriodAllowed : Bool) : Bool :=
+  (applicationToCourt && (within12Months || longerPeriodAllowed))
+theorem corp_resign_court_application_satisfying_assignment :
+    corp_resign_court_application true false true = true := rfl
+theorem corp_resign_court_application_depends_on_applicationToCourt :
+    (corp_resign_court_application false false true = false) ∧
+      corp_resign_court_application true false true = true := by constructor <;> rfl
+theorem corp_resign_court_application_depends_on_within12Months :
+    (corp_resign_court_application true false false = false) ∧
+      corp_resign_court_application true true false = true := by constructor <;> rfl
+theorem corp_resign_court_application_depends_on_longerPeriodAllowed :
+    (corp_resign_court_application true false false = false) ∧
+      corp_resign_court_application true false true = true := by constructor <;> rfl
+theorem corp_resign_court_application_rejecting_assignment :
+    corp_resign_court_application false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The applicant must lodge a copy of the order with ASIC within two business days.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397. -/
+def corp_resign_order_lodgment (courtFixedDay : Bool) : Bool :=
+  courtFixedDay
+theorem corp_resign_order_lodgment_satisfying_assignment :
+    corp_resign_order_lodgment true = true := rfl
+theorem corp_resign_order_lodgment_depends_on_courtFixedDay :
+    (corp_resign_order_lodgment false = false) ∧
+      corp_resign_order_lodgment true = true := by constructor <;> rfl
+theorem corp_resign_order_lodgment_rejecting_assignment :
+    corp_resign_order_lodgment false = false := rfl
+
+/- Reviewed on 2026-12-17. A resignation has no effect if no director remains at day end, subject to the winding-up exception.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AB Resignation of directors—resignation has no effect if company has no other directors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 06a351590dc8084fb7ff94046e931be884a5f5f7804a1f0edda7314b81adc5a9. -/
+def corp_last_director_bar (noDirectorAtEndOfDay windingUpException : Bool) : Bool :=
+  (noDirectorAtEndOfDay && (!windingUpException))
+theorem corp_last_director_bar_satisfying_assignment :
+    corp_last_director_bar true false = true := rfl
+theorem corp_last_director_bar_depends_on_noDirectorAtEndOfDay :
+    (corp_last_director_bar false false = false) ∧
+      corp_last_director_bar true false = true := by constructor <;> rfl
+theorem corp_last_director_bar_depends_on_windingUpException :
+    (corp_last_director_bar true false = true) ∧
+      corp_last_director_bar true true = false := by constructor <;> rfl
+theorem corp_last_director_bar_rejecting_assignment :
+    corp_last_director_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. The last-director bar does not prevent a resignation effective on or after winding up begins.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AB Resignation of directors—resignation has no effect if company has no other directors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 06a351590dc8084fb7ff94046e931be884a5f5f7804a1f0edda7314b81adc5a9. -/
+def corp_resign_winding_exception (effectiveOnOrAfterWindingUpBegins : Bool) : Bool :=
+  effectiveOnOrAfterWindingUpBegins
+theorem corp_resign_winding_exception_satisfying_assignment :
+    corp_resign_winding_exception true = true := rfl
+theorem corp_resign_winding_exception_depends_on_effectiveOnOrAfterWindingUpBegins :
+    (corp_resign_winding_exception false = false) ∧
+      corp_resign_winding_exception true = true := by constructor <;> rfl
+theorem corp_resign_winding_exception_rejecting_assignment :
+    corp_resign_winding_exception false = false := rfl
+
+/- Reviewed on 2026-12-17. A proprietary company may remove a director by resolution under the replaceable rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203C Removal by members—proprietary companies (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: bf2db04f00c68513560e55a748f974097d07ac1e8d48975320f8bb8594d7ae99. -/
+def corp_private_removal (proprietaryCompany resolutionPassed replaceableRuleApplies : Bool) : Bool :=
+  (proprietaryCompany && resolutionPassed && replaceableRuleApplies)
+theorem corp_private_removal_satisfying_assignment :
+    corp_private_removal true true true = true := rfl
+theorem corp_private_removal_depends_on_proprietaryCompany :
+    (corp_private_removal false true true = false) ∧
+      corp_private_removal true true true = true := by constructor <;> rfl
+theorem corp_private_removal_depends_on_resolutionPassed :
+    (corp_private_removal true false true = false) ∧
+      corp_private_removal true true true = true := by constructor <;> rfl
+theorem corp_private_removal_depends_on_replaceableRuleApplies :
+    (corp_private_removal true true false = false) ∧
+      corp_private_removal true true true = true := by constructor <;> rfl
+theorem corp_private_removal_rejecting_assignment :
+    corp_private_removal false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The proprietary company may appoint another director instead by resolution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203C Removal by members—proprietary companies (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: bf2db04f00c68513560e55a748f974097d07ac1e8d48975320f8bb8594d7ae99. -/
+def corp_private_replacement (proprietaryCompany replacementResolutionPassed replaceableRuleApplies : Bool) : Bool :=
+  (proprietaryCompany && replacementResolutionPassed && replaceableRuleApplies)
+theorem corp_private_replacement_satisfying_assignment :
+    corp_private_replacement true true true = true := rfl
+theorem corp_private_replacement_depends_on_proprietaryCompany :
+    (corp_private_replacement false true true = false) ∧
+      corp_private_replacement true true true = true := by constructor <;> rfl
+theorem corp_private_replacement_depends_on_replacementResolutionPassed :
+    (corp_private_replacement true false true = false) ∧
+      corp_private_replacement true true true = true := by constructor <;> rfl
+theorem corp_private_replacement_depends_on_replaceableRuleApplies :
+    (corp_private_replacement true true false = false) ∧
+      corp_private_replacement true true true = true := by constructor <;> rfl
+theorem corp_private_replacement_rejecting_assignment :
+    corp_private_replacement false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A public company may remove a director by resolution, subject to the representative replacement rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1. -/
+def corp_public_removal (publicCompany resolutionPassed awaitingRepresentativeReplacement : Bool) : Bool :=
+  (publicCompany && resolutionPassed && (!awaitingRepresentativeReplacement))
+theorem corp_public_removal_satisfying_assignment :
+    corp_public_removal true true false = true := rfl
+theorem corp_public_removal_depends_on_publicCompany :
+    (corp_public_removal false true false = false) ∧
+      corp_public_removal true true false = true := by constructor <;> rfl
+theorem corp_public_removal_depends_on_resolutionPassed :
+    (corp_public_removal true false false = false) ∧
+      corp_public_removal true true false = true := by constructor <;> rfl
+theorem corp_public_removal_depends_on_awaitingRepresentativeReplacement :
+    (corp_public_removal true true false = true) ∧
+      corp_public_removal true true true = false := by constructor <;> rfl
+theorem corp_public_removal_rejecting_assignment :
+    corp_public_removal false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Removal of the specified representative director does not take effect until a replacement is appointed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1. -/
+def corp_representative_delay (removalResolutionPassed representsParticularInterests replacementNotAppointed : Bool) : Bool :=
+  (removalResolutionPassed && representsParticularInterests && replacementNotAppointed)
+theorem corp_representative_delay_satisfying_assignment :
+    corp_representative_delay true true true = true := rfl
+theorem corp_representative_delay_depends_on_removalResolutionPassed :
+    (corp_representative_delay false true true = false) ∧
+      corp_representative_delay true true true = true := by constructor <;> rfl
+theorem corp_representative_delay_depends_on_representsParticularInterests :
+    (corp_representative_delay true false true = false) ∧
+      corp_representative_delay true true true = true := by constructor <;> rfl
+theorem corp_representative_delay_depends_on_replacementNotAppointed :
+    (corp_representative_delay true true false = false) ∧
+      corp_representative_delay true true true = true := by constructor <;> rfl
+theorem corp_representative_delay_rejecting_assignment :
+    corp_representative_delay false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The ordinary notice period is two months, with the specified later-called meeting exception.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1. -/
+def corp_removal_notice (noticeOfIntentionGiven atLeastTwoMonthsBefore meetingCalledAfterNotice : Bool) : Bool :=
+  (noticeOfIntentionGiven && (atLeastTwoMonthsBefore || meetingCalledAfterNotice))
+theorem corp_removal_notice_satisfying_assignment :
+    corp_removal_notice true false true = true := rfl
+theorem corp_removal_notice_depends_on_noticeOfIntentionGiven :
+    (corp_removal_notice false false true = false) ∧
+      corp_removal_notice true false true = true := by constructor <;> rfl
+theorem corp_removal_notice_depends_on_atLeastTwoMonthsBefore :
+    (corp_removal_notice true false false = false) ∧
+      corp_removal_notice true true false = true := by constructor <;> rfl
+theorem corp_removal_notice_depends_on_meetingCalledAfterNotice :
+    (corp_removal_notice true false false = false) ∧
+      corp_removal_notice true false true = true := by constructor <;> rfl
+theorem corp_removal_notice_rejecting_assignment :
+    corp_removal_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The company must give the director a copy as soon as practicable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1. -/
+def corp_removal_copy (noticeReceived : Bool) : Bool :=
+  noticeReceived
+theorem corp_removal_copy_satisfying_assignment :
+    corp_removal_copy true = true := rfl
+theorem corp_removal_copy_depends_on_noticeReceived :
+    (corp_removal_copy false = false) ∧
+      corp_removal_copy true = true := by constructor <;> rfl
+theorem corp_removal_copy_rejecting_assignment :
+    corp_removal_copy false = false := rfl
+
+/- Reviewed on 2026-12-17. The director may speak to the motion regardless of membership.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1. -/
+def corp_removal_speak (removalMotion : Bool) : Bool :=
+  removalMotion
+theorem corp_removal_speak_satisfying_assignment :
+    corp_removal_speak true = true := rfl
+theorem corp_removal_speak_depends_on_removalMotion :
+    (corp_removal_speak false = false) ∧
+      corp_removal_speak true = true := by constructor <;> rfl
+theorem corp_removal_speak_rejecting_assignment :
+    corp_removal_speak false = false := rfl
+
+/- Reviewed on 2026-12-17. The statement need not be circulated if it exceeds 1,000 words or is defamatory.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203D Removal by members—public companies / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d5e21ccd034de9b908541727b66e08ec28118fe053d7cacb2297cf2f50b1ad1. -/
+def corp_removal_statement_exception (overThousandWords defamatory : Bool) : Bool :=
+  (overThousandWords || defamatory)
+theorem corp_removal_statement_exception_satisfying_assignment :
+    corp_removal_statement_exception false true = true := rfl
+theorem corp_removal_statement_exception_depends_on_overThousandWords :
+    (corp_removal_statement_exception false false = false) ∧
+      corp_removal_statement_exception true false = true := by constructor <;> rfl
+theorem corp_removal_statement_exception_depends_on_defamatory :
+    (corp_removal_statement_exception false false = false) ∧
+      corp_removal_statement_exception false true = true := by constructor <;> rfl
+theorem corp_removal_statement_exception_rejecting_assignment :
+    corp_removal_statement_exception false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -8099,5 +8462,233 @@ theorem corp_board_no_offence_input_assignments_are_distinct : (booleanAssignmen
 theorem corp_board_no_offence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_board_no_offence_truth_table_true_count : booleanTrueCount corp_board_no_offence_truth_table = 1 := by decide
 theorem corp_board_no_offence_truth_table_false_count : booleanFalseCount corp_board_no_offence_truth_table = 1 := by decide
+
+def corp_resign_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, director, writtenNoticeAtRegisteredOffice] =>
+        corp_resign_notice replaceableRuleApplies director writtenNoticeAtRegisteredOffice
+    | _ => false)
+theorem corp_resign_notice_truth_table_row_count : corp_resign_notice_truth_table.length = 8 := by simp [corp_resign_notice_truth_table, booleanAssignments_length]
+theorem corp_resign_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_resign_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_resign_notice_truth_table_true_count : booleanTrueCount corp_resign_notice_truth_table = 1 := by decide
+theorem corp_resign_notice_truth_table_false_count : booleanFalseCount corp_resign_notice_truth_table = 7 := by decide
+
+def corp_resign_timely_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asicNotifiedUnder205, within28Days] =>
+        corp_resign_timely asicNotifiedUnder205 within28Days
+    | _ => false)
+theorem corp_resign_timely_truth_table_row_count : corp_resign_timely_truth_table.length = 4 := by simp [corp_resign_timely_truth_table, booleanAssignments_length]
+theorem corp_resign_timely_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_resign_timely_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_resign_timely_truth_table_true_count : booleanTrueCount corp_resign_timely_truth_table = 1 := by decide
+theorem corp_resign_timely_truth_table_false_count : booleanFalseCount corp_resign_timely_truth_table = 3 := by decide
+
+def corp_resign_late_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [asicNotifiedUnder205, within28Days, writtenNoticeLodged] =>
+        corp_resign_late asicNotifiedUnder205 within28Days writtenNoticeLodged
+    | _ => false)
+theorem corp_resign_late_truth_table_row_count : corp_resign_late_truth_table.length = 8 := by simp [corp_resign_late_truth_table, booleanAssignments_length]
+theorem corp_resign_late_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_resign_late_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_resign_late_truth_table_true_count : booleanTrueCount corp_resign_late_truth_table = 3 := by decide
+theorem corp_resign_late_truth_table_false_count : booleanFalseCount corp_resign_late_truth_table = 5 := by decide
+
+def corp_resign_fix_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [effectiveDayDiffers, applicationInAccordanceWith5, applicantSatisfiesActualDay] =>
+        corp_resign_fix effectiveDayDiffers applicationInAccordanceWith5 applicantSatisfiesActualDay
+    | _ => false)
+theorem corp_resign_fix_truth_table_row_count : corp_resign_fix_truth_table.length = 8 := by simp [corp_resign_fix_truth_table, booleanAssignments_length]
+theorem corp_resign_fix_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_resign_fix_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_resign_fix_truth_table_true_count : booleanTrueCount corp_resign_fix_truth_table = 1 := by decide
+theorem corp_resign_fix_truth_table_false_count : booleanFalseCount corp_resign_fix_truth_table = 7 := by decide
+
+def corp_resign_court_equitable_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtWouldFixDay, justAndEquitable] =>
+        corp_resign_court_equitable_bar courtWouldFixDay justAndEquitable
+    | _ => false)
+theorem corp_resign_court_equitable_bar_truth_table_row_count : corp_resign_court_equitable_bar_truth_table.length = 4 := by simp [corp_resign_court_equitable_bar_truth_table, booleanAssignments_length]
+theorem corp_resign_court_equitable_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_resign_court_equitable_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_resign_court_equitable_bar_truth_table_true_count : booleanTrueCount corp_resign_court_equitable_bar_truth_table = 1 := by decide
+theorem corp_resign_court_equitable_bar_truth_table_false_count : booleanFalseCount corp_resign_court_equitable_bar_truth_table = 3 := by decide
+
+def corp_resign_asic_consider_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [asicWouldFixDay, conductConsidered, delayReasonsConsidered] =>
+        corp_resign_asic_consider asicWouldFixDay conductConsidered delayReasonsConsidered
+    | _ => false)
+theorem corp_resign_asic_consider_truth_table_row_count : corp_resign_asic_consider_truth_table.length = 8 := by simp [corp_resign_asic_consider_truth_table, booleanAssignments_length]
+theorem corp_resign_asic_consider_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_resign_asic_consider_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_resign_asic_consider_truth_table_true_count : booleanTrueCount corp_resign_asic_consider_truth_table = 1 := by decide
+theorem corp_resign_asic_consider_truth_table_false_count : booleanFalseCount corp_resign_asic_consider_truth_table = 7 := by decide
+
+def corp_resign_asic_application_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [applicationToAsic, within56Days, prescribedForm] =>
+        corp_resign_asic_application applicationToAsic within56Days prescribedForm
+    | _ => false)
+theorem corp_resign_asic_application_truth_table_row_count : corp_resign_asic_application_truth_table.length = 8 := by simp [corp_resign_asic_application_truth_table, booleanAssignments_length]
+theorem corp_resign_asic_application_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_resign_asic_application_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_resign_asic_application_truth_table_true_count : booleanTrueCount corp_resign_asic_application_truth_table = 1 := by decide
+theorem corp_resign_asic_application_truth_table_false_count : booleanFalseCount corp_resign_asic_application_truth_table = 7 := by decide
+
+def corp_resign_court_application_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [applicationToCourt, within12Months, longerPeriodAllowed] =>
+        corp_resign_court_application applicationToCourt within12Months longerPeriodAllowed
+    | _ => false)
+theorem corp_resign_court_application_truth_table_row_count : corp_resign_court_application_truth_table.length = 8 := by simp [corp_resign_court_application_truth_table, booleanAssignments_length]
+theorem corp_resign_court_application_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_resign_court_application_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_resign_court_application_truth_table_true_count : booleanTrueCount corp_resign_court_application_truth_table = 3 := by decide
+theorem corp_resign_court_application_truth_table_false_count : booleanFalseCount corp_resign_court_application_truth_table = 5 := by decide
+
+def corp_resign_order_lodgment_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [courtFixedDay] =>
+        corp_resign_order_lodgment courtFixedDay
+    | _ => false)
+theorem corp_resign_order_lodgment_truth_table_row_count : corp_resign_order_lodgment_truth_table.length = 2 := by simp [corp_resign_order_lodgment_truth_table, booleanAssignments_length]
+theorem corp_resign_order_lodgment_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_resign_order_lodgment_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_resign_order_lodgment_truth_table_true_count : booleanTrueCount corp_resign_order_lodgment_truth_table = 1 := by decide
+theorem corp_resign_order_lodgment_truth_table_false_count : booleanFalseCount corp_resign_order_lodgment_truth_table = 1 := by decide
+
+def corp_last_director_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noDirectorAtEndOfDay, windingUpException] =>
+        corp_last_director_bar noDirectorAtEndOfDay windingUpException
+    | _ => false)
+theorem corp_last_director_bar_truth_table_row_count : corp_last_director_bar_truth_table.length = 4 := by simp [corp_last_director_bar_truth_table, booleanAssignments_length]
+theorem corp_last_director_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_last_director_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_last_director_bar_truth_table_true_count : booleanTrueCount corp_last_director_bar_truth_table = 1 := by decide
+theorem corp_last_director_bar_truth_table_false_count : booleanFalseCount corp_last_director_bar_truth_table = 3 := by decide
+
+def corp_resign_winding_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [effectiveOnOrAfterWindingUpBegins] =>
+        corp_resign_winding_exception effectiveOnOrAfterWindingUpBegins
+    | _ => false)
+theorem corp_resign_winding_exception_truth_table_row_count : corp_resign_winding_exception_truth_table.length = 2 := by simp [corp_resign_winding_exception_truth_table, booleanAssignments_length]
+theorem corp_resign_winding_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_resign_winding_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_resign_winding_exception_truth_table_true_count : booleanTrueCount corp_resign_winding_exception_truth_table = 1 := by decide
+theorem corp_resign_winding_exception_truth_table_false_count : booleanFalseCount corp_resign_winding_exception_truth_table = 1 := by decide
+
+def corp_private_removal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proprietaryCompany, resolutionPassed, replaceableRuleApplies] =>
+        corp_private_removal proprietaryCompany resolutionPassed replaceableRuleApplies
+    | _ => false)
+theorem corp_private_removal_truth_table_row_count : corp_private_removal_truth_table.length = 8 := by simp [corp_private_removal_truth_table, booleanAssignments_length]
+theorem corp_private_removal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_private_removal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_private_removal_truth_table_true_count : booleanTrueCount corp_private_removal_truth_table = 1 := by decide
+theorem corp_private_removal_truth_table_false_count : booleanFalseCount corp_private_removal_truth_table = 7 := by decide
+
+def corp_private_replacement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proprietaryCompany, replacementResolutionPassed, replaceableRuleApplies] =>
+        corp_private_replacement proprietaryCompany replacementResolutionPassed replaceableRuleApplies
+    | _ => false)
+theorem corp_private_replacement_truth_table_row_count : corp_private_replacement_truth_table.length = 8 := by simp [corp_private_replacement_truth_table, booleanAssignments_length]
+theorem corp_private_replacement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_private_replacement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_private_replacement_truth_table_true_count : booleanTrueCount corp_private_replacement_truth_table = 1 := by decide
+theorem corp_private_replacement_truth_table_false_count : booleanFalseCount corp_private_replacement_truth_table = 7 := by decide
+
+def corp_public_removal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [publicCompany, resolutionPassed, awaitingRepresentativeReplacement] =>
+        corp_public_removal publicCompany resolutionPassed awaitingRepresentativeReplacement
+    | _ => false)
+theorem corp_public_removal_truth_table_row_count : corp_public_removal_truth_table.length = 8 := by simp [corp_public_removal_truth_table, booleanAssignments_length]
+theorem corp_public_removal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_public_removal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_public_removal_truth_table_true_count : booleanTrueCount corp_public_removal_truth_table = 1 := by decide
+theorem corp_public_removal_truth_table_false_count : booleanFalseCount corp_public_removal_truth_table = 7 := by decide
+
+def corp_representative_delay_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [removalResolutionPassed, representsParticularInterests, replacementNotAppointed] =>
+        corp_representative_delay removalResolutionPassed representsParticularInterests replacementNotAppointed
+    | _ => false)
+theorem corp_representative_delay_truth_table_row_count : corp_representative_delay_truth_table.length = 8 := by simp [corp_representative_delay_truth_table, booleanAssignments_length]
+theorem corp_representative_delay_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_representative_delay_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_representative_delay_truth_table_true_count : booleanTrueCount corp_representative_delay_truth_table = 1 := by decide
+theorem corp_representative_delay_truth_table_false_count : booleanFalseCount corp_representative_delay_truth_table = 7 := by decide
+
+def corp_removal_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noticeOfIntentionGiven, atLeastTwoMonthsBefore, meetingCalledAfterNotice] =>
+        corp_removal_notice noticeOfIntentionGiven atLeastTwoMonthsBefore meetingCalledAfterNotice
+    | _ => false)
+theorem corp_removal_notice_truth_table_row_count : corp_removal_notice_truth_table.length = 8 := by simp [corp_removal_notice_truth_table, booleanAssignments_length]
+theorem corp_removal_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_removal_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_removal_notice_truth_table_true_count : booleanTrueCount corp_removal_notice_truth_table = 3 := by decide
+theorem corp_removal_notice_truth_table_false_count : booleanFalseCount corp_removal_notice_truth_table = 5 := by decide
+
+def corp_removal_copy_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeReceived] =>
+        corp_removal_copy noticeReceived
+    | _ => false)
+theorem corp_removal_copy_truth_table_row_count : corp_removal_copy_truth_table.length = 2 := by simp [corp_removal_copy_truth_table, booleanAssignments_length]
+theorem corp_removal_copy_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_removal_copy_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_removal_copy_truth_table_true_count : booleanTrueCount corp_removal_copy_truth_table = 1 := by decide
+theorem corp_removal_copy_truth_table_false_count : booleanFalseCount corp_removal_copy_truth_table = 1 := by decide
+
+def corp_removal_speak_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [removalMotion] =>
+        corp_removal_speak removalMotion
+    | _ => false)
+theorem corp_removal_speak_truth_table_row_count : corp_removal_speak_truth_table.length = 2 := by simp [corp_removal_speak_truth_table, booleanAssignments_length]
+theorem corp_removal_speak_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_removal_speak_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_removal_speak_truth_table_true_count : booleanTrueCount corp_removal_speak_truth_table = 1 := by decide
+theorem corp_removal_speak_truth_table_false_count : booleanFalseCount corp_removal_speak_truth_table = 1 := by decide
+
+def corp_removal_statement_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [overThousandWords, defamatory] =>
+        corp_removal_statement_exception overThousandWords defamatory
+    | _ => false)
+theorem corp_removal_statement_exception_truth_table_row_count : corp_removal_statement_exception_truth_table.length = 4 := by simp [corp_removal_statement_exception_truth_table, booleanAssignments_length]
+theorem corp_removal_statement_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_removal_statement_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_removal_statement_exception_truth_table_true_count : booleanTrueCount corp_removal_statement_exception_truth_table = 3 := by decide
+theorem corp_removal_statement_exception_truth_table_false_count : booleanFalseCount corp_removal_statement_exception_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

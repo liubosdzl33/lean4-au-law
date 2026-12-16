@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T17:27:45.663210+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "66J",
+  "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+  "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child",
+  "extractor_version": 5,
+  "provision_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+  "focus": "1",
+  "focus_span": {
+    "start": 105,
+    "end": 497,
+    "sha256": "44c164765fd4803f11b18b3a97580e663a1aaf22a67d5dd34ff1fff5257f6512"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_593a6e5a37b91242936d.",
+  "usage": {
+    "elapsed_ms": 1757.49,
+    "prompt_sha256": "b72d363a6b47fea9b14f094d1129d774ed9c14ea248583a2b0032d0a44b04cc0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 420,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 166,
+    "load_duration_ns": 127103929
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1757.49,
+        "prompt_sha256": "b72d363a6b47fea9b14f094d1129d774ed9c14ea248583a2b0032d0a44b04cc0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 420,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 166,
+        "load_duration_ns": 127103929
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_593a6e5a37b91242936d",
+    "meaning": "true means the court must take into account the proper needs of the child",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the court must take into account these (and no other) matters",
+      "the proper needs of the child (this is expanded on in subsection (2))",
+      "the income, earning capacity, property and financial resources of the child (this is expanded on in subsection (3))"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 297,
+    "end": 375,
+    "sha256": "0b77f9d0839b318ab0e9da84edb09cb21c881db0ea34aec6be6cf3fcc7853642"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

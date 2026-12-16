@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "eb140e1acb536a88a56f11c2bca223bebbab4163b20b86386f476e54c02a702f",
+  "scenarios_sha256": "a290af968f26f0645253a6c29a820ab417c3ba7798476c4021cb2a8c12e0624d",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -6370,6 +6370,302 @@
           "source_key": "social-security-act-1991",
           "provision": "9BB",
           "sha256": "71f475524492d92d3f7cfc3732fb8064e9a93ceb659befae0ebd5f9833b8a3e0"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-resign-timely-late",
+      "interpretation": "The timely and fallback effective-day paths are mutually exclusive.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_resign_late",
+          "source_key": "corporations-act-2001",
+          "provision": "203AA",
+          "sha256": "3ffee7f0f3e43bcd88d464010e37325eb1ac71eb4316d38439d416e3ebdd82e4"
+        },
+        {
+          "id": "corp_resign_timely",
+          "source_key": "corporations-act-2001",
+          "provision": "203AA",
+          "sha256": "5c91ec35faee6b19a662e62e6aaf9f858e224d6f4a058ac976f215548409c7b4"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-resign-last-director",
+      "interpretation": "The winding-up exception removes the last-director bar.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_last_director_bar",
+          "source_key": "corporations-act-2001",
+          "provision": "203AB",
+          "sha256": "877507366c418ebec6442eef67ccea0dc7630219b7d0fc22ac6a270dc4a9698d"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-resign-asic-deadline",
+      "interpretation": "The ASIC application route requires the 56-day deadline.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_resign_asic_application",
+          "source_key": "corporations-act-2001",
+          "provision": "203AA",
+          "sha256": "514de820259b8810c9e3b0a0d32b2901e5b1341fdfa7a8389f2b8bdd91edf740"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-resign-court-equity",
+      "interpretation": "The equitable bar applies when the Court lacks the required satisfaction.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_resign_court_equitable_bar",
+          "source_key": "corporations-act-2001",
+          "provision": "203AA",
+          "sha256": "aeb8ade4b2b2d9cdacc6cec50e9011d6a40ae82324bb6d7f849718a76a1f8f10"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-removal-representative",
+      "interpretation": "A representative removal waits for the replacement appointment.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_public_removal",
+          "source_key": "corporations-act-2001",
+          "provision": "203D",
+          "sha256": "fb4e7cc48ab4376ea00c6cb6d2e964922f07b9258fc632cf0f3a73a19c6d8950"
+        },
+        {
+          "id": "corp_representative_delay",
+          "source_key": "corporations-act-2001",
+          "provision": "203D",
+          "sha256": "483566d3f5e3c369342c580198928ee684f2fae43f4808f506fd9f5f95452e03"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-opinion-lay-exception",
+      "interpretation": "A qualifying lay opinion is outside the opinion-rule exclusion.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_lay_opinion",
+          "source_key": "evidence-act-1995",
+          "provision": "78",
+          "sha256": "c0d0086c2117f1888d77a4c5131b5087650501e9de99bae470f9a0b39ba9b74c"
+        },
+        {
+          "id": "evidence_opinion_exclusion",
+          "source_key": "evidence-act-1995",
+          "provision": "76",
+          "sha256": "90bf0d01024752dd36de187d8bd43b7ca029aa25249122725b9a074946a586a7"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-opinion-expert-exception",
+      "interpretation": "A qualifying specialised opinion is outside the opinion-rule exclusion.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_expert_opinion",
+          "source_key": "evidence-act-1995",
+          "provision": "79",
+          "sha256": "ea8cc492dfcac34b0a744ad5e20bdcc4e51d6882c37a444ac3b4de22b6787583"
+        },
+        {
+          "id": "evidence_opinion_exclusion",
+          "source_key": "evidence-act-1995",
+          "provision": "76",
+          "sha256": "90bf0d01024752dd36de187d8bd43b7ca029aa25249122725b9a074946a586a7"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-opinion-certificate",
+      "interpretation": "The certificate exception operates to the extent of its evidentiary effect.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_opinion_certificate",
+          "source_key": "evidence-act-1995",
+          "provision": "76",
+          "sha256": "6792ebb5672beb96121198c830fea0f571fb5fd940727d7ae8d7b15df5691e80"
+        },
+        {
+          "id": "evidence_opinion_exclusion",
+          "source_key": "evidence-act-1995",
+          "provision": "76",
+          "sha256": "90bf0d01024752dd36de187d8bd43b7ca029aa25249122725b9a074946a586a7"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-opinion-lay-necessity",
+      "interpretation": "The lay exception requires necessity for an adequate account or understanding.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_lay_opinion",
+          "source_key": "evidence-act-1995",
+          "provision": "78",
+          "sha256": "c0d0086c2117f1888d77a4c5131b5087650501e9de99bae470f9a0b39ba9b74c"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-opinion-expert-basis",
+      "interpretation": "Specialised knowledge must substantially ground the opinion.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "evidence_expert_opinion",
+          "source_key": "evidence-act-1995",
+          "provision": "79",
+          "sha256": "ea8cc492dfcac34b0a744ad5e20bdcc4e51d6882c37a444ac3b4de22b6787583"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-child-resources-other",
+      "interpretation": "Special circumstances may permit consideration of another person’s resources.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_other_resources_disregard",
+          "source_key": "family-law-act-1975",
+          "provision": "66J",
+          "sha256": "92044ecf4160115f12fdad940b5a8d64b0262d1567f23f7922f045cf1db0cd2c"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-child-needs-factors",
+      "interpretation": "The mandatory consideration screen includes special needs.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_needs_mandatory",
+          "source_key": "family-law-act-1975",
+          "provision": "66J",
+          "sha256": "c1561e420cacce0efd0b224c8cc0258bbb1b54a1d2dd7505c67046387d1495b7"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-research-discretion",
+      "interpretation": "Published research may be considered to the extent appropriate.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_needs_research",
+          "source_key": "family-law-act-1975",
+          "provision": "66J",
+          "sha256": "a3df4d8ca580c134a549a6a2a40e5c0903c10f7bf5b1249e3ac15046c8b3c123"
+        }
+      ]
+    },
+    {
+      "id": "opinion-resignation-tax-accounting-period",
+      "interpretation": "The previous-financial-year screen excludes a different accounting period.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_table_previous_year",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "9-5",
+          "sha256": "5806dabb2525fa6065ed1c343b023a3597388c2087f3ab6ff989118a635e2aa7"
         }
       ]
     }

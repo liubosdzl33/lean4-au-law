@@ -1,0 +1,165 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "66J",
+  "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+  "provision_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "66J": {
+      "start": 0,
+      "end": 1811,
+      "sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8"
+    },
+    "66J(1)": {
+      "start": 105,
+      "end": 497,
+      "sha256": "44c164765fd4803f11b18b3a97580e663a1aaf22a67d5dd34ff1fff5257f6512"
+    },
+    "66J(2)": {
+      "start": 497,
+      "end": 984,
+      "sha256": "a4604ad61364d089e504af1ed85c47eeab5fd722125d937a1fe13ae12958e7fd"
+    },
+    "66J(3)": {
+      "start": 984,
+      "end": 1641,
+      "sha256": "a0e1a487a0d931c55e9922a01c61b84fe7f8d983a584de592dcdc8ac0cdbc066"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_maintenance_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "matterIs66B",
+        "matterIsProperNeeds",
+        "matterIsChildResources"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "matterIs66B"
+          },
+          {
+            "var": "matterIsProperNeeds"
+          },
+          {
+            "var": "matterIsChildResources"
+          }
+        ]
+      },
+      "review_note": "These are the specified matters to consider in determining necessary support.",
+      "passage_ids": [
+        "66J(1)"
+      ]
+    },
+    {
+      "id": "family_needs_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ageConsidered",
+        "educationOrTrainingConsidered",
+        "specialNeedsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ageConsidered"
+          },
+          {
+            "var": "educationOrTrainingConsidered"
+          },
+          {
+            "var": "specialNeedsConsidered"
+          }
+        ]
+      },
+      "review_note": "Age, education or training and special needs are mandatory considerations for proper needs.",
+      "passage_ids": [
+        "66J(2)"
+      ]
+    },
+    {
+      "id": "family_needs_research",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relevantPublishedResearch",
+        "courtConsidersAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantPublishedResearch"
+          },
+          {
+            "var": "courtConsidersAppropriate"
+          }
+        ]
+      },
+      "review_note": "The court may consider relevant published research to the extent it considers appropriate.",
+      "passage_ids": [
+        "66J(2)"
+      ]
+    },
+    {
+      "id": "family_child_earning_capacity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "childCapacityToEarnOrDeriveIncome"
+      ],
+      "formula": {
+        "var": "childCapacityToEarnOrDeriveIncome"
+      },
+      "review_note": "The court must consider capacity to earn or derive income, including income-capable assets.",
+      "passage_ids": [
+        "66J(3)"
+      ]
+    },
+    {
+      "id": "family_other_resources_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "otherPersonResources",
+        "specialCircumstancesAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherPersonResources"
+          },
+          {
+            "not": {
+              "var": "specialCircumstancesAppropriate"
+            }
+          }
+        ]
+      },
+      "review_note": "Other persons’ resources are disregarded unless special circumstances make consideration appropriate.",
+      "passage_ids": [
+        "66J(3)"
+      ]
+    },
+    {
+      "id": "family_income_tested_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "incomeTestedPensionAllowanceOrBenefit"
+      ],
+      "formula": {
+        "var": "incomeTestedPensionAllowanceOrBenefit"
+      },
+      "review_note": "Entitlements to income-tested pensions, allowances or benefits are disregarded.",
+      "passage_ids": [
+        "66J(3)"
+      ]
+    }
+  ]
+}

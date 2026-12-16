@@ -1,0 +1,66 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "79",
+  "provision_key": "v3:1df091faf7165a838c94e496bc4ddef3f588687d4c41b06010bedaca5292da62",
+  "provision_sha256": "d0a223345e95b994817560d7993d7286fb0b43e083b7f9546b55519c66deffbc",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "79": {
+      "start": 0,
+      "end": 1040,
+      "sha256": "d0a223345e95b994817560d7993d7286fb0b43e083b7f9546b55519c66deffbc"
+    },
+    "79(1)": {
+      "start": 54,
+      "end": 279,
+      "sha256": "e671259821ea1fe04a643494906251848b13b0cb0a508d639694b17d98c6a3a7"
+    },
+    "79(2)": {
+      "start": 279,
+      "end": 1040,
+      "sha256": "7041d8e83e7edbb15d70e3c9aa07f1aa0e2f112c67a0350c2c2fab84820a5516"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_expert_opinion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specialisedKnowledgeFromTrainingStudyOrExperience",
+        "whollyOrSubstantiallyBasedOnKnowledge"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specialisedKnowledgeFromTrainingStudyOrExperience"
+          },
+          {
+            "var": "whollyOrSubstantiallyBasedOnKnowledge"
+          }
+        ]
+      },
+      "review_note": "The opinion rule does not apply when the specified knowledge and connection requirements hold.",
+      "passage_ids": [
+        "79(1)"
+      ]
+    },
+    {
+      "id": "evidence_child_development_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specialisedChildDevelopmentOrBehaviourKnowledge"
+      ],
+      "formula": {
+        "var": "specialisedChildDevelopmentOrBehaviourKnowledge"
+      },
+      "review_note": "Specialised child development and behaviour knowledge is included without limiting subsection (1).",
+      "passage_ids": [
+        "79(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "source_summaries": [
+    {
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "unmatched_headings": 4284,
+      "matched_headings": 71
+    },
+    {
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "unmatched_headings": 130,
+      "matched_headings": 89
+    },
+    {
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "unmatched_headings": 673,
+      "matched_headings": 47
+    },
+    {
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "unmatched_headings": 4562,
+      "matched_headings": 91
+    }
+  ],
+  "items": [
+    {
+      "id": "b3e03733ab5c64a519ebaaef14820fd2b60fb0a1634cf8648a33d733719a35f9",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "203A",
+      "provision_key": "v3:dcf11e23e01a8832e6aa1b262b9b87f6df46ea54d6a8bb3da94515a9c482eae1",
+      "provision_sha256": "0f7840a5a3e0f73dfd12ed654f60b6148fa7cae9f95490247930f3969a89fd24",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203A Director may resign by giving written notice to company (replaceable rule—see section 135)",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "f2251de4048a6612f5e8c652e842679d66642776c728fdd2c097ee03c610452f",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "source_url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "76",
+      "provision_key": "v3:261ab61e270a1e32dd9e0e663e3421194822d55f09f35a4531b7b776da1eae27",
+      "provision_sha256": "ce9b9ca2ceffaf014522bd2951492e3889a87575c9d52eabf84d4cc86eca4838",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 76 The opinion rule",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "60d601230eb853179ae692de37011a059407c21a1b0d50a53ce7a9a78486f212",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "66G",
+      "provision_key": "v3:33e2b9e3f9bafee9004240095d6a2a7c871e7e378fa3656dc84674913bce8c89",
+      "provision_sha256": "580276987890fac7a89ed75eca61a26e6be5f5b7ef44966c3168b6c0196eb812",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66G Court’s power to make child maintenance order",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "6e953742a26722f43f7a8790a36e2008b2a8ca0cfec9b5b515cf92eb4c0284f9",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "9-1A",
+      "provision_key": "v3:075f2cd19d549c65507e89c0b1a4fe34d0a5edb3d63830a6844399f33514b13b",
+      "provision_sha256": "ea0330547e6442399487e0b2c08e74507f6ab51f1a43b922f3a7f76a21e96dfc",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 4 — Checklists of what is covered by concepts used in the core provisions / Division 9 — Entities that must pay income tax / section 9-1A Effect of this Division",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "342ba6c77e9e02a9fb95ae805ba33fe88281b46b3cdce08fc177402c24904ce1",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "203AA",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "provision_sha256": "25545bbce8f5317973899ede933715024cabbab839b6815167d8a6774e202397",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AA Resignation of directors—when resignation takes effect",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2acc4672528fd3bf1efa84bd1c3648ff9b147cff41a3576157e3c755edac875e",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "source_url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "77",
+      "provision_key": "v3:bc6372b9463f917a1e250eb2f7e8b977bd84dbe42c99ffc799fc4349cd64651e",
+      "provision_sha256": "ef1748a0415c64679869ac009ea41e9c594784810aa520a73dccfc2c69254429",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 77 Exception: evidence relevant otherwise than as opinion evidence",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "57552bd791e2bec1194352616e84156d92602139e91d7799e426053d66594b66",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "66H",
+      "provision_key": "v3:d76cabd1e66218d13afdf3a0737db098f5ef174237421b43ef277fb1c9787c4a",
+      "provision_sha256": "c71b6f93f3329bb5bf1bbbc6066df7aa6a167b613d68a7e514bee1c155f941c7",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66H Approach to be taken in proceedings for child maintenance order",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "45c0304f5ff89b29bdff55ad4784af308daaaaf04bc66035a8b807468f0e8057",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "1-1",
+      "provision_key": "v3:a3b9d7a9de54b7996fb7e6e19ef1e4fccaaddcfa36bf678a9cf82997f42ddee4",
+      "provision_sha256": "79db5aa8335bb9fd4bae5e91fe8b9e5dd3ed40dc8ca647d0d13a41fd09c70b28",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "779fc26ffde845d7c524218fe6ffc46e7b17e68e3b878e43797e261f6b2125c0",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "203AB",
+      "provision_key": "v3:f09eb10c7b29d02ba4c7f7d20d217d497837eaa583b3e2762cde7a3605f67e05",
+      "provision_sha256": "06a351590dc8084fb7ff94046e931be884a5f5f7804a1f0edda7314b81adc5a9",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.3 — Appointment, remuneration and cessation of appointment of directors / Division 3 — Resignation, retirement or removal of directors / section 203AB Resignation of directors—resignation has no effect if company has no other directors",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "69236a43be58d7749865646418efefc281b5e9bf888e46e49ec689933ed0a71a",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "source_url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "78",
+      "provision_key": "v3:49a09b446eddc914b099a9b0f410bd8316415caf6b0367c7f23c232c1e4e5929",
+      "provision_sha256": "2edaa6d5b68eb52b8a5fa7c84a4994e7496253135208599a8b5c56bbd8cc8888",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 78 Exception: lay opinions",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "75b241ba0e89ba3748e6f9f369e4e5fb410398a739412ad39255d6de3086f6f6",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "66J",
+      "provision_key": "v3:bc6550650aaa86fc927475673061d3ea65152ae97928bca1745b9b116ac279df",
+      "provision_sha256": "8efd175e1be79b2e514ea66458da95afc9b0aaf86cdb2a4ec461592f9ca29ed8",
+      "locator": "Part VII — Children / Division 7 — Child maintenance orders / Subdivision D — Applying for and making child maintenance orders / section 66J Matters to be taken into account in considering financial support necessary for maintenance of child",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "21ea1e1c3dbbed59f3deab9c651e2df594e92885a1f8b4223286bd95fab4dc2d",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "1-2",
+      "provision_key": "v3:c72de1f5e782be31dc311b67431f36b8de6994183853b85e5286c4258e6b2e62",
+      "provision_sha256": "dad1d4ef6f6bf6321c1e6c09d8066748a30f63a92e2df1caf4df3144928eb879",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "485db4cd385ab54b1a8a350cc2cbeb2acc48eea6a6c6045f35618f9786911a52",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:7fd1c6817b5a9bde316f58fa0ec79f52aaec98483f69f1d7c362d9e3874613cd",
+      "provision_sha256": "5353cffeba22d463d187a8a9d7ee6f368f0fd91c2a546b9c6622ae9d56da21c1",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "c5211ef73db5848d75e4f76c14a7bf6332185cf7a83eb47afa6f07957f90c470",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "source_url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "78A",
+      "provision_key": "v3:6c930c705cf1d2d1f5edc1f7ee8a9de5dee5fb22bab48d2d0e234e288eac9efa",
+      "provision_sha256": "29e94cb8930546a7496ce6fe2fc02634b6090df714a994e39df2f16f2ee10b45",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 78A Exception: Aboriginal and Torres Strait Islander traditional laws and customs",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "2d7122aaeebdddc80ffde51f110bb558705f34663fe4fdc17cc58abef825ceed",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "1",
+      "provision_key": "v3:07a1f5e4cf64564894f6164b3540db70b79f454c4b2d1d6493512f1a336adf48",
+      "provision_sha256": "a4238ebf2e1d33e9914c954cbb80ffe685ecc55286336673219a1a7adaf8de5d",
+      "locator": "Part I — Preliminary / section 1 Short title",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "768c8da0678d49e20620cdac1e2e38db1f02208d0f6604c91fcbea6531bea3fa",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "1-3",
+      "provision_key": "v3:517e7914a800a623a6143b1106dacadc0226f831d1308423c269857300cd0e1b",
+      "provision_sha256": "cf8d11077dad208b9f88e3e233a5f2abfde1dfbf8a8d6c59da37cd875c6da2c3",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-3 Differences in style not to affect meaning",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "db64f6b55731bba8e56517c4470cff99441241d67dd8af4168b7cbba1dbeab37",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "source_url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:08502c0607f64e4475214ef6d80a1030f72faf84510e5ca482abeea4684e1633",
+      "provision_sha256": "eb317887d0c6649f8eb949e35cea0743ed046a1ff13b5e05db3f5786512d5581",
+      "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "ede57b86e79c278fa409ae0dc1268498146e8f4ca2fee84730f0e276b9239a2b",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "source_url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "79",
+      "provision_key": "v3:1df091faf7165a838c94e496bc4ddef3f588687d4c41b06010bedaca5292da62",
+      "provision_sha256": "d0a223345e95b994817560d7993d7286fb0b43e083b7f9546b55519c66deffbc",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.3 — Opinion / section 79 Exception: opinions based on specialised knowledge",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "ee80b34564fe9fb78383f751be1f108ecfc3b40e67938d47dd8ce7fdb803c322",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "source_url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+      "provision": "2",
+      "provision_key": "v3:fb193b639fa0cd08328b2b018263e25a3fa7828f42c87a6aa7ca14fab540efc5",
+      "provision_sha256": "32f2c672af855abbe59d65df6737baa68cf3bd2061c83fea0a01c02928e8353f",
+      "locator": "Part I — Preliminary / section 2 Commencement",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    },
+    {
+      "id": "d74da2b17ca61fd18128bd5acf9f7f86550938e616f5e73398c289ef7ff4607d",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+      "provision": "1-4",
+      "provision_key": "v3:b5fa73b03c0caa021ae025485dfe1eb77ca251f2e42bbf20c1c1c88ab84226bc",
+      "provision_sha256": "8c5a6768a6a5853ae9821441074f81b79718f3740c4379f61a3df11cf0a747ca",
+      "locator": "Chapter 1 — Introduction and core provisions / Part 1 ‑ 1 — Preliminary / Division 1 — Preliminary / section 1-4 Application",
+      "matching_rule_ids": [],
+      "status": "no_matching_rule"
+    }
+  ],
+  "extractor_version": 5,
+  "manifest_sha256": "fe35b52f44e01ed6cc723f245fedd93a43737a9bce56f9f27080d8330e0d4206",
+  "ledger_sha256": "7d777e3c66174c282ad0b7d79417a4b9935616230abbf3b9a9e41fcab015e385",
+  "preferred": {
+    "evidence-act-1995": [
+      "76",
+      "77",
+      "78",
+      "78A",
+      "79"
+    ],
+    "corporations-act-2001": [
+      "203A",
+      "203AA",
+      "203AB"
+    ],
+    "family-law-act-1975": [
+      "66G",
+      "66H",
+      "66J"
+    ],
+    "income-tax-assessment-act-1997": [
+      "9-1A"
+    ]
+  },
+  "limits": "Matching rules do not establish complete legal coverage. Review each provision and its context."
+}

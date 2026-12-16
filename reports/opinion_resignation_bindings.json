@@ -1,0 +1,131 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-a402d1f53e28ab255bed.json",
+      "candidate_sha256": "16e08872137ab9aadd42ed897e64a3f692757c822d8ab8f5a0c881060198d009",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:49a09b446eddc914b099a9b0f410bd8316415caf6b0367c7f23c232c1e4e5929",
+      "reviewed_rule": "evidence_lay_opinion",
+      "reviewed_formula_sha256": "7f2efcc72a30080b66e9b40a411f1c91755c394652af944e48a71c8f1fd5080c",
+      "assumptions": "Understanding is the adequate account or understanding of the relevant perception.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-f9b071a473547f187650.json",
+      "candidate_sha256": "bece93d8f966c0de6f39b0a1ee36ff1a571b7345b8ce1ccc71de2ed495a53804",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:bc6372b9463f917a1e250eb2f7e8b977bd84dbe42c99ffc799fc4349cd64651e",
+      "reviewed_rule": "evidence_opinion_other_purpose",
+      "reviewed_formula_sha256": "0dd2901607281a85e00837552cbadc598770b248894fcba2a672f2d879838b99",
+      "assumptions": "The other purpose is relevant to the proceeding.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-3961199537b9c4823ba8.json",
+      "candidate_sha256": "8dbb64b9492918f3370381a9627fc38ac43bdebc3f7d1cf4645f858dce3b1410",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:f09eb10c7b29d02ba4c7f7d20d217d497837eaa583b3e2762cde7a3605f67e05",
+      "reviewed_rule": "corp_last_director_bar",
+      "reviewed_formula_sha256": "6dc3928c9f252d02225d5383f257f1dfdb444c73ea9c9a7d1cebd2191ce599b8",
+      "assumptions": "Director count is evaluated at the end of the effective day. The draft does not include the winding-up exception.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "noneAtEnd": true,
+            "winding": true
+          },
+          "candidate_inputs": {
+            "has_at_least_one_director": false
+          },
+          "reviewed_inputs": {
+            "noDirectorAtEndOfDay": true,
+            "windingUpException": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-993ea6dfaaa14c2cf4c6.json",
+      "candidate_sha256": "f906b70dcce60924834d915bdf25ecd6653b0b55442336822fe7b93319eb69b3",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:31ae5a83cbd35978eb10d6090f97a6ce885f95c527e568774daba32df4f5526b",
+      "reviewed_rule": "corp_resign_timely",
+      "reviewed_formula_sha256": "150c2eced7b0f05aa9e5c7db731a3420629b3c8000bdac79af800b2ea9bf1e43",
+      "assumptions": "The person has ceased to be a director, notice is under section 205, and days_passed means within 28 days.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-e5637940b92c4ba2e2c4.json",
+      "candidate_sha256": "093f5e3d5ebc0acf1800886b3c9a90e14ef6ce7dc64f0224e6d5277342ef9f50",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:6c930c705cf1d2d1f5edc1f7ee8a9de5dee5fb22bab48d2d0e234e288eac9efa",
+      "reviewed_rule": "evidence_traditional_opinion",
+      "reviewed_formula_sha256": "b59fb4bad100c9ea863b02755a6d93f8e87dabba40325ddbd7c38dd4641057b1",
+      "assumptions": "The group is an Aboriginal or Torres Strait Islander group and the laws and customs are those of that group.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/next_review_v6/draft-60314bd26ffad83bed03.json",
+      "candidate_sha256": "b6a7eaa309a3e4b97c8f6313381641fca32a0f1c58cb70ac7f95f5b1bdacfd91",
+      "source_key": "evidence-act-1995",
+      "version_id": "C2025C00340",
+      "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+      "provision_key": "v3:1df091faf7165a838c94e496bc4ddef3f588687d4c41b06010bedaca5292da62",
+      "reviewed_rule": "evidence_expert_opinion",
+      "reviewed_formula_sha256": "48e7dab7e3de58daafe37458ca96568253a83c354060dc2a6d9b97b3dc83cd9c",
+      "assumptions": "The draft omits the requirement that the opinion be wholly or substantially based on the specialised knowledge.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "knowledge": true,
+            "source": true,
+            "basis": false
+          },
+          "candidate_inputs": {
+            "specialised_knowledge": true,
+            "training_study_experience": true
+          },
+          "reviewed_inputs": {
+            "specialisedKnowledgeFromTrainingStudyOrExperience": true,
+            "whollyOrSubstantiallyBasedOnKnowledge": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "dc69b6e52f68e10d66f9af04394914e9203b87f60005e04b046d3f8fdfc12291"
+}

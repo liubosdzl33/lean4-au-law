@@ -5,7 +5,8 @@ The [Lean model](../LeanAuLaw/Commonwealth/ConsumerInterpretation.lean) and
 4–17 of Schedule 2 to the
 [27 October 2026 compilation](https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/pdf/4#page=111).
 The section 3 consumer model and sections 18 onward have separate modules.
-Section 2 definitions and cross-references remain a substantial task.
+Selected section 2 definitions are covered in [the definition review](ACL_DEFINITIONS.md).
+Cross-references remain a substantial task.
 
 ## Model boundaries
 

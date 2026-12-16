@@ -1,0 +1,182 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "terms": {
+    "acquire": {
+      "sha256": "20daf233faa69dcea120e3f20aea159632375f40ce7d6cf42213a834e3b276c2",
+      "rules": [
+        "acl_def_acquire_included"
+      ]
+    },
+    "adjusted turnover": {
+      "sha256": "3a31999b4759dee5edc1f6e0667df7e38727ddd2ce05b220d7d9aa91056155e6",
+      "rules": [
+        "acl_def_adjusted_turnover_supply_included"
+      ]
+    },
+    "affected person": {
+      "sha256": "deab03ef70b9d50b617b3b031741e679a830199e0b534644ea1fead19980f85f",
+      "rules": [
+        "acl_def_affected_person_scope"
+      ]
+    },
+    "business": {
+      "sha256": "df8c08bc5a34b2f2ec0cc10aaccc38f314151797cac483f7ffddd09658b46c09",
+      "rules": [
+        "acl_def_business_nonprofit_included"
+      ]
+    },
+    "business day": {
+      "sha256": "947a3ecd083578685b701d8c99534e90ff8ae6d21521398eb53ea05fbee3379b",
+      "rules": [
+        "acl_def_business_day_scope"
+      ]
+    },
+    "consumer goods": {
+      "sha256": "e7b1cdf47427babf8e71fb3c919747a1d2964f6d91ecfac79c346e03ce01ecc0",
+      "rules": [
+        "acl_def_consumer_goods_ordinary",
+        "acl_def_consumer_goods_fixture"
+      ]
+    },
+    "credit provider": {
+      "sha256": "7f4b748035578aaa6119e2560129097ffa3ca754bd906f8e3ed9ab539d369a52",
+      "rules": [
+        "acl_def_credit_provider_scope"
+      ]
+    },
+    "document": {
+      "sha256": "8be23558ced1418e56657e9bfd2cf4ab4421571b3a3e1aedac69c8bb9cb0eb3e",
+      "rules": [
+        "acl_def_document_included"
+      ]
+    },
+    "evidential burden": {
+      "sha256": "4828448808414a3fcc58ae1ef3fcc3ab5fe8869469b0c26eae8a9854026bec95",
+      "rules": [
+        "acl_def_evidential_burden_evidence"
+      ]
+    },
+    "express warranty": {
+      "sha256": "846a69b3471aad1e70e988d1be9594d5959bcce5ea5c7c82e49df6a31820922e",
+      "rules": [
+        "acl_def_express_warranty_scope"
+      ]
+    },
+    "goods": {
+      "sha256": "2fd641e4606ea622c1beeb50fe25a6cc28320983a998bc931deb5a4f479ed312",
+      "rules": [
+        "acl_def_goods_included"
+      ]
+    },
+    "involved": {
+      "sha256": "94af9b156071f0e58bb9442863f00475ba17a01bcfe930ab02f7fd6e8e5672e0",
+      "rules": [
+        "acl_def_involved_scope"
+      ]
+    },
+    "linked credit provider": {
+      "sha256": "1417e47b3a749ce92aa0f2d19ae6658cf2ad4288e09968c09590e02345bdeee3",
+      "rules": [
+        "acl_def_linked_credit_provider_scope"
+      ]
+    },
+    "mandatory standard": {
+      "sha256": "8002e724a3269f0a62a19a389fbb564b4a37cad849b32d03f3eca1c7a1e4c12c",
+      "rules": [
+        "acl_def_mandatory_standard_scope"
+      ]
+    },
+    "materials": {
+      "sha256": "4a5ed72bcdb48581d40c89408cec05722b9b8f5084b35486ff77a4423f84cc7e",
+      "rules": [
+        "acl_def_materials_included"
+      ]
+    },
+    "price": {
+      "sha256": "97210b767f52acca275f17441afc37d66237f752ff1b194981fe053e7fc66c0b",
+      "rules": [
+        "acl_def_price_bundle_market",
+        "acl_def_price_bundle_value"
+      ]
+    },
+    "premises": {
+      "sha256": "63a36ab25878b3b29ecbad153159ee502c54ca16bdc312d9fa0aaa768c620ca1",
+      "rules": [
+        "acl_def_premises_included"
+      ]
+    },
+    "product related service": {
+      "sha256": "8845d9b631d99e9d1a8fe1a14ec894918544ed2e8e8b1c7177da6b00c45aeaf2",
+      "rules": [
+        "acl_def_product_related_service_included"
+      ]
+    },
+    "rely on": {
+      "sha256": "2615436e6ea9f7b84f1529e5481096019a165ac3bbe03f956665434371033368",
+      "rules": [
+        "acl_def_rely_on_included"
+      ]
+    },
+    "send": {
+      "sha256": "e80650a0ad8ecf47044790012f1d994347fdd3e4c1e86f18c83011de2db3eeca",
+      "rules": [
+        "acl_def_send_included"
+      ]
+    },
+    "services": {
+      "sha256": "55520f71860bbd57be72316a59a51542138fa9ea07d78c283702b7c5c107ad8a",
+      "rules": [
+        "acl_def_services_included"
+      ]
+    },
+    "supply": {
+      "sha256": "dc0655d98a6bccf6229caeaae890d75c6f0005aa9b1b06c885d9f1a6e1093dd9",
+      "rules": [
+        "acl_def_supply_included"
+      ]
+    },
+    "tied continuing credit contract": {
+      "sha256": "0c115d3aa9dc0793d6739b7f97f8e973d317301d37b0efc673cf54431dc168f2",
+      "rules": [
+        "acl_def_tied_continuing_credit_contract_scope"
+      ]
+    },
+    "tied loan contract": {
+      "sha256": "4f1b6d9fe6d3b4f3a6154bfdf47ba10729ab117c28f084f10b592f7580a97783",
+      "rules": [
+        "acl_def_tied_loan_contract_scope"
+      ]
+    },
+    "trade or commerce": {
+      "sha256": "a805d5cd689f3a026827c4be4916aebda4c462a515094ca37f264922e83bfb81",
+      "rules": [
+        "acl_def_trade_or_commerce_scope"
+      ]
+    },
+    "transparent": {
+      "sha256": "817885ba629145f9d5b608781ecc641d3fa8c452a0b6c94a8b9642a1228ee0df",
+      "rules": [
+        "acl_def_transparent_document"
+      ]
+    },
+    "unsolicited goods": {
+      "sha256": "71c954b487bb901f3e7ddd036ec02f1849b015f24e4fe95673a8c014de87d467",
+      "rules": [
+        "acl_def_unsolicited_goods_scope"
+      ]
+    },
+    "unsolicited services": {
+      "sha256": "8d307eed5b2c8954e233338f16c2eb6ad572e93206ee8cb43db4123d45b8f44b",
+      "rules": [
+        "acl_def_unsolicited_services_scope"
+      ]
+    }
+  },
+  "subsection_2_rules": [
+    "acl_def_s2_conduct",
+    "acl_def_s2_refusal",
+    "acl_def_s2_offer"
+  ]
+}

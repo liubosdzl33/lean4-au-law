@@ -5,6 +5,9 @@ provision, beginning with Commonwealth Acts and legislative instruments. Current
 benchmark cohort, a 25-version resumable proposal inbox, and reviewed semantic pilots. Model output remains a
 draft until its source interpretation is reviewed and its Lean claims are checked.
 
+Selected ACL definitions and their source-bound coverage are documented in
+[`docs/ACL_DEFINITIONS.md`](docs/ACL_DEFINITIONS.md).
+
 ## Evidence standard
 
 - Pin each official source by title, compilation/version, in-force status, date, format, URL, SHA-256, and applicable

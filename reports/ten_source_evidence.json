@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-16T10:54:34.174232+00:00",
+  "created_at_utc": "2026-12-16T11:06:07.590656+00:00",
   "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
-  "ledger_sha256": "4c2696738a9c1f78aaaaab584286269d81e72dc9e6fe486c80c5f1026d293583",
+  "ledger_sha256": "063ed74d40a704698109ea77ffd312c2a73812b867e3cb232b4b8d69a3405426",
   "luna_report_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
   "shared_account_quota_observation": {
     "path": "reports/luna_usage_observation.json",
@@ -21,7 +21,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 428854,
-        "analysis_ms": 551.18,
+        "analysis_ms": 558.17,
         "heading_candidates": 68,
         "reference_candidates": 120,
         "sample_hash_matches": true
@@ -202,7 +202,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 537652,
-        "analysis_ms": 86.09,
+        "analysis_ms": 85.94,
         "heading_candidates": 150,
         "reference_candidates": 140,
         "sample_hash_matches": true
@@ -380,7 +380,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 317736,
-        "analysis_ms": 27.29,
+        "analysis_ms": 27.83,
         "heading_candidates": 59,
         "reference_candidates": 63,
         "sample_hash_matches": true
@@ -557,7 +557,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 228228,
-        "analysis_ms": 252.32,
+        "analysis_ms": 254.55,
         "heading_candidates": 374,
         "reference_candidates": 1022,
         "sample_hash_matches": true
@@ -735,7 +735,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 558401,
-        "analysis_ms": 718.53,
+        "analysis_ms": 742.59,
         "heading_candidates": 959,
         "reference_candidates": 2577,
         "sample_hash_matches": true
@@ -915,7 +915,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 919919,
-        "analysis_ms": 1695.64,
+        "analysis_ms": 1724.98,
         "heading_candidates": 2429,
         "reference_candidates": 4126,
         "sample_hash_matches": true
@@ -1099,7 +1099,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2352711,
-        "analysis_ms": 2597.51,
+        "analysis_ms": 2629.67,
         "heading_candidates": 4355,
         "reference_candidates": 12282,
         "sample_hash_matches": true
@@ -1281,7 +1281,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2257748,
-        "analysis_ms": 998.85,
+        "analysis_ms": 978.39,
         "heading_candidates": 1449,
         "reference_candidates": 5326,
         "sample_hash_matches": true
@@ -1460,7 +1460,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 808371,
-        "analysis_ms": 825.9,
+        "analysis_ms": 819.95,
         "heading_candidates": 1696,
         "reference_candidates": 3324,
         "sample_hash_matches": true
@@ -1641,7 +1641,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 4525077,
-        "analysis_ms": 4131.24,
+        "analysis_ms": 4167.53,
         "heading_candidates": 4653,
         "reference_candidates": 13224,
         "sample_hash_matches": true
@@ -1814,8 +1814,8 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.399,
-      "output": "Build completed successfully (126 jobs).\n"
+      "elapsed_seconds": 0.398,
+      "output": "Build completed successfully (128 jobs).\n"
     },
     "axiom_audit": {
       "command": [
@@ -1823,8 +1823,8 @@
         "tools/audit_lean_axioms.py"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 4.091,
-      "output": "Audited 19657 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 1840 theorem(s)\n  Quot.sound: 3678 theorem(s)\n  propext: 9231 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+      "elapsed_seconds": 4.141,
+      "output": "Audited 20025 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 1873 theorem(s)\n  Quot.sound: 3744 theorem(s)\n  propext: 9397 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
     }
   },
   "limits": [

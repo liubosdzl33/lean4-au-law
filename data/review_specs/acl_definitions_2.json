@@ -1,0 +1,1155 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "2",
+  "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+  "provision_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+  "reviewed_on": "2026-12-16",
+  "passages": {
+    "2": {
+      "start": 0,
+      "end": 23493,
+      "sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512"
+    },
+    "2(1)": {
+      "start": 14,
+      "end": 22209,
+      "sha256": "4571d8de08ee0738f16a7ed922aa338166e030f5853740e2a591c05b700625d9"
+    },
+    "2(2)": {
+      "start": 22210,
+      "end": 23493,
+      "sha256": "bddfaff39d1b0cbcda21c7e4c36fccee10b92ad3927546d1c79e237a8cf92284"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_def_acquire_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "goodsPurchase",
+        "goodsExchange",
+        "goodsLease",
+        "goodsHire",
+        "goodsHirePurchase",
+        "servicesAccepted"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "goodsPurchase"
+          },
+          {
+            "var": "goodsExchange"
+          },
+          {
+            "var": "goodsLease"
+          },
+          {
+            "var": "goodsHire"
+          },
+          {
+            "var": "goodsHirePurchase"
+          },
+          {
+            "var": "servicesAccepted"
+          }
+        ]
+      },
+      "review_note": "The listed acquisition methods are inclusive; section 5 also addresses donations.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_adjusted_turnover_supply_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporateSupply",
+        "relatedBodyCorporateSupply",
+        "madeDuringPeriod",
+        "likelyDuringPeriod",
+        "intercompanySupply",
+        "inputTaxed",
+        "forConsideration",
+        "taxableUnderSection725",
+        "connectedToEnterprise",
+        "connectedToIndirectTaxZone"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "bodyCorporateSupply"
+              },
+              {
+                "var": "relatedBodyCorporateSupply"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "madeDuringPeriod"
+              },
+              {
+                "var": "likelyDuringPeriod"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "intercompanySupply"
+            }
+          },
+          {
+            "not": {
+              "var": "inputTaxed"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "forConsideration"
+              },
+              {
+                "var": "taxableUnderSection725"
+              }
+            ]
+          },
+          {
+            "var": "connectedToEnterprise"
+          },
+          {
+            "var": "connectedToIndirectTaxZone"
+          }
+        ]
+      },
+      "review_note": "Include supplies of the body or related bodies made or likely in the period, subject to the listed exclusions. Section 72-5 taxable supplies can qualify without consideration.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_affected_person_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consumerAcquires",
+        "acquiresFromConsumer",
+        "forResupply",
+        "titleThroughConsumer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "consumerAcquires"
+          },
+          {
+            "and": [
+              {
+                "var": "acquiresFromConsumer"
+              },
+              {
+                "not": {
+                  "var": "forResupply"
+                }
+              }
+            ]
+          },
+          {
+            "var": "titleThroughConsumer"
+          }
+        ]
+      },
+      "review_note": "The three alternatives concern the goods in question.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_business_nonprofit_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "businessNotForProfit"
+      ],
+      "formula": {
+        "var": "businessNotForProfit"
+      },
+      "review_note": "A business is included even if it is not carried on for profit.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_business_day_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unsolicitedAgreementContext",
+        "saturday",
+        "sunday",
+        "localPublicHoliday"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unsolicitedAgreementContext"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "saturday"
+                },
+                {
+                  "var": "sunday"
+                },
+                {
+                  "var": "localPublicHoliday"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "For an unsolicited consumer agreement, exclude weekends and public holidays where the agreement was made.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_consumer_goods_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "intendedPersonalDomesticHousehold",
+        "kindLikelyPersonalDomesticHousehold"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "intendedPersonalDomesticHousehold"
+          },
+          {
+            "var": "kindLikelyPersonalDomesticHousehold"
+          }
+        ]
+      },
+      "review_note": "The core classification uses intended or likely personal, domestic or household use or consumption.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_consumer_goods_fixture",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "otherwiseConsumerGoods",
+        "becameFixtureSinceSupply",
+        "recallNotice",
+        "voluntaryRecall"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseConsumerGoods"
+          },
+          {
+            "var": "becameFixtureSinceSupply"
+          },
+          {
+            "or": [
+              {
+                "var": "recallNotice"
+              },
+              {
+                "var": "voluntaryRecall"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The express inclusion covers such goods that became fixtures after supply where a notice or voluntary recall exists.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_credit_provider_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "providesCredit",
+        "proposesCredit",
+        "inBusiness",
+        "toConsumers",
+        "relatesToAcquisitionOfGoodsOrServices"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "providesCredit"
+              },
+              {
+                "var": "proposesCredit"
+              }
+            ]
+          },
+          {
+            "var": "inBusiness"
+          },
+          {
+            "var": "toConsumers"
+          },
+          {
+            "var": "relatesToAcquisitionOfGoodsOrServices"
+          }
+        ]
+      },
+      "review_note": "Providing or proposing business credit to consumers in relation to acquisition is within the definition.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_document_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "recordOfInformation",
+        "writingBearingThing",
+        "meaningfulMarksForQualifiedPersons",
+        "reproducibleSoundsImagesOrWriting",
+        "mapPlanDrawingOrPhotograph"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "recordOfInformation"
+          },
+          {
+            "var": "writingBearingThing"
+          },
+          {
+            "var": "meaningfulMarksForQualifiedPersons"
+          },
+          {
+            "var": "reproducibleSoundsImagesOrWriting"
+          },
+          {
+            "var": "mapPlanDrawingOrPhotograph"
+          }
+        ]
+      },
+      "review_note": "The definition includes the listed forms and any record of information.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_evidential_burden_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "adducingOrPointingToEvidence",
+        "suggestsReasonablePossibilityMatterExistsOrNot"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adducingOrPointingToEvidence"
+          },
+          {
+            "var": "suggestsReasonablePossibilityMatterExistsOrNot"
+          }
+        ]
+      },
+      "review_note": "The burden concerns evidence suggesting a reasonable possibility of existence or nonexistence.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_express_warranty_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "undertakingAssertionOrRepresentation",
+        "goodsAttributes",
+        "requiredServices",
+        "requiredParts",
+        "futureAvailabilityOfSpecifiedGoods",
+        "connectedToSupply",
+        "connectedToPromotionOfSupplyOrUse",
+        "naturalTendencyToInduceAcquisition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "undertakingAssertionOrRepresentation"
+          },
+          {
+            "or": [
+              {
+                "var": "goodsAttributes"
+              },
+              {
+                "var": "requiredServices"
+              },
+              {
+                "var": "requiredParts"
+              },
+              {
+                "var": "futureAvailabilityOfSpecifiedGoods"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "connectedToSupply"
+              },
+              {
+                "var": "connectedToPromotionOfSupplyOrUse"
+              }
+            ]
+          },
+          {
+            "var": "naturalTendencyToInduceAcquisition"
+          }
+        ]
+      },
+      "review_note": "The undertaking, assertion or representation needs a listed subject, supply or promotion connection and natural inducement tendency.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_goods_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "shipAircraftOrOtherVehicle",
+        "animalIncludingFish",
+        "mineralTreeOrCrop",
+        "gasOrElectricity",
+        "computerSoftware",
+        "secondHandGoods",
+        "componentOrAccessory"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "shipAircraftOrOtherVehicle"
+          },
+          {
+            "var": "animalIncludingFish"
+          },
+          {
+            "var": "mineralTreeOrCrop"
+          },
+          {
+            "var": "gasOrElectricity"
+          },
+          {
+            "var": "computerSoftware"
+          },
+          {
+            "var": "secondHandGoods"
+          },
+          {
+            "var": "componentOrAccessory"
+          }
+        ]
+      },
+      "review_note": "The specified categories are included in goods; ordinary meaning may also apply.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_involved_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "aidedAbettedCounselledOrProcured",
+        "induced",
+        "knowinglyConcernedOrParty",
+        "conspiredToEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "aidedAbettedCounselledOrProcured"
+          },
+          {
+            "var": "induced"
+          },
+          {
+            "var": "knowinglyConcernedOrParty"
+          },
+          {
+            "var": "conspiredToEffect"
+          }
+        ]
+      },
+      "review_note": "The four alternatives concern the contravention or conduct constituting it. Knowing concern may be direct or indirect.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_linked_credit_provider_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "creditProvider",
+        "agreementForGoodsSupplierDealsIn",
+        "agreementForSupplierBusiness",
+        "agreementForConsumerPaymentCredit",
+        "regularReferralsByArrangement",
+        "creditFormsAvailableByArrangement",
+        "signingAtSupplierPremisesUnderAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "creditProvider"
+          },
+          {
+            "or": [
+              {
+                "var": "agreementForGoodsSupplierDealsIn"
+              },
+              {
+                "var": "agreementForSupplierBusiness"
+              },
+              {
+                "var": "agreementForConsumerPaymentCredit"
+              },
+              {
+                "var": "regularReferralsByArrangement"
+              },
+              {
+                "var": "creditFormsAvailableByArrangement"
+              },
+              {
+                "var": "signingAtSupplierPremisesUnderAgreement"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The provider must have a listed agreement, referral or forms relationship with the supplier.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_mandatory_standard_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "standardForGoodsOrRelatedMatter",
+        "legallyRequiredAtManufacturerSupply",
+        "lawCreatesOffenceOrLiability",
+        "satisfiedByHigherStandard"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardForGoodsOrRelatedMatter"
+          },
+          {
+            "var": "legallyRequiredAtManufacturerSupply"
+          },
+          {
+            "var": "lawCreatesOffenceOrLiability"
+          },
+          {
+            "not": {
+              "var": "satisfiedByHigherStandard"
+            }
+          }
+        ]
+      },
+      "review_note": "The standard must be mandatory under the specified law and cannot be one met by satisfying a higher standard.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_materials_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unmanufacturedRawProduct",
+        "manufacturedGoods",
+        "matterUsedOrConsumed",
+        "overhead",
+        "innerContainerForGoods"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unmanufacturedRawProduct"
+          },
+          {
+            "and": [
+              {
+                "var": "manufacturedGoods"
+              },
+              {
+                "var": "matterUsedOrConsumed"
+              },
+              {
+                "not": {
+                  "var": "overhead"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "unmanufacturedRawProduct"
+                  },
+                  {
+                    "var": "manufacturedGoods"
+                  }
+                ]
+              },
+              {
+                "var": "innerContainerForGoods"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Raw products, qualifying manufacturing inputs and inner containers are included in their respective contexts.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_price_bundle_market",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noSpecifiedAmountBecausePartOfTransaction",
+        "reasonablyAcquirableFromSupplier",
+        "reasonablyAcquirableFromAnother"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noSpecifiedAmountBecausePartOfTransaction"
+          },
+          {
+            "or": [
+              {
+                "var": "reasonablyAcquirableFromSupplier"
+              },
+              {
+                "var": "reasonablyAcquirableFromAnother"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For an unspecified bundled amount, the lowest reasonable separate acquisition amount is used, first from the supplier and then another supplier.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_price_bundle_value",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "noSpecifiedAmountBecausePartOfTransaction",
+        "reasonablyAcquirableFromSupplier",
+        "reasonablyAcquirableFromAnother"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noSpecifiedAmountBecausePartOfTransaction"
+          },
+          {
+            "not": {
+              "var": "reasonablyAcquirableFromSupplier"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonablyAcquirableFromAnother"
+            }
+          }
+        ]
+      },
+      "review_note": "If the goods or services could not reasonably be acquired separately, use their value at the transaction time.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_premises_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "landOrOtherPlace",
+        "buildingOrStructure",
+        "vehicleVesselOrAircraft",
+        "partOfSuchPremises"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "landOrOtherPlace"
+          },
+          {
+            "var": "buildingOrStructure"
+          },
+          {
+            "var": "vehicleVesselOrAircraft"
+          },
+          {
+            "var": "partOfSuchPremises"
+          }
+        ]
+      },
+      "review_note": "The definition covers the listed places and parts of them.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_product_related_service_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "installationOfConsumerGoods",
+        "maintenanceRepairOrCleaning",
+        "assembly",
+        "delivery",
+        "otherServiceRelatedToSupplyOfConsumerGoods"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "installationOfConsumerGoods"
+          },
+          {
+            "var": "maintenanceRepairOrCleaning"
+          },
+          {
+            "var": "assembly"
+          },
+          {
+            "var": "delivery"
+          },
+          {
+            "var": "otherServiceRelatedToSupplyOfConsumerGoods"
+          }
+        ]
+      },
+      "review_note": "The listed services concern consumer goods of the kind in question; other supply-related services are included.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_rely_on_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "attemptEnforceTerm",
+        "attemptExerciseActualOrPurportedRight",
+        "assertActualOrPurportedRight"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "attemptEnforceTerm"
+          },
+          {
+            "var": "attemptExerciseActualOrPurportedRight"
+          },
+          {
+            "var": "assertActualOrPurportedRight"
+          }
+        ]
+      },
+      "review_note": "The inclusive definition covers attempts and assertions of rights under the term.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_send_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "delivers"
+      ],
+      "formula": {
+        "var": "delivers"
+      },
+      "review_note": "Sending includes delivery, with corresponding meanings for sent and sender.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_services_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "rightsBenefitsPrivilegesOrFacilitiesInTrade",
+        "workContract",
+        "amusementOrInstructionFacilitiesContract",
+        "remuneratedRightsContract",
+        "insuranceContract",
+        "bankingContract",
+        "lendingContract",
+        "otherServiceGround",
+        "rightsOrBenefitsBeingSupplyOfGoods",
+        "workUnderContractOfService"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "rightsBenefitsPrivilegesOrFacilitiesInTrade"
+              },
+              {
+                "var": "workContract"
+              },
+              {
+                "var": "amusementOrInstructionFacilitiesContract"
+              },
+              {
+                "var": "remuneratedRightsContract"
+              },
+              {
+                "var": "insuranceContract"
+              },
+              {
+                "var": "bankingContract"
+              },
+              {
+                "var": "lendingContract"
+              },
+              {
+                "var": "otherServiceGround"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "rightsOrBenefitsBeingSupplyOfGoods"
+                },
+                {
+                  "var": "workUnderContractOfService"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The listed rights and contracts are included subject to the express goods and contract-of-service exclusions.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_supply_included",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "goodsSaleExchangeLeaseHireOrHirePurchase",
+        "servicesProvidedGrantedOrConferred"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "goodsSaleExchangeLeaseHireOrHirePurchase"
+          },
+          {
+            "var": "servicesProvidedGrantedOrConferred"
+          }
+        ]
+      },
+      "review_note": "The listed modes are included, including resupply of goods. Other ordinary meanings may apply.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_tied_continuing_credit_contract_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "continuingCreditContract",
+        "creditForConsumerPaymentForSupplierGoodsOrServices",
+        "linkedToSupplier"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "continuingCreditContract"
+          },
+          {
+            "var": "creditForConsumerPaymentForSupplierGoodsOrServices"
+          },
+          {
+            "var": "linkedToSupplier"
+          }
+        ]
+      },
+      "review_note": "The continuing credit must finance the consumer’s payment to a supplier linked to the credit provider.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_tied_loan_contract_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "loanContractBetweenProviderAndConsumer",
+        "knows",
+        "oughtReasonablyToKnow",
+        "whollyOrPartlyForSupplierGoodsOrServices",
+        "linkedAtContractTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "loanContractBetweenProviderAndConsumer"
+          },
+          {
+            "or": [
+              {
+                "var": "knows"
+              },
+              {
+                "var": "oughtReasonablyToKnow"
+              }
+            ]
+          },
+          {
+            "var": "whollyOrPartlyForSupplierGoodsOrServices"
+          },
+          {
+            "var": "linkedAtContractTime"
+          }
+        ]
+      },
+      "review_note": "The provider must know or reasonably ought to know the purpose and be linked to the supplier at contract time.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_trade_or_commerce_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "withinAustralia",
+        "betweenAustraliaAndOutside",
+        "businessOrProfessionalActivity"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withinAustralia"
+          },
+          {
+            "var": "betweenAustraliaAndOutside"
+          },
+          {
+            "var": "businessOrProfessionalActivity"
+          }
+        ]
+      },
+      "review_note": "The definition includes domestic and cross-border trade and business or professional activity regardless of profit.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_transparent_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonablyPlainLanguage",
+        "legible",
+        "clearlyPresented"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablyPlainLanguage"
+          },
+          {
+            "var": "legible"
+          },
+          {
+            "var": "clearlyPresented"
+          }
+        ]
+      },
+      "review_note": "For a document all three requirements apply. Contract terms use section 24(3).",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_unsolicited_goods_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "goodsSentToPerson",
+        "requestByPersonOrOnBehalf"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodsSentToPerson"
+          },
+          {
+            "not": {
+              "var": "requestByPersonOrOnBehalf"
+            }
+          }
+        ]
+      },
+      "review_note": "Goods sent without a request by or on behalf of the recipient are unsolicited goods.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_unsolicited_services_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "servicesSuppliedToPerson",
+        "servicesPurportedlySuppliedButNotSupplied",
+        "requestByPersonOrOnBehalf"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "servicesSuppliedToPerson"
+              },
+              {
+                "var": "servicesPurportedlySuppliedButNotSupplied"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "requestByPersonOrOnBehalf"
+            }
+          }
+        ]
+      },
+      "review_note": "The definition includes actual or purported supply without a request by or on behalf of the recipient.",
+      "passage_ids": [
+        "2(1)"
+      ]
+    },
+    {
+      "id": "acl_def_s2_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "doingAct",
+        "refusingAct",
+        "makingOrGivingEffectToContractOrArrangement",
+        "arrivingAtOrGivingEffectToUnderstanding",
+        "requiringOrGivingCovenant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "doingAct"
+          },
+          {
+            "var": "refusingAct"
+          },
+          {
+            "var": "makingOrGivingEffectToContractOrArrangement"
+          },
+          {
+            "var": "arrivingAtOrGivingEffectToUnderstanding"
+          },
+          {
+            "var": "requiringOrGivingCovenant"
+          }
+        ]
+      },
+      "review_note": "Conduct includes doing or refusing an act and the listed contract, understanding and covenant activities.",
+      "passage_ids": [
+        "2(2)"
+      ]
+    },
+    {
+      "id": "acl_def_s2_refusal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "deliberatelyRefrains",
+        "makesKnownActWillNotBeDone"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "deliberatelyRefrains"
+          },
+          {
+            "var": "makesKnownActWillNotBeDone"
+          }
+        ]
+      },
+      "review_note": "Refusal includes non-inadvertent refraining and making known the act will not be done.",
+      "passage_ids": [
+        "2(2)"
+      ]
+    },
+    {
+      "id": "acl_def_s2_offer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "makesKnownWillAcceptApplicationsOffersOrProposals"
+      ],
+      "formula": {
+        "var": "makesKnownWillAcceptApplicationsOffersOrProposals"
+      },
+      "review_note": "An offer includes making known that applications, offers or proposals will be accepted for the relevant act or condition.",
+      "passage_ids": [
+        "2(2)"
+      ]
+    }
+  ]
+}

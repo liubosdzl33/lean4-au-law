@@ -8683,6 +8683,27 @@
               "sha256": "d2a6d42536e9fe5e2b1cc1d43238ed78057246933fce1328274647bb72157442"
             }
           }
+        },
+        "2": {
+          "provision_key": "v3:7dd284b22f68fc579bfaa5b35380d88dab0203db16673c38a8ea61a2c7793786",
+          "text_sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512",
+          "passages": {
+            "2": {
+              "start": 0,
+              "end": 23493,
+              "sha256": "965e87b1e2fa82a3b739599c834ac1385acb74c3b190e9c6c10768cd943f0512"
+            },
+            "2(1)": {
+              "start": 14,
+              "end": 22209,
+              "sha256": "4571d8de08ee0738f16a7ed922aa338166e030f5853740e2a591c05b700625d9"
+            },
+            "2(2)": {
+              "start": 22210,
+              "end": 23493,
+              "sha256": "bddfaff39d1b0cbcda21c7e4c36fccee10b92ad3927546d1c79e237a8cf92284"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -9450,6 +9471,105 @@
         ],
         "acl_intro_s9_relevant_considered": [
           "9(2)"
+        ],
+        "acl_def_acquire_included": [
+          "2(1)"
+        ],
+        "acl_def_adjusted_turnover_supply_included": [
+          "2(1)"
+        ],
+        "acl_def_affected_person_scope": [
+          "2(1)"
+        ],
+        "acl_def_business_nonprofit_included": [
+          "2(1)"
+        ],
+        "acl_def_business_day_scope": [
+          "2(1)"
+        ],
+        "acl_def_consumer_goods_ordinary": [
+          "2(1)"
+        ],
+        "acl_def_consumer_goods_fixture": [
+          "2(1)"
+        ],
+        "acl_def_credit_provider_scope": [
+          "2(1)"
+        ],
+        "acl_def_document_included": [
+          "2(1)"
+        ],
+        "acl_def_evidential_burden_evidence": [
+          "2(1)"
+        ],
+        "acl_def_express_warranty_scope": [
+          "2(1)"
+        ],
+        "acl_def_goods_included": [
+          "2(1)"
+        ],
+        "acl_def_involved_scope": [
+          "2(1)"
+        ],
+        "acl_def_linked_credit_provider_scope": [
+          "2(1)"
+        ],
+        "acl_def_mandatory_standard_scope": [
+          "2(1)"
+        ],
+        "acl_def_materials_included": [
+          "2(1)"
+        ],
+        "acl_def_price_bundle_market": [
+          "2(1)"
+        ],
+        "acl_def_price_bundle_value": [
+          "2(1)"
+        ],
+        "acl_def_premises_included": [
+          "2(1)"
+        ],
+        "acl_def_product_related_service_included": [
+          "2(1)"
+        ],
+        "acl_def_rely_on_included": [
+          "2(1)"
+        ],
+        "acl_def_send_included": [
+          "2(1)"
+        ],
+        "acl_def_services_included": [
+          "2(1)"
+        ],
+        "acl_def_supply_included": [
+          "2(1)"
+        ],
+        "acl_def_tied_continuing_credit_contract_scope": [
+          "2(1)"
+        ],
+        "acl_def_tied_loan_contract_scope": [
+          "2(1)"
+        ],
+        "acl_def_trade_or_commerce_scope": [
+          "2(1)"
+        ],
+        "acl_def_transparent_document": [
+          "2(1)"
+        ],
+        "acl_def_unsolicited_goods_scope": [
+          "2(1)"
+        ],
+        "acl_def_unsolicited_services_scope": [
+          "2(1)"
+        ],
+        "acl_def_s2_conduct": [
+          "2(2)"
+        ],
+        "acl_def_s2_refusal": [
+          "2(2)"
+        ],
+        "acl_def_s2_offer": [
+          "2(2)"
         ]
       }
     },

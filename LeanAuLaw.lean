@@ -51,3 +51,5 @@ import LeanAuLaw.WesternAustralia.SubsidiaryLegislation
 import LeanAuLaw.Commonwealth.GeneralProtections
 
 import LeanAuLaw.Commonwealth.ConsumerInterpretation
+
+import LeanAuLaw.Commonwealth.ConsumerDefinitions

@@ -1,6 +1,6 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026, after the consumer-interpretation review
+**Prepared:** 16 December 2026, after the consumer-definition review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
@@ -14,12 +14,20 @@ and parliamentary counts are supplied findings. The
 [WA draft comparisons](wa_interpretation_comparisons.json) identify four
 counterexamples across eleven cases; two drafts failed validation.
 
+## Consumer definitions
+
+The section 2 index links 28 of 131 publisher-marked terms to 33 reviewed
+rules. The model composes trade or commerce with section 18 and checks
+selected exclusions and boundary cases. Its supplied findings and partial
+term coverage limit the conclusions. No statutory contradiction was
+established. See [the definition review](../docs/ACL_DEFINITIONS.md).
+
 ## Current check
 
-The ledger contains 1,962 source-bound records across 508 title-section
-pairs. The generator checks 1,824 Boolean tables over 111,708 assignments.
-Lean checks 1,823 tables over 78,940 rows. The build and axiom audit passed
-for 19,657 public theorem declarations. The 32,768-row Migration Act
+The ledger contains 1,995 source-bound records across 509 title-section
+pairs. The generator checks 1,857 Boolean tables over 114,702 assignments.
+Lean checks 1,856 tables over 81,934 rows. The build and axiom audit passed
+for 20,025 public theorem declarations. The 32,768-row Migration Act
 section 46 table is checked in Python with Lean precedence examples.
 
 The ACL interpretation model connects future representations to section 18

@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:39:23.569920+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-180",
+  "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up",
+  "extractor_version": 5,
+  "provision_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+  "focus": "2",
+  "focus_span": {
+    "start": 261,
+    "end": 1140,
+    "sha256": "5cf34218e97d6177584446c977928074cbd46abe224fe3dbbb282e70120e9d61"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the two or more company subgroup structure valid? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 2285.04,
+    "prompt_sha256": "2416addc93712275e50d68d1b2f647eb043838be489c564f8dbe79b7d78307bf",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 546,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 127927669
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2285.04,
+        "prompt_sha256": "2416addc93712275e50d68d1b2f647eb043838be489c564f8dbe79b7d78307bf",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 546,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 127927669
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "subgroup_valid",
+    "meaning": "the two or more company subgroup structure is valid",
+    "inputs": [
+      "recipient_sub_100_subs",
+      "recipient_holding",
+      "other_subs_100_subs",
+      "other_subs_recipient_holding"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "recipient_sub_100_subs",
+          "value": true
+        },
+        {
+          "input": "recipient_holding",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "other_subs_100_subs",
+          "value": true
+        },
+        {
+          "input": "other_subs_recipient_holding",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of a wholly-owned group",
+      "does not model the exclusion of the ultimate holding company",
+      "does not model the requirement for a sub-group of 2 or more companies"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "recipient_sub_100_subs"
+          },
+          {
+            "var": "recipient_holding"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "other_subs_100_subs"
+          },
+          {
+            "var": "other_subs_recipient_holding"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 261,
+    "end": 502,
+    "sha256": "9fb7813b136d5d66eb0d6731e5112981c6929358775fdd86f6c04d2dd5515d7f"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

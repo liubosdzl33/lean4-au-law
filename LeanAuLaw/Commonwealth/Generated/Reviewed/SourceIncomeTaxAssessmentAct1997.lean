@@ -4549,6 +4549,246 @@ theorem tax_roll_j6_event_depends_on_amountLessThanDisregarded :
 theorem tax_roll_j6_event_rejecting_assignment :
     tax_roll_j6_event false false false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. J1 requires a 126-B rollover in the same wholly owned group, the recipient ownership and subsidiary conditions, and a qualifying break-up.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528. -/
+def tax_group_j1_entry (roll126B sameGroup recipientOwnsAfter priorSubsidiary breakCondition : Bool) : Bool :=
+  (roll126B && sameGroup && recipientOwnsAfter && priorSubsidiary && breakCondition)
+theorem tax_group_j1_entry_satisfying_assignment :
+    tax_group_j1_entry true true true true true = true := rfl
+theorem tax_group_j1_entry_depends_on_roll126B :
+    (tax_group_j1_entry false true true true true = false) ∧
+      tax_group_j1_entry true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_entry_depends_on_sameGroup :
+    (tax_group_j1_entry true false true true true = false) ∧
+      tax_group_j1_entry true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_entry_depends_on_recipientOwnsAfter :
+    (tax_group_j1_entry true true false true true = false) ∧
+      tax_group_j1_entry true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_entry_depends_on_priorSubsidiary :
+    (tax_group_j1_entry true true true false true = false) ∧
+      tax_group_j1_entry true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_entry_depends_on_breakCondition :
+    (tax_group_j1_entry true true true true false = false) ∧
+      tax_group_j1_entry true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_entry_rejecting_assignment :
+    tax_group_j1_entry false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For one rollover, the recipient stops being a subsidiary of the ultimate holding company identified at that rollover while still owning the asset.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528. -/
+def tax_group_j1_single (oneRollover stillOwns stopsSubsidiary ultimateAtRollover : Bool) : Bool :=
+  (oneRollover && stillOwns && stopsSubsidiary && ultimateAtRollover)
+theorem tax_group_j1_single_satisfying_assignment :
+    tax_group_j1_single true true true true = true := rfl
+theorem tax_group_j1_single_depends_on_oneRollover :
+    (tax_group_j1_single false true true true = false) ∧
+      tax_group_j1_single true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_single_depends_on_stillOwns :
+    (tax_group_j1_single true false true true = false) ∧
+      tax_group_j1_single true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_single_depends_on_stopsSubsidiary :
+    (tax_group_j1_single true true false true = false) ∧
+      tax_group_j1_single true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_single_depends_on_ultimateAtRollover :
+    (tax_group_j1_single true true true false = false) ∧
+      tax_group_j1_single true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_single_rejecting_assignment :
+    tax_group_j1_single false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a series of 126-B rollovers, identify the ultimate holding company at the first event.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528. -/
+def tax_group_j1_series (lastInSeries all126B stillOwns stopsSubsidiary ultimateAtFirst : Bool) : Bool :=
+  (lastInSeries && all126B && stillOwns && stopsSubsidiary && ultimateAtFirst)
+theorem tax_group_j1_series_satisfying_assignment :
+    tax_group_j1_series true true true true true = true := rfl
+theorem tax_group_j1_series_depends_on_lastInSeries :
+    (tax_group_j1_series false true true true true = false) ∧
+      tax_group_j1_series true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_series_depends_on_all126B :
+    (tax_group_j1_series true false true true true = false) ∧
+      tax_group_j1_series true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_series_depends_on_stillOwns :
+    (tax_group_j1_series true true false true true = false) ∧
+      tax_group_j1_series true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_series_depends_on_stopsSubsidiary :
+    (tax_group_j1_series true true true false true = false) ∧
+      tax_group_j1_series true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_series_depends_on_ultimateAtFirst :
+    (tax_group_j1_series true true true true false = false) ∧
+      tax_group_j1_series true true true true true = true := by constructor <;> rfl
+theorem tax_group_j1_series_rejecting_assignment :
+    tax_group_j1_series false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. J1 does not happen if the conditions of section 180 or 182 are satisfied.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528. -/
+def tax_group_j1_excluded (subgroupConditions consolidatedBreakup : Bool) : Bool :=
+  (subgroupConditions || consolidatedBreakup)
+theorem tax_group_j1_excluded_satisfying_assignment :
+    tax_group_j1_excluded false true = true := rfl
+theorem tax_group_j1_excluded_depends_on_subgroupConditions :
+    (tax_group_j1_excluded false false = false) ∧
+      tax_group_j1_excluded true false = true := by constructor <;> rfl
+theorem tax_group_j1_excluded_depends_on_consolidatedBreakup :
+    (tax_group_j1_excluded false false = false) ∧
+      tax_group_j1_excluded false true = true := by constructor <;> rfl
+theorem tax_group_j1_excluded_rejecting_assignment :
+    tax_group_j1_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-17. Disregard gain or loss for a deemed pre-1985 acquisition unless the asset ceased to be pre-CGT.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528. -/
+def tax_group_j1_disregard (takenPre1985 stoppedPreCGT : Bool) : Bool :=
+  (takenPre1985 && (!stoppedPreCGT))
+theorem tax_group_j1_disregard_satisfying_assignment :
+    tax_group_j1_disregard true false = true := rfl
+theorem tax_group_j1_disregard_depends_on_takenPre1985 :
+    (tax_group_j1_disregard false false = false) ∧
+      tax_group_j1_disregard true false = true := by constructor <;> rfl
+theorem tax_group_j1_disregard_depends_on_stoppedPreCGT :
+    (tax_group_j1_disregard true false = true) ∧
+      tax_group_j1_disregard true true = false := by constructor <;> rfl
+theorem tax_group_j1_disregard_rejecting_assignment :
+    tax_group_j1_disregard false false = false := rfl
+
+/- Reviewed on 2026-12-17. The subgroup must include origin and recipient, exclude the ultimate holding company, and satisfy the relevant two-company or larger holding structure.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81. -/
+def tax_group_subgroup_structure (originRecipientMembers excludesUltimate twoMembers threeOrMore recipientUnderOther otherUnderRecipient othersUnderOther allOthersUnderRecipient : Bool) : Bool :=
+  (originRecipientMembers && excludesUltimate && ((twoMembers && (recipientUnderOther || otherUnderRecipient)) || (threeOrMore && ((recipientUnderOther && othersUnderOther) || allOthersUnderRecipient))))
+theorem tax_group_subgroup_structure_satisfying_assignment :
+    tax_group_subgroup_structure true true false true false false false true = true := rfl
+theorem tax_group_subgroup_structure_depends_on_originRecipientMembers :
+    (tax_group_subgroup_structure false true false true false false false true = false) ∧
+      tax_group_subgroup_structure true true false true false false false true = true := by constructor <;> rfl
+theorem tax_group_subgroup_structure_depends_on_excludesUltimate :
+    (tax_group_subgroup_structure true false false true false false false true = false) ∧
+      tax_group_subgroup_structure true true false true false false false true = true := by constructor <;> rfl
+theorem tax_group_subgroup_structure_depends_on_twoMembers :
+    (tax_group_subgroup_structure true true false false false true false false = false) ∧
+      tax_group_subgroup_structure true true true false false true false false = true := by constructor <;> rfl
+theorem tax_group_subgroup_structure_depends_on_threeOrMore :
+    (tax_group_subgroup_structure true true false false false false false true = false) ∧
+      tax_group_subgroup_structure true true false true false false false true = true := by constructor <;> rfl
+theorem tax_group_subgroup_structure_depends_on_recipientUnderOther :
+    (tax_group_subgroup_structure true true false true false false true false = false) ∧
+      tax_group_subgroup_structure true true false true true false true false = true := by constructor <;> rfl
+theorem tax_group_subgroup_structure_depends_on_otherUnderRecipient :
+    (tax_group_subgroup_structure true true true false false false false false = false) ∧
+      tax_group_subgroup_structure true true true false false true false false = true := by constructor <;> rfl
+theorem tax_group_subgroup_structure_depends_on_othersUnderOther :
+    (tax_group_subgroup_structure true true false true true false false false = false) ∧
+      tax_group_subgroup_structure true true false true true false true false = true := by constructor <;> rfl
+theorem tax_group_subgroup_structure_depends_on_allOthersUnderRecipient :
+    (tax_group_subgroup_structure true true false true false false false false = false) ∧
+      tax_group_subgroup_structure true true false true false false false true = true := by constructor <;> rfl
+theorem tax_group_subgroup_structure_rejecting_assignment :
+    tax_group_subgroup_structure false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a series of 126-B rollovers, all originating and recipient companies must belong to the subgroup at each rollover.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81. -/
+def tax_group_subgroup_series (lastInSeries all126B allParticipantsAtEach : Bool) : Bool :=
+  ((!(lastInSeries && all126B)) || allParticipantsAtEach)
+theorem tax_group_subgroup_series_satisfying_assignment :
+    tax_group_subgroup_series false false false = true := rfl
+theorem tax_group_subgroup_series_depends_on_lastInSeries :
+    (tax_group_subgroup_series false true false = true) ∧
+      tax_group_subgroup_series true true false = false := by constructor <;> rfl
+theorem tax_group_subgroup_series_depends_on_all126B :
+    (tax_group_subgroup_series true false false = true) ∧
+      tax_group_subgroup_series true true false = false := by constructor <;> rfl
+theorem tax_group_subgroup_series_depends_on_allParticipantsAtEach :
+    (tax_group_subgroup_series true true false = false) ∧
+      tax_group_subgroup_series true true true = true := by constructor <;> rfl
+theorem tax_group_subgroup_series_rejecting_assignment :
+    tax_group_subgroup_series true true false = false := rfl
+
+/- Reviewed on 2026-12-17. If the recipient was the holding company, no shares in it may be owned by the ultimate holding company or its wholly owned subsidiary just after break-up.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81. -/
+def tax_group_subgroup_exit_holding (recipientHolding noHoldingSharesOwnedByGroup : Bool) : Bool :=
+  (recipientHolding && noHoldingSharesOwnedByGroup)
+theorem tax_group_subgroup_exit_holding_satisfying_assignment :
+    tax_group_subgroup_exit_holding true true = true := rfl
+theorem tax_group_subgroup_exit_holding_depends_on_recipientHolding :
+    (tax_group_subgroup_exit_holding false true = false) ∧
+      tax_group_subgroup_exit_holding true true = true := by constructor <;> rfl
+theorem tax_group_subgroup_exit_holding_depends_on_noHoldingSharesOwnedByGroup :
+    (tax_group_subgroup_exit_holding true false = false) ∧
+      tax_group_subgroup_exit_holding true true = true := by constructor <;> rfl
+theorem tax_group_subgroup_exit_holding_rejecting_assignment :
+    tax_group_subgroup_exit_holding false false = false := rfl
+
+/- Reviewed on 2026-12-17. Otherwise neither the holding company nor the recipient may have shares owned by the ultimate holding company or its wholly owned subsidiary just after break-up.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81. -/
+def tax_group_subgroup_exit_other (recipientHolding noHoldingSharesOwnedByGroup noRecipientSharesOwnedByGroup : Bool) : Bool :=
+  ((!recipientHolding) && noHoldingSharesOwnedByGroup && noRecipientSharesOwnedByGroup)
+theorem tax_group_subgroup_exit_other_satisfying_assignment :
+    tax_group_subgroup_exit_other false true true = true := rfl
+theorem tax_group_subgroup_exit_other_depends_on_recipientHolding :
+    (tax_group_subgroup_exit_other false true true = true) ∧
+      tax_group_subgroup_exit_other true true true = false := by constructor <;> rfl
+theorem tax_group_subgroup_exit_other_depends_on_noHoldingSharesOwnedByGroup :
+    (tax_group_subgroup_exit_other false false true = false) ∧
+      tax_group_subgroup_exit_other false true true = true := by constructor <;> rfl
+theorem tax_group_subgroup_exit_other_depends_on_noRecipientSharesOwnedByGroup :
+    (tax_group_subgroup_exit_other false true false = false) ∧
+      tax_group_subgroup_exit_other false true true = true := by constructor <;> rfl
+theorem tax_group_subgroup_exit_other_rejecting_assignment :
+    tax_group_subgroup_exit_other false false false = false := rfl
+
+/- Reviewed on 2026-12-17. J1 does not happen if the recipient ceases to be a subsidiary member of a consolidated group at break-up, regardless of membership in another group.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-182 Consolidated group break ‑ up.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: f823abf627594293e05b166b8e6104d96360522a79d259280c596fdb388641b0. -/
+def tax_group_consolidated_bar (ceasesSubsidiaryMemberAtBreakup : Bool) : Bool :=
+  ceasesSubsidiaryMemberAtBreakup
+theorem tax_group_consolidated_bar_satisfying_assignment :
+    tax_group_consolidated_bar true = true := rfl
+theorem tax_group_consolidated_bar_depends_on_ceasesSubsidiaryMemberAtBreakup :
+    (tax_group_consolidated_bar false = false) ∧
+      tax_group_consolidated_bar true = true := by constructor <;> rfl
+theorem tax_group_consolidated_bar_rejecting_assignment :
+    tax_group_consolidated_bar false = false := rfl
+
+/- Reviewed on 2026-12-17. The selected subgroup must be within the wholly owned group.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81. -/
+def tax_group_subgroup_in_group (membersInWhollyOwnedGroup : Bool) : Bool :=
+  membersInWhollyOwnedGroup
+theorem tax_group_subgroup_in_group_satisfying_assignment :
+    tax_group_subgroup_in_group true = true := rfl
+theorem tax_group_subgroup_in_group_depends_on_membersInWhollyOwnedGroup :
+    (tax_group_subgroup_in_group false = false) ∧
+      tax_group_subgroup_in_group true = true := by constructor <;> rfl
+theorem tax_group_subgroup_in_group_rejecting_assignment :
+    tax_group_subgroup_in_group false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -7168,5 +7408,137 @@ theorem tax_roll_j6_event_input_assignments_are_distinct : (booleanAssignments 8
 theorem tax_roll_j6_event_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
 theorem tax_roll_j6_event_truth_table_true_count : booleanTrueCount tax_roll_j6_event_truth_table = 21 := by decide
 theorem tax_roll_j6_event_truth_table_false_count : booleanFalseCount tax_roll_j6_event_truth_table = 235 := by decide
+
+def tax_group_j1_entry_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [roll126B, sameGroup, recipientOwnsAfter, priorSubsidiary, breakCondition] =>
+        tax_group_j1_entry roll126B sameGroup recipientOwnsAfter priorSubsidiary breakCondition
+    | _ => false)
+theorem tax_group_j1_entry_truth_table_row_count : tax_group_j1_entry_truth_table.length = 32 := by simp [tax_group_j1_entry_truth_table, booleanAssignments_length]
+theorem tax_group_j1_entry_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_group_j1_entry_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_group_j1_entry_truth_table_true_count : booleanTrueCount tax_group_j1_entry_truth_table = 1 := by decide
+theorem tax_group_j1_entry_truth_table_false_count : booleanFalseCount tax_group_j1_entry_truth_table = 31 := by decide
+
+def tax_group_j1_single_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [oneRollover, stillOwns, stopsSubsidiary, ultimateAtRollover] =>
+        tax_group_j1_single oneRollover stillOwns stopsSubsidiary ultimateAtRollover
+    | _ => false)
+theorem tax_group_j1_single_truth_table_row_count : tax_group_j1_single_truth_table.length = 16 := by simp [tax_group_j1_single_truth_table, booleanAssignments_length]
+theorem tax_group_j1_single_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_group_j1_single_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_group_j1_single_truth_table_true_count : booleanTrueCount tax_group_j1_single_truth_table = 1 := by decide
+theorem tax_group_j1_single_truth_table_false_count : booleanFalseCount tax_group_j1_single_truth_table = 15 := by decide
+
+def tax_group_j1_series_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [lastInSeries, all126B, stillOwns, stopsSubsidiary, ultimateAtFirst] =>
+        tax_group_j1_series lastInSeries all126B stillOwns stopsSubsidiary ultimateAtFirst
+    | _ => false)
+theorem tax_group_j1_series_truth_table_row_count : tax_group_j1_series_truth_table.length = 32 := by simp [tax_group_j1_series_truth_table, booleanAssignments_length]
+theorem tax_group_j1_series_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_group_j1_series_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_group_j1_series_truth_table_true_count : booleanTrueCount tax_group_j1_series_truth_table = 1 := by decide
+theorem tax_group_j1_series_truth_table_false_count : booleanFalseCount tax_group_j1_series_truth_table = 31 := by decide
+
+def tax_group_j1_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subgroupConditions, consolidatedBreakup] =>
+        tax_group_j1_excluded subgroupConditions consolidatedBreakup
+    | _ => false)
+theorem tax_group_j1_excluded_truth_table_row_count : tax_group_j1_excluded_truth_table.length = 4 := by simp [tax_group_j1_excluded_truth_table, booleanAssignments_length]
+theorem tax_group_j1_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_group_j1_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_group_j1_excluded_truth_table_true_count : booleanTrueCount tax_group_j1_excluded_truth_table = 3 := by decide
+theorem tax_group_j1_excluded_truth_table_false_count : booleanFalseCount tax_group_j1_excluded_truth_table = 1 := by decide
+
+def tax_group_j1_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [takenPre1985, stoppedPreCGT] =>
+        tax_group_j1_disregard takenPre1985 stoppedPreCGT
+    | _ => false)
+theorem tax_group_j1_disregard_truth_table_row_count : tax_group_j1_disregard_truth_table.length = 4 := by simp [tax_group_j1_disregard_truth_table, booleanAssignments_length]
+theorem tax_group_j1_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_group_j1_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_group_j1_disregard_truth_table_true_count : booleanTrueCount tax_group_j1_disregard_truth_table = 1 := by decide
+theorem tax_group_j1_disregard_truth_table_false_count : booleanFalseCount tax_group_j1_disregard_truth_table = 3 := by decide
+
+def tax_group_subgroup_structure_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [originRecipientMembers, excludesUltimate, twoMembers, threeOrMore, recipientUnderOther, otherUnderRecipient, othersUnderOther, allOthersUnderRecipient] =>
+        tax_group_subgroup_structure originRecipientMembers excludesUltimate twoMembers threeOrMore recipientUnderOther otherUnderRecipient othersUnderOther allOthersUnderRecipient
+    | _ => false)
+theorem tax_group_subgroup_structure_truth_table_row_count : tax_group_subgroup_structure_truth_table.length = 256 := by simp [tax_group_subgroup_structure_truth_table, booleanAssignments_length]
+theorem tax_group_subgroup_structure_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem tax_group_subgroup_structure_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem tax_group_subgroup_structure_truth_table_true_count : booleanTrueCount tax_group_subgroup_structure_truth_table = 36 := by decide
+theorem tax_group_subgroup_structure_truth_table_false_count : booleanFalseCount tax_group_subgroup_structure_truth_table = 220 := by decide
+
+def tax_group_subgroup_series_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [lastInSeries, all126B, allParticipantsAtEach] =>
+        tax_group_subgroup_series lastInSeries all126B allParticipantsAtEach
+    | _ => false)
+theorem tax_group_subgroup_series_truth_table_row_count : tax_group_subgroup_series_truth_table.length = 8 := by simp [tax_group_subgroup_series_truth_table, booleanAssignments_length]
+theorem tax_group_subgroup_series_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_group_subgroup_series_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_group_subgroup_series_truth_table_true_count : booleanTrueCount tax_group_subgroup_series_truth_table = 7 := by decide
+theorem tax_group_subgroup_series_truth_table_false_count : booleanFalseCount tax_group_subgroup_series_truth_table = 1 := by decide
+
+def tax_group_subgroup_exit_holding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recipientHolding, noHoldingSharesOwnedByGroup] =>
+        tax_group_subgroup_exit_holding recipientHolding noHoldingSharesOwnedByGroup
+    | _ => false)
+theorem tax_group_subgroup_exit_holding_truth_table_row_count : tax_group_subgroup_exit_holding_truth_table.length = 4 := by simp [tax_group_subgroup_exit_holding_truth_table, booleanAssignments_length]
+theorem tax_group_subgroup_exit_holding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_group_subgroup_exit_holding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_group_subgroup_exit_holding_truth_table_true_count : booleanTrueCount tax_group_subgroup_exit_holding_truth_table = 1 := by decide
+theorem tax_group_subgroup_exit_holding_truth_table_false_count : booleanFalseCount tax_group_subgroup_exit_holding_truth_table = 3 := by decide
+
+def tax_group_subgroup_exit_other_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [recipientHolding, noHoldingSharesOwnedByGroup, noRecipientSharesOwnedByGroup] =>
+        tax_group_subgroup_exit_other recipientHolding noHoldingSharesOwnedByGroup noRecipientSharesOwnedByGroup
+    | _ => false)
+theorem tax_group_subgroup_exit_other_truth_table_row_count : tax_group_subgroup_exit_other_truth_table.length = 8 := by simp [tax_group_subgroup_exit_other_truth_table, booleanAssignments_length]
+theorem tax_group_subgroup_exit_other_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_group_subgroup_exit_other_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_group_subgroup_exit_other_truth_table_true_count : booleanTrueCount tax_group_subgroup_exit_other_truth_table = 1 := by decide
+theorem tax_group_subgroup_exit_other_truth_table_false_count : booleanFalseCount tax_group_subgroup_exit_other_truth_table = 7 := by decide
+
+def tax_group_consolidated_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ceasesSubsidiaryMemberAtBreakup] =>
+        tax_group_consolidated_bar ceasesSubsidiaryMemberAtBreakup
+    | _ => false)
+theorem tax_group_consolidated_bar_truth_table_row_count : tax_group_consolidated_bar_truth_table.length = 2 := by simp [tax_group_consolidated_bar_truth_table, booleanAssignments_length]
+theorem tax_group_consolidated_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_group_consolidated_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_group_consolidated_bar_truth_table_true_count : booleanTrueCount tax_group_consolidated_bar_truth_table = 1 := by decide
+theorem tax_group_consolidated_bar_truth_table_false_count : booleanFalseCount tax_group_consolidated_bar_truth_table = 1 := by decide
+
+def tax_group_subgroup_in_group_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [membersInWhollyOwnedGroup] =>
+        tax_group_subgroup_in_group membersInWhollyOwnedGroup
+    | _ => false)
+theorem tax_group_subgroup_in_group_truth_table_row_count : tax_group_subgroup_in_group_truth_table.length = 2 := by simp [tax_group_subgroup_in_group_truth_table, booleanAssignments_length]
+theorem tax_group_subgroup_in_group_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_group_subgroup_in_group_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_group_subgroup_in_group_truth_table_true_count : booleanTrueCount tax_group_subgroup_in_group_truth_table = 1 := by decide
+theorem tax_group_subgroup_in_group_truth_table_false_count : booleanFalseCount tax_group_subgroup_in_group_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

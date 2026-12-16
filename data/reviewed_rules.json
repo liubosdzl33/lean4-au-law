@@ -88024,6 +88024,377 @@
       "excerpt_sha256": "40db6cc63f16e074dd5673a8f329df5191782bf04b75a64eb82bbc84b2c0bc98",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-198 Cost of acquisition of replacement asset or amount of fourth element expenditure, or both, not sufficient to cover disregarded capital gain: CGT event J6 / subsection (1)"
+    },
+    {
+      "id": "tax_group_j1_entry",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "J1 requires a 126-B rollover in the same wholly owned group, the recipient ownership and subsidiary conditions, and a qualifying break-up.",
+      "boolean_inputs": [
+        "roll126B",
+        "sameGroup",
+        "recipientOwnsAfter",
+        "priorSubsidiary",
+        "breakCondition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "roll126B"
+          },
+          {
+            "var": "sameGroup"
+          },
+          {
+            "var": "recipientOwnsAfter"
+          },
+          {
+            "var": "priorSubsidiary"
+          },
+          {
+            "var": "breakCondition"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-175",
+      "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (1)"
+    },
+    {
+      "id": "tax_group_j1_single",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For one rollover, the recipient stops being a subsidiary of the ultimate holding company identified at that rollover while still owning the asset.",
+      "boolean_inputs": [
+        "oneRollover",
+        "stillOwns",
+        "stopsSubsidiary",
+        "ultimateAtRollover"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "oneRollover"
+          },
+          {
+            "var": "stillOwns"
+          },
+          {
+            "var": "stopsSubsidiary"
+          },
+          {
+            "var": "ultimateAtRollover"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-175",
+      "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (2)"
+    },
+    {
+      "id": "tax_group_j1_series",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a series of 126-B rollovers, identify the ultimate holding company at the first event.",
+      "boolean_inputs": [
+        "lastInSeries",
+        "all126B",
+        "stillOwns",
+        "stopsSubsidiary",
+        "ultimateAtFirst"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lastInSeries"
+          },
+          {
+            "var": "all126B"
+          },
+          {
+            "var": "stillOwns"
+          },
+          {
+            "var": "stopsSubsidiary"
+          },
+          {
+            "var": "ultimateAtFirst"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-175",
+      "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (3)"
+    },
+    {
+      "id": "tax_group_j1_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "J1 does not happen if the conditions of section 180 or 182 are satisfied.",
+      "boolean_inputs": [
+        "subgroupConditions",
+        "consolidatedBreakup"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "subgroupConditions"
+          },
+          {
+            "var": "consolidatedBreakup"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-175",
+      "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (6)"
+    },
+    {
+      "id": "tax_group_j1_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard gain or loss for a deemed pre-1985 acquisition unless the asset ceased to be pre-CGT.",
+      "boolean_inputs": [
+        "takenPre1985",
+        "stoppedPreCGT"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takenPre1985"
+          },
+          {
+            "not": {
+              "var": "stoppedPreCGT"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-175",
+      "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+      "extractor_version": 5,
+      "excerpt_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1 / subsection (7)"
+    },
+    {
+      "id": "tax_group_subgroup_structure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subgroup must include origin and recipient, exclude the ultimate holding company, and satisfy the relevant two-company or larger holding structure.",
+      "boolean_inputs": [
+        "originRecipientMembers",
+        "excludesUltimate",
+        "twoMembers",
+        "threeOrMore",
+        "recipientUnderOther",
+        "otherUnderRecipient",
+        "othersUnderOther",
+        "allOthersUnderRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originRecipientMembers"
+          },
+          {
+            "var": "excludesUltimate"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "twoMembers"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "recipientUnderOther"
+                      },
+                      {
+                        "var": "otherUnderRecipient"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "threeOrMore"
+                  },
+                  {
+                    "or": [
+                      {
+                        "and": [
+                          {
+                            "var": "recipientUnderOther"
+                          },
+                          {
+                            "var": "othersUnderOther"
+                          }
+                        ]
+                      },
+                      {
+                        "var": "allOthersUnderRecipient"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-180",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (2)"
+    },
+    {
+      "id": "tax_group_subgroup_series",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a series of 126-B rollovers, all originating and recipient companies must belong to the subgroup at each rollover.",
+      "boolean_inputs": [
+        "lastInSeries",
+        "all126B",
+        "allParticipantsAtEach"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "lastInSeries"
+                },
+                {
+                  "var": "all126B"
+                }
+              ]
+            }
+          },
+          {
+            "var": "allParticipantsAtEach"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-180",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (3)"
+    },
+    {
+      "id": "tax_group_subgroup_exit_holding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the recipient was the holding company, no shares in it may be owned by the ultimate holding company or its wholly owned subsidiary just after break-up.",
+      "boolean_inputs": [
+        "recipientHolding",
+        "noHoldingSharesOwnedByGroup"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipientHolding"
+          },
+          {
+            "var": "noHoldingSharesOwnedByGroup"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-180",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (5)"
+    },
+    {
+      "id": "tax_group_subgroup_exit_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Otherwise neither the holding company nor the recipient may have shares owned by the ultimate holding company or its wholly owned subsidiary just after break-up.",
+      "boolean_inputs": [
+        "recipientHolding",
+        "noHoldingSharesOwnedByGroup",
+        "noRecipientSharesOwnedByGroup"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "recipientHolding"
+            }
+          },
+          {
+            "var": "noHoldingSharesOwnedByGroup"
+          },
+          {
+            "var": "noRecipientSharesOwnedByGroup"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-180",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (6)"
+    },
+    {
+      "id": "tax_group_consolidated_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "J1 does not happen if the recipient ceases to be a subsidiary member of a consolidated group at break-up, regardless of membership in another group.",
+      "boolean_inputs": [
+        "ceasesSubsidiaryMemberAtBreakup"
+      ],
+      "formula": {
+        "var": "ceasesSubsidiaryMemberAtBreakup"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-182",
+      "provision_key": "v3:6729a5699b57108133322abb2335a18bb83cf592266a9a01aa792145c34e7196",
+      "extractor_version": 5,
+      "excerpt_sha256": "f823abf627594293e05b166b8e6104d96360522a79d259280c596fdb388641b0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-182 Consolidated group break ‑ up"
+    },
+    {
+      "id": "tax_group_subgroup_in_group",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The selected subgroup must be within the wholly owned group.",
+      "boolean_inputs": [
+        "membersInWhollyOwnedGroup"
+      ],
+      "formula": {
+        "var": "membersInWhollyOwnedGroup"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "104-180",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up / subsection (2)"
     }
   ]
 }

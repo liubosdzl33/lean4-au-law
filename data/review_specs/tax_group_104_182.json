@@ -1,0 +1,33 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-182",
+  "provision_key": "v3:6729a5699b57108133322abb2335a18bb83cf592266a9a01aa792145c34e7196",
+  "provision_sha256": "f823abf627594293e05b166b8e6104d96360522a79d259280c596fdb388641b0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-182": {
+      "start": 0,
+      "end": 271,
+      "sha256": "f823abf627594293e05b166b8e6104d96360522a79d259280c596fdb388641b0"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_group_consolidated_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ceasesSubsidiaryMemberAtBreakup"
+      ],
+      "formula": {
+        "var": "ceasesSubsidiaryMemberAtBreakup"
+      },
+      "review_note": "J1 does not happen if the recipient ceases to be a subsidiary member of a consolidated group at break-up, regardless of membership in another group.",
+      "passage_ids": [
+        "104-182"
+      ]
+    }
+  ]
+}

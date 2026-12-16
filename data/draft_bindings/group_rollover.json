@@ -1,0 +1,273 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/group_rollover/j1.json",
+      "reviewed_rule": "tax_group_j1_entry",
+      "variables": [
+        "roll",
+        "asset",
+        "same",
+        "after",
+        "owns",
+        "stops",
+        "ultimate",
+        "originSub",
+        "otherSub"
+      ],
+      "candidate_bindings": {
+        "rollover_event": {
+          "var": "roll"
+        },
+        "rollover_asset": {
+          "var": "asset"
+        },
+        "recipient_company_owns_rollover_asset": {
+          "var": "after"
+        },
+        "recipient_company_stops_being_100_sub": {
+          "var": "stops"
+        },
+        "recipient_was_100_sub_originating_company": {
+          "var": "originSub"
+        },
+        "recipient_was_100_sub_other_group_member": {
+          "var": "otherSub"
+        }
+      },
+      "reviewed_bindings": {
+        "roll126B": {
+          "and": [
+            {
+              "var": "roll"
+            },
+            {
+              "var": "asset"
+            }
+          ]
+        },
+        "sameGroup": {
+          "var": "same"
+        },
+        "recipientOwnsAfter": {
+          "var": "after"
+        },
+        "priorSubsidiary": {
+          "or": [
+            {
+              "var": "originSub"
+            },
+            {
+              "var": "otherSub"
+            }
+          ]
+        },
+        "breakCondition": {
+          "and": [
+            {
+              "var": "owns"
+            },
+            {
+              "var": "stops"
+            },
+            {
+              "var": "ultimate"
+            }
+          ]
+        }
+      },
+      "assumptions": "The rollover input is interpreted as a 126-B rollover; the draft omits the same-group and ultimate-baseline checks. Its ownership input is read at rollover."
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/single.json",
+      "reviewed_rule": "tax_group_j1_single",
+      "variables": [
+        "one",
+        "stops",
+        "owns",
+        "priorSub",
+        "ultimate"
+      ],
+      "candidate_bindings": {
+        "only_one_roll_over_in_group": {
+          "var": "one"
+        },
+        "recipient_company_stops_ownership": {
+          "var": "stops"
+        },
+        "still_owns_roll_over_asset": {
+          "var": "owns"
+        },
+        "is_100_sub_of_ultimate_holding": {
+          "var": "priorSub"
+        },
+        "ultimate_holding_not_sub_of_other": {
+          "var": "ultimate"
+        }
+      },
+      "reviewed_bindings": {
+        "oneRollover": {
+          "var": "one"
+        },
+        "stillOwns": {
+          "var": "owns"
+        },
+        "stopsSubsidiary": {
+          "and": [
+            {
+              "var": "stops"
+            },
+            {
+              "var": "priorSub"
+            }
+          ]
+        },
+        "ultimateAtRollover": {
+          "var": "ultimate"
+        }
+      },
+      "assumptions": "The ambiguous stops-ownership input is interpreted as ending subsidiary status; priorSub supplies the prior 100% relationship."
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/subgroup.json",
+      "reviewed_rule": "tax_group_subgroup_structure",
+      "variables": [
+        "members",
+        "excludes",
+        "two",
+        "three",
+        "recipientOther",
+        "otherRecipient",
+        "othersOther",
+        "allRecipient",
+        "recipientHolding"
+      ],
+      "candidate_bindings": {
+        "recipient_sub_100_subs": {
+          "var": "recipientOther"
+        },
+        "recipient_holding": {
+          "var": "recipientHolding"
+        },
+        "other_subs_100_subs": {
+          "var": "othersOther"
+        },
+        "other_subs_recipient_holding": {
+          "var": "allRecipient"
+        }
+      },
+      "reviewed_bindings": {
+        "originRecipientMembers": {
+          "var": "members"
+        },
+        "excludesUltimate": {
+          "var": "excludes"
+        },
+        "twoMembers": {
+          "var": "two"
+        },
+        "threeOrMore": {
+          "var": "three"
+        },
+        "recipientUnderOther": {
+          "var": "recipientOther"
+        },
+        "otherUnderRecipient": {
+          "var": "otherRecipient"
+        },
+        "othersUnderOther": {
+          "var": "othersOther"
+        },
+        "allOthersUnderRecipient": {
+          "var": "allRecipient"
+        }
+      },
+      "assumptions": "The draft omits membership, size and ultimate-company checks. Its holding-company input is ambiguous. Independent assignments may include impossible group structures."
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/series.json",
+      "reviewed_rule": "tax_group_subgroup_series",
+      "variables": [
+        "last",
+        "all126B",
+        "participants"
+      ],
+      "candidate_bindings": {
+        "rollover_event_last_in_series": {
+          "var": "last"
+        },
+        "roll_over_within_wholly_owned_group": {
+          "var": "all126B"
+        },
+        "subgroup_members_at_each_rollover": {
+          "var": "participants"
+        }
+      },
+      "reviewed_bindings": {
+        "lastInSeries": {
+          "var": "last"
+        },
+        "all126B": {
+          "var": "all126B"
+        },
+        "allParticipantsAtEach": {
+          "var": "participants"
+        }
+      },
+      "assumptions": "The draft requires all three facts; subsection 3 imposes the membership test conditionally. The rollover input is interpreted as 126-B for all events."
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/consolidated.json",
+      "reviewed_rule": "tax_group_consolidated_bar",
+      "variables": [
+        "ceases",
+        "atBreakup"
+      ],
+      "candidate_bindings": {
+        "recipient_company_ceases_to_be_subsidary_member": {
+          "var": "ceases"
+        },
+        "break_up_time": {
+          "var": "atBreakup"
+        }
+      },
+      "reviewed_bindings": {
+        "ceasesSubsidiaryMemberAtBreakup": {
+          "and": [
+            {
+              "var": "ceases"
+            },
+            {
+              "var": "atBreakup"
+            }
+          ]
+        }
+      },
+      "assumptions": "The draft does not explicitly identify a consolidated group. Cessation is interpreted as subsidiary membership of that group."
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/exit-retry.json",
+      "reviewed_rule": "tax_group_subgroup_exit_holding",
+      "variables": [
+        "holding",
+        "noShares"
+      ],
+      "candidate_bindings": {
+        "recipient_is_holding_company": {
+          "var": "holding"
+        },
+        "ultimate_group_owns_no_shares": {
+          "var": "noShares"
+        }
+      },
+      "reviewed_bindings": {
+        "recipientHolding": {
+          "var": "holding"
+        },
+        "noHoldingSharesOwnedByGroup": {
+          "var": "noShares"
+        }
+      },
+      "assumptions": "The ultimate-group input is interpreted as the ultimate company and its 100% subsidiaries just after break-up."
+    }
+  ]
+}

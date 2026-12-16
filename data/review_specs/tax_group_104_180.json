@@ -1,0 +1,222 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-180",
+  "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+  "provision_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-180": {
+      "start": 0,
+      "end": 2199,
+      "sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81"
+    },
+    "104-180(1)": {
+      "start": 33,
+      "end": 261,
+      "sha256": "ff900aaf1ed720f17770f3f703e0b4c894533a8c398d04ffe515a0bd60da05f5"
+    },
+    "104-180(2)": {
+      "start": 261,
+      "end": 1140,
+      "sha256": "5cf34218e97d6177584446c977928074cbd46abe224fe3dbbb282e70120e9d61"
+    },
+    "104-180(3)": {
+      "start": 1140,
+      "end": 1571,
+      "sha256": "c5bd8f68403cb5b68f268797995e8a7662a8b51e13d5dcab16783c65c4b8d181"
+    },
+    "104-180(4)": {
+      "start": 1571,
+      "end": 1665,
+      "sha256": "41ddfec5bade7c5059079e1f83e2e270d4c921f75483c26c1737d0f81adc586d"
+    },
+    "104-180(5)": {
+      "start": 1665,
+      "end": 1919,
+      "sha256": "6216945fbaa9b60dfc0104e609f2bea6d5e6deac73b3e39c07091ae44010785d"
+    },
+    "104-180(6)": {
+      "start": 1919,
+      "end": 2199,
+      "sha256": "4b8894ce7f9a9df548d2c9dd3e77e261ec2dc9f5fe3459072f0b7e770b6cbcb9"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_group_subgroup_in_group",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "membersInWhollyOwnedGroup"
+      ],
+      "formula": {
+        "var": "membersInWhollyOwnedGroup"
+      },
+      "review_note": "The selected subgroup must be within the wholly owned group.",
+      "passage_ids": [
+        "104-180(2)"
+      ]
+    },
+    {
+      "id": "tax_group_subgroup_structure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "originRecipientMembers",
+        "excludesUltimate",
+        "twoMembers",
+        "threeOrMore",
+        "recipientUnderOther",
+        "otherUnderRecipient",
+        "othersUnderOther",
+        "allOthersUnderRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originRecipientMembers"
+          },
+          {
+            "var": "excludesUltimate"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "twoMembers"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "recipientUnderOther"
+                      },
+                      {
+                        "var": "otherUnderRecipient"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "threeOrMore"
+                  },
+                  {
+                    "or": [
+                      {
+                        "and": [
+                          {
+                            "var": "recipientUnderOther"
+                          },
+                          {
+                            "var": "othersUnderOther"
+                          }
+                        ]
+                      },
+                      {
+                        "var": "allOthersUnderRecipient"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The subgroup must include origin and recipient, exclude the ultimate holding company, and satisfy the relevant two-company or larger holding structure.",
+      "passage_ids": [
+        "104-180(2)"
+      ]
+    },
+    {
+      "id": "tax_group_subgroup_series",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "lastInSeries",
+        "all126B",
+        "allParticipantsAtEach"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "lastInSeries"
+                },
+                {
+                  "var": "all126B"
+                }
+              ]
+            }
+          },
+          {
+            "var": "allParticipantsAtEach"
+          }
+        ]
+      },
+      "review_note": "For a series of 126-B rollovers, all originating and recipient companies must belong to the subgroup at each rollover.",
+      "passage_ids": [
+        "104-180(3)"
+      ]
+    },
+    {
+      "id": "tax_group_subgroup_exit_holding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "recipientHolding",
+        "noHoldingSharesOwnedByGroup"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipientHolding"
+          },
+          {
+            "var": "noHoldingSharesOwnedByGroup"
+          }
+        ]
+      },
+      "review_note": "If the recipient was the holding company, no shares in it may be owned by the ultimate holding company or its wholly owned subsidiary just after break-up.",
+      "passage_ids": [
+        "104-180(5)"
+      ]
+    },
+    {
+      "id": "tax_group_subgroup_exit_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "recipientHolding",
+        "noHoldingSharesOwnedByGroup",
+        "noRecipientSharesOwnedByGroup"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "recipientHolding"
+            }
+          },
+          {
+            "var": "noHoldingSharesOwnedByGroup"
+          },
+          {
+            "var": "noRecipientSharesOwnedByGroup"
+          }
+        ]
+      },
+      "review_note": "Otherwise neither the holding company nor the recipient may have shares owned by the ultimate holding company or its wholly owned subsidiary just after break-up.",
+      "passage_ids": [
+        "104-180(6)"
+      ]
+    }
+  ]
+}

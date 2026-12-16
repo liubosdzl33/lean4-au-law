@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:39:34.105827+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-180",
+  "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up",
+  "extractor_version": 5,
+  "provision_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+  "focus": "3",
+  "focus_span": {
+    "start": 1140,
+    "end": 1571,
+    "sha256": "c5bd8f68403cb5b68f268797995e8a7662a8b51e13d5dcab16783c65c4b8d181"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must all originating and recipient companies be subgroup members at every rollover? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 2177.65,
+    "prompt_sha256": "72aabfc2654f10765f4423a032afeeb2588f90a36782cc3e4306fdd8ec135032",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 433,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 211,
+    "load_duration_ns": 132137467
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2177.65,
+        "prompt_sha256": "72aabfc2654f10765f4423a032afeeb2588f90a36782cc3e4306fdd8ec135032",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 433,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 211,
+        "load_duration_ns": 132137467
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_all_be_subgroup_members_at_every_rollover",
+    "meaning": "true means all originating and recipient companies were subgroup members at every rollover",
+    "inputs": [
+      "rollover_event_last_in_series",
+      "roll_over_within_wholly_owned_group",
+      "subgroup_members_at_each_rollover"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "rollover_event_last_in_series",
+          "value": true
+        },
+        {
+          "input": "roll_over_within_wholly_owned_group",
+          "value": true
+        },
+        {
+          "input": "subgroup_members_at_each_rollover",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'subgroup' or 'wholly-owned group'",
+      "does not model the definition of 'roll-over event' or 'roll-over asset'",
+      "does not model the sequence of CGT events"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "rollover_event_last_in_series"
+      },
+      {
+        "var": "roll_over_within_wholly_owned_group"
+      },
+      {
+        "var": "subgroup_members_at_each_rollover"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1140,
+    "end": 1570,
+    "sha256": "91cc48d7761dc8cd04f18fc4d2c4205a16e65438fb7888ea7abfa0c1b1a3a887"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

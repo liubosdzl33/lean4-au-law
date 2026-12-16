@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "f0ec5f0a40d049682776fbf2015c8c8405feb387a42a260afb6e11014518c330",
+  "scenarios_sha256": "a0fc4efe92f88bbc2d74dc1fe74af89d90ec850105d4010ed69b8f9d2aadbf31",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -1704,6 +1704,172 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-198",
           "sha256": "e9e5920ad53a082399028e1113490244de0fb374720e9c30d4ed4a23863d6881"
+        }
+      ]
+    },
+    {
+      "id": "j1-raw-exclusion",
+      "interpretation": "The raw J1 conditions can coincide with a subgroup or consolidated break-up.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 4,
+      "barred": 96,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "roll126B": true,
+          "sameGroup": true,
+          "recipientOwnsAfter": true,
+          "priorSubsidiary": true,
+          "breakCondition": true,
+          "subgroup": false,
+          "consolidated": true
+        },
+        {
+          "roll126B": true,
+          "sameGroup": true,
+          "recipientOwnsAfter": true,
+          "priorSubsidiary": true,
+          "breakCondition": true,
+          "subgroup": true,
+          "consolidated": false
+        },
+        {
+          "roll126B": true,
+          "sameGroup": true,
+          "recipientOwnsAfter": true,
+          "priorSubsidiary": true,
+          "breakCondition": true,
+          "subgroup": true,
+          "consolidated": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_group_j1_entry",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-175",
+          "sha256": "34ee99dc4f23ea201368e2d1b7b0cfff06b8f02c4f3f9a624c3cf78369497b75"
+        },
+        {
+          "id": "tax_group_j1_excluded",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-175",
+          "sha256": "90e3369914dae6a49c2deef49649e0da63e88fe55a0513a3d8b9474431d0e39e"
+        }
+      ]
+    },
+    {
+      "id": "j1-effective-exclusion",
+      "interpretation": "The section 180 and 182 exceptions bar J1.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 96,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_group_j1_entry",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-175",
+          "sha256": "34ee99dc4f23ea201368e2d1b7b0cfff06b8f02c4f3f9a624c3cf78369497b75"
+        },
+        {
+          "id": "tax_group_j1_excluded",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-175",
+          "sha256": "90e3369914dae6a49c2deef49649e0da63e88fe55a0513a3d8b9474431d0e39e"
+        }
+      ]
+    },
+    {
+      "id": "subgroup-exit-routes",
+      "interpretation": "The recipient either was the holding company or was not.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_group_subgroup_exit_holding",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-180",
+          "sha256": "e28984e0c183dccb89f480ec9d78de29e95376935e289576028dcfe288f02871"
+        },
+        {
+          "id": "tax_group_subgroup_exit_other",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-180",
+          "sha256": "bbd60156001546e8d399b418906deed7c4b4e493f882f27d542661dba3d48de3"
+        }
+      ]
+    },
+    {
+      "id": "j1-single-series",
+      "interpretation": "The single rollover and series routes use different histories.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 4,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_group_j1_series",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-175",
+          "sha256": "59e146a2a6c113e45f5a257d24d4ac3c8d5db69c0fbc75161f9c7da47c10a6f7"
+        },
+        {
+          "id": "tax_group_j1_single",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-175",
+          "sha256": "74846f8c01f794fd3cbbeec10404c6ee571fda418a94b121c27218937ae73123"
+        }
+      ]
+    },
+    {
+      "id": "subgroup-recipient-must-exit",
+      "interpretation": "When the recipient was not holding company, its shares must also leave the specified group.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_group_subgroup_exit_other",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-180",
+          "sha256": "bbd60156001546e8d399b418906deed7c4b4e493f882f27d542661dba3d48de3"
+        }
+      ]
+    },
+    {
+      "id": "j1-pre-cgt-stopped",
+      "interpretation": "A pre-CGT asset that has ceased to be pre-CGT does not receive the J1 disregard.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_group_j1_disregard",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "104-175",
+          "sha256": "de1e8608692f6da6afbc1cfe39cb470804dbb4cabc08b0e0e486dc0cd057f9e6"
         }
       ]
     }

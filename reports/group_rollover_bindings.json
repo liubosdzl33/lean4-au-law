@@ -1,0 +1,1434 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/group_rollover/j1.json",
+      "candidate_sha256": "d38661e6eb064c388342da41de150f718857bc886eac59081dff869bce85afba",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+      "reviewed_rule": "tax_group_j1_entry",
+      "reviewed_formula_sha256": "860d552615de08d12fe58702373259b0b79da90d3dbc733a67c6bf897bef4507",
+      "assumptions": "The rollover input is interpreted as a 126-B rollover; the draft omits the same-group and ultimate-baseline checks. Its ownership input is read at rollover.",
+      "assignments": 512,
+      "differences": 21,
+      "counterexamples": [
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": false,
+            "originSub": false,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": false,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": false,
+            "originSub": true,
+            "otherSub": false
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": false
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": false,
+            "originSub": true,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": true,
+            "originSub": false,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": false,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": true,
+            "originSub": true,
+            "otherSub": false
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": false
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": true,
+            "originSub": true,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": true,
+            "stops": true,
+            "ultimate": false,
+            "originSub": false,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": false,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": true,
+            "stops": true,
+            "ultimate": false,
+            "originSub": true,
+            "otherSub": false
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": false
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": true,
+            "stops": true,
+            "ultimate": false,
+            "originSub": true,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": true,
+            "stops": true,
+            "ultimate": true,
+            "originSub": false,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": false,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": true,
+            "stops": true,
+            "ultimate": true,
+            "originSub": true,
+            "otherSub": false
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": false
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": false,
+            "after": true,
+            "owns": true,
+            "stops": true,
+            "ultimate": true,
+            "originSub": true,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": false,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": true,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": false,
+            "originSub": false,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": false,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": true,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": true,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": false,
+            "originSub": true,
+            "otherSub": false
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": false
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": true,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": true,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": false,
+            "originSub": true,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": true,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": true,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": true,
+            "originSub": false,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": false,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": true,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": true,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": true,
+            "originSub": true,
+            "otherSub": false
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": false
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": true,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": true,
+            "after": true,
+            "owns": false,
+            "stops": true,
+            "ultimate": true,
+            "originSub": true,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": true,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": true,
+            "after": true,
+            "owns": true,
+            "stops": true,
+            "ultimate": false,
+            "originSub": false,
+            "otherSub": true
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": false,
+            "recipient_was_100_sub_other_group_member": true
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": true,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "roll": true,
+            "asset": true,
+            "same": true,
+            "after": true,
+            "owns": true,
+            "stops": true,
+            "ultimate": false,
+            "originSub": true,
+            "otherSub": false
+          },
+          "candidate_inputs": {
+            "rollover_event": true,
+            "rollover_asset": true,
+            "recipient_company_owns_rollover_asset": true,
+            "recipient_company_stops_being_100_sub": true,
+            "recipient_was_100_sub_originating_company": true,
+            "recipient_was_100_sub_other_group_member": false
+          },
+          "reviewed_inputs": {
+            "roll126B": true,
+            "sameGroup": true,
+            "recipientOwnsAfter": true,
+            "priorSubsidiary": true,
+            "breakCondition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/single.json",
+      "candidate_sha256": "d4dd7518ce786a8abf57e2139c06170dce8e0893fe48237e985df86c90495b92",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+      "reviewed_rule": "tax_group_j1_single",
+      "reviewed_formula_sha256": "7108fa7c0724ec485ee4484de8ec585835ef0829dbc3635130f6fb09438d5e84",
+      "assumptions": "The ambiguous stops-ownership input is interpreted as ending subsidiary status; priorSub supplies the prior 100% relationship.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/subgroup.json",
+      "candidate_sha256": "37d7c83ff469bfabad99d0921d0ad789d772d6c64a62b487491a010f1e13b114",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "reviewed_rule": "tax_group_subgroup_structure",
+      "reviewed_formula_sha256": "c951a705bc183e08f15128e5e31248fb22c59d56fdbca35268eb30846efa295f",
+      "assumptions": "The draft omits membership, size and ultimate-company checks. Its holding-company input is ambiguous. Independent assignments may include impossible group structures.",
+      "assignments": 512,
+      "differences": 220,
+      "counterexamples": [
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": false,
+            "otherRecipient": false,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": false
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": false,
+            "recipient_holding": false,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": false,
+            "otherUnderRecipient": false,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": false,
+            "otherRecipient": false,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": false,
+            "recipient_holding": true,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": false,
+            "otherUnderRecipient": false,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": false,
+            "otherRecipient": true,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": false
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": false,
+            "recipient_holding": false,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": false,
+            "otherUnderRecipient": true,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": false,
+            "otherRecipient": true,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": false,
+            "recipient_holding": true,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": false,
+            "otherUnderRecipient": true,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": false,
+            "othersOther": false,
+            "allRecipient": false,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": false,
+            "other_subs_recipient_holding": false
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": false,
+            "othersUnderOther": false,
+            "allOthersUnderRecipient": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": false,
+            "othersOther": false,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": false,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": false,
+            "othersUnderOther": false,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": false,
+            "othersOther": true,
+            "allRecipient": false,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": false
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": false,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": false,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": false
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": false,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": false,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": false,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": false,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": true,
+            "othersOther": false,
+            "allRecipient": false,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": false,
+            "other_subs_recipient_holding": false
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": true,
+            "othersUnderOther": false,
+            "allOthersUnderRecipient": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": true,
+            "othersOther": false,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": false,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": true,
+            "othersUnderOther": false,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": true,
+            "othersOther": true,
+            "allRecipient": false,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": false
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": true,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": true,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": false
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": false,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": true,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": false,
+            "recipientOther": true,
+            "otherRecipient": true,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": false,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": true,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": true,
+            "recipientOther": false,
+            "otherRecipient": false,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": false
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": false,
+            "recipient_holding": false,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": true,
+            "recipientUnderOther": false,
+            "otherUnderRecipient": false,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": true,
+            "recipientOther": false,
+            "otherRecipient": false,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": false,
+            "recipient_holding": true,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": true,
+            "recipientUnderOther": false,
+            "otherUnderRecipient": false,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": true,
+            "recipientOther": false,
+            "otherRecipient": true,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": false
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": false,
+            "recipient_holding": false,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": true,
+            "recipientUnderOther": false,
+            "otherUnderRecipient": true,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": true,
+            "recipientOther": false,
+            "otherRecipient": true,
+            "othersOther": true,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": false,
+            "recipient_holding": true,
+            "other_subs_100_subs": true,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": true,
+            "recipientUnderOther": false,
+            "otherUnderRecipient": true,
+            "othersUnderOther": true,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": true,
+            "recipientOther": true,
+            "otherRecipient": false,
+            "othersOther": false,
+            "allRecipient": false,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": false,
+            "other_subs_recipient_holding": false
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": true,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": false,
+            "othersUnderOther": false,
+            "allOthersUnderRecipient": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "members": false,
+            "excludes": false,
+            "two": false,
+            "three": true,
+            "recipientOther": true,
+            "otherRecipient": false,
+            "othersOther": false,
+            "allRecipient": true,
+            "recipientHolding": true
+          },
+          "candidate_inputs": {
+            "recipient_sub_100_subs": true,
+            "recipient_holding": true,
+            "other_subs_100_subs": false,
+            "other_subs_recipient_holding": true
+          },
+          "reviewed_inputs": {
+            "originRecipientMembers": false,
+            "excludesUltimate": false,
+            "twoMembers": false,
+            "threeOrMore": true,
+            "recipientUnderOther": true,
+            "otherUnderRecipient": false,
+            "othersUnderOther": false,
+            "allOthersUnderRecipient": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/series.json",
+      "candidate_sha256": "2582a2e618ff49e2b20f7db4cb8e4905260dd49161a6d1ef63289c82131cd04c",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "reviewed_rule": "tax_group_subgroup_series",
+      "reviewed_formula_sha256": "03dfee780236f1e119195984a288efe1be7fab4469cbe635e8c0220904190d0a",
+      "assumptions": "The draft requires all three facts; subsection 3 imposes the membership test conditionally. The rollover input is interpreted as 126-B for all events.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "last": false,
+            "all126B": false,
+            "participants": false
+          },
+          "candidate_inputs": {
+            "rollover_event_last_in_series": false,
+            "roll_over_within_wholly_owned_group": false,
+            "subgroup_members_at_each_rollover": false
+          },
+          "reviewed_inputs": {
+            "lastInSeries": false,
+            "all126B": false,
+            "allParticipantsAtEach": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "last": false,
+            "all126B": false,
+            "participants": true
+          },
+          "candidate_inputs": {
+            "rollover_event_last_in_series": false,
+            "roll_over_within_wholly_owned_group": false,
+            "subgroup_members_at_each_rollover": true
+          },
+          "reviewed_inputs": {
+            "lastInSeries": false,
+            "all126B": false,
+            "allParticipantsAtEach": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "last": false,
+            "all126B": true,
+            "participants": false
+          },
+          "candidate_inputs": {
+            "rollover_event_last_in_series": false,
+            "roll_over_within_wholly_owned_group": true,
+            "subgroup_members_at_each_rollover": false
+          },
+          "reviewed_inputs": {
+            "lastInSeries": false,
+            "all126B": true,
+            "allParticipantsAtEach": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "last": false,
+            "all126B": true,
+            "participants": true
+          },
+          "candidate_inputs": {
+            "rollover_event_last_in_series": false,
+            "roll_over_within_wholly_owned_group": true,
+            "subgroup_members_at_each_rollover": true
+          },
+          "reviewed_inputs": {
+            "lastInSeries": false,
+            "all126B": true,
+            "allParticipantsAtEach": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "last": true,
+            "all126B": false,
+            "participants": false
+          },
+          "candidate_inputs": {
+            "rollover_event_last_in_series": true,
+            "roll_over_within_wholly_owned_group": false,
+            "subgroup_members_at_each_rollover": false
+          },
+          "reviewed_inputs": {
+            "lastInSeries": true,
+            "all126B": false,
+            "allParticipantsAtEach": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "last": true,
+            "all126B": false,
+            "participants": true
+          },
+          "candidate_inputs": {
+            "rollover_event_last_in_series": true,
+            "roll_over_within_wholly_owned_group": false,
+            "subgroup_members_at_each_rollover": true
+          },
+          "reviewed_inputs": {
+            "lastInSeries": true,
+            "all126B": false,
+            "allParticipantsAtEach": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/consolidated.json",
+      "candidate_sha256": "6b452938358a6413bfeff81359d0d723188f57b378dd1a1459954db7fe5a15c8",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:6729a5699b57108133322abb2335a18bb83cf592266a9a01aa792145c34e7196",
+      "reviewed_rule": "tax_group_consolidated_bar",
+      "reviewed_formula_sha256": "98b851fb6d1e27d449f65eadb53517731e116337fcf02ba3b61f7fb218601f39",
+      "assumptions": "The draft does not explicitly identify a consolidated group. Cessation is interpreted as subsidiary membership of that group.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/group_rollover/exit-retry.json",
+      "candidate_sha256": "b3221b855fba956129b0b9613fda85418e2b8d2f0ac12646c5148d162d20bf22",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "reviewed_rule": "tax_group_subgroup_exit_holding",
+      "reviewed_formula_sha256": "68f27c89fdf103eba5ba00ad4ade6f39499c54dc499edb03837103455a81c684",
+      "assumptions": "The ultimate-group input is interpreted as the ultimate company and its 100% subsidiaries just after break-up.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "8e41d236cc173b2749e768f769613fe53a0f8aae231fed6f76b87207fef53d9d"
+}

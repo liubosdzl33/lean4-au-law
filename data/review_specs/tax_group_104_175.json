@@ -1,0 +1,212 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "104-175",
+  "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+  "provision_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "104-175": {
+      "start": 0,
+      "end": 3300,
+      "sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528"
+    },
+    "104-175(1)": {
+      "start": 95,
+      "end": 1097,
+      "sha256": "de4942dedcb7827d92e2f401fb396b009d3e5c1f8e4a0fe397140af971e93a22"
+    },
+    "104-175(2)": {
+      "start": 1097,
+      "end": 1548,
+      "sha256": "6571ce2af9bdae9f23092d61a77c11001ecd17bdb5641e2a40e7428733b8e2a9"
+    },
+    "104-175(3)": {
+      "start": 1548,
+      "end": 2092,
+      "sha256": "b9bd23f938b0d9fdb91dea0701bf65e58ac9d0b0ca7267f4ec30dda34b51298d"
+    },
+    "104-175(4)": {
+      "start": 2092,
+      "end": 2142,
+      "sha256": "9e8e209453fc1a526ccc39c769a363ad237938f17b6f847b32450ff2fee02bbe"
+    },
+    "104-175(5)": {
+      "start": 2142,
+      "end": 2380,
+      "sha256": "796463c941c79c2a89e57e4b680e52a3a1be910f381c350c72ac11870afb67e1"
+    },
+    "104-175(6)": {
+      "start": 2380,
+      "end": 2480,
+      "sha256": "630b5eb2d4ead76b2cc2ce93cadbdb76881724724a7cb3b72a70e1b3022e65cd"
+    },
+    "104-175(7)": {
+      "start": 2480,
+      "end": 2989,
+      "sha256": "f4c1d60712e4ef3a3b2a3575e12cad9b8ba74284083e3806664a5545eb8157e2"
+    },
+    "104-175(8)": {
+      "start": 2989,
+      "end": 3110,
+      "sha256": "78d843bed98801c418eb0e5246320d89a1cce0d85262a140f4dcc30e0d5bf1c4"
+    },
+    "104-175(9)": {
+      "start": 3110,
+      "end": 3300,
+      "sha256": "12f5159b85cfc3818dfc1126973927f10236ab2acdf26f03952dfa53707cec84"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_group_j1_entry",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "roll126B",
+        "sameGroup",
+        "recipientOwnsAfter",
+        "priorSubsidiary",
+        "breakCondition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "roll126B"
+          },
+          {
+            "var": "sameGroup"
+          },
+          {
+            "var": "recipientOwnsAfter"
+          },
+          {
+            "var": "priorSubsidiary"
+          },
+          {
+            "var": "breakCondition"
+          }
+        ]
+      },
+      "review_note": "J1 requires a 126-B rollover in the same wholly owned group, the recipient ownership and subsidiary conditions, and a qualifying break-up.",
+      "passage_ids": [
+        "104-175(1)"
+      ]
+    },
+    {
+      "id": "tax_group_j1_single",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "oneRollover",
+        "stillOwns",
+        "stopsSubsidiary",
+        "ultimateAtRollover"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "oneRollover"
+          },
+          {
+            "var": "stillOwns"
+          },
+          {
+            "var": "stopsSubsidiary"
+          },
+          {
+            "var": "ultimateAtRollover"
+          }
+        ]
+      },
+      "review_note": "For one rollover, the recipient stops being a subsidiary of the ultimate holding company identified at that rollover while still owning the asset.",
+      "passage_ids": [
+        "104-175(2)"
+      ]
+    },
+    {
+      "id": "tax_group_j1_series",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "lastInSeries",
+        "all126B",
+        "stillOwns",
+        "stopsSubsidiary",
+        "ultimateAtFirst"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lastInSeries"
+          },
+          {
+            "var": "all126B"
+          },
+          {
+            "var": "stillOwns"
+          },
+          {
+            "var": "stopsSubsidiary"
+          },
+          {
+            "var": "ultimateAtFirst"
+          }
+        ]
+      },
+      "review_note": "For a series of 126-B rollovers, identify the ultimate holding company at the first event.",
+      "passage_ids": [
+        "104-175(3)"
+      ]
+    },
+    {
+      "id": "tax_group_j1_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "subgroupConditions",
+        "consolidatedBreakup"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "subgroupConditions"
+          },
+          {
+            "var": "consolidatedBreakup"
+          }
+        ]
+      },
+      "review_note": "J1 does not happen if the conditions of section 180 or 182 are satisfied.",
+      "passage_ids": [
+        "104-175(6)"
+      ]
+    },
+    {
+      "id": "tax_group_j1_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "takenPre1985",
+        "stoppedPreCGT"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "takenPre1985"
+          },
+          {
+            "not": {
+              "var": "stoppedPreCGT"
+            }
+          }
+        ]
+      },
+      "review_note": "Disregard gain or loss for a deemed pre-1985 acquisition unless the asset ceased to be pre-CGT.",
+      "passage_ids": [
+        "104-175(7)"
+      ]
+    }
+  ]
+}

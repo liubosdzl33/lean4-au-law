@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:40:55.565214+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-180",
+  "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-180 Sub ‑ group break ‑ up",
+  "extractor_version": 5,
+  "provision_sha256": "fe32c4a4c0beb80ef7f4c4ad0f6ad142e096d48b3f0b8d807233ea72eb396c81",
+  "focus": "5",
+  "focus_span": {
+    "start": 1665,
+    "end": 1919,
+    "sha256": "6216945fbaa9b60dfc0104e609f2bea6d5e6deac73b3e39c07091ae44010785d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Model only 104-180(5): recipient is holding company and no shares in it are held by the ultimate group. Use two short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 1959.11,
+    "prompt_sha256": "2012b7c755a386f065af7cb2898a0cb6cc51dc92549adf576c4dd0887ff55e2a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 581,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 166,
+    "load_duration_ns": 132461618
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1869.32,
+        "prompt_sha256": "abcb3b5645660a6173592b5e1494c176b9ac0fc795ea0943f5e930417badfc2c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 415,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 141755186
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1959.11,
+        "prompt_sha256": "2012b7c755a386f065af7cb2898a0cb6cc51dc92549adf576c4dd0887ff55e2a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 581,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 166,
+        "load_duration_ns": 132461618
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "model_104_180_5",
+    "meaning": "recipient is holding company and no shares in it are held by the ultimate group",
+    "inputs": [
+      "recipient_is_holding_company",
+      "ultimate_group_owns_no_shares"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "recipient_is_holding_company",
+          "value": true
+        },
+        {
+          "input": "ultimate_group_owns_no_shares",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'holding company'",
+      "does not model the definition of 'ultimate holding company'",
+      "does not model the timing of 'break-up time'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "recipient_is_holding_company"
+      },
+      {
+        "var": "ultimate_group_owns_no_shares"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1665,
+    "end": 1775,
+    "sha256": "2bf1aba57eae2f9040fb75874f1ecfeee76937395c50049a966592dfd506449a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

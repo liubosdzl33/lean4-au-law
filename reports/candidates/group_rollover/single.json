@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:39:15.602384+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-175",
+  "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1",
+  "extractor_version": 5,
+  "provision_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+  "focus": "2",
+  "focus_span": {
+    "start": 1097,
+    "end": 1548,
+    "sha256": "6571ce2af9bdae9f23092d61a77c11001ecd17bdb5641e2a40e7428733b8e2a9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What is the single rollover break-up condition? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 3449.4,
+    "prompt_sha256": "ebe429610edcc12dcdbf56b5a4d3290efd0988aa456a39f2eb3cd3473e18e919",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 458,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 305,
+    "load_duration_ns": 134706540
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3449.4,
+        "prompt_sha256": "ebe429610edcc12dcdbf56b5a4d3290efd0988aa456a39f2eb3cd3473e18e919",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 458,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 305,
+        "load_duration_ns": 134706540
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rollover_break_up_condition",
+    "meaning": "true means the recipient company stops owning the roll-over asset at the break-up time as a 100% subsidiary of the ultimate holding company, which is not a 100% subsidiary of any other group member at the time of the roll-over event.",
+    "inputs": [
+      "only_one_roll_over_in_group",
+      "recipient_company_stops_ownership",
+      "still_owns_roll_over_asset",
+      "is_100_sub_of_ultimate_holding",
+      "ultimate_holding_not_sub_of_other"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "only_one_roll_over_in_group",
+          "value": true
+        },
+        {
+          "input": "recipient_company_stops_ownership",
+          "value": true
+        },
+        {
+          "input": "still_owns_roll_over_asset",
+          "value": true
+        },
+        {
+          "input": "is_100_sub_of_ultimate_holding",
+          "value": true
+        },
+        {
+          "input": "ultimate_holding_not_sub_of_other",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'wholly-owned group' or 'roll-over asset'",
+      "does not model the timing of the break-up time relative to the roll-over event",
+      "does not model the legal status of the ultimate holding company"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "only_one_roll_over_in_group"
+      },
+      {
+        "var": "recipient_company_stops_ownership"
+      },
+      {
+        "var": "still_owns_roll_over_asset"
+      },
+      {
+        "var": "is_100_sub_of_ultimate_holding"
+      },
+      {
+        "var": "ultimate_holding_not_sub_of_other"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1097,
+    "end": 1255,
+    "sha256": "0986c5ea0357ee03acd603be226346826fcfcb9b6ea193c4b29a8f766367c172"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

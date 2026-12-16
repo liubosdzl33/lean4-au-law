@@ -9,7 +9,7 @@ headings across 16 pinned Commonwealth sources. There are 21,016 unmatched
 headings and 2,277 source-linked rules.
 
 The [share and receipt increment](SHARE_AND_RECEIPT_CGT.md) now matches
-589 headings. The [residency increment](RESIDENCY_CGT.md) now matches 592, leaving 21,009 unmatched and 2,306 source-linked rules. The [rollover increment](ROLLOVER_CGT.md) now matches 597, leaving 21,004 unmatched and 2,324 source-linked rules.
+589 headings. The [residency increment](RESIDENCY_CGT.md) now matches 592, leaving 21,009 unmatched and 2,306 source-linked rules. The [rollover increment](ROLLOVER_CGT.md) now matches 597, leaving 21,004 unmatched and 2,324 source-linked rules. The [group rollover increment](GROUP_ROLLOVER_CGT.md) now matches 600, leaving 21,001 unmatched and 2,335 source-linked rules.
 
 At the earlier measured pace, the unmatched headings would take about
 37 days of uninterrupted work, or 110 eight-hour workdays. This is a

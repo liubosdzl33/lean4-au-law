@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "exit-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:4cff6f40509848e15fedc29ed4db414b395531f181be51d5dc73c2d0f6ff55f1",
+      "focus": "5",
+      "task": "Model only 104-180(5): recipient is holding company and no shares in it are held by the ultimate group. Use two short lowercase identifiers."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:39:00.913359+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "104-175",
+  "provision_key": "v3:19f519669e6c5cb8d4d7fc6b1fa4026c316467ebcf8bb4fffcb476afd6756df4",
+  "locator": "Chapter 3 — Specialist liability rules / Part 3 ‑ 1 — Capital gains and losses: general topics / Division 104 — CGT events / Subdivision 104 ‑ J — CGT events relating to roll ‑ overs / section 104-175 Company ceasing to be member of wholly ‑ owned group after roll ‑ over: CGT event J1",
+  "extractor_version": 5,
+  "provision_sha256": "7c7366615be669669bbd3a07eb61b936085c1f392103cf689f1525270510e528",
+  "focus": "1",
+  "focus_span": {
+    "start": 95,
+    "end": 1097,
+    "sha256": "de4942dedcb7827d92e2f401fb396b009d3e5c1f8e4a0fe397140af971e93a22"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does J1 happen after a 126-B rollover? Use short identifiers.",
+  "usage": {
+    "elapsed_ms": 4325.38,
+    "prompt_sha256": "c289941822d88bd6318e873591837c633a4e00e3b5c1d33d626b560ebea5f7d9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 645,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 379,
+    "load_duration_ns": 129207833
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4325.38,
+        "prompt_sha256": "c289941822d88bd6318e873591837c633a4e00e3b5c1d33d626b560ebea5f7d9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 645,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 379,
+        "load_duration_ns": 129207833
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "j1_happens_after_126b_rollover",
+    "meaning": "true means CGT event J1 occurs after a 126-B rollover",
+    "inputs": [
+      "rollover_event",
+      "rollover_asset",
+      "recipient_company_owns_rollover_asset",
+      "recipient_company_stops_being_100_sub",
+      "recipient_was_100_sub_originating_company",
+      "recipient_was_100_sub_other_group_member"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "rollover_event",
+          "value": true
+        },
+        {
+          "input": "rollover_asset",
+          "value": true
+        },
+        {
+          "input": "recipient_company_owns_rollover_asset",
+          "value": true
+        },
+        {
+          "input": "recipient_company_stops_being_100_sub",
+          "value": true
+        },
+        {
+          "input": "recipient_was_100_sub_originating_company",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "rollover_event",
+          "value": true
+        },
+        {
+          "input": "rollover_asset",
+          "value": true
+        },
+        {
+          "input": "recipient_company_owns_rollover_asset",
+          "value": true
+        },
+        {
+          "input": "recipient_company_stops_being_100_sub",
+          "value": true
+        },
+        {
+          "input": "recipient_was_100_sub_other_group_member",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes cases where rollover was under former section 160ZZO",
+      "does not model deemed disposal and re-acquisition under transitional provisions",
+      "does not model the full legal context of wholly-owned group definitions"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "rollover_event"
+          },
+          {
+            "var": "rollover_asset"
+          },
+          {
+            "var": "recipient_company_owns_rollover_asset"
+          },
+          {
+            "var": "recipient_company_stops_being_100_sub"
+          },
+          {
+            "var": "recipient_was_100_sub_originating_company"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "rollover_event"
+          },
+          {
+            "var": "rollover_asset"
+          },
+          {
+            "var": "recipient_company_owns_rollover_asset"
+          },
+          {
+            "var": "recipient_company_stops_being_100_sub"
+          },
+          {
+            "var": "recipient_was_100_sub_other_group_member"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 95,
+    "end": 123,
+    "sha256": "f33e0675a618f63890a9e063b35d4f3282637832b3d60885e1aa2c938eb18d2a"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

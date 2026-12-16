@@ -1,9 +1,17 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the rollover CGT review
+**Prepared:** 17 December 2026, after the group rollover CGT review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Group rollover break-up
+
+The [group model](../docs/GROUP_ROLLOVER_CGT.md) checks J1 against the
+subgroup and consolidated-group exceptions. Six additional scenarios pass.
+The single and series routes are disjoint, as are the two subgroup exit
+routes. The [draft comparisons](group_rollover_bindings.json) include
+ambiguous classifications and may enumerate impossible corporate structures.
 
 ## Rollover events
 
@@ -66,7 +74,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate forty-six
+The [automated interaction checks](rule_conflict_checks.json) enumerate fifty-two
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

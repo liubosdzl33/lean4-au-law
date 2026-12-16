@@ -2919,6 +2919,281 @@
       },
       "expect": "disjoint",
       "interpretation": "J6 requires a strict shortfall in the eligible amount."
+    },
+    {
+      "id": "j1-raw-exclusion",
+      "variables": [
+        "roll126B",
+        "sameGroup",
+        "recipientOwnsAfter",
+        "priorSubsidiary",
+        "breakCondition",
+        "subgroup",
+        "consolidated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_group_j1_entry",
+          "inputs": {
+            "roll126B": {
+              "var": "roll126B"
+            },
+            "sameGroup": {
+              "var": "sameGroup"
+            },
+            "recipientOwnsAfter": {
+              "var": "recipientOwnsAfter"
+            },
+            "priorSubsidiary": {
+              "var": "priorSubsidiary"
+            },
+            "breakCondition": {
+              "var": "breakCondition"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_group_j1_excluded",
+          "inputs": {
+            "subgroupConditions": {
+              "var": "subgroup"
+            },
+            "consolidatedBreakup": {
+              "var": "consolidated"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The raw J1 conditions can coincide with a subgroup or consolidated break-up."
+    },
+    {
+      "id": "j1-effective-exclusion",
+      "variables": [
+        "roll126B",
+        "sameGroup",
+        "recipientOwnsAfter",
+        "priorSubsidiary",
+        "breakCondition",
+        "subgroup",
+        "consolidated"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_group_j1_entry",
+              "inputs": {
+                "roll126B": {
+                  "var": "roll126B"
+                },
+                "sameGroup": {
+                  "var": "sameGroup"
+                },
+                "recipientOwnsAfter": {
+                  "var": "recipientOwnsAfter"
+                },
+                "priorSubsidiary": {
+                  "var": "priorSubsidiary"
+                },
+                "breakCondition": {
+                  "var": "breakCondition"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_group_j1_excluded",
+                "inputs": {
+                  "subgroupConditions": {
+                    "var": "subgroup"
+                  },
+                  "consolidatedBreakup": {
+                    "var": "consolidated"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_group_j1_excluded",
+          "inputs": {
+            "subgroupConditions": {
+              "var": "subgroup"
+            },
+            "consolidatedBreakup": {
+              "var": "consolidated"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 180 and 182 exceptions bar J1."
+    },
+    {
+      "id": "subgroup-exit-routes",
+      "variables": [
+        "recipientHolding",
+        "noHoldingSharesOwnedByGroup",
+        "noRecipientSharesOwnedByGroup"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_group_subgroup_exit_holding",
+          "inputs": {
+            "recipientHolding": {
+              "var": "recipientHolding"
+            },
+            "noHoldingSharesOwnedByGroup": {
+              "var": "noHoldingSharesOwnedByGroup"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_group_subgroup_exit_other",
+          "inputs": {
+            "recipientHolding": {
+              "var": "recipientHolding"
+            },
+            "noHoldingSharesOwnedByGroup": {
+              "var": "noHoldingSharesOwnedByGroup"
+            },
+            "noRecipientSharesOwnedByGroup": {
+              "var": "noRecipientSharesOwnedByGroup"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The recipient either was the holding company or was not."
+    },
+    {
+      "id": "j1-single-series",
+      "variables": [
+        "one",
+        "lastInSeries",
+        "all126B",
+        "stillOwns",
+        "stopsSubsidiary",
+        "ultimateAtRelevant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_group_j1_single",
+          "inputs": {
+            "oneRollover": {
+              "var": "one"
+            },
+            "stillOwns": {
+              "var": "stillOwns"
+            },
+            "stopsSubsidiary": {
+              "var": "stopsSubsidiary"
+            },
+            "ultimateAtRollover": {
+              "var": "ultimateAtRelevant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_group_j1_series",
+          "inputs": {
+            "lastInSeries": {
+              "and": [
+                {
+                  "var": "lastInSeries"
+                },
+                {
+                  "not": {
+                    "var": "one"
+                  }
+                }
+              ]
+            },
+            "all126B": {
+              "var": "all126B"
+            },
+            "stillOwns": {
+              "var": "stillOwns"
+            },
+            "stopsSubsidiary": {
+              "var": "stopsSubsidiary"
+            },
+            "ultimateAtFirst": {
+              "var": "ultimateAtRelevant"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The single rollover and series routes use different histories."
+    },
+    {
+      "id": "subgroup-recipient-must-exit",
+      "variables": [
+        "recipientHolding",
+        "noHoldingSharesOwnedByGroup",
+        "noRecipientSharesOwnedByGroup"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_group_subgroup_exit_other",
+          "inputs": {
+            "recipientHolding": {
+              "var": "recipientHolding"
+            },
+            "noHoldingSharesOwnedByGroup": {
+              "var": "noHoldingSharesOwnedByGroup"
+            },
+            "noRecipientSharesOwnedByGroup": {
+              "var": "noRecipientSharesOwnedByGroup"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noRecipientSharesOwnedByGroup"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "When the recipient was not holding company, its shares must also leave the specified group."
+    },
+    {
+      "id": "j1-pre-cgt-stopped",
+      "variables": [
+        "takenPre1985",
+        "stoppedPreCGT"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_group_j1_disregard",
+          "inputs": {
+            "takenPre1985": {
+              "var": "takenPre1985"
+            },
+            "stoppedPreCGT": {
+              "var": "stoppedPreCGT"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "stoppedPreCGT"
+      },
+      "expect": "disjoint",
+      "interpretation": "A pre-CGT asset that has ceased to be pre-CGT does not receive the J1 disregard."
     }
   ]
 }

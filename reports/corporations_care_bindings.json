@@ -1,0 +1,365 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporations_care/shortfall.json",
+      "candidate_sha256": "240bc7c809bc77a511d956e1af04348d6b92fef071af39d236df44b961ee0263",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:ef98269b6db5a24638c816950d0b6cdc514892ca184e560b8e621415fccac4c2",
+      "reviewed_rule": "corp_care_shortfall",
+      "reviewed_formula_sha256": "bea1b016f92fa95745c0235b5eb53fa37d36edeb659405c21bf5bebfc70cb9e3",
+      "assumptions": "A director or officer is in scope. The reasonable-person standard is assessed using the specified corporate circumstances, office and responsibilities. Candidate context flags are assumed true.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "standard": false
+          },
+          "candidate_inputs": {
+            "reasonable_person_standard": false,
+            "corporation_circumstances": true,
+            "same_responsibilities": true
+          },
+          "reviewed_inputs": {
+            "directorOrOfficer": true,
+            "reasonablePersonStandardMet": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_care/judgment.json",
+      "candidate_sha256": "988d0b53159b7f29b45efaf3ecb34f47f07c99f7788207200a5c8e4bf40da114",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:ef98269b6db5a24638c816950d0b6cdc514892ca184e560b8e621415fccac4c2",
+      "reviewed_rule": "corp_care_judgment_protection",
+      "reviewed_formula_sha256": "022152f9b5aae2c57b775f2154e6a2c30c4cc86b1bb9305db03c6b4d244e5c23",
+      "assumptions": "Assume a director or officer makes a business judgment. Informed and rational inputs use the statutory qualifications.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_care/definition.json",
+      "candidate_sha256": "0e75589f602c0f47d14f56b049c9f46090efb54d2d9e523584954fbadc62b0fc",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:ef98269b6db5a24638c816950d0b6cdc514892ca184e560b8e621415fccac4c2",
+      "reviewed_rule": "corp_care_business_judgment",
+      "reviewed_formula_sha256": "54f3f12ee097f53f4277f8be17ae18667da3a2a317285eb3a0094a2965f19dda",
+      "assumptions": "Decision denotes a decision to take or not take action.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_care/reliance.json",
+      "candidate_sha256": "7690c8254a06cd3b4f19c425db9fff7c86077a7308bb57b56c3dc7a833ae6a07",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:42b8446b24717467f6d23fbb3a843d42590b70bc9daf1d2809fde04606642395",
+      "reviewed_rule": "corp_care_reliance_presumption",
+      "reviewed_formula_sha256": "33a3f602cf85fff92e29958b28a12cde9e3b279b56520596804d036781ffb679",
+      "assumptions": "Assume a director relies on information or advice. Provider flags incorporate the statutory competence and authority conditions, including committee non-membership.",
+      "assignments": 128,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employee": false,
+            "expert": false,
+            "officer": false,
+            "committee": false,
+            "faith": true,
+            "assessment": true,
+            "proceedings": true
+          },
+          "candidate_inputs": {
+            "employee_reliable": false,
+            "professional_competent": false,
+            "director_authority": false,
+            "committee_authority": false,
+            "good_faith": true,
+            "independent_assessment": true,
+            "reasonableness_proceedings": true
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "relies": true,
+            "qualifyingProvider": false,
+            "goodFaith": true,
+            "independentAssessment": true,
+            "relevantProceedings": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "expert": true,
+            "officer": true,
+            "committee": true,
+            "faith": false,
+            "assessment": false,
+            "proceedings": false
+          },
+          "candidate_inputs": {
+            "employee_reliable": true,
+            "professional_competent": true,
+            "director_authority": true,
+            "committee_authority": true,
+            "good_faith": false,
+            "independent_assessment": false,
+            "reasonableness_proceedings": false
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "relies": true,
+            "qualifyingProvider": true,
+            "goodFaith": false,
+            "independentAssessment": false,
+            "relevantProceedings": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "expert": true,
+            "officer": true,
+            "committee": true,
+            "faith": false,
+            "assessment": false,
+            "proceedings": true
+          },
+          "candidate_inputs": {
+            "employee_reliable": true,
+            "professional_competent": true,
+            "director_authority": true,
+            "committee_authority": true,
+            "good_faith": false,
+            "independent_assessment": false,
+            "reasonableness_proceedings": true
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "relies": true,
+            "qualifyingProvider": true,
+            "goodFaith": false,
+            "independentAssessment": false,
+            "relevantProceedings": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "expert": true,
+            "officer": true,
+            "committee": true,
+            "faith": false,
+            "assessment": true,
+            "proceedings": false
+          },
+          "candidate_inputs": {
+            "employee_reliable": true,
+            "professional_competent": true,
+            "director_authority": true,
+            "committee_authority": true,
+            "good_faith": false,
+            "independent_assessment": true,
+            "reasonableness_proceedings": false
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "relies": true,
+            "qualifyingProvider": true,
+            "goodFaith": false,
+            "independentAssessment": true,
+            "relevantProceedings": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "expert": true,
+            "officer": true,
+            "committee": true,
+            "faith": false,
+            "assessment": true,
+            "proceedings": true
+          },
+          "candidate_inputs": {
+            "employee_reliable": true,
+            "professional_competent": true,
+            "director_authority": true,
+            "committee_authority": true,
+            "good_faith": false,
+            "independent_assessment": true,
+            "reasonableness_proceedings": true
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "relies": true,
+            "qualifyingProvider": true,
+            "goodFaith": false,
+            "independentAssessment": true,
+            "relevantProceedings": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "expert": true,
+            "officer": true,
+            "committee": true,
+            "faith": true,
+            "assessment": false,
+            "proceedings": false
+          },
+          "candidate_inputs": {
+            "employee_reliable": true,
+            "professional_competent": true,
+            "director_authority": true,
+            "committee_authority": true,
+            "good_faith": true,
+            "independent_assessment": false,
+            "reasonableness_proceedings": false
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "relies": true,
+            "qualifyingProvider": true,
+            "goodFaith": true,
+            "independentAssessment": false,
+            "relevantProceedings": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "expert": true,
+            "officer": true,
+            "committee": true,
+            "faith": true,
+            "assessment": false,
+            "proceedings": true
+          },
+          "candidate_inputs": {
+            "employee_reliable": true,
+            "professional_competent": true,
+            "director_authority": true,
+            "committee_authority": true,
+            "good_faith": true,
+            "independent_assessment": false,
+            "reasonableness_proceedings": true
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "relies": true,
+            "qualifyingProvider": true,
+            "goodFaith": true,
+            "independentAssessment": false,
+            "relevantProceedings": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "expert": true,
+            "officer": true,
+            "committee": true,
+            "faith": true,
+            "assessment": true,
+            "proceedings": false
+          },
+          "candidate_inputs": {
+            "employee_reliable": true,
+            "professional_competent": true,
+            "director_authority": true,
+            "committee_authority": true,
+            "good_faith": true,
+            "independent_assessment": true,
+            "reasonableness_proceedings": false
+          },
+          "reviewed_inputs": {
+            "director": true,
+            "relies": true,
+            "qualifyingProvider": true,
+            "goodFaith": true,
+            "independentAssessment": true,
+            "relevantProceedings": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_care/delegation.json",
+      "candidate_sha256": "59a486fbf0c09cc44d5ed79bd85909d322149aaa1c706818c80a388da30d3403",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:00e956f07b104c22d17fcaf93b9bf57a3843bc8eab1081fb8ab27c94b0d4f4c6",
+      "reviewed_rule": "corp_care_delegate_exception",
+      "reviewed_formula_sha256": "1865a4d6c34538733c21ac91bf686ee1a8cfa81266771c41b5c2809963469d0c",
+      "assumptions": "Assume a section 198D delegation. Grounds includes the ongoing conformity belief. The source requires proper inquiry only when circumstances indicate its need.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "grounds": true,
+            "faith": true,
+            "reliable": true,
+            "indicated": false,
+            "inquiry": false
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_belief": true,
+            "good_faith_belief": true,
+            "proper_inquiry_made": false,
+            "delegate_reliable_competent": true
+          },
+          "reviewed_inputs": {
+            "delegatedUnder198D": true,
+            "ongoingReasonableConformityBelief": true,
+            "reasonableCompetenceBelief": true,
+            "goodFaith": true,
+            "properInquiryIfIndicated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "6736ed60698cfc7a75985105fd7701cf6396facffa7c5d61d7b0f112cb2e6030"
+}

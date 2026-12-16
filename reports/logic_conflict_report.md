@@ -1,9 +1,19 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 17 December 2026, after the group rollover CGT review
+**Prepared:** 17 December 2026, after the corporate care review
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
+
+## Corporate care and delegation
+
+The [corporate care model](../docs/CORPORATIONS_CARE.md) checks judgment
+protection against care shortfalls and other duties, the rebuttable reliance
+presumption, and the delegation exception. Six additional scenarios pass.
+The [local draft comparisons](corporations_care_bindings.json) record
+differences for care, reliance and delegation under the stated bindings.
+The checks concern modeled conditions and do not establish a statutory
+contradiction.
 
 ## Group rollover break-up
 
@@ -74,7 +84,7 @@ The [draft comparisons](cgt_events_bindings.json) found 1/8, 1/512, 107/512,
 draft reversed the prohibition. These differences concern model proposals
 and do not establish a statutory contradiction.
 
-The [automated interaction checks](rule_conflict_checks.json) enumerate fifty-two
+The [automated interaction checks](rule_conflict_checks.json) enumerate fifty-eight
 configured scenarios. Raw business and label routes overlap their respective
 restrictions, as expected. After the modeled overrides, the selected routes
 are disjoint from the restrictions. The [guide](../docs/CONFLICT_CHECKS.md)

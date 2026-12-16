@@ -1,0 +1,103 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "190",
+  "provision_key": "v3:00e956f07b104c22d17fcaf93b9bf57a3843bc8eab1081fb8ab27c94b0d4f4c6",
+  "provision_sha256": "b2ed41d75d65d52ae37aac6d6e6e9a5cc59f0663a4d2e95fde7a7afe488f6341",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "190": {
+      "start": 0,
+      "end": 772,
+      "sha256": "b2ed41d75d65d52ae37aac6d6e6e9a5cc59f0663a4d2e95fde7a7afe488f6341"
+    },
+    "190(1)": {
+      "start": 43,
+      "end": 237,
+      "sha256": "319f09b25973fd12281ff482e556b8988313e0a9fdc6c00e560f593f4180e5fb"
+    },
+    "190(2)": {
+      "start": 237,
+      "end": 772,
+      "sha256": "1cc8201f388f9cefdd160c6c4301ddab36bf0da442ee5bdb4b4c5f3819b52e9a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_care_delegate_responsibility",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "delegatedUnder198D"
+      ],
+      "formula": {
+        "var": "delegatedUnder198D"
+      },
+      "review_note": "A director is responsible for the delegate\u2019s exercise as if directors had exercised the power, subject to subsection (2).",
+      "passage_ids": [
+        "190(1)"
+      ]
+    },
+    {
+      "id": "corp_care_delegate_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "delegatedUnder198D",
+        "ongoingReasonableConformityBelief",
+        "reasonableCompetenceBelief",
+        "goodFaith",
+        "properInquiryIfIndicated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "delegatedUnder198D"
+          },
+          {
+            "var": "ongoingReasonableConformityBelief"
+          },
+          {
+            "var": "reasonableCompetenceBelief"
+          },
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "properInquiryIfIndicated"
+          }
+        ]
+      },
+      "review_note": "Exception requires reasonable grounds at all times for belief in conformity with Act and constitution duties, and reasonable, good-faith belief in reliability and competence after proper inquiry where indicated.",
+      "passage_ids": [
+        "190(2)"
+      ]
+    },
+    {
+      "id": "corp_care_delegate_responsible_final",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "delegatedUnder198D",
+        "exceptionSatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "delegatedUnder198D"
+          },
+          {
+            "not": {
+              "var": "exceptionSatisfied"
+            }
+          }
+        ]
+      },
+      "review_note": "Responsibility under subsection (1) remains where the subsection (2) exception is not satisfied.",
+      "passage_ids": [
+        "190(2)"
+      ]
+    }
+  ]
+}

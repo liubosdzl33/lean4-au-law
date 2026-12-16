@@ -1,0 +1,216 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporations_care/shortfall.json",
+      "reviewed_rule": "corp_care_shortfall",
+      "variables": [
+        "standard"
+      ],
+      "candidate_bindings": {
+        "reasonable_person_standard": {
+          "var": "standard"
+        },
+        "corporation_circumstances": true,
+        "same_responsibilities": true
+      },
+      "reviewed_bindings": {
+        "directorOrOfficer": true,
+        "reasonablePersonStandardMet": {
+          "var": "standard"
+        }
+      },
+      "assumptions": "A director or officer is in scope. The reasonable-person standard is assessed using the specified corporate circumstances, office and responsibilities. Candidate context flags are assumed true."
+    },
+    {
+      "candidate": "reports/candidates/corporations_care/judgment.json",
+      "reviewed_rule": "corp_care_judgment_protection",
+      "variables": [
+        "faith",
+        "purpose",
+        "interest",
+        "informed",
+        "rational"
+      ],
+      "candidate_bindings": {
+        "good_faith": {
+          "var": "faith"
+        },
+        "proper_purpose": {
+          "var": "purpose"
+        },
+        "no_material_interest": {
+          "not": {
+            "var": "interest"
+          }
+        },
+        "informed": {
+          "var": "informed"
+        },
+        "rational_best_interests": {
+          "var": "rational"
+        }
+      },
+      "reviewed_bindings": {
+        "directorOrOfficer": true,
+        "businessJudgment": true,
+        "goodFaith": {
+          "var": "faith"
+        },
+        "properPurpose": {
+          "var": "purpose"
+        },
+        "materialPersonalInterest": {
+          "var": "interest"
+        },
+        "reasonablyInformed": {
+          "var": "informed"
+        },
+        "rationalBestInterestsBelief": {
+          "var": "rational"
+        }
+      },
+      "assumptions": "Assume a director or officer makes a business judgment. Informed and rational inputs use the statutory qualifications."
+    },
+    {
+      "candidate": "reports/candidates/corporations_care/definition.json",
+      "reviewed_rule": "corp_care_business_judgment",
+      "variables": [
+        "decision",
+        "relevant"
+      ],
+      "candidate_bindings": {
+        "matter_relevant_to_business_operations": {
+          "var": "relevant"
+        },
+        "decision_to_take_or_not_take_action": {
+          "var": "decision"
+        }
+      },
+      "reviewed_bindings": {
+        "decision": {
+          "var": "decision"
+        },
+        "relevantBusinessOperations": {
+          "var": "relevant"
+        }
+      },
+      "assumptions": "Decision denotes a decision to take or not take action."
+    },
+    {
+      "candidate": "reports/candidates/corporations_care/reliance.json",
+      "reviewed_rule": "corp_care_reliance_presumption",
+      "variables": [
+        "employee",
+        "expert",
+        "officer",
+        "committee",
+        "faith",
+        "assessment",
+        "proceedings"
+      ],
+      "candidate_bindings": {
+        "employee_reliable": {
+          "var": "employee"
+        },
+        "professional_competent": {
+          "var": "expert"
+        },
+        "director_authority": {
+          "var": "officer"
+        },
+        "committee_authority": {
+          "var": "committee"
+        },
+        "good_faith": {
+          "var": "faith"
+        },
+        "independent_assessment": {
+          "var": "assessment"
+        },
+        "reasonableness_proceedings": {
+          "var": "proceedings"
+        }
+      },
+      "reviewed_bindings": {
+        "director": true,
+        "relies": true,
+        "qualifyingProvider": {
+          "or": [
+            {
+              "var": "employee"
+            },
+            {
+              "var": "expert"
+            },
+            {
+              "var": "officer"
+            },
+            {
+              "var": "committee"
+            }
+          ]
+        },
+        "goodFaith": {
+          "var": "faith"
+        },
+        "independentAssessment": {
+          "var": "assessment"
+        },
+        "relevantProceedings": {
+          "var": "proceedings"
+        }
+      },
+      "assumptions": "Assume a director relies on information or advice. Provider flags incorporate the statutory competence and authority conditions, including committee non-membership."
+    },
+    {
+      "candidate": "reports/candidates/corporations_care/delegation.json",
+      "reviewed_rule": "corp_care_delegate_exception",
+      "variables": [
+        "grounds",
+        "faith",
+        "reliable",
+        "indicated",
+        "inquiry"
+      ],
+      "candidate_bindings": {
+        "reasonable_grounds_belief": {
+          "var": "grounds"
+        },
+        "good_faith_belief": {
+          "var": "faith"
+        },
+        "proper_inquiry_made": {
+          "var": "inquiry"
+        },
+        "delegate_reliable_competent": {
+          "var": "reliable"
+        }
+      },
+      "reviewed_bindings": {
+        "delegatedUnder198D": true,
+        "ongoingReasonableConformityBelief": {
+          "var": "grounds"
+        },
+        "reasonableCompetenceBelief": {
+          "var": "reliable"
+        },
+        "goodFaith": {
+          "var": "faith"
+        },
+        "properInquiryIfIndicated": {
+          "or": [
+            {
+              "not": {
+                "var": "indicated"
+              }
+            },
+            {
+              "var": "inquiry"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume a section 198D delegation. Grounds includes the ongoing conformity belief. The source requires proper inquiry only when circumstances indicate its need."
+    }
+  ]
+}

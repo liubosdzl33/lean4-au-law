@@ -1,0 +1,79 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "185",
+  "provision_key": "v3:de3d15e4b5a39972e7f5bd8fad2081bd5c2882c508be65cee16181be31a06932",
+  "provision_sha256": "e49ebc2f071137682745549df522c0852dbedd4bb3bcbeeaea5c7a7ba6137487",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "185": {
+      "start": 0,
+      "end": 609,
+      "sha256": "e49ebc2f071137682745549df522c0852dbedd4bb3bcbeeaea5c7a7ba6137487"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_care_additional_duties",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sections180to184Duty",
+        "otherOfficeOrEmploymentDuty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sections180to184Duty"
+          },
+          {
+            "var": "otherOfficeOrEmploymentDuty"
+          }
+        ]
+      },
+      "review_note": "Sections 180\u2013184 operate in addition to other rules of law concerning duties or liabilities arising from corporate office or employment, subject to the section\u2019s express qualification.",
+      "passage_ids": [
+        "185"
+      ]
+    },
+    {
+      "id": "corp_care_civil_proceedings",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherOfficeOrEmploymentDuty"
+      ],
+      "formula": {
+        "var": "otherOfficeOrEmploymentDuty"
+      },
+      "review_note": "Sections 180\u2013184 do not prevent civil proceedings concerning the other duties or liabilities described in section 185.",
+      "passage_ids": [
+        "185"
+      ]
+    },
+    {
+      "id": "corp_care_interaction_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "equivalentCareDuty",
+        "businessJudgmentRule"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "equivalentCareDuty"
+          },
+          {
+            "var": "businessJudgmentRule"
+          }
+        ]
+      },
+      "review_note": "Section 185 excludes subsections 180(2) and (3) to the extent they operate on equivalent common law and equity duties.",
+      "passage_ids": [
+        "185"
+      ]
+    }
+  ]
+}

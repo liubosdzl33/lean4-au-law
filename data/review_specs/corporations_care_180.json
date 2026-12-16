@@ -1,0 +1,166 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "180",
+  "provision_key": "v3:ef98269b6db5a24638c816950d0b6cdc514892ca184e560b8e621415fccac4c2",
+  "provision_sha256": "f24e5c7d82e308d81bb04d092277b52e5a9253bcb5dd49f7a597fa51937998bf",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "180": {
+      "start": 0,
+      "end": 1874,
+      "sha256": "f24e5c7d82e308d81bb04d092277b52e5a9253bcb5dd49f7a597fa51937998bf"
+    },
+    "180(1)": {
+      "start": 93,
+      "end": 585,
+      "sha256": "b610f69d0f06ddefc85c4885c0167763d65ba661cd4b2a701a5749caf63a2876"
+    },
+    "180(2)": {
+      "start": 585,
+      "end": 1711,
+      "sha256": "1f7563ba9f0f41855e7a7758c8ad79d82160b66bfb0c5caac63994cc339877bc"
+    },
+    "180(3)": {
+      "start": 1711,
+      "end": 1874,
+      "sha256": "d47c421c0d0245f7ced035b670d664f1499987d8c524f8e5b0da241331a98aa1"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_care_duty_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorOrOfficer"
+      ],
+      "formula": {
+        "var": "directorOrOfficer"
+      },
+      "review_note": "The civil duty applies to directors and other officers of a corporation.",
+      "passage_ids": [
+        "180(1)"
+      ]
+    },
+    {
+      "id": "corp_care_shortfall",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorOrOfficer",
+        "reasonablePersonStandardMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorOrOfficer"
+          },
+          {
+            "not": {
+              "var": "reasonablePersonStandardMet"
+            }
+          }
+        ]
+      },
+      "review_note": "The standard uses a reasonable person in the corporation\u2019s circumstances with the same office and responsibilities.",
+      "passage_ids": [
+        "180(1)"
+      ]
+    },
+    {
+      "id": "corp_care_business_judgment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "decision",
+        "relevantBusinessOperations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decision"
+          },
+          {
+            "var": "relevantBusinessOperations"
+          }
+        ]
+      },
+      "review_note": "A business judgment is a decision to take or not take action on a matter relevant to the corporation\u2019s business operations.",
+      "passage_ids": [
+        "180(3)"
+      ]
+    },
+    {
+      "id": "corp_care_rational_belief",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "bestInterestsBelief",
+        "noReasonablePersonWouldHold"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bestInterestsBelief"
+          },
+          {
+            "not": {
+              "var": "noReasonablePersonWouldHold"
+            }
+          }
+        ]
+      },
+      "review_note": "A belief that the judgment is in the corporation\u2019s best interests is rational unless no reasonable person in the position would hold it.",
+      "passage_ids": [
+        "180(2)"
+      ]
+    },
+    {
+      "id": "corp_care_judgment_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "directorOrOfficer",
+        "businessJudgment",
+        "goodFaith",
+        "properPurpose",
+        "materialPersonalInterest",
+        "reasonablyInformed",
+        "rationalBestInterestsBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorOrOfficer"
+          },
+          {
+            "var": "businessJudgment"
+          },
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "properPurpose"
+          },
+          {
+            "not": {
+              "var": "materialPersonalInterest"
+            }
+          },
+          {
+            "var": "reasonablyInformed"
+          },
+          {
+            "var": "rationalBestInterestsBelief"
+          }
+        ]
+      },
+      "review_note": "The judgment protection applies to the specified care duty and equivalent common law and equity duties for that judgment. Informed means to the extent reasonably believed appropriate.",
+      "passage_ids": [
+        "180(2)"
+      ]
+    }
+  ]
+}

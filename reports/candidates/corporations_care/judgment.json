@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:48:36.232077+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "180",
+  "provision_key": "v3:ef98269b6db5a24638c816950d0b6cdc514892ca184e560b8e621415fccac4c2",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 180 Care and diligence—civil obligation only",
+  "extractor_version": 5,
+  "provision_sha256": "f24e5c7d82e308d81bb04d092277b52e5a9253bcb5dd49f7a597fa51937998bf",
+  "focus": "2",
+  "focus_span": {
+    "start": 585,
+    "end": 1711,
+    "sha256": "1f7563ba9f0f41855e7a7758c8ad79d82160b66bfb0c5caac63994cc339877bc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What conditions give business judgment protection? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 2146.5,
+    "prompt_sha256": "8ffc0171073282c0104e362d8ca3f177cd1fd9840be45637fe859958d42ab1c7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 524,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 200,
+    "load_duration_ns": 129899399
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2146.5,
+        "prompt_sha256": "8ffc0171073282c0104e362d8ca3f177cd1fd9840be45637fe859958d42ab1c7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 524,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 129899399
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "business_judgment_protection",
+    "meaning": "true means the director or officer meets all conditions for business judgment protection",
+    "inputs": [
+      "good_faith",
+      "proper_purpose",
+      "no_material_interest",
+      "informed",
+      "rational_best_interests"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "good_faith",
+          "value": true
+        },
+        {
+          "input": "proper_purpose",
+          "value": true
+        },
+        {
+          "input": "no_material_interest",
+          "value": true
+        },
+        {
+          "input": "informed",
+          "value": true
+        },
+        {
+          "input": "rational_best_interests",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "belief_rationality_standard",
+      "applicability_to_duties",
+      "exclusion_of_other_provisions"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "good_faith"
+      },
+      {
+        "var": "proper_purpose"
+      },
+      {
+        "var": "no_material_interest"
+      },
+      {
+        "var": "informed"
+      },
+      {
+        "var": "rational_best_interests"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 585,
+    "end": 809,
+    "sha256": "663f4e9c5b73c225e8fbe50a33b0525b65726657d07e309c8b347d1c1d697791"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

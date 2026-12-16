@@ -1,0 +1,178 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "189",
+  "provision_key": "v3:42b8446b24717467f6d23fbb3a843d42590b70bc9daf1d2809fde04606642395",
+  "provision_sha256": "a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "189": {
+      "start": 0,
+      "end": 1298,
+      "sha256": "a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_care_reliance_employee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employee",
+        "reliableCompetentReasonableBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employee"
+          },
+          {
+            "var": "reliableCompetentReasonableBelief"
+          }
+        ]
+      },
+      "review_note": "The employee must be of the corporation and reasonably believed reliable and competent on the matters concerned.",
+      "passage_ids": [
+        "189"
+      ]
+    },
+    {
+      "id": "corp_care_reliance_expert",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "professionalOrExpert",
+        "withinCompetenceReasonableBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "professionalOrExpert"
+          },
+          {
+            "var": "withinCompetenceReasonableBelief"
+          }
+        ]
+      },
+      "review_note": "Professional or expert advice must concern matters reasonably believed within the adviser\u2019s competence.",
+      "passage_ids": [
+        "189"
+      ]
+    },
+    {
+      "id": "corp_care_reliance_officer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "otherDirectorOrOfficer",
+        "withinAuthority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherDirectorOrOfficer"
+          },
+          {
+            "var": "withinAuthority"
+          }
+        ]
+      },
+      "review_note": "The other director or officer must have authority over the matters concerned.",
+      "passage_ids": [
+        "189"
+      ]
+    },
+    {
+      "id": "corp_care_reliance_committee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "committeeOfDirectors",
+        "nonMember",
+        "withinAuthority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "committeeOfDirectors"
+          },
+          {
+            "var": "nonMember"
+          },
+          {
+            "var": "withinAuthority"
+          }
+        ]
+      },
+      "review_note": "The committee must have authority over the matters and the relying director must not serve on it.",
+      "passage_ids": [
+        "189"
+      ]
+    },
+    {
+      "id": "corp_care_reliance_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "director",
+        "relies",
+        "qualifyingProvider",
+        "goodFaith",
+        "independentAssessment",
+        "relevantProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "director"
+          },
+          {
+            "var": "relies"
+          },
+          {
+            "var": "qualifyingProvider"
+          },
+          {
+            "var": "goodFaith"
+          },
+          {
+            "var": "independentAssessment"
+          },
+          {
+            "var": "relevantProceedings"
+          }
+        ]
+      },
+      "review_note": "Reliance is taken reasonable unless the contrary is proved. Independent assessment accounts for knowledge of the corporation and complexity of its structure and operations.",
+      "passage_ids": [
+        "189"
+      ]
+    },
+    {
+      "id": "corp_care_reliance_reasonable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "presumptionApplies",
+        "contraryProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presumptionApplies"
+          },
+          {
+            "not": {
+              "var": "contraryProved"
+            }
+          }
+        ]
+      },
+      "review_note": "The statutory presumption of reasonable reliance is rebuttable. This does not decide all duties.",
+      "passage_ids": [
+        "189"
+      ]
+    }
+  ]
+}

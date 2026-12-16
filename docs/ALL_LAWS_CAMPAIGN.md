@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [corporate care increment](CORPORATIONS_CARE.md) adds 17 rules across sections 180, 185, 189 and 190. The ledger has 2,352 rules and the pinned-source audit matches 604 headings, with 20,997 unmatched.
+
 The [group rollover increment](GROUP_ROLLOVER_CGT.md) adds 11 rules across sections 104-175, 104-180 and 104-182. The ledger has 2,335 rules and the pinned-source audit matches 600 headings, with 21,001 unmatched.
 
 The [rollover increment](ROLLOVER_CGT.md) adds 18 rules across sections 104-185, 104-190, 104-195, 104-197 and 104-198. The ledger has 2,324 rules and the pinned-source audit matches 597 headings, with 21,004 unmatched.

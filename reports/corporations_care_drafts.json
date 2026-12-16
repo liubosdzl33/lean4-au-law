@@ -1,0 +1,32 @@
+{
+  "updated_at_utc": "2026-12-16T14:49:04.994976+00:00",
+  "jobs_sha256": "127d69e6e67cfa2a30c0f76a927bf5a0a90ae964c26eccb7770505c6db9d99ba",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "shortfall",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "240bc7c809bc77a511d956e1af04348d6b92fef071af39d236df44b961ee0263"
+    },
+    {
+      "name": "judgment",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "988d0b53159b7f29b45efaf3ecb34f47f07c99f7788207200a5c8e4bf40da114"
+    },
+    {
+      "name": "definition",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0e75589f602c0f47d14f56b049c9f46090efb54d2d9e523584954fbadc62b0fc"
+    },
+    {
+      "name": "reliance",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7690c8254a06cd3b4f19c425db9fff7c86077a7308bb57b56c3dc7a833ae6a07"
+    },
+    {
+      "name": "delegation",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "59a486fbf0c09cc44d5ed79bd85909d322149aaa1c706818c80a388da30d3403"
+    }
+  ]
+}

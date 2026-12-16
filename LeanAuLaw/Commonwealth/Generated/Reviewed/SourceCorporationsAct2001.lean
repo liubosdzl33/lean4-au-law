@@ -1545,6 +1545,342 @@ theorem corp_s123_strict_liability_depends_on_offence_based_on_3 :
 theorem corp_s123_strict_liability_rejecting_assignment :
     corp_s123_strict_liability false = false := rfl
 
+/- Reviewed on 2026-12-17. The civil duty applies to directors and other officers of a corporation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 180 Care and diligence—civil obligation only / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f24e5c7d82e308d81bb04d092277b52e5a9253bcb5dd49f7a597fa51937998bf. -/
+def corp_care_duty_scope (directorOrOfficer : Bool) : Bool :=
+  directorOrOfficer
+theorem corp_care_duty_scope_satisfying_assignment :
+    corp_care_duty_scope true = true := rfl
+theorem corp_care_duty_scope_depends_on_directorOrOfficer :
+    (corp_care_duty_scope false = false) ∧
+      corp_care_duty_scope true = true := by constructor <;> rfl
+theorem corp_care_duty_scope_rejecting_assignment :
+    corp_care_duty_scope false = false := rfl
+
+/- Reviewed on 2026-12-17. The standard uses a reasonable person in the corporation’s circumstances with the same office and responsibilities.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 180 Care and diligence—civil obligation only / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f24e5c7d82e308d81bb04d092277b52e5a9253bcb5dd49f7a597fa51937998bf. -/
+def corp_care_shortfall (directorOrOfficer reasonablePersonStandardMet : Bool) : Bool :=
+  (directorOrOfficer && (!reasonablePersonStandardMet))
+theorem corp_care_shortfall_satisfying_assignment :
+    corp_care_shortfall true false = true := rfl
+theorem corp_care_shortfall_depends_on_directorOrOfficer :
+    (corp_care_shortfall false false = false) ∧
+      corp_care_shortfall true false = true := by constructor <;> rfl
+theorem corp_care_shortfall_depends_on_reasonablePersonStandardMet :
+    (corp_care_shortfall true false = true) ∧
+      corp_care_shortfall true true = false := by constructor <;> rfl
+theorem corp_care_shortfall_rejecting_assignment :
+    corp_care_shortfall false false = false := rfl
+
+/- Reviewed on 2026-12-17. A business judgment is a decision to take or not take action on a matter relevant to the corporation’s business operations.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 180 Care and diligence—civil obligation only / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f24e5c7d82e308d81bb04d092277b52e5a9253bcb5dd49f7a597fa51937998bf. -/
+def corp_care_business_judgment (decision relevantBusinessOperations : Bool) : Bool :=
+  (decision && relevantBusinessOperations)
+theorem corp_care_business_judgment_satisfying_assignment :
+    corp_care_business_judgment true true = true := rfl
+theorem corp_care_business_judgment_depends_on_decision :
+    (corp_care_business_judgment false true = false) ∧
+      corp_care_business_judgment true true = true := by constructor <;> rfl
+theorem corp_care_business_judgment_depends_on_relevantBusinessOperations :
+    (corp_care_business_judgment true false = false) ∧
+      corp_care_business_judgment true true = true := by constructor <;> rfl
+theorem corp_care_business_judgment_rejecting_assignment :
+    corp_care_business_judgment false false = false := rfl
+
+/- Reviewed on 2026-12-17. A belief that the judgment is in the corporation’s best interests is rational unless no reasonable person in the position would hold it.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 180 Care and diligence—civil obligation only / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f24e5c7d82e308d81bb04d092277b52e5a9253bcb5dd49f7a597fa51937998bf. -/
+def corp_care_rational_belief (bestInterestsBelief noReasonablePersonWouldHold : Bool) : Bool :=
+  (bestInterestsBelief && (!noReasonablePersonWouldHold))
+theorem corp_care_rational_belief_satisfying_assignment :
+    corp_care_rational_belief true false = true := rfl
+theorem corp_care_rational_belief_depends_on_bestInterestsBelief :
+    (corp_care_rational_belief false false = false) ∧
+      corp_care_rational_belief true false = true := by constructor <;> rfl
+theorem corp_care_rational_belief_depends_on_noReasonablePersonWouldHold :
+    (corp_care_rational_belief true false = true) ∧
+      corp_care_rational_belief true true = false := by constructor <;> rfl
+theorem corp_care_rational_belief_rejecting_assignment :
+    corp_care_rational_belief false false = false := rfl
+
+/- Reviewed on 2026-12-17. The judgment protection applies to the specified care duty and equivalent common law and equity duties for that judgment. Informed means to the extent reasonably believed appropriate.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 180 Care and diligence—civil obligation only / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: f24e5c7d82e308d81bb04d092277b52e5a9253bcb5dd49f7a597fa51937998bf. -/
+def corp_care_judgment_protection (directorOrOfficer businessJudgment goodFaith properPurpose materialPersonalInterest reasonablyInformed rationalBestInterestsBelief : Bool) : Bool :=
+  (directorOrOfficer && businessJudgment && goodFaith && properPurpose && (!materialPersonalInterest) && reasonablyInformed && rationalBestInterestsBelief)
+theorem corp_care_judgment_protection_satisfying_assignment :
+    corp_care_judgment_protection true true true true false true true = true := rfl
+theorem corp_care_judgment_protection_depends_on_directorOrOfficer :
+    (corp_care_judgment_protection false true true true false true true = false) ∧
+      corp_care_judgment_protection true true true true false true true = true := by constructor <;> rfl
+theorem corp_care_judgment_protection_depends_on_businessJudgment :
+    (corp_care_judgment_protection true false true true false true true = false) ∧
+      corp_care_judgment_protection true true true true false true true = true := by constructor <;> rfl
+theorem corp_care_judgment_protection_depends_on_goodFaith :
+    (corp_care_judgment_protection true true false true false true true = false) ∧
+      corp_care_judgment_protection true true true true false true true = true := by constructor <;> rfl
+theorem corp_care_judgment_protection_depends_on_properPurpose :
+    (corp_care_judgment_protection true true true false false true true = false) ∧
+      corp_care_judgment_protection true true true true false true true = true := by constructor <;> rfl
+theorem corp_care_judgment_protection_depends_on_materialPersonalInterest :
+    (corp_care_judgment_protection true true true true false true true = true) ∧
+      corp_care_judgment_protection true true true true true true true = false := by constructor <;> rfl
+theorem corp_care_judgment_protection_depends_on_reasonablyInformed :
+    (corp_care_judgment_protection true true true true false false true = false) ∧
+      corp_care_judgment_protection true true true true false true true = true := by constructor <;> rfl
+theorem corp_care_judgment_protection_depends_on_rationalBestInterestsBelief :
+    (corp_care_judgment_protection true true true true false true false = false) ∧
+      corp_care_judgment_protection true true true true false true true = true := by constructor <;> rfl
+theorem corp_care_judgment_protection_rejecting_assignment :
+    corp_care_judgment_protection false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Sections 180–184 operate in addition to other rules of law concerning duties or liabilities arising from corporate office or employment, subject to the section’s express qualification.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 185 Interaction of sections 180 to 184 with other laws etc..
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e49ebc2f071137682745549df522c0852dbedd4bb3bcbeeaea5c7a7ba6137487. -/
+def corp_care_additional_duties (sections180to184Duty otherOfficeOrEmploymentDuty : Bool) : Bool :=
+  (sections180to184Duty && otherOfficeOrEmploymentDuty)
+theorem corp_care_additional_duties_satisfying_assignment :
+    corp_care_additional_duties true true = true := rfl
+theorem corp_care_additional_duties_depends_on_sections180to184Duty :
+    (corp_care_additional_duties false true = false) ∧
+      corp_care_additional_duties true true = true := by constructor <;> rfl
+theorem corp_care_additional_duties_depends_on_otherOfficeOrEmploymentDuty :
+    (corp_care_additional_duties true false = false) ∧
+      corp_care_additional_duties true true = true := by constructor <;> rfl
+theorem corp_care_additional_duties_rejecting_assignment :
+    corp_care_additional_duties false false = false := rfl
+
+/- Reviewed on 2026-12-17. Sections 180–184 do not prevent civil proceedings concerning the other duties or liabilities described in section 185.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 185 Interaction of sections 180 to 184 with other laws etc..
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e49ebc2f071137682745549df522c0852dbedd4bb3bcbeeaea5c7a7ba6137487. -/
+def corp_care_civil_proceedings (otherOfficeOrEmploymentDuty : Bool) : Bool :=
+  otherOfficeOrEmploymentDuty
+theorem corp_care_civil_proceedings_satisfying_assignment :
+    corp_care_civil_proceedings true = true := rfl
+theorem corp_care_civil_proceedings_depends_on_otherOfficeOrEmploymentDuty :
+    (corp_care_civil_proceedings false = false) ∧
+      corp_care_civil_proceedings true = true := by constructor <;> rfl
+theorem corp_care_civil_proceedings_rejecting_assignment :
+    corp_care_civil_proceedings false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 185 excludes subsections 180(2) and (3) to the extent they operate on equivalent common law and equity duties.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 185 Interaction of sections 180 to 184 with other laws etc..
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: e49ebc2f071137682745549df522c0852dbedd4bb3bcbeeaea5c7a7ba6137487. -/
+def corp_care_interaction_exclusion (equivalentCareDuty businessJudgmentRule : Bool) : Bool :=
+  (equivalentCareDuty && businessJudgmentRule)
+theorem corp_care_interaction_exclusion_satisfying_assignment :
+    corp_care_interaction_exclusion true true = true := rfl
+theorem corp_care_interaction_exclusion_depends_on_equivalentCareDuty :
+    (corp_care_interaction_exclusion false true = false) ∧
+      corp_care_interaction_exclusion true true = true := by constructor <;> rfl
+theorem corp_care_interaction_exclusion_depends_on_businessJudgmentRule :
+    (corp_care_interaction_exclusion true false = false) ∧
+      corp_care_interaction_exclusion true true = true := by constructor <;> rfl
+theorem corp_care_interaction_exclusion_rejecting_assignment :
+    corp_care_interaction_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. The employee must be of the corporation and reasonably believed reliable and competent on the matters concerned.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 189 Reliance on information or advice provided by others.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a. -/
+def corp_care_reliance_employee (employee reliableCompetentReasonableBelief : Bool) : Bool :=
+  (employee && reliableCompetentReasonableBelief)
+theorem corp_care_reliance_employee_satisfying_assignment :
+    corp_care_reliance_employee true true = true := rfl
+theorem corp_care_reliance_employee_depends_on_employee :
+    (corp_care_reliance_employee false true = false) ∧
+      corp_care_reliance_employee true true = true := by constructor <;> rfl
+theorem corp_care_reliance_employee_depends_on_reliableCompetentReasonableBelief :
+    (corp_care_reliance_employee true false = false) ∧
+      corp_care_reliance_employee true true = true := by constructor <;> rfl
+theorem corp_care_reliance_employee_rejecting_assignment :
+    corp_care_reliance_employee false false = false := rfl
+
+/- Reviewed on 2026-12-17. Professional or expert advice must concern matters reasonably believed within the adviser’s competence.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 189 Reliance on information or advice provided by others.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a. -/
+def corp_care_reliance_expert (professionalOrExpert withinCompetenceReasonableBelief : Bool) : Bool :=
+  (professionalOrExpert && withinCompetenceReasonableBelief)
+theorem corp_care_reliance_expert_satisfying_assignment :
+    corp_care_reliance_expert true true = true := rfl
+theorem corp_care_reliance_expert_depends_on_professionalOrExpert :
+    (corp_care_reliance_expert false true = false) ∧
+      corp_care_reliance_expert true true = true := by constructor <;> rfl
+theorem corp_care_reliance_expert_depends_on_withinCompetenceReasonableBelief :
+    (corp_care_reliance_expert true false = false) ∧
+      corp_care_reliance_expert true true = true := by constructor <;> rfl
+theorem corp_care_reliance_expert_rejecting_assignment :
+    corp_care_reliance_expert false false = false := rfl
+
+/- Reviewed on 2026-12-17. The other director or officer must have authority over the matters concerned.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 189 Reliance on information or advice provided by others.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a. -/
+def corp_care_reliance_officer (otherDirectorOrOfficer withinAuthority : Bool) : Bool :=
+  (otherDirectorOrOfficer && withinAuthority)
+theorem corp_care_reliance_officer_satisfying_assignment :
+    corp_care_reliance_officer true true = true := rfl
+theorem corp_care_reliance_officer_depends_on_otherDirectorOrOfficer :
+    (corp_care_reliance_officer false true = false) ∧
+      corp_care_reliance_officer true true = true := by constructor <;> rfl
+theorem corp_care_reliance_officer_depends_on_withinAuthority :
+    (corp_care_reliance_officer true false = false) ∧
+      corp_care_reliance_officer true true = true := by constructor <;> rfl
+theorem corp_care_reliance_officer_rejecting_assignment :
+    corp_care_reliance_officer false false = false := rfl
+
+/- Reviewed on 2026-12-17. The committee must have authority over the matters and the relying director must not serve on it.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 189 Reliance on information or advice provided by others.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a. -/
+def corp_care_reliance_committee (committeeOfDirectors nonMember withinAuthority : Bool) : Bool :=
+  (committeeOfDirectors && nonMember && withinAuthority)
+theorem corp_care_reliance_committee_satisfying_assignment :
+    corp_care_reliance_committee true true true = true := rfl
+theorem corp_care_reliance_committee_depends_on_committeeOfDirectors :
+    (corp_care_reliance_committee false true true = false) ∧
+      corp_care_reliance_committee true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_committee_depends_on_nonMember :
+    (corp_care_reliance_committee true false true = false) ∧
+      corp_care_reliance_committee true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_committee_depends_on_withinAuthority :
+    (corp_care_reliance_committee true true false = false) ∧
+      corp_care_reliance_committee true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_committee_rejecting_assignment :
+    corp_care_reliance_committee false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Reliance is taken reasonable unless the contrary is proved. Independent assessment accounts for knowledge of the corporation and complexity of its structure and operations.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 189 Reliance on information or advice provided by others.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a. -/
+def corp_care_reliance_presumption (director relies qualifyingProvider goodFaith independentAssessment relevantProceedings : Bool) : Bool :=
+  (director && relies && qualifyingProvider && goodFaith && independentAssessment && relevantProceedings)
+theorem corp_care_reliance_presumption_satisfying_assignment :
+    corp_care_reliance_presumption true true true true true true = true := rfl
+theorem corp_care_reliance_presumption_depends_on_director :
+    (corp_care_reliance_presumption false true true true true true = false) ∧
+      corp_care_reliance_presumption true true true true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_presumption_depends_on_relies :
+    (corp_care_reliance_presumption true false true true true true = false) ∧
+      corp_care_reliance_presumption true true true true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_presumption_depends_on_qualifyingProvider :
+    (corp_care_reliance_presumption true true false true true true = false) ∧
+      corp_care_reliance_presumption true true true true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_presumption_depends_on_goodFaith :
+    (corp_care_reliance_presumption true true true false true true = false) ∧
+      corp_care_reliance_presumption true true true true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_presumption_depends_on_independentAssessment :
+    (corp_care_reliance_presumption true true true true false true = false) ∧
+      corp_care_reliance_presumption true true true true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_presumption_depends_on_relevantProceedings :
+    (corp_care_reliance_presumption true true true true true false = false) ∧
+      corp_care_reliance_presumption true true true true true true = true := by constructor <;> rfl
+theorem corp_care_reliance_presumption_rejecting_assignment :
+    corp_care_reliance_presumption false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The statutory presumption of reasonable reliance is rebuttable. This does not decide all duties.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 189 Reliance on information or advice provided by others.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a. -/
+def corp_care_reliance_reasonable (presumptionApplies contraryProved : Bool) : Bool :=
+  (presumptionApplies && (!contraryProved))
+theorem corp_care_reliance_reasonable_satisfying_assignment :
+    corp_care_reliance_reasonable true false = true := rfl
+theorem corp_care_reliance_reasonable_depends_on_presumptionApplies :
+    (corp_care_reliance_reasonable false false = false) ∧
+      corp_care_reliance_reasonable true false = true := by constructor <;> rfl
+theorem corp_care_reliance_reasonable_depends_on_contraryProved :
+    (corp_care_reliance_reasonable true false = true) ∧
+      corp_care_reliance_reasonable true true = false := by constructor <;> rfl
+theorem corp_care_reliance_reasonable_rejecting_assignment :
+    corp_care_reliance_reasonable false false = false := rfl
+
+/- Reviewed on 2026-12-17. A director is responsible for the delegate’s exercise as if directors had exercised the power, subject to subsection (2).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 190 Responsibility for actions of delegate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b2ed41d75d65d52ae37aac6d6e6e9a5cc59f0663a4d2e95fde7a7afe488f6341. -/
+def corp_care_delegate_responsibility (delegatedUnder198D : Bool) : Bool :=
+  delegatedUnder198D
+theorem corp_care_delegate_responsibility_satisfying_assignment :
+    corp_care_delegate_responsibility true = true := rfl
+theorem corp_care_delegate_responsibility_depends_on_delegatedUnder198D :
+    (corp_care_delegate_responsibility false = false) ∧
+      corp_care_delegate_responsibility true = true := by constructor <;> rfl
+theorem corp_care_delegate_responsibility_rejecting_assignment :
+    corp_care_delegate_responsibility false = false := rfl
+
+/- Reviewed on 2026-12-17. Exception requires reasonable grounds at all times for belief in conformity with Act and constitution duties, and reasonable, good-faith belief in reliability and competence after proper inquiry where indicated.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 190 Responsibility for actions of delegate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b2ed41d75d65d52ae37aac6d6e6e9a5cc59f0663a4d2e95fde7a7afe488f6341. -/
+def corp_care_delegate_exception (delegatedUnder198D ongoingReasonableConformityBelief reasonableCompetenceBelief goodFaith properInquiryIfIndicated : Bool) : Bool :=
+  (delegatedUnder198D && ongoingReasonableConformityBelief && reasonableCompetenceBelief && goodFaith && properInquiryIfIndicated)
+theorem corp_care_delegate_exception_satisfying_assignment :
+    corp_care_delegate_exception true true true true true = true := rfl
+theorem corp_care_delegate_exception_depends_on_delegatedUnder198D :
+    (corp_care_delegate_exception false true true true true = false) ∧
+      corp_care_delegate_exception true true true true true = true := by constructor <;> rfl
+theorem corp_care_delegate_exception_depends_on_ongoingReasonableConformityBelief :
+    (corp_care_delegate_exception true false true true true = false) ∧
+      corp_care_delegate_exception true true true true true = true := by constructor <;> rfl
+theorem corp_care_delegate_exception_depends_on_reasonableCompetenceBelief :
+    (corp_care_delegate_exception true true false true true = false) ∧
+      corp_care_delegate_exception true true true true true = true := by constructor <;> rfl
+theorem corp_care_delegate_exception_depends_on_goodFaith :
+    (corp_care_delegate_exception true true true false true = false) ∧
+      corp_care_delegate_exception true true true true true = true := by constructor <;> rfl
+theorem corp_care_delegate_exception_depends_on_properInquiryIfIndicated :
+    (corp_care_delegate_exception true true true true false = false) ∧
+      corp_care_delegate_exception true true true true true = true := by constructor <;> rfl
+theorem corp_care_delegate_exception_rejecting_assignment :
+    corp_care_delegate_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Responsibility under subsection (1) remains where the subsection (2) exception is not satisfied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 190 Responsibility for actions of delegate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b2ed41d75d65d52ae37aac6d6e6e9a5cc59f0663a4d2e95fde7a7afe488f6341. -/
+def corp_care_delegate_responsible_final (delegatedUnder198D exceptionSatisfied : Bool) : Bool :=
+  (delegatedUnder198D && (!exceptionSatisfied))
+theorem corp_care_delegate_responsible_final_satisfying_assignment :
+    corp_care_delegate_responsible_final true false = true := rfl
+theorem corp_care_delegate_responsible_final_depends_on_delegatedUnder198D :
+    (corp_care_delegate_responsible_final false false = false) ∧
+      corp_care_delegate_responsible_final true false = true := by constructor <;> rfl
+theorem corp_care_delegate_responsible_final_depends_on_exceptionSatisfied :
+    (corp_care_delegate_responsible_final true false = true) ∧
+      corp_care_delegate_responsible_final true true = false := by constructor <;> rfl
+theorem corp_care_delegate_responsible_final_rejecting_assignment :
+    corp_care_delegate_responsible_final false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -2516,5 +2852,209 @@ theorem corp_s123_strict_liability_input_assignments_are_distinct : (booleanAssi
 theorem corp_s123_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_s123_strict_liability_truth_table_true_count : booleanTrueCount corp_s123_strict_liability_truth_table = 1 := by decide
 theorem corp_s123_strict_liability_truth_table_false_count : booleanFalseCount corp_s123_strict_liability_truth_table = 1 := by decide
+
+def corp_care_duty_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [directorOrOfficer] =>
+        corp_care_duty_scope directorOrOfficer
+    | _ => false)
+theorem corp_care_duty_scope_truth_table_row_count : corp_care_duty_scope_truth_table.length = 2 := by simp [corp_care_duty_scope_truth_table, booleanAssignments_length]
+theorem corp_care_duty_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_care_duty_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_care_duty_scope_truth_table_true_count : booleanTrueCount corp_care_duty_scope_truth_table = 1 := by decide
+theorem corp_care_duty_scope_truth_table_false_count : booleanFalseCount corp_care_duty_scope_truth_table = 1 := by decide
+
+def corp_care_shortfall_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directorOrOfficer, reasonablePersonStandardMet] =>
+        corp_care_shortfall directorOrOfficer reasonablePersonStandardMet
+    | _ => false)
+theorem corp_care_shortfall_truth_table_row_count : corp_care_shortfall_truth_table.length = 4 := by simp [corp_care_shortfall_truth_table, booleanAssignments_length]
+theorem corp_care_shortfall_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_shortfall_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_shortfall_truth_table_true_count : booleanTrueCount corp_care_shortfall_truth_table = 1 := by decide
+theorem corp_care_shortfall_truth_table_false_count : booleanFalseCount corp_care_shortfall_truth_table = 3 := by decide
+
+def corp_care_business_judgment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [decision, relevantBusinessOperations] =>
+        corp_care_business_judgment decision relevantBusinessOperations
+    | _ => false)
+theorem corp_care_business_judgment_truth_table_row_count : corp_care_business_judgment_truth_table.length = 4 := by simp [corp_care_business_judgment_truth_table, booleanAssignments_length]
+theorem corp_care_business_judgment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_business_judgment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_business_judgment_truth_table_true_count : booleanTrueCount corp_care_business_judgment_truth_table = 1 := by decide
+theorem corp_care_business_judgment_truth_table_false_count : booleanFalseCount corp_care_business_judgment_truth_table = 3 := by decide
+
+def corp_care_rational_belief_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bestInterestsBelief, noReasonablePersonWouldHold] =>
+        corp_care_rational_belief bestInterestsBelief noReasonablePersonWouldHold
+    | _ => false)
+theorem corp_care_rational_belief_truth_table_row_count : corp_care_rational_belief_truth_table.length = 4 := by simp [corp_care_rational_belief_truth_table, booleanAssignments_length]
+theorem corp_care_rational_belief_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_rational_belief_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_rational_belief_truth_table_true_count : booleanTrueCount corp_care_rational_belief_truth_table = 1 := by decide
+theorem corp_care_rational_belief_truth_table_false_count : booleanFalseCount corp_care_rational_belief_truth_table = 3 := by decide
+
+def corp_care_judgment_protection_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [directorOrOfficer, businessJudgment, goodFaith, properPurpose, materialPersonalInterest, reasonablyInformed, rationalBestInterestsBelief] =>
+        corp_care_judgment_protection directorOrOfficer businessJudgment goodFaith properPurpose materialPersonalInterest reasonablyInformed rationalBestInterestsBelief
+    | _ => false)
+theorem corp_care_judgment_protection_truth_table_row_count : corp_care_judgment_protection_truth_table.length = 128 := by simp [corp_care_judgment_protection_truth_table, booleanAssignments_length]
+theorem corp_care_judgment_protection_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_care_judgment_protection_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_care_judgment_protection_truth_table_true_count : booleanTrueCount corp_care_judgment_protection_truth_table = 1 := by decide
+theorem corp_care_judgment_protection_truth_table_false_count : booleanFalseCount corp_care_judgment_protection_truth_table = 127 := by decide
+
+def corp_care_additional_duties_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sections180to184Duty, otherOfficeOrEmploymentDuty] =>
+        corp_care_additional_duties sections180to184Duty otherOfficeOrEmploymentDuty
+    | _ => false)
+theorem corp_care_additional_duties_truth_table_row_count : corp_care_additional_duties_truth_table.length = 4 := by simp [corp_care_additional_duties_truth_table, booleanAssignments_length]
+theorem corp_care_additional_duties_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_additional_duties_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_additional_duties_truth_table_true_count : booleanTrueCount corp_care_additional_duties_truth_table = 1 := by decide
+theorem corp_care_additional_duties_truth_table_false_count : booleanFalseCount corp_care_additional_duties_truth_table = 3 := by decide
+
+def corp_care_civil_proceedings_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherOfficeOrEmploymentDuty] =>
+        corp_care_civil_proceedings otherOfficeOrEmploymentDuty
+    | _ => false)
+theorem corp_care_civil_proceedings_truth_table_row_count : corp_care_civil_proceedings_truth_table.length = 2 := by simp [corp_care_civil_proceedings_truth_table, booleanAssignments_length]
+theorem corp_care_civil_proceedings_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_care_civil_proceedings_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_care_civil_proceedings_truth_table_true_count : booleanTrueCount corp_care_civil_proceedings_truth_table = 1 := by decide
+theorem corp_care_civil_proceedings_truth_table_false_count : booleanFalseCount corp_care_civil_proceedings_truth_table = 1 := by decide
+
+def corp_care_interaction_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [equivalentCareDuty, businessJudgmentRule] =>
+        corp_care_interaction_exclusion equivalentCareDuty businessJudgmentRule
+    | _ => false)
+theorem corp_care_interaction_exclusion_truth_table_row_count : corp_care_interaction_exclusion_truth_table.length = 4 := by simp [corp_care_interaction_exclusion_truth_table, booleanAssignments_length]
+theorem corp_care_interaction_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_interaction_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_interaction_exclusion_truth_table_true_count : booleanTrueCount corp_care_interaction_exclusion_truth_table = 1 := by decide
+theorem corp_care_interaction_exclusion_truth_table_false_count : booleanFalseCount corp_care_interaction_exclusion_truth_table = 3 := by decide
+
+def corp_care_reliance_employee_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employee, reliableCompetentReasonableBelief] =>
+        corp_care_reliance_employee employee reliableCompetentReasonableBelief
+    | _ => false)
+theorem corp_care_reliance_employee_truth_table_row_count : corp_care_reliance_employee_truth_table.length = 4 := by simp [corp_care_reliance_employee_truth_table, booleanAssignments_length]
+theorem corp_care_reliance_employee_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_reliance_employee_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_reliance_employee_truth_table_true_count : booleanTrueCount corp_care_reliance_employee_truth_table = 1 := by decide
+theorem corp_care_reliance_employee_truth_table_false_count : booleanFalseCount corp_care_reliance_employee_truth_table = 3 := by decide
+
+def corp_care_reliance_expert_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [professionalOrExpert, withinCompetenceReasonableBelief] =>
+        corp_care_reliance_expert professionalOrExpert withinCompetenceReasonableBelief
+    | _ => false)
+theorem corp_care_reliance_expert_truth_table_row_count : corp_care_reliance_expert_truth_table.length = 4 := by simp [corp_care_reliance_expert_truth_table, booleanAssignments_length]
+theorem corp_care_reliance_expert_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_reliance_expert_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_reliance_expert_truth_table_true_count : booleanTrueCount corp_care_reliance_expert_truth_table = 1 := by decide
+theorem corp_care_reliance_expert_truth_table_false_count : booleanFalseCount corp_care_reliance_expert_truth_table = 3 := by decide
+
+def corp_care_reliance_officer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherDirectorOrOfficer, withinAuthority] =>
+        corp_care_reliance_officer otherDirectorOrOfficer withinAuthority
+    | _ => false)
+theorem corp_care_reliance_officer_truth_table_row_count : corp_care_reliance_officer_truth_table.length = 4 := by simp [corp_care_reliance_officer_truth_table, booleanAssignments_length]
+theorem corp_care_reliance_officer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_reliance_officer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_reliance_officer_truth_table_true_count : booleanTrueCount corp_care_reliance_officer_truth_table = 1 := by decide
+theorem corp_care_reliance_officer_truth_table_false_count : booleanFalseCount corp_care_reliance_officer_truth_table = 3 := by decide
+
+def corp_care_reliance_committee_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [committeeOfDirectors, nonMember, withinAuthority] =>
+        corp_care_reliance_committee committeeOfDirectors nonMember withinAuthority
+    | _ => false)
+theorem corp_care_reliance_committee_truth_table_row_count : corp_care_reliance_committee_truth_table.length = 8 := by simp [corp_care_reliance_committee_truth_table, booleanAssignments_length]
+theorem corp_care_reliance_committee_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_care_reliance_committee_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_care_reliance_committee_truth_table_true_count : booleanTrueCount corp_care_reliance_committee_truth_table = 1 := by decide
+theorem corp_care_reliance_committee_truth_table_false_count : booleanFalseCount corp_care_reliance_committee_truth_table = 7 := by decide
+
+def corp_care_reliance_presumption_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [director, relies, qualifyingProvider, goodFaith, independentAssessment, relevantProceedings] =>
+        corp_care_reliance_presumption director relies qualifyingProvider goodFaith independentAssessment relevantProceedings
+    | _ => false)
+theorem corp_care_reliance_presumption_truth_table_row_count : corp_care_reliance_presumption_truth_table.length = 64 := by simp [corp_care_reliance_presumption_truth_table, booleanAssignments_length]
+theorem corp_care_reliance_presumption_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_care_reliance_presumption_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_care_reliance_presumption_truth_table_true_count : booleanTrueCount corp_care_reliance_presumption_truth_table = 1 := by decide
+theorem corp_care_reliance_presumption_truth_table_false_count : booleanFalseCount corp_care_reliance_presumption_truth_table = 63 := by decide
+
+def corp_care_reliance_reasonable_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [presumptionApplies, contraryProved] =>
+        corp_care_reliance_reasonable presumptionApplies contraryProved
+    | _ => false)
+theorem corp_care_reliance_reasonable_truth_table_row_count : corp_care_reliance_reasonable_truth_table.length = 4 := by simp [corp_care_reliance_reasonable_truth_table, booleanAssignments_length]
+theorem corp_care_reliance_reasonable_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_reliance_reasonable_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_reliance_reasonable_truth_table_true_count : booleanTrueCount corp_care_reliance_reasonable_truth_table = 1 := by decide
+theorem corp_care_reliance_reasonable_truth_table_false_count : booleanFalseCount corp_care_reliance_reasonable_truth_table = 3 := by decide
+
+def corp_care_delegate_responsibility_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [delegatedUnder198D] =>
+        corp_care_delegate_responsibility delegatedUnder198D
+    | _ => false)
+theorem corp_care_delegate_responsibility_truth_table_row_count : corp_care_delegate_responsibility_truth_table.length = 2 := by simp [corp_care_delegate_responsibility_truth_table, booleanAssignments_length]
+theorem corp_care_delegate_responsibility_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_care_delegate_responsibility_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_care_delegate_responsibility_truth_table_true_count : booleanTrueCount corp_care_delegate_responsibility_truth_table = 1 := by decide
+theorem corp_care_delegate_responsibility_truth_table_false_count : booleanFalseCount corp_care_delegate_responsibility_truth_table = 1 := by decide
+
+def corp_care_delegate_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [delegatedUnder198D, ongoingReasonableConformityBelief, reasonableCompetenceBelief, goodFaith, properInquiryIfIndicated] =>
+        corp_care_delegate_exception delegatedUnder198D ongoingReasonableConformityBelief reasonableCompetenceBelief goodFaith properInquiryIfIndicated
+    | _ => false)
+theorem corp_care_delegate_exception_truth_table_row_count : corp_care_delegate_exception_truth_table.length = 32 := by simp [corp_care_delegate_exception_truth_table, booleanAssignments_length]
+theorem corp_care_delegate_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_care_delegate_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_care_delegate_exception_truth_table_true_count : booleanTrueCount corp_care_delegate_exception_truth_table = 1 := by decide
+theorem corp_care_delegate_exception_truth_table_false_count : booleanFalseCount corp_care_delegate_exception_truth_table = 31 := by decide
+
+def corp_care_delegate_responsible_final_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [delegatedUnder198D, exceptionSatisfied] =>
+        corp_care_delegate_responsible_final delegatedUnder198D exceptionSatisfied
+    | _ => false)
+theorem corp_care_delegate_responsible_final_truth_table_row_count : corp_care_delegate_responsible_final_truth_table.length = 4 := by simp [corp_care_delegate_responsible_final_truth_table, booleanAssignments_length]
+theorem corp_care_delegate_responsible_final_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_care_delegate_responsible_final_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_care_delegate_responsible_final_truth_table_true_count : booleanTrueCount corp_care_delegate_responsible_final_truth_table = 1 := by decide
+theorem corp_care_delegate_responsible_final_truth_table_false_count : booleanFalseCount corp_care_delegate_responsible_final_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

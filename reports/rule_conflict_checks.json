@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a0fc4efe92f88bbc2d74dc1fe74af89d90ec850105d4010ed69b8f9d2aadbf31",
+  "scenarios_sha256": "b8574391d19e29f8d940d19bc1284aefce5e7e37391162d736e604708b71263b",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -1870,6 +1870,172 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "104-175",
           "sha256": "de1e8608692f6da6afbc1cfe39cb470804dbb4cabc08b0e0e486dc0cd057f9e6"
+        }
+      ]
+    },
+    {
+      "id": "care-shortfall-and-protection",
+      "interpretation": "A preliminary care shortfall can coexist with judgment protection. Section 180(2) deems the specified duty met for that judgment.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 64,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "directorOrOfficer": true,
+          "reasonablePersonStandardMet": false,
+          "businessJudgment": true,
+          "goodFaith": true,
+          "properPurpose": true,
+          "materialPersonalInterest": false,
+          "reasonablyInformed": true,
+          "rationalBestInterestsBelief": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_care_judgment_protection",
+          "source_key": "corporations-act-2001",
+          "provision": "180",
+          "sha256": "a33bdaec732fe67ef37976063ef3ca71490fa5bfe738ea3b18c8a73fcefd6e93"
+        },
+        {
+          "id": "corp_care_shortfall",
+          "source_key": "corporations-act-2001",
+          "provision": "180",
+          "sha256": "e927d01b55df6c0a0bfdaa18e6f46c3c72200fcf59201f205586aab0020a7b88"
+        }
+      ]
+    },
+    {
+      "id": "care-protection-no-material-interest",
+      "interpretation": "A material personal interest prevents the section 180(2) protection.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_care_judgment_protection",
+          "source_key": "corporations-act-2001",
+          "provision": "180",
+          "sha256": "a33bdaec732fe67ef37976063ef3ca71490fa5bfe738ea3b18c8a73fcefd6e93"
+        }
+      ]
+    },
+    {
+      "id": "care-protection-no-irrational-belief",
+      "interpretation": "The protection requires rational belief. A belief no reasonable person would hold fails that condition.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_care_judgment_protection",
+          "source_key": "corporations-act-2001",
+          "provision": "180",
+          "sha256": "a33bdaec732fe67ef37976063ef3ca71490fa5bfe738ea3b18c8a73fcefd6e93"
+        },
+        {
+          "id": "corp_care_rational_belief",
+          "source_key": "corporations-act-2001",
+          "provision": "180",
+          "sha256": "3e92e5b65c2ebc61b02fedffad84b5f051b9d81dbe14d258fdac46a7b63b8ceb"
+        }
+      ]
+    },
+    {
+      "id": "care-protection-and-other-duty",
+      "interpretation": "The judgment protection does not preclude proceedings for other duties described in section 185.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 2,
+      "barred": 128,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "directorOrOfficer": true,
+          "businessJudgment": true,
+          "goodFaith": true,
+          "properPurpose": true,
+          "materialPersonalInterest": false,
+          "reasonablyInformed": true,
+          "rationalBestInterestsBelief": true,
+          "otherOfficeOrEmploymentDuty": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_care_civil_proceedings",
+          "source_key": "corporations-act-2001",
+          "provision": "185",
+          "sha256": "c83a0e4f1a5766f71bf251770171a97ece5517984e9880d1f0afb37dc1455e16"
+        },
+        {
+          "id": "corp_care_judgment_protection",
+          "source_key": "corporations-act-2001",
+          "provision": "180",
+          "sha256": "a33bdaec732fe67ef37976063ef3ca71490fa5bfe738ea3b18c8a73fcefd6e93"
+        }
+      ]
+    },
+    {
+      "id": "reliance-presumption-rebuttal",
+      "interpretation": "Contrary proof defeats the unrebutted presumption of reasonable reliance.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_care_reliance_presumption",
+          "source_key": "corporations-act-2001",
+          "provision": "189",
+          "sha256": "7939ec5c6f353b22715ccb0f3b39b7773f3d8498b45e1668877c5b246c8cb436"
+        },
+        {
+          "id": "corp_care_reliance_reasonable",
+          "source_key": "corporations-act-2001",
+          "provision": "189",
+          "sha256": "c68eb204043dd81f8fd50f409b69fff3daea20e90a5e48176772089c5be14fe7"
+        }
+      ]
+    },
+    {
+      "id": "delegation-exception-responsibility",
+      "interpretation": "The section 190(2) exception removes responsibility under section 190(1).",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 15,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_care_delegate_exception",
+          "source_key": "corporations-act-2001",
+          "provision": "190",
+          "sha256": "0875f70ae5ac40addf6fb617985cd9d17d3d2ab7fcea4e9128587047310eec63"
+        },
+        {
+          "id": "corp_care_delegate_responsible_final",
+          "source_key": "corporations-act-2001",
+          "provision": "190",
+          "sha256": "a6b52e1fdb86999913fb97975c7410da67c1eb2858b4832104f9df5ea19b2570"
         }
       ]
     }

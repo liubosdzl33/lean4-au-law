@@ -1,0 +1,146 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-16T14:48:54.463650+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "189",
+  "provision_key": "v3:42b8446b24717467f6d23fbb3a843d42590b70bc9daf1d2809fde04606642395",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 1 — General duties / section 189 Reliance on information or advice provided by others",
+  "extractor_version": 5,
+  "provision_sha256": "a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1298,
+    "sha256": "a9c36de7367bb1be46b1f5b20d1c64af7f83418549470299fb249ab2325da96a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is reliance presumed reasonable? Use short lowercase identifiers.",
+  "usage": {
+    "elapsed_ms": 3505.09,
+    "prompt_sha256": "fcd8558a33d010ee200659eca20f4d390c4358f422d0cb317b0a1d7ad3c5e11e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 580,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 271,
+    "load_duration_ns": 137307195
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3505.09,
+        "prompt_sha256": "fcd8558a33d010ee200659eca20f4d390c4358f422d0cb317b0a1d7ad3c5e11e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 580,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 271,
+        "load_duration_ns": 137307195
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "reliance_presumed_reasonable",
+    "meaning": "director's reliance on information or advice is considered reasonable",
+    "inputs": [
+      "employee_reliable",
+      "professional_competent",
+      "director_authority",
+      "committee_authority",
+      "good_faith",
+      "independent_assessment",
+      "reasonableness_proceedings"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "employee_reliable",
+          "value": true
+        },
+        {
+          "input": "professional_competent",
+          "value": true
+        },
+        {
+          "input": "director_authority",
+          "value": true
+        },
+        {
+          "input": "committee_authority",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "good_faith",
+          "value": true
+        },
+        {
+          "input": "independent_assessment",
+          "value": true
+        },
+        {
+          "input": "reasonableness_proceedings",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L12",
+    "limitations": [
+      "does not model the burden of proof",
+      "does not model the definition of 'good faith'",
+      "does not model the definition of 'independent assessment'",
+      "does not model the definition of 'professional competence'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "employee_reliable"
+          },
+          {
+            "var": "professional_competent"
+          },
+          {
+            "var": "director_authority"
+          },
+          {
+            "var": "committee_authority"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "good_faith"
+          },
+          {
+            "var": "independent_assessment"
+          },
+          {
+            "var": "reasonableness_proceedings"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1189,
+    "end": 1298,
+    "sha256": "2478b9c75882c01ab211e3860d13698ab444b8015c641807b917062209f91357"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 23,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

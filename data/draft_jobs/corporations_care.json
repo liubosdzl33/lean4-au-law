@@ -1,0 +1,39 @@
+{
+  "jobs": [
+    {
+      "name": "shortfall",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:ef98269b6db5a24638c816950d0b6cdc514892ca184e560b8e621415fccac4c2",
+      "focus": "1",
+      "task": "When does a director or officer fall short of the care standard? Use short lowercase identifiers."
+    },
+    {
+      "name": "judgment",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:ef98269b6db5a24638c816950d0b6cdc514892ca184e560b8e621415fccac4c2",
+      "focus": "2",
+      "task": "What conditions give business judgment protection? Use short lowercase identifiers."
+    },
+    {
+      "name": "definition",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:ef98269b6db5a24638c816950d0b6cdc514892ca184e560b8e621415fccac4c2",
+      "focus": "3",
+      "task": "What is a business judgment? Use short lowercase identifiers."
+    },
+    {
+      "name": "reliance",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:42b8446b24717467f6d23fbb3a843d42590b70bc9daf1d2809fde04606642395",
+      "focus": "",
+      "task": "When is reliance presumed reasonable? Use short lowercase identifiers."
+    },
+    {
+      "name": "delegation",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:00e956f07b104c22d17fcaf93b9bf57a3843bc8eab1081fb8ab27c94b0d4f4c6",
+      "focus": "2",
+      "task": "When is a director not responsible for a delegate? Use short lowercase identifiers."
+    }
+  ]
+}

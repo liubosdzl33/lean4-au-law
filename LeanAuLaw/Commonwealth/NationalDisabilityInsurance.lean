@@ -1606,6 +1606,42 @@ theorem section_73f_registration_conditions_and_request_rules :
       ndis_act_s73f_minimum_request_period_days = 14 := by
   decide
 
+/-- Section 73G permits discretionary conditions at registration or later.
+Its open-ended subject list includes audit and registered-service matters;
+conditions imposed at registration appear in the section 73E certificate. -/
+theorem section_73g_discretionary_conditions_and_certificate_link :
+    ndis_act_s73g_subsection_1_discretionary_condition_imposition
+      true true = true ∧
+      ndis_act_s73g_subsection_1_discretionary_condition_imposition
+        true false = false ∧
+      ndis_act_s73g_subsection_2_condition_imposition_timing
+        true true false = true ∧
+      ndis_act_s73g_subsection_2_condition_imposition_timing
+        true false true = true ∧
+      ndis_act_s73g_subsection_2_condition_imposition_timing
+        true true true = false ∧
+      ndis_act_s73g_subsection_2_condition_imposition_timing
+        true false false = false ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list
+        true true false false false = true ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list
+        true false true false false = true ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list
+        true false false true false = true ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list
+        true false false false true = true ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list
+        true false false false false = false ∧
+      ndis_act_s73g_subsection_3c_condition_within_registered_service_scope
+        true true = true ∧
+      ndis_act_s73g_subsection_3c_condition_within_registered_service_scope
+        true false = false ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents
+        true true true true true true true = true ∧
+      ndis_act_s73e_subsection_5_certificate_required_contents
+        true true true true false true true = false := by
+  decide
+
 /-- Exhaustive truth table for the two encoded screens over all eleven Boolean inputs. -/
 def encodedScreensTruthTable : List Bool :=
   (LeanAuLaw.Commonwealth.Generated.ReviewedRules.booleanAssignments 11).map (fun inputs =>

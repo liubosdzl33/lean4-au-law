@@ -1,8 +1,8 @@
 # Completion estimate and long-run operation
 
-**Snapshot:** 16 December 2026 at 13:54 AEDT; local source-verification, build, and axiom-audit
-checks after selected NDIS Act section 73F. The ledger covers 1,024
-Commonwealth rule records across 292 title-section pairs, including Criminal Code sections
+**Snapshot:** 16 December 2026 at 14:02 AEDT; local source-verification, build, and axiom-audit
+checks after selected NDIS Act section 73G. The ledger covers 1,028
+Commonwealth rule records across 293 title-section pairs, including Criminal Code sections
 71.2-71.23, 72.2-72.19, and 72.22-72.45. Other provisions remain unmodeled.
 This estimate separates local proposal throughput from the much larger work of
 inventorying, reviewing, and formally representing Australian legislation.
@@ -10,6 +10,22 @@ The scenarios below are conditional workload arithmetic, not a promised finish
 date.
 
 ## Latest local section run
+
+Section 73G added four predicates over 48 assignments for discretionary
+condition imposition, timing at registration or later, the non-exhaustive
+condition topics, and paragraph (3)(c)'s registered-service scope. Its complete
+768-character current-source provision was hash-verified against C2026C00517.
+We reused the complete saved Qwen3 8B proposal (469 prompt and 175 generated
+tokens in 2.494 seconds; 0.127 seconds of reported model-load time), with no
+new model inference for this increment. Source review added the omitted
+support/service conditions and composed them with section 73E's certificate
+contents rule. The 38-job Lean build passed; the axiom audit checked 11,069
+public theorem declarations without `sorry`, `native_decide`, or unapproved
+project axiom dependencies. The inventory contains 962 predicates over
+100,070 assignments: 961 Lean tables check 67,302 rows, with 32,768 rows for
+Migration Act section 46 enumerated in Python. Selected witnesses found no
+contradiction in the encoded cases. Luna usage was not measured. See
+[`NDIS_ACT_73G.md`](NDIS_ACT_73G.md).
 
 Section 73F added five predicates over 664 assignments and a 14-day constant
 for the registration condition set, eight ongoing compliance categories, the

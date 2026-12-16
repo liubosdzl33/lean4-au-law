@@ -4,7 +4,7 @@ This plan turns the broad “every published law” goal into an auditable
 campaign. It does not claim that the current finite proposal services already
 cover Australia.
 
-## Live status: 16 December 2026; runtime sampled at 13:49 and Lean validation at 13:54 AEDT
+## Live status: 16 December 2026; runtime and Lean validation sampled at 14:02 AEDT
 
 The enabled user-systemd proposal worker is running Qwen3 8B on the RTX 3080
 and keeps the model resident between pinned source jobs. Its current inbox has
@@ -18,6 +18,25 @@ keeping Qwen3 8B resident. Its startup hook warms the model and fixed prompt
 prefix after a reboot; unique provision text still has to be evaluated. It
 scans every 60 seconds and restarts after an
 operational failure; it is not currently formalizing the national corpus.
+
+At 14:02 AEDT, section 73G added four predicates over 48 assignments for the
+discretionary imposition power, at-registration or later timing, the
+non-exhaustive condition topics, and paragraph (3)(c)'s registered-service
+scope. The complete 768-character source matches current compilation
+C2026C00517. We reused the complete saved Qwen3 8B proposal: 469 prompt and 175
+generated tokens in 2.494 seconds, including 0.127 seconds of reported model-
+load time; no new model call was needed. Source review added the omitted
+registered-support and service condition. Generation rebuilt 1,028 records
+across 293 title-section pairs. The 38-job Lean build passed, and the axiom
+audit checked 11,069 public theorem declarations without `sorry`,
+`native_decide`, or unapproved project axioms. The inventory contains 962
+predicates over 100,070 assignments: 961 Lean tables cover 67,302 rows; the
+32,768-row Migration Act section 46 table remains Python-enumerated. A
+selected witness checked the open matter list, both imposition times, the
+registered-service scope, and the section 73E certificate cross-reference.
+No Luna usage was measured. Qwen3 8B remained resident at 100% GPU placement;
+the RTX 3080 sample showed 0% utilization and 7,508 MiB of 10,240 MiB in use.
+See [`NDIS_ACT_73G.md`](NDIS_ACT_73G.md).
 
 In the 13:54 AEDT validation increment, section 73F added five predicates
 over 664 Boolean assignments and the 14-day minimum-period constant. The

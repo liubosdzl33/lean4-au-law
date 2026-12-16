@@ -23448,6 +23448,90 @@ theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_p
 def ndis_act_s73f_minimum_request_period_days : Nat := 14
 theorem ndis_act_s73f_minimum_request_period_days_equals_14 : ndis_act_s73f_minimum_request_period_days = 14 := rfl
 
+/- Reviewed on 2026-12-16. Models s 73G(1)'s discretionary power: if the Commissioner imposes a condition, the person's registration is subject to it. The section authorizes but does not require the Commissioner to impose a condition.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73G Conditions specified in certificate of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: af8c685c9c7722768892db6ef00c5502f20f30f1216ba7ed78053a2d1ff3cb77. -/
+def ndis_act_s73g_subsection_1_discretionary_condition_imposition (commissioner_imposes_s73g_condition registration_is_subject_to_that_s73g_condition : Bool) : Bool :=
+  ((!commissioner_imposes_s73g_condition) || registration_is_subject_to_that_s73g_condition)
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_satisfying_assignment :
+    ndis_act_s73g_subsection_1_discretionary_condition_imposition false false = true := rfl
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_depends_on_commissioner_imposes_s73g_condition :
+    (ndis_act_s73g_subsection_1_discretionary_condition_imposition false false = true) ∧
+      ndis_act_s73g_subsection_1_discretionary_condition_imposition true false = false := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_depends_on_registration_is_subject_to_that_s73g_condition :
+    (ndis_act_s73g_subsection_1_discretionary_condition_imposition true false = false) ∧
+      ndis_act_s73g_subsection_1_discretionary_condition_imposition true true = true := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_rejecting_assignment :
+    ndis_act_s73g_subsection_1_discretionary_condition_imposition true false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73G(2) for one condition-imposition event: a condition is imposed at registration or later. The two timing categories are mutually exclusive for that event. The note cross-refers to s 73L for variation or revocation; those powers are not expanded here.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73G Conditions specified in certificate of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: af8c685c9c7722768892db6ef00c5502f20f30f1216ba7ed78053a2d1ff3cb77. -/
+def ndis_act_s73g_subsection_2_condition_imposition_timing (a_s73g_condition_is_imposed condition_is_imposed_at_time_of_registration condition_is_imposed_at_a_later_time : Bool) : Bool :=
+  ((!a_s73g_condition_is_imposed) || ((condition_is_imposed_at_time_of_registration || condition_is_imposed_at_a_later_time) && (!(condition_is_imposed_at_time_of_registration && condition_is_imposed_at_a_later_time))))
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_satisfying_assignment :
+    ndis_act_s73g_subsection_2_condition_imposition_timing false false false = true := rfl
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_depends_on_a_s73g_condition_is_imposed :
+    (ndis_act_s73g_subsection_2_condition_imposition_timing false false false = true) ∧
+      ndis_act_s73g_subsection_2_condition_imposition_timing true false false = false := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_depends_on_condition_is_imposed_at_time_of_registration :
+    (ndis_act_s73g_subsection_2_condition_imposition_timing true false false = false) ∧
+      ndis_act_s73g_subsection_2_condition_imposition_timing true true false = true := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_depends_on_condition_is_imposed_at_a_later_time :
+    (ndis_act_s73g_subsection_2_condition_imposition_timing true false false = false) ∧
+      ndis_act_s73g_subsection_2_condition_imposition_timing true false true = true := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_rejecting_assignment :
+    ndis_act_s73g_subsection_2_condition_imposition_timing true false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models s 73G(3)'s non-exhaustive condition topics: quality-audit types, quality-audit timing, requirements about supports or services the provider is registered to provide, and other matters. The explicit other-matter input preserves the words “not limited to”; the list is not treated as closed.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73G Conditions specified in certificate of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: af8c685c9c7722768892db6ef00c5502f20f30f1216ba7ed78053a2d1ff3cb77. -/
+def ndis_act_s73g_subsection_3_open_condition_matter_list (a_s73g_condition_is_imposed condition_relates_to_quality_audit_types condition_relates_to_quality_audit_timing condition_relates_to_registered_support_or_service_requirements condition_relates_to_another_matter : Bool) : Bool :=
+  ((!a_s73g_condition_is_imposed) || (condition_relates_to_quality_audit_types || condition_relates_to_quality_audit_timing || condition_relates_to_registered_support_or_service_requirements || condition_relates_to_another_matter))
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_satisfying_assignment :
+    ndis_act_s73g_subsection_3_open_condition_matter_list false false false false false = true := rfl
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_depends_on_a_s73g_condition_is_imposed :
+    (ndis_act_s73g_subsection_3_open_condition_matter_list false false false false false = true) ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list true false false false false = false := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_depends_on_condition_relates_to_quality_audit_types :
+    (ndis_act_s73g_subsection_3_open_condition_matter_list true false false false false = false) ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list true true false false false = true := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_depends_on_condition_relates_to_quality_audit_timing :
+    (ndis_act_s73g_subsection_3_open_condition_matter_list true false false false false = false) ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list true false true false false = true := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_depends_on_condition_relates_to_registered_support_or_service_requirements :
+    (ndis_act_s73g_subsection_3_open_condition_matter_list true false false false false = false) ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list true false false true false = true := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_depends_on_condition_relates_to_another_matter :
+    (ndis_act_s73g_subsection_3_open_condition_matter_list true false false false false = false) ∧
+      ndis_act_s73g_subsection_3_open_condition_matter_list true false false false true = true := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_rejecting_assignment :
+    ndis_act_s73g_subsection_3_open_condition_matter_list true false false false false = false := rfl
+
+/- Reviewed on 2026-12-16. Models the scope phrase in s 73G(3)(c): a condition in this category must relate to a support or service the provider is registered to provide. The condition may address circumstances in which that registered support or service can or cannot be provided; particular circumstances and service classifications remain external inputs.
+   Source: National Disability Insurance Scheme Act 2013, C2026C00517, Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73G Conditions specified in certificate of registration.
+   Source URL: https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def
+   Extracted provision SHA-256: af8c685c9c7722768892db6ef00c5502f20f30f1216ba7ed78053a2d1ff3cb77. -/
+def ndis_act_s73g_subsection_3c_condition_within_registered_service_scope (condition_is_a_s73g_3c_support_or_service_requirement provider_is_registered_to_provide_the_referenced_support_or_service : Bool) : Bool :=
+  ((!condition_is_a_s73g_3c_support_or_service_requirement) || provider_is_registered_to_provide_the_referenced_support_or_service)
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_satisfying_assignment :
+    ndis_act_s73g_subsection_3c_condition_within_registered_service_scope false false = true := rfl
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_depends_on_condition_is_a_s73g_3c_support_or_service_requirement :
+    (ndis_act_s73g_subsection_3c_condition_within_registered_service_scope false false = true) ∧
+      ndis_act_s73g_subsection_3c_condition_within_registered_service_scope true false = false := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_depends_on_provider_is_registered_to_provide_the_referenced_support_or_service :
+    (ndis_act_s73g_subsection_3c_condition_within_registered_service_scope true false = false) ∧
+      ndis_act_s73g_subsection_3c_condition_within_registered_service_scope true true = true := by constructor <;> rfl
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_rejecting_assignment :
+    ndis_act_s73g_subsection_3c_condition_within_registered_service_scope true false = false := rfl
+
 def governor_general_section_4aa_1_scope_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -34939,6 +35023,54 @@ theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_p
 theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table_true_count : booleanTrueCount ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table = 11 := by decide
 theorem ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table_false_count : booleanFalseCount ndis_act_s73f_subsection_4_independent_request_power_and_preserved_act_powers_truth_table = 5 := by decide
+
+def ndis_act_s73g_subsection_1_discretionary_condition_imposition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commissioner_imposes_s73g_condition, registration_is_subject_to_that_s73g_condition] =>
+        ndis_act_s73g_subsection_1_discretionary_condition_imposition commissioner_imposes_s73g_condition registration_is_subject_to_that_s73g_condition
+    | _ => false)
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_truth_table_row_count : ndis_act_s73g_subsection_1_discretionary_condition_imposition_truth_table.length = 4 := by simp [ndis_act_s73g_subsection_1_discretionary_condition_imposition_truth_table, booleanAssignments_length]
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_truth_table_true_count : booleanTrueCount ndis_act_s73g_subsection_1_discretionary_condition_imposition_truth_table = 3 := by decide
+theorem ndis_act_s73g_subsection_1_discretionary_condition_imposition_truth_table_false_count : booleanFalseCount ndis_act_s73g_subsection_1_discretionary_condition_imposition_truth_table = 1 := by decide
+
+def ndis_act_s73g_subsection_2_condition_imposition_timing_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [a_s73g_condition_is_imposed, condition_is_imposed_at_time_of_registration, condition_is_imposed_at_a_later_time] =>
+        ndis_act_s73g_subsection_2_condition_imposition_timing a_s73g_condition_is_imposed condition_is_imposed_at_time_of_registration condition_is_imposed_at_a_later_time
+    | _ => false)
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_truth_table_row_count : ndis_act_s73g_subsection_2_condition_imposition_timing_truth_table.length = 8 := by simp [ndis_act_s73g_subsection_2_condition_imposition_timing_truth_table, booleanAssignments_length]
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_truth_table_true_count : booleanTrueCount ndis_act_s73g_subsection_2_condition_imposition_timing_truth_table = 6 := by decide
+theorem ndis_act_s73g_subsection_2_condition_imposition_timing_truth_table_false_count : booleanFalseCount ndis_act_s73g_subsection_2_condition_imposition_timing_truth_table = 2 := by decide
+
+def ndis_act_s73g_subsection_3_open_condition_matter_list_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [a_s73g_condition_is_imposed, condition_relates_to_quality_audit_types, condition_relates_to_quality_audit_timing, condition_relates_to_registered_support_or_service_requirements, condition_relates_to_another_matter] =>
+        ndis_act_s73g_subsection_3_open_condition_matter_list a_s73g_condition_is_imposed condition_relates_to_quality_audit_types condition_relates_to_quality_audit_timing condition_relates_to_registered_support_or_service_requirements condition_relates_to_another_matter
+    | _ => false)
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_truth_table_row_count : ndis_act_s73g_subsection_3_open_condition_matter_list_truth_table.length = 32 := by simp [ndis_act_s73g_subsection_3_open_condition_matter_list_truth_table, booleanAssignments_length]
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_truth_table_true_count : booleanTrueCount ndis_act_s73g_subsection_3_open_condition_matter_list_truth_table = 31 := by decide
+theorem ndis_act_s73g_subsection_3_open_condition_matter_list_truth_table_false_count : booleanFalseCount ndis_act_s73g_subsection_3_open_condition_matter_list_truth_table = 1 := by decide
+
+def ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [condition_is_a_s73g_3c_support_or_service_requirement, provider_is_registered_to_provide_the_referenced_support_or_service] =>
+        ndis_act_s73g_subsection_3c_condition_within_registered_service_scope condition_is_a_s73g_3c_support_or_service_requirement provider_is_registered_to_provide_the_referenced_support_or_service
+    | _ => false)
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table_row_count : ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table.length = 4 := by simp [ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table, booleanAssignments_length]
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table_true_count : booleanTrueCount ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table = 3 := by decide
+theorem ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table_false_count : booleanFalseCount ndis_act_s73g_subsection_3c_condition_within_registered_service_scope_truth_table = 1 := by decide
 
 theorem governor_general_salary_section_3_and_governor_general_allowance_appropriation_section_5_same_fund :
     governor_general_salary_section_3.fund = governor_general_allowance_appropriation_section_5 := rfl

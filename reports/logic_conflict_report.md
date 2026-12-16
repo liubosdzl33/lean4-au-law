@@ -1,22 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 16 December 2026 at 13:54 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73F
+**Prepared:** 16 December 2026 at 14:02 AEDT; current snapshot after selected NDIS Act sections 60, 62–64, 66–67H, and 73B–73G
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
 ## Finding
 
-The current Lean build proves the listed properties of 1,024 source-reviewed
-Commonwealth rule records across 292 title-section pairs, the South Australian
+The current Lean build proves the listed properties of 1,028 source-reviewed
+Commonwealth rule records across 293 title-section pairs, the South Australian
 sections 15, 15A, 15C, 15D, and 15E pilot, and selected Western Australian
 Interpretation Act 1984 section 41 rules and Criminal Code sections 23, 23A,
 and 23B. The Commonwealth rules are selected provisions, not whole statutes.
-Of 958 predicates, Lean's kernel checks 957 exhaustive truth tables over
-67,254 rows. The 15-input Migration Act section 46 table is enumerated in
+Of 962 predicates, Lean's kernel checks 961 exhaustive truth tables over
+67,302 rows. The 15-input Migration Act section 46 table is enumerated in
 Python because reflecting all 32,768 rows into Lean exceeded practical
 recursion and memory limits; its precedence examples remain Lean-checked.
-Together the tables cover 100,022 assignments. Each predicate has at least one
+Together the tables cover 100,070 assignments. Each predicate has at least one
 true and one false assignment; none is unsatisfiable or a tautology.
 The section 31-32 increment contributes seven formulas over 3,184
 assignments for plan principles and plan-preparation duties. The selected
@@ -238,6 +238,20 @@ at least 14 days and shorter than 14 days. It found no contradiction in those
 assignments; it does not evaluate
 the content of external Rules or establish consistency across Australian law.
 See [`NDIS_ACT_73F.md`](../docs/NDIS_ACT_73F.md).
+
+Section 73G adds four predicates over 48 assignments for the Commissioner's
+discretionary condition power, imposition at registration or later, the open
+list of condition topics, and paragraph (3)(c)'s registered-support/service
+scope. The complete saved Qwen3 8B proposal was reused (469 prompt and 175
+generated tokens in 2.494 seconds); it omitted the registered-service
+conditions. The hash-checked generator rebuilt 1,028 records across 293
+title-section pairs. The 38-job build passed, and the axiom audit checked
+11,069 public declarations. A Lean witness composes an at-registration
+condition with section 73E's required certificate contents and checks the
+additional service-scope cases. These examples found no contradiction in the
+modeled cases. They do not cover later variation or revocation under section
+73L, external service classifications, or Australian-law consistency as a
+whole. See [`NDIS_ACT_73G.md`](../docs/NDIS_ACT_73G.md).
 
 The latest increments add eight Criminal Code section 71.23 formulas for UN
 operation and enforcement-action definitions, UN and associated personnel

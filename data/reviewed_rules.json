@@ -50548,6 +50548,158 @@
       "value": 14,
       "unit": "days",
       "review_note": "Records s 73F(2)(i)'s minimum request period of 14 days, subject to the shorter-period authority and conditions in subsection (3)."
+    },
+    {
+      "id": "ndis_act_s73g_subsection_1_discretionary_condition_imposition",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73G",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73G Conditions specified in certificate of registration",
+      "provision_key": "v3:9c76e854cc70a044ab859b94ed6a7723048cb676f42c8fe4da0bf952064f199d",
+      "extractor_version": 5,
+      "excerpt_sha256": "af8c685c9c7722768892db6ef00c5502f20f30f1216ba7ed78053a2d1ff3cb77",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "commissioner_imposes_s73g_condition",
+        "registration_is_subject_to_that_s73g_condition"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "commissioner_imposes_s73g_condition"
+            }
+          },
+          {
+            "var": "registration_is_subject_to_that_s73g_condition"
+          }
+        ]
+      },
+      "review_note": "Models s 73G(1)'s discretionary power: if the Commissioner imposes a condition, the person's registration is subject to it. The section authorizes but does not require the Commissioner to impose a condition."
+    },
+    {
+      "id": "ndis_act_s73g_subsection_2_condition_imposition_timing",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73G",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73G Conditions specified in certificate of registration",
+      "provision_key": "v3:9c76e854cc70a044ab859b94ed6a7723048cb676f42c8fe4da0bf952064f199d",
+      "extractor_version": 5,
+      "excerpt_sha256": "af8c685c9c7722768892db6ef00c5502f20f30f1216ba7ed78053a2d1ff3cb77",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "a_s73g_condition_is_imposed",
+        "condition_is_imposed_at_time_of_registration",
+        "condition_is_imposed_at_a_later_time"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "a_s73g_condition_is_imposed"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "condition_is_imposed_at_time_of_registration"
+                  },
+                  {
+                    "var": "condition_is_imposed_at_a_later_time"
+                  }
+                ]
+              },
+              {
+                "not": {
+                  "and": [
+                    {
+                      "var": "condition_is_imposed_at_time_of_registration"
+                    },
+                    {
+                      "var": "condition_is_imposed_at_a_later_time"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73G(2) for one condition-imposition event: a condition is imposed at registration or later. The two timing categories are mutually exclusive for that event. The note cross-refers to s 73L for variation or revocation; those powers are not expanded here."
+    },
+    {
+      "id": "ndis_act_s73g_subsection_3_open_condition_matter_list",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73G",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73G Conditions specified in certificate of registration",
+      "provision_key": "v3:9c76e854cc70a044ab859b94ed6a7723048cb676f42c8fe4da0bf952064f199d",
+      "extractor_version": 5,
+      "excerpt_sha256": "af8c685c9c7722768892db6ef00c5502f20f30f1216ba7ed78053a2d1ff3cb77",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "a_s73g_condition_is_imposed",
+        "condition_relates_to_quality_audit_types",
+        "condition_relates_to_quality_audit_timing",
+        "condition_relates_to_registered_support_or_service_requirements",
+        "condition_relates_to_another_matter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "a_s73g_condition_is_imposed"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "condition_relates_to_quality_audit_types"
+              },
+              {
+                "var": "condition_relates_to_quality_audit_timing"
+              },
+              {
+                "var": "condition_relates_to_registered_support_or_service_requirements"
+              },
+              {
+                "var": "condition_relates_to_another_matter"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Models s 73G(3)'s non-exhaustive condition topics: quality-audit types, quality-audit timing, requirements about supports or services the provider is registered to provide, and other matters. The explicit other-matter input preserves the words “not limited to”; the list is not treated as closed."
+    },
+    {
+      "id": "ndis_act_s73g_subsection_3c_condition_within_registered_service_scope",
+      "kind": "reviewed_boolean_formula",
+      "source_key": "national-disability-insurance-scheme-act-2013",
+      "provision": "73G",
+      "locator": "Chapter 4 — Administration / Part 3A — NDIS providers / Division 2 — Registered NDIS providers / section 73G Conditions specified in certificate of registration",
+      "provision_key": "v3:9c76e854cc70a044ab859b94ed6a7723048cb676f42c8fe4da0bf952064f199d",
+      "extractor_version": 5,
+      "excerpt_sha256": "af8c685c9c7722768892db6ef00c5502f20f30f1216ba7ed78053a2d1ff3cb77",
+      "reviewed_on": "2026-12-16",
+      "boolean_inputs": [
+        "condition_is_a_s73g_3c_support_or_service_requirement",
+        "provider_is_registered_to_provide_the_referenced_support_or_service"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "condition_is_a_s73g_3c_support_or_service_requirement"
+            }
+          },
+          {
+            "var": "provider_is_registered_to_provide_the_referenced_support_or_service"
+          }
+        ]
+      },
+      "review_note": "Models the scope phrase in s 73G(3)(c): a condition in this category must relate to a support or service the provider is registered to provide. The condition may address circumstances in which that registered support or service can or cannot be provided; particular circumstances and service classifications remain external inputs."
     }
   ]
 }

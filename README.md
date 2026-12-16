@@ -145,6 +145,8 @@ inspect local drafts and check page continuations. The
 source-linked increment and its interaction check.
 The [conflict validation report](docs/CONFLICT_VALIDATION.md) explains the
 configured checks and their limits.
+The [regulated-worker increment](docs/FAIR_WORK_REGULATED_WORKERS.md) shows
+how local drafts were compared with linked Fair Work Act definitions.
 Useful contributions include a source-linked rule, a counterexample to a
 model, parser fixtures and clearer documentation. Include the official
 compilation and explain the interpretation or uncertainty. Run the checks

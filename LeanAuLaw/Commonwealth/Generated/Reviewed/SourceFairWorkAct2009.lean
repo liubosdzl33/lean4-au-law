@@ -8027,6 +8027,267 @@ theorem fair_replacement_notice_exclusion_depends_on_flexibleUnpaidParentalLeave
 theorem fair_replacement_notice_exclusion_rejecting_assignment :
     fair_replacement_notice_exclusion false = false := rfl
 
+/- Reviewed on 2026-12-17. Section 15F includes either a digital labour platform operator under 15M or a road transport business under 15R.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15F Meaning of regulated business.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c5e328754de8de19417aefc62eb67c5267135fbcc1c2789eddbfcce1662829e0. -/
+def fair_work_15f_regulated_business (digital_labour_platform_operator road_transport_business : Bool) : Bool :=
+  (digital_labour_platform_operator || road_transport_business)
+theorem fair_work_15f_regulated_business_satisfying_assignment :
+    fair_work_15f_regulated_business false true = true := rfl
+theorem fair_work_15f_regulated_business_depends_on_digital_labour_platform_operator :
+    (fair_work_15f_regulated_business false false = false) ∧
+      fair_work_15f_regulated_business true false = true := by constructor <;> rfl
+theorem fair_work_15f_regulated_business_depends_on_road_transport_business :
+    (fair_work_15f_regulated_business false false = false) ∧
+      fair_work_15f_regulated_business false true = true := by constructor <;> rfl
+theorem fair_work_15f_regulated_business_rejecting_assignment :
+    fair_work_15f_regulated_business false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 15G includes either an employee-like worker under 15P or a regulated road transport contractor under 15Q.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15G Meaning of regulated worker.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: d87221670c87bc0026ff9c526e3822ed99ef80ccd3360f4881019e34264956df. -/
+def fair_work_15g_regulated_worker (employee_like_worker regulated_road_transport_contractor : Bool) : Bool :=
+  (employee_like_worker || regulated_road_transport_contractor)
+theorem fair_work_15g_regulated_worker_satisfying_assignment :
+    fair_work_15g_regulated_worker false true = true := rfl
+theorem fair_work_15g_regulated_worker_depends_on_employee_like_worker :
+    (fair_work_15g_regulated_worker false false = false) ∧
+      fair_work_15g_regulated_worker true false = true := by constructor <;> rfl
+theorem fair_work_15g_regulated_worker_depends_on_regulated_road_transport_contractor :
+    (fair_work_15g_regulated_worker false false = false) ∧
+      fair_work_15g_regulated_worker false true = true := by constructor <;> rfl
+theorem fair_work_15g_regulated_worker_rejecting_assignment :
+    fair_work_15g_regulated_worker false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) excludes employee status in relation to the particular digital platform work when the employee-like worker minimum standards order applies.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15KA Specific provision about the effect of certain provisions in determining whether a person is an employee or an employer / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7b93b732d16762212263d4fefa491bc0d8d32bdac44bee3e333400e96332f208. -/
+def fair_work_15ka_employee_like_exclusion (employee_like_worker order_applies_to_particular_digital_work : Bool) : Bool :=
+  (employee_like_worker && order_applies_to_particular_digital_work)
+theorem fair_work_15ka_employee_like_exclusion_satisfying_assignment :
+    fair_work_15ka_employee_like_exclusion true true = true := rfl
+theorem fair_work_15ka_employee_like_exclusion_depends_on_employee_like_worker :
+    (fair_work_15ka_employee_like_exclusion false true = false) ∧
+      fair_work_15ka_employee_like_exclusion true true = true := by constructor <;> rfl
+theorem fair_work_15ka_employee_like_exclusion_depends_on_order_applies_to_particular_digital_work :
+    (fair_work_15ka_employee_like_exclusion true false = false) ∧
+      fair_work_15ka_employee_like_exclusion true true = true := by constructor <;> rfl
+theorem fair_work_15ka_employee_like_exclusion_rejecting_assignment :
+    fair_work_15ka_employee_like_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) excludes employee status in relation to the particular road transport work when the road transport minimum standards order applies.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15KA Specific provision about the effect of certain provisions in determining whether a person is an employee or an employer / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7b93b732d16762212263d4fefa491bc0d8d32bdac44bee3e333400e96332f208. -/
+def fair_work_15ka_road_contractor_exclusion (regulated_road_transport_contractor order_applies_to_particular_road_work : Bool) : Bool :=
+  (regulated_road_transport_contractor && order_applies_to_particular_road_work)
+theorem fair_work_15ka_road_contractor_exclusion_satisfying_assignment :
+    fair_work_15ka_road_contractor_exclusion true true = true := rfl
+theorem fair_work_15ka_road_contractor_exclusion_depends_on_regulated_road_transport_contractor :
+    (fair_work_15ka_road_contractor_exclusion false true = false) ∧
+      fair_work_15ka_road_contractor_exclusion true true = true := by constructor <;> rfl
+theorem fair_work_15ka_road_contractor_exclusion_depends_on_order_applies_to_particular_road_work :
+    (fair_work_15ka_road_contractor_exclusion true false = false) ∧
+      fair_work_15ka_road_contractor_exclusion true true = true := by constructor <;> rfl
+theorem fair_work_15ka_road_contractor_exclusion_rejecting_assignment :
+    fair_work_15ka_road_contractor_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (1)–(3) combine the ordinary definition, prescribed inclusions and exclusions. Engagement and payment inputs concern the same independent contractors and their work. A contracted processor may act through interposed entities.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15L Meaning of digital labour platform.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 11c5c282e4e7c0ef462ea6042290913e1f79f6c3e26e801b2d50995f74f88853. -/
+def fair_work_15l_digital_labour_platform (online_application_website_or_system operated_to_arrange_allocate_or_facilitate_labour operator_engages_contractors operator_intermediary_for_distinct_interdependent_user_sets operator_processes_payments associated_entity_processes_payments contracted_person_processes_payments prescribed_included_online_system prescribed_excluded_system : Bool) : Bool :=
+  (((online_application_website_or_system && operated_to_arrange_allocate_or_facilitate_labour && (operator_engages_contractors || operator_intermediary_for_distinct_interdependent_user_sets) && (operator_processes_payments || associated_entity_processes_payments || contracted_person_processes_payments)) || prescribed_included_online_system) && (!prescribed_excluded_system))
+theorem fair_work_15l_digital_labour_platform_satisfying_assignment :
+    fair_work_15l_digital_labour_platform false false false false false false false true false = true := rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_online_application_website_or_system :
+    (fair_work_15l_digital_labour_platform false true false true false false true false false = false) ∧
+      fair_work_15l_digital_labour_platform true true false true false false true false false = true := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_operated_to_arrange_allocate_or_facilitate_labour :
+    (fair_work_15l_digital_labour_platform true false false true false false true false false = false) ∧
+      fair_work_15l_digital_labour_platform true true false true false false true false false = true := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_operator_engages_contractors :
+    (fair_work_15l_digital_labour_platform true true false false false false true false false = false) ∧
+      fair_work_15l_digital_labour_platform true true true false false false true false false = true := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_operator_intermediary_for_distinct_interdependent_user_sets :
+    (fair_work_15l_digital_labour_platform true true false false false false true false false = false) ∧
+      fair_work_15l_digital_labour_platform true true false true false false true false false = true := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_operator_processes_payments :
+    (fair_work_15l_digital_labour_platform true true false true false false false false false = false) ∧
+      fair_work_15l_digital_labour_platform true true false true true false false false false = true := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_associated_entity_processes_payments :
+    (fair_work_15l_digital_labour_platform true true false true false false false false false = false) ∧
+      fair_work_15l_digital_labour_platform true true false true false true false false false = true := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_contracted_person_processes_payments :
+    (fair_work_15l_digital_labour_platform true true false true false false false false false = false) ∧
+      fair_work_15l_digital_labour_platform true true false true false false true false false = true := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_prescribed_included_online_system :
+    (fair_work_15l_digital_labour_platform false false false false false false false false false = false) ∧
+      fair_work_15l_digital_labour_platform false false false false false false false true false = true := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_depends_on_prescribed_excluded_system :
+    (fair_work_15l_digital_labour_platform false false false false false false false true false = true) ∧
+      fair_work_15l_digital_labour_platform false false false false false false false true true = false := by constructor <;> rfl
+theorem fair_work_15l_digital_labour_platform_rejecting_assignment :
+    fair_work_15l_digital_labour_platform false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 15M requires an operator of a digital labour platform that enters into or facilitates the services contract under which employee-like workers perform work.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15M Meaning of digital labour platform operator.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 85d0c70e2b1991d6edbcc6127f100c4144455330ac56d5f3ee98c1a2ac52d51a. -/
+def fair_work_15m_platform_operator (operator_of_digital_labour_platform enters_services_contract facilitates_services_contract work_under_contract_by_employee_like_workers : Bool) : Bool :=
+  (operator_of_digital_labour_platform && (enters_services_contract || facilitates_services_contract) && work_under_contract_by_employee_like_workers)
+theorem fair_work_15m_platform_operator_satisfying_assignment :
+    fair_work_15m_platform_operator true false true true = true := rfl
+theorem fair_work_15m_platform_operator_depends_on_operator_of_digital_labour_platform :
+    (fair_work_15m_platform_operator false false true true = false) ∧
+      fair_work_15m_platform_operator true false true true = true := by constructor <;> rfl
+theorem fair_work_15m_platform_operator_depends_on_enters_services_contract :
+    (fair_work_15m_platform_operator true false false true = false) ∧
+      fair_work_15m_platform_operator true true false true = true := by constructor <;> rfl
+theorem fair_work_15m_platform_operator_depends_on_facilitates_services_contract :
+    (fair_work_15m_platform_operator true false false true = false) ∧
+      fair_work_15m_platform_operator true false true true = true := by constructor <;> rfl
+theorem fair_work_15m_platform_operator_depends_on_work_under_contract_by_employee_like_workers :
+    (fair_work_15m_platform_operator true false true false = false) ∧
+      fair_work_15m_platform_operator true false true true = true := by constructor <;> rfl
+theorem fair_work_15m_platform_operator_rejecting_assignment :
+    fair_work_15m_platform_operator false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) includes paid independent-contractor work with the specified platform contract connection or prescribed work. Subsection (2) excludes prescribed work. The contract input includes performance through the platform or arrangement or facilitation by it.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15N Meaning of digital platform work.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6b6f56dd08cefdae424e15b7f4add2c8839b30b51d46d1c08df8c682fb22929b. -/
+def fair_work_15n_digital_platform_work (independent_contractor_performs_work contract_performed_through_platform_or_arranged_by_platform payment_made_for_work work_prescribed_included work_prescribed_excluded : Bool) : Bool :=
+  (((independent_contractor_performs_work && contract_performed_through_platform_or_arranged_by_platform && payment_made_for_work) || work_prescribed_included) && (!work_prescribed_excluded))
+theorem fair_work_15n_digital_platform_work_satisfying_assignment :
+    fair_work_15n_digital_platform_work false false false true false = true := rfl
+theorem fair_work_15n_digital_platform_work_depends_on_independent_contractor_performs_work :
+    (fair_work_15n_digital_platform_work false true true false false = false) ∧
+      fair_work_15n_digital_platform_work true true true false false = true := by constructor <;> rfl
+theorem fair_work_15n_digital_platform_work_depends_on_contract_performed_through_platform_or_arranged_by_platform :
+    (fair_work_15n_digital_platform_work true false true false false = false) ∧
+      fair_work_15n_digital_platform_work true true true false false = true := by constructor <;> rfl
+theorem fair_work_15n_digital_platform_work_depends_on_payment_made_for_work :
+    (fair_work_15n_digital_platform_work true true false false false = false) ∧
+      fair_work_15n_digital_platform_work true true true false false = true := by constructor <;> rfl
+theorem fair_work_15n_digital_platform_work_depends_on_work_prescribed_included :
+    (fair_work_15n_digital_platform_work false false false false false = false) ∧
+      fair_work_15n_digital_platform_work false false false true false = true := by constructor <;> rfl
+theorem fair_work_15n_digital_platform_work_depends_on_work_prescribed_excluded :
+    (fair_work_15n_digital_platform_work false false false true false = true) ∧
+      fair_work_15n_digital_platform_work false false false true true = false := by constructor <;> rfl
+theorem fair_work_15n_digital_platform_work_rejecting_assignment :
+    fair_work_15n_digital_platform_work false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(e) requires at least two of the four listed criteria. The prescribed-characteristics criterion is assessed under subsection (3), including any required combination. Subsection (4) disregards the specified instruments when assessing criteria.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15P Meaning of employee ‑ like worker / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 63f60eb98d6a344d36b212b3010c060f2726293a2034969b62340bbb31197c3a. -/
+def fair_work_15p_two_criteria (low_bargaining_power pay_at_or_below_comparable_employee low_authority_over_work prescribed_characteristics_satisfied : Bool) : Bool :=
+  ((low_bargaining_power && pay_at_or_below_comparable_employee) || (low_bargaining_power && low_authority_over_work) || (low_bargaining_power && prescribed_characteristics_satisfied) || (pay_at_or_below_comparable_employee && low_authority_over_work) || (pay_at_or_below_comparable_employee && prescribed_characteristics_satisfied) || (low_authority_over_work && prescribed_characteristics_satisfied))
+theorem fair_work_15p_two_criteria_satisfying_assignment :
+    fair_work_15p_two_criteria false false true true = true := rfl
+theorem fair_work_15p_two_criteria_depends_on_low_bargaining_power :
+    (fair_work_15p_two_criteria false false false true = false) ∧
+      fair_work_15p_two_criteria true false false true = true := by constructor <;> rfl
+theorem fair_work_15p_two_criteria_depends_on_pay_at_or_below_comparable_employee :
+    (fair_work_15p_two_criteria false false false true = false) ∧
+      fair_work_15p_two_criteria false true false true = true := by constructor <;> rfl
+theorem fair_work_15p_two_criteria_depends_on_low_authority_over_work :
+    (fair_work_15p_two_criteria false false false true = false) ∧
+      fair_work_15p_two_criteria false false true true = true := by constructor <;> rfl
+theorem fair_work_15p_two_criteria_depends_on_prescribed_characteristics_satisfied :
+    (fair_work_15p_two_criteria false false true false = false) ∧
+      fair_work_15p_two_criteria false false true true = true := by constructor <;> rfl
+theorem fair_work_15p_two_criteria_rejecting_assignment :
+    fair_work_15p_two_criteria false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires paragraphs (a)–(e). Contract capacity covers the individual, director or family member, trustee, or partner routes in (a), with work performed. The final input is the separate paragraph (e) test.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15P Meaning of employee ‑ like worker / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 63f60eb98d6a344d36b212b3010c060f2726293a2034969b62340bbb31197c3a. -/
+def fair_work_15p_employee_like_worker (qualifying_contract_capacity_and_performs_work all_or_significant_majority_of_contract_work digital_platform_work no_work_as_employee two_or_more_criteria : Bool) : Bool :=
+  (qualifying_contract_capacity_and_performs_work && all_or_significant_majority_of_contract_work && digital_platform_work && no_work_as_employee && two_or_more_criteria)
+theorem fair_work_15p_employee_like_worker_satisfying_assignment :
+    fair_work_15p_employee_like_worker true true true true true = true := rfl
+theorem fair_work_15p_employee_like_worker_depends_on_qualifying_contract_capacity_and_performs_work :
+    (fair_work_15p_employee_like_worker false true true true true = false) ∧
+      fair_work_15p_employee_like_worker true true true true true = true := by constructor <;> rfl
+theorem fair_work_15p_employee_like_worker_depends_on_all_or_significant_majority_of_contract_work :
+    (fair_work_15p_employee_like_worker true false true true true = false) ∧
+      fair_work_15p_employee_like_worker true true true true true = true := by constructor <;> rfl
+theorem fair_work_15p_employee_like_worker_depends_on_digital_platform_work :
+    (fair_work_15p_employee_like_worker true true false true true = false) ∧
+      fair_work_15p_employee_like_worker true true true true true = true := by constructor <;> rfl
+theorem fair_work_15p_employee_like_worker_depends_on_no_work_as_employee :
+    (fair_work_15p_employee_like_worker true true true false true = false) ∧
+      fair_work_15p_employee_like_worker true true true true true = true := by constructor <;> rfl
+theorem fair_work_15p_employee_like_worker_depends_on_two_or_more_criteria :
+    (fair_work_15p_employee_like_worker true true true true false = false) ∧
+      fair_work_15p_employee_like_worker true true true true true = true := by constructor <;> rfl
+theorem fair_work_15p_employee_like_worker_rejecting_assignment :
+    fair_work_15p_employee_like_worker false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) requires all paragraphs (a)–(e). Capacity includes the specified individual, director or family member, trustee and partner routes, with work performed. Employee-like status is assessed for the same road work and contract.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision C — Road transport industry / section 15Q Meaning of regulated road transport contractor / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6e0af1acc7d93840c84b6dbb8862fbcd260754df668fe8bba47134ec8510228e. -/
+def fair_work_15q_road_contractor (qualifying_contract_capacity_and_performs_work all_or_significant_majority_of_contract_work no_work_as_employee road_transport_industry_work not_employee_like_for_road_work_under_contract : Bool) : Bool :=
+  (qualifying_contract_capacity_and_performs_work && all_or_significant_majority_of_contract_work && no_work_as_employee && road_transport_industry_work && not_employee_like_for_road_work_under_contract)
+theorem fair_work_15q_road_contractor_satisfying_assignment :
+    fair_work_15q_road_contractor true true true true true = true := rfl
+theorem fair_work_15q_road_contractor_depends_on_qualifying_contract_capacity_and_performs_work :
+    (fair_work_15q_road_contractor false true true true true = false) ∧
+      fair_work_15q_road_contractor true true true true true = true := by constructor <;> rfl
+theorem fair_work_15q_road_contractor_depends_on_all_or_significant_majority_of_contract_work :
+    (fair_work_15q_road_contractor true false true true true = false) ∧
+      fair_work_15q_road_contractor true true true true true = true := by constructor <;> rfl
+theorem fair_work_15q_road_contractor_depends_on_no_work_as_employee :
+    (fair_work_15q_road_contractor true true false true true = false) ∧
+      fair_work_15q_road_contractor true true true true true = true := by constructor <;> rfl
+theorem fair_work_15q_road_contractor_depends_on_road_transport_industry_work :
+    (fair_work_15q_road_contractor true true true false true = false) ∧
+      fair_work_15q_road_contractor true true true true true = true := by constructor <;> rfl
+theorem fair_work_15q_road_contractor_depends_on_not_employee_like_for_road_work_under_contract :
+    (fair_work_15q_road_contractor true true true true false = false) ∧
+      fair_work_15q_road_contractor true true true true true = true := by constructor <;> rfl
+theorem fair_work_15q_road_contractor_rejecting_assignment :
+    fair_work_15q_road_contractor false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) covers receipt of services under a contract for road transport industry work or the prescribed constitutional corporation route. The latter requires the applicable regulatory prescription.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision C — Road transport industry / section 15R Meaning of road transport business / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 041b65bc30d82fb0319c25f216f237ff969137f90a2def118bd264b8228a0493. -/
+def fair_work_15r_road_business (receives_services_under_contract contract_provides_road_transport_work prescribed_constitutional_corporation_or_class : Bool) : Bool :=
+  ((receives_services_under_contract && contract_provides_road_transport_work) || prescribed_constitutional_corporation_or_class)
+theorem fair_work_15r_road_business_satisfying_assignment :
+    fair_work_15r_road_business false false true = true := rfl
+theorem fair_work_15r_road_business_depends_on_receives_services_under_contract :
+    (fair_work_15r_road_business false true false = false) ∧
+      fair_work_15r_road_business true true false = true := by constructor <;> rfl
+theorem fair_work_15r_road_business_depends_on_contract_provides_road_transport_work :
+    (fair_work_15r_road_business true false false = false) ∧
+      fair_work_15r_road_business true true false = true := by constructor <;> rfl
+theorem fair_work_15r_road_business_depends_on_prescribed_constitutional_corporation_or_class :
+    (fair_work_15r_road_business false false false = false) ∧
+      fair_work_15r_road_business false false true = true := by constructor <;> rfl
+theorem fair_work_15r_road_business_rejecting_assignment :
+    fair_work_15r_road_business false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -12634,5 +12895,137 @@ theorem fair_replacement_notice_exclusion_input_assignments_are_distinct : (bool
 theorem fair_replacement_notice_exclusion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem fair_replacement_notice_exclusion_truth_table_true_count : booleanTrueCount fair_replacement_notice_exclusion_truth_table = 1 := by decide
 theorem fair_replacement_notice_exclusion_truth_table_false_count : booleanFalseCount fair_replacement_notice_exclusion_truth_table = 1 := by decide
+
+def fair_work_15f_regulated_business_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [digital_labour_platform_operator, road_transport_business] =>
+        fair_work_15f_regulated_business digital_labour_platform_operator road_transport_business
+    | _ => false)
+theorem fair_work_15f_regulated_business_truth_table_row_count : fair_work_15f_regulated_business_truth_table.length = 4 := by simp [fair_work_15f_regulated_business_truth_table, booleanAssignments_length]
+theorem fair_work_15f_regulated_business_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_15f_regulated_business_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_15f_regulated_business_truth_table_true_count : booleanTrueCount fair_work_15f_regulated_business_truth_table = 3 := by decide
+theorem fair_work_15f_regulated_business_truth_table_false_count : booleanFalseCount fair_work_15f_regulated_business_truth_table = 1 := by decide
+
+def fair_work_15g_regulated_worker_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employee_like_worker, regulated_road_transport_contractor] =>
+        fair_work_15g_regulated_worker employee_like_worker regulated_road_transport_contractor
+    | _ => false)
+theorem fair_work_15g_regulated_worker_truth_table_row_count : fair_work_15g_regulated_worker_truth_table.length = 4 := by simp [fair_work_15g_regulated_worker_truth_table, booleanAssignments_length]
+theorem fair_work_15g_regulated_worker_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_15g_regulated_worker_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_15g_regulated_worker_truth_table_true_count : booleanTrueCount fair_work_15g_regulated_worker_truth_table = 3 := by decide
+theorem fair_work_15g_regulated_worker_truth_table_false_count : booleanFalseCount fair_work_15g_regulated_worker_truth_table = 1 := by decide
+
+def fair_work_15ka_employee_like_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [employee_like_worker, order_applies_to_particular_digital_work] =>
+        fair_work_15ka_employee_like_exclusion employee_like_worker order_applies_to_particular_digital_work
+    | _ => false)
+theorem fair_work_15ka_employee_like_exclusion_truth_table_row_count : fair_work_15ka_employee_like_exclusion_truth_table.length = 4 := by simp [fair_work_15ka_employee_like_exclusion_truth_table, booleanAssignments_length]
+theorem fair_work_15ka_employee_like_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_15ka_employee_like_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_15ka_employee_like_exclusion_truth_table_true_count : booleanTrueCount fair_work_15ka_employee_like_exclusion_truth_table = 1 := by decide
+theorem fair_work_15ka_employee_like_exclusion_truth_table_false_count : booleanFalseCount fair_work_15ka_employee_like_exclusion_truth_table = 3 := by decide
+
+def fair_work_15ka_road_contractor_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [regulated_road_transport_contractor, order_applies_to_particular_road_work] =>
+        fair_work_15ka_road_contractor_exclusion regulated_road_transport_contractor order_applies_to_particular_road_work
+    | _ => false)
+theorem fair_work_15ka_road_contractor_exclusion_truth_table_row_count : fair_work_15ka_road_contractor_exclusion_truth_table.length = 4 := by simp [fair_work_15ka_road_contractor_exclusion_truth_table, booleanAssignments_length]
+theorem fair_work_15ka_road_contractor_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fair_work_15ka_road_contractor_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fair_work_15ka_road_contractor_exclusion_truth_table_true_count : booleanTrueCount fair_work_15ka_road_contractor_exclusion_truth_table = 1 := by decide
+theorem fair_work_15ka_road_contractor_exclusion_truth_table_false_count : booleanFalseCount fair_work_15ka_road_contractor_exclusion_truth_table = 3 := by decide
+
+def fair_work_15l_digital_labour_platform_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [online_application_website_or_system, operated_to_arrange_allocate_or_facilitate_labour, operator_engages_contractors, operator_intermediary_for_distinct_interdependent_user_sets, operator_processes_payments, associated_entity_processes_payments, contracted_person_processes_payments, prescribed_included_online_system, prescribed_excluded_system] =>
+        fair_work_15l_digital_labour_platform online_application_website_or_system operated_to_arrange_allocate_or_facilitate_labour operator_engages_contractors operator_intermediary_for_distinct_interdependent_user_sets operator_processes_payments associated_entity_processes_payments contracted_person_processes_payments prescribed_included_online_system prescribed_excluded_system
+    | _ => false)
+theorem fair_work_15l_digital_labour_platform_truth_table_row_count : fair_work_15l_digital_labour_platform_truth_table.length = 512 := by simp [fair_work_15l_digital_labour_platform_truth_table, booleanAssignments_length]
+theorem fair_work_15l_digital_labour_platform_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem fair_work_15l_digital_labour_platform_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem fair_work_15l_digital_labour_platform_truth_table_true_count : booleanTrueCount fair_work_15l_digital_labour_platform_truth_table = 149 := by decide
+theorem fair_work_15l_digital_labour_platform_truth_table_false_count : booleanFalseCount fair_work_15l_digital_labour_platform_truth_table = 363 := by decide
+
+def fair_work_15m_platform_operator_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [operator_of_digital_labour_platform, enters_services_contract, facilitates_services_contract, work_under_contract_by_employee_like_workers] =>
+        fair_work_15m_platform_operator operator_of_digital_labour_platform enters_services_contract facilitates_services_contract work_under_contract_by_employee_like_workers
+    | _ => false)
+theorem fair_work_15m_platform_operator_truth_table_row_count : fair_work_15m_platform_operator_truth_table.length = 16 := by simp [fair_work_15m_platform_operator_truth_table, booleanAssignments_length]
+theorem fair_work_15m_platform_operator_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_15m_platform_operator_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_15m_platform_operator_truth_table_true_count : booleanTrueCount fair_work_15m_platform_operator_truth_table = 3 := by decide
+theorem fair_work_15m_platform_operator_truth_table_false_count : booleanFalseCount fair_work_15m_platform_operator_truth_table = 13 := by decide
+
+def fair_work_15n_digital_platform_work_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [independent_contractor_performs_work, contract_performed_through_platform_or_arranged_by_platform, payment_made_for_work, work_prescribed_included, work_prescribed_excluded] =>
+        fair_work_15n_digital_platform_work independent_contractor_performs_work contract_performed_through_platform_or_arranged_by_platform payment_made_for_work work_prescribed_included work_prescribed_excluded
+    | _ => false)
+theorem fair_work_15n_digital_platform_work_truth_table_row_count : fair_work_15n_digital_platform_work_truth_table.length = 32 := by simp [fair_work_15n_digital_platform_work_truth_table, booleanAssignments_length]
+theorem fair_work_15n_digital_platform_work_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_15n_digital_platform_work_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_15n_digital_platform_work_truth_table_true_count : booleanTrueCount fair_work_15n_digital_platform_work_truth_table = 9 := by decide
+theorem fair_work_15n_digital_platform_work_truth_table_false_count : booleanFalseCount fair_work_15n_digital_platform_work_truth_table = 23 := by decide
+
+def fair_work_15p_two_criteria_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [low_bargaining_power, pay_at_or_below_comparable_employee, low_authority_over_work, prescribed_characteristics_satisfied] =>
+        fair_work_15p_two_criteria low_bargaining_power pay_at_or_below_comparable_employee low_authority_over_work prescribed_characteristics_satisfied
+    | _ => false)
+theorem fair_work_15p_two_criteria_truth_table_row_count : fair_work_15p_two_criteria_truth_table.length = 16 := by simp [fair_work_15p_two_criteria_truth_table, booleanAssignments_length]
+theorem fair_work_15p_two_criteria_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fair_work_15p_two_criteria_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fair_work_15p_two_criteria_truth_table_true_count : booleanTrueCount fair_work_15p_two_criteria_truth_table = 11 := by decide
+theorem fair_work_15p_two_criteria_truth_table_false_count : booleanFalseCount fair_work_15p_two_criteria_truth_table = 5 := by decide
+
+def fair_work_15p_employee_like_worker_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [qualifying_contract_capacity_and_performs_work, all_or_significant_majority_of_contract_work, digital_platform_work, no_work_as_employee, two_or_more_criteria] =>
+        fair_work_15p_employee_like_worker qualifying_contract_capacity_and_performs_work all_or_significant_majority_of_contract_work digital_platform_work no_work_as_employee two_or_more_criteria
+    | _ => false)
+theorem fair_work_15p_employee_like_worker_truth_table_row_count : fair_work_15p_employee_like_worker_truth_table.length = 32 := by simp [fair_work_15p_employee_like_worker_truth_table, booleanAssignments_length]
+theorem fair_work_15p_employee_like_worker_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_15p_employee_like_worker_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_15p_employee_like_worker_truth_table_true_count : booleanTrueCount fair_work_15p_employee_like_worker_truth_table = 1 := by decide
+theorem fair_work_15p_employee_like_worker_truth_table_false_count : booleanFalseCount fair_work_15p_employee_like_worker_truth_table = 31 := by decide
+
+def fair_work_15q_road_contractor_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [qualifying_contract_capacity_and_performs_work, all_or_significant_majority_of_contract_work, no_work_as_employee, road_transport_industry_work, not_employee_like_for_road_work_under_contract] =>
+        fair_work_15q_road_contractor qualifying_contract_capacity_and_performs_work all_or_significant_majority_of_contract_work no_work_as_employee road_transport_industry_work not_employee_like_for_road_work_under_contract
+    | _ => false)
+theorem fair_work_15q_road_contractor_truth_table_row_count : fair_work_15q_road_contractor_truth_table.length = 32 := by simp [fair_work_15q_road_contractor_truth_table, booleanAssignments_length]
+theorem fair_work_15q_road_contractor_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fair_work_15q_road_contractor_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fair_work_15q_road_contractor_truth_table_true_count : booleanTrueCount fair_work_15q_road_contractor_truth_table = 1 := by decide
+theorem fair_work_15q_road_contractor_truth_table_false_count : booleanFalseCount fair_work_15q_road_contractor_truth_table = 31 := by decide
+
+def fair_work_15r_road_business_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [receives_services_under_contract, contract_provides_road_transport_work, prescribed_constitutional_corporation_or_class] =>
+        fair_work_15r_road_business receives_services_under_contract contract_provides_road_transport_work prescribed_constitutional_corporation_or_class
+    | _ => false)
+theorem fair_work_15r_road_business_truth_table_row_count : fair_work_15r_road_business_truth_table.length = 8 := by simp [fair_work_15r_road_business_truth_table, booleanAssignments_length]
+theorem fair_work_15r_road_business_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fair_work_15r_road_business_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fair_work_15r_road_business_truth_table_true_count : booleanTrueCount fair_work_15r_road_business_truth_table = 5 := by decide
+theorem fair_work_15r_road_business_truth_table_false_count : booleanFalseCount fair_work_15r_road_business_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

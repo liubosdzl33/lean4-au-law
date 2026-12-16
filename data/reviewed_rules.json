@@ -110332,6 +110332,460 @@
       "excerpt_sha256": "d2065d946cc29425dae5ed96c5675846faaa4249c49ad53bb9378e67d8b65aff",
       "reviewed_on": "2026-12-17",
       "locator": "PDF line 505, section 4AA Benefit payable where Governor-General or surviving spouse / subsection (5)"
+    },
+    {
+      "id": "fair_work_15f_regulated_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15F includes either a digital labour platform operator under 15M or a road transport business under 15R.",
+      "boolean_inputs": [
+        "digital_labour_platform_operator",
+        "road_transport_business"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "digital_labour_platform_operator"
+          },
+          {
+            "var": "road_transport_business"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15F",
+      "provision_key": "v3:3781768fc94b500752bcaff8361ef3e9ce94ca723e754699620ed65a0d6ac3f0",
+      "extractor_version": 5,
+      "excerpt_sha256": "c5e328754de8de19417aefc62eb67c5267135fbcc1c2789eddbfcce1662829e0",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15F Meaning of regulated business"
+    },
+    {
+      "id": "fair_work_15g_regulated_worker",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15G includes either an employee-like worker under 15P or a regulated road transport contractor under 15Q.",
+      "boolean_inputs": [
+        "employee_like_worker",
+        "regulated_road_transport_contractor"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employee_like_worker"
+          },
+          {
+            "var": "regulated_road_transport_contractor"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15G",
+      "provision_key": "v3:a829a874ccc66e1d5f82477847533e6b50822abf3ad1edced444fa07aade852b",
+      "extractor_version": 5,
+      "excerpt_sha256": "d87221670c87bc0026ff9c526e3822ed99ef80ccd3360f4881019e34264956df",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15G Meaning of regulated worker"
+    },
+    {
+      "id": "fair_work_15ka_employee_like_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes employee status in relation to the particular digital platform work when the employee-like worker minimum standards order applies.",
+      "boolean_inputs": [
+        "employee_like_worker",
+        "order_applies_to_particular_digital_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employee_like_worker"
+          },
+          {
+            "var": "order_applies_to_particular_digital_work"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15KA",
+      "provision_key": "v3:1ca6143478a960a37a501b4ee124605d93d112191e11f3e4223f8bf96f386578",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b93b732d16762212263d4fefa491bc0d8d32bdac44bee3e333400e96332f208",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15KA Specific provision about the effect of certain provisions in determining whether a person is an employee or an employer / subsection (2)"
+    },
+    {
+      "id": "fair_work_15ka_road_contractor_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) excludes employee status in relation to the particular road transport work when the road transport minimum standards order applies.",
+      "boolean_inputs": [
+        "regulated_road_transport_contractor",
+        "order_applies_to_particular_road_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulated_road_transport_contractor"
+          },
+          {
+            "var": "order_applies_to_particular_road_work"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15KA",
+      "provision_key": "v3:1ca6143478a960a37a501b4ee124605d93d112191e11f3e4223f8bf96f386578",
+      "extractor_version": 5,
+      "excerpt_sha256": "7b93b732d16762212263d4fefa491bc0d8d32bdac44bee3e333400e96332f208",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15KA Specific provision about the effect of certain provisions in determining whether a person is an employee or an employer / subsection (3)"
+    },
+    {
+      "id": "fair_work_15l_digital_labour_platform",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1)–(3) combine the ordinary definition, prescribed inclusions and exclusions. Engagement and payment inputs concern the same independent contractors and their work. A contracted processor may act through interposed entities.",
+      "boolean_inputs": [
+        "online_application_website_or_system",
+        "operated_to_arrange_allocate_or_facilitate_labour",
+        "operator_engages_contractors",
+        "operator_intermediary_for_distinct_interdependent_user_sets",
+        "operator_processes_payments",
+        "associated_entity_processes_payments",
+        "contracted_person_processes_payments",
+        "prescribed_included_online_system",
+        "prescribed_excluded_system"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "online_application_website_or_system"
+                  },
+                  {
+                    "var": "operated_to_arrange_allocate_or_facilitate_labour"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "operator_engages_contractors"
+                      },
+                      {
+                        "var": "operator_intermediary_for_distinct_interdependent_user_sets"
+                      }
+                    ]
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "operator_processes_payments"
+                      },
+                      {
+                        "var": "associated_entity_processes_payments"
+                      },
+                      {
+                        "var": "contracted_person_processes_payments"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "prescribed_included_online_system"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "prescribed_excluded_system"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15L",
+      "provision_key": "v3:88e9ce7f2a69b7782d1c8c2ebe79086b72d2cfa57c748f772b350002c303adde",
+      "extractor_version": 5,
+      "excerpt_sha256": "11c5c282e4e7c0ef462ea6042290913e1f79f6c3e26e801b2d50995f74f88853",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15L Meaning of digital labour platform"
+    },
+    {
+      "id": "fair_work_15m_platform_operator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15M requires an operator of a digital labour platform that enters into or facilitates the services contract under which employee-like workers perform work.",
+      "boolean_inputs": [
+        "operator_of_digital_labour_platform",
+        "enters_services_contract",
+        "facilitates_services_contract",
+        "work_under_contract_by_employee_like_workers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operator_of_digital_labour_platform"
+          },
+          {
+            "or": [
+              {
+                "var": "enters_services_contract"
+              },
+              {
+                "var": "facilitates_services_contract"
+              }
+            ]
+          },
+          {
+            "var": "work_under_contract_by_employee_like_workers"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15M",
+      "provision_key": "v3:f566785dedb2b3ce9dd9f3a6a270d33e748ae33034bc1ab8e5d62052341d2b81",
+      "extractor_version": 5,
+      "excerpt_sha256": "85d0c70e2b1991d6edbcc6127f100c4144455330ac56d5f3ee98c1a2ac52d51a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15M Meaning of digital labour platform operator"
+    },
+    {
+      "id": "fair_work_15n_digital_platform_work",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) includes paid independent-contractor work with the specified platform contract connection or prescribed work. Subsection (2) excludes prescribed work. The contract input includes performance through the platform or arrangement or facilitation by it.",
+      "boolean_inputs": [
+        "independent_contractor_performs_work",
+        "contract_performed_through_platform_or_arranged_by_platform",
+        "payment_made_for_work",
+        "work_prescribed_included",
+        "work_prescribed_excluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "independent_contractor_performs_work"
+                  },
+                  {
+                    "var": "contract_performed_through_platform_or_arranged_by_platform"
+                  },
+                  {
+                    "var": "payment_made_for_work"
+                  }
+                ]
+              },
+              {
+                "var": "work_prescribed_included"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "work_prescribed_excluded"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15N",
+      "provision_key": "v3:35f3bdb7d1320ba5b2f8029052fe89f5d6c63ceb330023277b2848cd21bfbafd",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b6f56dd08cefdae424e15b7f4add2c8839b30b51d46d1c08df8c682fb22929b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15N Meaning of digital platform work"
+    },
+    {
+      "id": "fair_work_15p_two_criteria",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(e) requires at least two of the four listed criteria. The prescribed-characteristics criterion is assessed under subsection (3), including any required combination. Subsection (4) disregards the specified instruments when assessing criteria.",
+      "boolean_inputs": [
+        "low_bargaining_power",
+        "pay_at_or_below_comparable_employee",
+        "low_authority_over_work",
+        "prescribed_characteristics_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "low_bargaining_power"
+              },
+              {
+                "var": "pay_at_or_below_comparable_employee"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "low_bargaining_power"
+              },
+              {
+                "var": "low_authority_over_work"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "low_bargaining_power"
+              },
+              {
+                "var": "prescribed_characteristics_satisfied"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "pay_at_or_below_comparable_employee"
+              },
+              {
+                "var": "low_authority_over_work"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "pay_at_or_below_comparable_employee"
+              },
+              {
+                "var": "prescribed_characteristics_satisfied"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "low_authority_over_work"
+              },
+              {
+                "var": "prescribed_characteristics_satisfied"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15P",
+      "provision_key": "v3:977f88336156aeedbaa4c083290e7ced7997d8e2d6d4308d37d97479d56d571f",
+      "extractor_version": 5,
+      "excerpt_sha256": "63f60eb98d6a344d36b212b3010c060f2726293a2034969b62340bbb31197c3a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15P Meaning of employee ‑ like worker / subsection (1)"
+    },
+    {
+      "id": "fair_work_15p_employee_like_worker",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires paragraphs (a)–(e). Contract capacity covers the individual, director or family member, trustee, or partner routes in (a), with work performed. The final input is the separate paragraph (e) test.",
+      "boolean_inputs": [
+        "qualifying_contract_capacity_and_performs_work",
+        "all_or_significant_majority_of_contract_work",
+        "digital_platform_work",
+        "no_work_as_employee",
+        "two_or_more_criteria"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifying_contract_capacity_and_performs_work"
+          },
+          {
+            "var": "all_or_significant_majority_of_contract_work"
+          },
+          {
+            "var": "digital_platform_work"
+          },
+          {
+            "var": "no_work_as_employee"
+          },
+          {
+            "var": "two_or_more_criteria"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15P",
+      "provision_key": "v3:977f88336156aeedbaa4c083290e7ced7997d8e2d6d4308d37d97479d56d571f",
+      "extractor_version": 5,
+      "excerpt_sha256": "63f60eb98d6a344d36b212b3010c060f2726293a2034969b62340bbb31197c3a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15P Meaning of employee ‑ like worker / subsection (1)"
+    },
+    {
+      "id": "fair_work_15q_road_contractor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires all paragraphs (a)–(e). Capacity includes the specified individual, director or family member, trustee and partner routes, with work performed. Employee-like status is assessed for the same road work and contract.",
+      "boolean_inputs": [
+        "qualifying_contract_capacity_and_performs_work",
+        "all_or_significant_majority_of_contract_work",
+        "no_work_as_employee",
+        "road_transport_industry_work",
+        "not_employee_like_for_road_work_under_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifying_contract_capacity_and_performs_work"
+          },
+          {
+            "var": "all_or_significant_majority_of_contract_work"
+          },
+          {
+            "var": "no_work_as_employee"
+          },
+          {
+            "var": "road_transport_industry_work"
+          },
+          {
+            "var": "not_employee_like_for_road_work_under_contract"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15Q",
+      "provision_key": "v3:14cb7e1d6124a0b4bd2f830e232330d4e73533be75c238e27f29cdbf450f01ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e0af1acc7d93840c84b6dbb8862fbcd260754df668fe8bba47134ec8510228e",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision C — Road transport industry / section 15Q Meaning of regulated road transport contractor / subsection (1)"
+    },
+    {
+      "id": "fair_work_15r_road_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers receipt of services under a contract for road transport industry work or the prescribed constitutional corporation route. The latter requires the applicable regulatory prescription.",
+      "boolean_inputs": [
+        "receives_services_under_contract",
+        "contract_provides_road_transport_work",
+        "prescribed_constitutional_corporation_or_class"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "receives_services_under_contract"
+              },
+              {
+                "var": "contract_provides_road_transport_work"
+              }
+            ]
+          },
+          {
+            "var": "prescribed_constitutional_corporation_or_class"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "15R",
+      "provision_key": "v3:629ad4f9e3d16c36c99097da6c2eadd9dd49f00e1c879424eeb19cbc84fe1dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "041b65bc30d82fb0319c25f216f237ff969137f90a2def118bd264b8228a0493",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision C — Road transport industry / section 15R Meaning of road transport business / subsection (1)"
     }
   ]
 }

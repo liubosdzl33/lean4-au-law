@@ -1,0 +1,114 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15M",
+  "provision_key": "v3:f566785dedb2b3ce9dd9f3a6a270d33e748ae33034bc1ab8e5d62052341d2b81",
+  "provision_sha256": "85d0c70e2b1991d6edbcc6127f100c4144455330ac56d5f3ee98c1a2ac52d51a",
+  "extractor_version": 5,
+  "segment": {
+    "id": "f78656e1992576338f5a5b4051fe46093b05c7d5db5cd2dd0fee96d2c5e4ec0b",
+    "provision": "15M",
+    "provision_key": "v3:f566785dedb2b3ce9dd9f3a6a270d33e748ae33034bc1ab8e5d62052341d2b81",
+    "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15M Meaning of digital labour platform operator",
+    "provision_sha256": "85d0c70e2b1991d6edbcc6127f100c4144455330ac56d5f3ee98c1a2ac52d51a",
+    "start": 0,
+    "end": 259,
+    "sha256": "85d0c70e2b1991d6edbcc6127f100c4144455330ac56d5f3ee98c1a2ac52d51a"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "is_digital_labour_platform_operator",
+    "meaning": "true means the entity operates a digital labour platform and enters into or facilitates a services contract under which work is performed by employee-like workers",
+    "inputs": [
+      "operator_of_digital_labour_platform",
+      "enters_into_services_contract",
+      "facilitates_services_contract",
+      "work_performed_by_employee_like_workers"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "operator_of_digital_labour_platform",
+          "value": true
+        },
+        {
+          "input": "enters_into_services_contract",
+          "value": true
+        },
+        {
+          "input": "work_performed_by_employee_like_workers",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "facilitates_services_contract",
+          "value": true
+        },
+        {
+          "input": "work_performed_by_employee_like_workers",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the definition does not specify what constitutes a 'services contract' or 'employee-like workers'",
+      "the term 'operator' is not defined in this context",
+      "the relationship between the platform and the workers is not explicitly modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "operator_of_digital_labour_platform"
+          },
+          {
+            "var": "enters_into_services_contract"
+          },
+          {
+            "var": "work_performed_by_employee_like_workers"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "facilitates_services_contract"
+          },
+          {
+            "var": "work_performed_by_employee_like_workers"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 48,
+    "end": 259,
+    "sha256": "5d153a73813a39d950a5075a6d73aa57b36bde6335ee78089af9513f369f7626"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2705.85,
+        "prompt_tokens": 339,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 259,
+        "load_duration_ns": 134528387
+      }
+    }
+  ]
+}

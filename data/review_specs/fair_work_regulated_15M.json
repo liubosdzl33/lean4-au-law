@@ -1,0 +1,53 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15M",
+  "provision_key": "v3:f566785dedb2b3ce9dd9f3a6a270d33e748ae33034bc1ab8e5d62052341d2b81",
+  "provision_sha256": "85d0c70e2b1991d6edbcc6127f100c4144455330ac56d5f3ee98c1a2ac52d51a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15M": {
+      "start": 0,
+      "end": 259,
+      "sha256": "85d0c70e2b1991d6edbcc6127f100c4144455330ac56d5f3ee98c1a2ac52d51a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15m_platform_operator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "operator_of_digital_labour_platform",
+        "enters_services_contract",
+        "facilitates_services_contract",
+        "work_under_contract_by_employee_like_workers"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operator_of_digital_labour_platform"
+          },
+          {
+            "or": [
+              {
+                "var": "enters_services_contract"
+              },
+              {
+                "var": "facilitates_services_contract"
+              }
+            ]
+          },
+          {
+            "var": "work_under_contract_by_employee_like_workers"
+          }
+        ]
+      },
+      "review_note": "Section 15M requires an operator of a digital labour platform that enters into or facilitates the services contract under which employee-like workers perform work.",
+      "passage_ids": [
+        "15M"
+      ]
+    }
+  ]
+}

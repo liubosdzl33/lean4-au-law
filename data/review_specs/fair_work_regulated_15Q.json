@@ -1,0 +1,53 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15Q",
+  "provision_key": "v3:14cb7e1d6124a0b4bd2f830e232330d4e73533be75c238e27f29cdbf450f01ed",
+  "provision_sha256": "6e0af1acc7d93840c84b6dbb8862fbcd260754df668fe8bba47134ec8510228e",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15Q(1)": {
+      "start": 51,
+      "end": 1514,
+      "sha256": "2d1f365c38ef9b747917d4615042eb84c03f4a312b6254fbc331133a27e6d219"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15q_road_contractor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualifying_contract_capacity_and_performs_work",
+        "all_or_significant_majority_of_contract_work",
+        "no_work_as_employee",
+        "road_transport_industry_work",
+        "not_employee_like_for_road_work_under_contract"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifying_contract_capacity_and_performs_work"
+          },
+          {
+            "var": "all_or_significant_majority_of_contract_work"
+          },
+          {
+            "var": "no_work_as_employee"
+          },
+          {
+            "var": "road_transport_industry_work"
+          },
+          {
+            "var": "not_employee_like_for_road_work_under_contract"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires all paragraphs (a)\u2013(e). Capacity includes the specified individual, director or family member, trustee and partner routes, with work performed. Employee-like status is assessed for the same road work and contract.",
+      "passage_ids": [
+        "15Q(1)"
+      ]
+    }
+  ]
+}

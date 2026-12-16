@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15L",
+  "provision_key": "v3:88e9ce7f2a69b7782d1c8c2ebe79086b72d2cfa57c748f772b350002c303adde",
+  "provision_sha256": "11c5c282e4e7c0ef462ea6042290913e1f79f6c3e26e801b2d50995f74f88853",
+  "extractor_version": 5,
+  "segment": {
+    "id": "60dbfe724d007357cf8ce234d81c4bf97def8f6a4b33a465d4faae2cccdee89d",
+    "provision": "15L",
+    "provision_key": "v3:88e9ce7f2a69b7782d1c8c2ebe79086b72d2cfa57c748f772b350002c303adde",
+    "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15L Meaning of digital labour platform",
+    "provision_sha256": "11c5c282e4e7c0ef462ea6042290913e1f79f6c3e26e801b2d50995f74f88853",
+    "start": 0,
+    "end": 1630,
+    "sha256": "11c5c282e4e7c0ef462ea6042290913e1f79f6c3e26e801b2d50995f74f88853"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "is_digital_labour_platform",
+    "meaning": "true means the system is an online enabled application, website or system that operates to arrange, allocate or facilitate the provision of labour services, and meets the conditions in (a) and (b) as defined.",
+    "inputs": [
+      "operator_engages_independent_contractors",
+      "operator_intermediary_for_multiple_users",
+      "operator_processes_payments",
+      "associated_entity_processes_payments",
+      "contracted_person_processes_payments"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "operator_engages_independent_contractors",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "operator_intermediary_for_multiple_users",
+          "value": true
+        },
+        {
+          "input": "operator_processes_payments",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "associated_entity_processes_payments",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "contracted_person_processes_payments",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "missing context on what constitutes 'independent contractors'",
+      "missing context on what constitutes 'interdependent sets of users'",
+      "missing context on what constitutes 'processes payments referable to the work performed'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "operator_engages_independent_contractors"
+      },
+      {
+        "and": [
+          {
+            "var": "operator_intermediary_for_multiple_users"
+          },
+          {
+            "var": "operator_processes_payments"
+          }
+        ]
+      },
+      {
+        "var": "associated_entity_processes_payments"
+      },
+      {
+        "var": "contracted_person_processes_payments"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 39,
+    "end": 208,
+    "sha256": "7f3bbef87734342c432f27758501aa6649e8a8be6da2ad0a0026c5b8cab00e6a"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3772.57,
+        "prompt_tokens": 654,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 303,
+        "load_duration_ns": 138685492
+      }
+    }
+  ]
+}

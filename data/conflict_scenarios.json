@@ -12985,6 +12985,209 @@
       },
       "expect": "disjoint",
       "interpretation": "The shared final condition in section 4AA(1) excludes a person qualified on the last day in office even when a modeled death path holds."
+    },
+    {
+      "id": "fair_work_15l_digital_labour_platform-exclusion",
+      "variables": [
+        "online_application_website_or_system",
+        "operated_to_arrange_allocate_or_facilitate_labour",
+        "operator_engages_contractors",
+        "operator_intermediary_for_distinct_interdependent_user_sets",
+        "operator_processes_payments",
+        "associated_entity_processes_payments",
+        "contracted_person_processes_payments",
+        "prescribed_included_online_system",
+        "prescribed_excluded_system"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_work_15l_digital_labour_platform",
+          "inputs": {
+            "online_application_website_or_system": {
+              "var": "online_application_website_or_system"
+            },
+            "operated_to_arrange_allocate_or_facilitate_labour": {
+              "var": "operated_to_arrange_allocate_or_facilitate_labour"
+            },
+            "operator_engages_contractors": {
+              "var": "operator_engages_contractors"
+            },
+            "operator_intermediary_for_distinct_interdependent_user_sets": {
+              "var": "operator_intermediary_for_distinct_interdependent_user_sets"
+            },
+            "operator_processes_payments": {
+              "var": "operator_processes_payments"
+            },
+            "associated_entity_processes_payments": {
+              "var": "associated_entity_processes_payments"
+            },
+            "contracted_person_processes_payments": {
+              "var": "contracted_person_processes_payments"
+            },
+            "prescribed_included_online_system": {
+              "var": "prescribed_included_online_system"
+            },
+            "prescribed_excluded_system": {
+              "var": "prescribed_excluded_system"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "prescribed_excluded_system"
+      },
+      "expect": "disjoint",
+      "interpretation": "The prescribed exclusion applies to the whole definition, including prescribed inclusions."
+    },
+    {
+      "id": "fair_work_15n_digital_platform_work-exclusion",
+      "variables": [
+        "independent_contractor_performs_work",
+        "contract_performed_through_platform_or_arranged_by_platform",
+        "payment_made_for_work",
+        "work_prescribed_included",
+        "work_prescribed_excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_work_15n_digital_platform_work",
+          "inputs": {
+            "independent_contractor_performs_work": {
+              "var": "independent_contractor_performs_work"
+            },
+            "contract_performed_through_platform_or_arranged_by_platform": {
+              "var": "contract_performed_through_platform_or_arranged_by_platform"
+            },
+            "payment_made_for_work": {
+              "var": "payment_made_for_work"
+            },
+            "work_prescribed_included": {
+              "var": "work_prescribed_included"
+            },
+            "work_prescribed_excluded": {
+              "var": "work_prescribed_excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "work_prescribed_excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "The prescribed exclusion applies to the whole definition, including prescribed inclusions."
+    },
+    {
+      "id": "fair-work-15p-15q-exclusive",
+      "variables": [
+        "low_bargaining_power",
+        "pay_at_or_below_comparable_employee",
+        "low_authority_over_work",
+        "prescribed_characteristics_satisfied",
+        "qualifying_contract_capacity_and_performs_work",
+        "all_or_significant_majority_of_contract_work",
+        "digital_platform_work",
+        "no_work_as_employee",
+        "road_transport_industry_work"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fair_work_15p_employee_like_worker",
+          "inputs": {
+            "qualifying_contract_capacity_and_performs_work": {
+              "var": "qualifying_contract_capacity_and_performs_work"
+            },
+            "all_or_significant_majority_of_contract_work": {
+              "var": "all_or_significant_majority_of_contract_work"
+            },
+            "digital_platform_work": {
+              "var": "digital_platform_work"
+            },
+            "no_work_as_employee": {
+              "var": "no_work_as_employee"
+            },
+            "two_or_more_criteria": {
+              "rule": {
+                "id": "fair_work_15p_two_criteria",
+                "inputs": {
+                  "low_bargaining_power": {
+                    "var": "low_bargaining_power"
+                  },
+                  "pay_at_or_below_comparable_employee": {
+                    "var": "pay_at_or_below_comparable_employee"
+                  },
+                  "low_authority_over_work": {
+                    "var": "low_authority_over_work"
+                  },
+                  "prescribed_characteristics_satisfied": {
+                    "var": "prescribed_characteristics_satisfied"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fair_work_15q_road_contractor",
+          "inputs": {
+            "qualifying_contract_capacity_and_performs_work": {
+              "var": "qualifying_contract_capacity_and_performs_work"
+            },
+            "all_or_significant_majority_of_contract_work": {
+              "var": "all_or_significant_majority_of_contract_work"
+            },
+            "no_work_as_employee": {
+              "var": "no_work_as_employee"
+            },
+            "road_transport_industry_work": {
+              "var": "road_transport_industry_work"
+            },
+            "not_employee_like_for_road_work_under_contract": {
+              "not": {
+                "rule": {
+                  "id": "fair_work_15p_employee_like_worker",
+                  "inputs": {
+                    "qualifying_contract_capacity_and_performs_work": {
+                      "var": "qualifying_contract_capacity_and_performs_work"
+                    },
+                    "all_or_significant_majority_of_contract_work": {
+                      "var": "all_or_significant_majority_of_contract_work"
+                    },
+                    "digital_platform_work": {
+                      "var": "digital_platform_work"
+                    },
+                    "no_work_as_employee": {
+                      "var": "no_work_as_employee"
+                    },
+                    "two_or_more_criteria": {
+                      "rule": {
+                        "id": "fair_work_15p_two_criteria",
+                        "inputs": {
+                          "low_bargaining_power": {
+                            "var": "low_bargaining_power"
+                          },
+                          "pay_at_or_below_comparable_employee": {
+                            "var": "pay_at_or_below_comparable_employee"
+                          },
+                          "low_authority_over_work": {
+                            "var": "low_authority_over_work"
+                          },
+                          "prescribed_characteristics_satisfied": {
+                            "var": "prescribed_characteristics_satisfied"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For the same person, work and services contract, section 15Q(1)(e) excludes the employee-like worker defined in section 15P."
     }
   ]
 }

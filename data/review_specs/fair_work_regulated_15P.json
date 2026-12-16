@@ -1,0 +1,132 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15P",
+  "provision_key": "v3:977f88336156aeedbaa4c083290e7ced7997d8e2d6d4308d37d97479d56d571f",
+  "provision_sha256": "63f60eb98d6a344d36b212b3010c060f2726293a2034969b62340bbb31197c3a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15P(1)": {
+      "start": 38,
+      "end": 1813,
+      "sha256": "0bb74a3ce522dd5071bc6a28e3f0af83f3cbb8bed2a13d7c3f44785fc492da8a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15p_two_criteria",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "low_bargaining_power",
+        "pay_at_or_below_comparable_employee",
+        "low_authority_over_work",
+        "prescribed_characteristics_satisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "low_bargaining_power"
+              },
+              {
+                "var": "pay_at_or_below_comparable_employee"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "low_bargaining_power"
+              },
+              {
+                "var": "low_authority_over_work"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "low_bargaining_power"
+              },
+              {
+                "var": "prescribed_characteristics_satisfied"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "pay_at_or_below_comparable_employee"
+              },
+              {
+                "var": "low_authority_over_work"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "pay_at_or_below_comparable_employee"
+              },
+              {
+                "var": "prescribed_characteristics_satisfied"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "low_authority_over_work"
+              },
+              {
+                "var": "prescribed_characteristics_satisfied"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(e) requires at least two of the four listed criteria. The prescribed-characteristics criterion is assessed under subsection (3), including any required combination. Subsection (4) disregards the specified instruments when assessing criteria.",
+      "passage_ids": [
+        "15P(1)"
+      ]
+    },
+    {
+      "id": "fair_work_15p_employee_like_worker",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualifying_contract_capacity_and_performs_work",
+        "all_or_significant_majority_of_contract_work",
+        "digital_platform_work",
+        "no_work_as_employee",
+        "two_or_more_criteria"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifying_contract_capacity_and_performs_work"
+          },
+          {
+            "var": "all_or_significant_majority_of_contract_work"
+          },
+          {
+            "var": "digital_platform_work"
+          },
+          {
+            "var": "no_work_as_employee"
+          },
+          {
+            "var": "two_or_more_criteria"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires paragraphs (a)\u2013(e). Contract capacity covers the individual, director or family member, trustee, or partner routes in (a), with work performed. The final input is the separate paragraph (e) test.",
+      "passage_ids": [
+        "15P(1)"
+      ]
+    }
+  ]
+}

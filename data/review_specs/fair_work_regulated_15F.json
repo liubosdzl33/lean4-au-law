@@ -1,0 +1,41 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15F",
+  "provision_key": "v3:3781768fc94b500752bcaff8361ef3e9ce94ca723e754699620ed65a0d6ac3f0",
+  "provision_sha256": "c5e328754de8de19417aefc62eb67c5267135fbcc1c2789eddbfcce1662829e0",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15F": {
+      "start": 0,
+      "end": 211,
+      "sha256": "c5e328754de8de19417aefc62eb67c5267135fbcc1c2789eddbfcce1662829e0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15f_regulated_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "digital_labour_platform_operator",
+        "road_transport_business"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "digital_labour_platform_operator"
+          },
+          {
+            "var": "road_transport_business"
+          }
+        ]
+      },
+      "review_note": "Section 15F includes either a digital labour platform operator under 15M or a road transport business under 15R.",
+      "passage_ids": [
+        "15F"
+      ]
+    }
+  ]
+}

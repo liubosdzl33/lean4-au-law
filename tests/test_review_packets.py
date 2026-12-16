@@ -3,14 +3,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from tools.export_review_packets import packets, read_drafts
+from tools.export_review_packets import packets, read_drafts, snapshot_drafts
 from tools.plan_source_segments import TASK, VERSION, append_checkpoint, make_segments
 from tools.propose_boolean_rule import lean_candidate, validate_candidate
 
 
 class ReviewPacketTests(unittest.TestCase):
     def setUp(self):
-        self.source = {"key": "example", "version_id": "v1", "sha256": "a" * 64,
+        self.source = {"key": "example", "title": "Example Act", "version_id": "v1", "sha256": "a" * 64,
                        "url": "https://example.org/act"}
         self.provision = {"label": "1", "provision_key": "key",
                           "text": "1 Example\nA person must hold a current licence."}
@@ -40,6 +40,12 @@ class ReviewPacketTests(unittest.TestCase):
             self.assertEqual(result[0]["source_text"], self.provision["text"])
             self.assertEqual(result[0]["missing_or_failed_segments"], [])
             self.assertEqual(result[0]["matching_rule_ids"], [])
+            output = Path(directory) / "snapshots"
+            self.assertEqual(snapshot_drafts(output, self.source, result, drafts, "test"), 1)
+            self.assertEqual(snapshot_drafts(output, self.source, result, drafts, "test"), 1)
+            snapshot = json.loads(next(output.glob("*.json")).read_text())
+            self.assertEqual(snapshot["segment"], self.segment)
+            self.assertEqual(snapshot["status"], "unreviewed")
 
     def test_rejects_tampered_candidate_and_configuration(self):
         with TemporaryDirectory() as directory:

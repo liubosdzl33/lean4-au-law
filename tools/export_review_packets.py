@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -111,6 +112,36 @@ def packets(source: dict, provisions: list[dict], drafts: dict, rules: list[dict
                                          p["segment_count"] != 1))
 
 
+def snapshot_drafts(directory: Path, source: dict, items: list[dict], drafts: dict, model: str) -> int:
+    """Save source-bound, unreviewed candidates for comparison without new inference."""
+    directory.mkdir(parents=True, exist_ok=True)
+    count = 0
+    for item in items:
+        for proposal in item["proposals"]:
+            segment = proposal["segment"]
+            row = drafts[segment["id"]]
+            record = {"status": "unreviewed",
+                      "source": {k: source[k] for k in ("key", "title", "version_id", "url", "sha256")},
+                      "provision": item["provision"], "provision_key": item["provision_key"],
+                      "provision_sha256": item["provision_sha256"], "extractor_version": 5,
+                      "segment": segment, "model": model, "candidate": row["candidate"],
+                      "formula": row["formula"], "evidence_span": row["evidence_span"],
+                      "lean_check": row["lean_check"], "attempts": row.get("attempts", [])}
+            if row.get("previous_attempts"):
+                record["previous_attempts"] = row["previous_attempts"]
+            payload = (json.dumps(record, indent=2, ensure_ascii=False) + "\n").encode()
+            name = sha256((segment["id"] + ":" + model).encode()).hexdigest()[:24] + ".json"
+            path = directory / name
+            if path.exists():
+                if path.read_bytes() != payload:
+                    raise ValueError(f"existing snapshot differs: {path}")
+            else:
+                with path.open("xb") as handle:
+                    handle.write(payload)
+            count += 1
+    return count
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-key", required=True)
@@ -122,6 +153,8 @@ def main() -> int:
     parser.add_argument("--ledger", type=Path, default=ROOT / "data/reviewed_rules.json")
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--output", type=Path, required=True, help="local JSONL destination")
+    parser.add_argument("--snapshot-dir", type=Path,
+                        help="also save source-bound draft JSON for comparison without model calls")
     args = parser.parse_args()
     if not 100 <= args.max_chars <= 12000 or args.limit < 1:
         parser.error("invalid max-chars or limit")
@@ -143,6 +176,8 @@ def main() -> int:
     drafts, incomplete = read_drafts(checkpoint, source, provisions, args.model, args.max_chars)
     items = packets(source, provisions, drafts, json.loads(args.ledger.read_text())["rules"],
                     args.max_chars, recovered)
+    if args.snapshot_dir:
+        snapshot_drafts(args.snapshot_dir, source, items[:args.limit], drafts, args.model)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.output.parent, delete=False) as handle:
         temporary = Path(handle.name)

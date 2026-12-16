@@ -1,0 +1,87 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15L",
+  "provision_key": "v3:88e9ce7f2a69b7782d1c8c2ebe79086b72d2cfa57c748f772b350002c303adde",
+  "provision_sha256": "11c5c282e4e7c0ef462ea6042290913e1f79f6c3e26e801b2d50995f74f88853",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15L": {
+      "start": 0,
+      "end": 1630,
+      "sha256": "11c5c282e4e7c0ef462ea6042290913e1f79f6c3e26e801b2d50995f74f88853"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15l_digital_labour_platform",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "online_application_website_or_system",
+        "operated_to_arrange_allocate_or_facilitate_labour",
+        "operator_engages_contractors",
+        "operator_intermediary_for_distinct_interdependent_user_sets",
+        "operator_processes_payments",
+        "associated_entity_processes_payments",
+        "contracted_person_processes_payments",
+        "prescribed_included_online_system",
+        "prescribed_excluded_system"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "online_application_website_or_system"
+                  },
+                  {
+                    "var": "operated_to_arrange_allocate_or_facilitate_labour"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "operator_engages_contractors"
+                      },
+                      {
+                        "var": "operator_intermediary_for_distinct_interdependent_user_sets"
+                      }
+                    ]
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "operator_processes_payments"
+                      },
+                      {
+                        "var": "associated_entity_processes_payments"
+                      },
+                      {
+                        "var": "contracted_person_processes_payments"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "prescribed_included_online_system"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "prescribed_excluded_system"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections (1)\u2013(3) combine the ordinary definition, prescribed inclusions and exclusions. Engagement and payment inputs concern the same independent contractors and their work. A contracted processor may act through interposed entities.",
+      "passage_ids": [
+        "15L"
+      ]
+    }
+  ]
+}

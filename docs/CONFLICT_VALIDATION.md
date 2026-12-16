@@ -1,8 +1,8 @@
 # Australian law interaction checks
 
 The [configured report](../reports/rule_conflict_checks.json) evaluates
-321 Boolean scenarios against reviewed rules. All 321 match their stated
-expectations. There are 261 disjoint scenarios and 60 with expected overlap.
+324 Boolean scenarios against reviewed rules. All 324 match their stated
+expectations. There are 264 disjoint scenarios and 60 with expected overlap.
 An overlap can represent an intended exception or override.
 
 For example, the Acts Interpretation Act section 2F check binds the
@@ -24,3 +24,7 @@ The [PDF continuation audit](../reports/pdf_continuations.json) records the
 recovered Governor-General Act section 4AA bindings. A configured check
 tests the shared qualification exclusion against the modeled death paths.
 The recovered text and its legal interpretation still require review.
+
+The Fair Work Act checks cover the prescribed exclusions in sections 15L
+and 15N and the mutually exclusive modeled statuses in sections 15P and
+15Q for the same work and contract.

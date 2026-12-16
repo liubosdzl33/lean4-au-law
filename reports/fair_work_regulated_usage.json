@@ -1,0 +1,100 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "model": "qwen3:8b",
+  "extractor_version": 5,
+  "artifacts_sha256": {
+    "reports/candidates/fair_work_regulated/15F.json": "90b9220dcad9f988493511fce340e2305676c001bbedf541d0061fc2cc8d0e2a",
+    "reports/candidates/fair_work_regulated/15G.json": "ef58342a617d9216750b5094f281371c987959d015c55cba78825cbd3118b301",
+    "reports/candidates/fair_work_regulated/15L.json": "c19f206a7fb6fa79829b57f7a0f5b73a058c269d949314210851ffef8a7c53e9",
+    "reports/candidates/fair_work_regulated/15M.json": "7c04335cc862d0400c395a7ff668223bcbcd11aa47875490499ac33bb370166d",
+    "reports/candidates/fair_work_regulated/15N.json": "41782fa8447bc0de2136876c95ad73e8df2250fde667931cec04909e5182a5de",
+    "reports/candidates/fair_work_regulated/15R.json": "21aeb263f4bbbb1c937937090cea925f361e602e392bb3c71c083fcb87a87453",
+    "reports/candidates/fair_work_regulated/failed_segments.json": "096047a83374db2f288b0ec98554f112085a5b6a38a807c9c12521203d754679"
+  },
+  "segments": [
+    {
+      "provision": "15F",
+      "status": "unreviewed",
+      "artifact": "reports/candidates/fair_work_regulated/15F.json",
+      "attempts": 1,
+      "prompt_tokens": 349,
+      "generated_tokens": 170,
+      "model_elapsed_ms": 1862.35
+    },
+    {
+      "provision": "15G",
+      "status": "unreviewed",
+      "artifact": "reports/candidates/fair_work_regulated/15G.json",
+      "attempts": 1,
+      "prompt_tokens": 351,
+      "generated_tokens": 204,
+      "model_elapsed_ms": 2391.85
+    },
+    {
+      "provision": "15L",
+      "status": "unreviewed",
+      "artifact": "reports/candidates/fair_work_regulated/15L.json",
+      "attempts": 1,
+      "prompt_tokens": 654,
+      "generated_tokens": 303,
+      "model_elapsed_ms": 3772.57
+    },
+    {
+      "provision": "15M",
+      "status": "unreviewed",
+      "artifact": "reports/candidates/fair_work_regulated/15M.json",
+      "attempts": 1,
+      "prompt_tokens": 339,
+      "generated_tokens": 259,
+      "model_elapsed_ms": 2705.85
+    },
+    {
+      "provision": "15N",
+      "status": "unreviewed",
+      "artifact": "reports/candidates/fair_work_regulated/15N.json",
+      "attempts": 3,
+      "prompt_tokens": 1440,
+      "generated_tokens": 627,
+      "model_elapsed_ms": 7371.44
+    },
+    {
+      "provision": "15R",
+      "status": "unreviewed",
+      "artifact": "reports/candidates/fair_work_regulated/15R.json",
+      "attempts": 2,
+      "prompt_tokens": 845,
+      "generated_tokens": 551,
+      "model_elapsed_ms": 6371.59
+    },
+    {
+      "provision": "15KA",
+      "status": "failed",
+      "artifact": "reports/candidates/fair_work_regulated/failed_segments.json",
+      "attempts": 3,
+      "prompt_tokens": 1963,
+      "generated_tokens": 1043,
+      "model_elapsed_ms": 12135.29
+    },
+    {
+      "provision": "15P",
+      "status": "failed",
+      "artifact": "reports/candidates/fair_work_regulated/failed_segments.json",
+      "attempts": 3,
+      "prompt_tokens": 2715,
+      "generated_tokens": 1079,
+      "model_elapsed_ms": 12548.98
+    },
+    {
+      "provision": "15Q",
+      "status": "failed",
+      "artifact": "reports/candidates/fair_work_regulated/failed_segments.json",
+      "attempts": 3,
+      "prompt_tokens": 2170,
+      "generated_tokens": 1315,
+      "model_elapsed_ms": 15598.74
+    }
+  ],
+  "limits": "Selected campaign segments only. Model time excludes queue waiting and Lean compilation. Checked drafts remain unreviewed."
+}

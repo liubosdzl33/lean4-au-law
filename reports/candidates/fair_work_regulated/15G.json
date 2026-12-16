@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15G",
+  "provision_key": "v3:a829a874ccc66e1d5f82477847533e6b50822abf3ad1edced444fa07aade852b",
+  "provision_sha256": "d87221670c87bc0026ff9c526e3822ed99ef80ccd3360f4881019e34264956df",
+  "extractor_version": 5,
+  "segment": {
+    "id": "5c14756674a093089590face5606f9f6055a9f770fddcfcd0b381556bab75b9a",
+    "provision": "15G",
+    "provision_key": "v3:a829a874ccc66e1d5f82477847533e6b50822abf3ad1edced444fa07aade852b",
+    "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15G Meaning of regulated worker",
+    "provision_sha256": "d87221670c87bc0026ff9c526e3822ed99ef80ccd3360f4881019e34264956df",
+    "start": 0,
+    "end": 207,
+    "sha256": "d87221670c87bc0026ff9c526e3822ed99ef80ccd3360f4881019e34264956df"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "is_regulated_worker",
+    "meaning": "true means the person meets the condition in section 15G of the Fair Work Act 2009",
+    "inputs": [
+      "is_employee_like_worker",
+      "is_regulated_road_transport_contractor"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_employee_like_worker",
+          "value": true
+        },
+        {
+          "input": "is_regulated_road_transport_contractor",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "reference to 'employee - like worker' and 'regulated road transport contractor' requires additional definitions from sections 15P and 15Q",
+      "no mention of exclusions or exceptions",
+      "no indication of how to determine 'employee - like worker' or 'regulated road transport contractor'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_employee_like_worker"
+      },
+      {
+        "var": "is_regulated_road_transport_contractor"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 32,
+    "end": 66,
+    "sha256": "ef3992bddc996eaeb57e35c365bf810f99d133b20bbe7a899765a5d8f0030c9b"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2391.85,
+        "prompt_tokens": 351,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 204,
+        "load_duration_ns": 131357591
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "0401d2e7d03d0243e748db7245d4ee11a9ff27b5418cf0fde994d40b6f8e6cc4",
+  "scenarios_sha256": "39061eba9cde314939d47a98309db845b1180baac494a0cb335bd819cdd28968",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -8013,6 +8013,75 @@
           "source_key": "governor-general-act-1974",
           "provision": "4AA",
           "sha256": "da19f0704fa846d00337ca62000b7a470d7b8ce920e17cfdc40c976f66fc2a0a"
+        }
+      ]
+    },
+    {
+      "id": "fair_work_15l_digital_labour_platform-exclusion",
+      "interpretation": "The prescribed exclusion applies to the whole definition, including prescribed inclusions.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 149,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_work_15l_digital_labour_platform",
+          "source_key": "fair-work-act-2009",
+          "provision": "15L",
+          "sha256": "16cfed8742588e0f3527694b42918955159e75efd1374ad0147adb8da8854679"
+        }
+      ]
+    },
+    {
+      "id": "fair_work_15n_digital_platform_work-exclusion",
+      "interpretation": "The prescribed exclusion applies to the whole definition, including prescribed inclusions.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 9,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_work_15n_digital_platform_work",
+          "source_key": "fair-work-act-2009",
+          "provision": "15N",
+          "sha256": "fcd7a15ee3ebe7371f7edd966dfc79a6d3ec10386ee2c42a9d4b41e40f8301bd"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-15p-15q-exclusive",
+      "interpretation": "For the same person, work and services contract, section 15Q(1)(e) excludes the employee-like worker defined in section 15P.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 22,
+      "barred": 21,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fair_work_15p_employee_like_worker",
+          "source_key": "fair-work-act-2009",
+          "provision": "15P",
+          "sha256": "e0e95cf0e4571fe48a988a9db36b2a152204669758075afb841c8210289ae90d"
+        },
+        {
+          "id": "fair_work_15p_two_criteria",
+          "source_key": "fair-work-act-2009",
+          "provision": "15P",
+          "sha256": "0ee77d9e556224a00119d4a868df665fda1638c4d265e9154d5bf79439d505ff"
+        },
+        {
+          "id": "fair_work_15q_road_contractor",
+          "source_key": "fair-work-act-2009",
+          "provision": "15Q",
+          "sha256": "f1c30379ff94a62f053e724d15a70a64072b6e91e150bd1e644554258ed7836a"
         }
       ]
     }

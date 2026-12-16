@@ -1,0 +1,63 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15N",
+  "provision_key": "v3:35f3bdb7d1320ba5b2f8029052fe89f5d6c63ceb330023277b2848cd21bfbafd",
+  "provision_sha256": "6b6f56dd08cefdae424e15b7f4add2c8839b30b51d46d1c08df8c682fb22929b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15N": {
+      "start": 0,
+      "end": 748,
+      "sha256": "6b6f56dd08cefdae424e15b7f4add2c8839b30b51d46d1c08df8c682fb22929b"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15n_digital_platform_work",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "independent_contractor_performs_work",
+        "contract_performed_through_platform_or_arranged_by_platform",
+        "payment_made_for_work",
+        "work_prescribed_included",
+        "work_prescribed_excluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "independent_contractor_performs_work"
+                  },
+                  {
+                    "var": "contract_performed_through_platform_or_arranged_by_platform"
+                  },
+                  {
+                    "var": "payment_made_for_work"
+                  }
+                ]
+              },
+              {
+                "var": "work_prescribed_included"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "work_prescribed_excluded"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1) includes paid independent-contractor work with the specified platform contract connection or prescribed work. Subsection (2) excludes prescribed work. The contract input includes performance through the platform or arrangement or facilitation by it.",
+      "passage_ids": [
+        "15N"
+      ]
+    }
+  ]
+}

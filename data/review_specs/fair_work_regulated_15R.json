@@ -1,0 +1,49 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15R",
+  "provision_key": "v3:629ad4f9e3d16c36c99097da6c2eadd9dd49f00e1c879424eeb19cbc84fe1dd7",
+  "provision_sha256": "041b65bc30d82fb0319c25f216f237ff969137f90a2def118bd264b8228a0493",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15R(1)": {
+      "start": 39,
+      "end": 406,
+      "sha256": "559c9d93a326d07f3176011e6f12cbc7cfcb800ef163c655e00ca3616155f5a1"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15r_road_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "receives_services_under_contract",
+        "contract_provides_road_transport_work",
+        "prescribed_constitutional_corporation_or_class"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "receives_services_under_contract"
+              },
+              {
+                "var": "contract_provides_road_transport_work"
+              }
+            ]
+          },
+          {
+            "var": "prescribed_constitutional_corporation_or_class"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) covers receipt of services under a contract for road transport industry work or the prescribed constitutional corporation route. The latter requires the applicable regulatory prescription.",
+      "passage_ids": [
+        "15R(1)"
+      ]
+    }
+  ]
+}

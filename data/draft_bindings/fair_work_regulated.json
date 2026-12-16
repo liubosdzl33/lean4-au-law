@@ -1,0 +1,257 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15F.json",
+      "reviewed_rule": "fair_work_15f_regulated_business",
+      "variables": [
+        "platformOperator",
+        "roadBusiness"
+      ],
+      "candidate_bindings": {
+        "digital_labour_platform_operator": {
+          "var": "platformOperator"
+        },
+        "road_transport_business": {
+          "var": "roadBusiness"
+        }
+      },
+      "reviewed_bindings": {
+        "digital_labour_platform_operator": {
+          "var": "platformOperator"
+        },
+        "road_transport_business": {
+          "var": "roadBusiness"
+        }
+      },
+      "assumptions": "The two defined statuses are independent inputs for the same person."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15G.json",
+      "reviewed_rule": "fair_work_15g_regulated_worker",
+      "variables": [
+        "employeeLike",
+        "roadContractor"
+      ],
+      "candidate_bindings": {
+        "is_employee_like_worker": {
+          "var": "employeeLike"
+        },
+        "is_regulated_road_transport_contractor": {
+          "var": "roadContractor"
+        }
+      },
+      "reviewed_bindings": {
+        "employee_like_worker": {
+          "var": "employeeLike"
+        },
+        "regulated_road_transport_contractor": {
+          "var": "roadContractor"
+        }
+      },
+      "assumptions": "The two statuses are supplied for the same person and work."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15L.json",
+      "reviewed_rule": "fair_work_15l_digital_labour_platform",
+      "variables": [
+        "online",
+        "operated",
+        "engages",
+        "intermediary",
+        "operatorPays",
+        "associatedPays",
+        "contractedPays",
+        "included",
+        "excluded"
+      ],
+      "candidate_bindings": {
+        "operator_engages_independent_contractors": {
+          "var": "engages"
+        },
+        "operator_intermediary_for_multiple_users": {
+          "var": "intermediary"
+        },
+        "operator_processes_payments": {
+          "var": "operatorPays"
+        },
+        "associated_entity_processes_payments": {
+          "var": "associatedPays"
+        },
+        "contracted_person_processes_payments": {
+          "var": "contractedPays"
+        }
+      },
+      "reviewed_bindings": {
+        "online_application_website_or_system": {
+          "var": "online"
+        },
+        "operated_to_arrange_allocate_or_facilitate_labour": {
+          "var": "operated"
+        },
+        "operator_engages_contractors": {
+          "var": "engages"
+        },
+        "operator_intermediary_for_distinct_interdependent_user_sets": {
+          "var": "intermediary"
+        },
+        "operator_processes_payments": {
+          "var": "operatorPays"
+        },
+        "associated_entity_processes_payments": {
+          "var": "associatedPays"
+        },
+        "contracted_person_processes_payments": {
+          "var": "contractedPays"
+        },
+        "prescribed_included_online_system": {
+          "var": "included"
+        },
+        "prescribed_excluded_system": {
+          "var": "excluded"
+        }
+      },
+      "assumptions": "Assume intermediary and payment inputs refer to the specified users and contractors. The draft omits the base conditions and prescription rules and groups payment alternatives incorrectly."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15M.json",
+      "reviewed_rule": "fair_work_15m_platform_operator",
+      "variables": [
+        "operator",
+        "enters",
+        "facilitates",
+        "employeeWork"
+      ],
+      "candidate_bindings": {
+        "operator_of_digital_labour_platform": {
+          "var": "operator"
+        },
+        "enters_into_services_contract": {
+          "var": "enters"
+        },
+        "facilitates_services_contract": {
+          "var": "facilitates"
+        },
+        "work_performed_by_employee_like_workers": {
+          "var": "employeeWork"
+        }
+      },
+      "reviewed_bindings": {
+        "operator_of_digital_labour_platform": {
+          "var": "operator"
+        },
+        "enters_services_contract": {
+          "var": "enters"
+        },
+        "facilitates_services_contract": {
+          "var": "facilitates"
+        },
+        "work_under_contract_by_employee_like_workers": {
+          "var": "employeeWork"
+        }
+      },
+      "assumptions": "All contract inputs concern the same services contract. The draft allows facilitation without platform operator status."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15N.json",
+      "reviewed_rule": "fair_work_15n_digital_platform_work",
+      "variables": [
+        "independent",
+        "through",
+        "arranged",
+        "paid",
+        "included",
+        "excluded"
+      ],
+      "candidate_bindings": {
+        "is_independent_contractor": {
+          "var": "independent"
+        },
+        "is_services_contract_through_platform": {
+          "var": "through"
+        },
+        "is_payment_made": {
+          "var": "paid"
+        }
+      },
+      "reviewed_bindings": {
+        "independent_contractor_performs_work": {
+          "var": "independent"
+        },
+        "contract_performed_through_platform_or_arranged_by_platform": {
+          "or": [
+            {
+              "var": "through"
+            },
+            {
+              "var": "arranged"
+            }
+          ]
+        },
+        "payment_made_for_work": {
+          "var": "paid"
+        },
+        "work_prescribed_included": {
+          "var": "included"
+        },
+        "work_prescribed_excluded": {
+          "var": "excluded"
+        }
+      },
+      "assumptions": "Assume the contractor performs the work. The draft omits platform arrangement or facilitation and prescribed inclusions and exclusions."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15R.json",
+      "reviewed_rule": "fair_work_15r_road_business",
+      "variables": [
+        "receives",
+        "roadWork",
+        "corporation",
+        "class",
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "receives_services_under_services_contract": {
+          "var": "receives"
+        },
+        "services_contract_provides_road_transport_work": {
+          "var": "roadWork"
+        },
+        "is_constitutional_corporation": {
+          "var": "corporation"
+        },
+        "included_in_class_of_constitutional_corporation": {
+          "var": "class"
+        },
+        "prescribed_by_regulations": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "receives_services_under_contract": {
+          "var": "receives"
+        },
+        "contract_provides_road_transport_work": {
+          "var": "roadWork"
+        },
+        "prescribed_constitutional_corporation_or_class": {
+          "and": [
+            {
+              "var": "prescribed"
+            },
+            {
+              "or": [
+                {
+                  "var": "corporation"
+                },
+                {
+                  "var": "class"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "The prescribed route covers a constitutional corporation or a member of a prescribed class. The draft requires both corporation and class membership."
+    }
+  ]
+}

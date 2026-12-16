@@ -1,0 +1,124 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15R",
+  "provision_key": "v3:629ad4f9e3d16c36c99097da6c2eadd9dd49f00e1c879424eeb19cbc84fe1dd7",
+  "provision_sha256": "041b65bc30d82fb0319c25f216f237ff969137f90a2def118bd264b8228a0493",
+  "extractor_version": 5,
+  "segment": {
+    "id": "e2e1c72681e727a93ff3ba2370a3c403712d3bbfa6df233ecb3c77f028a4bb98",
+    "provision": "15R",
+    "provision_key": "v3:629ad4f9e3d16c36c99097da6c2eadd9dd49f00e1c879424eeb19cbc84fe1dd7",
+    "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision C — Road transport industry / section 15R Meaning of road transport business",
+    "provision_sha256": "041b65bc30d82fb0319c25f216f237ff969137f90a2def118bd264b8228a0493",
+    "start": 0,
+    "end": 557,
+    "sha256": "041b65bc30d82fb0319c25f216f237ff969137f90a2def118bd264b8228a0493"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "is_road_transport_business",
+    "meaning": "true means the person meets the definition in section 15R of the Fair Work Act 2009",
+    "inputs": [
+      "receives_services_under_services_contract",
+      "services_contract_provides_road_transport_work",
+      "is_constitutional_corporation",
+      "included_in_class_of_constitutional_corporation",
+      "prescribed_by_regulations"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "receives_services_under_services_contract",
+          "value": true
+        },
+        {
+          "input": "services_contract_provides_road_transport_work",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_constitutional_corporation",
+          "value": true
+        },
+        {
+          "input": "included_in_class_of_constitutional_corporation",
+          "value": true
+        },
+        {
+          "input": "prescribed_by_regulations",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the definition of 'road transport industry' is not modeled",
+      "the meaning of 'services contract' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "receives_services_under_services_contract"
+          },
+          {
+            "var": "services_contract_provides_road_transport_work"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "is_constitutional_corporation"
+          },
+          {
+            "var": "included_in_class_of_constitutional_corporation"
+          },
+          {
+            "var": "prescribed_by_regulations"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 38,
+    "sha256": "722a28ee9095289a98d4b89c2da16125071ad27d44b68f39c8380a5e17627bde"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3855.15,
+        "prompt_tokens": 413,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 317,
+        "load_duration_ns": 140815957
+      },
+      "error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2516.44,
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 234,
+        "load_duration_ns": 212957602
+      }
+    }
+  ]
+}

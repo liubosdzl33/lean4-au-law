@@ -55,3 +55,8 @@ The [local v6 trial](../reports/governor_4aa_v6_usage.json) records two
 failed attempts at subsection (1) and one checked draft for subsection (4).
 The checked draft omits two prerequisites. Its successful Lean check therefore
 does not establish the complete statutory condition.
+
+Use `--snapshot-dir` with the packet exporter to save validated local
+candidate records for Boolean comparison without calling the model again.
+Snapshots retain segment offsets and hashes. A segment can cover only part
+of a provision.

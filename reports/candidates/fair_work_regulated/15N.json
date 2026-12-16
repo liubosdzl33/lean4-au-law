@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15N",
+  "provision_key": "v3:35f3bdb7d1320ba5b2f8029052fe89f5d6c63ceb330023277b2848cd21bfbafd",
+  "provision_sha256": "6b6f56dd08cefdae424e15b7f4add2c8839b30b51d46d1c08df8c682fb22929b",
+  "extractor_version": 5,
+  "segment": {
+    "id": "0db5a59dc6f1ec2a03ec6ef820a481b12bb6f267251ee41c45702a4167099e95",
+    "provision": "15N",
+    "provision_key": "v3:35f3bdb7d1320ba5b2f8029052fe89f5d6c63ceb330023277b2848cd21bfbafd",
+    "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B — Digital platform work / section 15N Meaning of digital platform work",
+    "provision_sha256": "6b6f56dd08cefdae424e15b7f4add2c8839b30b51d46d1c08df8c682fb22929b",
+    "start": 0,
+    "end": 748,
+    "sha256": "6b6f56dd08cefdae424e15b7f4add2c8839b30b51d46d1c08df8c682fb22929b"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "is_digital_platform_work",
+    "meaning": "true means the work is performed by an independent contractor under a services contract through or by means of a digital labour platform, and payment is made for that work",
+    "inputs": [
+      "is_independent_contractor",
+      "is_services_contract_through_platform",
+      "is_payment_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_independent_contractor",
+          "value": true
+        },
+        {
+          "input": "is_services_contract_through_platform",
+          "value": true
+        },
+        {
+          "input": "is_payment_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "missing context on what constitutes a digital labour platform",
+      "missing context on what constitutes an independent contractor",
+      "missing context on what constitutes a services contract",
+      "missing context on what constitutes payment"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_independent_contractor"
+      },
+      {
+        "var": "is_services_contract_through_platform"
+      },
+      {
+        "var": "is_payment_made"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 126,
+    "end": 368,
+    "sha256": "119ccf8162a8d7587aa59431fcf3a9495b4e5a4ac7b07d81896c89fcd2b6752b"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2413.69,
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 223,
+        "load_duration_ns": 138437612
+      },
+      "error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2123.5,
+        "prompt_tokens": 485,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 132139215
+      },
+      "error": "evidence must be one of the supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2834.25,
+        "prompt_tokens": 487,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 126989400
+      }
+    }
+  ]
+}

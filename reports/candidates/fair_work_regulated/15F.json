@@ -1,0 +1,80 @@
+{
+  "status": "unreviewed",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "15F",
+  "provision_key": "v3:3781768fc94b500752bcaff8361ef3e9ce94ca723e754699620ed65a0d6ac3f0",
+  "provision_sha256": "c5e328754de8de19417aefc62eb67c5267135fbcc1c2789eddbfcce1662829e0",
+  "extractor_version": 5,
+  "segment": {
+    "id": "7d3785d712fbb6637d451219d0f2d9d9b06d977103a64b8abe5904ca65353327",
+    "provision": "15F",
+    "provision_key": "v3:3781768fc94b500752bcaff8361ef3e9ce94ca723e754699620ed65a0d6ac3f0",
+    "locator": "Chapter 1 — Introduction / Part 1 ‑ 2 — Definitions / Division 3A — Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A — General / section 15F Meaning of regulated business",
+    "provision_sha256": "c5e328754de8de19417aefc62eb67c5267135fbcc1c2789eddbfcce1662829e0",
+    "start": 0,
+    "end": 211,
+    "sha256": "c5e328754de8de19417aefc62eb67c5267135fbcc1c2789eddbfcce1662829e0"
+  },
+  "model": "qwen3:8b",
+  "candidate": {
+    "name": "regulated_business",
+    "meaning": "true means the person is a digital labour platform operator (see section 15M) or the person is a road transport business (see subsection 15R)",
+    "inputs": [
+      "digital_labour_platform_operator",
+      "road_transport_business"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "digital_labour_platform_operator",
+          "value": true
+        },
+        {
+          "input": "road_transport_business",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "reference to section 15M and subsection 15R is not modeled",
+      "definition of 'digital labour platform operator' and 'road transport business' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "digital_labour_platform_operator"
+      },
+      {
+        "var": "road_transport_business"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 70,
+    "sha256": "02f46046ffca1c47d02d57dc44ff8a5d376fbebca5d8c50fc302b41f296c1510"
+  },
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1862.35,
+        "prompt_tokens": 349,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 130283384
+      }
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "model": "qwen3:8b",
+  "extractor_version": 5,
+  "segments": [
+    {
+      "segment": {
+        "id": "9efb3443acc353b1cb9f5444dd35084ed78a4a7e0c8550dfd010ca9fbf1f0790",
+        "provision": "15KA",
+        "provision_key": "v3:1ca6143478a960a37a501b4ee124605d93d112191e11f3e4223f8bf96f386578",
+        "locator": "Chapter 1 \u2014 Introduction / Part 1 \u2011 2 \u2014 Definitions / Division 3A \u2014 Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision A \u2014 General / section 15KA Specific provision about the effect of certain provisions in determining whether a person is an employee or an employer",
+        "provision_sha256": "7b93b732d16762212263d4fefa491bc0d8d32bdac44bee3e333400e96332f208",
+        "start": 0,
+        "end": 1420,
+        "sha256": "7b93b732d16762212263d4fefa491bc0d8d32bdac44bee3e333400e96332f208"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4266.56,
+            "prompt_tokens": 639,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 374,
+            "load_duration_ns": 128839908
+          },
+          "error": "evidence must be one of the supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4579.75,
+            "prompt_tokens": 658,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 342,
+            "load_duration_ns": 138541368
+          },
+          "error": "formula must reference every declared input; unused inputs: ['regulated_road_transport_contractor']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3288.98,
+            "prompt_tokens": 666,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 327,
+            "load_duration_ns": 136585724
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    {
+      "segment": {
+        "id": "826b3a1abb59b7f7ed1211d053f20620401bd92ed5b71b16d072bab11308f32e",
+        "provision": "15P",
+        "provision_key": "v3:977f88336156aeedbaa4c083290e7ced7997d8e2d6d4308d37d97479d56d571f",
+        "locator": "Chapter 1 \u2014 Introduction / Part 1 \u2011 2 \u2014 Definitions / Division 3A \u2014 Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision B \u2014 Digital platform work / section 15P Meaning of employee \u2011 like worker",
+        "provision_sha256": "63f60eb98d6a344d36b212b3010c060f2726293a2034969b62340bbb31197c3a",
+        "start": 0,
+        "end": 2411,
+        "sha256": "63f60eb98d6a344d36b212b3010c060f2726293a2034969b62340bbb31197c3a"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3320.65,
+            "prompt_tokens": 873,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 304,
+            "load_duration_ns": 126886934
+          },
+          "error": "formula must reference every declared input; unused inputs: ['does_not_perform_work_as_employee', 'performs_all_or_significant_majority_of_work', 'work_is_digital_platform_work']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5196.93,
+            "prompt_tokens": 921,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 405,
+            "load_duration_ns": 126748026
+          },
+          "error": "formula must reference every declared input; unused inputs: ['does_not_perform_work_as_employee', 'performs_all_or_significant_majority_of_work', 'work_is_digital_platform_work']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4031.4,
+            "prompt_tokens": 921,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 370,
+            "load_duration_ns": 130686784
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    {
+      "segment": {
+        "id": "d913f8b58d625803724e203b17e3fdd1af3304bdf7da621d6d6aa4d6114a87ad",
+        "provision": "15Q",
+        "provision_key": "v3:14cb7e1d6124a0b4bd2f830e232330d4e73533be75c238e27f29cdbf450f01ed",
+        "locator": "Chapter 1 \u2014 Introduction / Part 1 \u2011 2 \u2014 Definitions / Division 3A \u2014 Definitions relating to regulated workers and persons in a road transport contractual chain / Subdivision C \u2014 Road transport industry / section 15Q Meaning of regulated road transport contractor",
+        "provision_sha256": "6e0af1acc7d93840c84b6dbb8862fbcd260754df668fe8bba47134ec8510228e",
+        "start": 0,
+        "end": 1693,
+        "sha256": "6e0af1acc7d93840c84b6dbb8862fbcd260754df668fe8bba47134ec8510228e"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5753.92,
+            "prompt_tokens": 692,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 465,
+            "load_duration_ns": 128816117
+          },
+          "error": "formula must reference every declared input; unused inputs: ['not_employee_like_worker', 'performs_all_or_significant_majority_of_work', 'work_in_road_transport_industry']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4703.9,
+            "prompt_tokens": 738,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 414,
+            "load_duration_ns": 136261670
+          },
+          "error": "formula must reference every declared input; unused inputs: ['does_not_perform_as_employee', 'performs_all_or_significant_majority_of_work', 'work_in_road_transport_industry']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5140.92,
+            "prompt_tokens": 740,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 436,
+            "load_duration_ns": 127613566
+          },
+          "error": "formula must reference every declared input; unused inputs: ['does_not_perform_as_employee', 'performs_all_or_significant_majority_of_work', 'work_in_road_transport_industry']"
+        }
+      ]
+    }
+  ]
+}

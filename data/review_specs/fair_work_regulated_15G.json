@@ -1,0 +1,41 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15G",
+  "provision_key": "v3:a829a874ccc66e1d5f82477847533e6b50822abf3ad1edced444fa07aade852b",
+  "provision_sha256": "d87221670c87bc0026ff9c526e3822ed99ef80ccd3360f4881019e34264956df",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15G": {
+      "start": 0,
+      "end": 207,
+      "sha256": "d87221670c87bc0026ff9c526e3822ed99ef80ccd3360f4881019e34264956df"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15g_regulated_worker",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "employee_like_worker",
+        "regulated_road_transport_contractor"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employee_like_worker"
+          },
+          {
+            "var": "regulated_road_transport_contractor"
+          }
+        ]
+      },
+      "review_note": "Section 15G includes either an employee-like worker under 15P or a regulated road transport contractor under 15Q.",
+      "passage_ids": [
+        "15G"
+      ]
+    }
+  ]
+}

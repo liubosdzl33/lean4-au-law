@@ -1,0 +1,1465 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15F.json",
+      "candidate_sha256": "90b9220dcad9f988493511fce340e2305676c001bbedf541d0061fc2cc8d0e2a",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:3781768fc94b500752bcaff8361ef3e9ce94ca723e754699620ed65a0d6ac3f0",
+      "reviewed_rule": "fair_work_15f_regulated_business",
+      "reviewed_formula_sha256": "48836062d26830b218f9534bb58308b9dafb82323f101a08a84ce4af423ef6fb",
+      "assumptions": "The two defined statuses are independent inputs for the same person.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "platformOperator": false,
+            "roadBusiness": true
+          },
+          "candidate_inputs": {
+            "digital_labour_platform_operator": false,
+            "road_transport_business": true
+          },
+          "reviewed_inputs": {
+            "digital_labour_platform_operator": false,
+            "road_transport_business": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "platformOperator": true,
+            "roadBusiness": false
+          },
+          "candidate_inputs": {
+            "digital_labour_platform_operator": true,
+            "road_transport_business": false
+          },
+          "reviewed_inputs": {
+            "digital_labour_platform_operator": true,
+            "road_transport_business": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15G.json",
+      "candidate_sha256": "ef58342a617d9216750b5094f281371c987959d015c55cba78825cbd3118b301",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:a829a874ccc66e1d5f82477847533e6b50822abf3ad1edced444fa07aade852b",
+      "reviewed_rule": "fair_work_15g_regulated_worker",
+      "reviewed_formula_sha256": "443f9abe268e89ebaa225bb51833c18ee4dc1cd9ede35a38f996f7e388882cf5",
+      "assumptions": "The two statuses are supplied for the same person and work.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employeeLike": false,
+            "roadContractor": true
+          },
+          "candidate_inputs": {
+            "is_employee_like_worker": false,
+            "is_regulated_road_transport_contractor": true
+          },
+          "reviewed_inputs": {
+            "employee_like_worker": false,
+            "regulated_road_transport_contractor": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employeeLike": true,
+            "roadContractor": false
+          },
+          "candidate_inputs": {
+            "is_employee_like_worker": true,
+            "is_regulated_road_transport_contractor": false
+          },
+          "reviewed_inputs": {
+            "employee_like_worker": true,
+            "regulated_road_transport_contractor": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15L.json",
+      "candidate_sha256": "c19f206a7fb6fa79829b57f7a0f5b73a058c269d949314210851ffef8a7c53e9",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:88e9ce7f2a69b7782d1c8c2ebe79086b72d2cfa57c748f772b350002c303adde",
+      "reviewed_rule": "fair_work_15l_digital_labour_platform",
+      "reviewed_formula_sha256": "413f8392f916383771bbf2776e98a451f15fc42d406405ff7b7570ab9d6b0d59",
+      "assumptions": "Assume intermediary and payment inputs refer to the specified users and contractors. The draft omits the base conditions and prescription rules and groups payment alternatives incorrectly.",
+      "assignments": 512,
+      "differences": 339,
+      "counterexamples": [
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": false,
+            "contractedPays": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": false
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": false,
+            "prescribed_included_online_system": true,
+            "prescribed_excluded_system": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": false,
+            "contractedPays": true,
+            "included": false,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": false,
+            "contractedPays": true,
+            "included": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": false,
+            "contractedPays": true,
+            "included": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": true,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": true,
+            "contractedPays": false,
+            "included": false,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": true,
+            "contractedPays": false,
+            "included": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": true,
+            "contractedPays": false,
+            "included": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false,
+            "prescribed_included_online_system": true,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": true,
+            "contractedPays": true,
+            "included": false,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": true,
+            "contractedPays": true,
+            "included": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": false,
+            "associatedPays": true,
+            "contractedPays": true,
+            "included": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": false,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": true,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": false,
+            "contractedPays": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": false
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": false,
+            "prescribed_included_online_system": true,
+            "prescribed_excluded_system": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": false,
+            "contractedPays": true,
+            "included": false,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": false,
+            "contractedPays": true,
+            "included": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": false,
+            "contractedPays": true,
+            "included": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": false,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": true,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": true,
+            "contractedPays": false,
+            "included": false,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": true,
+            "contractedPays": false,
+            "included": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": true,
+            "contractedPays": false,
+            "included": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": false,
+            "prescribed_included_online_system": true,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": true,
+            "contractedPays": true,
+            "included": false,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": true,
+            "contractedPays": true,
+            "included": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": false,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "online": false,
+            "operated": false,
+            "engages": false,
+            "intermediary": false,
+            "operatorPays": true,
+            "associatedPays": true,
+            "contractedPays": true,
+            "included": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "operator_engages_independent_contractors": false,
+            "operator_intermediary_for_multiple_users": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true
+          },
+          "reviewed_inputs": {
+            "online_application_website_or_system": false,
+            "operated_to_arrange_allocate_or_facilitate_labour": false,
+            "operator_engages_contractors": false,
+            "operator_intermediary_for_distinct_interdependent_user_sets": false,
+            "operator_processes_payments": true,
+            "associated_entity_processes_payments": true,
+            "contracted_person_processes_payments": true,
+            "prescribed_included_online_system": true,
+            "prescribed_excluded_system": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15M.json",
+      "candidate_sha256": "7c04335cc862d0400c395a7ff668223bcbcd11aa47875490499ac33bb370166d",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:f566785dedb2b3ce9dd9f3a6a270d33e748ae33034bc1ab8e5d62052341d2b81",
+      "reviewed_rule": "fair_work_15m_platform_operator",
+      "reviewed_formula_sha256": "7c9cddbcec7b599c96104048f9c90477a89c48000c4e8485a689601a8d6d301a",
+      "assumptions": "All contract inputs concern the same services contract. The draft allows facilitation without platform operator status.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "operator": false,
+            "enters": false,
+            "facilitates": true,
+            "employeeWork": true
+          },
+          "candidate_inputs": {
+            "operator_of_digital_labour_platform": false,
+            "enters_into_services_contract": false,
+            "facilitates_services_contract": true,
+            "work_performed_by_employee_like_workers": true
+          },
+          "reviewed_inputs": {
+            "operator_of_digital_labour_platform": false,
+            "enters_services_contract": false,
+            "facilitates_services_contract": true,
+            "work_under_contract_by_employee_like_workers": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "operator": false,
+            "enters": true,
+            "facilitates": true,
+            "employeeWork": true
+          },
+          "candidate_inputs": {
+            "operator_of_digital_labour_platform": false,
+            "enters_into_services_contract": true,
+            "facilitates_services_contract": true,
+            "work_performed_by_employee_like_workers": true
+          },
+          "reviewed_inputs": {
+            "operator_of_digital_labour_platform": false,
+            "enters_services_contract": true,
+            "facilitates_services_contract": true,
+            "work_under_contract_by_employee_like_workers": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15N.json",
+      "candidate_sha256": "41782fa8447bc0de2136876c95ad73e8df2250fde667931cec04909e5182a5de",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:35f3bdb7d1320ba5b2f8029052fe89f5d6c63ceb330023277b2848cd21bfbafd",
+      "reviewed_rule": "fair_work_15n_digital_platform_work",
+      "reviewed_formula_sha256": "6f8b6e5eaf8c098b5af98659a4c66a8c00ab164ed5ab49a3a795a28cbc288e20",
+      "assumptions": "Assume the contractor performs the work. The draft omits platform arrangement or facilitation and prescribed inclusions and exclusions.",
+      "assignments": 64,
+      "differences": 19,
+      "counterexamples": [
+        {
+          "assignment": {
+            "independent": false,
+            "through": false,
+            "arranged": false,
+            "paid": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": false,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": false
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": false,
+            "contract_performed_through_platform_or_arranged_by_platform": false,
+            "payment_made_for_work": false,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": false,
+            "through": false,
+            "arranged": false,
+            "paid": true,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": false,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": false,
+            "contract_performed_through_platform_or_arranged_by_platform": false,
+            "payment_made_for_work": true,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": false,
+            "through": false,
+            "arranged": true,
+            "paid": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": false,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": false
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": false,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": false,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": false,
+            "through": false,
+            "arranged": true,
+            "paid": true,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": false,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": false,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": false,
+            "through": true,
+            "arranged": false,
+            "paid": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": false,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": false
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": false,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": false,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": false,
+            "through": true,
+            "arranged": false,
+            "paid": true,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": false,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": false,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": false,
+            "through": true,
+            "arranged": true,
+            "paid": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": false,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": false
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": false,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": false,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": false,
+            "through": true,
+            "arranged": true,
+            "paid": true,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": false,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": false,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": false,
+            "arranged": false,
+            "paid": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": false
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": false,
+            "payment_made_for_work": false,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": false,
+            "arranged": false,
+            "paid": true,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": false,
+            "payment_made_for_work": true,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": false,
+            "arranged": true,
+            "paid": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": false
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": false,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": false,
+            "arranged": true,
+            "paid": true,
+            "included": false,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": false,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": false,
+            "arranged": true,
+            "paid": true,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": false,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": true,
+            "arranged": false,
+            "paid": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": false
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": false,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": true,
+            "arranged": false,
+            "paid": true,
+            "included": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": false,
+            "work_prescribed_excluded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": true,
+            "arranged": false,
+            "paid": true,
+            "included": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": true,
+            "arranged": true,
+            "paid": false,
+            "included": true,
+            "excluded": false
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": false
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": false,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": true,
+            "arranged": true,
+            "paid": true,
+            "included": false,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": false,
+            "work_prescribed_excluded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "independent": true,
+            "through": true,
+            "arranged": true,
+            "paid": true,
+            "included": true,
+            "excluded": true
+          },
+          "candidate_inputs": {
+            "is_independent_contractor": true,
+            "is_services_contract_through_platform": true,
+            "is_payment_made": true
+          },
+          "reviewed_inputs": {
+            "independent_contractor_performs_work": true,
+            "contract_performed_through_platform_or_arranged_by_platform": true,
+            "payment_made_for_work": true,
+            "work_prescribed_included": true,
+            "work_prescribed_excluded": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_regulated/15R.json",
+      "candidate_sha256": "21aeb263f4bbbb1c937937090cea925f361e602e392bb3c71c083fcb87a87453",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:629ad4f9e3d16c36c99097da6c2eadd9dd49f00e1c879424eeb19cbc84fe1dd7",
+      "reviewed_rule": "fair_work_15r_road_business",
+      "reviewed_formula_sha256": "9065bf7304010a0af5be543c5769d7cece133dfda44e51146cbccc557bdc4006",
+      "assumptions": "The prescribed route covers a constitutional corporation or a member of a prescribed class. The draft requires both corporation and class membership.",
+      "assignments": 32,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "receives": false,
+            "roadWork": false,
+            "corporation": false,
+            "class": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "receives_services_under_services_contract": false,
+            "services_contract_provides_road_transport_work": false,
+            "is_constitutional_corporation": false,
+            "included_in_class_of_constitutional_corporation": true,
+            "prescribed_by_regulations": true
+          },
+          "reviewed_inputs": {
+            "receives_services_under_contract": false,
+            "contract_provides_road_transport_work": false,
+            "prescribed_constitutional_corporation_or_class": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "receives": false,
+            "roadWork": false,
+            "corporation": true,
+            "class": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "receives_services_under_services_contract": false,
+            "services_contract_provides_road_transport_work": false,
+            "is_constitutional_corporation": true,
+            "included_in_class_of_constitutional_corporation": false,
+            "prescribed_by_regulations": true
+          },
+          "reviewed_inputs": {
+            "receives_services_under_contract": false,
+            "contract_provides_road_transport_work": false,
+            "prescribed_constitutional_corporation_or_class": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "receives": false,
+            "roadWork": true,
+            "corporation": false,
+            "class": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "receives_services_under_services_contract": false,
+            "services_contract_provides_road_transport_work": true,
+            "is_constitutional_corporation": false,
+            "included_in_class_of_constitutional_corporation": true,
+            "prescribed_by_regulations": true
+          },
+          "reviewed_inputs": {
+            "receives_services_under_contract": false,
+            "contract_provides_road_transport_work": true,
+            "prescribed_constitutional_corporation_or_class": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "receives": false,
+            "roadWork": true,
+            "corporation": true,
+            "class": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "receives_services_under_services_contract": false,
+            "services_contract_provides_road_transport_work": true,
+            "is_constitutional_corporation": true,
+            "included_in_class_of_constitutional_corporation": false,
+            "prescribed_by_regulations": true
+          },
+          "reviewed_inputs": {
+            "receives_services_under_contract": false,
+            "contract_provides_road_transport_work": true,
+            "prescribed_constitutional_corporation_or_class": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "receives": true,
+            "roadWork": false,
+            "corporation": false,
+            "class": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "receives_services_under_services_contract": true,
+            "services_contract_provides_road_transport_work": false,
+            "is_constitutional_corporation": false,
+            "included_in_class_of_constitutional_corporation": true,
+            "prescribed_by_regulations": true
+          },
+          "reviewed_inputs": {
+            "receives_services_under_contract": true,
+            "contract_provides_road_transport_work": false,
+            "prescribed_constitutional_corporation_or_class": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "receives": true,
+            "roadWork": false,
+            "corporation": true,
+            "class": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "receives_services_under_services_contract": true,
+            "services_contract_provides_road_transport_work": false,
+            "is_constitutional_corporation": true,
+            "included_in_class_of_constitutional_corporation": false,
+            "prescribed_by_regulations": true
+          },
+          "reviewed_inputs": {
+            "receives_services_under_contract": true,
+            "contract_provides_road_transport_work": false,
+            "prescribed_constitutional_corporation_or_class": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "75da73bd479270d56fb21aef573065acb5bcc992ccb1deb608774fb2e4762c59"
+}

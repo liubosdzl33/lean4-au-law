@@ -1,0 +1,69 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "15KA",
+  "provision_key": "v3:1ca6143478a960a37a501b4ee124605d93d112191e11f3e4223f8bf96f386578",
+  "provision_sha256": "7b93b732d16762212263d4fefa491bc0d8d32bdac44bee3e333400e96332f208",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "15KA(2)": {
+      "start": 998,
+      "end": 1201,
+      "sha256": "0b5ed0e0734aafed6c47c57db457cac7c57f6aa87a35ffd11b17c77993c82be9"
+    },
+    "15KA(3)": {
+      "start": 1201,
+      "end": 1420,
+      "sha256": "08649084b4a3bd01abc473e6a5877c5904d89db65b8a2270d7ed02da43a8d8ec"
+    }
+  },
+  "rules": [
+    {
+      "id": "fair_work_15ka_employee_like_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "employee_like_worker",
+        "order_applies_to_particular_digital_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employee_like_worker"
+          },
+          {
+            "var": "order_applies_to_particular_digital_work"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes employee status in relation to the particular digital platform work when the employee-like worker minimum standards order applies.",
+      "passage_ids": [
+        "15KA(2)"
+      ]
+    },
+    {
+      "id": "fair_work_15ka_road_contractor_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "regulated_road_transport_contractor",
+        "order_applies_to_particular_road_work"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulated_road_transport_contractor"
+          },
+          {
+            "var": "order_applies_to_particular_road_work"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) excludes employee status in relation to the particular road transport work when the road transport minimum standards order applies.",
+      "passage_ids": [
+        "15KA(3)"
+      ]
+    }
+  ]
+}

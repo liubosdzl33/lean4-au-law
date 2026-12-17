@@ -1,0 +1,2480 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "414": "Who may apply under part 2?",
+      "414A": "How must a tribunal application be made?",
+      "415": "When is an application under section 221 urgent?",
+      "416": "When may a nonurgent applicant apply after conciliation?",
+      "417": "When does a dispute resolution request count as making an application?",
+      "418": "Who may apply for a declaration about whether the Act applies?",
+      "419": "When may a party apply about a breach of agreement?",
+      "420": "What orders may the tribunal make about a breach?",
+      "421": "What must the tribunal consider for a lessor's compensation?",
+      "422": "When must the tribunal consider the lessor's Aboriginal tradition practice?",
+      "423": "When must the tribunal consider the lessor's Island custom practice?",
+      "424": "When may a lessor dispute a tenant's notice?",
+      "425": "When may a provider dispute a resident's notice?",
+      "426": "When may a tenant dispute a lessor's notice?",
+      "427": "When may a resident dispute a provider's notice?",
+      "428": "When may a resident apply about unlawful entry or removal?",
+      "429": "Who may apply about a general agreement dispute?",
+      "430": "When may the tribunal make a rental bond dispute order?",
+      "431": "When may different applications be decided together?",
+      "432": "When may a subtenant's application be joined?",
+      "433": "What must the tribunal consider when deciding if a person is a boarder or lodger?",
+      "433A": "When must a tribunal proceeding be held in private?"
+    }
+  },
+  "drafts": {
+    "414": {
+      "binding": {
+        "section": "414",
+        "text_sha256": "fee8d2416c4319ab07fe32a1efadc20447489b4cd598b9a8e21d010d7a1b8522"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3392.2,
+            "prompt_sha256": "95ab0d41c675b9f6ea1c62a8b6f04c97deb1779f3af477ede1fbc2c75bd6951c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 468,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 292,
+            "load_duration_ns": 132057259
+          }
+        }
+      ],
+      "candidate": {
+        "name": "applicant_eligible",
+        "meaning": "true means the applicant is a lessor, tenant, provider, resident, the authority, or another person entitled to apply under this Act",
+        "inputs": [
+          "applicant_is_lessor",
+          "applicant_is_tenant",
+          "applicant_is_provider",
+          "applicant_is_resident",
+          "applicant_is_authority",
+          "applicant_entitled_to_apply"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applicant_is_lessor",
+              "value": true
+            },
+            {
+              "input": "applicant_is_tenant",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "applicant_is_provider",
+              "value": true
+            },
+            {
+              "input": "applicant_is_resident",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "applicant_is_authority",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "applicant_entitled_to_apply",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L6, L8, L10",
+        "limitations": [
+          "does not model the conditions under which a person is entitled to apply under this Act",
+          "does not model the definition of 'another person' in subsection (d)",
+          "does not model the specific requirements for being a lessor, tenant, provider, or resident"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "applicant_is_lessor"
+              },
+              {
+                "var": "applicant_is_tenant"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "applicant_is_provider"
+              },
+              {
+                "var": "applicant_is_resident"
+              }
+            ]
+          },
+          {
+            "var": "applicant_is_authority"
+          },
+          {
+            "var": "applicant_entitled_to_apply"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 129,
+        "end": 500,
+        "sha256": "6fe7e7c79dd02df360b5cf12c34872e8e37762de8ae30eb8f307db3c1db511c1",
+        "truth_table_rows": 64,
+        "true_rows": 55,
+        "line_ids": [
+          "L4",
+          "L6",
+          "L8",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_applicant_eligible (arg_applicant_is_lessor arg_applicant_is_tenant arg_applicant_is_provider arg_applicant_is_resident arg_applicant_is_authority arg_applicant_entitled_to_apply : Bool) : Bool :=\n  ((arg_applicant_is_lessor && arg_applicant_is_tenant) || (arg_applicant_is_provider && arg_applicant_is_resident) || arg_applicant_is_authority || arg_applicant_entitled_to_apply)\ntheorem candidate_applicant_eligible_has_true_case : candidate_applicant_eligible false false false false false true = true := by decide\ntheorem candidate_applicant_eligible_has_false_case : candidate_applicant_eligible false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "414A": {
+      "binding": {
+        "section": "414A",
+        "text_sha256": "0b8c2eb4c7be1cc3e6468a53d1840787d4e7ae20b5c05bbc22b3bc4430ffd83b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1376.13,
+            "prompt_sha256": "2bcb2b09d659b207f30ea3ffce6d2b3af80e2fe40fa06814b1ff8668a58eebf2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 299,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 119,
+            "load_duration_ns": 125876224
+          },
+          "candidate": {
+            "name": "application_made_correctly",
+            "meaning": "true means the application is made in the way provided under the QCAT Act",
+            "inputs": [
+              "application_made_correctly"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "application_made_correctly",
+                  "value": true
+                },
+                {
+                  "input": "application_made_correctly",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3",
+            "limitations": [
+              "the specific procedure under the QCAT Act is not modeled",
+              "the requirement to 'apply under this Act' is not modeled"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1159.09,
+            "prompt_sha256": "2f13a0f0b95e170675e8ab9f22bf9439b595bbb72a3108e01c13090f5f85c3d3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 466,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 103,
+            "load_duration_ns": 129250486
+          }
+        }
+      ],
+      "candidate": {
+        "name": "application_made_correctly",
+        "meaning": "true means the application is made in the way provided under the QCAT Act",
+        "inputs": [
+          "application_made_correctly"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made_correctly",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the specific procedure under the QCAT Act is not modeled",
+          "the requirement to 'apply under this Act' is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "application_made_correctly"
+      },
+      "evidence": {
+        "start": 34,
+        "end": 160,
+        "sha256": "3fcef1a4157b072d3f82a4ca41c51c2e091ca2876338af9d0fc564080d550eeb",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_application_made_correctly (arg_application_made_correctly : Bool) : Bool :=\n  arg_application_made_correctly\ntheorem candidate_application_made_correctly_has_true_case : candidate_application_made_correctly true = true := by decide\ntheorem candidate_application_made_correctly_has_false_case : candidate_application_made_correctly false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "415": {
+      "binding": {
+        "section": "415",
+        "text_sha256": "bfe02eb487bd5759a9fc3ce07417b7c212d6a03b95bd1dad8d3b8e872f1ef4a7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3174.81,
+            "prompt_sha256": "5ccfec7ed9f51fd6ee7475d4a6376165bf092868cba13ddb1dc7d396163b86c7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1707,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 246,
+            "load_duration_ns": 128745750
+          },
+          "input_renames": {
+            "is_application_for_termination_order_under_section_221": "is_application_for_termination_order_un_d727e4d3",
+            "notice_to_relocate_given_because_of_emergency_or_health_or_safety_reasons": "notice_to_relocate_given_because_of_eme_a745180f"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_urgent_application_for_section_221",
+        "meaning": "true means the application is for a termination order under section 221 and the notice to relocate was given because of an emergency or for health or safety reasons",
+        "inputs": [
+          "is_application_for_termination_order_un_d727e4d3",
+          "notice_to_relocate_given_because_of_eme_a745180f"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_application_for_termination_order_un_d727e4d3",
+              "value": true
+            },
+            {
+              "input": "notice_to_relocate_given_because_of_eme_a745180f",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L21, L22, L23, L24",
+        "limitations": [
+          "does not model the specific content of the notice to relocate",
+          "does not model the exact nature of the emergency or health/safety reasons",
+          "does not model the tribunal's discretion in determining urgency"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_application_for_termination_order_un_d727e4d3"
+          },
+          {
+            "var": "notice_to_relocate_given_because_of_eme_a745180f"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1126,
+        "end": 1390,
+        "sha256": "4334e34ce309735d37355f8cbeccdc1c70f8492d4ee7f550f9536ca4a07c4508",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L21",
+          "L22",
+          "L23",
+          "L24"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_urgent_application_for_section_221 (arg_is_application_for_termination_order_un_d727e4d3 arg_notice_to_relocate_given_because_of_eme_a745180f : Bool) : Bool :=\n  (arg_is_application_for_termination_order_un_d727e4d3 && arg_notice_to_relocate_given_because_of_eme_a745180f)\ntheorem candidate_is_urgent_application_for_section_221_has_true_case : candidate_is_urgent_application_for_section_221 true true = true := by decide\ntheorem candidate_is_urgent_application_for_section_221_has_false_case : candidate_is_urgent_application_for_section_221 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "416": {
+      "binding": {
+        "section": "416",
+        "text_sha256": "780042491b7516db75e368e6250e351564be8286ccafa1ed34d137ce1f543f83"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2317.86,
+            "prompt_sha256": "3a8364b6e8263f707612059dcc5832bd73cf878499ea229cec7a161e81de77b4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 667,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 133708547
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_after_conciliation",
+        "meaning": "true means the applicant may apply to the tribunal after conciliation",
+        "inputs": [
+          "conciliation_ended_without_resolution",
+          "conciliation_breach_belief"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "conciliation_ended_without_resolution",
+              "value": true
+            },
+            {
+              "input": "conciliation_breach_belief",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L15, L17, L19, L22, L23, L24",
+        "limitations": [
+          "does_not_model_urgency_exemption",
+          "does_not_model_dispute_resolution_request",
+          "does_not_model_parties_participation",
+          "does_not_model_authority_refusal"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "conciliation_ended_without_resolution"
+          },
+          {
+            "var": "conciliation_breach_belief"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 367,
+        "end": 1463,
+        "sha256": "d7f6f755b8b9f921cf781561b9393b801c5897be8dc019fb2b5cf0a7b056035d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L15",
+          "L17",
+          "L19",
+          "L22",
+          "L23",
+          "L24"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_after_conciliation (arg_conciliation_ended_without_resolution arg_conciliation_breach_belief : Bool) : Bool :=\n  (arg_conciliation_ended_without_resolution && arg_conciliation_breach_belief)\ntheorem candidate_can_apply_after_conciliation_has_true_case : candidate_can_apply_after_conciliation true true = true := by decide\ntheorem candidate_can_apply_after_conciliation_has_false_case : candidate_can_apply_after_conciliation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "417": {
+      "binding": {
+        "section": "417",
+        "text_sha256": "6e46a34a4c3dc62efab37f4e5caa2234f354fe1fe07911bc739a90cafef4e9e4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3579.19,
+            "prompt_sha256": "e3f80067d3b1e7f10124575e666cd9545c7a5a775f7986e6c2427b1934fc1499",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 636,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 285,
+            "load_duration_ns": 127103376
+          },
+          "input_renames": {
+            "application_about_issue_may_be_made_to_tribunal_by_lessor_or_tenant": "application_about_issue_may_be_made_to__59bac5a9",
+            "application_about_issue_may_be_made_to_tribunal_by_provider_or_resident": "application_about_issue_may_be_made_to__5b9c379e",
+            "question_of_application_made_is_relevant_to_issue": "question_of_application_made_is_relevan_53cb64ae"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "dispute_resolution_request_counts_as_application",
+        "meaning": "true means the dispute resolution request is treated as an application for the purposes of the Act",
+        "inputs": [
+          "application_about_issue_may_be_made_to__59bac5a9",
+          "application_about_issue_may_be_made_to__5b9c379e",
+          "question_of_application_made_is_relevan_53cb64ae"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_about_issue_may_be_made_to__59bac5a9",
+              "value": true
+            },
+            {
+              "input": "question_of_application_made_is_relevan_53cb64ae",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_about_issue_may_be_made_to__5b9c379e",
+              "value": true
+            },
+            {
+              "input": "question_of_application_made_is_relevan_53cb64ae",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L12, L13",
+        "limitations": [
+          "the specific issue being referred to as the 'dispute issue' is not modeled",
+          "the exact nature of the tribunal and the authority are not modeled",
+          "the time limits for applying are not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "application_about_issue_may_be_made_to__59bac5a9"
+              },
+              {
+                "var": "question_of_application_made_is_relevan_53cb64ae"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "application_about_issue_may_be_made_to__5b9c379e"
+              },
+              {
+                "var": "question_of_application_made_is_relevan_53cb64ae"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 839,
+        "sha256": "45fbc0aecf311976e53aa67aa72bb56e37993177d0b8f985883a2a332543e0ca",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L12",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_dispute_resolution_request_counts_as_application (arg_application_about_issue_may_be_made_to__59bac5a9 arg_application_about_issue_may_be_made_to__5b9c379e arg_question_of_application_made_is_relevan_53cb64ae : Bool) : Bool :=\n  ((arg_application_about_issue_may_be_made_to__59bac5a9 && arg_question_of_application_made_is_relevan_53cb64ae) || (arg_application_about_issue_may_be_made_to__5b9c379e && arg_question_of_application_made_is_relevan_53cb64ae))\ntheorem candidate_dispute_resolution_request_counts_as_application_has_true_case : candidate_dispute_resolution_request_counts_as_application false true true = true := by decide\ntheorem candidate_dispute_resolution_request_counts_as_application_has_false_case : candidate_dispute_resolution_request_counts_as_application false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "418": {
+      "binding": {
+        "section": "418",
+        "text_sha256": "e1eb98f4649dbbd7414446d60f49eb9d5d3f29829379717b6d222bafa839e1c6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1885.25,
+            "prompt_sha256": "ae8a42cb54e3c8167a73e9f9b3ce2cd69096be52d90a5d57f3146b5de08816ea",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 408,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 153,
+            "load_duration_ns": 137617957
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_apply_for_declaration",
+        "meaning": "true means the applicant is a person or the authority",
+        "inputs": [
+          "is_person",
+          "is_authority"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_person",
+              "value": true
+            },
+            {
+              "input": "is_authority",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the tribunal's discretion to make the order",
+          "does not model the nature of the agreement being declared",
+          "does not model the conditions under which the authority may intervene"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_person"
+          },
+          {
+            "var": "is_authority"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 42,
+        "end": 117,
+        "sha256": "f3177ed66c4aef96530d1eefc6d9b7c7ac99021dabb5afc6ecafe9280237f6d0",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_apply_for_declaration (arg_is_person arg_is_authority : Bool) : Bool :=\n  (arg_is_person && arg_is_authority)\ntheorem candidate_can_apply_for_declaration_has_true_case : candidate_can_apply_for_declaration true true = true := by decide\ntheorem candidate_can_apply_for_declaration_has_false_case : candidate_can_apply_for_declaration false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "419": {
+      "binding": {
+        "section": "419",
+        "text_sha256": "294914406a522ad67dec365aa8ea9b7c1597dbcfdf0899e7e7316926bf98c0cc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2584.2,
+            "prompt_sha256": "003734571c4c7e5efd36647eecb9d00fe18f55196eea85eeca880ab27aea49a2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 736,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 132166104
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_breach_order",
+        "meaning": "true means the applicant is entitled to apply for an order about the breach",
+        "inputs": [
+          "claim_of_breach_exists",
+          "applicant_is_qualified",
+          "awareness_within_6_months"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "claim_of_breach_exists",
+              "value": true
+            },
+            {
+              "input": "applicant_is_qualified",
+              "value": true
+            },
+            {
+              "input": "awareness_within_6_months",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L9, L13",
+        "limitations": [
+          "does not model the specific nature of the breach",
+          "does not model the tribunal's discretion in granting the order",
+          "does not model the distinction between residential tenancy and rooming accommodation applications"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "claim_of_breach_exists"
+          },
+          {
+            "var": "applicant_is_qualified"
+          },
+          {
+            "var": "awareness_within_6_months"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 49,
+        "end": 770,
+        "sha256": "6dda8f6cf63d669516de47405d0f9704117877c09a5fe5d3a8898076f08715c9",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L9",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_breach_order (arg_claim_of_breach_exists arg_applicant_is_qualified arg_awareness_within_6_months : Bool) : Bool :=\n  (arg_claim_of_breach_exists && arg_applicant_is_qualified && arg_awareness_within_6_months)\ntheorem candidate_may_apply_for_breach_order_has_true_case : candidate_may_apply_for_breach_order true true true = true := by decide\ntheorem candidate_may_apply_for_breach_order_has_false_case : candidate_may_apply_for_breach_order false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "420": {
+      "binding": {
+        "section": "420",
+        "text_sha256": "3e60d0133c2d1bb5fe0ea2eef4b934646cb68eba090dc2f471d3aaf07dd839bd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2218.22,
+            "prompt_sha256": "7165ec5323470b43a138a70957d1a64a4e6b2514e1b796af3fdc63774827bae7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 809,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 130640141
+          },
+          "candidate": {
+            "name": "can_order_restrain_action",
+            "meaning": "true means the tribunal may make an order restraining any action in breach of the agreement",
+            "inputs": [
+              "application_made",
+              "tribunal_has_jurisdiction",
+              "breach_of_agreement"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "application_made",
+                  "value": true
+                },
+                {
+                  "input": "tribunal_has_jurisdiction",
+                  "value": true
+                },
+                {
+                  "input": "breach_of_agreement",
+                  "value": true
+                },
+                {
+                  "input": "order_restraining_action_allowed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L6",
+            "limitations": [
+              "the nature of the remedy",
+              "availability of other remedies",
+              "specific performance or injunction"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1984.84,
+            "prompt_sha256": "7409401ccbf363e7f558ccb2987270b62d2763aaf620c698d9c1425d1b9c1cc5",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1021,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 127305061
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_order_restrain_action",
+        "meaning": "true means the tribunal may make an order restraining any action in breach of the agreement",
+        "inputs": [
+          "application_made",
+          "tribunal_has_jurisdiction",
+          "breach_of_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made",
+              "value": true
+            },
+            {
+              "input": "tribunal_has_jurisdiction",
+              "value": true
+            },
+            {
+              "input": "breach_of_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4, L6",
+        "limitations": [
+          "the nature of the remedy",
+          "availability of other remedies",
+          "specific performance or injunction"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made"
+          },
+          {
+            "var": "tribunal_has_jurisdiction"
+          },
+          {
+            "var": "breach_of_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 358,
+        "sha256": "749ea2e52cfbb38e35cc28aa4afcd930469bc5ebd30be8ccc9aa78e63e4470cc",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_order_restrain_action (arg_application_made arg_tribunal_has_jurisdiction arg_breach_of_agreement : Bool) : Bool :=\n  (arg_application_made && arg_tribunal_has_jurisdiction && arg_breach_of_agreement)\ntheorem candidate_can_order_restrain_action_has_true_case : candidate_can_order_restrain_action true true true = true := by decide\ntheorem candidate_can_order_restrain_action_has_false_case : candidate_can_order_restrain_action false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "421": {
+      "binding": {
+        "section": "421",
+        "text_sha256": "7105a493a14931c6fa3a6193b3b0ce3fc1972159e1625274880800b481ab5e0a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2302.79,
+            "prompt_sha256": "3cf06da9d5d9ac00c79586903e7d958fd5acb70ae914011b95e10a9d520315e1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 424,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 129106808
+          }
+        }
+      ],
+      "candidate": {
+        "name": "compensation_order_for_lessor",
+        "meaning": "true means the tribunal must consider whether the lessor has complied with the duty to mitigate loss or expense under section 362",
+        "inputs": [
+          "lessor_duty_mitigation_complied",
+          "compensation_order_for_lessor"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_duty_mitigation_complied",
+              "value": true
+            },
+            {
+              "input": "compensation_order_for_lessor",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L6, L7",
+        "limitations": [
+          "does not model the provider's duty to mitigate loss or expense",
+          "does not model the tribunal's consideration of all reasonable steps taken by the provider",
+          "does not model the interaction between subsections (a) and (b)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_duty_mitigation_complied"
+          },
+          {
+            "var": "compensation_order_for_lessor"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 136,
+        "end": 415,
+        "sha256": "dad8ab8db6901fea7e440309edfb08d0ecef73d63509b2025b49573c40110609",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_compensation_order_for_lessor (arg_lessor_duty_mitigation_complied arg_compensation_order_for_lessor : Bool) : Bool :=\n  (arg_lessor_duty_mitigation_complied && arg_compensation_order_for_lessor)\ntheorem candidate_compensation_order_for_lessor_has_true_case : candidate_compensation_order_for_lessor true true = true := by decide\ntheorem candidate_compensation_order_for_lessor_has_false_case : candidate_compensation_order_for_lessor false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "422": {
+      "binding": {
+        "section": "422",
+        "text_sha256": "e54c2206977015b9808b138e937af24aa3afd6ee60c836d33dd345f57c574319"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5952.18,
+            "prompt_sha256": "cdbcfdc227ee01436ac503ecc9670b5be65039b7e35f5ea3c97186b4d015931c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 733,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 393,
+            "load_duration_ns": 137374526
+          },
+          "candidate": {
+            "name": "consider_aboriginal_tradition_practice",
+            "meaning": "true means the tribunal must consider the lessor's Aboriginal tradition practice in deciding an application for a termination order",
+            "inputs": [
+              "lessor_is_indigenous_local_government",
+              "lessor_is_aurukun_shire_council",
+              "lessor_is_mornington_shire_council",
+              "lessor_is_prescribed_entity",
+              "tenant_is_aborigine"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_is_indigenous_local_government",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_aurukun_shire_council",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_morning_town_shire_council",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_prescribed_entity",
+                  "value": true
+                },
+                {
+                  "input": "tenant_is_aborigine",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "the tribunal must have regard to the lessor’s practice in observing Aboriginal tradition in dealing with similar breaches",
+              "the opinion of persons mentioned in subsection (3) are not inadmissible as evidence merely because they are hearsay",
+              "the tribunal may decide not to make the termination order if it would be inconsistent with the lessor’s Aboriginal tradition practice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5706.22,
+            "prompt_sha256": "d39df14eba44c10fdf71509d19a553a205273a6978fcf19366eac67945af0e4c",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1140,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 393,
+            "load_duration_ns": 127272902
+          },
+          "candidate": {
+            "name": "must_consider_aboriginal_tradition_practice",
+            "meaning": "true means the tribunal must consider the lessor's Aboriginal tradition practice in deciding an application for a termination order",
+            "inputs": [
+              "lessor_is_indigenous_local_government",
+              "lessor_is_aurukun_shire_council",
+              "lessor_is_mornington_shire_council",
+              "lessor_is_prescribed_entity",
+              "tenant_is_aborigine"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_is_indigenous_local_government",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_aurukun_shire_council",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_mornington_shire_council",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_prescribed_entity",
+                  "value": true
+                },
+                {
+                  "input": "tenant_is_aborigine",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L19, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "the tribunal must have regard to the lessor’s practice in observing Aboriginal tradition in dealing with similar breaches",
+              "the opinion of persons mentioned in subsection (3) are not inadmissible as evidence merely because they are hearsay",
+              "the tribunal may decide not to make the termination order if it would be inconsistent with the lessor’s Aboriginal tradition practice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5463.83,
+            "prompt_sha256": "db37a466d03a7122169b3b4f065d59593e18ba4364eb25f98f9a5b7c507b1b33",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1139,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 393,
+            "load_duration_ns": 128279047
+          },
+          "candidate": {
+            "name": "must_consider_aboriginal_tradition_practice",
+            "meaning": "true means the tribunal must consider the lessor's Aboriginal tradition practice in deciding an application for a termination order",
+            "inputs": [
+              "lessor_is_indigenous_local_government",
+              "lessor_is_aurukun_shire_council",
+              "lessor_is_mornington_shire_council",
+              "lessor_is_prescribed_entity",
+              "tenant_is_aborigine"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_is_indigenous_local_government",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_aurukun_shire_council",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_mornington_shire_council",
+                  "value": true
+                },
+                {
+                  "input": "lessor_is_prescribed_entity",
+                  "value": true
+                },
+                {
+                  "input": "tenant_is_aborigine",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L19, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30",
+            "limitations": [
+              "the tribunal must have regard to the lessor’s practice in observing Aboriginal tradition in dealing with similar breaches",
+              "the opinion of persons mentioned in subsection (3) are not inadmissible as evidence merely because they are hearsay",
+              "the tribunal may decide not to make the termination order if it would be inconsistent with the lessor’s Aboriginal tradition practice"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3970.2,
+            "prompt_sha256": "960f72f73653cefc3e520550b9d33b916cb45132d86f29f94d23343af05e9dfb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1163,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 315,
+            "load_duration_ns": 127028637
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_consider_aboriginal_tradition_practice",
+        "meaning": "true means the tribunal must consider the lessor's Aboriginal tradition practice in deciding an application for a termination order",
+        "inputs": [
+          "lessor_is_indigenous_local_government",
+          "lessor_is_aurukun_shire_council",
+          "lessor_is_mornington_shire_council",
+          "lessor_is_prescribed_entity",
+          "tenant_is_aborigine"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_is_indigenous_local_government",
+              "value": true
+            },
+            {
+              "input": "lessor_is_aurukun_shire_council",
+              "value": true
+            },
+            {
+              "input": "lessor_is_mornington_shire_council",
+              "value": true
+            },
+            {
+              "input": "lessor_is_prescribed_entity",
+              "value": true
+            },
+            {
+              "input": "tenant_is_aborigine",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the tribunal must have regard to the lessor’s practice in observing Aboriginal tradition in dealing with similar breaches",
+          "the opinion of persons mentioned in subsection (3) are not inadmissible as evidence merely because they are hearsay",
+          "the tribunal may decide not to make the termination order if it would be inconsistent with the lessor’s Aboriginal tradition practice"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_is_indigenous_local_government"
+          },
+          {
+            "var": "lessor_is_aurukun_shire_council"
+          },
+          {
+            "var": "lessor_is_mornington_shire_council"
+          },
+          {
+            "var": "lessor_is_prescribed_entity"
+          },
+          {
+            "var": "tenant_is_aborigine"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 117,
+        "sha256": "5b59c280a50092f4066cc651351037f1708c8edb325154d096b64a1f6a1ea3af",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_consider_aboriginal_tradition_practice (arg_lessor_is_indigenous_local_government arg_lessor_is_aurukun_shire_council arg_lessor_is_mornington_shire_council arg_lessor_is_prescribed_entity arg_tenant_is_aborigine : Bool) : Bool :=\n  (arg_lessor_is_indigenous_local_government && arg_lessor_is_aurukun_shire_council && arg_lessor_is_mornington_shire_council && arg_lessor_is_prescribed_entity && arg_tenant_is_aborigine)\ntheorem candidate_must_consider_aboriginal_tradition_practice_has_true_case : candidate_must_consider_aboriginal_tradition_practice true true true true true = true := by decide\ntheorem candidate_must_consider_aboriginal_tradition_practice_has_false_case : candidate_must_consider_aboriginal_tradition_practice false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "423": {
+      "binding": {
+        "section": "423",
+        "text_sha256": "aab538fbf7223b07a4778f66f893e59ad919bc120f638d6ba65ca2f658653eca"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2736.27,
+            "prompt_sha256": "599750bc33c80ade3808fe0d6bfad2a314d082542403cb3d7c38995a64a8f5d6",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 685,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 137209864
+          },
+          "candidate": {
+            "name": "must_consider_island_custom",
+            "meaning": "true means the tribunal must consider the lessor's Island custom practice in deciding an application for a termination order",
+            "inputs": [
+              "lessor_is_indigenous_regional_council",
+              "tenant_is_torres_strait_islander"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_is_indigenous_regional_council",
+                  "value": true
+                },
+                {
+                  "input": "tenant_is_torres_strait_islander",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "does not model the nature of the Island custom practice",
+              "does not model the tribunal's discretion under subsection (5)",
+              "does not model the admissibility of evidence under subsection (4)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2730.66,
+            "prompt_sha256": "8c6eb70a0ecda79e9af289f24068bfc2a8ed6f2525553f5006d1912f7e3ee454",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 925,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 220,
+            "load_duration_ns": 130594364
+          },
+          "candidate": {
+            "name": "must_consider_island_custom",
+            "meaning": "true means the tribunal must consider the lessor's Island custom practice in deciding an application for a termination order",
+            "inputs": [
+              "lessor_is_indigenous_regional_council",
+              "tenant_is_torres_strait_islander"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_is_indigenous_regional_council",
+                  "value": true
+                },
+                {
+                  "input": "tenant_is_torres_strait_islander",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "does not model the nature of the Island custom practice",
+              "does not model the tribunal's discretion under subsection (5)",
+              "does not model the admissibility of evidence under subsection (4)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3613.58,
+            "prompt_sha256": "8c6eb70a0ecda79e9af289f24068bfc2a8ed6f2525553f5006d1912f7e3ee454",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 925,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 220,
+            "load_duration_ns": 136677046
+          },
+          "candidate": {
+            "name": "must_consider_island_custom",
+            "meaning": "true means the tribunal must consider the lessor's Island custom practice in deciding an application for a termination order",
+            "inputs": [
+              "lessor_is_indigenous_regional_council",
+              "tenant_is_torres_strait_islander"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "lessor_is_indigenous_regional_council",
+                  "value": true
+                },
+                {
+                  "input": "tenant_is_torres_strait_islander",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "does not model the nature of the Island custom practice",
+              "does not model the tribunal's discretion under subsection (5)",
+              "does not model the admissibility of evidence under subsection (4)"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2108.58,
+            "prompt_sha256": "73923484d7abb5ea0a86870c6e3d365cb44cc778eade3eae290a725c5fdba9d9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 949,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 134999361
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_consider_island_custom",
+        "meaning": "true means the tribunal must consider the lessor's Island custom practice in deciding an application for a termination order",
+        "inputs": [
+          "lessor_is_indigenous_regional_council",
+          "tenant_is_torres_strait_islander"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "lessor_is_indigenous_regional_council",
+              "value": true
+            },
+            {
+              "input": "tenant_is_torres_strait_islander",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the nature of the Island custom practice",
+          "does not model the tribunal's discretion under subsection (5)",
+          "does not model the admissibility of evidence under subsection (4)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "lessor_is_indigenous_regional_council"
+          },
+          {
+            "var": "tenant_is_torres_strait_islander"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 114,
+        "sha256": "ea72515608af202701fdc8b66646feaaacf9ee5015a76a1c53827c8d4c219703",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_consider_island_custom (arg_lessor_is_indigenous_regional_council arg_tenant_is_torres_strait_islander : Bool) : Bool :=\n  (arg_lessor_is_indigenous_regional_council && arg_tenant_is_torres_strait_islander)\ntheorem candidate_must_consider_island_custom_has_true_case : candidate_must_consider_island_custom true true = true := by decide\ntheorem candidate_must_consider_island_custom_has_false_case : candidate_must_consider_island_custom false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "424": {
+      "binding": {
+        "section": "424",
+        "text_sha256": "ff22fb06904c6a8eb4c3e17e253b9237db3f57e0ec107057523f3b9471b18a8a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2268.31,
+            "prompt_sha256": "1f5d7b5c45e84903152b858657facce74a68a138a9d79aa03f1a116ff6c3bcd0",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 553,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 192,
+            "load_duration_ns": 126286607
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_lessor_dispute_notice",
+        "meaning": "true means the lessor has a valid reason to challenge the tenant's notice as stated in the law",
+        "inputs": [
+          "notice_to_remedy_breach",
+          "notice_of_intention_to_leave"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_remedy_breach",
+              "value": true
+            },
+            {
+              "input": "notice_of_intention_to_leave",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5",
+        "limitations": [
+          "does_not_cover_intention_to_leave_without_ground",
+          "does_not_cover_disputes_after_termination_due_to_tenant_action",
+          "does_not_cover_orders_after_termination_for_compensation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_remedy_breach"
+          },
+          {
+            "var": "notice_of_intention_to_leave"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 41,
+        "end": 319,
+        "sha256": "30f04b1d0dd90fee87a2bec4329b66b6ede03616cb8461e5ddb587f7efee6978",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_lessor_dispute_notice (arg_notice_to_remedy_breach arg_notice_of_intention_to_leave : Bool) : Bool :=\n  (arg_notice_to_remedy_breach && arg_notice_of_intention_to_leave)\ntheorem candidate_may_lessor_dispute_notice_has_true_case : candidate_may_lessor_dispute_notice true true = true := by decide\ntheorem candidate_may_lessor_dispute_notice_has_false_case : candidate_may_lessor_dispute_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "425": {
+      "binding": {
+        "section": "425",
+        "text_sha256": "c60b7d48f215c9640d09a9678a1d740a0e0915d74d816e8bb2f9bedb8eebe025"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4513.28,
+            "prompt_sha256": "63d9b0d459777a49878768b957ad696dc952508de800352114e808c1216dc311",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 655,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 305,
+            "load_duration_ns": 125683509
+          }
+        }
+      ],
+      "candidate": {
+        "name": "provider_disputes_resident_notice",
+        "meaning": "true means the provider has a valid reason to challenge the resident's notice as stated in the notice",
+        "inputs": [
+          "notice_given",
+          "notice_under_section_378_or_381",
+          "tribunal_satisfied_resident_not_entitled",
+          "application_before_agreement_ends",
+          "application_after_agreement_ended_by_resident"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "notice_under_section_378_or_381",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tribunal_satisfied_resident_not_entitled",
+              "value": true
+            },
+            {
+              "input": "application_before_agreement_ends",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_after_agreement_ended_by_resident",
+              "value": true
+            },
+            {
+              "input": "tribunal_satisfied_resident_not_entitled",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L15, L18, L20, L25",
+        "limitations": [
+          "the specific ground stated in the notice is not modeled",
+          "the tribunal's discretion in making orders is not modeled",
+          "the exact nature of the breach or termination is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "notice_under_section_378_or_381"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "tribunal_satisfied_resident_not_entitled"
+              },
+              {
+                "var": "application_before_agreement_ends"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "application_after_agreement_ended_by_resident"
+              },
+              {
+                "var": "tribunal_satisfied_resident_not_entitled"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 402,
+        "end": 1547,
+        "sha256": "d21454d8d60a825434a07b8082f913eb87026585777ccdda7b3dadb68b41f208",
+        "truth_table_rows": 32,
+        "true_rows": 17,
+        "line_ids": [
+          "L8",
+          "L15",
+          "L18",
+          "L20",
+          "L25"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_provider_disputes_resident_notice (arg_notice_given arg_notice_under_section_378_or_381 arg_tribunal_satisfied_resident_not_entitled arg_application_before_agreement_ends arg_application_after_agreement_ended_by_resident : Bool) : Bool :=\n  ((arg_notice_given && arg_notice_under_section_378_or_381) || (arg_tribunal_satisfied_resident_not_entitled && arg_application_before_agreement_ends) || (arg_application_after_agreement_ended_by_resident && arg_tribunal_satisfied_resident_not_entitled))\ntheorem candidate_provider_disputes_resident_notice_has_true_case : candidate_provider_disputes_resident_notice false false true false true = true := by decide\ntheorem candidate_provider_disputes_resident_notice_has_false_case : candidate_provider_disputes_resident_notice false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "426": {
+      "binding": {
+        "section": "426",
+        "text_sha256": "9920d1e8fa8d04e21bc196da826973081a0b5d9816362754f13e042589891a54"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2387.85,
+            "prompt_sha256": "83eb0781cbcba8e62202dfc2f0fb1ff059414fa685c261435eb30ad3f72b84d8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 698,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 130150548
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenant_can_dispute_lessor_notice",
+        "meaning": "true means the tenant may apply to the tribunal for an order about the notice",
+        "inputs": [
+          "notice_to_remedy_breach",
+          "notice_to_leave",
+          "notice_refusal_approve_pet"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_remedy_breach",
+              "value": true
+            },
+            {
+              "input": "notice_to_leave",
+              "value": true
+            },
+            {
+              "input": "notice_refusal_approve_pet",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "the tenant must dispute the ground stated in the notice",
+          "the tribunal must be satisfied the lessor was not entitled to give the notice",
+          "the application must be made before the agreement is terminated",
+          "the notice must be one of the specified types"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_remedy_breach"
+          },
+          {
+            "var": "notice_to_leave"
+          },
+          {
+            "var": "notice_refusal_approve_pet"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 43,
+        "end": 258,
+        "sha256": "ff688122add80e044bf6d3501d1ea523eced962e549ca79ea2a92439cc7fe222",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenant_can_dispute_lessor_notice (arg_notice_to_remedy_breach arg_notice_to_leave arg_notice_refusal_approve_pet : Bool) : Bool :=\n  (arg_notice_to_remedy_breach && arg_notice_to_leave && arg_notice_refusal_approve_pet)\ntheorem candidate_tenant_can_dispute_lessor_notice_has_true_case : candidate_tenant_can_dispute_lessor_notice true true true = true := by decide\ntheorem candidate_tenant_can_dispute_lessor_notice_has_false_case : candidate_tenant_can_dispute_lessor_notice false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "427": {
+      "binding": {
+        "section": "427",
+        "text_sha256": "cd473468e3f65982cc10e2dc2963e16ea722d9c488d5e6e6fd0bc83bcc53f664"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2249.48,
+            "prompt_sha256": "c24105c41074d37a80669d897768fa30774885200989ef51beb291a56065bdb1",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 661,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 128472922
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_resident_dispute",
+        "meaning": "true means the resident has a valid reason to challenge the notice's stated ground",
+        "inputs": [
+          "notice_given",
+          "notice_type",
+          "tribunal_satisfied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "notice_type",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "tribunal_satisfied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14",
+        "limitations": [
+          "the nature of the breach or ground stated in the notice is not modeled",
+          "the resident's intent or knowledge is not modeled",
+          "the tribunal's satisfaction process is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "notice_type"
+              }
+            ]
+          },
+          {
+            "var": "tribunal_satisfied"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 775,
+        "end": 848,
+        "sha256": "fc108686c05a45530b0288b542e9c9d81b905361ce0ec5026e6288203e4aaa6f",
+        "truth_table_rows": 8,
+        "true_rows": 5
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_resident_dispute (arg_notice_given arg_notice_type arg_tribunal_satisfied : Bool) : Bool :=\n  ((arg_notice_given && arg_notice_type) || arg_tribunal_satisfied)\ntheorem candidate_can_resident_dispute_has_true_case : candidate_can_resident_dispute false false true = true := by decide\ntheorem candidate_can_resident_dispute_has_false_case : candidate_can_resident_dispute false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "428": {
+      "binding": {
+        "section": "428",
+        "text_sha256": "d21dbe642efc0d0e9f362ecd9418687b61da842db15477f37caf41ce845109b6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2625.03,
+            "prompt_sha256": "100f2cb491ba9c3fd8be0cc20fd5952f783d9b0d315bbd0a9266da831f483ade",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 548,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 126306179
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_order",
+        "meaning": "true means the resident is entitled to apply to a tribunal for an order under section 428",
+        "inputs": [
+          "event_occurred",
+          "within_time_limit",
+          "during_or_after_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "event_occurred",
+              "value": true
+            },
+            {
+              "input": "within_time_limit",
+              "value": true
+            },
+            {
+              "input": "during_or_after_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13, L14, L16",
+        "limitations": [
+          "does not model the nature of the event (unlawful entry or removal)",
+          "does not model the specific tribunal or jurisdiction",
+          "does not model the content of the order requested"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "event_occurred"
+          },
+          {
+            "var": "within_time_limit"
+          },
+          {
+            "var": "during_or_after_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 640,
+        "end": 908,
+        "sha256": "5f6fa7c727155c89850ae856a5656306a8f6f89046ea563396163efb303a7222",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L13",
+          "L14",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_order (arg_event_occurred arg_within_time_limit arg_during_or_after_agreement : Bool) : Bool :=\n  (arg_event_occurred && arg_within_time_limit && arg_during_or_after_agreement)\ntheorem candidate_may_apply_for_order_has_true_case : candidate_may_apply_for_order true true true = true := by decide\ntheorem candidate_may_apply_for_order_has_false_case : candidate_may_apply_for_order false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "429": {
+      "binding": {
+        "section": "429",
+        "text_sha256": "c2144ce29ffe8719878e6e240a5aa67074a2ee34418a9919b6ca40b518df43af"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3463.24,
+            "prompt_sha256": "6e8b92ed3a4f233c70d1f786fa241e1ef212fe36051ff90af82402e5af2f6bfb",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 377,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 273,
+            "load_duration_ns": 132046028
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_for_dispute_resolution",
+        "meaning": "true means the applicant is a party to the dispute and has the right to apply for resolution under subsection (1) or (2)",
+        "inputs": [
+          "is_lessor_or_provider",
+          "is_tenant_or_resident",
+          "is_party_to_dispute",
+          "is_cotenant"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_lessor_or_provider",
+              "value": true
+            },
+            {
+              "input": "is_tenant_or_resident",
+              "value": true
+            },
+            {
+              "input": "is_party_to_dispute",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "is_cotenant",
+              "value": true
+            },
+            {
+              "input": "is_party_to_dispute",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L4, L5, L6, L7, L8",
+        "limitations": [
+          "does not model the nature of the agreement",
+          "does not model the tribunal's discretion in making orders",
+          "does not model the requirement for the dispute to be about an agreement",
+          "does not model the specific conditions under which a cotenant may apply"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "is_lessor_or_provider"
+              },
+              {
+                "var": "is_tenant_or_resident"
+              },
+              {
+                "var": "is_party_to_dispute"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "is_cotenant"
+              },
+              {
+                "var": "is_party_to_dispute"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 476,
+        "sha256": "c2144ce29ffe8719878e6e240a5aa67074a2ee34418a9919b6ca40b518df43af",
+        "truth_table_rows": 16,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_for_dispute_resolution (arg_is_lessor_or_provider arg_is_tenant_or_resident arg_is_party_to_dispute arg_is_cotenant : Bool) : Bool :=\n  ((arg_is_lessor_or_provider && arg_is_tenant_or_resident && arg_is_party_to_dispute) || (arg_is_cotenant && arg_is_party_to_dispute))\ntheorem candidate_may_apply_for_dispute_resolution_has_true_case : candidate_may_apply_for_dispute_resolution false false true true = true := by decide\ntheorem candidate_may_apply_for_dispute_resolution_has_false_case : candidate_may_apply_for_dispute_resolution false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "430": {
+      "binding": {
+        "section": "430",
+        "text_sha256": "cbf408e949ffab528557c2bc902106bfa85da37cb28154643aba2c89019ef508"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2482.47,
+            "prompt_sha256": "81d297135e094d4391a83c899878eac235a0834169eeefc085e0752d66624de4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 128873239
+          }
+        }
+      ],
+      "candidate": {
+        "name": "bond_dispute_order_allowed",
+        "meaning": "true means the tribunal may make a rental bond dispute order",
+        "inputs": [
+          "dispute_exists",
+          "cotenant_or_coresident_applying",
+          "lessor_or_provider_not_precluded"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "dispute_exists",
+              "value": true
+            },
+            {
+              "input": "cotenant_or_coresident_applying",
+              "value": true
+            },
+            {
+              "input": "lessor_or_provider_not_precluded",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L7",
+        "limitations": [
+          "does not model the nature of the dispute",
+          "does not model the tribunal's discretion in making the order",
+          "does not model the specific conditions under which the tribunal may make the order"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "dispute_exists"
+          },
+          {
+            "var": "cotenant_or_coresident_applying"
+          },
+          {
+            "var": "lessor_or_provider_not_precluded"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 458,
+        "sha256": "c52b3ae142eae5551d426ad02481d552feb28315cb9eaad572a7133f1d2a1ff5",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_bond_dispute_order_allowed (arg_dispute_exists arg_cotenant_or_coresident_applying arg_lessor_or_provider_not_precluded : Bool) : Bool :=\n  (arg_dispute_exists && arg_cotenant_or_coresident_applying && arg_lessor_or_provider_not_precluded)\ntheorem candidate_bond_dispute_order_allowed_has_true_case : candidate_bond_dispute_order_allowed true true true = true := by decide\ntheorem candidate_bond_dispute_order_allowed_has_false_case : candidate_bond_dispute_order_allowed false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "431": {
+      "binding": {
+        "section": "431",
+        "text_sha256": "f8a6a2119a6627b98056271a14f09b892dcaad4ae16af539e7bc7f8e4049f71f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3424.74,
+            "prompt_sha256": "c680053753c30c81ccdae7d379aa1a71b2d33030f18dad6931ece227715f87bd",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 388,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 250,
+            "load_duration_ns": 130816900
+          }
+        }
+      ],
+      "candidate": {
+        "name": "applications_decided_together",
+        "meaning": "true means different applications about an agreement are made to a tribunal by the parties or either party, and the tribunal may consider and decide the applications at the same time",
+        "inputs": [
+          "applications_about_agreement",
+          "made_to_tribunal",
+          "by_parties_or_either_party",
+          "tribunal_may_consider_and_decide"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applications_about_agreement",
+              "value": true
+            },
+            {
+              "input": "made_to_tribunal",
+              "value": true
+            },
+            {
+              "input": "by_parties_or_either_party",
+              "value": true
+            },
+            {
+              "input": "tribunal_may_consider_and_decide",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3, L4",
+        "limitations": [
+          "does not model the specific conditions under which the tribunal must or must not decide applications together",
+          "does not model the exceptions or limitations to the tribunal's discretion",
+          "does not model the procedural requirements for making applications"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "applications_about_agreement"
+          },
+          {
+            "var": "made_to_tribunal"
+          },
+          {
+            "var": "by_parties_or_either_party"
+          },
+          {
+            "var": "tribunal_may_consider_and_decide"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 274,
+        "sha256": "fbea3c65baf4ef3f554563604fc6be4948ad03526188ec2f37cef9f635b9c93f",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_applications_decided_together (arg_applications_about_agreement arg_made_to_tribunal arg_by_parties_or_either_party arg_tribunal_may_consider_and_decide : Bool) : Bool :=\n  (arg_applications_about_agreement && arg_made_to_tribunal && arg_by_parties_or_either_party && arg_tribunal_may_consider_and_decide)\ntheorem candidate_applications_decided_together_has_true_case : candidate_applications_decided_together true true true true = true := by decide\ntheorem candidate_applications_decided_together_has_false_case : candidate_applications_decided_together false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "432": {
+      "binding": {
+        "section": "432",
+        "text_sha256": "ddfd08de02c2e997c5be3cbec1e889a7af63f8f5a1cff57492b9fa0d8ae84d1c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1967.78,
+            "prompt_sha256": "4717de5ba5b139055944020261679214adabed1aae4ac64fc85258a080bae38e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 300,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 172,
+            "load_duration_ns": 125460498
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_join_subtenant_application",
+        "meaning": "true means the tribunal allows the subtenant's application to be joined with the lessor or tenant's application",
+        "inputs": [
+          "application_subtenant_exists",
+          "application_lessor_or_tenant_exists",
+          "tribunal_authorizes_joining"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_subtenant_exists",
+              "value": true
+            },
+            {
+              "input": "application_lessor_or_tenant_exists",
+              "value": true
+            },
+            {
+              "input": "tribunal_authorizes_joining",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the specific conditions under which the tribunal may authorize joining are not modeled",
+          "the process by which the tribunal determines authorization is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_subtenant_exists"
+          },
+          {
+            "var": "application_lessor_or_tenant_exists"
+          },
+          {
+            "var": "tribunal_authorizes_joining"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 166,
+        "sha256": "ddfd08de02c2e997c5be3cbec1e889a7af63f8f5a1cff57492b9fa0d8ae84d1c",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_join_subtenant_application (arg_application_subtenant_exists arg_application_lessor_or_tenant_exists arg_tribunal_authorizes_joining : Bool) : Bool :=\n  (arg_application_subtenant_exists && arg_application_lessor_or_tenant_exists && arg_tribunal_authorizes_joining)\ntheorem candidate_may_join_subtenant_application_has_true_case : candidate_may_join_subtenant_application true true true = true := by decide\ntheorem candidate_may_join_subtenant_application_has_false_case : candidate_may_join_subtenant_application false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "433": {
+      "binding": {
+        "section": "433",
+        "text_sha256": "805e4bdfd6a264fbb62f5e7fa6e1e52e5468fba86c9073251173b7b874605261"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4117.28,
+            "prompt_sha256": "d5aa07e780830d629a88b66ee260c8a2235e4ce2e40e658d6463454f5a126602",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 542,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 319,
+            "load_duration_ns": 131718155
+          },
+          "candidate": {
+            "name": "is_boarder_or_lodger",
+            "meaning": "true means the tribunal must determine whether the person is a boarder or lodger based on the factors listed in subsection (2) of section 433",
+            "inputs": [
+              "control_over_premises",
+              "another_person_control_premises",
+              "another_person_resides_premises",
+              "services_provided",
+              "shares_facilities",
+              "other_relevant_factors"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "control_over_premises",
+                  "value": true
+                },
+                {
+                  "input": "another_person_control_premises",
+                  "value": true
+                },
+                {
+                  "input": "another_person_resides_premises",
+                  "value": true
+                },
+                {
+                  "input": "services_provided",
+                  "value": true
+                },
+                {
+                  "input": "shares_facilities",
+                  "value": true
+                },
+                {
+                  "input": "other_relevant_factors",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18",
+            "limitations": [
+              "the tribunal's discretion in considering 'anything else relevant' is not modeled",
+              "the relative weight of each factor is not modeled",
+              "the interaction between factors is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3787.82,
+            "prompt_sha256": "690754ba394ac6930c8cdced5e5fa721d8a3eb968b9fa367aa8918dedf1ba5db",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 872,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 282,
+            "load_duration_ns": 129688654
+          },
+          "candidate": {
+            "name": "is_boarder_or_lodger",
+            "meaning": "true means the tribunal determines the person is a boarder or lodger based on the factors in subsection (2) of section 433",
+            "inputs": [
+              "control_over_premises",
+              "another_person_control_premises",
+              "another_person_resides_premises",
+              "services_provided",
+              "shares_facilities",
+              "other_relevant_factors"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "control_over_premises",
+                  "value": true
+                },
+                {
+                  "input": "another_person_control_premises",
+                  "value": true
+                },
+                {
+                  "input": "another_person_resides_premises",
+                  "value": true
+                },
+                {
+                  "input": "services_provided",
+                  "value": true
+                },
+                {
+                  "input": "shares_facilities",
+                  "value": true
+                },
+                {
+                  "input": "other_relevant_factors",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18",
+            "limitations": [
+              "the tribunal's discretion in considering 'anything else relevant' is not modeled",
+              "the relative weight of each factor is not modeled",
+              "the interaction between factors is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4011.77,
+            "prompt_sha256": "3e9686e7ce91c1f12a186bac186ec671a126d45401b1a52cb19dd9df6d49d5fa",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 869,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 292,
+            "load_duration_ns": 131108136
+          },
+          "candidate": {
+            "name": "is_boarder_or_lodger",
+            "meaning": "true means the tribunal determines the person is a boarder or lodger based on the factors in subsection (2) of section 433",
+            "inputs": [
+              "control_over_premises",
+              "another_person_control_premises",
+              "another_person_resides_premises",
+              "services_provided",
+              "shares_facilities",
+              "other_relevant_factors"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "control_over_premises",
+                  "value": true
+                },
+                {
+                  "input": "another_person_control_premises",
+                  "value": true
+                },
+                {
+                  "input": "another_person_resides_premises",
+                  "value": true
+                },
+                {
+                  "input": "services_provided",
+                  "value": true
+                },
+                {
+                  "input": "shares_facilities",
+                  "value": true
+                },
+                {
+                  "input": "other_relevant_factors",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18",
+            "limitations": [
+              "the tribunal's discretion in considering 'anything else relevant' is not modeled",
+              "the relative weight of each factor is not modeled",
+              "the interaction between factors is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2479.08,
+            "prompt_sha256": "e996ce91b7aa6c7cf37b8e319f9a6698f79ea5db8476af6056b979d01c6369d2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 893,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 237,
+            "load_duration_ns": 136911411
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_boarder_or_lodger",
+        "meaning": "true means the tribunal determines the person is a boarder or lodger based on the factors in subsection (2) of section 433",
+        "inputs": [
+          "control_over_premises",
+          "another_person_control_premises",
+          "another_person_resides_premises",
+          "services_provided",
+          "shares_facilities",
+          "other_relevant_factors"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "control_over_premises",
+              "value": true
+            },
+            {
+              "input": "another_person_control_premises",
+              "value": true
+            },
+            {
+              "input": "another_person_resides_premises",
+              "value": true
+            },
+            {
+              "input": "services_provided",
+              "value": true
+            },
+            {
+              "input": "shares_facilities",
+              "value": true
+            },
+            {
+              "input": "other_relevant_factors",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the tribunal's discretion in considering 'anything else relevant' is not modeled",
+          "the relative weight of each factor is not modeled",
+          "the interaction between factors is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "control_over_premises"
+          },
+          {
+            "var": "another_person_control_premises"
+          },
+          {
+            "var": "another_person_resides_premises"
+          },
+          {
+            "var": "services_provided"
+          },
+          {
+            "var": "shares_facilities"
+          },
+          {
+            "var": "other_relevant_factors"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 163,
+        "sha256": "9fff343541e52e0846aafc40975b0e2753a4f9b0f6e23aefadd155da939de4d9",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_boarder_or_lodger (arg_control_over_premises arg_another_person_control_premises arg_another_person_resides_premises arg_services_provided arg_shares_facilities arg_other_relevant_factors : Bool) : Bool :=\n  (arg_control_over_premises && arg_another_person_control_premises && arg_another_person_resides_premises && arg_services_provided && arg_shares_facilities && arg_other_relevant_factors)\ntheorem candidate_is_boarder_or_lodger_has_true_case : candidate_is_boarder_or_lodger true true true true true true = true := by decide\ntheorem candidate_is_boarder_or_lodger_has_false_case : candidate_is_boarder_or_lodger false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "433A": {
+      "binding": {
+        "section": "433A",
+        "text_sha256": "7ee256b88289e3cf82c986125eea62c3ea1192ee8c7d761177def4072ec08d3e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4534.74,
+            "prompt_sha256": "9f999a6493b98fa44fcb38a5bf117a342444293513ef91e564371547ad8c3492",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 679,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 286,
+            "load_duration_ns": 128956774
+          },
+          "input_renames": {
+            "application_under_312_and_applicant_is_domestic_associate_of_cotenant": "application_under_312_and_applicant_is__dc4f7c60",
+            "application_under_323_and_applicant_is_domestic_associate_of_tenant": "application_under_323_and_applicant_is__9dab5d39"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proceeding_in_private",
+        "meaning": "true means the tribunal proceeding must be held in private",
+        "inputs": [
+          "application_under_245_or_321",
+          "application_under_312_and_applicant_is__dc4f7c60",
+          "application_under_323_and_applicant_is__9dab5d39"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_under_245_or_321",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_under_312_and_applicant_is__dc4f7c60",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_under_323_and_applicant_is__9dab5d39",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5, L6, L7, L8, L9",
+        "limitations": [
+          "definition_of_domestic_associate_is_not_directly_modelled",
+          "reference_to_other_legislation_is_not_directly_modelled",
+          "context_of_tribunal_proceedings_not_modelled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "application_under_245_or_321"
+          },
+          {
+            "var": "application_under_312_and_applicant_is__dc4f7c60"
+          },
+          {
+            "var": "application_under_323_and_applicant_is__9dab5d39"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 52,
+        "end": 590,
+        "sha256": "17f1bc61ba4492a1dce00e66194188797778712bfe3daa119c53f5cd2b816f7e",
+        "truth_table_rows": 8,
+        "true_rows": 7,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proceeding_in_private (arg_application_under_245_or_321 arg_application_under_312_and_applicant_is__dc4f7c60 arg_application_under_323_and_applicant_is__9dab5d39 : Bool) : Bool :=\n  (arg_application_under_245_or_321 || arg_application_under_312_and_applicant_is__dc4f7c60 || arg_application_under_323_and_applicant_is__9dab5d39)\ntheorem candidate_proceeding_in_private_has_true_case : candidate_proceeding_in_private false false true = true := by decide\ntheorem candidate_proceeding_in_private_has_false_case : candidate_proceeding_in_private false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "28dbc06b53e28eb676b6a8775eb1faedfb50cc62f2121ce384270ab76f9dc040",
+  "lean_sha256": "c1c3842875bc398cab8b290e3b9f86892fc862b63d8a1a7aea7a323d89f3543f",
+  "usage": {
+    "attempts": 33,
+    "missing_usage": 0,
+    "prompt_tokens": 23735,
+    "generated_tokens": 7860,
+    "model_elapsed_ms": 102568.97
+  },
+  "comparisons": [
+    {
+      "section": "414",
+      "status": "unreviewed",
+      "assumptions": "Each role is established under the relevant agreement or Act.",
+      "assignments": 64,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "applicant_is_lessor": false,
+            "applicant_is_tenant": false,
+            "applicant_is_provider": false,
+            "applicant_is_resident": true,
+            "applicant_is_authority": false,
+            "applicant_entitled_to_apply": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applicant_is_lessor": false,
+            "applicant_is_tenant": false,
+            "applicant_is_provider": true,
+            "applicant_is_resident": false,
+            "applicant_is_authority": false,
+            "applicant_entitled_to_apply": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applicant_is_lessor": false,
+            "applicant_is_tenant": true,
+            "applicant_is_provider": false,
+            "applicant_is_resident": false,
+            "applicant_is_authority": false,
+            "applicant_entitled_to_apply": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applicant_is_lessor": false,
+            "applicant_is_tenant": true,
+            "applicant_is_provider": false,
+            "applicant_is_resident": true,
+            "applicant_is_authority": false,
+            "applicant_entitled_to_apply": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applicant_is_lessor": false,
+            "applicant_is_tenant": true,
+            "applicant_is_provider": true,
+            "applicant_is_resident": false,
+            "applicant_is_authority": false,
+            "applicant_entitled_to_apply": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applicant_is_lessor": true,
+            "applicant_is_tenant": false,
+            "applicant_is_provider": false,
+            "applicant_is_resident": false,
+            "applicant_is_authority": false,
+            "applicant_entitled_to_apply": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applicant_is_lessor": true,
+            "applicant_is_tenant": false,
+            "applicant_is_provider": false,
+            "applicant_is_resident": true,
+            "applicant_is_authority": false,
+            "applicant_entitled_to_apply": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applicant_is_lessor": true,
+            "applicant_is_tenant": false,
+            "applicant_is_provider": true,
+            "applicant_is_resident": false,
+            "applicant_is_authority": false,
+            "applicant_entitled_to_apply": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "414A",
+      "status": "unreviewed",
+      "assumptions": "Correctly means in the way provided under the QCAT Act.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "415",
+      "status": "unreviewed",
+      "limitation": "The draft conflates sections 221 and 227 and does not distinguish emergency repairs from relocation."
+    },
+    {
+      "section": "416",
+      "status": "unreviewed",
+      "assumptions": "The applicant is a covered party, a request was made, and conciliation either ended unresolved or produced an agreement. The belief concerns the other party's breach.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "conciliation_ended_without_resolution": false,
+            "conciliation_breach_belief": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "conciliation_ended_without_resolution": true,
+            "conciliation_breach_belief": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "417",
+      "status": "unreviewed",
+      "assumptions": "The two application routes are the covered tenancy and rooming parties. The request concerns the same issue.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "418",
+      "status": "unreviewed",
+      "assumptions": "The declaration concerns application of the Act to a stated agreement.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_person": false,
+            "is_authority": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_person": true,
+            "is_authority": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "419",
+      "status": "unreviewed",
+      "assumptions": "The applicant is a residential tenant if qualified. The six-month period runs from awareness.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "420",
+      "status": "unreviewed",
+      "assumptions": "The application concerns an alleged agreement breach when indicated. Jurisdiction is established.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "421",
+      "status": "unreviewed",
+      "assumptions": "The duty must be considered whether or not it was complied with. The Lean consideration finding is set to true.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "lessor_duty_mitigation_complied": false,
+            "compensation_order_for_lessor": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "422",
+      "status": "unreviewed",
+      "assumptions": "The listed entity statuses are supplied. Compare scope before the separate termination-decision condition.",
+      "assignments": 32,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "lessor_is_indigenous_local_government": false,
+            "lessor_is_aurukun_shire_council": false,
+            "lessor_is_mornington_shire_council": false,
+            "lessor_is_prescribed_entity": true,
+            "tenant_is_aborigine": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_is_indigenous_local_government": false,
+            "lessor_is_aurukun_shire_council": false,
+            "lessor_is_mornington_shire_council": true,
+            "lessor_is_prescribed_entity": false,
+            "tenant_is_aborigine": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_is_indigenous_local_government": false,
+            "lessor_is_aurukun_shire_council": false,
+            "lessor_is_mornington_shire_council": true,
+            "lessor_is_prescribed_entity": true,
+            "tenant_is_aborigine": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_is_indigenous_local_government": false,
+            "lessor_is_aurukun_shire_council": true,
+            "lessor_is_mornington_shire_council": false,
+            "lessor_is_prescribed_entity": false,
+            "tenant_is_aborigine": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_is_indigenous_local_government": false,
+            "lessor_is_aurukun_shire_council": true,
+            "lessor_is_mornington_shire_council": false,
+            "lessor_is_prescribed_entity": true,
+            "tenant_is_aborigine": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_is_indigenous_local_government": false,
+            "lessor_is_aurukun_shire_council": true,
+            "lessor_is_mornington_shire_council": true,
+            "lessor_is_prescribed_entity": false,
+            "tenant_is_aborigine": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_is_indigenous_local_government": false,
+            "lessor_is_aurukun_shire_council": true,
+            "lessor_is_mornington_shire_council": true,
+            "lessor_is_prescribed_entity": true,
+            "tenant_is_aborigine": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "lessor_is_indigenous_local_government": true,
+            "lessor_is_aurukun_shire_council": false,
+            "lessor_is_mornington_shire_council": false,
+            "lessor_is_prescribed_entity": false,
+            "tenant_is_aborigine": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "423",
+      "status": "unreviewed",
+      "assumptions": "No prescribed-entity alternative is relied on. Compare scope before the termination-decision condition.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "424",
+      "status": "unreviewed",
+      "assumptions": "The lessor disputes the stated ground. Any intention notice is grounded, and a notice if present was given.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_to_remedy_breach": false,
+            "notice_of_intention_to_leave": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach": true,
+            "notice_of_intention_to_leave": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "425",
+      "status": "unreviewed",
+      "limitation": "The draft combines sections 378 and 381, although section 381 is excluded. Other eligible termination notices are not distinguished."
+    },
+    {
+      "section": "426",
+      "status": "unreviewed",
+      "assumptions": "The tenant disputes the ground of any notice given by the lessor.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_to_remedy_breach": false,
+            "notice_to_leave": false,
+            "notice_refusal_approve_pet": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach": false,
+            "notice_to_leave": true,
+            "notice_refusal_approve_pet": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach": false,
+            "notice_to_leave": true,
+            "notice_refusal_approve_pet": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach": true,
+            "notice_to_leave": false,
+            "notice_refusal_approve_pet": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach": true,
+            "notice_to_leave": false,
+            "notice_refusal_approve_pet": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_to_remedy_breach": true,
+            "notice_to_leave": true,
+            "notice_refusal_approve_pet": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "427",
+      "status": "unreviewed",
+      "assumptions": "The resident disputes the ground. The notice type, if in scope, is a provider leave notice. Tribunal satisfaction concerns orders, not filing.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false,
+            "notice_type": false,
+            "tribunal_satisfied": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given": false,
+            "notice_type": true,
+            "tribunal_satisfied": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "notice_type": false,
+            "tribunal_satisfied": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "428",
+      "status": "unreviewed",
+      "assumptions": "The resident makes the qualifying claim. Time is measured from the event.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "429",
+      "status": "unreviewed",
+      "assumptions": "There is an agreement dispute of the statutory kind. A cotenant may also apply.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_lessor_or_provider": false,
+            "is_tenant_or_resident": false,
+            "is_party_to_dispute": false,
+            "is_cotenant": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_lessor_or_provider": false,
+            "is_tenant_or_resident": true,
+            "is_party_to_dispute": false,
+            "is_cotenant": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_lessor_or_provider": false,
+            "is_tenant_or_resident": true,
+            "is_party_to_dispute": true,
+            "is_cotenant": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_lessor_or_provider": true,
+            "is_tenant_or_resident": false,
+            "is_party_to_dispute": false,
+            "is_cotenant": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_lessor_or_provider": true,
+            "is_tenant_or_resident": false,
+            "is_party_to_dispute": true,
+            "is_cotenant": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_lessor_or_provider": true,
+            "is_tenant_or_resident": true,
+            "is_party_to_dispute": false,
+            "is_cotenant": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "430",
+      "status": "unreviewed",
+      "assumptions": "The dispute is about a rental bond. Not precluded means the lessor or provider had an opportunity to be heard.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "431",
+      "status": "unreviewed",
+      "assumptions": "The applications are different. The statutory power does not depend on a separate permission finding.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "applications_about_agreement": true,
+            "made_to_tribunal": true,
+            "by_parties_or_either_party": true,
+            "tribunal_may_consider_and_decide": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "432",
+      "status": "unreviewed",
+      "assumptions": "Compare the tribunal's power to allow joinder, not whether it has exercised that power.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "application_subtenant_exists": true,
+            "application_lessor_or_tenant_exists": true,
+            "tribunal_authorizes_joining": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "433",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "433A",
+      "status": "unreviewed",
+      "assumptions": "The second and third inputs already include the respective domestic-associate findings.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

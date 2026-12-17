@@ -702,3 +702,20 @@ for the [restricted comparisons](../reports/qld_dispute_resolution_comparisons.j
 Qwen3 8B recorded 20 attempts, 9,490 prompt tokens and 3,654 generated
 tokens. Sections 399 and 403 lack independent findings for meaningful
 comparison. The report records assumptions and counterexamples.
+
+## Tribunal applications and powers
+
+[TribunalApplicationsAndPowers.lean](../LeanAuLaw/Queensland/TribunalApplicationsAndPowers.lean)
+models selected rules in sections 414–433A. It distinguishes urgent applications,
+conciliation prerequisites, notice disputes, orders and private hearings.
+Statutory classifications, factual findings and calendar comparisons are supplied.
+
+Run `python3 tools/draft_queensland.py --source tenancies --tribunal-powers`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_tribunal_powers --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_tribunal_powers_comparisons.json).
+
+Qwen3 8B recorded 33 attempts, 23,735 prompt tokens and 7,860 generated tokens.
+The comparisons found 46 differences in 218 assignments. Sections 415, 425
+and 433 lack sufficiently distinct findings for comparison. These results
+concern draft encodings, and do not establish conflicts in the Act.

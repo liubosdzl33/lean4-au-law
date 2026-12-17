@@ -535,3 +535,14 @@ alternative fee waivers and disclosure grounds as joint requirements.
 Sections 399 and 403 lack independent findings for a meaningful comparison.
 The differences concern draft encodings under supplied assumptions and
 do not establish conflicts in the Act.
+
+## Tribunal applications and powers
+
+[The model](../LeanAuLaw/Queensland/TribunalApplicationsAndPowers.lean) checks
+selected rules in sections 414–433A. The
+[restricted comparisons](qld_tribunal_powers_comparisons.json) found 46
+differences in 218 assignments. Examples include omitted eligible applicants
+and conflating notice requirements with tribunal findings. Sections 415, 425
+and 433 lack sufficiently distinct findings for comparison. These differences
+concern draft encodings under supplied assumptions, and do not establish
+conflicts in the Act.

@@ -277,3 +277,5 @@ import LeanAuLaw.Queensland.RoomingTribunalAndMortgagee
 import LeanAuLaw.Queensland.RoomingLostPropertyAndCompensation
 
 import LeanAuLaw.Queensland.DisputeResolution
+
+import LeanAuLaw.Queensland.TribunalApplicationsAndPowers

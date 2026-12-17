@@ -321,3 +321,20 @@ Use `--check` to validate saved drafts without inference.
 ```sh
 python3 tools/check_victoria_termination.py --check --verify-lean
 ```
+
+## Agreement creation and hardship
+
+Sections 91Q–91U are modeled in
+[ResidentialTenancyCreation](../LeanAuLaw/Victoria/ResidentialTenancyCreation.lean).
+The screens distinguish automatic periodic and sub-agreement creation from
+discretionary Tribunal variations and orders. Section 91S excludes people
+who become renters under section 91R. Section 91U requires a strict hardship
+comparison arising from an unforeseen change in circumstances.
+
+Period and terms are represented by their source. The model does not calculate
+dates, determine whether a standard form applies, decide hardship or specify
+the content of an order. Sections 91V onwards remain outside this increment.
+
+```sh
+python3 tools/check_victoria_creation.py --check --verify-lean
+```

@@ -1,0 +1,35 @@
+{
+  "model_sha256": "3959734a7790311453b1abc367c98d8abe89320f6f0225730dae9d4f990d1097",
+  "scope_pins_sha256": "7ae288026057ebd570f79c66092f05a4ffc7268d81403f007fa7b49bdfe588ef",
+  "scope": "Sections 91Q\u201391U. Agreement classifications and hardship findings are supplied. Orders are discretionary.",
+  "checks": [
+    {
+      "scenario": "periodic",
+      "assignments": 32
+    },
+    {
+      "scenario": "variation",
+      "assignments": 8
+    },
+    {
+      "scenario": "sub-agreement",
+      "assignments": 8
+    },
+    {
+      "scenario": "application",
+      "assignments": 256
+    },
+    {
+      "scenario": "creation-order",
+      "assignments": 16
+    },
+    {
+      "scenario": "hardship-order",
+      "assignments": 32
+    },
+    {
+      "scenario": "period-and-terms",
+      "assignments": 4
+    }
+  ]
+}

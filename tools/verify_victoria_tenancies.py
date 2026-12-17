@@ -91,6 +91,11 @@ HEADINGS = {
     "91O": "Residential rental agreement—cancellation of",
     "91P": "Offence to obtain possession etc. of premises",
     "91Q": "Creation of periodic residential rental agreement",
+    "91R": "New residential rental agreement created where",
+    "91S": "Application to Tribunal for creation of residential",
+    "91T": "Order of Tribunal to enter into residential rental",
+    "91U": "Reduction or termination of fixed term residential",
+    "91V": "Application for termination or new residential",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -111,6 +116,7 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("91F", "91G"), ("91G", "91H"), ("91H", "91I"), ("91I", "91J"),
     ("91J", "91K"), ("91K", "91L"), ("91L", "91M"), ("91M", "91N"),
     ("91N", "91O"), ("91O", "91P"), ("91P", "91Q"),
+    ("91Q", "91R"), ("91R", "91S"), ("91S", "91T"), ("91T", "91U"), ("91U", "91V"),
 ]
 
 

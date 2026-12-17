@@ -431,3 +431,5 @@ import LeanAuLaw.Victoria.ResidentialTenancyAssignment
 import LeanAuLaw.Victoria.ResidentialTenancyEntry
 import LeanAuLaw.Victoria.ResidentialTenancyEntryRemedies
 import LeanAuLaw.Victoria.ResidentialTenancyTermination
+
+import LeanAuLaw.Victoria.ResidentialTenancyCreation

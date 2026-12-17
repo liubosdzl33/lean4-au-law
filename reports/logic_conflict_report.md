@@ -4559,3 +4559,15 @@ The [local draft comparisons](vic_draft_comparisons.json) found differences
 for several gates, including alternative section 91L grounds and section 91O.
 Section 91B was left unbound because its draft has no statutory-basis input.
 These differences concern draft encodings under the stated assumptions.
+
+## Victorian agreement creation and hardship
+
+The [creation checks](vic_creation_checks.json) compare 356 finite assignments
+for sections 91Q–91U. The model keeps automatic creation separate from
+discretionary orders. Becoming a renter under section 91R excludes the
+section 91S application route. Equal hardship does not satisfy the modeled
+strict comparison in section 91U.
+
+No conflict was found in these screens. The checks use supplied legal findings
+and do not establish the validity of an actual application or order. No local
+model draft comparison was run for this increment.

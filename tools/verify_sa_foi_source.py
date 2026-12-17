@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data/manifest_south_australia.json"
 PINS = ROOT / "data/sa_foi_boundaries.json"
 KEY = "sa-freedom-of-information-act-1991"
-SECTIONS = ("12", "13", "14", "14A", "15", "16", "18", "19", "20", "21", "29", "30", "31", "32", "33", "34", "35", "37", "38", "48", "49")
+SECTIONS = ("12", "13", "14", "14A", "15", "16", "18", "19", "20", "21", "29", "30", "31", "32", "33", "34", "35", "37", "38", "39", "40", "48", "49")
 HEADING = re.compile(r"^\s*(\d+[A-Z]?)—([^\n]+)", re.M)
 
 

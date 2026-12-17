@@ -1,0 +1,112 @@
+{
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "model_sha256": "41084bcf268b10a318c9b80932db576e5d6ed7a4c2b45be00389430ca6afdd79",
+  "pins_sha256": "1cc7e59d302a54ed1eac429db7653c415682c4b4d9acc0568fa5deaaf9121f15",
+  "drafts_sha256": "2368cc78316f105c506131cbb537bcc48d09965df0040b118391596934e34421",
+  "comparisons": [
+    {
+      "clause": "39(2)",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Internal review done means the determination follows internal review.",
+      "counterexamples": []
+    },
+    {
+      "clause": "39(8)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Compliance is the authority's finding about the applicant. The result is permission to dismiss.",
+      "counterexamples": []
+    },
+    {
+      "clause": "39(12)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "This compares the exemption bar alone. The result means lack of power to direct access.",
+      "counterexamples": []
+    },
+    {
+      "clause": "40(1a)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The agency otherwise has permission and satisfies subsection 1.",
+      "counterexamples": []
+    },
+    {
+      "clause": "40(2)",
+      "assignments": 8,
+      "differences": 3,
+      "assumptions": "The applicant is not an agency and is aggrieved. The first finding is limited to a determination following internal review. The other findings refer to the alternatives in subsection 2.",
+      "counterexamples": [
+        {
+          "findings": {
+            "aggrieved_by_agency_determination": false,
+            "aggrieved_by_non_reviewable_determination": false,
+            "aggrieved_by_division_1_review": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "aggrieved_by_agency_determination": false,
+            "aggrieved_by_non_reviewable_determination": true,
+            "aggrieved_by_division_1_review": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "aggrieved_by_agency_determination": true,
+            "aggrieved_by_non_reviewable_determination": false,
+            "aggrieved_by_division_1_review": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "40(7)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The Tribunal has no cogent reasons against the Minister's assessment. The findings mean advice and assessment made known.",
+      "counterexamples": []
+    },
+    {
+      "clause": "40(8)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The order would require a party to pay the agency's costs. Frivolous and vexatious conduct are absent.",
+      "counterexamples": [
+        {
+          "findings": {
+            "agency_initiated": false,
+            "sacat_satisfied_unreasonable": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "agency_initiated": true,
+            "sacat_satisfied_unreasonable": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ],
+  "skipped": {},
+  "other_clauses": "Other clauses lack a sufficiently precise mapping to the model.",
+  "usage": {
+    "attempts": 16,
+    "missing_usage": 0,
+    "prompt_tokens": 5905,
+    "generated_tokens": 2205,
+    "elapsed_ms": 29889.14
+  },
+  "limits": "Differences concern unreviewed drafts under supplied bindings. They do not establish conflicts in the Act."
+}

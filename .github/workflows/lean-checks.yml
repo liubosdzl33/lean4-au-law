@@ -30,7 +30,9 @@ jobs:
       - name: Check South Australian freedom of information rules
         run: |
           python3 -m tools.check_sa_foi --check --verify-lean
+          python3 -m tools.check_sa_foi_review --check --verify-lean
           python3 -m tools.compare_sa_foi --check --verify-lean
+          python3 -m tools.compare_sa_foi_review --check --verify-lean
       - name: Check South Australian interpretation rules
         run: |
           python3 -m tools.check_sa_interpretation --check --verify-lean
@@ -207,6 +209,7 @@ jobs:
           if ! command -v pdftotext; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
           python3 tools/verify_sa_foi_source.py --download
           python3 tools/draft_sa_foi.py --check
+          python3 tools/draft_sa_foi_review.py --check
       - name: Verify pinned South Australian interpretation source on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |

@@ -1,0 +1,60 @@
+{
+  "model_sha256": "41084bcf268b10a318c9b80932db576e5d6ed7a4c2b45be00389430ca6afdd79",
+  "pins_sha256": "1cc7e59d302a54ed1eac429db7653c415682c4b4d9acc0568fa5deaaf9121f15",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "checks": [
+    {
+      "name": "Ombudsman eligibility",
+      "assignments": 8
+    },
+    {
+      "name": "dismissal discretion",
+      "assignments": 2
+    },
+    {
+      "name": "public interest assessment",
+      "assignments": 8
+    },
+    {
+      "name": "exemption and consultation",
+      "assignments": 8
+    },
+    {
+      "name": "agency application permission",
+      "assignments": 8
+    },
+    {
+      "name": "agency review scope",
+      "assignments": 8
+    },
+    {
+      "name": "non-agency application",
+      "assignments": 32
+    },
+    {
+      "name": "SACAT pending review bar",
+      "assignments": 4
+    },
+    {
+      "name": "Ombudsman application bar",
+      "assignments": 2
+    },
+    {
+      "name": "agency costs liability",
+      "assignments": 2
+    },
+    {
+      "name": "costs against a party",
+      "assignments": 16
+    },
+    {
+      "name": "Ombudsman filing boundaries",
+      "assignments": 64
+    },
+    {
+      "name": "SACAT filing boundaries",
+      "assignments": 64
+    }
+  ],
+  "limits": "Findings, deadlines, exemptions and permissions are supplied. These checks cover selected review conditions, not the full review procedure."
+}

@@ -4030,3 +4030,13 @@ of 11 comparable drafts, under their recorded assumptions. Eighteen of 20
 drafts passed structural and Lean checks. The two failures and remaining
 uncompared drafts are recorded in the [draft report](sa_foi_targeted_drafts.json).
 These are candidate encoding differences and do not establish conflicts in the Act.
+
+The [external-review checks](sa_foi_review_checks.json) add 13 groups for
+sections 39–40, including the Ombudsman/SACAT route restrictions and the
+limits on directing access to exempt documents. These are checks of the
+encoded conditions using supplied findings.
+
+The [external-review draft comparison](sa_foi_review_comparisons.json) finds
+differences in two of seven comparable drafts, in sections 40(2) and 40(8).
+Twelve of 13 requested drafts passed structural and Lean checks. The
+[records](sa_foi_review_targeted_drafts.json) retain failures and usage.

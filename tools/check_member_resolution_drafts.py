@@ -38,8 +38,11 @@ def main():
         validate_boolean_formula(formula, set(inputs))
         if formula != row["formula"] or row["lean_check"]["exit_code"] != 0:
             raise ValueError(f"draft formula or recorded check differs: {section}")
+        lean = lean_candidate(candidate["name"], inputs, formula)
+        if (DIRECTORY / f"{section}.lean").read_text() != lean:
+            raise ValueError(f"saved Lean artifact differs: {section}")
         if args.verify_lean:
-            result = check_lean(lean_candidate(candidate["name"], inputs, formula))
+            result = check_lean(lean)
             if result["exit_code"]:
                 raise ValueError(f"Lean check failed for {section}: {result['output']}")
     print("PASS: three saved local draft formulas")
